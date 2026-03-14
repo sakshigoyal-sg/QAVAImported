@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "tool": "InfoBeans Oracle AI Portal — Video Test Capture",
+    "generated_at": "2026-03-14T08:30:46.302181",
+    "elapsed_seconds": 41.2,
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "source_file": "video.mp4"
+  },
+  "test_case": {
+    "test_case_name": "Time and Absences - Navigate to New Absence Request",
+    "oracle_module": "Human Capital Management (HCM)",
+    "process_name": "Create New Absence Request",
+    "test_type": "Positive",
+    "priority": "P2",
+    "preconditions": [
+      "User has valid Oracle Fusion Cloud credentials",
+      "User Isabelle Ross has Employee role with Time and Absences access",
+      "User is assigned to an organization with absence management enabled",
+      "Oracle Guided Learning (OGL) Starter Configuration environment is active"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "timestamp": "00:17",
+        "action": "Access Oracle Cloud Sign In page",
+        "navigation_path": "Oracle Cloud Sign In URL",
+        "ui_element": "Sign In page with 'Need help signing in?' link",
+        "test_data": null,
+        "expected_result": "Sign in dialog displays with help link and cloud account details checkbox options"
+      },
+      {
+        "step_no": 2,
+        "timestamp": "00:32",
+        "action": "Login with valid credentials",
+        "navigation_path": "Oracle Cloud Sign In > Home",
+        "ui_element": "Username and Password fields, Sign In button",
+        "test_data": "User: Isabelle Ross",
+        "expected_result": "Oracle Fusion Home page displays with welcome message 'Welcome, Isabelle Ross' and notification about new home page feature"
+      },
+      {
+        "step_no": 3,
+        "timestamp": "00:45",
+        "action": "Dismiss Oracle Cloud Success Navigator welcome dialog",
+        "navigation_path": "",
+        "ui_element": "Done button",
+        "test_data": null,
+        "expected_result": "Home page displays with Me tab active showing Quick Actions (Personal Details, Identification Info, Contact Info, Family and Emergency Contacts, My Organization Chart) and Apps (Directory, Connections, Journeys, Pay, Time and Absences, Career and Performance)"
+      },
+      {
+        "step_no": 4,
+        "timestamp": "01:00",
+        "action": "Navigate to Time and Absences application",
+        "navigation_path": "Navigator > Me > Time and Absences",
+        "ui_element": "Time and Absences tile/link",
+        "test_data": null,
+        "expected_result": "Time and Absences landing page displays for employee Isabelle Ross with options: Current Time Card, Add Time Card, Existing Time Cards, Time Change Requests"
+      },
+      {
+        "step_no": 5,
+        "timestamp": "01:15",
+        "action": "Click to create New Absence request",
+        "navigation_path": "Navigator > Me > Time and Absences > New Absence",
+        "ui_element": "New Absence link/button",
+        "test_data": null,
+        "expected_result": "New Absence page loads for Isabelle Ross with Save and Submit buttons visible"
+      }
+    ],
+    "test_data_summary": {
+      "Employee Name": "Isabelle Ross",
+      "Environment": "Oracle Cloud Success Navigator Starter Configuration"
+    },
+    "expected_final_outcome": "New Absence request form is displayed and ready for data entry with Save and Submit buttons available for employee Isabelle Ross",
+    "actual_result_from_video": "Inconclusive",
+    "video_duration": "01:15",
+    "total_steps": 5,
+    "automation_feasibility": "High",
+    "automation_notes": "Standard navigation flow with consistent UI elements. Login can be parameterized. Simple click-through navigation with no complex data entry or conditional logic. Page load verification straightforward using element visibility checks.",
+    "notes": "Video captures navigation to New Absence page but does not show completion of absence request submission. The New Absence page was still loading at the end of the recording. Oracle Guided Learning welcome dialog appears on first login which may need to be handled in automation scripts.",
+    "frames_analyzed": 12
+  },
+  "raw_vision_steps": [
+    {
+      "step_no": 1,
+      "timestamp": "00:17",
+      "screen_name": "Oracle Cloud Sign In",
+      "navigation_path": "",
+      "action": "View sign in options",
+      "ui_element": "Need help signing in? link, Cloud account details checkbox",
+      "test_data_entered": null,
+      "observed_state": "Sign in dialog displayed with help link and cloud account details option",
+      "is_meaningful": true
+    },
+    {
+      "step_no": 2,
+      "timestamp": "00:32",
+      "screen_name": "Oracle Fusion Home Page",
+      "navigation_path": "",
+      "action": "Complete login successfully",
+      "ui_element": "Home icon, Navigation menu",
+      "test_data_entered": null,
+      "observed_state": "Home page displayed with welcome message 'Welcome, Isabelle Ross' and notification about new home page feature",
+      "is_meaningful": true
+    },
+    {
+      "step_no": 3,
+      "timestamp": "00:40",
+      "screen_name": "Oracle Fusion Cloud Home - Welcome Dialog",
+      "navigation_path": "",
+      "action": "View Oracle Cloud Success Navigator Starter Configuration welcome dialog",
+      "ui_element": "Welcome Dialog",
+      "test_data_entered": null,
+      "observed_state": "Welcome modal displayed explaining Oracle Guided Learning (OGL) and Starter Configuration environment for user Isabelle Ross",
+      "is_meaningful": true
+    },
+    {
+      "step_no": 4,
+      "timestamp": "00:45",
+      "screen_name": "Oracle Fusion Cloud Home",
+      "navigation_path": "",
+      "action": "Click 'Done' button to dismiss welcome dialog",
+      "ui_element": "Done button",
+      "test_data_entered": null,
+      "observed_state": "Home page displayed with Me tab active showing Quick Actions (Personal Details, Identification Info, Contact Info, Family and Emergency Contacts, My Organization Chart) and Apps (Directory, Connections, Journeys, Pay, Time and Absences, Career and Performance)",
+      "is_meaningful": true
+    },
+    {
+      "step_no": 5,
+      "timestamp": "01:00",
+      "screen_name": "Time and Absences",
+      "navigation_path": "Navigator > Me > Time and Absences",
+      "action": "View Time and Absences landing page for employee",
+      "ui_element": "Time and Absences dashboard",
+      "test_data_entered": null,
+      "observed_state": "Landing page displayed showing employee Isabelle Ross with options: Current Time Card, Add Time Card, Existing Time Cards, Time Change Requests",
+      "is_meaningful": true
+    },
+    {
+      "step_no": 6,
+      "timestamp": "01:15",
+      "screen_name": "New Absence",
+      "navigation_path": "Navigator > Me > Time and Absences > New Absence",
+      "action": "Navigate to create new absence request",
+      "ui_element": "New Absence page",
+      "test_data_entered": null,
+      "observed_state": "New Absence page loading for Isabelle Ross with Save and Submit buttons visible, content area showing loading spinner",
+      "is_meaningful": true
+    }
+  ]
+}

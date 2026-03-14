@@ -288,6 +288,8 @@ async function tgProcessNextFile(apiKey) {
   formData.append('provider', provider);
   formData.append('model', document.getElementById('tg-model').value.trim());
   formData.append('doc_type', document.getElementById('tg-doc-type').value);
+  const tgWebhook = (document.getElementById('tg-webhook') || {}).value || '';
+  if (tgWebhook.trim()) formData.append('notify_webhook', tgWebhook.trim());
 
   document.getElementById('tg-generate-btn').disabled = true;
   document.getElementById('tg-generate-btn-text').textContent =
@@ -577,6 +579,8 @@ async function iaStartAnalysis() {
     // For multiple files: append them all; backend will concatenate parsed text
     iaSelectedFiles.forEach(f => formData.append('file', f));
   }
+  const iaWebhook = (document.getElementById('ia-webhook') || {}).value || '';
+  if (iaWebhook.trim()) formData.append('notify_webhook', iaWebhook.trim());
 
   document.getElementById('ia-analyze-btn').disabled = true;
   document.getElementById('ia-analyze-btn-text').textContent = 'Submitting...';
@@ -1354,3 +1358,269 @@ async function kbUpload() {
     if (btn) btn.disabled = false;
   }
 }
+
+// ═══════════════════════════════════════════════════════════════════
+// ── OCI Config Wizard ─────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════
+
+function ociGoStep(prefix, step) {
+  [1,2,3].forEach(n => {
+    const panel = document.getElementById(`${prefix}-oci-panel-${n}`);
+    const tab   = document.getElementById(`${prefix}-oci-tab-${n}`);
+    if (panel) panel.classList.toggle('active', n === step);
+    if (tab)   tab.classList.toggle('active',   n === step);
+  });
+  if (step === 3) ociUpdatePreview(prefix);
+}
+
+function ociKeyMode(prefix, mode) {
+  document.querySelectorAll(`#${prefix}-oci-panel-2 .oci-key-mode-btn`).forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  const pasteArea = document.getElementById(`${prefix}-oci-key-paste`);
+  const fileArea  = document.getElementById(`${prefix}-oci-key-file-area`);
+  if (pasteArea)  pasteArea.classList.toggle('hidden', mode !== 'paste');
+  if (fileArea)   fileArea.classList.toggle('hidden',  mode !== 'file');
+}
+
+function ociUpdatePreview(prefix) {
+  const get = id => (document.getElementById(id) || {}).value || '';
+  const cfg = {
+    user:        get(`${prefix}-oci-user`),
+    tenancy:     get(`${prefix}-oci-tenancy`),
+    region:      get(`${prefix}-oci-region`),
+    fingerprint: get(`${prefix}-oci-fingerprint`),
+    key_content: get(`${prefix}-oci-key-paste`) || '(uploaded key)',
+    compartment_id: get(`${prefix}-oci-compartment`),
+    service_endpoint: get(`${prefix}-oci-endpoint`),
+    model_id: get(`${prefix}-oci-model-id`),
+  };
+  const pre = document.getElementById(`${prefix}-oci-preview`);
+  if (pre) pre.textContent = JSON.stringify(cfg, null, 2);
+}
+
+function ociAssemble(prefix) {
+  ociUpdatePreview(prefix);
+  const get = id => (document.getElementById(id) || {}).value || '';
+  const cfg = {
+    user:        get(`${prefix}-oci-user`),
+    tenancy:     get(`${prefix}-oci-tenancy`),
+    region:      get(`${prefix}-oci-region`),
+    fingerprint: get(`${prefix}-oci-fingerprint`),
+    key_content: get(`${prefix}-oci-key-paste`) || '',
+    compartment_id: get(`${prefix}-oci-compartment`),
+    service_endpoint: get(`${prefix}-oci-endpoint`),
+    model_id: get(`${prefix}-oci-model-id`),
+  };
+  const ta = document.getElementById(`${prefix}-oci-config`);
+  if (ta) {
+    ta.value = JSON.stringify(cfg);
+    if (prefix === 'tg') tgUpdateButton();
+    else if (prefix === 'ia') iaUpdateButton();
+    else if (prefix === 'vc') vcUpdateButton();
+  }
+}
+
+async function ociTestConnection(prefix) {
+  ociAssemble(prefix);
+  const ta = document.getElementById(`${prefix}-oci-config`);
+  if (!ta || !ta.value.trim()) { alert('Please fill in all required OCI fields first.'); return; }
+  const btn = document.getElementById(`${prefix}-oci-test-btn`);
+  if (btn) { btn.disabled = true; btn.textContent = 'Testing...'; }
+  try {
+    const res = await fetch('/test-oci-connection', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: ta.value,
+    });
+    const data = await res.json();
+    alert(res.ok ? '✅ ' + (data.message || 'Connection successful!') : '❌ ' + (data.detail || 'Connection failed.'));
+  } catch (e) {
+    alert('❌ Connection test failed: ' + e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '⚡ Test Connection'; }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ── Jira Export Modal ─────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════
+
+let _jiraTargetPrefix = 'tg';
+
+function jiraOpenModal(prefix) {
+  _jiraTargetPrefix = prefix;
+  const modal = document.getElementById('jira-modal');
+  if (modal) modal.classList.remove('hidden');
+  const statusEl = document.getElementById('jira-status');
+  if (statusEl) { statusEl.className = 'jira-status hidden'; statusEl.textContent = ''; }
+  const btn = document.getElementById('jira-submit-btn');
+  if (btn) { btn.disabled = false; btn.textContent = '🚀 Export Issues'; }
+}
+
+function jiraCloseModal() {
+  const modal = document.getElementById('jira-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function jiraSubmit() {
+  const jiraUrl   = document.getElementById('jira-url').value.trim();
+  const username  = document.getElementById('jira-username').value.trim();
+  const apiToken  = document.getElementById('jira-token').value.trim();
+  const projectKey = document.getElementById('jira-project').value.trim().toUpperCase();
+  const issueType = document.getElementById('jira-issue-type').value;
+
+  if (!jiraUrl || !username || !apiToken || !projectKey) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+
+  const statusEl = document.getElementById('jira-status');
+  const btn = document.getElementById('jira-submit-btn');
+  statusEl.className = 'jira-status loading';
+  statusEl.textContent = 'Exporting test cases to Jira…';
+  statusEl.classList.remove('hidden');
+  btn.disabled = true;
+
+  // Determine job_id based on which page triggered this
+  const jobId = _jiraTargetPrefix === 'tg' ? tgJobId : iaJobId;
+  if (!jobId) {
+    statusEl.className = 'jira-status error';
+    statusEl.textContent = 'No completed job found. Please run a generation first.';
+    btn.disabled = false;
+    return;
+  }
+
+  try {
+    const res = await fetch('/export/jira', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ job_id: jobId, jira_url: jiraUrl, username, api_token: apiToken, project_key: projectKey, issue_type: issueType }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Export failed');
+    statusEl.className = 'jira-status success';
+    statusEl.textContent = `✅ Exported ${data.created} issue(s) to Jira. ${data.failed ? data.failed + ' failed.' : ''}`;
+    btn.textContent = '✅ Done';
+  } catch (e) {
+    statusEl.className = 'jira-status error';
+    statusEl.textContent = '❌ Error: ' + e.message;
+    btn.disabled = false;
+    btn.textContent = '🚀 Export Issues';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ── Batch ZIP Upload ──────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════
+
+let _batchJobId = null;
+let _batchPollTimer = null;
+
+function batchHandleFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const zone = document.getElementById('tg-batch-dropzone');
+  if (zone) zone.querySelector('.drop-text').textContent = file.name;
+  const btn = document.getElementById('tg-batch-start-btn');
+  if (btn) btn.disabled = false;
+}
+
+async function batchStartUpload() {
+  const input = document.getElementById('tg-batch-input');
+  if (!input || !input.files[0]) return;
+  const apiKey = _getApiKey('tg');
+  if (!apiKey) { alert('Please enter your API key.'); return; }
+
+  const provider = document.getElementById('tg-provider').value;
+  const webhook  = (document.getElementById('tg-webhook') || {}).value || '';
+
+  const formData = new FormData();
+  formData.append('file', input.files[0]);
+  formData.append('api_key', apiKey);
+  formData.append('provider', provider);
+  formData.append('model', document.getElementById('tg-model').value.trim());
+  formData.append('doc_type', document.getElementById('tg-doc-type').value);
+  if (webhook.trim()) formData.append('notify_webhook', webhook.trim());
+
+  const btn = document.getElementById('tg-batch-start-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Uploading…'; }
+
+  const progressEl = document.getElementById('tg-batch-progress');
+  if (progressEl) progressEl.classList.remove('hidden');
+
+  try {
+    const res = await fetch('/batch/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Batch upload failed');
+    _batchJobId = data.batch_id;
+    batchRenderProgress({ status: 'running', completed: 0, total: data.total_files || '?', failed: 0, results: [] });
+    _batchPollTimer = setInterval(batchPoll, 3000);
+  } catch (e) {
+    if (progressEl) progressEl.innerHTML = `<div class="error-msg">❌ ${escapeHtml(e.message)}</div>`;
+    if (btn) { btn.disabled = false; btn.textContent = 'Start Batch'; }
+  }
+}
+
+async function batchPoll() {
+  if (!_batchJobId) return;
+  try {
+    const res = await fetch(`/batch/status/${_batchJobId}`);
+    const data = await res.json();
+    batchRenderProgress(data);
+    if (data.status === 'done' || data.status === 'error') {
+      clearInterval(_batchPollTimer);
+      _batchPollTimer = null;
+      batchShowResults(data);
+    }
+  } catch (e) {
+    // ignore transient poll errors
+  }
+}
+
+function batchRenderProgress(data) {
+  const progressEl = document.getElementById('tg-batch-progress');
+  if (!progressEl) return;
+  const pct = data.total > 0 ? Math.round((data.completed / data.total) * 100) : 0;
+  progressEl.innerHTML = `
+    <div style="margin-bottom:8px;font-size:13px;color:#374151">
+      Processing batch: <strong>${data.completed}</strong> / <strong>${data.total}</strong> files
+      ${data.failed ? `&nbsp;·&nbsp;<span style="color:#dc2626">${data.failed} failed</span>` : ''}
+    </div>
+    <div style="background:#e5e7eb;border-radius:6px;height:8px;overflow:hidden">
+      <div style="background:#c50034;height:100%;width:${pct}%;transition:width 0.4s"></div>
+    </div>
+  `;
+}
+
+function batchShowResults(data) {
+  const resultsEl = document.getElementById('tg-batch-results');
+  if (resultsEl) resultsEl.classList.remove('hidden');
+  const progressEl = document.getElementById('tg-batch-progress');
+  if (progressEl) progressEl.innerHTML += `<div style="margin-top:8px;font-size:13px;color:#065f46;font-weight:500">✅ Batch complete — ${data.completed} files processed</div>`;
+  // Store batch_id for download
+  window._lastBatchId = _batchJobId;
+}
+
+async function batchDownload() {
+  if (!window._lastBatchId) return;
+  window.location.href = `/batch/download/${window._lastBatchId}`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ── Notify Webhook — localStorage persistence ─────────────────────
+// ═══════════════════════════════════════════════════════════════════
+
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('notify_webhook');
+  if (saved) {
+    const tgEl = document.getElementById('tg-webhook');
+    const iaEl = document.getElementById('ia-webhook');
+    if (tgEl) tgEl.value = saved;
+    if (iaEl) iaEl.value = saved;
+  }
+  ['tg-webhook', 'ia-webhook'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => localStorage.setItem('notify_webhook', el.value));
+  });
+});

@@ -76,7 +76,7 @@
   </a>
 
   <div class="sidebar-footer">
-    <div class="sidebar-version">v2.0 &middot; Oracle AI Portal</div>
+    <div class="sidebar-version">v1.1 &middot; Oracle AI Portal</div>
     <div class="sidebar-copy">&copy; 2026 InfoBeans Technologies</div>
   </div>
 </nav>
@@ -115,12 +115,12 @@
 
         <div class="tg-config-group tg-group-key" id="tg-key-panel">
           <label class="field-label">API Key <span class="required">*</span></label>
+          <div class="field-hint" id="tg-provider-hint" style="margin-bottom:4px">Get your key at console.anthropic.com</div>
           <div class="key-row">
             <input type="password" id="tg-api-key" class="field-input" placeholder="Enter API Key"
               autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" oninput="tgUpdateButton()" />
             <button class="key-toggle" onclick="tgToggleKey()" id="tg-toggle-key-btn" title="Show/Hide">&#128065;</button>
           </div>
-          <div class="field-hint" id="tg-provider-hint">Get your key at console.anthropic.com</div>
         </div>
 
         <div class="tg-config-group tg-group-model">
@@ -140,8 +140,65 @@
 
       </div>
       <div id="tg-oci-panel" class="oci-config-panel hidden" style="margin-top:14px">
-        <label class="field-label">OCI Config JSON <span class="required">*</span></label>
-        <textarea id="tg-oci-config" class="oci-textarea" rows="4" oninput="tgUpdateButton()" placeholder='{"user":"ocid1.user...","fingerprint":"xx:xx...","tenancy":"ocid1.tenancy...","region":"us-chicago-1","key_content":"-----BEGIN RSA PRIVATE KEY-----\n..."}'></textarea>
+        <div class="oci-wizard">
+          <div class="oci-steps">
+            <span class="oci-step-tab active" id="tg-oci-tab-1" onclick="ociGoStep('tg',1)">1. Identity</span>
+            <span class="oci-step-arrow">›</span>
+            <span class="oci-step-tab" id="tg-oci-tab-2" onclick="ociGoStep('tg',2)">2. API Key</span>
+            <span class="oci-step-arrow">›</span>
+            <span class="oci-step-tab" id="tg-oci-tab-3" onclick="ociGoStep('tg',3)">3. Compartment</span>
+          </div>
+          <!-- Step 1 -->
+          <div id="tg-oci-step-1" class="oci-step-panel">
+            <div class="oci-field-grid">
+              <div><label class="field-label">User OCID <span class="required">*</span></label>
+                <input type="text" id="tg-oci-user" class="field-input" placeholder="ocid1.user.oc1..aaaa..." oninput="ociAssemble('tg')" /></div>
+              <div><label class="field-label">Tenancy OCID <span class="required">*</span></label>
+                <input type="text" id="tg-oci-tenancy" class="field-input" placeholder="ocid1.tenancy.oc1..aaaa..." oninput="ociAssemble('tg')" /></div>
+              <div><label class="field-label">Fingerprint <span class="required">*</span></label>
+                <input type="text" id="tg-oci-fingerprint" class="field-input" placeholder="aa:bb:cc:dd:..." oninput="ociAssemble('tg')" /></div>
+              <div><label class="field-label">Region <span class="required">*</span></label>
+                <input type="text" id="tg-oci-region" class="field-input" placeholder="us-chicago-1" oninput="ociAssemble('tg')" /></div>
+            </div>
+            <button class="btn-outline" style="margin-top:8px" onclick="ociGoStep('tg',2)">Next: API Key ›</button>
+          </div>
+          <!-- Step 2 -->
+          <div id="tg-oci-step-2" class="oci-step-panel hidden">
+            <div class="oci-key-mode-row">
+              <button class="toggle-btn active" id="tg-oci-paste-btn" onclick="ociKeyMode('tg','paste')">Paste PEM Key</button>
+              <button class="toggle-btn" id="tg-oci-path-btn" onclick="ociKeyMode('tg','path')">Key File Path</button>
+            </div>
+            <div id="tg-oci-paste-panel" style="margin-top:8px">
+              <label class="field-label">RSA Private Key (PEM) <span class="required">*</span></label>
+              <textarea id="tg-oci-key-content" class="oci-textarea" rows="4"
+                placeholder="-----BEGIN RSA PRIVATE KEY-----&#10;MIIEo...&#10;-----END RSA PRIVATE KEY-----"
+                oninput="ociAssemble('tg')"></textarea>
+            </div>
+            <div id="tg-oci-path-panel" class="hidden" style="margin-top:8px">
+              <label class="field-label">Key File Path <span class="required">*</span></label>
+              <input type="text" id="tg-oci-key-file" class="field-input" placeholder="/home/user/.oci/oci_api_key.pem" oninput="ociAssemble('tg')" />
+            </div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn-ghost" onclick="ociGoStep('tg',1)">‹ Back</button>
+              <button class="btn-outline" onclick="ociGoStep('tg',3)">Next: Compartment ›</button>
+            </div>
+          </div>
+          <!-- Step 3 -->
+          <div id="tg-oci-step-3" class="oci-step-panel hidden">
+            <label class="field-label">Compartment ID <span class="optional-tag">optional</span></label>
+            <input type="text" id="tg-oci-compartment" class="field-input" placeholder="Defaults to tenancy OCID" oninput="ociAssemble('tg')" />
+            <div class="field-hint" style="margin-bottom:8px">Leave blank to use your tenancy as the compartment.</div>
+            <label class="field-label">Config Preview</label>
+            <pre id="tg-oci-preview" class="oci-preview"></pre>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+              <button class="btn-ghost" onclick="ociGoStep('tg',2)">‹ Back</button>
+              <button class="btn-outline" id="tg-oci-test-btn" onclick="ociTestConnection('tg')">Test Connection</button>
+              <span id="tg-oci-test-status" style="font-size:12px;color:#6b7280"></span>
+            </div>
+          </div>
+        </div>
+        <!-- Hidden textarea still used by _getApiKey -->
+        <textarea id="tg-oci-config" class="hidden" oninput="tgUpdateButton()"></textarea>
       </div>
     </div>
 
@@ -156,11 +213,49 @@
         <div class="drop-sub" id="tg-drop-sub">PDF &middot; DOCX &middot; XLSX &mdash; up to 50 MB &middot; or <span class="drop-link">browse files</span></div>
       </div>
       <div id="tg-file-info" class="file-info-bar hidden"></div>
+
+      <!-- Notification settings (collapsed by default) -->
+      <details class="notify-details" id="tg-notify-section">
+        <summary class="notify-summary">&#128276; Notification Settings <span class="optional-tag">optional</span></summary>
+        <div class="notify-body">
+          <label class="field-label">Slack Webhook URL</label>
+          <input type="url" id="tg-webhook" class="field-input" placeholder="https://hooks.slack.com/services/..." />
+          <div class="field-hint">Notified when job completes or fails. Leave blank to skip.</div>
+        </div>
+      </details>
+
       <div class="generate-row">
         <button id="tg-generate-btn" class="btn-primary" onclick="tgStartGeneration()" disabled>
           <span id="tg-generate-btn-text">Generate Test Cases</span>
         </button>
         <span class="generate-note" id="tg-generate-note">Upload a file and enter your API key to begin</span>
+      </div>
+    </div>
+
+    <!-- ── Batch Upload Card ── -->
+    <div class="card" id="tg-batch-card" style="margin-top:16px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div class="card-title" style="margin:0">Batch Processing</div>
+        <span class="optional-tag">ZIP upload — up to 20 documents</span>
+      </div>
+      <p class="field-hint" style="margin-bottom:12px">Upload a ZIP file containing multiple FDD/TDD documents to process them all at once. Each file is analyzed independently.</p>
+      <div class="drop-zone" id="tg-batch-drop-zone" onclick="document.getElementById('tg-batch-input').click()">
+        <input type="file" id="tg-batch-input" accept=".zip" style="display:none" onchange="batchHandleFile(event)" />
+        <div class="drop-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="drop-text" id="tg-batch-drop-text">Drop ZIP file here or browse</div>
+        <div class="drop-sub">ZIP containing PDF, DOCX, XLSX files</div>
+      </div>
+      <div id="tg-batch-progress" class="hidden" style="margin-top:14px"></div>
+      <div class="generate-row" style="margin-top:12px">
+        <button id="tg-batch-btn" class="btn-outline" onclick="batchStartUpload()" disabled>&#128196; Upload &amp; Process Batch</button>
+        <span class="generate-note" id="tg-batch-note">Select a ZIP file to begin</span>
+      </div>
+      <div class="card hidden" id="tg-batch-results" style="margin-top:12px;background:#f0fdf4;border:1px solid #bbf7d0">
+        <div class="card-title">Batch Complete</div>
+        <div id="tg-batch-summary" style="font-size:13px;color:#374151;margin-bottom:10px"></div>
+        <button class="btn-primary" onclick="batchDownload()">&#128229; Download All (ZIP)</button>
       </div>
     </div>
 
@@ -220,7 +315,9 @@
       </div>
       <div class="download-row">
         <button class="btn-primary" onclick="downloadFile('tg', 'excel')">&#128229; Download Excel</button>
-        <button class="btn-outline" onclick="downloadFile('tg', 'json')">{ } Download JSON</button>
+        <button class="btn-outline" onclick="downloadFile('tg', 'word')">&#128196; Download Word</button>
+        <button class="btn-outline" onclick="downloadFile('tg', 'json')">{ } JSON</button>
+        <button class="btn-outline" onclick="jiraOpenModal('tg')">&#128196; Export to Jira</button>
         <button class="btn-ghost" onclick="tgResetToIdle()">&#8617; New Generation</button>
       </div>
     </div>
@@ -354,9 +451,61 @@
             <div class="field-hint" id="ia-provider-hint">Get your key at console.anthropic.com</div>
           </div>
           <div id="ia-oci-panel" class="oci-config-panel hidden">
-            <label class="field-label">OCI Config JSON <span class="required">*</span></label>
-            <textarea id="ia-oci-config" class="oci-textarea" rows="6" oninput="iaUpdateButton()" placeholder='{"user":"ocid1.user..."}'></textarea>
-            <div class="field-hint">Paste your OCI config as JSON.</div>
+            <div class="oci-wizard">
+              <div class="oci-steps">
+                <span class="oci-step-tab active" id="ia-oci-tab-1" onclick="ociGoStep('ia',1)">1. Identity</span>
+                <span class="oci-step-arrow">›</span>
+                <span class="oci-step-tab" id="ia-oci-tab-2" onclick="ociGoStep('ia',2)">2. API Key</span>
+                <span class="oci-step-arrow">›</span>
+                <span class="oci-step-tab" id="ia-oci-tab-3" onclick="ociGoStep('ia',3)">3. Compartment</span>
+              </div>
+              <div id="ia-oci-step-1" class="oci-step-panel">
+                <div class="oci-field-grid">
+                  <div><label class="field-label">User OCID <span class="required">*</span></label>
+                    <input type="text" id="ia-oci-user" class="field-input" placeholder="ocid1.user.oc1..aaaa..." oninput="ociAssemble('ia')" /></div>
+                  <div><label class="field-label">Tenancy OCID <span class="required">*</span></label>
+                    <input type="text" id="ia-oci-tenancy" class="field-input" placeholder="ocid1.tenancy.oc1..aaaa..." oninput="ociAssemble('ia')" /></div>
+                  <div><label class="field-label">Fingerprint <span class="required">*</span></label>
+                    <input type="text" id="ia-oci-fingerprint" class="field-input" placeholder="aa:bb:cc:dd:..." oninput="ociAssemble('ia')" /></div>
+                  <div><label class="field-label">Region <span class="required">*</span></label>
+                    <input type="text" id="ia-oci-region" class="field-input" placeholder="us-chicago-1" oninput="ociAssemble('ia')" /></div>
+                </div>
+                <button class="btn-outline" style="margin-top:8px" onclick="ociGoStep('ia',2)">Next: API Key ›</button>
+              </div>
+              <div id="ia-oci-step-2" class="oci-step-panel hidden">
+                <div class="oci-key-mode-row">
+                  <button class="toggle-btn active" id="ia-oci-paste-btn" onclick="ociKeyMode('ia','paste')">Paste PEM Key</button>
+                  <button class="toggle-btn" id="ia-oci-path-btn" onclick="ociKeyMode('ia','path')">Key File Path</button>
+                </div>
+                <div id="ia-oci-paste-panel" style="margin-top:8px">
+                  <label class="field-label">RSA Private Key (PEM) <span class="required">*</span></label>
+                  <textarea id="ia-oci-key-content" class="oci-textarea" rows="4"
+                    placeholder="-----BEGIN RSA PRIVATE KEY-----&#10;MIIEo...&#10;-----END RSA PRIVATE KEY-----"
+                    oninput="ociAssemble('ia')"></textarea>
+                </div>
+                <div id="ia-oci-path-panel" class="hidden" style="margin-top:8px">
+                  <label class="field-label">Key File Path <span class="required">*</span></label>
+                  <input type="text" id="ia-oci-key-file" class="field-input" placeholder="/home/user/.oci/oci_api_key.pem" oninput="ociAssemble('ia')" />
+                </div>
+                <div style="display:flex;gap:8px;margin-top:8px">
+                  <button class="btn-ghost" onclick="ociGoStep('ia',1)">‹ Back</button>
+                  <button class="btn-outline" onclick="ociGoStep('ia',3)">Next: Compartment ›</button>
+                </div>
+              </div>
+              <div id="ia-oci-step-3" class="oci-step-panel hidden">
+                <label class="field-label">Compartment ID <span class="optional-tag">optional</span></label>
+                <input type="text" id="ia-oci-compartment" class="field-input" placeholder="Defaults to tenancy OCID" oninput="ociAssemble('ia')" />
+                <div class="field-hint" style="margin-bottom:8px">Leave blank to use your tenancy.</div>
+                <label class="field-label">Config Preview</label>
+                <pre id="ia-oci-preview" class="oci-preview"></pre>
+                <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+                  <button class="btn-ghost" onclick="ociGoStep('ia',2)">‹ Back</button>
+                  <button class="btn-outline" id="ia-oci-test-btn" onclick="ociTestConnection('ia')">Test Connection</button>
+                  <span id="ia-oci-test-status" style="font-size:12px;color:#6b7280"></span>
+                </div>
+              </div>
+            </div>
+            <textarea id="ia-oci-config" class="hidden" oninput="iaUpdateButton()"></textarea>
           </div>
         </div>
 
@@ -419,6 +568,16 @@
               <div id="ia-file-info" class="file-info-bar hidden"></div>
             </div>
 
+            <!-- Notification settings -->
+            <details class="notify-details">
+              <summary class="notify-summary">&#128276; Notification Settings <span class="optional-tag">optional</span></summary>
+              <div class="notify-body">
+                <label class="field-label">Slack Webhook URL</label>
+                <input type="url" id="ia-webhook" class="field-input" placeholder="https://hooks.slack.com/services/..." />
+                <div class="field-hint">Notified when analysis completes. Leave blank to skip.</div>
+              </div>
+            </details>
+
             <div class="generate-row mt-3">
               <button id="ia-analyze-btn" class="btn-primary btn-impact" onclick="iaStartAnalysis()" disabled>
                 <span id="ia-analyze-btn-text">Analyze Impact</span>
@@ -472,8 +631,9 @@
 
           <div class="download-row">
             <button class="btn-primary btn-impact" onclick="downloadFile('ia', 'excel')">&#128229; Excel Report</button>
-            <button class="btn-outline" onclick="iaPrintPDF()">&#128438; Save as PDF</button>
+            <button class="btn-outline" onclick="downloadFile('ia', 'word')">&#128196; Word Report</button>
             <button class="btn-outline" onclick="downloadFile('ia', 'json')">{ } JSON</button>
+            <button class="btn-outline" onclick="jiraOpenModal('ia')">&#128196; Export to Jira</button>
             <button class="btn-ghost" onclick="iaResetToIdle()">&#8617; New Analysis</button>
           </div>
 
@@ -526,41 +686,69 @@
         <button class="btn-outline" onclick="kbLoad()">&#8635; Refresh</button>
       </div>
 
-      <div id="kb-stats-row" style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px"></div>
+      <!-- Stats row -->
+      <div id="kb-stats-row" class="kb-stats-row"></div>
 
-      <div style="display:flex;gap:16px;margin-bottom:20px;flex-wrap:wrap;align-items:center">
-        <select id="kb-filter-type" class="field-input" style="width:180px" onchange="kbApplyFilters()">
-          <option value="">All Types</option>
-          <option value="test_generation">Test Generation</option>
-          <option value="impact_analysis">Impact Analysis</option>
-        </select>
-        <select id="kb-filter-module" class="field-input" style="width:180px" onchange="kbApplyFilters()">
-          <option value="">All Modules</option>
-          <option>Procurement</option><option>Finance</option>
-          <option>HCM</option><option>SCM</option>
-          <option>Projects</option><option>Manufacturing</option>
-          <option>Other</option>
-        </select>
-        <span id="kb-filter-count" style="color:#6b7280;font-size:13px;margin-left:8px"></span>
-        <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
-          <select id="kb-upload-type" class="field-input" style="width:160px">
-            <option value="test_generation">Test Generation</option>
-            <option value="impact_analysis">Impact Analysis</option>
-          </select>
-          <label class="btn-outline" style="cursor:pointer;margin:0">
-            <input type="file" id="kb-file-input" accept=".json,.xlsx,.xls" style="display:none" onchange="kbOnFile(event)" />
-            &#8593; Upload to KB
-          </label>
-          <button id="kb-upload-btn" class="btn-primary" onclick="kbUpload()" disabled style="margin:0">Add to KB</button>
+      <!-- Two-column layout: filters+entries | upload panel -->
+      <div class="kb-layout">
+
+        <!-- Left: filters + entries -->
+        <div class="kb-main">
+          <div class="kb-filter-bar">
+            <div class="kb-filter-group">
+              <label class="field-label">Type</label>
+              <select id="kb-filter-type" class="field-input" onchange="kbApplyFilters()">
+                <option value="">All Types</option>
+                <option value="test_generation">Test Generation</option>
+                <option value="impact_analysis">Impact Analysis</option>
+              </select>
+            </div>
+            <div class="kb-filter-group">
+              <label class="field-label">Module</label>
+              <select id="kb-filter-module" class="field-input" onchange="kbApplyFilters()">
+                <option value="">All Modules</option>
+                <option>Procurement</option><option>Finance</option>
+                <option>HCM</option><option>SCM</option>
+                <option>Projects</option><option>Manufacturing</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <span id="kb-filter-count" class="kb-filter-count"></span>
+          </div>
+
+          <div id="kb-entries-grid" class="kb-entries-grid"></div>
+          <div id="kb-empty" class="result-empty hidden">
+            <div style="font-size:48px;margin-bottom:16px">&#128218;</div>
+            <div style="font-weight:600;font-size:18px;margin-bottom:8px">No KB entries yet</div>
+            <div style="color:#6b7280;font-size:14px">Complete a test generation or impact analysis to auto-populate the knowledge base</div>
+          </div>
         </div>
-      </div>
-      <div id="kb-upload-status" style="margin-bottom:12px;font-size:12px;display:none"></div>
 
-      <div id="kb-entries-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px"></div>
-      <div id="kb-empty" class="result-empty hidden">
-        <div style="font-size:48px;margin-bottom:16px">&#128218;</div>
-        <div style="font-weight:600;font-size:18px;margin-bottom:8px">No KB entries yet</div>
-        <div style="color:#6b7280;font-size:14px">Complete a test generation or impact analysis to auto-populate the knowledge base</div>
+        <!-- Right: upload panel -->
+        <div class="kb-sidebar">
+          <div class="card kb-upload-card">
+            <div class="kb-upload-title">&#128228; Import to KB</div>
+            <p class="kb-upload-desc">Upload a previously exported JSON file to seed the knowledge base with your own examples.</p>
+            <div class="field-group">
+              <label class="field-label">Entry Type</label>
+              <select id="kb-upload-type" class="field-input">
+                <option value="test_generation">Test Generation</option>
+                <option value="impact_analysis">Impact Analysis</option>
+              </select>
+            </div>
+            <div class="field-group" style="margin-top:12px">
+              <label class="field-label">File <span class="field-hint" style="display:inline">.json only</span></label>
+              <label class="kb-upload-zone" id="kb-drop-zone">
+                <input type="file" id="kb-file-input" accept=".json" style="display:none" onchange="kbOnFile(event)" />
+                <div class="kb-upload-icon">&#128196;</div>
+                <div class="drop-text">Click to select JSON file</div>
+              </label>
+            </div>
+            <div id="kb-upload-status" style="margin:8px 0;font-size:12px;display:none"></div>
+            <button id="kb-upload-btn" class="btn-primary" onclick="kbUpload()" disabled style="width:100%;margin-top:4px">Add to KB</button>
+          </div>
+        </div>
+
       </div>
     </div>
 
@@ -724,5 +912,51 @@
 </main>
 
 <script src="portal.js"></script>
+
+<!-- ─── Jira Export Modal ─────────────────────────────────────────── -->
+<div id="jira-modal" class="modal-overlay hidden" onclick="if(event.target===this)jiraCloseModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">&#128196; Export to Jira</div>
+      <button class="modal-close" onclick="jiraCloseModal()">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="field-group">
+        <label class="field-label">Jira Base URL <span class="required">*</span></label>
+        <input type="url" id="jira-url" class="field-input" placeholder="https://yourorg.atlassian.net" />
+      </div>
+      <div class="modal-row">
+        <div class="field-group">
+          <label class="field-label">Username / Email <span class="required">*</span></label>
+          <input type="text" id="jira-username" class="field-input" placeholder="you@company.com" autocomplete="off" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">API Token <span class="required">*</span></label>
+          <input type="password" id="jira-token" class="field-input" placeholder="Atlassian API token" autocomplete="new-password" />
+        </div>
+      </div>
+      <div class="modal-row">
+        <div class="field-group">
+          <label class="field-label">Project Key <span class="required">*</span></label>
+          <input type="text" id="jira-project" class="field-input" placeholder="e.g. QA" style="text-transform:uppercase" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Issue Type</label>
+          <select id="jira-issue-type" class="field-input">
+            <option value="Task">Task</option>
+            <option value="Story">Story</option>
+            <option value="Bug">Bug</option>
+            <option value="Test">Test</option>
+          </select>
+        </div>
+      </div>
+      <div id="jira-status" class="jira-status hidden"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="jiraCloseModal()">Cancel</button>
+      <button class="btn-primary" id="jira-submit-btn" onclick="jiraSubmit()">&#128640; Export Issues</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>

@@ -6,12 +6,15 @@ Run with: python3 app.py  (or: uvicorn app:app --reload --port 8000)
 """
 
 import asyncio
+import io
 import logging
 import os
 import time
 import uuid
+import zipfile as _zipfile
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
+from datetime import datetime
 from enum import Enum
 from pathlib import Path
 from typing import Optional
@@ -19,11 +22,12 @@ from typing import Optional
 from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
 
 from core.document_parser import parse_document
-from core.output_builder import build_excel, build_json
+from core.output_builder import build_excel, build_json, build_word
 from core.impact_analyzer import analyze_release_impact
-from core.impact_output_builder import build_impact_excel, build_impact_json
+from core.impact_output_builder import build_impact_excel, build_impact_json, build_impact_word
 from core.test_generator import (
     create_ai_client,
     extract_requirements,
@@ -84,11 +88,34 @@ class Job:
     completed_at: Optional[float] = None
     output_excel_path: Optional[str] = None
     output_json_path: Optional[str] = None
+    output_word_path: Optional[str] = None
     stats: dict = field(default_factory=dict)
     params: dict = field(default_factory=dict)
 
 
 JOB_STORE: dict[str, Job] = {}
+
+
+@dataclass
+class SubJobResult:
+    filename: str
+    job_id: str
+    status: str = "queued"
+    error: Optional[str] = None
+
+
+@dataclass
+class BatchJob:
+    batch_id: str
+    sub_jobs: list = field(default_factory=list)
+    status: str = "processing"
+    created_at: float = field(default_factory=time.time)
+    completed_at: Optional[float] = None
+    output_zip_path: Optional[str] = None
+    params: dict = field(default_factory=dict)
+
+
+BATCH_JOB_STORE: dict[str, BatchJob] = {}
 
 
 def _update_job(job: Job, status: JobStatus, progress: int, message: str):
@@ -104,6 +131,35 @@ def _safe_params(params: dict) -> dict:
     if "api_key" in p:
         p["api_key"] = "***"
     return p
+
+
+async def _send_notifications(job: "Job", params: dict):
+    """Send Slack webhook notification on job completion or failure."""
+    webhook_url = params.get("notify_webhook")
+    if not webhook_url:
+        return
+    is_complete = job.status == JobStatus.COMPLETE
+    stats = job.stats
+    if job.job_type == JobType.TEST_GENERATION:
+        detail = f"{stats.get('test_cases_count', 0)} test cases generated"
+    elif job.job_type == JobType.IMPACT_ANALYSIS:
+        detail = f"{stats.get('total_impacted_modules', 0)} modules impacted, risk: {stats.get('overall_risk', '?')}"
+    else:
+        detail = job.message
+    status_emoji = "✅" if is_complete else "❌"
+    text = (
+        f"{status_emoji} Oracle AI Portal — Job {'Complete' if is_complete else 'Failed'}\n"
+        f"Type: {job.job_type} | ID: {job.job_id[:8]}\n"
+        f"{detail}\n"
+        f"Time: {job.stats.get('elapsed_seconds', 0):.1f}s"
+    )
+    try:
+        import httpx as _httpx
+        async with _httpx.AsyncClient(timeout=10.0) as client:
+            await client.post(webhook_url, json={"text": text})
+        logger.info(f"[Job {job.job_id[:8]}] Slack notification sent.")
+    except Exception as e:
+        logger.warning(f"[Job {job.job_id[:8]}] Notification failed: {e}")
 
 
 # ─── Background: Test Generation Job ─────────────────────────────────────────
@@ -183,11 +239,12 @@ async def run_generation_job(job_id: str, file_path: str, params: dict):
             f"Generated {sc_count} scenarios, {tc_count} test cases. Building output files..."
         )
 
-        # ── Step 5: Build Excel + JSON concurrently ──
+        # ── Step 5: Build Excel + JSON + Word concurrently ──
         elapsed = time.time() - start_time
-        excel_path, json_path = await asyncio.gather(
+        excel_path, json_path, word_path = await asyncio.gather(
             asyncio.to_thread(build_excel, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
             asyncio.to_thread(build_json, requirements, test_data, params, str(OUTPUT_DIR), elapsed),
+            asyncio.to_thread(build_word, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
         )
 
         job.status = JobStatus.COMPLETE
@@ -196,6 +253,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict):
         job.completed_at = time.time()
         job.output_excel_path = excel_path
         job.output_json_path = json_path
+        job.output_word_path = word_path
         job.stats = {
             **test_data.get("generation_stats", {}),
             "elapsed_seconds": round(elapsed, 1),
@@ -209,6 +267,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict):
             await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
+        await _send_notifications(job, params)
         logger.info(
             f"[Job {job_id[:8]}] ✅ Complete in {elapsed:.1f}s — "
             f"{tc_count} test cases, {sc_count} scenarios"
@@ -219,6 +278,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict):
         job.error = str(e)
         job.progress = 0
         job.message = f"Failed: {str(e)}"
+        await _send_notifications(job, params)
         logger.exception(f"[Job {job_id[:8]}] ❌ Failed: {e}")
 
     finally:
@@ -266,11 +326,12 @@ async def run_impact_job(job_id: str, release_text: str, params: dict):
             f"Analysis complete: {stats.get('total_impacted_modules', 0)} modules impacted. Building reports..."
         )
 
-        # ── Step 3: Build Excel + JSON concurrently ──
+        # ── Step 3: Build Excel + JSON + Word concurrently ──
         elapsed = time.time() - start_time
-        excel_path, json_path = await asyncio.gather(
+        excel_path, json_path, word_path = await asyncio.gather(
             asyncio.to_thread(build_impact_excel, impact_data, params, job_id, str(OUTPUT_DIR)),
             asyncio.to_thread(build_impact_json, impact_data, params, str(OUTPUT_DIR), elapsed),
+            asyncio.to_thread(build_impact_word, impact_data, params, job_id, str(OUTPUT_DIR)),
         )
 
         job.status = JobStatus.COMPLETE
@@ -282,6 +343,7 @@ async def run_impact_job(job_id: str, release_text: str, params: dict):
         job.completed_at = time.time()
         job.output_excel_path = excel_path
         job.output_json_path = json_path
+        job.output_word_path = word_path
         job.stats = {
             **stats,
             "elapsed_seconds": round(elapsed, 1),
@@ -293,6 +355,7 @@ async def run_impact_job(job_id: str, release_text: str, params: dict):
             await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats)
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
+        await _send_notifications(job, params)
         logger.info(
             f"[Job {job_id[:8]}] ✅ Impact analysis complete in {elapsed:.1f}s — "
             f"{stats.get('total_impacted_modules', 0)} modules"
@@ -303,6 +366,7 @@ async def run_impact_job(job_id: str, release_text: str, params: dict):
         job.error = str(e)
         job.progress = 0
         job.message = f"Failed: {str(e)}"
+        await _send_notifications(job, params)
         logger.exception(f"[Job {job_id[:8]}] ❌ Impact job failed: {e}")
 
 
@@ -374,6 +438,56 @@ async def run_video_job(job_id: str, file_path: str, params: dict):
             pass
 
 
+async def run_batch_job(batch_id: str, file_entries: list, params: dict):
+    """Process each file in a ZIP batch sequentially. file_entries: list of (filename, bytes)."""
+    batch = BATCH_JOB_STORE[batch_id]
+
+    for filename, file_bytes in file_entries:
+        job_id = str(uuid.uuid4())
+        safe_name = f"{job_id}_{Path(filename).name}"
+        file_path = str(UPLOAD_DIR / safe_name)
+        with open(file_path, "wb") as fh:
+            fh.write(file_bytes)
+
+        file_params = {**params, "original_filename": filename}
+        sub_job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(file_params))
+        JOB_STORE[job_id] = sub_job
+
+        result = SubJobResult(filename=filename, job_id=job_id)
+        batch.sub_jobs.append(result)
+
+        try:
+            await run_generation_job(job_id, file_path, file_params)
+        except Exception as e:
+            logger.warning(f"Batch sub-job {job_id[:8]} ({filename}) failed: {e}")
+
+        result.status = str(sub_job.status)
+        result.error = sub_job.error
+
+    # Build ZIP of all Excel outputs
+    zip_buffer = io.BytesIO()
+    with _zipfile.ZipFile(zip_buffer, "w", _zipfile.ZIP_DEFLATED) as zzip:
+        for sub in batch.sub_jobs:
+            j = JOB_STORE.get(sub.job_id)
+            if j and j.output_excel_path and os.path.exists(j.output_excel_path):
+                zzip.write(j.output_excel_path, Path(j.output_excel_path).name)
+            if j and j.output_json_path and os.path.exists(j.output_json_path):
+                zzip.write(j.output_json_path, Path(j.output_json_path).name)
+
+    zip_buffer.seek(0)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    zip_path = str(OUTPUT_DIR / f"batch_{batch_id[:8]}_{timestamp}.zip")
+    with open(zip_path, "wb") as fh:
+        fh.write(zip_buffer.getvalue())
+
+    succeeded = sum(1 for s in batch.sub_jobs if s.status == "complete")
+    failed = len(batch.sub_jobs) - succeeded
+    batch.output_zip_path = zip_path
+    batch.completed_at = time.time()
+    batch.status = "complete" if failed == 0 else ("failed" if succeeded == 0 else "partial")
+    logger.info(f"Batch {batch_id[:8]} complete: {succeeded} succeeded, {failed} failed.")
+
+
 # ─── Periodic Cleanup ─────────────────────────────────────────────────────────
 
 async def cleanup_old_jobs():
@@ -388,7 +502,7 @@ async def cleanup_old_jobs():
         for jid in expired:
             job = JOB_STORE.pop(jid, None)
             if job:
-                for path in [job.output_excel_path, job.output_json_path]:
+                for path in [job.output_excel_path, job.output_json_path, job.output_word_path]:
                     if path:
                         try:
                             os.remove(path)
@@ -398,6 +512,21 @@ async def cleanup_old_jobs():
                             logger.warning(f"Failed to delete output file {path}: {e}")
         if expired:
             logger.info(f"Cleaned up {len(expired)} expired jobs.")
+
+        # Cleanup expired batch jobs
+        batch_expired = [
+            bid for bid, batch in list(BATCH_JOB_STORE.items())
+            if now - batch.created_at > JOB_EXPIRY_SECONDS
+        ]
+        for bid in batch_expired:
+            batch = BATCH_JOB_STORE.pop(bid, None)
+            if batch and batch.output_zip_path:
+                try:
+                    os.remove(batch.output_zip_path)
+                except FileNotFoundError:
+                    pass
+                except Exception as e:
+                    logger.warning(f"Failed to delete batch zip {batch.output_zip_path}: {e}")
 
         if len(JOB_STORE) > MAX_JOB_STORE_SIZE:
             oldest = sorted(JOB_STORE.items(), key=lambda x: x[1].created_at)
@@ -431,7 +560,7 @@ app = FastAPI(
 async def health():
     return {
         "status": "ok",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
     }
@@ -449,6 +578,7 @@ async def upload_document(
     provider: str = Form(default="anthropic"),
     api_key: str = Form(...),
     model: str = Form(default=""),
+    notify_webhook: str = Form(default=""),
 ):
     ext = Path(file.filename).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
@@ -488,6 +618,7 @@ async def upload_document(
         "api_key": api_key.strip(),
         "model": model.strip() or None,
         "original_filename": file.filename,
+        "notify_webhook": notify_webhook.strip() or None,
     }
 
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
@@ -518,6 +649,7 @@ async def analyze_impact(
     module: str = Form(default="All"),
     release_text: str = Form(default=""),
     file: Optional[list[UploadFile]] = File(default=None),
+    notify_webhook: str = Form(default=""),
 ):
     if not api_key or not api_key.strip():
         raise HTTPException(status_code=422, detail="API key is required.")
@@ -570,6 +702,7 @@ async def analyze_impact(
         "provider": provider.lower(),
         "api_key": api_key.strip(),
         "model": model.strip() or None,
+        "notify_webhook": notify_webhook.strip() or None,
     }
 
     job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params))
@@ -677,8 +810,11 @@ async def download_file(job_id: str, format: str = "excel"):
     elif format == "json":
         path = job.output_json_path
         media_type = "application/json"
+    elif format == "word":
+        path = job.output_word_path
+        media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
     else:
-        raise HTTPException(status_code=400, detail="format must be 'excel' or 'json'.")
+        raise HTTPException(status_code=400, detail="format must be 'excel', 'json', or 'word'.")
 
     if not path or not os.path.exists(path):
         raise HTTPException(status_code=404, detail="Output file not found. It may have expired.")
@@ -712,6 +848,7 @@ async def get_history():
             "params": job.params,  # api_key already redacted at creation time
             "has_excel": bool(job.output_excel_path and os.path.exists(job.output_excel_path)),
             "has_json": bool(job.output_json_path and os.path.exists(job.output_json_path)),
+            "has_word": bool(job.output_word_path and os.path.exists(job.output_word_path)),
         })
     return {"jobs": jobs, "total": len(jobs)}
 
@@ -750,6 +887,222 @@ async def kb_upload(file: UploadFile = File(...), entry_type: str = Form(...)):
         return JSONResponse({"kb_id": kb_id, "message": "Entry added to Knowledge Base."})
     except Exception as e:
         raise HTTPException(status_code=422, detail=f"Import failed: {e}")
+
+
+# ─── Batch Processing ─────────────────────────────────────────────────────────
+
+BATCH_MAX_FILES = 20
+BATCH_MAX_SIZE_MB = 500
+
+@app.post("/batch/upload")
+async def batch_upload(
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    doc_type: str = Form(default="AUTO"),
+    oracle_release: str = Form(default="AUTO"),
+    module: str = Form(default="AUTO"),
+    provider: str = Form(default="anthropic"),
+    api_key: str = Form(...),
+    model: str = Form(default=""),
+    notify_webhook: str = Form(default=""),
+):
+    if not file.filename.lower().endswith(".zip"):
+        raise HTTPException(status_code=422, detail="Only .zip files are accepted for batch upload.")
+    if not api_key or not api_key.strip():
+        raise HTTPException(status_code=422, detail="API key is required.")
+    if provider.lower() not in ALLOWED_PROVIDERS:
+        raise HTTPException(status_code=422, detail=f"Provider must be one of: {', '.join(ALLOWED_PROVIDERS)}.")
+
+    contents = await file.read()
+    size_mb = len(contents) / (1024 * 1024)
+    if size_mb > BATCH_MAX_SIZE_MB:
+        raise HTTPException(status_code=413, detail=f"ZIP too large ({size_mb:.0f}MB). Max: {BATCH_MAX_SIZE_MB}MB.")
+    if len(contents) == 0:
+        raise HTTPException(status_code=422, detail="File is empty.")
+
+    try:
+        zf = _zipfile.ZipFile(io.BytesIO(contents))
+    except _zipfile.BadZipFile:
+        raise HTTPException(status_code=422, detail="File is not a valid ZIP archive.")
+
+    # Find supported documents
+    members = [
+        m for m in zf.namelist()
+        if Path(m).suffix.lower() in ALLOWED_EXTENSIONS
+        and not m.startswith("__MACOSX")
+        and not Path(m).name.startswith(".")
+    ]
+    if not members:
+        raise HTTPException(status_code=422, detail=f"No supported documents found in ZIP. Allowed: {', '.join(ALLOWED_EXTENSIONS)}")
+    if len(members) > BATCH_MAX_FILES:
+        members = members[:BATCH_MAX_FILES]
+        logger.warning(f"Batch ZIP truncated to {BATCH_MAX_FILES} files.")
+
+    # Extract to memory
+    file_entries = []
+    for member_name in members:
+        try:
+            file_bytes = zf.read(member_name)
+            filename = Path(member_name).name
+            file_entries.append((filename, file_bytes))
+        except Exception as e:
+            logger.warning(f"Could not read {member_name} from ZIP: {e}")
+    zf.close()
+
+    if not file_entries:
+        raise HTTPException(status_code=422, detail="Could not read any files from ZIP.")
+
+    batch_id = str(uuid.uuid4())
+    params = {
+        "doc_type": doc_type,
+        "oracle_release": oracle_release,
+        "module": module,
+        "provider": provider.lower(),
+        "api_key": api_key.strip(),
+        "model": model.strip() or None,
+        "notify_webhook": notify_webhook.strip() or None,
+    }
+
+    batch = BatchJob(batch_id=batch_id, params=_safe_params(params))
+    BATCH_JOB_STORE[batch_id] = batch
+    background_tasks.add_task(run_batch_job, batch_id, file_entries, params)
+
+    logger.info(f"Batch {batch_id[:8]} started: {len(file_entries)} files, provider={provider}")
+
+    return JSONResponse(
+        status_code=202,
+        content={
+            "batch_id": batch_id,
+            "file_count": len(file_entries),
+            "filenames": [fe[0] for fe in file_entries],
+            "status": "processing",
+            "message": f"Batch started. Processing {len(file_entries)} files.",
+        }
+    )
+
+
+@app.get("/batch/status/{batch_id}")
+async def get_batch_status(batch_id: str):
+    batch = BATCH_JOB_STORE.get(batch_id)
+    if not batch:
+        raise HTTPException(status_code=404, detail=f"Batch '{batch_id}' not found.")
+
+    sub_jobs_detail = []
+    for sub in batch.sub_jobs:
+        job = JOB_STORE.get(sub.job_id)
+        sub_jobs_detail.append({
+            "filename": sub.filename,
+            "job_id": sub.job_id,
+            "status": str(job.status) if job else sub.status,
+            "progress": job.progress if job else 0,
+            "message": job.message if job else sub.error or "",
+            "error": job.error if job else sub.error,
+            "has_excel": bool(job and job.output_excel_path and os.path.exists(job.output_excel_path)) if job else False,
+        })
+
+    return JSONResponse({
+        "batch_id": batch_id,
+        "status": batch.status,
+        "total": len(batch.sub_jobs),
+        "succeeded": sum(1 for s in batch.sub_jobs if s.status == "complete"),
+        "failed": sum(1 for s in batch.sub_jobs if s.status == "failed"),
+        "sub_jobs": sub_jobs_detail,
+        "has_zip": bool(batch.output_zip_path and os.path.exists(batch.output_zip_path)),
+        "elapsed_seconds": round(time.time() - batch.created_at, 1),
+    })
+
+
+@app.get("/batch/download/{batch_id}")
+async def batch_download(batch_id: str):
+    batch = BATCH_JOB_STORE.get(batch_id)
+    if not batch:
+        raise HTTPException(status_code=404, detail="Batch not found.")
+    if batch.status not in ("complete", "partial"):
+        raise HTTPException(status_code=400, detail=f"Batch not complete yet (status: {batch.status}).")
+    if not batch.output_zip_path or not os.path.exists(batch.output_zip_path):
+        raise HTTPException(status_code=404, detail="Batch ZIP not found. It may have expired.")
+    filename = Path(batch.output_zip_path).name
+    return FileResponse(
+        path=batch.output_zip_path,
+        media_type="application/zip",
+        filename=filename,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+# ─── Jira Export ──────────────────────────────────────────────────────────────
+
+class JiraExportRequest(BaseModel):
+    jira_url: str
+    username: str
+    api_token: str
+    project_key: str
+    issue_type: str = "Task"
+
+
+@app.post("/export/jira/{job_id}")
+async def export_jira(job_id: str, body: JiraExportRequest):
+    from core.jira_exporter import export_to_jira
+    import json as _json_lib
+
+    job = JOB_STORE.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found.")
+    if job.status != JobStatus.COMPLETE:
+        raise HTTPException(status_code=400, detail=f"Job is not complete (status: {job.status}).")
+    if not job.output_json_path or not os.path.exists(job.output_json_path):
+        raise HTTPException(status_code=404, detail="Job output not found or expired.")
+
+    with open(job.output_json_path, "r", encoding="utf-8") as f:
+        job_data = _json_lib.load(f)
+    test_cases = job_data.get("test_cases", [])
+
+    if not test_cases:
+        raise HTTPException(status_code=422, detail="No test cases found in this job output.")
+
+    result = await export_to_jira(
+        test_cases=test_cases,
+        jira_url=body.jira_url,
+        username=body.username,
+        api_token=body.api_token,
+        project_key=body.project_key,
+        issue_type=body.issue_type,
+    )
+    return JSONResponse(result)
+
+
+# ─── OCI Connection Test ──────────────────────────────────────────────────────
+
+class OCITestRequest(BaseModel):
+    oci_config: str
+
+
+@app.post("/oci/test")
+async def test_oci_connection(body: OCITestRequest):
+    """Validate OCI config JSON by attempting to create an OCI client."""
+    import json as _json_lib
+    try:
+        config_dict = _json_lib.loads(body.oci_config)
+    except Exception:
+        raise HTTPException(status_code=422, detail="Invalid JSON in OCI config.")
+
+    required = ["user", "fingerprint", "tenancy", "region"]
+    missing = [k for k in required if not config_dict.get(k)]
+    if missing:
+        return JSONResponse({"success": False, "error": f"Missing required fields: {', '.join(missing)}"})
+    if not config_dict.get("key_content") and not config_dict.get("key_file"):
+        return JSONResponse({"success": False, "error": "Missing key_content or key_file in OCI config."})
+
+    try:
+        await asyncio.to_thread(create_ai_client, "oci", body.oci_config)
+        return JSONResponse({
+            "success": True,
+            "message": "OCI config validated successfully.",
+            "region": config_dict.get("region", ""),
+            "tenancy_prefix": config_dict.get("tenancy", "")[:40] + "...",
+        })
+    except Exception as e:
+        return JSONResponse({"success": False, "error": str(e)})
 
 
 # ─── Static Frontend ──────────────────────────────────────────────────────────

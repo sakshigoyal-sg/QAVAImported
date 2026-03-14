@@ -412,3 +412,223 @@ def build_impact_json(analysis: dict, params: dict, output_dir: str, elapsed_sec
     with open(filepath, "w", encoding="utf-8") as f:
         json.dump(output, f, indent=2, ensure_ascii=False)
     return filepath
+
+
+# ─── Word Builder ──────────────────────────────────────────────────────────────
+
+def build_impact_word(analysis: dict, params: dict, job_id: str, output_dir: str) -> str:
+    """Build a formatted Word (.docx) Impact Analysis report. Returns file path."""
+    from docx import Document
+    from docx.shared import Pt, RGBColor, Inches
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+    doc = Document()
+
+    for section in doc.sections:
+        section.top_margin = Inches(0.75)
+        section.bottom_margin = Inches(0.75)
+        section.left_margin = Inches(0.9)
+        section.right_margin = Inches(0.9)
+
+    RED = RGBColor(0xC5, 0x00, 0x34)
+    BLUE = RGBColor(0x1E, 0x3C, 0x78)
+    DARK = RGBColor(0x22, 0x22, 0x33)
+    GRAY = RGBColor(0x55, 0x55, 0x66)
+
+    modules = analysis.get("impacted_modules", [])
+    configs = analysis.get("impacted_configurations", [])
+    integrations = analysis.get("impacted_integrations", [])
+    regression = analysis.get("regression_test_areas", [])
+    actions = analysis.get("recommended_actions", [])
+    stats = analysis.get("stats", {})
+    overall_risk = analysis.get("overall_risk", "Medium")
+    release = params.get("oracle_release", "26A")
+    module_hint = params.get("module", "All")
+
+    def _heading(text, level=1, color=None):
+        p = doc.add_heading(text, level=level)
+        for run in p.runs:
+            run.font.color.rgb = color or (RED if level == 1 else BLUE)
+            run.font.size = Pt(16 if level == 1 else 13 if level == 2 else 11)
+        p.paragraph_format.space_before = Pt(12 if level == 1 else 8)
+        p.paragraph_format.space_after = Pt(4)
+        return p
+
+    def _para(text, bold=False, italic=False, color=None, size=10, indent=0):
+        p = doc.add_paragraph()
+        run = p.add_run(str(text))
+        run.bold = bold
+        run.italic = italic
+        run.font.size = Pt(size)
+        run.font.color.rgb = color or DARK
+        p.paragraph_format.space_after = Pt(2)
+        if indent:
+            p.paragraph_format.left_indent = Inches(indent)
+        return p
+
+    def _kv(label, value):
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(2)
+        r_lbl = p.add_run(f"{label}: ")
+        r_lbl.bold = True
+        r_lbl.font.size = Pt(9.5)
+        r_lbl.font.color.rgb = GRAY
+        r_val = p.add_run(str(value))
+        r_val.font.size = Pt(9.5)
+        r_val.font.color.rgb = DARK
+
+    def _table_header(tbl, headers):
+        from docx.oxml.ns import qn
+        from docx.oxml import OxmlElement
+        row = tbl.add_row()
+        for cell_obj, h in zip(row.cells, headers):
+            cell_obj.text = h
+            for para in cell_obj.paragraphs:
+                for run in para.runs:
+                    run.bold = True
+                    run.font.size = Pt(8.5)
+                    run.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            trPr = row._tr.get_or_add_trPr()
+            shd = OxmlElement('w:shd')
+            shd.set(qn('w:fill'), 'C50034')
+            shd.set(qn('w:color'), 'auto')
+            shd.set(qn('w:val'), 'clear')
+            trPr.append(shd)
+
+    def _table_row(tbl, cells):
+        row = tbl.add_row()
+        for cell_obj, val in zip(row.cells, cells):
+            cell_obj.text = str(val)
+            for para in cell_obj.paragraphs:
+                for run in para.runs:
+                    run.font.size = Pt(8.5)
+        return row
+
+    # ── Title ──
+    title = doc.add_paragraph()
+    title.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    run = title.add_run(f"ORACLE FUSION CLOUD {release} — RELEASE IMPACT ANALYSIS")
+    run.bold = True
+    run.font.size = Pt(18)
+    run.font.color.rgb = RED
+
+    sub = doc.add_paragraph()
+    sub.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    risk_color = {"High": RGBColor(0xC5,0x00,0x34), "Medium": RGBColor(0xE8,0x52,0x0A), "Low": RGBColor(0x1A,0x7A,0x3C)}.get(overall_risk, RED)
+    r = sub.add_run(f"Module Focus: {module_hint}  |  Overall Risk: {overall_risk.upper()}  |  {_today_str()}")
+    r.font.size = Pt(11)
+    r.font.color.rgb = risk_color
+    sub.paragraph_format.space_after = Pt(8)
+
+    doc.add_paragraph()
+
+    # ── Stats ──
+    _heading("Executive Summary", level=2)
+    _kv("Oracle Release", release)
+    _kv("Module Focus", module_hint)
+    _kv("Overall Risk", overall_risk)
+    _kv("Impacted Modules", str(stats.get("total_impacted_modules", len(modules))))
+    _kv("High Severity Items", str(stats.get("high_severity_count", 0)))
+    _kv("Breaking Changes", str(stats.get("breaking_changes", 0)))
+    _kv("Regression Test Areas", str(stats.get("total_regression_areas", len(regression))))
+    _kv("Recommended Actions", str(stats.get("total_actions", len(actions))))
+    _kv("Generated By", f"{INFOBEANS} — Oracle Fusion AI Portal")
+
+    exec_summary = analysis.get("executive_summary", "")
+    if exec_summary:
+        doc.add_paragraph()
+        _para(exec_summary, size=9.5)
+
+    # ── Impacted Modules ──
+    if modules:
+        doc.add_paragraph()
+        _heading("Impacted Modules", level=2)
+        tbl = doc.add_table(rows=0, cols=4)
+        tbl.style = "Table Grid"
+        _table_header(tbl, ["Module", "Severity", "Impact Description", "Effort"])
+        for mod in modules:
+            _table_row(tbl, [
+                mod.get("module_name", ""),
+                mod.get("severity", ""),
+                mod.get("impact_description", "")[:300],
+                mod.get("effort_estimate", ""),
+            ])
+
+    # ── Configurations ──
+    if configs:
+        doc.add_paragraph()
+        _heading("Configuration Changes Required", level=2)
+        tbl2 = doc.add_table(rows=0, cols=4)
+        tbl2.style = "Table Grid"
+        _table_header(tbl2, ["Config Area", "Severity", "Description", "Action Required"])
+        for cfg in configs:
+            _table_row(tbl2, [
+                cfg.get("config_area", ""),
+                cfg.get("severity", ""),
+                cfg.get("description", "")[:200],
+                cfg.get("action_required", "")[:200],
+            ])
+
+    # ── Integrations ──
+    if integrations:
+        doc.add_paragraph()
+        _heading("Integration & API Impact", level=2)
+        tbl3 = doc.add_table(rows=0, cols=4)
+        tbl3.style = "Table Grid"
+        _table_header(tbl3, ["Integration / API", "Change Type", "Severity", "Recommended Action"])
+        for intg in integrations:
+            _table_row(tbl3, [
+                intg.get("integration_name", ""),
+                intg.get("change_type", ""),
+                intg.get("severity", ""),
+                intg.get("recommended_action", "")[:200],
+            ])
+
+    # ── Regression Areas ──
+    if regression:
+        doc.add_paragraph()
+        _heading("Regression Test Plan", level=2)
+        for reg in regression:
+            _heading(reg.get("area", ""), level=3)
+            _kv("Module", reg.get("module", ""))
+            _kv("Priority", reg.get("priority", ""))
+            _kv("Rationale", reg.get("rationale", ""))
+            _para(reg.get("test_scope", ""), size=9, indent=0.2)
+
+    # ── Actions ──
+    if actions:
+        doc.add_paragraph()
+        _heading("Recommended Actions", level=2)
+        tbl4 = doc.add_table(rows=0, cols=5)
+        tbl4.style = "Table Grid"
+        _table_header(tbl4, ["Action ID", "Title", "Priority", "Category", "Owner"])
+        for act in actions:
+            _table_row(tbl4, [
+                act.get("action_id", ""),
+                act.get("title", ""),
+                act.get("priority", ""),
+                act.get("category", ""),
+                act.get("owner_role", ""),
+            ])
+        doc.add_paragraph()
+        for act in actions:
+            _heading(f"[{act.get('action_id', '')}] {act.get('title', '')}", level=3)
+            _para(act.get("description", ""), size=9, indent=0.2)
+
+    # ── Footer ──
+    doc.add_paragraph()
+    footer_p = doc.add_paragraph()
+    footer_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    footer_p.paragraph_format.space_before = Pt(20)
+    r = footer_p.add_run(f"Generated by {INFOBEANS} | Oracle Fusion AI Portal | {_today_str()}")
+    r.italic = True
+    r.font.size = Pt(8)
+    r.font.color.rgb = GRAY
+
+    # ── Save ──
+    os.makedirs(output_dir, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filename = f"ReleaseImpact_{release}_{module_hint}_{timestamp}.docx"
+    filepath = os.path.join(output_dir, filename)
+    doc.save(filepath)
+    return filepath
