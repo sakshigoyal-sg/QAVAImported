@@ -1,0 +1,414 @@
+"""
+Impact Output Builder — Generates Excel and JSON reports for Release Impact Analysis.
+6-sheet Excel workbook with Oracle branding.
+"""
+
+import json
+import os
+from datetime import datetime
+from pathlib import Path
+
+# Reuse color constants from output_builder
+from .output_builder import (
+    ORACLE_RED, ORACLE_BLUE, ORACLE_ORANGE, ORACLE_LIGHT_GRAY,
+    ORACLE_PINK_ALT, ORACLE_BLUE_ALT, INFOBEANS,
+    _today_str, _now_iso, _safe,
+)
+
+SEVERITY_COLORS = {
+    "High":   ("C50034", "FFFFFF"),  # red bg, white text
+    "Medium": ("E8520A", "FFFFFF"),  # orange bg, white text
+    "Low":    ("1A7A3C", "FFFFFF"),  # green bg, white text
+}
+CHANGE_TYPE_COLORS = {
+    "Breaking":   "C50034",
+    "Removed":    "8B0000",
+    "Deprecated": "E8520A",
+    "Enhanced":   ORACLE_BLUE,
+    "New":        "1A7A3C",
+}
+PRIORITY_COLORS = {
+    "Immediate":   "C50034",
+    "Short-Term":  "E8520A",
+    "Long-Term":   "1A7A3C",
+    "P1":          "C50034",
+    "P2":          "E8520A",
+    "P3":          "1A7A3C",
+}
+
+
+def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: str) -> str:
+    """Build 6-sheet Impact Analysis Excel workbook. Returns file path."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+    from openpyxl.utils import get_column_letter
+
+    wb = Workbook()
+
+    # ── Style primitives ──
+    red_fill    = PatternFill("solid", fgColor=ORACLE_RED)
+    blue_fill   = PatternFill("solid", fgColor=ORACLE_BLUE)
+    orange_fill = PatternFill("solid", fgColor=ORACLE_ORANGE)
+    gray_fill   = PatternFill("solid", fgColor=ORACLE_LIGHT_GRAY)
+    white_fill  = PatternFill("solid", fgColor="FFFFFF")
+    pink_fill   = PatternFill("solid", fgColor=ORACLE_PINK_ALT)
+    blue_alt    = PatternFill("solid", fgColor=ORACLE_BLUE_ALT)
+
+    thin = Border(
+        left=Side(style="thin", color="CCCCCC"),
+        right=Side(style="thin", color="CCCCCC"),
+        top=Side(style="thin", color="CCCCCC"),
+        bottom=Side(style="thin", color="CCCCCC"),
+    )
+
+    def hdr(cell, fill=None, size=9, color="FFFFFF"):
+        cell.fill = fill or red_fill
+        cell.font = Font(bold=True, size=size, color=color)
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.border = thin
+
+    def dat(cell, fill=None, size=9, bold=False, align="left"):
+        if fill:
+            cell.fill = fill
+        cell.font = Font(size=size, bold=bold)
+        cell.alignment = Alignment(horizontal=align, vertical="top", wrap_text=True)
+        cell.border = thin
+
+    def severity_fill(sev: str) -> PatternFill:
+        c = SEVERITY_COLORS.get(sev, ("CCCCCC", "000000"))
+        return PatternFill("solid", fgColor=c[0])
+
+    def severity_font(sev: str):
+        c = SEVERITY_COLORS.get(sev, ("CCCCCC", "000000"))
+        return Font(bold=True, size=9, color=c[1])
+
+    def set_widths(ws, widths: dict):
+        for col, w in widths.items():
+            ws.column_dimensions[get_column_letter(col)].width = w
+
+    stats = analysis.get("stats", {})
+    modules = analysis.get("impacted_modules", [])
+    configs = analysis.get("impacted_configurations", [])
+    integrations = analysis.get("impacted_integrations", [])
+    regression = analysis.get("regression_test_areas", [])
+    actions = analysis.get("recommended_actions", [])
+    overall_risk = analysis.get("overall_risk", "Medium")
+    release = params.get("oracle_release", "26A")
+    module_hint = params.get("module", "All")
+
+    risk_color = SEVERITY_COLORS.get(overall_risk, ("CCCCCC", "000000"))[0]
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 1: Executive Summary
+    # ════════════════════════════════════════════════════════
+    ws1 = wb.active
+    ws1.title = "Executive Summary"
+
+    ws1.merge_cells("A1:G1")
+    c = ws1["A1"]
+    c.value = f"ORACLE FUSION CLOUD {release} — RELEASE IMPACT ANALYSIS"
+    c.fill = red_fill
+    c.font = Font(bold=True, size=14, color="FFFFFF")
+    c.alignment = Alignment(horizontal="center", vertical="center")
+    ws1.row_dimensions[1].height = 32
+
+    ws1.merge_cells("A2:G2")
+    c = ws1["A2"]
+    c.value = f"Module Focus: {module_hint}  |  Analysis Date: {_today_str()}  |  {INFOBEANS}"
+    c.font = Font(size=10, color=ORACLE_BLUE)
+    c.alignment = Alignment(horizontal="center", vertical="center")
+    ws1.row_dimensions[2].height = 20
+
+    # Overall risk banner
+    ws1.merge_cells("A4:G4")
+    risk_cell = ws1["A4"]
+    risk_cell.value = f"OVERALL RISK LEVEL: {overall_risk.upper()}"
+    risk_cell.fill = PatternFill("solid", fgColor=risk_color)
+    risk_cell.font = Font(bold=True, size=16, color="FFFFFF")
+    risk_cell.alignment = Alignment(horizontal="center", vertical="center")
+    ws1.row_dimensions[4].height = 36
+
+    # Stats cards (row 6 labels, row 7 values)
+    stat_data = [
+        ("Impacted Modules",    stats.get("total_impacted_modules", len(modules)),    ORACLE_RED),
+        ("High Severity",       stats.get("high_severity_count", 0),                  "C50034"),
+        ("Breaking Changes",    stats.get("breaking_changes", 0),                     "8B0000"),
+        ("Regression Areas",    stats.get("total_regression_areas", len(regression)), ORACLE_BLUE),
+        ("Actions Required",    stats.get("total_actions", len(actions)),              "1A7A3C"),
+        ("Deprecated Items",    stats.get("deprecated_items", 0),                     ORACLE_ORANGE),
+        ("Document Summary",    "See below",                                           "888888"),
+    ]
+    ws1.row_dimensions[6].height = 18
+    ws1.row_dimensions[7].height = 38
+    for col_idx, (label, value, color) in enumerate(stat_data[:6], 1):
+        fill = PatternFill("solid", fgColor=color)
+        lc = ws1.cell(row=6, column=col_idx, value=label)
+        lc.fill = fill
+        lc.font = Font(bold=True, size=9, color="FFFFFF")
+        lc.alignment = Alignment(horizontal="center", vertical="center")
+        lc.border = thin
+        vc = ws1.cell(row=7, column=col_idx, value=value)
+        vc.fill = fill
+        vc.font = Font(bold=True, size=22, color="FFFFFF")
+        vc.alignment = Alignment(horizontal="center", vertical="center")
+        vc.border = thin
+
+    # Executive summary text
+    row_start = 9
+    summary_label = ws1.cell(row=row_start, column=1, value="Executive Summary")
+    summary_label.fill = gray_fill
+    summary_label.font = Font(bold=True, size=9)
+    summary_label.border = thin
+    summary_label.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+
+    ws1.merge_cells(f"B{row_start}:G{row_start}")
+    summary_cell = ws1.cell(row=row_start, column=2, value=analysis.get("executive_summary", ""))
+    summary_cell.font = Font(size=9)
+    summary_cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+    summary_cell.border = thin
+    ws1.row_dimensions[row_start].height = 80
+
+    # Document summary
+    row_start += 1
+    ds_label = ws1.cell(row=row_start, column=1, value="Document Summary")
+    ds_label.fill = gray_fill
+    ds_label.font = Font(bold=True, size=9)
+    ds_label.border = thin
+    ds_label.alignment = Alignment(horizontal="left", vertical="top")
+
+    ws1.merge_cells(f"B{row_start}:G{row_start}")
+    ds_cell = ws1.cell(row=row_start, column=2, value=analysis.get("document_summary", ""))
+    ds_cell.font = Font(size=9)
+    ds_cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+    ds_cell.border = thin
+    ws1.row_dimensions[row_start].height = 50
+
+    set_widths(ws1, {1: 22, 2: 30, 3: 18, 4: 18, 5: 18, 6: 18, 7: 18})
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 2: Impacted Modules
+    # ════════════════════════════════════════════════════════
+    ws2 = wb.create_sheet("Impacted Modules")
+    ws2.freeze_panes = "A2"
+
+    m_headers = ["Module Name", "Severity", "Impact Description", "Affected Features", "Effort", "Navigation Path"]
+    m_widths = {1: 22, 2: 12, 3: 50, 4: 40, 5: 12, 6: 45}
+    for col_idx, h in enumerate(m_headers, 1):
+        hdr(ws2.cell(row=1, column=col_idx, value=h))
+    ws2.row_dimensions[1].height = 28
+    set_widths(ws2, m_widths)
+
+    for row_idx, mod in enumerate(modules, 2):
+        sev = mod.get("severity", "Medium")
+        row_fill = white_fill if row_idx % 2 == 0 else blue_alt
+        features = "\n".join(f"• {f}" for f in mod.get("affected_features", []))
+        row_data = [
+            mod.get("module_name", ""),
+            sev,
+            mod.get("impact_description", ""),
+            features,
+            mod.get("effort_estimate", ""),
+            mod.get("navigation_path", ""),
+        ]
+        for col_idx, val in enumerate(row_data, 1):
+            cell = ws2.cell(row=row_idx, column=col_idx, value=val)
+            if col_idx == 2:  # Severity column — color coded
+                cell.fill = severity_fill(sev)
+                cell.font = severity_font(sev)
+                cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                cell.border = thin
+            else:
+                dat(cell, fill=row_fill)
+        ws2.row_dimensions[row_idx].height = max(40, len(features.split("\n")) * 14)
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 3: Configurations
+    # ════════════════════════════════════════════════════════
+    ws3 = wb.create_sheet("Configurations")
+    ws3.freeze_panes = "A2"
+
+    c_headers = ["Config Area", "Module", "Severity", "Description", "Action Required", "Navigation Path"]
+    c_widths = {1: 28, 2: 20, 3: 12, 4: 50, 5: 45, 6: 45}
+    for col_idx, h in enumerate(c_headers, 1):
+        hdr(ws3.cell(row=1, column=col_idx, value=h), fill=blue_fill)
+    ws3.row_dimensions[1].height = 28
+    set_widths(ws3, c_widths)
+
+    for row_idx, cfg in enumerate(configs, 2):
+        sev = cfg.get("severity", "Medium")
+        row_fill = white_fill if row_idx % 2 == 0 else pink_fill
+        row_data = [
+            cfg.get("config_area", ""),
+            cfg.get("module", ""),
+            sev,
+            cfg.get("description", ""),
+            cfg.get("action_required", ""),
+            cfg.get("navigation_path", ""),
+        ]
+        for col_idx, val in enumerate(row_data, 1):
+            cell = ws3.cell(row=row_idx, column=col_idx, value=val)
+            if col_idx == 3:
+                cell.fill = severity_fill(sev)
+                cell.font = severity_font(sev)
+                cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                cell.border = thin
+            else:
+                dat(cell, fill=row_fill)
+        ws3.row_dimensions[row_idx].height = 40
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 4: Integrations
+    # ════════════════════════════════════════════════════════
+    ws4 = wb.create_sheet("Integrations")
+    ws4.freeze_panes = "A2"
+
+    i_headers = ["Integration / API", "Module", "Change Type", "Severity", "Description", "Recommended Action"]
+    i_widths = {1: 30, 2: 20, 3: 14, 4: 12, 5: 50, 6: 45}
+    for col_idx, h in enumerate(i_headers, 1):
+        hdr(ws4.cell(row=1, column=col_idx, value=h), fill=orange_fill)
+    ws4.row_dimensions[1].height = 28
+    set_widths(ws4, i_widths)
+
+    for row_idx, intg in enumerate(integrations, 2):
+        sev = intg.get("severity", "Medium")
+        change_type = intg.get("change_type", "Enhanced")
+        ct_color = CHANGE_TYPE_COLORS.get(change_type, "888888")
+        row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="FFF3E8")
+        row_data = [
+            intg.get("integration_name", ""),
+            intg.get("module", ""),
+            change_type,
+            sev,
+            intg.get("description", ""),
+            intg.get("recommended_action", ""),
+        ]
+        for col_idx, val in enumerate(row_data, 1):
+            cell = ws4.cell(row=row_idx, column=col_idx, value=val)
+            if col_idx == 3:  # Change type
+                cell.fill = PatternFill("solid", fgColor=ct_color)
+                cell.font = Font(bold=True, size=9, color="FFFFFF")
+                cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                cell.border = thin
+            elif col_idx == 4:  # Severity
+                cell.fill = severity_fill(sev)
+                cell.font = severity_font(sev)
+                cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                cell.border = thin
+            else:
+                dat(cell, fill=row_fill)
+        ws4.row_dimensions[row_idx].height = 40
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 5: Regression Test Plan
+    # ════════════════════════════════════════════════════════
+    ws5 = wb.create_sheet("Regression Test Plan")
+    ws5.freeze_panes = "A2"
+
+    r_headers = ["Test Area", "Module", "Priority", "Test Scope", "Rationale", "Est. Cycles", "Status"]
+    r_widths = {1: 35, 2: 20, 3: 10, 4: 55, 5: 45, 6: 12, 7: 16}
+    for col_idx, h in enumerate(r_headers, 1):
+        hdr(ws5.cell(row=1, column=col_idx, value=h), fill=PatternFill("solid", fgColor="1A7A3C"))
+    ws5.row_dimensions[1].height = 28
+    set_widths(ws5, r_widths)
+
+    for row_idx, reg in enumerate(regression, 2):
+        priority = reg.get("priority", "P2")
+        p_color = PRIORITY_COLORS.get(priority, "888888")
+        row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="EDF7F0")
+        row_data = [
+            reg.get("area", ""),
+            reg.get("module", ""),
+            priority,
+            reg.get("test_scope", ""),
+            reg.get("rationale", ""),
+            reg.get("estimated_cycles", 1),
+            "Not Started",
+        ]
+        for col_idx, val in enumerate(row_data, 1):
+            cell = ws5.cell(row=row_idx, column=col_idx, value=val)
+            if col_idx == 3:
+                cell.fill = PatternFill("solid", fgColor=p_color)
+                cell.font = Font(bold=True, size=9, color="FFFFFF")
+                cell.alignment = Alignment(horizontal="center", vertical="top")
+                cell.border = thin
+            else:
+                dat(cell, fill=row_fill)
+        ws5.row_dimensions[row_idx].height = 45
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 6: Action Plan
+    # ════════════════════════════════════════════════════════
+    ws6 = wb.create_sheet("Action Plan")
+    ws6.freeze_panes = "A2"
+
+    a_headers = ["Action ID", "Title", "Priority", "Category", "Description", "Owner Role", "Effort", "Pre-Go-Live", "Status"]
+    a_widths = {1: 12, 2: 35, 3: 14, 4: 16, 5: 55, 6: 25, 7: 12, 8: 12, 9: 16}
+    for col_idx, h in enumerate(a_headers, 1):
+        hdr(ws6.cell(row=1, column=col_idx, value=h), fill=PatternFill("solid", fgColor="7C3AED"))
+    ws6.row_dimensions[1].height = 28
+    set_widths(ws6, a_widths)
+
+    for row_idx, act in enumerate(actions, 2):
+        priority = act.get("priority", "Short-Term")
+        p_color = PRIORITY_COLORS.get(priority, "888888")
+        row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="F5F0FF")
+        pre_go_live = "✓ Yes" if act.get("due_before_go_live", False) else "No"
+        row_data = [
+            act.get("action_id", ""),
+            act.get("title", ""),
+            priority,
+            act.get("category", ""),
+            act.get("description", ""),
+            act.get("owner_role", ""),
+            act.get("effort", ""),
+            pre_go_live,
+            "Open",
+        ]
+        for col_idx, val in enumerate(row_data, 1):
+            cell = ws6.cell(row=row_idx, column=col_idx, value=val)
+            if col_idx == 3:
+                cell.fill = PatternFill("solid", fgColor=p_color)
+                cell.font = Font(bold=True, size=9, color="FFFFFF")
+                cell.alignment = Alignment(horizontal="center", vertical="top")
+                cell.border = thin
+            elif col_idx == 8:
+                dat(cell, fill=PatternFill("solid", fgColor="E8F5EE") if pre_go_live.startswith("✓") else row_fill)
+            else:
+                dat(cell, fill=row_fill)
+        ws6.row_dimensions[row_idx].height = 45
+
+    # Save
+    os.makedirs(output_dir, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filename = f"ReleaseImpact_{release}_{module_hint}_{timestamp}.xlsx"
+    filepath = os.path.join(output_dir, filename)
+    wb.save(filepath)
+    return filepath
+
+
+def build_impact_json(analysis: dict, params: dict, output_dir: str, elapsed_seconds: float = 0) -> str:
+    """Build structured JSON export for impact analysis. Returns file path."""
+    output = {
+        "meta": {
+            "generated_by": "Oracle Fusion Release Impact Analyzer",
+            "generated_by_company": INFOBEANS,
+            "generated_at": _now_iso(),
+            "oracle_release": params.get("oracle_release", "26A"),
+            "module_focus": params.get("module", "All"),
+            "ai_provider": params.get("provider", ""),
+            "ai_model": params.get("model", ""),
+            "elapsed_seconds": round(elapsed_seconds, 2),
+            "version": "1.0.0",
+        },
+        "analysis": analysis,
+    }
+
+    os.makedirs(output_dir, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    release = params.get("oracle_release", "26A")
+    module_hint = params.get("module", "All")
+    filename = f"ReleaseImpact_{release}_{module_hint}_{timestamp}.json"
+    filepath = os.path.join(output_dir, filename)
+    with open(filepath, "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=2, ensure_ascii=False)
+    return filepath
