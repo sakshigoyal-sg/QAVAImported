@@ -212,16 +212,18 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
     ws3.freeze_panes = "A2"
 
     tc_headers = [
-        "TC ID", "Scenario ID", "Req. ID", "Test Case Name", "Module",
-        "Release", "Test Type", "Priority", "Preconditions",
+        "TC ID", "Scenario ID", "Pillar", "Req. ID", "Test Case Name", "Module",
+        "L2 Process", "Test Type", "Priority", "Preconditions",
         "Step No.", "Action", "Navigation Path", "UI Element",
         "Test Data", "Expected Result", "Actual Result",
         "Pass / Fail", "Executed By", "Execution Date", "Comments",
+        "Client-Specific", "3PL Applicable", "Coverage Status",
     ]
     tc_widths = {
-        1: 14, 2: 13, 3: 12, 4: 35, 5: 16, 6: 9, 7: 13, 8: 10, 9: 35,
-        10: 8, 11: 45, 12: 45, 13: 28, 14: 28, 15: 45,
-        16: 25, 17: 12, 18: 18, 19: 16, 20: 25,
+        1: 14, 2: 13, 3: 16, 4: 12, 5: 35, 6: 16, 7: 25, 8: 22, 9: 10, 10: 35,
+        11: 8, 12: 45, 13: 45, 14: 28, 15: 28, 16: 45,
+        17: 25, 18: 12, 19: 18, 20: 16, 21: 25,
+        22: 16, 23: 15, 24: 16,
     }
 
     for col_idx, header in enumerate(tc_headers, 1):
@@ -243,10 +245,11 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
             row_data = [
                 tc.get("tc_id", "") if step_idx == 0 else "",
                 tc.get("scenario_id", "") if step_idx == 0 else "",
+                tc.get("pillar", "Functional") if step_idx == 0 else "",
                 tc.get("requirement_id", "") if step_idx == 0 else "",
                 tc.get("tc_name", "") if step_idx == 0 else "",
                 module if step_idx == 0 else "",
-                release if step_idx == 0 else "",
+                tc.get("l2_process", "") if step_idx == 0 else "",
                 tc.get("test_type", "") if step_idx == 0 else "",
                 tc.get("priority", "") if step_idx == 0 else "",
                 preconditions if step_idx == 0 else "",
@@ -257,6 +260,9 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
                 _safe(step.get("test_data")),
                 _safe(step.get("expected_result")),
                 "", "", "", "", "",  # blank execution columns
+                tc.get("client_specific", "NO") if step_idx == 0 else "",
+                tc.get("tpl_applicable", "NO") if step_idx == 0 else "",
+                tc.get("coverage_status", "OK") if step_idx == 0 else "",
             ]
             for col_idx, val in enumerate(row_data, 1):
                 dat(ws3.cell(row=current_row, column=col_idx, value=val), fill=fill)

@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+
+# Environment / secrets
+.env
+*.env.local
+*.env.production
+
+# Project outputs (generated files — don't commit)
+outputs/
+uploads/
+data/*.db
+data/*.db-shm
+data/*.db-wal
+
+# Knowledge base (auto-generated — optionally commit if you want to persist training)
+# knowledge_base/
+
+# VS Code (keep .vscode/ for shared project settings)
+.vscode/*.log
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# OCI key files
+*.pem
+oci_api_key*
+
+# Agent memory (optionally commit agent_state.json to persist learning)
+agent_memory/*.log
+# agent_memory/agent_state.json  ← uncomment to exclude agent memory from git

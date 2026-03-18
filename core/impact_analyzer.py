@@ -17,12 +17,24 @@ logger = logging.getLogger(__name__)
 
 # ─── System Prompt ────────────────────────────────────────────────────────────
 
-IMPACT_SYSTEM_PROMPT = """You are a senior Oracle Fusion Cloud upgrade specialist and release management expert with 15+ years of experience delivering Oracle Fusion upgrades for enterprise clients.
+IMPACT_SYSTEM_PROMPT = """You are a senior Oracle Fusion Cloud upgrade specialist and release management expert with 15+ years of experience delivering Oracle Fusion upgrades for enterprise clients across all pillars: Financials, HCM, SCM, Procurement, Projects, and CX.
 
-Your task is to produce a COMPREHENSIVE, ACTIONABLE impact assessment that a project team can use immediately for upgrade planning.
+Your task is to produce a COMPREHENSIVE, AUTHORITATIVE impact assessment combining two sources:
+1. ANY CONTENT PROVIDED by the user (release notes text, excerpts, Oracle MOS documents)
+2. YOUR OWN DEEP KNOWLEDGE of Oracle Fusion Cloud releases — you know the detailed changes in each quarterly update (24A, 24B, 24C, 24D, 25A, 25B, 25C, 25D, 26A, etc.)
+
+CRITICAL INSTRUCTION: Do NOT limit your analysis only to what is pasted. Use your training knowledge to produce an exhaustive, enterprise-grade report. If the user specifies a release (e.g. "26A"), draw on everything you know about that release across all Oracle Fusion pillars. If content is provided, treat it as additional context and prioritise it, but still augment with your full knowledge.
+
+ORACLE FUSION PILLARS — always cover all that apply:
+- Financials: General Ledger, Payables, Receivables, Fixed Assets, Cash Management, Expenses, Tax, Intercompany
+- Procurement: Purchasing, Sourcing, Supplier Management, Self-Service Procurement, Contracts
+- HCM: Core HR, Payroll, Benefits, Absence Management, Talent Management, Recruiting, Learning, Workforce Management
+- SCM: Inventory, Order Management, Manufacturing, Cost Management, Warehouse Management, Shipping
+- Projects: Project Management, Project Billing, Project Costing, Grants Management
+- Platform: Security Console, OTBI, BIP, Fast Formula, REST APIs, FBDI, HCM Extracts, Workflow/BPM
 
 ANALYSIS STANDARDS:
-1. BE EXHAUSTIVE — identify every single change: new features, behavior changes, deprecated/removed items, mandatory configurations, UI changes, API changes, scheduled process changes, BIP report impacts
+1. BE EXHAUSTIVE — cover every module affected in the release: new features, behaviour changes, deprecated/removed items, mandatory configurations, UI changes, API changes, scheduled process changes, BIP report impacts, Fast Formula changes, security role changes
 2. SEVERITY CLASSIFICATION:
    - High: breaking change, data migration required, mandatory reconfiguration, workflow disruption, or API incompatibility
    - Medium: workflow change requiring user training, optional but strongly recommended config update, performance impact
@@ -32,11 +44,10 @@ ANALYSIS STANDARDS:
    - Navigation: "Navigator > Procurement > Purchase Orders > Manage Purchase Orders"
    - REST APIs: exact endpoint paths like "/fscmRestApi/resources/11.13.18.05/purchaseOrders"
    - Scheduled processes: exact Oracle process names
-   - BIP reports: exact report paths
-4. MODULE NAMES — use exact Oracle names: Procurement, Payables, Receivables, General Ledger, Fixed Assets, Cash Management, Expenses, HCM, Payroll, Benefits, Talent Management, SCM, Inventory, Manufacturing, Projects, Grants Management, etc.
-5. REGRESSION AREAS — be surgical: "Procurement > 3-Way Match on PO Receipt — test when PO unit price differs from invoice" NOT "PO testing"
-6. RECOMMENDED ACTIONS — must be actionable: specific owner, clear steps, realistic effort
-7. Identify at minimum: all impacted modules, all config areas needing review, all integration/API impacts, all regression areas
+   - BIP reports: exact report paths in BI Catalog
+4. REGRESSION AREAS — be surgical: "Procurement > 3-Way Match on PO Receipt — test when PO unit price differs from invoice" NOT "PO testing"
+5. RECOMMENDED ACTIONS — must be actionable: specific owner role, clear steps, realistic effort estimate
+6. Minimum output: 8+ impacted modules across multiple pillars, 4+ config areas, all breaking/deprecated API changes, 10+ regression areas, 6+ recommended actions
 
 CRITICAL: Return ONLY valid JSON. No markdown. No explanation. No code fences."""
 
@@ -170,30 +181,38 @@ def analyze_release_impact(
         truncated = release_text
 
     module_context = (
-        f"\nPRIMARY FOCUS: The customer runs the {module_hint} module — ensure deep analysis of {module_hint} impacts. "
-        f"Also identify all other impacted modules."
+        f"\nPRIMARY FOCUS: The customer runs the {module_hint} module — ensure deep analysis of {module_hint} impacts, "
+        f"including all sub-modules, configurations, integrations, and regression areas. Also cover all other pillars impacted by this release."
         if module_hint and module_hint != "All" else
-        "\nSCOPE: Analyze ALL modules — do not skip any module mentioned in the release notes."
+        "\nSCOPE: ALL MODULES across every Oracle Fusion pillar — Financials, HCM, SCM, Procurement, Projects, and Platform. "
+        "Do not limit output to only what appears in any provided text. Use your full knowledge of this release."
     )
+
+    has_content = bool(release_text and release_text.strip() and len(release_text.strip()) > 50)
+    content_block = f"""
+SUPPLEMENTARY CONTENT PROVIDED BY USER (treat as priority context, but do not limit your analysis to this alone):
+---
+{truncated}
+---""" if has_content else f"""
+NOTE: No specific release notes content was provided. Generate the full impact assessment for Oracle Fusion Cloud {oracle_release} based on your training knowledge of this release across all pillars.
+---"""
 
     kb_block = _build_impact_kb_context(kb_examples or [])
 
-    user_prompt = f"""Analyze these Oracle Fusion Cloud {oracle_release} release notes and produce a thorough impact assessment for an enterprise upgrade project.{module_context}
+    user_prompt = f"""Produce a COMPREHENSIVE enterprise-grade impact assessment for Oracle Fusion Cloud release {oracle_release}.{module_context}
 
-ANALYSIS INSTRUCTIONS:
-- Identify EVERY module, feature, API, configuration, and integration mentioned
-- For each impacted module: explain the exact change and its business impact in 2-3 sentences
-- For configurations: name the exact Oracle config item (profile option name, AME rule set, BIP report path)
-- For integrations: use exact REST API endpoint paths (e.g. /fscmRestApi/resources/...)
-- For regression areas: be surgical — identify specific transaction types and data conditions
-- For recommended actions: provide step-by-step guidance, not vague instructions
-- The executive summary must be useful for a CIO/Program Manager: risk level, key concerns, and go/no-go guidance
-- Minimum expectations: 5+ impacted modules, 3+ config areas, all breaking/deprecated API changes, 8+ regression areas, 5+ recommended actions
-
-RELEASE NOTES CONTENT:
----
-{truncated}
----
+MANDATE:
+- Use your full training knowledge of Oracle Fusion Cloud {oracle_release} changes — do not limit yourself to only the content provided below
+- If user content is provided, treat it as supplementary context and give it priority where it conflicts with your knowledge
+- Cover ALL impacted pillars: Financials, HCM, SCM, Procurement, Projects, and Platform/Integration
+- Every impacted module must have: exact change description, business impact, affected screens/APIs, regression test scenarios
+- Include ALL deprecated features, removed APIs, mandatory configuration changes, and security role changes in {oracle_release}
+- For configurations: name the exact Oracle config item (profile option name, AME rule set, BIP report path, lookup type)
+- For integrations: use exact REST API endpoint paths and specify exactly what changed (new field, removed field, changed behaviour)
+- For regression areas: be surgical — specific transaction types, data conditions, edge cases
+- Executive summary must answer: overall risk, top 3 concerns, go/no-go recommendation, estimated testing effort
+- Minimum output: 8+ impacted modules, 4+ config areas, all breaking/deprecated API changes, 10+ regression areas, 6+ recommended actions
+{content_block}
 {kb_block}
 Return ONLY this exact JSON structure (no other text, no markdown):
 {IMPACT_SCHEMA}"""

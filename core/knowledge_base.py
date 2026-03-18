@@ -14,15 +14,23 @@ logger = logging.getLogger(__name__)
 KB_DIR = Path(__file__).parent.parent / "knowledge_base"
 SUBDIR_TG = KB_DIR / "test_generation"
 SUBDIR_IA = KB_DIR / "impact_analysis"
+SUBDIR_VA = KB_DIR / "video_analysis"
+SUBDIR_TR = KB_DIR / "training"          # uploaded test cases / business processes
 MAX_EXAMPLES = 3
 
 MODULE_KEYWORDS = {
-    "procurement": ["procurement", "purchase order", "po", "supplier", "requisition", "receiving", "buyer"],
-    "finance":     ["finance", "financial", "payables", "receivables", "general ledger", "gl", "ap", "ar", "journal", "period close"],
-    "hcm":         ["hcm", "human capital", "payroll", "employee", "workforce", "benefits", "talent", "recruiting", "absence"],
-    "scm":         ["scm", "supply chain", "inventory", "shipping", "warehouse", "fulfillment", "order management"],
-    "projects":    ["projects", "project", "billing", "costing", "time and labor", "grants"],
-    "manufacturing": ["manufacturing", "work order", "bom", "production", "quality", "inspection"],
+    "procurement": ["procurement", "purchase order", "po", "supplier", "requisition", "receiving", "buyer", "sourcing", "contract", "blanket po", "purchase agreement"],
+    "finance":     ["finance", "financial", "payables", "receivables", "general ledger", "gl", "ap", "ar", "journal", "period close", "subledger", "reconciliation", "cash management", "fixed assets"],
+    "payables":    ["payables", "ap", "invoice", "payment", "supplier invoice", "prepayment", "withholding", "payment terms", "debit memo"],
+    "receivables": ["receivables", "ar", "customer invoice", "receipt", "collection", "credit memo", "dunning", "lockbox", "revenue recognition"],
+    "assets":      ["assets", "fixed assets", "depreciation", "asset retirement", "capital project", "lease", "asset book", "asset lifecycle"],
+    "hcm":         ["hcm", "human capital", "payroll", "employee", "workforce", "benefits", "talent", "recruiting", "absence", "compensation", "performance", "succession", "learning"],
+    "scm":         ["scm", "supply chain", "inventory", "shipping", "warehouse", "fulfillment", "order management", "item master", "lot number", "serial number", "subinventory"],
+    "projects":    ["projects", "project", "billing", "costing", "time and labor", "grants", "project portfolio", "task", "resource", "budgeting", "project accounting"],
+    "manufacturing": ["manufacturing", "work order", "bom", "production", "quality", "inspection", "discrete manufacturing", "process manufacturing", "routing", "wip"],
+    "tax":         ["tax", "vat", "gst", "withholding tax", "tax regime", "tax rule", "tax configuration", "e-invoicing", "peppol"],
+    "planning":    ["planning", "supply planning", "demand management", "forecast", "mrp", "safety stock", "replenishment", "constraint-based planning"],
+    "epm":         ["epm", "planning", "budgeting", "financial consolidation", "close", "narrative reporting", "account reconciliation", "profitability"],
 }
 
 
@@ -31,6 +39,8 @@ class KnowledgeBase:
     def ensure_dirs(self):
         SUBDIR_TG.mkdir(parents=True, exist_ok=True)
         SUBDIR_IA.mkdir(parents=True, exist_ok=True)
+        SUBDIR_TR.mkdir(parents=True, exist_ok=True)
+        SUBDIR_VA.mkdir(parents=True, exist_ok=True)
 
     # ── Save ──────────────────────────────────────────────────────────────────
 
@@ -73,6 +83,10 @@ class KnowledgeBase:
                 "test_cases_count": len(all_tcs),
                 "requirements_count": len(requirements.get("functional_requirements", [])),
                 "elapsed_seconds": job_stats.get("elapsed_seconds", 0),
+                "positive_count":  job_stats.get("positive_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Positive")),
+                "negative_count":  job_stats.get("negative_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Negative")),
+                "boundary_count":  job_stats.get("boundary_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Boundary")),
+                "security_count":  job_stats.get("security_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Security")),
             },
             "requirements": {
                 "process_name": requirements.get("process_name", ""),
@@ -139,10 +153,62 @@ class KnowledgeBase:
         logger.info(f"KB saved impact_analysis {kb_id[:8]} ({module}/{release})")
         return kb_id
 
+    def save_video_analysis(self, test_case: dict, params: dict, job_stats: dict) -> str:
+        kb_id = str(uuid.uuid4())
+        module = (test_case.get("oracle_module") or params.get("module") or "Other").strip()
+        process = (test_case.get("process_name") or "").strip()
+
+        keywords = set()
+        keywords.add(module.lower())
+        keywords.add((params.get("provider") or "").lower())
+        for alias in MODULE_KEYWORDS.get(module.lower(), []):
+            keywords.add(alias)
+        if process:
+            for word in process.lower().split()[:6]:
+                if len(word) > 3:
+                    keywords.add(word)
+        keywords.discard("")
+
+        entry = {
+            "kb_id": kb_id,
+            "entry_type": "video_analysis",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "source": "auto_save",
+            "meta": {
+                "module": module,
+                "process_name": process,
+                "test_case_name": test_case.get("test_case_name", ""),
+                "provider": params.get("provider", ""),
+                "model": params.get("model", ""),
+                "source_filename": params.get("filename", ""),
+                "actual_result": test_case.get("actual_result_from_video", ""),
+                "automation_feasibility": test_case.get("automation_feasibility", ""),
+            },
+            "keywords": sorted(keywords),
+            "summary": {
+                "steps_count": len(test_case.get("steps", [])),
+                "frames_analyzed": job_stats.get("frames_analyzed", 0),
+                "elapsed_seconds": job_stats.get("elapsed_seconds", 0),
+            },
+            "steps": test_case.get("steps", [])[:10],
+            "preconditions": test_case.get("preconditions", []),
+            "test_data_summary": test_case.get("test_data_summary", {}),
+            "expected_final_outcome": test_case.get("expected_final_outcome", ""),
+        }
+
+        safe_module = module.replace(" ", "_")[:20]
+        fname = SUBDIR_VA / f"kb_{kb_id[:8]}_{safe_module}_video.json"
+        fname.write_text(json.dumps(entry, indent=2, default=str))
+        logger.info(f"KB saved video_analysis {kb_id[:8]} ({module}/{process})")
+        return kb_id
+
     # ── Retrieve ──────────────────────────────────────────────────────────────
 
     def _load_all(self, entry_type: str) -> list:
-        subdir = SUBDIR_TG if entry_type == "test_generation" else SUBDIR_IA
+        subdir = (SUBDIR_TG if entry_type == "test_generation"
+                  else SUBDIR_VA if entry_type == "video_analysis"
+                  else SUBDIR_TR if entry_type == "training"
+                  else SUBDIR_IA)
         entries = []
         if not subdir.exists():
             return entries
@@ -166,6 +232,10 @@ class KnowledgeBase:
                 score += 5
         return min(score, 100)
 
+    def retrieve_video_examples(self, module: str, max_results: int = MAX_EXAMPLES) -> list:
+        extra = MODULE_KEYWORDS.get(module.lower(), [])
+        return self._retrieve("video_analysis", module, "", extra, max_results)
+
     def _retrieve(self, entry_type: str, module: str, release: str, extra_keywords: list, max_results: int) -> list:
         entries = self._load_all(entry_type)
         scored = [(self._score(e, module, release, extra_keywords), e) for e in entries]
@@ -184,7 +254,7 @@ class KnowledgeBase:
 
     def list_entries(self, entry_type: str = None) -> list:
         results = []
-        types = ["test_generation", "impact_analysis"] if not entry_type else [entry_type]
+        types = ["test_generation", "impact_analysis", "video_analysis", "training"] if not entry_type else [entry_type]
         for et in types:
             for entry in self._load_all(et):
                 results.append({
@@ -195,13 +265,15 @@ class KnowledgeBase:
                     "meta": entry.get("meta"),
                     "summary": entry.get("summary"),
                     "keywords": entry.get("keywords", [])[:8],
+                    "recommended_actions": entry.get("recommended_actions", []),
+                    "regression_test_areas": entry.get("regression_test_areas", []),
                 })
         results.sort(key=lambda x: x.get("created_at", ""), reverse=True)
         return results
 
     def delete_entry(self, kb_id: str) -> bool:
         prefix = kb_id[:8]
-        for subdir in [SUBDIR_TG, SUBDIR_IA]:
+        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
             if not subdir.exists():
                 continue
             for f in subdir.glob(f"kb_{prefix}_*.json"):
@@ -215,13 +287,49 @@ class KnowledgeBase:
     def get_stats(self) -> dict:
         tg = list(SUBDIR_TG.glob("*.json")) if SUBDIR_TG.exists() else []
         ia = list(SUBDIR_IA.glob("*.json")) if SUBDIR_IA.exists() else []
-        total_bytes = sum(f.stat().st_size for f in tg + ia if f.exists())
+        va = list(SUBDIR_VA.glob("*.json")) if SUBDIR_VA.exists() else []
+        tr = list(SUBDIR_TR.glob("*.json")) if SUBDIR_TR.exists() else []
+        total_bytes = sum(f.stat().st_size for f in tg + ia + va + tr if f.exists())
         return {
-            "total_entries": len(tg) + len(ia),
+            "total_entries": len(tg) + len(ia) + len(va) + len(tr),
             "test_generation_count": len(tg),
             "impact_analysis_count": len(ia),
+            "video_analysis_count": len(va),
+            "training_count": len(tr),
             "storage_kb": round(total_bytes / 1024, 1),
         }
+
+    def save_training_upload(self, training_type: str, module: str, filename: str,
+                              test_cases: list, process_text: str, keywords: list) -> str:
+        """Save an uploaded training file (test cases or business process doc) to KB."""
+        kb_id = str(uuid.uuid4())
+        safe_module = module.replace(" ", "_")[:20]
+        entry = {
+            "kb_id": kb_id,
+            "entry_type": "training",
+            "training_type": training_type,          # "test_cases" | "business_process"
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "source": "user_upload",
+            "meta": {
+                "module": module,
+                "source_filename": filename,
+                "training_type": training_type,
+                "test_case_count": len(test_cases),
+            },
+            "keywords": sorted(set(keywords)),
+            "summary": {
+                "test_case_count": len(test_cases),
+                "filename": filename,
+                "training_type": training_type,
+            },
+            "test_cases": test_cases[:50],           # keep up to 50 for few-shot use
+            "process_text": process_text[:8000],     # business process raw text
+        }
+        SUBDIR_TR.mkdir(parents=True, exist_ok=True)
+        fname = SUBDIR_TR / f"kb_{kb_id[:8]}_{safe_module}_{training_type}.json"
+        fname.write_text(json.dumps(entry, indent=2, default=str))
+        logger.info(f"KB saved training/{training_type} {kb_id[:8]} ({module}, {len(test_cases)} TCs)")
+        return kb_id
 
     def import_from_json(self, file_bytes: bytes, entry_type: str) -> str:
         data = json.loads(file_bytes.decode("utf-8"))

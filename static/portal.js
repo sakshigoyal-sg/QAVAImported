@@ -1,5 +1,222 @@
 // Oracle Fusion AI Portal — Multi-page JS controller
 
+// ════════════════════════════════════════════════════════
+// ── CONSTANTS ────────────────────────────────────────────
+// ════════════════════════════════════════════════════════
+
+const JOB_STATUS = Object.freeze({
+  QUEUED:     'queued',
+  PARSING:    'parsing',
+  ANALYZING:  'analyzing',
+  GENERATING: 'generating',
+  BUILDING:   'building',
+  COMPLETE:   'complete',
+  FAILED:     'failed',
+});
+
+const JOB_TYPE_LABELS = Object.freeze({
+  test_generation: 'Test Generation',
+  impact_analysis: 'Impact Analysis',
+  video_analysis:  'Video Analysis',
+});
+
+const MAX_FILE_SIZE_MB   = 50;
+const MAX_VIDEO_SIZE_MB  = 500;
+const POLL_INTERVAL_MS   = 2000;
+const BATCH_POLL_MS      = 3000;
+
+// ════════════════════════════════════════════════════════
+// ── AUTH STATE & HELPERS ─────────────────────────────────
+// ════════════════════════════════════════════════════════
+
+let _authToken = localStorage.getItem('portal_token') || null;
+let _savedKeys = {};
+
+// Batch state (module-level instead of window.* globals)
+let _tgApiKey     = null;
+let _tgBatchTotal = 1;
+let _lastBatchId  = null;
+
+function _setToken(token) {
+  _authToken = token;
+  if (token) localStorage.setItem('portal_token', token);
+  else        localStorage.removeItem('portal_token');
+}
+
+/** Wrapper around fetch() that auto-attaches Bearer token and handles 401. */
+async function _apiFetch(url, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (_authToken) headers['Authorization'] = `Bearer ${_authToken}`;
+  // Don't set Content-Type for FormData — browser sets boundary automatically
+  if (options.body && !(options.body instanceof FormData) && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  const res = await fetch(url, { ...options, headers });
+  if (res.status === 401) {
+    _setToken(null);
+    _showAuthOverlay();
+    throw new Error('Session expired. Please sign in again.');
+  }
+  return res;
+}
+
+/** Open full-screen login overlay, hide the app. */
+function _showAuthOverlay() {
+  const overlay = document.getElementById('auth-overlay');
+  const sidebar = document.querySelector('.sidebar');
+  const main    = document.querySelector('.main-content');
+  if (overlay) overlay.classList.remove('hidden');
+  if (sidebar) sidebar.style.visibility = 'hidden';
+  if (main)    main.style.visibility    = 'hidden';
+}
+
+/** Close login overlay, show the app. */
+function _hideAuthOverlay() {
+  const overlay = document.getElementById('auth-overlay');
+  const sidebar = document.querySelector('.sidebar');
+  const main    = document.querySelector('.main-content');
+  if (overlay) overlay.classList.add('hidden');
+  if (sidebar) sidebar.style.visibility = '';
+  if (main)    main.style.visibility    = '';
+}
+
+function authShowTab(tab) {
+  document.getElementById('auth-login-form').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('auth-register-form').classList.toggle('hidden', tab !== 'register');
+  document.getElementById('auth-tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('auth-tab-register').classList.toggle('active', tab !== 'login');
+}
+
+async function authLogin(e) {
+  e.preventDefault();
+  const btn    = document.getElementById('auth-login-btn');
+  const errEl  = document.getElementById('auth-login-error');
+  errEl.classList.add('hidden');
+  btn.disabled = true; btn.textContent = 'Signing in…';
+  try {
+    const res = await fetch('/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email:    document.getElementById('auth-login-email').value.trim(),
+        password: document.getElementById('auth-login-password').value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Login failed');
+    _setToken(data.access_token);
+    _onAuthSuccess(data.user, data.saved_keys || {});
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Sign In';
+  }
+}
+
+async function authRegister(e) {
+  e.preventDefault();
+  const btn   = document.getElementById('auth-register-btn');
+  const errEl = document.getElementById('auth-register-error');
+  errEl.classList.add('hidden');
+  btn.disabled = true; btn.textContent = 'Creating account…';
+  try {
+    const res = await fetch('/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: document.getElementById('auth-reg-name').value.trim(),
+        email:    document.getElementById('auth-reg-email').value.trim(),
+        password: document.getElementById('auth-reg-password').value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Registration failed');
+    _setToken(data.access_token);
+    _onAuthSuccess(data.user, {});
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Create Account';
+  }
+}
+
+function authLogout() {
+  _setToken(null);
+  _savedKeys = {};
+  _showAuthOverlay();
+  // Clear provider fields for security
+  ['tg-api-key','ia-api-key','vc-api-key'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  ['tg-oci-config','ia-oci-config'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+function _onAuthSuccess(user, savedKeys) {
+  _savedKeys = savedKeys || {};
+  _updateSidebarUser(user);
+  _populateSavedKeys(_savedKeys);
+  _hideAuthOverlay();
+}
+
+function _updateSidebarUser(user) {
+  const widget = document.getElementById('sidebar-user');
+  if (widget) widget.classList.remove('hidden');
+  const nameEl   = document.getElementById('sidebar-user-name');
+  const emailEl  = document.getElementById('sidebar-user-email');
+  const avatarEl = document.getElementById('sidebar-avatar');
+  const name = user.username || user.email || '?';
+  if (nameEl)   nameEl.textContent  = name;
+  if (emailEl)  emailEl.textContent = user.email || '';
+  if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
+}
+
+function _populateSavedKeys(savedKeys) {
+  if (!savedKeys) return;
+  _savedKeys = savedKeys;
+  // For each prefix, fill the API key field if the current provider matches
+  [['tg', 'tg-api-key'], ['ia', 'ia-api-key'], ['vc', 'vc-api-key']].forEach(([prefix, inputId]) => {
+    const providerEl = document.getElementById(`${prefix}-provider`);
+    const keyEl      = document.getElementById(inputId);
+    if (!providerEl || !keyEl || keyEl.value) return;  // don't overwrite user-typed keys
+    const provider = providerEl.value;
+    if (savedKeys[provider]) keyEl.value = savedKeys[provider];
+  });
+  // OCI
+  if (savedKeys.oci) {
+    ['tg-oci-config','ia-oci-config'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && !el.value) el.value = savedKeys.oci;
+    });
+  }
+}
+
+// Called on DOMContentLoaded — validate stored token or show login
+async function _checkAuth() {
+  if (!_authToken) { _showAuthOverlay(); return; }
+  try {
+    const res = await fetch('/auth/me', {
+      headers: { 'Authorization': `Bearer ${_authToken}` },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      _onAuthSuccess(data, data.saved_keys || {});
+    } else {
+      _setToken(null);
+      _showAuthOverlay();
+    }
+  } catch {
+    // Network error — still show app if we have a token (offline tolerance)
+    if (_authToken) _hideAuthOverlay();
+    else _showAuthOverlay();
+  }
+}
+
 // ── Page Router ───────────────────────────────────────────────────────────────
 
 function navigateTo(page) {
@@ -23,23 +240,36 @@ function navigateTo(page) {
 // ── Provider config hints ─────────────────────────────────────────────────────
 
 const PROVIDER_HINTS = {
-  anthropic: { hint: 'Get your key at console.anthropic.com', placeholder: 'sk-ant-api03-...' },
-  openai:    { hint: 'Get your key at platform.openai.com',   placeholder: 'sk-proj-...' },
-  groq:      { hint: 'Free tier — get your key at console.groq.com', placeholder: 'gsk_...' },
-  gemini:    { hint: 'Get your key at aistudio.google.com',   placeholder: 'AIza...' },
-  oci:       { hint: 'Paste your OCI config JSON below',      placeholder: '' },
+  anthropic:   { hint: 'Get your key at console.anthropic.com', placeholder: 'sk-ant-api03-...' },
+  openai:      { hint: 'Get your key at platform.openai.com',   placeholder: 'sk-proj-...' },
+  groq:        { hint: 'Free tier — get your key at console.groq.com', placeholder: 'gsk_...' },
+  openrouter:  { hint: 'Access 200+ models — get your key at openrouter.ai/keys', placeholder: 'sk-or-v1-...' },
+  gemini:      { hint: 'Get your key at aistudio.google.com',   placeholder: 'AIza...' },
+  oci:         { hint: 'Paste your OCI config JSON below',      placeholder: '' },
+};
+
+// Data privacy notes shown under provider selector
+const PROVIDER_PRIVACY = {
+  anthropic:  { level: 'safe',    msg: '&#128274; Anthropic API: your data is never used to train models (confirmed by Anthropic policy).' },
+  openai:     { level: 'safe',    msg: '&#128274; OpenAI API: data submitted via API is not used for training by default.' },
+  groq:       { level: 'safe',    msg: '&#128274; Groq API: data is not used for model training per their terms of service.' },
+  openrouter: { level: 'caution', msg: '&#9888;&#65039; OpenRouter routes to third-party models. Data privacy depends on the model provider. Prefer paid/private models for sensitive documents.' },
+  gemini:     { level: 'caution', msg: '&#9888;&#65039; Google AI Studio free tier may use prompts to improve Google products. Use a paid Google Cloud / Vertex AI key for sensitive documents.' },
+  oci:        { level: 'safe',    msg: '&#128274; Oracle Cloud Infrastructure: enterprise data isolation, never used for training.' },
 };
 const PROVIDER_MODELS = {
-  anthropic: 'claude-opus-4-5',
-  openai:    'gpt-4o',
-  groq:      'llama-3.3-70b-versatile',
-  gemini:    'gemini-2.0-flash',
-  oci:       'cohere.command-r-plus',
+  anthropic:  'claude-opus-4-5',
+  openai:     'gpt-4o',
+  groq:       'llama-3.3-70b-versatile',
+  openrouter: 'anthropic/claude-3.5-sonnet',
+  gemini:     'gemini-2.5-flash',
+  oci:        'cohere.command-r-plus',
 };
 
 function _applyProviderUI(prefix, provider) {
   document.getElementById(`${prefix}-provider`).value = provider;
-  document.querySelectorAll(`#page-${prefix === 'tg' ? 'testgen' : 'impact'} .provider-tab`).forEach(btn => {
+  const pageId = prefix === 'tg' ? 'testgen' : prefix === 'ia' ? 'impact' : 'video';
+  document.querySelectorAll(`#page-${pageId} .provider-tab`).forEach(btn => {
     btn.classList.toggle('active', btn.dataset.provider === provider);
   });
 
@@ -50,15 +280,38 @@ function _applyProviderUI(prefix, provider) {
   const hintEl = document.getElementById(`${prefix}-provider-hint`);
 
   if (provider === 'oci') {
-    keyPanel.classList.add('hidden');
-    ociPanel.classList.remove('hidden');
+    if (keyPanel) keyPanel.classList.add('hidden');
+    if (ociPanel) ociPanel.classList.remove('hidden');
   } else {
-    keyPanel.classList.remove('hidden');
-    ociPanel.classList.add('hidden');
-    document.getElementById(`${prefix}-api-key`).placeholder = info.placeholder;
-    if (hintEl) hintEl.textContent = info.hint;
+    if (keyPanel) keyPanel.classList.remove('hidden');
+    if (ociPanel) ociPanel.classList.add('hidden');
+    const apiKeyEl = document.getElementById(`${prefix}-api-key`);
+    if (apiKeyEl) apiKeyEl.placeholder = info.placeholder;
   }
   if (modelInput) modelInput.placeholder = `e.g. ${PROVIDER_MODELS[provider]} (leave blank for default)`;
+
+  // Auto-fill saved API key for this provider (don't overwrite if user already typed something)
+  if (provider !== 'oci' && _savedKeys[provider]) {
+    const keyInput = document.getElementById(`${prefix}-api-key`);
+    if (keyInput && !keyInput.value) keyInput.value = _savedKeys[provider];
+  }
+  if (provider === 'oci' && _savedKeys.oci) {
+    const ociInput = document.getElementById(`${prefix}-oci-config`);
+    if (ociInput && !ociInput.value) ociInput.value = _savedKeys.oci;
+  }
+
+  // Show data privacy note
+  const privacyEl = document.getElementById(`${prefix}-privacy-note`);
+  if (privacyEl) {
+    const p = PROVIDER_PRIVACY[provider];
+    if (p) {
+      privacyEl.className = `provider-privacy-note privacy-${p.level}`;
+      privacyEl.innerHTML = p.msg;
+    } else {
+      privacyEl.className = 'provider-privacy-note';
+      privacyEl.innerHTML = '';
+    }
+  }
 }
 
 function _getApiKey(prefix) {
@@ -79,6 +332,40 @@ function formatElapsed(secs) {
   secs = Math.floor(secs);
   if (secs < 60) return secs + 's';
   return Math.floor(secs / 60) + 'm ' + (secs % 60) + 's';
+}
+
+function formatFileSize(bytes) {
+  if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  if (bytes >= 1024)        return (bytes / 1024).toFixed(1) + ' KB';
+  return bytes + ' B';
+}
+
+function _debounce(fn, delay) {
+  let timer;
+  return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
+}
+
+/** Create an interval with simple exponential backoff on consecutive errors.
+ *  Returns { stop } — call stop() to cancel. */
+function _startPoller(pollFn, baseIntervalMs, maxIntervalMs = 30000) {
+  let delay = baseIntervalMs;
+  let errors = 0;
+  let timer = null;
+
+  async function tick() {
+    try {
+      await pollFn();
+      errors = 0;
+      delay = baseIntervalMs;
+    } catch {
+      errors++;
+      delay = Math.min(delay * 2, maxIntervalMs);
+    }
+    if (timer !== null) timer = setTimeout(tick, delay);
+  }
+
+  timer = setTimeout(tick, delay);
+  return { stop() { clearTimeout(timer); timer = null; } };
 }
 
 function _showCards(prefix, active) {
@@ -106,6 +393,7 @@ let tgElapsedInterval = null;
 let tgElapsedSecs = 0;
 let tgSelectedFiles = [];   // multi-file queue
 let tgBatchIndex = 0;       // current file being processed
+let tgIsBatchMode = false;  // true when a ZIP file is selected
 
 function tgSelectProvider(p) { _applyProviderUI('tg', p); tgUpdateButton(); }
 
@@ -133,6 +421,7 @@ function tgUpdateButton() {
 
 // Drop zone
 document.addEventListener('DOMContentLoaded', () => {
+  _checkAuth();   // validate token or show login overlay
   _applyProviderUI('tg', 'anthropic');
   _applyProviderUI('ia', 'anthropic');
 
@@ -167,6 +456,24 @@ function tgOnFileSelected(event) {
 }
 
 function tgHandleFiles(files) {
+  // ZIP file = batch mode
+  if (files.length === 1 && files[0].name.toLowerCase().endsWith('.zip')) {
+    tgIsBatchMode = true;
+    tgSelectedFiles = [files[0]];
+    tgSetDropZone('has-file', files[0].name, `${formatFileSize(files[0].size)} · Batch mode — click to change`);
+    const icon = document.getElementById('tg-drop-icon');
+    if (icon) icon.innerHTML = _ICON_OK;
+    const info = document.getElementById('tg-file-info');
+    if (info) info.classList.add('hidden');
+    const btn = document.getElementById('tg-generate-btn');
+    const btnText = document.getElementById('tg-generate-btn-text');
+    if (btnText) btnText.textContent = 'Upload & Process Batch';
+    tgUpdateButton();
+    return;
+  }
+
+  // Normal mode
+  tgIsBatchMode = false;
   const allowed = ['.pdf', '.docx', '.doc', '.xlsx', '.xls'];
   const valid = []; const errors = [];
 
@@ -174,11 +481,10 @@ function tgHandleFiles(files) {
     const ext = '.' + file.name.split('.').pop().toLowerCase();
     const sizeMB = file.size / (1024 * 1024);
     if (!allowed.includes(ext)) errors.push(`"${file.name}": unsupported type`);
-    else if (sizeMB > 50) errors.push(`"${file.name}": too large (${sizeMB.toFixed(1)} MB, max 50 MB)`);
+    else if (sizeMB > MAX_FILE_SIZE_MB) errors.push(`"${file.name}": too large (${sizeMB.toFixed(1)} MB, max ${MAX_FILE_SIZE_MB} MB)`);
     else valid.push(file);
   });
 
-  // Add valid files, deduplicate by name
   valid.forEach(f => {
     if (!tgSelectedFiles.find(x => x.name === f.name)) tgSelectedFiles.push(f);
   });
@@ -192,6 +498,8 @@ function tgHandleFiles(files) {
   tgRenderFileList();
   if (tgSelectedFiles.length === 1) tgAutoDetectDocType(tgSelectedFiles[0].name);
   if (errors.length) setTimeout(() => alert('Some files were skipped:\n' + errors.join('\n')), 100);
+  const btnText = document.getElementById('tg-generate-btn-text');
+  if (btnText) btnText.textContent = 'Generate Test Cases';
   tgUpdateButton();
 }
 
@@ -209,15 +517,14 @@ function tgRenderFileList() {
     ? tgSelectedFiles[0].name
     : `${count} files selected`;
   document.getElementById('tg-drop-sub').textContent = count === 1
-    ? `${(tgSelectedFiles[0].size / 1048576).toFixed(2)} MB · Click to add more`
+    ? `${formatFileSize(tgSelectedFiles[0].size)} · Click to add more`
     : `Click to add more files`;
 
   // Render file list below zone
   const info = document.getElementById('tg-file-info');
   info.classList.remove('hidden');
   info.innerHTML = tgSelectedFiles.map((f, i) => {
-    const sizeMB = (f.size / 1048576).toFixed(2);
-    return `<div class="file-list-row"><span class="file-list-num">${i+1}</span><span class="file-info-name">${escapeHtml(f.name)}</span><span class="file-info-size">${sizeMB} MB</span><span class="file-remove" onclick="tgRemoveFile(${i})" title="Remove">&#10005;</span></div>`;
+    return `<div class="file-list-row"><span class="file-list-num">${i+1}</span><span class="file-info-name">${escapeHtml(f.name)}</span><span class="file-info-size">${formatFileSize(f.size)}</span><span class="file-remove" onclick="tgRemoveFile(${i})" title="Remove">&#10005;</span></div>`;
   }).join('');
 }
 
@@ -265,6 +572,7 @@ async function tgStartGeneration() {
   if (!tgSelectedFiles.length) return;
   const apiKey = _getApiKey('tg');
   if (!apiKey) { alert('Please enter your API key.'); return; }
+  if (tgIsBatchMode) { await batchStartUpload(); return; }
 
   // Clear any previous error
   const errEl = document.getElementById('tg-error-message');
@@ -296,14 +604,13 @@ async function tgProcessNextFile(apiKey) {
     total > 1 ? `Uploading ${current} of ${total}...` : 'Uploading...';
 
   try {
-    const res = await fetch('/upload', { method: 'POST', body: formData });
+    const res = await _apiFetch('/upload', { method: 'POST', body: formData });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `Upload failed (${res.status})`);
 
     tgJobId = data.job_id;
-    // Store the apiKey on window so the poll callback can start the next file
-    window._tgApiKey = apiKey;
-    window._tgBatchTotal = total;
+    _tgApiKey     = apiKey;
+    _tgBatchTotal = total;
     tgStartProgress(current, total, file.name);
   } catch (err) {
     _showCards('tg', 'error');
@@ -336,28 +643,28 @@ function tgStartProgress(current, total, filename) {
 async function tgPoll() {
   if (!tgJobId) return;
   try {
-    const res = await fetch(`/status/${tgJobId}`);
+    const res = await _apiFetch(`/status/${tgJobId}`);
     if (!res.ok) {
       if (res.status === 404) { tgStopAll(); _showCards('tg', 'error'); document.getElementById('tg-error-message').textContent = 'Job not found. Server may have restarted.'; }
       return;
     }
     const data = await res.json();
     tgUpdateProgress(data);
-    if (data.status === 'complete') {
+    if (data.status === JOB_STATUS.COMPLETE) {
       tgStopAll();
       tgBatchIndex++;
-      const total = window._tgBatchTotal || 1;
+      const total = _tgBatchTotal || 1;
       if (tgBatchIndex < tgSelectedFiles.length) {
         // More files to process — show a brief "File N done" then start next
         const msgEl = document.getElementById('tg-progress-msg');
         if (msgEl) msgEl.textContent = `File ${tgBatchIndex} of ${total} complete. Starting next...`;
-        setTimeout(() => tgProcessNextFile(window._tgApiKey), 800);
+        setTimeout(() => tgProcessNextFile(_tgApiKey), 800);
       } else {
         // All files done — show results for last job; history has all
         tgShowResults(data);
       }
     }
-    else if (data.status === 'failed') { tgStopAll(); _showCards('tg', 'error'); document.getElementById('tg-error-message').textContent = data.error || 'Generation failed.'; }
+    else if (data.status === JOB_STATUS.FAILED) { tgStopAll(); _showCards('tg', 'error'); document.getElementById('tg-error-message').textContent = data.error || 'Generation failed.'; }
   } catch (err) {
     tgStopAll();
     _showCards('tg', 'error');
@@ -418,6 +725,7 @@ function tgShowResults(data) {
   document.getElementById('tg-breakdown-total').textContent = `${total} total`;
 
   _showCards('tg', 'results');
+  _showTrainingToast('test_generation', stats);
 }
 
 function tgStopAll() {
@@ -425,14 +733,30 @@ function tgStopAll() {
   if (tgElapsedInterval) { clearInterval(tgElapsedInterval); tgElapsedInterval = null; }
 }
 
+async function tgAbort() {
+  if (!tgJobId) return;
+  if (!confirm('Cancel this job? The AI process will be stopped.')) return;
+  try {
+    await _apiFetch(`/jobs/${tgJobId}`, { method: 'DELETE' });
+  } catch (e) { /* ignore */ }
+  tgStopAll();
+  _showCards('tg', 'error');
+  document.getElementById('tg-error-message').textContent = 'Job cancelled by user.';
+}
+
 function tgResetToIdle() {
   tgStopAll();
   tgJobId = null;
   tgBatchIndex = 0;
+  tgIsBatchMode = false;
   _showCards('tg', 'idle');
   const bar = document.getElementById('tg-progress-bar');
   if (bar) bar.style.width = '0%';
   document.getElementById('tg-generate-btn-text').textContent = 'Generate Test Cases';
+  const progressEl = document.getElementById('tg-batch-progress');
+  if (progressEl) { progressEl.innerHTML = ''; progressEl.classList.add('hidden'); }
+  const resultsEl = document.getElementById('tg-batch-results');
+  if (resultsEl) resultsEl.classList.add('hidden');
   tgClearFile();
 }
 
@@ -470,15 +794,17 @@ function iaUpdateButton() {
   const btn = document.getElementById('ia-analyze-btn');
   if (!btn) return;
   const apiKey = _getApiKey('ia');
-  let hasInput = false;
-  if (iaInputMode === 'paste') {
-    hasInput = !!document.getElementById('ia-release-text').value.trim();
-  } else {
-    hasInput = iaSelectedFiles.length > 0;
-  }
-  btn.disabled = !hasInput || !apiKey || !!iaPollInterval;
+  // Text/file input is optional — AI uses its knowledge if nothing pasted
+  const hasFile = iaInputMode === 'file' && iaSelectedFiles.length > 0;
+  const hasPaste = iaInputMode === 'paste' && !!document.getElementById('ia-release-text').value.trim();
+  const hasContent = hasFile || hasPaste;
+  btn.disabled = !apiKey || !!iaPollInterval;
   const note = document.getElementById('ia-generate-note');
-  if (note) note.textContent = btn.disabled ? 'Enter release notes and your API key to begin' : '';
+  if (note) {
+    if (!apiKey) note.textContent = 'Enter your API key to begin';
+    else if (!hasContent) note.textContent = 'No notes pasted — AI will use its built-in release knowledge';
+    else note.textContent = '';
+  }
 }
 
 function iaOnFileSelected(event) {
@@ -493,7 +819,7 @@ function iaHandleFiles(files) {
     const ext = '.' + file.name.split('.').pop().toLowerCase();
     const sizeMB = file.size / (1024 * 1024);
     if (!allowed.includes(ext)) errors.push(`"${file.name}": unsupported type`);
-    else if (sizeMB > 50) errors.push(`"${file.name}": too large (${sizeMB.toFixed(1)} MB, max 50 MB)`);
+    else if (sizeMB > MAX_FILE_SIZE_MB) errors.push(`"${file.name}": too large (${sizeMB.toFixed(1)} MB, max ${MAX_FILE_SIZE_MB} MB)`);
     else valid.push(file);
   });
   valid.forEach(f => {
@@ -517,13 +843,12 @@ function iaRenderFileList() {
   if (icon) icon.innerHTML = count > 1 ? `<div class="file-count-badge">${count}</div>` : _ICON_OK;
   document.getElementById('ia-drop-text').textContent = count === 1 ? iaSelectedFiles[0].name : `${count} files selected`;
   document.getElementById('ia-drop-sub').textContent = count === 1
-    ? `${(iaSelectedFiles[0].size / 1048576).toFixed(2)} MB · Click to add more`
+    ? `${formatFileSize(iaSelectedFiles[0].size)} · Click to add more`
     : 'Click to add more files';
   const info = document.getElementById('ia-file-info');
   info.classList.remove('hidden');
   info.innerHTML = iaSelectedFiles.map((f, i) => {
-    const sizeMB = (f.size / 1048576).toFixed(2);
-    return `<div class="file-list-row"><span class="file-list-num">${i+1}</span><span class="file-info-name">${escapeHtml(f.name)}</span><span class="file-info-size">${sizeMB} MB</span><span class="file-remove" onclick="iaRemoveFile(${i})" title="Remove">&#10005;</span></div>`;
+    return `<div class="file-list-row"><span class="file-list-num">${i+1}</span><span class="file-info-name">${escapeHtml(f.name)}</span><span class="file-info-size">${formatFileSize(f.size)}</span><span class="file-remove" onclick="iaRemoveFile(${i})" title="Remove">&#10005;</span></div>`;
   }).join('');
 }
 
@@ -586,7 +911,7 @@ async function iaStartAnalysis() {
   document.getElementById('ia-analyze-btn-text').textContent = 'Submitting...';
 
   try {
-    const res = await fetch('/impact/analyze', { method: 'POST', body: formData });
+    const res = await _apiFetch('/impact/analyze', { method: 'POST', body: formData });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
 
@@ -615,15 +940,15 @@ function iaStartProgress() {
 async function iaPoll() {
   if (!iaJobId) return;
   try {
-    const res = await fetch(`/status/${iaJobId}`);
+    const res = await _apiFetch(`/status/${iaJobId}`);
     if (!res.ok) {
       if (res.status === 404) { iaStopAll(); _showCards('ia', 'error'); document.getElementById('ia-error-message').textContent = 'Job not found.'; }
       return;
     }
     const data = await res.json();
     iaUpdateProgress(data);
-    if (data.status === 'complete') { iaStopAll(); iaShowResults(data); }
-    else if (data.status === 'failed') { iaStopAll(); _showCards('ia', 'error'); document.getElementById('ia-error-message').textContent = data.error || 'Analysis failed.'; }
+    if (data.status === JOB_STATUS.COMPLETE) { iaStopAll(); iaShowResults(data); }
+    else if (data.status === JOB_STATUS.FAILED) { iaStopAll(); _showCards('ia', 'error'); document.getElementById('ia-error-message').textContent = data.error || 'Analysis failed.'; }
   } catch (err) {
     iaStopAll();
     _showCards('ia', 'error');
@@ -683,7 +1008,7 @@ async function iaShowResults(data) {
 
   // Fetch JSON and render in-page detailed view
   try {
-    const res = await fetch(`/download/${iaJobId}?format=json`);
+    const res = await _apiFetch(`/download/${iaJobId}?format=json`);
     if (res.ok) {
       const blob = await res.blob();
       const text = await blob.text();
@@ -694,6 +1019,7 @@ async function iaShowResults(data) {
   } catch (e) { /* detail view optional */ }
 
   _showCards('ia', 'results');
+  _showTrainingToast('impact_analysis', stats);
 }
 
 function iaRenderDetailedView(analysis) {
@@ -804,6 +1130,17 @@ function iaStopAll() {
   if (iaElapsedInterval) { clearInterval(iaElapsedInterval); iaElapsedInterval = null; }
 }
 
+async function iaAbort() {
+  if (!iaJobId) return;
+  if (!confirm('Cancel this impact analysis? The AI process will be stopped.')) return;
+  try {
+    await _apiFetch(`/jobs/${iaJobId}`, { method: 'DELETE' });
+  } catch (e) { /* ignore */ }
+  iaStopAll();
+  _showCards('ia', 'error');
+  document.getElementById('ia-error-message').textContent = 'Analysis cancelled by user.';
+}
+
 function iaResetToIdle() {
   iaStopAll();
   iaJobId = null;
@@ -836,7 +1173,7 @@ function iaPrintPDF() {
 function downloadFile(prefix, format) {
   const jobId = prefix === 'tg' ? tgJobId : prefix === 'ia' ? iaJobId : vcJobId;
   if (!jobId) return;
-  window.location.href = `/download/${jobId}?format=${format}`;
+  window.location.href = `/download/${jobId}?format=${format}&token=${_authToken || ''}`;
 }
 
 
@@ -852,7 +1189,7 @@ async function loadHistory() {
   listEl.innerHTML = '<div class="history-loading">Loading...</div>';
 
   try {
-    const res = await fetch('/history');
+    const res = await _apiFetch('/history');
     const data = await res.json();
     const jobs = data.jobs || [];
 
@@ -865,13 +1202,15 @@ async function loadHistory() {
     if (emptyEl) emptyEl.classList.add('hidden');
 
     listEl.innerHTML = jobs.map(job => {
-      const isComplete = job.status === 'complete';
-      const isFailed = job.status === 'failed';
-      const isRunning = !isComplete && !isFailed;
-      const typeLabel = job.job_type === 'impact_analysis' ? 'Impact Analysis' : job.job_type === 'video_analysis' ? 'Video Capture' : 'Test Generation';
-      const typeBadge = job.job_type === 'impact_analysis' ? 'badge-impact' : job.job_type === 'video_analysis' ? 'badge-video' : 'badge-testgen';
-      const statusClass = isComplete ? 'status-complete' : isFailed ? 'status-failed' : 'status-running';
-      const statusText = isComplete ? 'Complete' : isFailed ? 'Failed' : job.status;
+      const isComplete  = job.status === JOB_STATUS.COMPLETE;
+      const isFailed    = job.status === JOB_STATUS.FAILED;
+      const isNoCases   = isFailed && job.error === 'no_cases';
+      const isRealFail  = isFailed && !isNoCases;
+      const isRunning   = !isComplete && !isFailed;
+      const typeLabel   = JOB_TYPE_LABELS[job.job_type] || job.job_type;
+      const typeBadge   = job.job_type === 'impact_analysis' ? 'badge-impact' : job.job_type === 'video_analysis' ? 'badge-video' : 'badge-testgen';
+      const statusClass = isComplete ? 'status-complete' : isNoCases ? 'status-nocases' : isFailed ? 'status-failed' : 'status-running';
+      const statusText  = isComplete ? 'Complete' : isNoCases ? '0 Cases' : isFailed ? 'Failed' : job.status;
 
       const created = new Date(job.created_at * 1000).toLocaleString();
       const elapsed = formatElapsed(job.elapsed_seconds || 0);
@@ -891,12 +1230,19 @@ async function loadHistory() {
       const params = job.params || {};
       const dlHtml = isComplete ? `
         <div class="history-downloads">
-          ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel" class="dl-link">&#128229; Excel</a>` : ''}
-          ${job.has_json  ? `<a href="/download/${job.job_id}?format=json"  class="dl-link">{ } JSON</a>` : ''}
+          ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link">&#128229; Excel</a>` : ''}
+          ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link">{ } JSON</a>` : ''}
         </div>` : '';
 
+      const cardClass   = isNoCases ? 'history-card-nocases' : isRealFail ? 'history-card-failed' : '';
+      const messageHtml = isNoCases
+        ? `<div class="history-warn">&#9888; ${escapeHtml(job.message || '0 test cases generated.')}</div>`
+        : isRealFail
+        ? `<div class="history-error">&#10060; ${escapeHtml(job.message || 'Job failed.')}</div>`
+        : '';
+
       return `
-        <div class="history-card ${isFailed ? 'history-card-failed' : ''}">
+        <div class="history-card ${cardClass}">
           <div class="history-card-header">
             <div class="history-card-left">
               <span class="history-badge ${typeBadge}">${typeLabel}</span>
@@ -912,7 +1258,7 @@ async function loadHistory() {
               <span>Provider: ${escapeHtml(params.provider || '')}</span>
             </div>
             ${statsHtml}
-            ${isFailed ? `<div class="history-error">${escapeHtml(job.message || '')}</div>` : ''}
+            ${messageHtml}
             ${dlHtml}
           </div>
         </div>`;
@@ -1051,7 +1397,7 @@ async function vcStartAnalysis() {
   document.getElementById('vc-analyze-btn-text').textContent = 'Uploading...';
 
   try {
-    const res = await fetch('/video/upload', { method: 'POST', body: formData });
+    const res = await _apiFetch('/video/upload', { method: 'POST', body: formData });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `Upload failed (${res.status})`);
     vcJobId = data.job_id;
@@ -1077,14 +1423,14 @@ function vcStartProgress() {
 async function vcPoll() {
   if (!vcJobId) return;
   try {
-    const res = await fetch(`/status/${vcJobId}`);
+    const res = await _apiFetch(`/status/${vcJobId}`);
     if (!res.ok) {
       if (res.status === 404) { vcStopAll(); _showCards('vc', 'error'); document.getElementById('vc-error-message').textContent = 'Job not found.'; }
       return;
     }
     const data = await res.json();
     vcUpdateProgress(data);
-    if (data.status === 'complete') { vcStopAll(); vcShowResults(data); }
+    if (data.status === 'complete') { vcStopAll(); vcShowResults(data); _showTrainingToast('video_analysis', data.stats); }
     else if (data.status === 'failed') { vcStopAll(); _showCards('vc', 'error'); document.getElementById('vc-error-message').textContent = data.error || 'Analysis failed.'; }
   } catch (err) {
     vcStopAll(); _showCards('vc', 'error');
@@ -1129,7 +1475,7 @@ async function vcShowResults(data) {
 
   // Fetch JSON and render in-page step preview
   try {
-    const res = await fetch(`/download/${vcJobId}?format=json`);
+    const res = await _apiFetch(`/download/${vcJobId}?format=json`);
     if (res.ok) {
       const blob = await res.blob();
       const full = JSON.parse(await blob.text());
@@ -1215,43 +1561,94 @@ function vcResetToIdle() {
   vcClearFile();
 }
 
+// ── Training Toast ──────────────────────────────────────────────────────────
+
+function _showTrainingToast(jobType, stats) {
+  const toast = document.getElementById('training-toast');
+  const sub = document.getElementById('training-toast-sub');
+  if (!toast || !sub) return;
+
+  let detail = '';
+  if (jobType === 'impact_analysis') {
+    const release = (stats && stats.release_version) ? ` · ${stats.release_version}` : '';
+    const modules = (stats && stats.total_impacted_modules) ? ` · ${stats.total_impacted_modules} modules` : '';
+    detail = `Impact Analysis${release}${modules}`;
+  } else if (jobType === 'test_generation') {
+    const tc = (stats && stats.test_cases_count) ? ` · ${stats.test_cases_count} test cases` : '';
+    const mod = (stats && stats.detected_module && stats.detected_module !== 'Oracle Fusion') ? ` · ${stats.detected_module}` : '';
+    detail = `Test Generation${mod}${tc}`;
+  } else {
+    detail = 'Result auto-saved';
+  }
+
+  sub.innerHTML = `${escapeHtml(detail)} &mdash; now available for Claude, Grok, OpenAI &amp; Gemini`;
+  toast.classList.remove('hidden');
+  // Auto-dismiss after 7s
+  clearTimeout(toast._dismissTimer);
+  toast._dismissTimer = setTimeout(() => toast.classList.add('hidden'), 7000);
+}
+
 // ── Knowledge Base ──────────────────────────────────────────────────────────
 
 let kbAllEntries = [];
 let kbUploadFile = null;
 
+function kbToggleImport() {
+  const panel = document.getElementById('kb-import-panel');
+  const btn = document.getElementById('kb-import-toggle-btn');
+  if (!panel) return;
+  const isHidden = panel.classList.toggle('hidden');
+  if (btn) btn.textContent = isHidden ? '↑ Import JSON' : '✕ Close Import';
+}
+
 async function kbLoad() {
   try {
     const [entriesRes, statsRes] = await Promise.all([
-      fetch('/kb/entries'),
-      fetch('/kb/stats'),
+      _apiFetch('/kb/entries'),
+      _apiFetch('/kb/stats'),
     ]);
     const entriesData = await entriesRes.json();
     const statsData = await statsRes.json();
     kbAllEntries = entriesData.entries || [];
-    kbRenderStats(statsData);
+    kbRenderStats(statsData, kbAllEntries);
     kbApplyFilters();
   } catch (e) {
-    console.error('KB load failed:', e);
+    console.error('Knowledge Base load failed:', e);
   }
 }
 
-function kbRenderStats(stats) {
+function kbRenderStats(stats, entries = []) {
   const row = document.getElementById('kb-stats-row');
   if (!row) return;
-  const items = [
-    { label: 'Total Entries', value: stats.total_entries || 0, icon: '📚' },
-    { label: 'Test Generation', value: stats.test_generation_count || 0, icon: '✅' },
-    { label: 'Impact Analysis', value: stats.impact_analysis_count || 0, icon: '📊' },
-    { label: 'Storage', value: (stats.storage_kb || 0) + ' KB', icon: '💾' },
+
+  const iaEntries = entries.filter(e => e.entry_type === 'impact_analysis');
+  const tgEntries = entries.filter(e => e.entry_type === 'test_generation');
+  const vaEntries = entries.filter(e => e.entry_type === 'video_analysis');
+
+  const totalSessions      = entries.length;
+  const breakingChanges    = iaEntries.reduce((s, e) => s + ((e.summary || {}).breaking_changes || 0), 0);
+  const highRiskCount      = iaEntries.filter(e => ['High', 'Critical'].includes((e.meta || {}).overall_risk)).length;
+  const actionsCount       = iaEntries.reduce((s, e) => s + ((e.recommended_actions || []).length) + ((e.regression_test_areas || []).length), 0);
+  const testCasesTotal     = tgEntries.reduce((s, e) => s + ((e.summary || {}).test_cases_count || 0), 0);
+  const videoStepsTotal    = vaEntries.reduce((s, e) => s + ((e.summary || {}).steps_count || 0), 0);
+
+  const cards = [
+    { label: 'Sessions Analysed',   value: totalSessions,   color: '#1E3C78', sub: `${tgEntries.length} doc · ${iaEntries.length} impact · ${vaEntries.length} video` },
+    { label: 'Breaking Changes',    value: breakingChanges, color: '#dc2626', sub: `across ${iaEntries.length} impact analyses` },
+    { label: 'High Risks Identified', value: highRiskCount, color: '#ea1b3d', sub: 'High or Critical severity' },
+    { label: 'Actions Suggested',   value: actionsCount,    color: '#7c1fa8', sub: 'Remediations + regression areas' },
   ];
-  row.innerHTML = items.map(s => `
-    <div class="stat-card">
-      <div class="stat-icon">${s.icon}</div>
-      <div class="stat-value">${s.value}</div>
-      <div class="stat-label">${s.label}</div>
+
+  row.innerHTML = cards.map(c => `
+    <div class="stat-card" style="--color:${c.color}">
+      <div class="stat-value">${c.value}</div>
+      <div class="stat-label">${c.label}</div>
+      <div class="stat-sub">${c.sub}</div>
     </div>
   `).join('');
+
+  const badge = document.getElementById('kb-storage-badge');
+  if (badge) badge.textContent = `💾 ${stats.storage_kb || 0} KB`;
 }
 
 function kbApplyFilters() {
@@ -1278,47 +1675,144 @@ function kbRenderList(entries) {
   list.innerHTML = entries.map(e => {
     const meta = e.meta || {};
     const summary = e.summary || {};
+    const isVA = e.entry_type === 'video_analysis';
     const isTG = e.entry_type === 'test_generation';
-    const typeLabel = isTG ? 'Test Gen' : 'Impact';
-    const typeCls = isTG ? 'badge-testgen' : 'badge-impact';
+    const isTR = e.entry_type === 'training';
+    const trainingType = (e.training_type || meta.training_type || '');
+    const typeLabel = isTG ? 'Test Generation' : isVA ? 'Video Analysis' : isTR ? (trainingType === 'business_process' ? 'Business Process' : 'Training: Test Cases') : 'Impact Analysis';
+    const typeCls = isTG ? 'badge-testgen' : isVA ? 'badge-video' : isTR ? 'badge-training' : 'badge-impact';
     const sourceBadge = e.source === 'auto_save'
-      ? '<span style="background:#d1fae5;color:#065f46;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600">AUTO</span>'
-      : '<span style="background:#dbeafe;color:#1e40af;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:600">UPLOADED</span>';
-    const stats = isTG
-      ? `${summary.test_cases_count || 0} test cases &middot; ${summary.requirements_count || 0} requirements`
-      : `${summary.total_impacted_modules || 0} modules &middot; ${summary.high_severity_count || 0} high severity`;
+      ? '<span class="kb-source-badge kb-source-auto">AUTO-TRAINED</span>'
+      : '<span class="kb-source-badge kb-source-upload">UPLOADED</span>';
+
+    const riskLevel = (meta.overall_risk || '').replace(/\s/g, '_');
+    const modelShort = meta.model ? meta.model.replace('claude-','').replace('gpt-','').replace('gemini-','') : '';
+
+    let statsHtml = '';
+    if (isTG) {
+      statsHtml = `<div class="history-stats">
+        <span><strong>${summary.test_cases_count || 0}</strong> test cases</span>
+        <span>${summary.requirements_count || 0} requirements</span>
+        <span>${summary.positive_count || 0} pos / ${summary.negative_count || 0} neg / ${summary.boundary_count || 0} boundary</span>
+        <span>${summary.elapsed_seconds ? summary.elapsed_seconds + 's' : ''}</span>
+      </div>`;
+    } else if (isVA) {
+      statsHtml = `<div class="history-stats">
+        <span><strong>${summary.steps_count || 0}</strong> test steps</span>
+        <span>${summary.frames_analyzed || 0} frames analyzed</span>
+        <span>Result: ${escapeHtml(meta.actual_result || '—')}</span>
+        ${meta.process_name ? `<span>${escapeHtml(meta.process_name)}</span>` : ''}
+      </div>`;
+    } else if (isTR) {
+      const tcCount = summary.test_case_count || (e.test_cases || []).length || 0;
+      statsHtml = `<div class="history-stats">
+        <span><strong>${tcCount}</strong> ${trainingType === 'business_process' ? 'pages/sections extracted' : 'test cases imported'}</span>
+        <span>${escapeHtml(trainingType === 'business_process' ? 'Business Process Context' : 'Test Case Training Data')}</span>
+        ${meta.source_filename ? `<span>&#128196; ${escapeHtml(meta.source_filename)}</span>` : ''}
+      </div>`;
+    } else {
+      const actions = (e.recommended_actions || []).slice(0, 3);
+      const regAreas = (e.regression_test_areas || []).slice(0, 3);
+      const actionsHtml = actions.length ? `
+        <div class="kb-actions-section">
+          <div class="kb-actions-title">Recommended Actions</div>
+          ${actions.map(a => `<div class="kb-action-item">
+            <span class="kb-action-priority kb-priority-${(a.priority||'').replace(/\s+/g,'-')}">${escapeHtml(a.priority||'')}</span>
+            <span>${escapeHtml(a.title||'')}</span>
+            <span class="kb-action-cat">${escapeHtml(a.category||'')}</span>
+          </div>`).join('')}
+        </div>` : '';
+      const regHtml = regAreas.length ? `
+        <div class="kb-actions-section">
+          <div class="kb-actions-title">Regression Test Areas</div>
+          ${regAreas.map(r => `<div class="kb-action-item">
+            <span class="kb-action-priority kb-priority-${escapeHtml(r.priority||'')}">${escapeHtml(r.priority||'')}</span>
+            <span>${escapeHtml(r.area||'')}</span>
+          </div>`).join('')}
+        </div>` : '';
+      statsHtml = `<div class="history-stats">
+        <span><strong>${summary.total_impacted_modules || 0}</strong> modules impacted</span>
+        <span>${summary.high_severity_count || 0} high severity</span>
+        <span>${summary.breaking_changes || 0} breaking changes</span>
+        ${meta.overall_risk ? `<span class="kb-risk-badge kb-risk-${riskLevel}">Risk: ${escapeHtml(meta.overall_risk)}</span>` : ''}
+      </div>${actionsHtml}${regHtml}`;
+    }
+
     const kws = (e.keywords || []).slice(0, 6).map(k =>
-      `<span style="background:#f3f4f6;padding:2px 8px;border-radius:10px;font-size:11px">${escapeHtml(k)}</span>`
-    ).join(' ');
+      `<span class="kb-keyword">${escapeHtml(k)}</span>`
+    ).join('');
+
     const date = e.created_at ? new Date(e.created_at).toLocaleString() : '';
+    const moduleDisplay = !meta.module || meta.module === 'All' ? 'All Modules' : meta.module;
+    const release = meta.oracle_release ? `<span class="history-release">${escapeHtml(meta.oracle_release)}</span>` : '';
+    const moduleSpan = `<span class="history-module">${escapeHtml(moduleDisplay)}</span>`;
+    const modelBadge = modelShort ? `<span class="kb-model-badge" title="${escapeHtml(meta.model || '')}">${escapeHtml(modelShort)}</span>` : '';
+    const providerDot = meta.provider ? `<span class="provider-dot provider-dot-${meta.provider}" title="${escapeHtml(meta.provider)}" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--${meta.provider}-color,#aaa);vertical-align:middle;margin-right:2px"></span>` : '';
+
     return `
-      <div class="card" style="padding:16px">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <div class="history-card">
+        <div class="history-card-header">
+          <div class="history-card-left">
             <span class="history-badge ${typeCls}">${typeLabel}</span>
+            ${moduleSpan}
+            ${release}
             ${sourceBadge}
-            <span style="font-weight:600">${escapeHtml(meta.module || 'Unknown')}</span>
-            <span style="color:#6b7280">${escapeHtml(meta.oracle_release || '')}</span>
           </div>
-          <button onclick="kbDelete('${e.kb_id}')" style="background:none;border:none;cursor:pointer;color:#ef4444;font-size:13px;white-space:nowrap;padding:0" title="Delete">&#128465; Delete</button>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${providerDot}${modelBadge}
+            <button onclick="kbDelete('${escapeHtml(e.kb_id)}')" class="kb-delete-btn" title="Delete">&#128465;</button>
+          </div>
         </div>
-        <div style="color:#6b7280;font-size:13px;margin-top:6px">${stats}</div>
-        <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:4px">${kws}</div>
-        <div style="color:#9ca3af;font-size:11px;margin-top:6px">${date} &middot; ${escapeHtml(meta.provider || '')} ${escapeHtml(meta.model || '')}</div>
-      </div>
-    `;
+        <div class="history-card-body">
+          <div class="history-meta">
+            <span>&#128336; ${escapeHtml(date)}</span>
+            ${meta.doc_type ? `<span>Doc: ${escapeHtml(meta.doc_type)}</span>` : ''}
+            ${meta.source_filename ? `<span title="${escapeHtml(meta.source_filename)}">&#128196; ${escapeHtml(meta.source_filename.length > 30 ? meta.source_filename.slice(0,28)+'…' : meta.source_filename)}</span>` : ''}
+          </div>
+          ${statsHtml}
+          ${kws ? `<div class="kb-keywords-row">${kws}</div>` : ''}
+        </div>
+      </div>`;
   }).join('');
 }
 
+function kbDownloadTemplate() {
+  if (!_authToken) return;
+  window.location.href = `/kb/template?token=${encodeURIComponent(_authToken)}`;
+}
+
 async function kbDelete(kbId) {
-  if (!confirm('Delete this KB entry? This cannot be undone.')) return;
+  if (!confirm('Delete this Knowledge Base entry? This cannot be undone.')) return;
   try {
-    const res = await fetch(`/kb/entries/${kbId}`, { method: 'DELETE' });
+    const res = await _apiFetch(`/kb/entries/${kbId}`, { method: 'DELETE' });
     if (res.ok) kbLoad();
     else alert('Delete failed.');
   } catch (e) {
     alert('Delete failed: ' + e.message);
   }
+}
+
+const KB_TYPE_CONFIG = {
+  test_cases:       { accept: '.xlsx,.xls,.csv', hint: 'Excel/CSV columns: TC ID, Test Case Name, Test Type, Priority, Steps, Expected Result, Test Data', label: 'Excel / CSV File' },
+  business_process: { accept: '.pdf,.docx,.doc,.txt', hint: 'Upload FDD, TDD, SOP, or any process document (PDF, Word, Text)', label: 'Process Document' },
+  test_generation:  { accept: '.json', hint: 'Export from a previous test generation job (JSON format)', label: 'JSON Export File' },
+  impact_analysis:  { accept: '.json', hint: 'Export from a previous impact analysis job (JSON format)', label: 'JSON Export File' },
+};
+
+function kbUploadTypeChanged() {
+  const type = document.getElementById('kb-upload-type').value;
+  const cfg = KB_TYPE_CONFIG[type] || KB_TYPE_CONFIG.test_cases;
+  const input = document.getElementById('kb-file-input');
+  const hint = document.getElementById('kb-upload-hint');
+  const label = document.getElementById('kb-file-label');
+  const zone = document.getElementById('kb-drop-zone');
+  if (input) input.accept = cfg.accept;
+  if (hint) hint.textContent = cfg.hint;
+  if (label) label.textContent = cfg.label;
+  if (zone) zone.querySelector('.drop-text').textContent = 'Click to select file';
+  kbUploadFile = null;
+  const btn = document.getElementById('kb-upload-btn');
+  if (btn) btn.disabled = true;
 }
 
 function kbOnFile(event) {
@@ -1334,24 +1828,27 @@ function kbOnFile(event) {
 async function kbUpload() {
   if (!kbUploadFile) return;
   const statusEl = document.getElementById('kb-upload-status');
-  if (statusEl) { statusEl.style.display = ''; statusEl.style.color = '#6b7280'; statusEl.textContent = 'Uploading...'; }
+  if (statusEl) { statusEl.style.display = ''; statusEl.style.color = '#6b7280'; statusEl.textContent = 'Uploading and processing...'; }
   const btn = document.getElementById('kb-upload-btn');
   if (btn) btn.disabled = true;
 
   const formData = new FormData();
   formData.append('file', kbUploadFile);
   formData.append('entry_type', document.getElementById('kb-upload-type').value);
+  formData.append('module', document.getElementById('kb-upload-module').value);
 
   try {
-    const res = await fetch('/kb/upload', { method: 'POST', body: formData });
+    const res = await _apiFetch('/kb/upload', { method: 'POST', body: formData });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Upload failed');
-    if (statusEl) { statusEl.style.color = '#065f46'; statusEl.textContent = 'Added to KB successfully.'; }
+    const msg = data.test_case_count ? `Imported ${data.test_case_count} test cases — model will use these for future generation.`
+              : data.message || 'Added to Knowledge Base.';
+    if (statusEl) { statusEl.style.color = '#065f46'; statusEl.textContent = msg; }
     kbUploadFile = null;
     const fileInput = document.getElementById('kb-file-input');
     if (fileInput) fileInput.value = '';
     const zone = document.getElementById('kb-drop-zone');
-    if (zone) zone.querySelector('.drop-text').textContent = 'Drop JSON or Excel';
+    if (zone) zone.querySelector('.drop-text').textContent = 'Click to select file';
     kbLoad();
   } catch (e) {
     if (statusEl) { statusEl.style.color = '#dc2626'; statusEl.textContent = 'Error: ' + e.message; }
@@ -1428,10 +1925,10 @@ async function ociTestConnection(prefix) {
   const btn = document.getElementById(`${prefix}-oci-test-btn`);
   if (btn) { btn.disabled = true; btn.textContent = 'Testing...'; }
   try {
-    const res = await fetch('/test-oci-connection', {
+    const res = await _apiFetch('/test-oci-connection', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: ta.value,
+      body: JSON.stringify({ oci_config: ta.value }),
     });
     const data = await res.json();
     alert(res.ok ? '✅ ' + (data.message || 'Connection successful!') : '❌ ' + (data.detail || 'Connection failed.'));
@@ -1492,10 +1989,10 @@ async function jiraSubmit() {
   }
 
   try {
-    const res = await fetch('/export/jira', {
+    const res = await _apiFetch(`/export/jira/${jobId}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ job_id: jobId, jira_url: jiraUrl, username, api_token: apiToken, project_key: projectKey, issue_type: issueType }),
+      body: JSON.stringify({ jira_url: jiraUrl, username, api_token: apiToken, project_key: projectKey, issue_type: issueType }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Export failed');
@@ -1527,8 +2024,7 @@ function batchHandleFile(event) {
 }
 
 async function batchStartUpload() {
-  const input = document.getElementById('tg-batch-input');
-  if (!input || !input.files[0]) return;
+  if (!tgSelectedFiles.length || !tgIsBatchMode) return;
   const apiKey = _getApiKey('tg');
   if (!apiKey) { alert('Please enter your API key.'); return; }
 
@@ -1536,21 +2032,23 @@ async function batchStartUpload() {
   const webhook  = (document.getElementById('tg-webhook') || {}).value || '';
 
   const formData = new FormData();
-  formData.append('file', input.files[0]);
+  formData.append('file', tgSelectedFiles[0]);
   formData.append('api_key', apiKey);
   formData.append('provider', provider);
   formData.append('model', document.getElementById('tg-model').value.trim());
   formData.append('doc_type', document.getElementById('tg-doc-type').value);
   if (webhook.trim()) formData.append('notify_webhook', webhook.trim());
 
-  const btn = document.getElementById('tg-batch-start-btn');
-  if (btn) { btn.disabled = true; btn.textContent = 'Uploading…'; }
+  const btn = document.getElementById('tg-generate-btn');
+  if (btn) { btn.disabled = true; }
+  const btnText = document.getElementById('tg-generate-btn-text');
+  if (btnText) btnText.textContent = 'Uploading…';
 
   const progressEl = document.getElementById('tg-batch-progress');
   if (progressEl) progressEl.classList.remove('hidden');
 
   try {
-    const res = await fetch('/batch/upload', { method: 'POST', body: formData });
+    const res = await _apiFetch('/batch/upload', { method: 'POST', body: formData });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Batch upload failed');
     _batchJobId = data.batch_id;
@@ -1558,17 +2056,20 @@ async function batchStartUpload() {
     _batchPollTimer = setInterval(batchPoll, 3000);
   } catch (e) {
     if (progressEl) progressEl.innerHTML = `<div class="error-msg">❌ ${escapeHtml(e.message)}</div>`;
-    if (btn) { btn.disabled = false; btn.textContent = 'Start Batch'; }
+    const genBtn = document.getElementById('tg-generate-btn');
+    const genBtnText = document.getElementById('tg-generate-btn-text');
+    if (genBtn) genBtn.disabled = false;
+    if (genBtnText) genBtnText.textContent = 'Upload & Process Batch';
   }
 }
 
 async function batchPoll() {
   if (!_batchJobId) return;
   try {
-    const res = await fetch(`/batch/status/${_batchJobId}`);
+    const res = await _apiFetch(`/batch/status/${_batchJobId}`);
     const data = await res.json();
     batchRenderProgress(data);
-    if (data.status === 'done' || data.status === 'error') {
+    if (data.status === 'complete' || data.status === 'partial' || data.status === 'failed' || data.status === 'done' || data.status === 'error') {
       clearInterval(_batchPollTimer);
       _batchPollTimer = null;
       batchShowResults(data);
@@ -1581,10 +2082,12 @@ async function batchPoll() {
 function batchRenderProgress(data) {
   const progressEl = document.getElementById('tg-batch-progress');
   if (!progressEl) return;
-  const pct = data.total > 0 ? Math.round((data.completed / data.total) * 100) : 0;
+  // API returns 'succeeded' not 'completed'
+  const completed = data.succeeded !== undefined ? data.succeeded : (data.completed || 0);
+  const pct = data.total > 0 ? Math.round((completed / data.total) * 100) : 0;
   progressEl.innerHTML = `
     <div style="margin-bottom:8px;font-size:13px;color:#374151">
-      Processing batch: <strong>${data.completed}</strong> / <strong>${data.total}</strong> files
+      Processing batch: <strong>${completed}</strong> / <strong>${data.total}</strong> files
       ${data.failed ? `&nbsp;·&nbsp;<span style="color:#dc2626">${data.failed} failed</span>` : ''}
     </div>
     <div style="background:#e5e7eb;border-radius:6px;height:8px;overflow:hidden">
@@ -1596,15 +2099,16 @@ function batchRenderProgress(data) {
 function batchShowResults(data) {
   const resultsEl = document.getElementById('tg-batch-results');
   if (resultsEl) resultsEl.classList.remove('hidden');
+  const completed = data.succeeded !== undefined ? data.succeeded : (data.completed || 0);
   const progressEl = document.getElementById('tg-batch-progress');
-  if (progressEl) progressEl.innerHTML += `<div style="margin-top:8px;font-size:13px;color:#065f46;font-weight:500">✅ Batch complete — ${data.completed} files processed</div>`;
+  if (progressEl) progressEl.innerHTML += `<div style="margin-top:8px;font-size:13px;color:#065f46;font-weight:500">✅ Batch complete — ${completed} files processed</div>`;
   // Store batch_id for download
-  window._lastBatchId = _batchJobId;
+  _lastBatchId = _batchJobId;
 }
 
 async function batchDownload() {
-  if (!window._lastBatchId) return;
-  window.location.href = `/batch/download/${window._lastBatchId}`;
+  if (!_lastBatchId) return;
+  window.location.href = `/batch/download/${_lastBatchId}?token=${_authToken || ''}`;
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -1619,8 +2123,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (tgEl) tgEl.value = saved;
     if (iaEl) iaEl.value = saved;
   }
+  const _saveWebhook = _debounce(val => localStorage.setItem('notify_webhook', val), 500);
   ['tg-webhook', 'ia-webhook'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('input', () => localStorage.setItem('notify_webhook', el.value));
+    if (el) el.addEventListener('input', () => _saveWebhook(el.value));
   });
 });

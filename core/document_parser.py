@@ -260,3 +260,81 @@ def truncate_for_llm(text: str, max_chars: int = 50000) -> str:
         return text
     # Keep first 40k + last 10k to preserve intro and conclusions
     return text[:40000] + "\n\n[...document truncated for analysis...]\n\n" + text[-10000:]
+
+
+def split_by_sections(text: str, section_patterns: list[str]) -> list[dict]:
+    """
+    Split document text into named sections using a list of heading patterns.
+    Returns list of {"section_name": str, "content": str, "index": int}.
+    Falls back to a single section with the full text if no patterns match.
+
+    Each pattern is matched as a heading: it must appear at the start of a line
+    (optionally preceded by numbers/bullets) or be a standalone line.
+    """
+    import re
+
+    if not section_patterns:
+        return [{"section_name": "Full Document", "content": text, "index": 0}]
+
+    # Build a combined regex that finds any section heading
+    escaped = [re.escape(p) for p in section_patterns]
+    heading_pattern = re.compile(
+        r"(?m)^[\s\d\.\-]*(" + "|".join(escaped) + r")\s*$",
+        re.IGNORECASE,
+    )
+
+    # Find all heading positions
+    matches = list(heading_pattern.finditer(text))
+    if not matches:
+        return [{"section_name": "Full Document", "content": text, "index": 0}]
+
+    sections = []
+    for i, match in enumerate(matches):
+        section_name = match.group(1).strip()
+        start = match.end()
+        end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
+        content = text[start:end].strip()
+        if content:
+            sections.append({
+                "section_name": section_name,
+                "content": content,
+                "index": i,
+            })
+
+    # If text before first heading is substantial, add as preamble
+    preamble = text[:matches[0].start()].strip()
+    if len(preamble) > 200:
+        sections.insert(0, {"section_name": "Overview / Preamble", "content": preamble, "index": -1})
+
+    return sections
+
+
+def extract_custom_paragraphs(text: str, keywords: list[str]) -> list[dict]:
+    """
+    Scan text for paragraphs containing any of the given keywords (case-insensitive).
+    Returns list of {"text": str, "keyword_matched": str}.
+    Used for client-specific customisation extraction (e.g. SolarEdge decisions).
+    """
+    import re
+
+    if not keywords:
+        return []
+
+    paragraphs = re.split(r"\n\s*\n", text)
+    results = []
+    seen = set()
+
+    for para in paragraphs:
+        para = para.strip()
+        if len(para) < 30:
+            continue
+        para_lower = para.lower()
+        for kw in keywords:
+            if kw.lower() in para_lower:
+                key = para[:80].lower()
+                if key not in seen:
+                    seen.add(key)
+                    results.append({"text": para, "keyword_matched": kw})
+                break  # one match per paragraph is enough
+
+    return results

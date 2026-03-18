@@ -19,10 +19,14 @@ from enum import Enum
 from pathlib import Path
 from typing import Optional
 
-from fastapi import BackgroundTasks, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+
+import core.database as _db
+from core.auth import get_current_user, hash_password, verify_password, create_access_token
 
 from core.document_parser import parse_document
 from core.output_builder import build_excel, build_json, build_word
@@ -46,10 +50,10 @@ UPLOAD_DIR = BASE_DIR / "uploads"
 OUTPUT_DIR = BASE_DIR / "outputs"
 MAX_FILE_SIZE_MB = 50
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc", ".xlsx", ".xls"}
-ALLOWED_PROVIDERS = {"anthropic", "openai", "groq", "gemini", "oci"}
+ALLOWED_PROVIDERS = {"anthropic", "openai", "groq", "openrouter", "gemini", "oci"}
 VIDEO_ALLOWED_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
 VIDEO_MAX_FILE_SIZE_MB = 500
-JOB_EXPIRY_SECONDS = 7200  # 2 hours
+JOB_EXPIRY_SECONDS = 172800  # 2 days
 MAX_JOB_STORE_SIZE = 500
 
 UPLOAD_DIR.mkdir(exist_ok=True)
@@ -133,6 +137,54 @@ def _safe_params(params: dict) -> dict:
     return p
 
 
+def _resolve_ai_config(params: dict) -> tuple:
+    """Extract provider, api_key, and model from job params (resolves default model)."""
+    provider = params.get("provider", "anthropic")
+    api_key = params.get("api_key", "")
+    model = params.get("model") or get_default_model(provider)
+    params["model"] = model
+    return provider, api_key, model
+
+
+def _cleanup_file(path: str) -> None:
+    """Delete a temp upload file, logging any unexpected errors."""
+    try:
+        if os.path.exists(path):
+            os.remove(path)
+    except FileNotFoundError:
+        pass
+    except Exception as e:
+        logger.warning("Failed to delete temp file %s: %s", path, e)
+
+
+_ALLOWED_WEBHOOK_SCHEMES = {"https", "http"}
+_BLOCKED_HOSTS = {"localhost", "127.0.0.1", "0.0.0.0", "::1"}
+
+
+def _validate_webhook_url(url: str) -> None:
+    """Raise HTTPException if webhook URL is invalid or targets a private host."""
+    from urllib.parse import urlparse
+    try:
+        parsed = urlparse(url)
+        if parsed.scheme not in _ALLOWED_WEBHOOK_SCHEMES:
+            raise HTTPException(400, "Webhook URL must use http or https scheme.")
+        hostname = (parsed.hostname or "").lower()
+        if hostname in _BLOCKED_HOSTS:
+            raise HTTPException(400, "Webhook URL cannot target localhost.")
+        # Block private IP ranges (10.x, 172.16-31.x, 192.168.x)
+        import ipaddress
+        try:
+            addr = ipaddress.ip_address(hostname)
+            if addr.is_private or addr.is_loopback or addr.is_link_local:
+                raise HTTPException(400, "Webhook URL targets a private/internal address.")
+        except ValueError:
+            pass  # not an IP address — hostname is fine
+    except HTTPException:
+        raise
+    except Exception:
+        raise HTTPException(400, "Invalid webhook URL.")
+
+
 async def _send_notifications(job: "Job", params: dict):
     """Send Slack webhook notification on job completion or failure."""
     webhook_url = params.get("notify_webhook")
@@ -164,7 +216,7 @@ async def _send_notifications(job: "Job", params: dict):
 
 # ─── Background: Test Generation Job ─────────────────────────────────────────
 
-async def run_generation_job(job_id: str, file_path: str, params: dict):
+async def run_generation_job(job_id: str, file_path: str, params: dict, user_id: int = 0):
     job = JOB_STORE[job_id]
     start_time = time.time()
 
@@ -193,30 +245,40 @@ async def run_generation_job(job_id: str, file_path: str, params: dict):
 
         # ── Step 2: Create AI client ──
         _update_job(job, JobStatus.ANALYZING, 20, "Connecting to AI provider...")
-        provider = params.get("provider", "anthropic")
-        api_key = params.get("api_key", "")
-        model = params.get("model") or get_default_model(provider)
-        params["model"] = model
+        provider, api_key, model = _resolve_ai_config(params)
         job.params = _safe_params(params)  # refresh with resolved model
 
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
 
-        # ── Step 3: Extract requirements ──
+        # ── Step 3: Resolve project config ──
+        from core.project_config import build_client_config
+        client_name = params.get("client_name", "").strip()
+        project_context = params.get("project_context", "").strip()
+        detected_module_for_cfg = params.get("module", "AUTO")
+        project_cfg = build_client_config(
+            client_name=client_name,
+            module=detected_module_for_cfg,
+            context_block=project_context,
+        )
+
+        # ── Step 4: Extract requirements ──
         _update_job(job, JobStatus.ANALYZING, 30, f"Analyzing document with {model}...")
         requirements = await asyncio.to_thread(
-            extract_requirements, client, provider, model, parsed, params
+            extract_requirements, client, provider, model, parsed, params, project_config=project_cfg
         )
 
         req_count = len(requirements.get("functional_requirements", []))
         bp_count = len(requirements.get("business_processes", []))
-        _update_job(
-            job, JobStatus.ANALYZING, 55,
-            f"Found {bp_count} business processes, {req_count} requirements. Generating test cases..."
+        sec_count = len(requirements.get("_doc_sections", []))
+        msg = (
+            f"Found {sec_count} named sections. Generating test cases per section..."
+            if sec_count > 1
+            else f"Found {bp_count} business processes, {req_count} requirements. Generating test cases..."
         )
+        _update_job(job, JobStatus.ANALYZING, 55, msg)
 
-        # ── Step 4: Generate test cases ──
+        # ── Step 5: Generate test cases ──
         _update_job(job, JobStatus.GENERATING, 60, "Generating test cases...")
-        # Retrieve KB examples for few-shot injection
         kb_examples = []
         try:
             detected_module = requirements.get("module", params.get("module", "AUTO"))
@@ -229,11 +291,36 @@ async def run_generation_job(job_id: str, file_path: str, params: dict):
         except Exception as _kb_err:
             logger.warning(f"KB retrieval skipped: {_kb_err}")
         test_data = await asyncio.to_thread(
-            generate_test_cases, client, provider, model, requirements, params, kb_examples=kb_examples
+            generate_test_cases, client, provider, model, requirements, params,
+            kb_examples=kb_examples, project_config=project_cfg
         )
 
         tc_count = len(test_data.get("test_cases", []))
         sc_count = len(test_data.get("test_scenarios", []))
+
+        # ── Guard: no test cases generated ──
+        if tc_count == 0:
+            elapsed = time.time() - start_time
+            job.status = JobStatus.FAILED
+            job.progress = 0
+            job.error = "no_cases"
+            job.message = (
+                "0 test cases generated. The AI may have been unable to extract requirements "
+                "from this document. Try a different provider or check the document content."
+            )
+
+            job.completed_at = time.time()
+            job.stats = {
+                **test_data.get("generation_stats", {}),
+                "elapsed_seconds": round(elapsed, 1),
+                "doc_type": params["doc_type"],
+                "char_count": parsed.char_count,
+                "detected_module": requirements.get("module", ""),
+            }
+            await _db.upsert_job(job, user_id)
+            logger.warning(f"[Job {job_id[:8]}] 0 test cases generated — marking as failed")
+            return
+
         _update_job(
             job, JobStatus.BUILDING, 80,
             f"Generated {sc_count} scenarios, {tc_count} test cases. Building output files..."
@@ -267,6 +354,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict):
             await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
+        await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(
             f"[Job {job_id[:8]}] ✅ Complete in {elapsed:.1f}s — "
@@ -278,30 +366,24 @@ async def run_generation_job(job_id: str, file_path: str, params: dict):
         job.error = str(e)
         job.progress = 0
         job.message = f"Failed: {str(e)}"
+        await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.exception(f"[Job {job_id[:8]}] ❌ Failed: {e}")
 
     finally:
-        try:
-            if os.path.exists(file_path):
-                os.remove(file_path)
-        except Exception:
-            pass
+        _cleanup_file(file_path)
 
 
 # ─── Background: Impact Analysis Job ─────────────────────────────────────────
 
-async def run_impact_job(job_id: str, release_text: str, params: dict):
+async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: int = 0):
     job = JOB_STORE[job_id]
     start_time = time.time()
 
     try:
         # ── Step 1: Create AI client ──
         _update_job(job, JobStatus.ANALYZING, 15, "Connecting to AI provider...")
-        provider = params.get("provider", "anthropic")
-        api_key = params.get("api_key", "")
-        model = params.get("model") or get_default_model(provider)
-        params["model"] = model
+        provider, api_key, model = _resolve_ai_config(params)
 
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
 
@@ -355,6 +437,7 @@ async def run_impact_job(job_id: str, release_text: str, params: dict):
             await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats)
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
+        await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(
             f"[Job {job_id[:8]}] ✅ Impact analysis complete in {elapsed:.1f}s — "
@@ -366,21 +449,19 @@ async def run_impact_job(job_id: str, release_text: str, params: dict):
         job.error = str(e)
         job.progress = 0
         job.message = f"Failed: {str(e)}"
+        await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.exception(f"[Job {job_id[:8]}] ❌ Impact job failed: {e}")
 
 
 # ─── Background: Video Analysis Job ──────────────────────────────────────────
 
-async def run_video_job(job_id: str, file_path: str, params: dict):
+async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int = 0):
     job = JOB_STORE[job_id]
     start_time = time.time()
     try:
         _update_job(job, JobStatus.ANALYZING, 5, "Setting up AI client...")
-        provider = params.get("provider", "anthropic")
-        api_key = params.get("api_key", "")
-        model = params.get("model") or get_default_model(provider)
-        params["model"] = model
+        provider, api_key, model = _resolve_ai_config(params)
 
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
 
@@ -422,6 +503,11 @@ async def run_video_job(job_id: str, file_path: str, params: dict):
             "actual_result": test_case.get("actual_result_from_video", ""),
             "elapsed_seconds": round(elapsed, 1),
         }
+        try:
+            await asyncio.to_thread(kb.save_video_analysis, test_case, params, job.stats)
+        except Exception as _kb_err:
+            logger.warning(f"[Job {job_id[:8]}] Video KB save skipped: {_kb_err}")
+        await _db.upsert_job(job, user_id)
         logger.info(f"[Job {job_id[:8]}] Video analysis complete in {elapsed:.1f}s — {steps_count} steps")
 
     except Exception as e:
@@ -429,13 +515,10 @@ async def run_video_job(job_id: str, file_path: str, params: dict):
         job.error = str(e)
         job.progress = 0
         job.message = f"Failed: {str(e)}"
+        await _db.upsert_job(job, user_id)
         logger.exception(f"[Job {job_id[:8]}] Video job failed: {e}")
     finally:
-        try:
-            if os.path.exists(file_path):
-                os.remove(file_path)
-        except Exception:
-            pass
+        _cleanup_file(file_path)
 
 
 async def run_batch_job(batch_id: str, file_entries: list, params: dict):
@@ -540,6 +623,7 @@ async def cleanup_old_jobs():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    await _db.init_db()
     asyncio.create_task(cleanup_old_jobs())
     logger.info("Oracle Fusion AI Portal started.")
     kb.ensure_dirs()
@@ -549,8 +633,16 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Oracle Fusion AI Portal",
     description="AI-powered test case generation and release impact analysis for Oracle Fusion Cloud",
-    version="1.0.0",
+    version="1.2.0",
     lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:8000", "http://127.0.0.1:8000"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
@@ -560,10 +652,72 @@ app = FastAPI(
 async def health():
     return {
         "status": "ok",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
     }
+
+
+# ── Auth request models ───────────────────────────────────────────────────────
+
+class RegisterRequest(BaseModel):
+    email: str
+    username: str
+    password: str
+
+class LoginRequest(BaseModel):
+    email: str
+    password: str
+
+# ── Auth endpoints ─────────────────────────────────────────────────────────────
+
+@app.post("/auth/register")
+async def auth_register(req: RegisterRequest):
+    if len(req.password) < 6:
+        raise HTTPException(400, "Password must be at least 6 characters")
+    existing = await _db.get_user_by_email(req.email)
+    if existing:
+        raise HTTPException(409, "Email already registered")
+    # bcrypt is CPU-bound — run off the event loop
+    hashed = await asyncio.to_thread(hash_password, req.password)
+    user = await _db.create_user(req.email, req.username, hashed)
+    token = create_access_token(user["id"], user["email"])
+    return {"access_token": token, "token_type": "bearer", "user": user}
+
+
+@app.post("/auth/login")
+async def auth_login(req: LoginRequest):
+    user = await _db.get_user_by_email(req.email)
+    # verify_password is CPU-bound — run off the event loop
+    pw_ok = user and await asyncio.to_thread(verify_password, req.password, user["hashed_pw"])
+    if not pw_ok:
+        raise HTTPException(401, "Invalid email or password")
+    await _db.update_last_login(user["id"])
+    token = create_access_token(user["id"], user["email"])
+    saved_keys = await _db.get_api_keys_for_user(user["id"])
+    public_user = {"id": user["id"], "email": user["email"], "username": user["username"]}
+    return {
+        "access_token": token,
+        "token_type": "bearer",
+        "user": public_user,
+        "saved_keys": saved_keys,
+    }
+
+
+@app.get("/auth/me")
+async def auth_me(current_user: dict = Depends(get_current_user)):
+    saved_keys = await _db.get_api_keys_for_user(current_user["id"])
+    return {
+        "id":         current_user["id"],
+        "email":      current_user["email"],
+        "username":   current_user["username"],
+        "saved_keys": saved_keys,
+    }
+
+
+@app.post("/auth/logout")
+async def auth_logout():
+    return {"message": "ok"}
 
 
 # ─── Test Generation ──────────────────────────────────────────────────────────
@@ -579,6 +733,9 @@ async def upload_document(
     api_key: str = Form(...),
     model: str = Form(default=""),
     notify_webhook: str = Form(default=""),
+    client_name: str = Form(default=""),
+    project_context: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
 ):
     ext = Path(file.filename).suffix.lower()
     if ext not in ALLOWED_EXTENSIONS:
@@ -610,6 +767,10 @@ async def upload_document(
     with open(file_path, "wb") as f:
         f.write(contents)
 
+    webhook = notify_webhook.strip() or None
+    if webhook:
+        _validate_webhook_url(webhook)
+
     params = {
         "doc_type": doc_type,
         "oracle_release": oracle_release,
@@ -618,13 +779,16 @@ async def upload_document(
         "api_key": api_key.strip(),
         "model": model.strip() or None,
         "original_filename": file.filename,
-        "notify_webhook": notify_webhook.strip() or None,
+        "notify_webhook": webhook,
+        "user_id": current_user["id"],
+        "client_name": client_name.strip(),
+        "project_context": project_context.strip(),
     }
 
     job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
     JOB_STORE[job_id] = job
 
-    background_tasks.add_task(run_generation_job, job_id, file_path, params)
+    background_tasks.add_task(run_generation_job, job_id, file_path, params, current_user["id"])
 
     logger.info(
         f"[Job {job_id[:8]}] TEST_GEN — file={file.filename}, "
@@ -650,6 +814,7 @@ async def analyze_impact(
     release_text: str = Form(default=""),
     file: Optional[list[UploadFile]] = File(default=None),
     notify_webhook: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
 ):
     if not api_key or not api_key.strip():
         raise HTTPException(status_code=422, detail="API key is required.")
@@ -689,11 +854,7 @@ async def analyze_impact(
         if parsed_texts:
             text_content = "\n\n".join(parsed_texts)
 
-    if not text_content:
-        raise HTTPException(
-            status_code=422,
-            detail="Please provide release notes — either paste text or upload a file."
-        )
+    # text_content may be empty — analyzer handles this by using AI's built-in release knowledge
 
     job_id = str(uuid.uuid4())
     params = {
@@ -703,12 +864,13 @@ async def analyze_impact(
         "api_key": api_key.strip(),
         "model": model.strip() or None,
         "notify_webhook": notify_webhook.strip() or None,
+        "user_id": current_user["id"],
     }
 
     job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params))
     JOB_STORE[job_id] = job
 
-    background_tasks.add_task(run_impact_job, job_id, text_content, params)
+    background_tasks.add_task(run_impact_job, job_id, text_content, params, current_user["id"])
 
     logger.info(
         f"[Job {job_id[:8]}] IMPACT — release={oracle_release}, module={module}, "
@@ -732,6 +894,7 @@ async def upload_video(
     model: str = Form(default=""),
     frame_interval: float = Form(default=2.0),
     max_frames: int = Form(default=60),
+    current_user: dict = Depends(get_current_user),
 ):
     ext = Path(file.filename).suffix.lower()
     if ext not in VIDEO_ALLOWED_EXTENSIONS:
@@ -740,8 +903,8 @@ async def upload_video(
     if not api_key or not api_key.strip():
         raise HTTPException(status_code=422, detail="API key is required.")
 
-    if provider.lower() not in {"anthropic", "openai", "gemini"}:
-        raise HTTPException(status_code=422, detail="Video analysis requires Anthropic (Claude), OpenAI (GPT-4o), or Google Gemini. Groq and OCI do not support vision.")
+    if provider.lower() not in {"anthropic", "openai", "openrouter", "gemini"}:
+        raise HTTPException(status_code=422, detail="Video analysis requires Anthropic, OpenAI, OpenRouter, or Google Gemini. Groq and OCI do not support vision.")
 
     contents = await file.read()
     size_mb = len(contents) / (1024 * 1024)
@@ -763,11 +926,12 @@ async def upload_video(
         "frame_interval": frame_interval,
         "max_frames": max_frames,
         "filename": file.filename,
+        "user_id": current_user["id"],
     }
 
     job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params))
     JOB_STORE[job_id] = job
-    background_tasks.add_task(run_video_job, job_id, file_path, params)
+    background_tasks.add_task(run_video_job, job_id, file_path, params, current_user["id"])
 
     logger.info(f"[Job {job_id[:8]}] VIDEO — file={file.filename}, provider={provider}, size={size_mb:.1f}MB")
 
@@ -777,7 +941,7 @@ async def upload_video(
 # ─── Status & Download (shared) ───────────────────────────────────────────────
 
 @app.get("/status/{job_id}")
-async def get_status(job_id: str):
+async def get_status(job_id: str, current_user: dict = Depends(get_current_user)):
     job = JOB_STORE.get(job_id)
     if not job:
         raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
@@ -796,8 +960,23 @@ async def get_status(job_id: str):
     }
 
 
+@app.delete("/jobs/{job_id}")
+async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)):
+    """Cancel a queued or in-progress job."""
+    job = JOB_STORE.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found.")
+    if job.status in (JobStatus.COMPLETE, JobStatus.FAILED):
+        return JSONResponse({"cancelled": False, "reason": "Job already finished."})
+    job.status = JobStatus.FAILED
+    job.error = "Cancelled by user."
+    job.message = "Cancelled by user."
+    logger.info(f"[Job {job_id[:8]}] Cancelled by user {current_user.get('email', '?')}")
+    return JSONResponse({"cancelled": True})
+
+
 @app.get("/download/{job_id}")
-async def download_file(job_id: str, format: str = "excel"):
+async def download_file(job_id: str, format: str = "excel", current_user: dict = Depends(get_current_user)):
     job = JOB_STORE.get(job_id)
     if not job:
         raise HTTPException(status_code=404, detail="Job not found.")
@@ -831,12 +1010,20 @@ async def download_file(job_id: str, format: str = "excel"):
 # ─── Job History ──────────────────────────────────────────────────────────────
 
 @app.get("/history")
-async def get_history():
-    """Return a summary of all jobs in the store (api_key redacted)."""
-    jobs = []
-    for jid, job in sorted(JOB_STORE.items(), key=lambda x: x[1].created_at, reverse=True):
-        jobs.append({
-            "job_id": jid,
+async def get_history(
+    current_user: dict = Depends(get_current_user),
+    limit: int = 50,
+    offset: int = 0,
+):
+    """Return paginated job history for the authenticated user (api_key redacted).
+    Merges live in-memory jobs with persisted DB history (deduped by job_id).
+    """
+    user_id = current_user["id"]
+
+    # Build map of in-memory jobs for this user
+    live_jobs = {
+        job.job_id: {
+            "job_id": job.job_id,
             "job_type": job.job_type,
             "status": job.status,
             "progress": job.progress,
@@ -845,22 +1032,126 @@ async def get_history():
             "completed_at": job.completed_at,
             "elapsed_seconds": round((job.completed_at or time.time()) - job.created_at, 1),
             "stats": job.stats,
-            "params": job.params,  # api_key already redacted at creation time
+            "params": job.params,
             "has_excel": bool(job.output_excel_path and os.path.exists(job.output_excel_path)),
-            "has_json": bool(job.output_json_path and os.path.exists(job.output_json_path)),
-            "has_word": bool(job.output_word_path and os.path.exists(job.output_word_path)),
-        })
-    return {"jobs": jobs, "total": len(jobs)}
+            "has_json":  bool(job.output_json_path  and os.path.exists(job.output_json_path)),
+            "has_word":  bool(job.output_word_path  and os.path.exists(job.output_word_path)),
+        }
+        for job in JOB_STORE.values()
+        if job.params.get("user_id") == user_id
+    }
+
+    # Merge with DB history (DB records don't overwrite live in-memory entries)
+    try:
+        db_jobs = await _db.get_history_for_user(user_id, limit=200)
+        for rec in db_jobs:
+            if rec["job_id"] not in live_jobs:
+                live_jobs[rec["job_id"]] = rec
+    except Exception as _db_err:
+        logger.warning(f"DB history fetch failed for user {user_id}: {_db_err}")
+
+    all_jobs = sorted(live_jobs.values(), key=lambda j: j.get("created_at", 0), reverse=True)
+    page = all_jobs[offset: offset + limit]
+    return {"jobs": page, "total": len(all_jobs), "limit": limit, "offset": offset}
+
+
+# ─── Agent API ────────────────────────────────────────────────────────────────
+
+@app.get("/agent/activity")
+async def agent_all_activity(
+    current_user: dict = Depends(get_current_user),
+    limit: int = 200,
+    job_type: str = "",
+):
+    """
+    Return ALL users' activity across every job type (test_generation, impact_analysis,
+    video_analysis) plus KB upload events. Used exclusively by the Oracle Autonomous Agent
+    to learn from the entire team's portal usage.
+    """
+    # Pull completed jobs from DB across all users
+    try:
+        db_jobs = await _db.get_all_activity(limit=limit, job_type=job_type)
+    except Exception as e:
+        logger.warning("agent_all_activity DB fetch failed: %s", e)
+        db_jobs = []
+
+    # Overlay with live in-memory jobs not yet persisted (all users)
+    live_map = {}
+    for job in JOB_STORE.values():
+        if job_type and job.job_type.value != job_type:
+            continue
+        live_map[job.job_id] = {
+            "job_id":          job.job_id,
+            "job_type":        job.job_type.value if hasattr(job.job_type, "value") else str(job.job_type),
+            "status":          job.status.value if hasattr(job.status, "value") else str(job.status),
+            "progress":        job.progress,
+            "message":         job.message,
+            "created_at":      job.created_at,
+            "completed_at":    job.completed_at,
+            "elapsed_seconds": round((job.completed_at or time.time()) - job.created_at, 1),
+            "stats":           job.stats,
+            "params":          job.params,
+            "user_email":      "live",
+            "user_name":       "live",
+            "has_excel": bool(job.output_excel_path and os.path.exists(job.output_excel_path)),
+            "has_json":  bool(job.output_json_path  and os.path.exists(job.output_json_path)),
+            "has_word":  bool(job.output_word_path  and os.path.exists(job.output_word_path)),
+        }
+
+    # Merge: DB records keyed by job_id, live overrides
+    merged = {r["job_id"]: r for r in db_jobs}
+    merged.update(live_map)
+
+    # KB upload events (all entries across all types)
+    kb_entries = kb.list_entries()
+    kb_events = [
+        {
+            "job_id":        e.get("id", ""),
+            "job_type":      "kb_upload",
+            "status":        "complete",
+            "progress":      100,
+            "message":       f"KB entry: {e.get('type','?')} — {e.get('meta', {}).get('module', '')}",
+            "created_at":    e.get("created_at", 0),
+            "completed_at":  e.get("created_at", 0),
+            "elapsed_seconds": 0,
+            "stats":         e.get("summary", {}),
+            "params":        {"module": e.get("meta", {}).get("module", ""), "kb_type": e.get("type", "")},
+            "user_email":    "portal",
+            "user_name":     "portal",
+            "has_excel": False,
+            "has_json":  True,
+            "has_word":  False,
+        }
+        for e in kb_entries
+    ]
+
+    all_activity = sorted(
+        list(merged.values()) + kb_events,
+        key=lambda x: x.get("created_at", 0),
+        reverse=True,
+    )[:limit]
+
+    # Summary counts by type
+    type_counts: dict = {}
+    for a in all_activity:
+        t = a.get("job_type", "unknown")
+        type_counts[t] = type_counts.get(t, 0) + 1
+
+    return {
+        "activity": all_activity,
+        "total": len(all_activity),
+        "by_type": type_counts,
+    }
 
 
 # ─── Knowledge Base API ───────────────────────────────────────────────────────
 
 @app.get("/kb/stats")
-async def kb_get_stats():
+async def kb_get_stats(current_user: dict = Depends(get_current_user)):
     return JSONResponse(kb.get_stats())
 
 @app.get("/kb/entries")
-async def kb_list(entry_type: Optional[str] = None, module: Optional[str] = None, release: Optional[str] = None):
+async def kb_list(entry_type: Optional[str] = None, module: Optional[str] = None, release: Optional[str] = None, current_user: dict = Depends(get_current_user)):
     entries = kb.list_entries(entry_type)
     if module:
         entries = [e for e in entries if (e.get("meta") or {}).get("module", "").lower() == module.lower()]
@@ -869,24 +1160,356 @@ async def kb_list(entry_type: Optional[str] = None, module: Optional[str] = None
     return JSONResponse({"entries": entries, "total": len(entries)})
 
 @app.delete("/kb/entries/{kb_id}")
-async def kb_delete(kb_id: str):
+async def kb_delete(kb_id: str, current_user: dict = Depends(get_current_user)):
     if await asyncio.to_thread(kb.delete_entry, kb_id):
         return JSONResponse({"deleted": True})
     raise HTTPException(status_code=404, detail="KB entry not found")
 
 @app.post("/kb/upload")
-async def kb_upload(file: UploadFile = File(...), entry_type: str = Form(...)):
-    if entry_type not in ("test_generation", "impact_analysis"):
-        raise HTTPException(status_code=422, detail="entry_type must be test_generation or impact_analysis")
+async def kb_upload(
+    file: UploadFile = File(...),
+    entry_type: str = Form(...),
+    module: str = Form(default="All"),
+    current_user: dict = Depends(get_current_user),
+):
+    VALID_TYPES = ("test_generation", "impact_analysis", "test_cases", "business_process")
+    if entry_type not in VALID_TYPES:
+        raise HTTPException(status_code=422, detail=f"entry_type must be one of: {', '.join(VALID_TYPES)}")
+
     ext = Path(file.filename).suffix.lower()
-    if ext != ".json":
-        raise HTTPException(status_code=422, detail="Only .json files are accepted for Knowledge Base import")
     contents = await file.read()
-    try:
-        kb_id = await asyncio.to_thread(kb.import_from_json, contents, entry_type)
-        return JSONResponse({"kb_id": kb_id, "message": "Entry added to Knowledge Base."})
-    except Exception as e:
-        raise HTTPException(status_code=422, detail=f"Import failed: {e}")
+
+    # ── JSON: existing import path ─────────────────────────────────────────
+    if ext == ".json" and entry_type in ("test_generation", "impact_analysis"):
+        try:
+            kb_id = await asyncio.to_thread(kb.import_from_json, contents, entry_type)
+            return JSONResponse({"kb_id": kb_id, "message": "Entry added to Knowledge Base."})
+        except Exception as e:
+            raise HTTPException(status_code=422, detail=f"Import failed: {e}")
+
+    # ── Excel / CSV: parse as test cases ──────────────────────────────────
+    if ext in (".xlsx", ".xls", ".csv") or entry_type == "test_cases":
+        try:
+            test_cases, keywords = await asyncio.to_thread(_parse_excel_test_cases, contents, ext, file.filename)
+        except Exception as e:
+            raise HTTPException(status_code=422, detail=f"Could not parse file: {e}")
+        kb_id = await asyncio.to_thread(
+            kb.save_training_upload, "test_cases", module, file.filename, test_cases, "", keywords
+        )
+        return JSONResponse({
+            "kb_id": kb_id,
+            "message": f"Imported {len(test_cases)} test cases into Knowledge Base.",
+            "test_case_count": len(test_cases),
+        })
+
+    # ── PDF / DOCX / TXT: parse as business process context ───────────────
+    if ext in (".pdf", ".docx", ".doc", ".txt") or entry_type == "business_process":
+        try:
+            import tempfile, os as _os
+            suffix = ext if ext else ".pdf"
+            with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+                tmp.write(contents)
+                tmp_path = tmp.name
+            parsed = await asyncio.to_thread(parse_document, tmp_path, "AUTO")
+            _os.unlink(tmp_path)
+            process_text = parsed.raw_text
+        except Exception as e:
+            raise HTTPException(status_code=422, detail=f"Could not parse document: {e}")
+
+        # Extract keywords from text
+        keywords = list({w.lower() for w in process_text.split() if len(w) > 5})[:30]
+        kb_id = await asyncio.to_thread(
+            kb.save_training_upload, "business_process", module, file.filename, [], process_text, keywords
+        )
+        return JSONResponse({
+            "kb_id": kb_id,
+            "message": f"Business process document added to Knowledge Base ({len(process_text)} chars).",
+        })
+
+    raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}' for entry type '{entry_type}'.")
+
+
+def _parse_excel_test_cases(contents: bytes, ext: str, filename: str) -> tuple:
+    """Parse Excel/CSV into test case dicts. Handles both:
+    - Step-per-row format (same as generated output): columns TC ID, Step No., Action, …
+    - Flat format (one row per TC): columns TC ID, Test Case Name, Steps (text), …
+    Returns (test_cases, keywords).
+    """
+    import io
+
+    rows = []
+    sheet_name = None
+    if ext == ".csv":
+        import csv
+        reader = csv.DictReader(io.StringIO(contents.decode("utf-8", errors="replace")))
+        rows = list(reader)
+    else:
+        try:
+            import openpyxl
+            wb = openpyxl.load_workbook(io.BytesIO(contents), read_only=True, data_only=True)
+            # Prefer "Test Cases" sheet if it exists (matches generated output)
+            ws = wb["Test Cases"] if "Test Cases" in wb.sheetnames else wb.active
+            sheet_name = ws.title
+            headers = None
+            for row in ws.iter_rows(values_only=True):
+                if headers is None:
+                    headers = [str(c).strip() if c else "" for c in row]
+                else:
+                    rows.append(dict(zip(headers, [str(c).strip() if c is not None else "" for c in row])))
+        except ImportError:
+            raise ImportError("openpyxl not installed. Run: pip install openpyxl")
+
+    if not rows:
+        return [], []
+
+    # Detect format by checking headers
+    header_keys = {k.lower().strip() for k in rows[0].keys()}
+    is_step_format = "step no." in header_keys or "action" in header_keys or "navigation path" in header_keys
+
+    keywords = set()
+
+    if is_step_format:
+        # ── Step-per-row format (same as generated Excel output) ──────────────
+        # Group rows by TC ID — blank TC ID means continuation of previous TC
+        tc_map: dict = {}
+        tc_order: list = []
+        current_tc_id = None
+
+        for row in rows:
+            if not any(str(v).strip() for v in row.values()):
+                continue
+            raw_id = str(row.get("TC ID", row.get("tc id", ""))).strip()
+            if raw_id:
+                current_tc_id = raw_id
+            if not current_tc_id:
+                continue
+
+            if current_tc_id not in tc_map:
+                tc_order.append(current_tc_id)
+                tc_map[current_tc_id] = {
+                    "tc_id":         current_tc_id,
+                    "tc_name":       str(row.get("Test Case Name", row.get("tc name", ""))).strip(),
+                    "module":        str(row.get("Module", row.get("module", ""))).strip(),
+                    "pillar":        str(row.get("Pillar", row.get("pillar", "Functional"))).strip() or "Functional",
+                    "test_type":     str(row.get("Test Type", row.get("type", "Positive"))).strip() or "Positive",
+                    "priority":      str(row.get("Priority", row.get("priority", "P2"))).strip() or "P2",
+                    "preconditions": str(row.get("Preconditions", row.get("preconditions", ""))).strip(),
+                    "steps":         [],
+                    "actual_result": "",
+                    "status":        "Not Executed",
+                    "source_file":   filename,
+                }
+
+            action    = str(row.get("Action", row.get("action", ""))).strip()
+            nav_path  = str(row.get("Navigation Path", row.get("navigation path", ""))).strip()
+            ui_elem   = str(row.get("UI Element", row.get("ui element", ""))).strip()
+            test_data = str(row.get("Test Data", row.get("test data", ""))).strip()
+            exp_res   = str(row.get("Expected Result", row.get("expected result", ""))).strip()
+            step_no   = str(row.get("Step No.", row.get("step no", len(tc_map[current_tc_id]["steps"]) + 1))).strip()
+
+            if action:
+                tc_map[current_tc_id]["steps"].append({
+                    "step_no":        step_no,
+                    "action":         action,
+                    "navigation_path": nav_path,
+                    "ui_element":     ui_elem,
+                    "test_data_value": test_data,
+                    "expected_result": exp_res,
+                })
+
+            # Keywords
+            for field in ("tc_name", "module"):
+                for word in tc_map[current_tc_id].get(field, "").lower().split():
+                    if len(word) > 4:
+                        keywords.add(word)
+
+        test_cases = [tc_map[tid] for tid in tc_order]
+        for i, tc in enumerate(test_cases):
+            tc["s_no"] = i + 1
+
+    else:
+        # ── Flat format (one row per test case) ───────────────────────────────
+        COL_MAP = {
+            "tc id": "tc_id", "test case id": "tc_id", "id": "tc_id",
+            "tc name": "tc_name", "test case name": "tc_name", "name": "tc_name", "title": "tc_name",
+            "test type": "test_type", "type": "test_type", "category": "test_type",
+            "priority": "priority",
+            "module": "module", "pillar": "module",
+            "sub module": "sub_module", "sub-module": "sub_module",
+            "preconditions": "preconditions", "pre-conditions": "preconditions",
+            "test steps": "steps_text", "steps": "steps_text", "procedure": "steps_text",
+            "expected result": "expected_result", "expected": "expected_result",
+            "test data": "test_data_raw",
+            "description": "description",
+        }
+        test_cases = []
+        for i, row in enumerate(rows):
+            if not any(str(v).strip() for v in row.values()):
+                continue
+            tc = {}
+            for col, val in row.items():
+                canonical = COL_MAP.get(col.lower().strip(), col.lower().replace(" ", "_"))
+                tc[canonical] = str(val).strip() if val is not None else ""
+            tc.setdefault("tc_id", f"TC-{i+1:03d}")
+            tc.setdefault("tc_name", tc.get("description", f"Test Case {i+1}"))
+            tc.setdefault("test_type", "Positive")
+            tc.setdefault("priority", "P2")
+            tc.setdefault("status", "Not Executed")
+            tc.setdefault("actual_result", "")
+            tc["s_no"] = i + 1
+            tc["source_file"] = filename
+            # Convert flat steps text into step objects
+            steps_text = tc.pop("steps_text", "")
+            if steps_text:
+                tc["steps"] = [{"step_no": j+1, "action": s.strip(), "expected_result": tc.get("expected_result", "")}
+                               for j, s in enumerate(steps_text.split("\n")) if s.strip()]
+            for field in ("module", "tc_name"):
+                for word in tc.get(field, "").lower().split():
+                    if len(word) > 4:
+                        keywords.add(word)
+            test_cases.append(tc)
+
+    return test_cases, list(keywords)[:40]
+
+
+@app.get("/kb/template")
+async def kb_download_template(current_user: dict = Depends(get_current_user)):
+    """Download a blank Excel template that matches the generated test case format."""
+    import io
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+    from openpyxl.utils import get_column_letter
+    from fastapi.responses import StreamingResponse
+
+    wb = Workbook()
+    red_fill  = PatternFill("solid", fgColor="C50034")
+    blue_fill = PatternFill("solid", fgColor="1E3C78")
+    gray_fill = PatternFill("solid", fgColor="F5F5F5")
+    pink_fill = PatternFill("solid", fgColor="FFE8EE")
+    thin = Border(
+        left=Side(style="thin", color="CCCCCC"), right=Side(style="thin", color="CCCCCC"),
+        top=Side(style="thin", color="CCCCCC"),  bottom=Side(style="thin", color="CCCCCC"),
+    )
+
+    def hdr(cell, fill=red_fill):
+        cell.fill = fill
+        cell.font = Font(bold=True, size=9, color="FFFFFF")
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.border = thin
+
+    def dat(cell, value="", fill=None):
+        cell.value = value
+        if fill: cell.fill = fill
+        cell.font = Font(size=9)
+        cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+        cell.border = thin
+
+    # ── Sheet 1: Test Cases (step-per-row — matches generated output) ─────────
+    ws = wb.active
+    ws.title = "Test Cases"
+    ws.freeze_panes = "A2"
+
+    headers = [
+        "TC ID", "Scenario ID", "Pillar", "Req. ID", "Test Case Name", "Module",
+        "Test Type", "Priority", "Preconditions",
+        "Step No.", "Action", "Navigation Path", "UI Element",
+        "Test Data", "Expected Result", "Actual Result", "Pass / Fail",
+        "Executed By", "Execution Date", "Comments",
+    ]
+    widths = [14, 13, 16, 12, 35, 16, 13, 10, 40, 8, 50, 45, 28, 28, 45, 25, 12, 18, 16, 25]
+    for col_idx, (header, width) in enumerate(zip(headers, widths), 1):
+        hdr(ws.cell(row=1, column=col_idx, value=header))
+        ws.column_dimensions[get_column_letter(col_idx)].width = width
+    ws.row_dimensions[1].height = 28
+
+    # Sample rows — same structure as generated output
+    # Columns: TC ID, Scenario ID, Pillar, Req. ID, TC Name, Module, Test Type, Priority, Preconditions,
+    #          Step No., Action, Nav Path, UI Element, Test Data, Expected Result, Actual Result, Pass/Fail, Executed By, Exec Date, Comments
+    samples = [
+        ("TC-001","TS-001","Functional","FR-001","Procurement - PO - Create Standard PO - Positive","Procurement","Positive","P1",
+         "Logged in as Procurement Manager; Supplier ACME Corp exists with status Active; Approval rules configured",
+         "1","Log in to Oracle Fusion Cloud as Procurement Manager at https://[instance].fa.oraclecloud.com. Enter username and password, click Sign In.",
+         "Oracle Fusion Login Page","Sign In button","Username: proc.manager@company.com",
+         "Oracle Fusion homepage loads. Navigator icon visible in top-left.","","","","",""),
+        ("","","","","","","","","",
+         "2","Click the Navigator icon (grid/hamburger icon) in the top-left corner of the homepage.",
+         "","Navigator icon","",
+         "Navigator panel slides open showing all modules.","","","","",""),
+        ("","","","","","","","","",
+         "3","Click 'Procurement' in the Navigator panel, then click 'Purchase Orders'.",
+         "Navigator > Procurement > Purchase Orders","Purchase Orders link","",
+         "Manage Orders page opens with task panel visible on the right side.","","","","",""),
+        ("","","","","","","","","",
+         "4","Click 'Create Order' from the Tasks panel on the right side of the page.",
+         "Navigator > Procurement > Purchase Orders > Tasks > Create Order","Create Order task link","",
+         "Create Order: Purchase Order page opens.","","","","",""),
+        ("","","","","","","","","",
+         "5","Click the 'Supplier' field and enter 'ACME'. Select 'ACME Supplies Corp' from the results.",
+         "Create Order > Header > Supplier","Supplier field","Supplier: ACME Supplies Corp",
+         "Supplier field shows 'ACME Supplies Corp'. Payment terms auto-populate as Net 30.","","","","",""),
+        ("","","","","","","","","",
+         "6","Click 'Add Row' in the Lines section. Enter 'IT-LAPTOP-001' in the Item field on Line 1.",
+         "Create Order > Lines","Add Row button / Item field","Item: IT-LAPTOP-001",
+         "Item description 'Office Laptop 16GB RAM' auto-populates.","","","","",""),
+        ("","","","","","","","","",
+         "7","Enter '5' in Quantity and '1200.00' in Unit Price on Line 1.",
+         "Create Order > Lines > Line 1","Quantity / Unit Price fields","Quantity: 5 | Unit Price: 1200.00",
+         "Line amount shows USD 6,000.00 automatically.","","","","",""),
+        ("","","","","","","","","",
+         "8","Click 'Save and Close' in the top-right action bar.",
+         "Create Order > Action bar","Save and Close button","",
+         "Confirmation: 'Order PO-2026-XXXXX has been saved.' Status: Open. PO visible in Manage Orders list.","","","","",""),
+    ]
+    for row_idx, sample in enumerate(samples, 2):
+        fill = pink_fill if row_idx % 2 == 0 else gray_fill
+        for col_idx, val in enumerate(sample, 1):
+            dat(ws.cell(row=row_idx, column=col_idx), value=val, fill=fill)
+        ws.row_dimensions[row_idx].height = 45
+
+    # ── Sheet 2: Instructions ─────────────────────────────────────────────────
+    ws2 = wb.create_sheet("Instructions")
+    instructions = [
+        ("Oracle Fusion Cloud — Test Case Training Template", True, "C50034", 14),
+        ("", False, "000000", 9),
+        ("PURPOSE", True, "1E3C78", 11),
+        ("Upload this file to the Knowledge Base to train the AI model for test case generation.", False, "000000", 9),
+        ("The AI will learn your preferred test case format, granularity, and Oracle navigation style.", False, "000000", 9),
+        ("", False, "000000", 9),
+        ("FORMAT RULES (Test Cases sheet)", True, "1E3C78", 11),
+        ("• ONE ROW PER STEP — each test step gets its own row (same format as generated output)", False, "000000", 9),
+        ("• Column order: TC ID | Scenario ID | Pillar | Req. ID | Test Case Name | Module | Test Type | Priority | Preconditions | Step No. | Action | Navigation Path | UI Element | Test Data | Expected Result | Actual Result | Pass/Fail | Executed By | Execution Date | Comments", False, "000000", 9),
+        ("• TC ID — fill only on the first step row of each test case. Leave blank for continuation rows.", False, "000000", 9),
+        ("• Pillar — Functional / Integration / Security / Performance (fill on first row only)", False, "000000", 9),
+        ("• Module — e.g. Procurement, Finance, HCM, SCM, Projects, Manufacturing", False, "000000", 9),
+        ("• Test Type — Positive / Negative / Boundary / Security", False, "000000", 9),
+        ("• Priority — P1 / P2 / P3", False, "000000", 9),
+        ("• Navigation Path — full Oracle path e.g. Navigator > Procurement > Purchase Orders > Create Order", False, "000000", 9),
+        ("• Action — granular UI action e.g. 'Click the Supplier field and enter ACME Supplies Corp'", False, "000000", 9),
+        ("• Test Data — specific values e.g. 'Supplier: ACME Supplies Corp | Quantity: 5 | Unit Price: 1200.00'", False, "000000", 9),
+        ("• Expected Result — exact Oracle screen/message/status e.g. 'Order PO-2026-00123 saved. Status: Open'", False, "000000", 9),
+        ("", False, "000000", 9),
+        ("TIPS FOR BEST AI TRAINING", True, "1E3C78", 11),
+        ("• Include at least 5-10 test cases per module for meaningful improvement", False, "000000", 9),
+        ("• Mix Positive, Negative, and Boundary test types", False, "000000", 9),
+        ("• Use your real Oracle instance navigation paths", False, "000000", 9),
+        ("• The more specific your test data values, the better the AI learns", False, "000000", 9),
+        ("• You can directly re-upload any generated Excel output from this portal", False, "000000", 9),
+    ]
+    for row_idx, (text, bold, color_hex, size) in enumerate(instructions, 1):
+        c = ws2.cell(row=row_idx, column=1, value=text)
+        c.font = Font(bold=bold, size=size, color=color_hex)
+        c.alignment = Alignment(wrap_text=True)
+        ws2.row_dimensions[row_idx].height = 18 if size <= 9 else 24
+    ws2.column_dimensions["A"].width = 100
+
+    buf = io.BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    return StreamingResponse(
+        buf,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": "attachment; filename=TestCase_Training_Template.xlsx"},
+    )
 
 
 # ─── Batch Processing ─────────────────────────────────────────────────────────
@@ -905,6 +1528,7 @@ async def batch_upload(
     api_key: str = Form(...),
     model: str = Form(default=""),
     notify_webhook: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
 ):
     if not file.filename.lower().endswith(".zip"):
         raise HTTPException(status_code=422, detail="Only .zip files are accepted for batch upload.")
@@ -982,7 +1606,7 @@ async def batch_upload(
 
 
 @app.get("/batch/status/{batch_id}")
-async def get_batch_status(batch_id: str):
+async def get_batch_status(batch_id: str, current_user: dict = Depends(get_current_user)):
     batch = BATCH_JOB_STORE.get(batch_id)
     if not batch:
         raise HTTPException(status_code=404, detail=f"Batch '{batch_id}' not found.")
@@ -1013,7 +1637,7 @@ async def get_batch_status(batch_id: str):
 
 
 @app.get("/batch/download/{batch_id}")
-async def batch_download(batch_id: str):
+async def batch_download(batch_id: str, current_user: dict = Depends(get_current_user)):
     batch = BATCH_JOB_STORE.get(batch_id)
     if not batch:
         raise HTTPException(status_code=404, detail="Batch not found.")
@@ -1041,7 +1665,7 @@ class JiraExportRequest(BaseModel):
 
 
 @app.post("/export/jira/{job_id}")
-async def export_jira(job_id: str, body: JiraExportRequest):
+async def export_jira(job_id: str, body: JiraExportRequest, current_user: dict = Depends(get_current_user)):
     from core.jira_exporter import export_to_jira
     import json as _json_lib
 
@@ -1077,8 +1701,9 @@ class OCITestRequest(BaseModel):
     oci_config: str
 
 
+@app.post("/test-oci-connection")
 @app.post("/oci/test")
-async def test_oci_connection(body: OCITestRequest):
+async def test_oci_connection(body: OCITestRequest, current_user: dict = Depends(get_current_user)):
     """Validate OCI config JSON by attempting to create an OCI client."""
     import json as _json_lib
     try:
@@ -1117,9 +1742,9 @@ if static_dir.exists():
 if __name__ == "__main__":
     import uvicorn
     print("\n" + "=" * 60)
-    print("  Oracle Fusion AI Portal — InfoBeans Technologies")
+    print("  Oracle AI Assistant — InfoBeans Technologies")
     print("=" * 60)
-    print(f"  Portal:    http://localhost:8080")
-    print(f"  API Docs:  http://localhost:8080/docs")
+    print(f"  Portal:    http://localhost:8000")
+    print(f"  API Docs:  http://localhost:8000/docs")
     print("=" * 60 + "\n")
-    uvicorn.run("app:app", host="0.0.0.0", port=8080, reload=False)
+    uvicorn.run("app:app", host="0.0.0.0", port=8000, reload=False)

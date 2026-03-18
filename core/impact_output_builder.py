@@ -86,6 +86,16 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
         for col, w in widths.items():
             ws.column_dimensions[get_column_letter(col)].width = w
 
+    def empty_row(ws, col_count: int, message: str = "No items identified for this release."):
+        """Write a graceful 'no data' row spanning all columns."""
+        ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=col_count)
+        cell = ws.cell(row=2, column=1, value=message)
+        cell.fill = PatternFill("solid", fgColor="F9F9F9")
+        cell.font = Font(italic=True, size=9, color="888888")
+        cell.alignment = Alignment(horizontal="center", vertical="center")
+        cell.border = thin
+        ws.row_dimensions[2].height = 28
+
     stats = analysis.get("stats", {})
     modules = analysis.get("impacted_modules", [])
     configs = analysis.get("impacted_configurations", [])
@@ -186,7 +196,84 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     set_widths(ws1, {1: 22, 2: 30, 3: 18, 4: 18, 5: 18, 6: 18, 7: 18})
 
     # ════════════════════════════════════════════════════════
-    # SHEET 2: Impacted Modules
+    # SHEET 2: Breaking Changes (consolidated high-visibility tab)
+    # ════════════════════════════════════════════════════════
+    ws_bc = wb.create_sheet("⚠ Breaking Changes")
+    ws_bc.freeze_panes = "A2"
+    ws_bc.sheet_properties.tabColor = "C50034"  # red tab
+
+    bc_headers = ["Category", "Item / Module", "Change Type", "Severity", "Description", "Immediate Action Required"]
+    bc_widths = {1: 18, 2: 28, 3: 14, 4: 12, 5: 55, 6: 50}
+    dark_red_fill = PatternFill("solid", fgColor="8B0000")
+    for col_idx, h in enumerate(bc_headers, 1):
+        hdr(ws_bc.cell(row=1, column=col_idx, value=h), fill=dark_red_fill)
+    ws_bc.row_dimensions[1].height = 28
+    set_widths(ws_bc, bc_widths)
+
+    bc_rows = []
+    # Collect breaking/removed/deprecated integrations
+    for intg in integrations:
+        ct = intg.get("change_type", "")
+        if ct in ("Breaking", "Removed", "Deprecated"):
+            bc_rows.append({
+                "category": "Integration / API",
+                "item": intg.get("integration_name", ""),
+                "change_type": ct,
+                "severity": intg.get("severity", "High"),
+                "description": intg.get("description", ""),
+                "action": intg.get("recommended_action", ""),
+            })
+    # Collect High-severity modules
+    for mod in modules:
+        if mod.get("severity") == "High":
+            bc_rows.append({
+                "category": "Module",
+                "item": mod.get("module_name", ""),
+                "change_type": "High Impact",
+                "severity": "High",
+                "description": mod.get("impact_description", ""),
+                "action": "; ".join(mod.get("key_changes", []))[:300],
+            })
+    # Collect High-severity configs
+    for cfg in configs:
+        if cfg.get("severity") == "High":
+            bc_rows.append({
+                "category": "Configuration",
+                "item": cfg.get("config_area", ""),
+                "change_type": "Mandatory",
+                "severity": "High",
+                "description": cfg.get("description", ""),
+                "action": cfg.get("action_required", ""),
+            })
+
+    if bc_rows:
+        for row_idx, bc in enumerate(bc_rows, 2):
+            ct = bc["change_type"]
+            ct_color = CHANGE_TYPE_COLORS.get(ct, "C50034")
+            sev = bc["severity"]
+            row_fill = PatternFill("solid", fgColor="FFF5F5")
+            row_data = [bc["category"], bc["item"], ct, sev, bc["description"], bc["action"]]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws_bc.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 3:
+                    cell.fill = PatternFill("solid", fgColor=ct_color)
+                    cell.font = Font(bold=True, size=9, color="FFFFFF")
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                elif col_idx == 4:
+                    cell.fill = severity_fill(sev)
+                    cell.font = severity_font(sev)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                else:
+                    dat(cell, fill=row_fill)
+            ws_bc.row_dimensions[row_idx].height = 45
+    else:
+        empty_row(ws_bc, len(bc_headers), "No breaking changes identified for this release. ✓")
+        ws_bc.cell(row=2, column=1).font = Font(italic=True, size=9, color="1A7A3C")
+
+    # ════════════════════════════════════════════════════════
+    # SHEET 3: Impacted Modules
     # ════════════════════════════════════════════════════════
     ws2 = wb.create_sheet("Impacted Modules")
     ws2.freeze_panes = "A2"
@@ -198,28 +285,31 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws2.row_dimensions[1].height = 28
     set_widths(ws2, m_widths)
 
-    for row_idx, mod in enumerate(modules, 2):
-        sev = mod.get("severity", "Medium")
-        row_fill = white_fill if row_idx % 2 == 0 else blue_alt
-        features = "\n".join(f"• {f}" for f in mod.get("affected_features", []))
-        row_data = [
-            mod.get("module_name", ""),
-            sev,
-            mod.get("impact_description", ""),
-            features,
-            mod.get("effort_estimate", ""),
-            mod.get("navigation_path", ""),
-        ]
-        for col_idx, val in enumerate(row_data, 1):
-            cell = ws2.cell(row=row_idx, column=col_idx, value=val)
-            if col_idx == 2:  # Severity column — color coded
-                cell.fill = severity_fill(sev)
-                cell.font = severity_font(sev)
-                cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                cell.border = thin
-            else:
-                dat(cell, fill=row_fill)
-        ws2.row_dimensions[row_idx].height = max(40, len(features.split("\n")) * 14)
+    if modules:
+        for row_idx, mod in enumerate(modules, 2):
+            sev = mod.get("severity", "Medium")
+            row_fill = white_fill if row_idx % 2 == 0 else blue_alt
+            features = "\n".join(f"• {f}" for f in mod.get("affected_features", []))
+            row_data = [
+                mod.get("module_name", ""),
+                sev,
+                mod.get("impact_description", ""),
+                features,
+                mod.get("effort_estimate", ""),
+                mod.get("navigation_path", ""),
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws2.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 2:  # Severity column — color coded
+                    cell.fill = severity_fill(sev)
+                    cell.font = severity_font(sev)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                else:
+                    dat(cell, fill=row_fill)
+            ws2.row_dimensions[row_idx].height = max(40, len(features.split("\n")) * 14)
+    else:
+        empty_row(ws2, len(m_headers))
 
     # ════════════════════════════════════════════════════════
     # SHEET 3: Configurations
@@ -234,27 +324,30 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws3.row_dimensions[1].height = 28
     set_widths(ws3, c_widths)
 
-    for row_idx, cfg in enumerate(configs, 2):
-        sev = cfg.get("severity", "Medium")
-        row_fill = white_fill if row_idx % 2 == 0 else pink_fill
-        row_data = [
-            cfg.get("config_area", ""),
-            cfg.get("module", ""),
-            sev,
-            cfg.get("description", ""),
-            cfg.get("action_required", ""),
-            cfg.get("navigation_path", ""),
-        ]
-        for col_idx, val in enumerate(row_data, 1):
-            cell = ws3.cell(row=row_idx, column=col_idx, value=val)
-            if col_idx == 3:
-                cell.fill = severity_fill(sev)
-                cell.font = severity_font(sev)
-                cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                cell.border = thin
-            else:
-                dat(cell, fill=row_fill)
-        ws3.row_dimensions[row_idx].height = 40
+    if configs:
+        for row_idx, cfg in enumerate(configs, 2):
+            sev = cfg.get("severity", "Medium")
+            row_fill = white_fill if row_idx % 2 == 0 else pink_fill
+            row_data = [
+                cfg.get("config_area", ""),
+                cfg.get("module", ""),
+                sev,
+                cfg.get("description", ""),
+                cfg.get("action_required", ""),
+                cfg.get("navigation_path", ""),
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws3.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 3:
+                    cell.fill = severity_fill(sev)
+                    cell.font = severity_font(sev)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                else:
+                    dat(cell, fill=row_fill)
+            ws3.row_dimensions[row_idx].height = 40
+    else:
+        empty_row(ws3, len(c_headers))
 
     # ════════════════════════════════════════════════════════
     # SHEET 4: Integrations
@@ -269,34 +362,37 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws4.row_dimensions[1].height = 28
     set_widths(ws4, i_widths)
 
-    for row_idx, intg in enumerate(integrations, 2):
-        sev = intg.get("severity", "Medium")
-        change_type = intg.get("change_type", "Enhanced")
-        ct_color = CHANGE_TYPE_COLORS.get(change_type, "888888")
-        row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="FFF3E8")
-        row_data = [
-            intg.get("integration_name", ""),
-            intg.get("module", ""),
-            change_type,
-            sev,
-            intg.get("description", ""),
-            intg.get("recommended_action", ""),
-        ]
-        for col_idx, val in enumerate(row_data, 1):
-            cell = ws4.cell(row=row_idx, column=col_idx, value=val)
-            if col_idx == 3:  # Change type
-                cell.fill = PatternFill("solid", fgColor=ct_color)
-                cell.font = Font(bold=True, size=9, color="FFFFFF")
-                cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                cell.border = thin
-            elif col_idx == 4:  # Severity
-                cell.fill = severity_fill(sev)
-                cell.font = severity_font(sev)
-                cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
-                cell.border = thin
-            else:
-                dat(cell, fill=row_fill)
-        ws4.row_dimensions[row_idx].height = 40
+    if integrations:
+        for row_idx, intg in enumerate(integrations, 2):
+            sev = intg.get("severity", "Medium")
+            change_type = intg.get("change_type", "Enhanced")
+            ct_color = CHANGE_TYPE_COLORS.get(change_type, "888888")
+            row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="FFF3E8")
+            row_data = [
+                intg.get("integration_name", ""),
+                intg.get("module", ""),
+                change_type,
+                sev,
+                intg.get("description", ""),
+                intg.get("recommended_action", ""),
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws4.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 3:  # Change type
+                    cell.fill = PatternFill("solid", fgColor=ct_color)
+                    cell.font = Font(bold=True, size=9, color="FFFFFF")
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                elif col_idx == 4:  # Severity
+                    cell.fill = severity_fill(sev)
+                    cell.font = severity_font(sev)
+                    cell.alignment = Alignment(horizontal="center", vertical="top", wrap_text=True)
+                    cell.border = thin
+                else:
+                    dat(cell, fill=row_fill)
+            ws4.row_dimensions[row_idx].height = 40
+    else:
+        empty_row(ws4, len(i_headers))
 
     # ════════════════════════════════════════════════════════
     # SHEET 5: Regression Test Plan
@@ -311,29 +407,32 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws5.row_dimensions[1].height = 28
     set_widths(ws5, r_widths)
 
-    for row_idx, reg in enumerate(regression, 2):
-        priority = reg.get("priority", "P2")
-        p_color = PRIORITY_COLORS.get(priority, "888888")
-        row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="EDF7F0")
-        row_data = [
-            reg.get("area", ""),
-            reg.get("module", ""),
-            priority,
-            reg.get("test_scope", ""),
-            reg.get("rationale", ""),
-            reg.get("estimated_cycles", 1),
-            "Not Started",
-        ]
-        for col_idx, val in enumerate(row_data, 1):
-            cell = ws5.cell(row=row_idx, column=col_idx, value=val)
-            if col_idx == 3:
-                cell.fill = PatternFill("solid", fgColor=p_color)
-                cell.font = Font(bold=True, size=9, color="FFFFFF")
-                cell.alignment = Alignment(horizontal="center", vertical="top")
-                cell.border = thin
-            else:
-                dat(cell, fill=row_fill)
-        ws5.row_dimensions[row_idx].height = 45
+    if regression:
+        for row_idx, reg in enumerate(regression, 2):
+            priority = reg.get("priority", "P2")
+            p_color = PRIORITY_COLORS.get(priority, "888888")
+            row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="EDF7F0")
+            row_data = [
+                reg.get("area", ""),
+                reg.get("module", ""),
+                priority,
+                reg.get("test_scope", ""),
+                reg.get("rationale", ""),
+                reg.get("estimated_cycles", 1),
+                "Not Started",
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws5.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 3:
+                    cell.fill = PatternFill("solid", fgColor=p_color)
+                    cell.font = Font(bold=True, size=9, color="FFFFFF")
+                    cell.alignment = Alignment(horizontal="center", vertical="top")
+                    cell.border = thin
+                else:
+                    dat(cell, fill=row_fill)
+            ws5.row_dimensions[row_idx].height = 45
+    else:
+        empty_row(ws5, len(r_headers))
 
     # ════════════════════════════════════════════════════════
     # SHEET 6: Action Plan
@@ -348,34 +447,37 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws6.row_dimensions[1].height = 28
     set_widths(ws6, a_widths)
 
-    for row_idx, act in enumerate(actions, 2):
-        priority = act.get("priority", "Short-Term")
-        p_color = PRIORITY_COLORS.get(priority, "888888")
-        row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="F5F0FF")
-        pre_go_live = "✓ Yes" if act.get("due_before_go_live", False) else "No"
-        row_data = [
-            act.get("action_id", ""),
-            act.get("title", ""),
-            priority,
-            act.get("category", ""),
-            act.get("description", ""),
-            act.get("owner_role", ""),
-            act.get("effort", ""),
-            pre_go_live,
-            "Open",
-        ]
-        for col_idx, val in enumerate(row_data, 1):
-            cell = ws6.cell(row=row_idx, column=col_idx, value=val)
-            if col_idx == 3:
-                cell.fill = PatternFill("solid", fgColor=p_color)
-                cell.font = Font(bold=True, size=9, color="FFFFFF")
-                cell.alignment = Alignment(horizontal="center", vertical="top")
-                cell.border = thin
-            elif col_idx == 8:
-                dat(cell, fill=PatternFill("solid", fgColor="E8F5EE") if pre_go_live.startswith("✓") else row_fill)
-            else:
-                dat(cell, fill=row_fill)
-        ws6.row_dimensions[row_idx].height = 45
+    if actions:
+        for row_idx, act in enumerate(actions, 2):
+            priority = act.get("priority", "Short-Term")
+            p_color = PRIORITY_COLORS.get(priority, "888888")
+            row_fill = white_fill if row_idx % 2 == 0 else PatternFill("solid", fgColor="F5F0FF")
+            pre_go_live = "✓ Yes" if act.get("due_before_go_live", False) else "No"
+            row_data = [
+                act.get("action_id", ""),
+                act.get("title", ""),
+                priority,
+                act.get("category", ""),
+                act.get("description", ""),
+                act.get("owner_role", ""),
+                act.get("effort", ""),
+                pre_go_live,
+                "Open",
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                cell = ws6.cell(row=row_idx, column=col_idx, value=val)
+                if col_idx == 3:
+                    cell.fill = PatternFill("solid", fgColor=p_color)
+                    cell.font = Font(bold=True, size=9, color="FFFFFF")
+                    cell.alignment = Alignment(horizontal="center", vertical="top")
+                    cell.border = thin
+                elif col_idx == 8:
+                    dat(cell, fill=PatternFill("solid", fgColor="E8F5EE") if pre_go_live.startswith("✓") else row_fill)
+                else:
+                    dat(cell, fill=row_fill)
+            ws6.row_dimensions[row_idx].height = 45
+    else:
+        empty_row(ws6, len(a_headers))
 
     # Save
     os.makedirs(output_dir, exist_ok=True)
