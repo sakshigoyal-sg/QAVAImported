@@ -75,6 +75,14 @@
     Video Capture
   </a>
 
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">ENTERPRISE</div>
+  <a class="nav-item enterprise-nav-item" onclick="navigateTo('enterprise')" data-page="enterprise">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+    Enterprise AI
+    <span class="enterprise-nav-badge">PRO</span>
+  </a>
+
   <!-- User info + sign out -->
   <div class="sidebar-user hidden" id="sidebar-user">
     <div class="sidebar-user-avatar" id="sidebar-avatar">?</div>
@@ -86,7 +94,7 @@
   </div>
 
   <div class="sidebar-footer">
-    <div class="sidebar-version">v1.1 &middot; Oracle AI Assistant</div>
+    <div class="sidebar-version">v1.3 &middot; Oracle AI Assistant</div>
     <div class="sidebar-copy">&copy; 2026 InfoBeans Technologies</div>
   </div>
 </nav>
@@ -906,6 +914,251 @@
       </div>
     </div>
   </div><!-- /page-video -->
+
+<!-- ═══════════════════════ ENTERPRISE PAGE ═══════════════════════ -->
+<div class="page hidden" id="page-enterprise">
+
+  <!-- Header banner -->
+  <div class="ent-header">
+    <div class="ent-header-left">
+      <div class="ent-badge">ENTERPRISE</div>
+      <div>
+        <h1 class="ent-title">Enterprise AI Platform</h1>
+        <p class="ent-subtitle">Powered by InfoBeans AI — no API keys required. Backend-managed, cross-trained, enterprise-grade.</p>
+      </div>
+    </div>
+    <div class="ent-provider-status" id="ent-provider-status">
+      <span class="ent-provider-dot"></span>
+      <span id="ent-provider-text">Checking AI availability...</span>
+    </div>
+  </div>
+
+  <!-- Sub-section tabs -->
+  <div class="ent-tabs">
+    <button class="ent-tab active" id="ent-tab-testgen" onclick="entSwitchTab('testgen')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+      Test Generation
+    </button>
+    <button class="ent-tab" id="ent-tab-impact" onclick="entSwitchTab('impact')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Impact Analysis
+    </button>
+    <button class="ent-tab" id="ent-tab-video" onclick="entSwitchTab('video')">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      Video Capture
+    </button>
+  </div>
+
+  <!-- ── Test Generation sub-section ── -->
+  <div class="ent-section" id="ent-section-testgen">
+    <div class="ent-two-col">
+      <div class="ent-panel">
+        <div class="ent-panel-title">Upload Document</div>
+
+        <div class="field-group">
+          <label class="field-label">FDD / TDD / Requirements Document</label>
+          <div class="ent-upload-zone" id="ent-tg-drop-zone"
+               onclick="document.getElementById('ent-tg-file').click()"
+               ondragover="event.preventDefault();this.classList.add('drag-over')"
+               ondragleave="this.classList.remove('drag-over')"
+               ondrop="entTgHandleDrop(event)">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="ent-upload-text">Drop your document here or <span>browse</span></div>
+            <div class="ent-upload-hint">PDF, DOCX, XLSX — up to 50MB</div>
+          </div>
+          <input type="file" id="ent-tg-file" class="hidden"
+                 accept=".pdf,.docx,.doc,.xlsx,.xls"
+                 onchange="entTgFileSelected(this)" />
+          <div class="ent-file-chip hidden" id="ent-tg-file-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>
+            <span id="ent-tg-file-name"></span>
+            <button onclick="entTgClearFile()" title="Remove">&#215;</button>
+          </div>
+        </div>
+
+        <div class="ent-fields-row">
+          <div class="field-group">
+            <label class="field-label">Oracle Release</label>
+            <select class="field-input" id="ent-tg-release">
+              <option value="AUTO">Auto-detect</option>
+              <option value="26A">26A</option>
+              <option value="25D">25D</option>
+              <option value="25C">25C</option>
+              <option value="25B">25B</option>
+              <option value="25A">25A</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Module</label>
+            <select class="field-input" id="ent-tg-module">
+              <option value="AUTO">Auto-detect</option>
+              <option value="Procurement">Procurement / P2P</option>
+              <option value="Finance">Finance / AP / AR</option>
+              <option value="HCM">HCM / HR</option>
+              <option value="SCM">SCM / Inventory</option>
+              <option value="OIC">OIC / Integrations</option>
+              <option value="Projects">Projects</option>
+              <option value="CX">CX / Sales</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Client / Project Name <span class="field-optional">(optional)</span></label>
+          <input type="text" id="ent-tg-client" class="field-input" placeholder="e.g. Acme Corporation" />
+        </div>
+
+        <div class="ent-ai-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          AI provider auto-selected &bull; KB-enhanced &bull; Cross-trained
+        </div>
+
+        <button class="ent-submit-btn" id="ent-tg-submit" onclick="entTgSubmit()" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          Generate Test Cases
+        </button>
+      </div>
+
+      <div class="ent-panel">
+        <div class="ent-panel-title">Results</div>
+        <div class="ent-result-area" id="ent-tg-result">
+          <div class="ent-result-empty">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+            <p>Upload a document and click Generate to begin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Impact Analysis sub-section ── -->
+  <div class="ent-section hidden" id="ent-section-impact">
+    <div class="ent-two-col">
+      <div class="ent-panel">
+        <div class="ent-panel-title">Release Notes</div>
+
+        <div class="ent-fields-row">
+          <div class="field-group">
+            <label class="field-label">Oracle Release</label>
+            <select class="field-input" id="ent-ia-release">
+              <option value="26A">26A</option>
+              <option value="25D">25D</option>
+              <option value="25C">25C</option>
+              <option value="25B">25B</option>
+              <option value="25A">25A</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Module</label>
+            <select class="field-input" id="ent-ia-module">
+              <option value="All">All Modules</option>
+              <option value="Procurement">Procurement</option>
+              <option value="Finance">Finance</option>
+              <option value="HCM">HCM</option>
+              <option value="SCM">SCM</option>
+              <option value="OIC">OIC</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Paste Release Notes <span class="field-optional">(optional — leave blank to use AI knowledge)</span></label>
+          <textarea id="ent-ia-text" class="field-input" rows="8"
+                    placeholder="Paste Oracle release notes here, or leave blank to use the AI's built-in knowledge for the selected release..."></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Or upload release notes file <span class="field-optional">(optional)</span></label>
+          <input type="file" id="ent-ia-file" class="field-input-file"
+                 accept=".pdf,.docx,.doc,.xlsx,.xls"
+                 onchange="entIaFileSelected(this)" />
+        </div>
+
+        <div class="ent-ai-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          AI provider auto-selected &bull; KB-enhanced impact patterns
+        </div>
+
+        <button class="ent-submit-btn" id="ent-ia-submit" onclick="entIaSubmit()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          Analyse Release Impact
+        </button>
+      </div>
+
+      <div class="ent-panel">
+        <div class="ent-panel-title">Results</div>
+        <div class="ent-result-area" id="ent-ia-result">
+          <div class="ent-result-empty">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <p>Configure release details and click Analyse to begin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Video Capture sub-section ── -->
+  <div class="ent-section hidden" id="ent-section-video">
+    <div class="ent-two-col">
+      <div class="ent-panel">
+        <div class="ent-panel-title">Upload Video</div>
+
+        <div class="field-group">
+          <label class="field-label">Oracle Fusion Screen Recording</label>
+          <div class="ent-upload-zone" id="ent-vc-drop-zone"
+               onclick="document.getElementById('ent-vc-file').click()"
+               ondragover="event.preventDefault();this.classList.add('drag-over')"
+               ondragleave="this.classList.remove('drag-over')"
+               ondrop="entVcHandleDrop(event)">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <div class="ent-upload-text">Drop your video here or <span>browse</span></div>
+            <div class="ent-upload-hint">MP4, MOV, AVI, MKV, WEBM — up to 500MB</div>
+          </div>
+          <input type="file" id="ent-vc-file" class="hidden"
+                 accept=".mp4,.mov,.avi,.mkv,.webm"
+                 onchange="entVcFileSelected(this)" />
+          <div class="ent-file-chip hidden" id="ent-vc-file-chip">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <span id="ent-vc-file-name"></span>
+            <button onclick="entVcClearFile()" title="Remove">&#215;</button>
+          </div>
+        </div>
+
+        <div class="ent-fields-row">
+          <div class="field-group">
+            <label class="field-label">Frame Interval (sec)</label>
+            <input type="number" id="ent-vc-interval" class="field-input" value="2" min="1" max="10" step="0.5" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Max Frames</label>
+            <input type="number" id="ent-vc-maxframes" class="field-input" value="60" min="10" max="120" />
+          </div>
+        </div>
+
+        <div class="ent-ai-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          Vision AI auto-selected (Claude / Gemini)
+        </div>
+
+        <button class="ent-submit-btn" id="ent-vc-submit" onclick="entVcSubmit()" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Capture Test Steps
+        </button>
+      </div>
+
+      <div class="ent-panel">
+        <div class="ent-panel-title">Results</div>
+        <div class="ent-result-area" id="ent-vc-result">
+          <div class="ent-result-empty">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <p>Upload a video and click Capture to begin</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page-enterprise -->
 
 </main>
 

@@ -235,6 +235,7 @@ function navigateTo(page) {
   if (page === 'video')   { if (typeof vcResetToIdle === 'function') vcResetToIdle(); }
   if (page === 'history') loadHistory();
   if (page === 'kb')      { if (typeof kbLoad === 'function') kbLoad(); }
+  if (page === 'enterprise') entCheckProviders();
 }
 
 // ── Provider config hints ─────────────────────────────────────────────────────
@@ -2129,3 +2130,335 @@ document.addEventListener('DOMContentLoaded', () => {
     if (el) el.addEventListener('input', () => _saveWebhook(el.value));
   });
 });
+
+// ═══════════════════════════════════════════════════════
+// ENTERPRISE SECTION
+// ═══════════════════════════════════════════════════════
+
+let _entTgFile = null;
+let _entVcFile = null;
+let _entTgJobId = null;
+let _entIaJobId = null;
+let _entVcJobId = null;
+let _entTgPoll = null;
+let _entIaPoll = null;
+let _entVcPoll = null;
+
+/** Helper: fetch + parse JSON, throw on non-ok response */
+async function _entApiFetch(url, options = {}) {
+  const res = await _apiFetch(url, options);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
+  return data;
+}
+
+// ── Tab switching ──────────────────────────────────────
+
+function entSwitchTab(tab) {
+  document.querySelectorAll('.ent-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.ent-section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(`ent-tab-${tab}`).classList.add('active');
+  document.getElementById(`ent-section-${tab}`).classList.remove('hidden');
+}
+
+// ── Provider status check ──────────────────────────────
+
+async function entCheckProviders() {
+  try {
+    const res = await _entApiFetch('/enterprise/status');
+    const dot = document.querySelector('.ent-provider-dot');
+    const txt = document.getElementById('ent-provider-text');
+    if (res.available) {
+      dot.className = 'ent-provider-dot online';
+      const names = res.providers.map(p => p.charAt(0).toUpperCase() + p.slice(1));
+      txt.textContent = `AI Ready \u00b7 ${names.join(' \u203a ')}`;
+    } else {
+      dot.className = 'ent-provider-dot offline';
+      txt.textContent = 'No AI providers configured';
+    }
+  } catch (e) {
+    const txt = document.getElementById('ent-provider-text');
+    if (txt) txt.textContent = 'Status check failed';
+  }
+}
+
+// ── Test Generation ────────────────────────────────────
+
+function entTgFileSelected(input) {
+  if (input.files && input.files[0]) {
+    _entTgFile = input.files[0];
+    document.getElementById('ent-tg-file-name').textContent = _entTgFile.name;
+    document.getElementById('ent-tg-file-chip').classList.remove('hidden');
+    document.getElementById('ent-tg-drop-zone').classList.add('has-file');
+    document.getElementById('ent-tg-submit').disabled = false;
+  }
+}
+
+function entTgHandleDrop(e) {
+  e.preventDefault();
+  document.getElementById('ent-tg-drop-zone').classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f) {
+    const input = document.getElementById('ent-tg-file');
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    input.files = dt.files;
+    entTgFileSelected(input);
+  }
+}
+
+function entTgClearFile() {
+  _entTgFile = null;
+  document.getElementById('ent-tg-file').value = '';
+  document.getElementById('ent-tg-file-chip').classList.add('hidden');
+  document.getElementById('ent-tg-drop-zone').classList.remove('has-file');
+  document.getElementById('ent-tg-submit').disabled = true;
+}
+
+async function entTgSubmit() {
+  if (!_entTgFile) return;
+  const btn = document.getElementById('ent-tg-submit');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  const fd = new FormData();
+  fd.append('file', _entTgFile);
+  fd.append('oracle_release', document.getElementById('ent-tg-release').value);
+  fd.append('module', document.getElementById('ent-tg-module').value);
+  fd.append('client_name', document.getElementById('ent-tg-client').value);
+
+  try {
+    const res = await _entApiFetch('/enterprise/generate', { method: 'POST', body: fd });
+    _entTgJobId = res.job_id;
+    entShowProgress('tg', 'Generating test cases...');
+    if (_entTgPoll) clearInterval(_entTgPoll);
+    _entTgPoll = setInterval(() => entPollJob('tg', _entTgJobId), 2000);
+  } catch (e) {
+    entShowError('tg', e.message || 'Submission failed');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Generate Test Cases';
+  }
+}
+
+// ── Impact Analysis ────────────────────────────────────
+
+function entIaFileSelected(input) {
+  if (input.files && input.files[0]) {
+    input.title = input.files[0].name;
+  }
+}
+
+async function entIaSubmit() {
+  const btn = document.getElementById('ent-ia-submit');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  const fd = new FormData();
+  fd.append('oracle_release', document.getElementById('ent-ia-release').value);
+  fd.append('module', document.getElementById('ent-ia-module').value);
+  fd.append('release_text', document.getElementById('ent-ia-text').value);
+  const fileInput = document.getElementById('ent-ia-file');
+  if (fileInput.files && fileInput.files[0]) {
+    fd.append('file', fileInput.files[0]);
+  }
+
+  try {
+    const res = await _entApiFetch('/enterprise/impact', { method: 'POST', body: fd });
+    _entIaJobId = res.job_id;
+    entShowProgress('ia', 'Analysing release impact...');
+    if (_entIaPoll) clearInterval(_entIaPoll);
+    _entIaPoll = setInterval(() => entPollJob('ia', _entIaJobId), 2000);
+  } catch (e) {
+    entShowError('ia', e.message || 'Submission failed');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Analyse Release Impact';
+  }
+}
+
+// ── Video Capture ──────────────────────────────────────
+
+function entVcFileSelected(input) {
+  if (input.files && input.files[0]) {
+    _entVcFile = input.files[0];
+    document.getElementById('ent-vc-file-name').textContent = _entVcFile.name;
+    document.getElementById('ent-vc-file-chip').classList.remove('hidden');
+    document.getElementById('ent-vc-drop-zone').classList.add('has-file');
+    document.getElementById('ent-vc-submit').disabled = false;
+  }
+}
+
+function entVcHandleDrop(e) {
+  e.preventDefault();
+  document.getElementById('ent-vc-drop-zone').classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f) {
+    const input = document.getElementById('ent-vc-file');
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    input.files = dt.files;
+    entVcFileSelected(input);
+  }
+}
+
+function entVcClearFile() {
+  _entVcFile = null;
+  document.getElementById('ent-vc-file').value = '';
+  document.getElementById('ent-vc-file-chip').classList.add('hidden');
+  document.getElementById('ent-vc-drop-zone').classList.remove('has-file');
+  document.getElementById('ent-vc-submit').disabled = true;
+}
+
+async function entVcSubmit() {
+  if (!_entVcFile) return;
+  const btn = document.getElementById('ent-vc-submit');
+  btn.disabled = true;
+  btn.textContent = 'Uploading...';
+
+  const fd = new FormData();
+  fd.append('file', _entVcFile);
+  fd.append('frame_interval', document.getElementById('ent-vc-interval').value);
+  fd.append('max_frames', document.getElementById('ent-vc-maxframes').value);
+
+  try {
+    const res = await _entApiFetch('/enterprise/video', { method: 'POST', body: fd });
+    _entVcJobId = res.job_id;
+    entShowProgress('vc', 'Extracting test steps from video...');
+    if (_entVcPoll) clearInterval(_entVcPoll);
+    _entVcPoll = setInterval(() => entPollJob('vc', _entVcJobId), 3000);
+  } catch (e) {
+    entShowError('vc', e.message || 'Submission failed');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Capture Test Steps';
+  }
+}
+
+// ── Polling & Results ──────────────────────────────────
+
+async function entPollJob(section, jobId) {
+  try {
+    const data = await _entApiFetch(`/status/${jobId}`);
+    const isComplete = data.status === 'complete';
+    const isFailed = data.status === 'failed';
+
+    if (!isComplete && !isFailed) {
+      entUpdateProgress(section, data.progress || 0, data.message || 'Working...');
+      return;
+    }
+
+    // Stop polling
+    if (section === 'tg' && _entTgPoll) { clearInterval(_entTgPoll); _entTgPoll = null; }
+    if (section === 'ia' && _entIaPoll) { clearInterval(_entIaPoll); _entIaPoll = null; }
+    if (section === 'vc' && _entVcPoll) { clearInterval(_entVcPoll); _entVcPoll = null; }
+
+    if (isFailed) {
+      const isNoCases = data.error === 'no_cases';
+      entShowError(section, isNoCases
+        ? '0 test cases generated. Try a document with clearer requirements.'
+        : (data.message || 'Job failed'));
+      entResetBtn(section);
+      return;
+    }
+
+    // Success
+    entShowResult(section, data);
+    entResetBtn(section);
+  } catch (e) {
+    // polling error — ignore, will retry
+  }
+}
+
+function entShowProgress(section, msg) {
+  const el = document.getElementById(`ent-${section}-result`);
+  el.innerHTML = `
+    <div class="ent-progress-wrap">
+      <div class="ent-spinner"></div>
+      <div class="ent-progress-msg" id="ent-${section}-prog-msg">${escapeHtml(msg)}</div>
+      <div class="ent-progress-bar-track"><div class="ent-progress-bar" id="ent-${section}-prog-bar" style="width:5%"></div></div>
+      <div class="ent-ai-working">Enterprise AI is working \u2022 Provider auto-selected \u2022 KB-enhanced</div>
+    </div>`;
+}
+
+function entUpdateProgress(section, pct, msg) {
+  const msgEl = document.getElementById(`ent-${section}-prog-msg`);
+  const barEl = document.getElementById(`ent-${section}-prog-bar`);
+  if (msgEl) msgEl.textContent = msg;
+  if (barEl) barEl.style.width = Math.max(5, pct) + '%';
+}
+
+function entShowError(section, msg) {
+  const el = document.getElementById(`ent-${section}-result`);
+  el.innerHTML = `<div class="ent-result-error"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><p>${escapeHtml(msg)}</p></div>`;
+}
+
+function entResetBtn(section) {
+  const labels = {
+    tg: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Generate Test Cases', !!_entTgFile],
+    ia: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Analyse Release Impact', true],
+    vc: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Capture Test Steps', !!_entVcFile],
+  };
+  const [html, enabled] = labels[section] || ['Submit', true];
+  const btn = document.getElementById(`ent-${section}-submit`);
+  if (btn) { btn.innerHTML = html; btn.disabled = !enabled; }
+}
+
+function entShowResult(section, data) {
+  const el = document.getElementById(`ent-${section}-result`);
+  const stats = data.stats || {};
+  const jobId = data.job_id;
+  const providerUsed = (data.params && data.params.enterprise_provider) || stats.enterprise_provider || 'AI';
+  const providerLabel = providerUsed.charAt(0).toUpperCase() + providerUsed.slice(1);
+
+  let statsHtml = '';
+  let downloadsHtml = '';
+
+  if (section === 'tg') {
+    statsHtml = `
+      <div class="ent-stat-grid">
+        <div class="ent-stat"><div class="ent-stat-val">${stats.test_cases_count || 0}</div><div class="ent-stat-lbl">Test Cases</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.scenarios_count || 0}</div><div class="ent-stat-lbl">Scenarios</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
+      </div>`;
+    downloadsHtml = `
+      <div class="ent-downloads">
+        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
+        <a class="ent-dl-btn" href="/download/${jobId}?format=word">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg> Word</a>
+        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
+      </div>`;
+  } else if (section === 'ia') {
+    statsHtml = `
+      <div class="ent-stat-grid">
+        <div class="ent-stat"><div class="ent-stat-val">${stats.total_impacted_modules || 0}</div><div class="ent-stat-lbl">Modules</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.high_severity_count || 0}</div><div class="ent-stat-lbl">High Risk</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
+      </div>`;
+    downloadsHtml = `
+      <div class="ent-downloads">
+        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
+        <a class="ent-dl-btn" href="/download/${jobId}?format=word">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg> Word</a>
+        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
+      </div>`;
+  } else if (section === 'vc') {
+    statsHtml = `
+      <div class="ent-stat-grid">
+        <div class="ent-stat"><div class="ent-stat-val">${stats.steps_count || 0}</div><div class="ent-stat-lbl">Steps</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.frames_analyzed || 0}</div><div class="ent-stat-lbl">Frames</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
+      </div>`;
+    downloadsHtml = `
+      <div class="ent-downloads">
+        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
+        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
+      </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="ent-result-success">
+      <div class="ent-result-check">&#10003; Complete</div>
+      ${statsHtml}
+      ${stats.executive_summary ? `<div class="ent-summary">${escapeHtml(stats.executive_summary)}</div>` : ''}
+      ${downloadsHtml}
+    </div>`;
+}

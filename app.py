@@ -42,6 +42,7 @@ from core.video_analyzer import analyze_video
 from core.video_output_builder import build_video_excel, build_video_json
 from core.knowledge_base import KnowledgeBase
 kb = KnowledgeBase()
+from core.enterprise_provider import get_enterprise_providers, get_available_provider_names, is_enterprise_available
 
 # ─── Config ───────────────────────────────────────────────────────────────────
 
@@ -571,6 +572,129 @@ async def run_batch_job(batch_id: str, file_entries: list, params: dict):
     logger.info(f"Batch {batch_id[:8]} complete: {succeeded} succeeded, {failed} failed.")
 
 
+# ─── Enterprise: cascade wrapper jobs ─────────────────────────────────────────
+
+async def run_enterprise_generation_job(job_id: str, file_bytes: bytes, original_filename: str, params: dict, user_id: int = 0):
+    """Enterprise test generation: tries providers in cascade order, falls back on API failure."""
+    providers = get_enterprise_providers()
+    if not providers:
+        job = JOB_STORE[job_id]
+        job.status = JobStatus.FAILED
+        job.error = "No enterprise AI provider keys configured on the server."
+        job.message = "Enterprise configuration error: no AI provider keys found."
+        await _db.upsert_job(job, user_id)
+        return
+
+    for attempt, (provider, api_key, model) in enumerate(providers):
+        job = JOB_STORE[job_id]
+        # Reset job state for each attempt (except first)
+        if attempt > 0:
+            job.status = JobStatus.QUEUED
+            job.error = None
+            job.progress = 0
+            job.message = f"Retrying with {provider}..."
+            logger.info(f"[Enterprise {job_id[:8]}] Trying provider {attempt+1}/{len(providers)}: {provider}")
+
+        # Write bytes to a fresh temp file for this attempt
+        attempt_job_id = str(uuid.uuid4())
+        safe_name = f"{attempt_job_id}_{Path(original_filename).name}"
+        file_path = str(UPLOAD_DIR / safe_name)
+        with open(file_path, "wb") as fh:
+            fh.write(file_bytes)
+
+        attempt_params = {
+            **params,
+            "provider": provider,
+            "api_key": api_key,
+            "model": model,
+            "enterprise_provider": provider,
+        }
+
+        await run_generation_job(job_id, file_path, attempt_params, user_id)
+
+        job = JOB_STORE.get(job_id)
+        if not job:
+            return
+        if job.status == JobStatus.COMPLETE:
+            logger.info(f"[Enterprise {job_id[:8]}] Success with provider: {provider}")
+            return
+        if job.error == "no_cases":
+            logger.info(f"[Enterprise {job_id[:8]}] 0 cases from {provider} — not retrying")
+            return
+        # API failure — try next provider
+        logger.warning(f"[Enterprise {job_id[:8]}] Provider {provider} failed (error={job.error!r}), trying next...")
+
+    logger.error(f"[Enterprise {job_id[:8]}] All providers exhausted")
+
+
+async def run_enterprise_impact_job(job_id: str, release_text: str, params: dict, user_id: int = 0):
+    """Enterprise impact analysis: tries providers in cascade order."""
+    providers = get_enterprise_providers()
+    if not providers:
+        job = JOB_STORE[job_id]
+        job.status = JobStatus.FAILED
+        job.error = "No enterprise AI provider keys configured."
+        job.message = "Enterprise configuration error."
+        await _db.upsert_job(job, user_id)
+        return
+
+    for attempt, (provider, api_key, model) in enumerate(providers):
+        job = JOB_STORE[job_id]
+        if attempt > 0:
+            job.status = JobStatus.QUEUED
+            job.error = None
+            job.progress = 0
+            job.message = f"Retrying with {provider}..."
+
+        attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model, "enterprise_provider": provider}
+        await run_impact_job(job_id, release_text, attempt_params, user_id)
+
+        job = JOB_STORE.get(job_id)
+        if not job or job.status == JobStatus.COMPLETE:
+            logger.info(f"[Enterprise {job_id[:8]}] Impact success with: {provider}")
+            return
+        logger.warning(f"[Enterprise {job_id[:8]}] Impact provider {provider} failed, trying next...")
+
+    logger.error(f"[Enterprise {job_id[:8]}] All impact providers exhausted")
+
+
+async def run_enterprise_video_job(job_id: str, file_bytes: bytes, original_filename: str, params: dict, user_id: int = 0):
+    """Enterprise video analysis: tries vision-capable providers in cascade order."""
+    providers = get_enterprise_providers(video=True)
+    if not providers:
+        job = JOB_STORE[job_id]
+        job.status = JobStatus.FAILED
+        job.error = "No enterprise vision provider keys configured."
+        job.message = "Enterprise configuration error: no vision-capable AI keys found."
+        await _db.upsert_job(job, user_id)
+        return
+
+    for attempt, (provider, api_key, model) in enumerate(providers):
+        job = JOB_STORE[job_id]
+        if attempt > 0:
+            job.status = JobStatus.QUEUED
+            job.error = None
+            job.progress = 0
+            job.message = f"Retrying with {provider}..."
+
+        attempt_job_id = str(uuid.uuid4())
+        safe_name = f"{attempt_job_id}_{Path(original_filename).name}"
+        file_path = str(UPLOAD_DIR / safe_name)
+        with open(file_path, "wb") as fh:
+            fh.write(file_bytes)
+
+        attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model, "enterprise_provider": provider}
+        await run_video_job(job_id, file_path, attempt_params, user_id)
+
+        job = JOB_STORE.get(job_id)
+        if not job or job.status == JobStatus.COMPLETE:
+            logger.info(f"[Enterprise {job_id[:8]}] Video success with: {provider}")
+            return
+        logger.warning(f"[Enterprise {job_id[:8]}] Video provider {provider} failed, trying next...")
+
+    logger.error(f"[Enterprise {job_id[:8]}] All video providers exhausted")
+
+
 # ─── Periodic Cleanup ─────────────────────────────────────────────────────────
 
 async def cleanup_old_jobs():
@@ -633,7 +757,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Oracle Fusion AI Portal",
     description="AI-powered test case generation and release impact analysis for Oracle Fusion Cloud",
-    version="1.2.0",
+    version="1.3.0",
     lifespan=lifespan,
 )
 
@@ -652,7 +776,7 @@ app.add_middleware(
 async def health():
     return {
         "status": "ok",
-        "version": "1.2.0",
+        "version": "1.3.0",
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
     }
@@ -936,6 +1060,167 @@ async def upload_video(
     logger.info(f"[Job {job_id[:8]}] VIDEO — file={file.filename}, provider={provider}, size={size_mb:.1f}MB")
 
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Video uploaded. Analysis started."})
+
+
+# ─── Enterprise Endpoints ─────────────────────────────────────────────────────
+
+@app.get("/enterprise/status")
+async def enterprise_status(current_user: dict = Depends(get_current_user)):
+    """Return which enterprise AI providers are available on the server."""
+    providers = get_available_provider_names()
+    video_providers = get_available_provider_names(video=True)
+    return {
+        "available": len(providers) > 0,
+        "providers": providers,
+        "video_providers": video_providers,
+        "primary": providers[0] if providers else None,
+    }
+
+
+@app.post("/enterprise/generate")
+async def enterprise_generate(
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    doc_type: str = Form(default="AUTO"),
+    oracle_release: str = Form(default="AUTO"),
+    module: str = Form(default="AUTO"),
+    client_name: str = Form(default=""),
+    project_context: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
+):
+    if not is_enterprise_available():
+        raise HTTPException(503, "No enterprise AI providers are configured on this server.")
+
+    ext = Path(file.filename).suffix.lower()
+    if ext not in ALLOWED_EXTENSIONS:
+        raise HTTPException(422, f"Unsupported file type '{ext}'. Allowed: {', '.join(ALLOWED_EXTENSIONS)}")
+
+    contents = await file.read()
+    size_mb = len(contents) / (1024 * 1024)
+    if size_mb > MAX_FILE_SIZE_MB:
+        raise HTTPException(413, f"File too large ({size_mb:.1f}MB). Maximum: {MAX_FILE_SIZE_MB}MB.")
+    if len(contents) == 0:
+        raise HTTPException(422, "File is empty.")
+
+    job_id = str(uuid.uuid4())
+    params = {
+        "doc_type": doc_type,
+        "oracle_release": oracle_release,
+        "module": module,
+        "client_name": client_name.strip(),
+        "project_context": project_context.strip(),
+        "original_filename": file.filename,
+        "user_id": current_user["id"],
+        "enterprise": True,
+    }
+
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=params)
+    JOB_STORE[job_id] = job
+
+    background_tasks.add_task(
+        run_enterprise_generation_job, job_id, contents, file.filename, params, current_user["id"]
+    )
+
+    logger.info(f"[Enterprise {job_id[:8]}] TEST_GEN started — file={file.filename}, module={module}")
+    return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise generation started."})
+
+
+@app.post("/enterprise/impact")
+async def enterprise_impact(
+    background_tasks: BackgroundTasks,
+    oracle_release: str = Form(default="26A"),
+    module: str = Form(default="All"),
+    release_text: str = Form(default=""),
+    file: Optional[list[UploadFile]] = File(default=None),
+    current_user: dict = Depends(get_current_user),
+):
+    if not is_enterprise_available():
+        raise HTTPException(503, "No enterprise AI providers are configured on this server.")
+
+    text_content = release_text.strip()
+
+    upload_files = file if isinstance(file, list) else ([file] if file else [])
+    upload_files = [f for f in upload_files if f and f.filename]
+
+    if upload_files:
+        parsed_texts = []
+        for uploaded in upload_files:
+            ext = Path(uploaded.filename).suffix.lower()
+            if ext not in ALLOWED_EXTENSIONS:
+                raise HTTPException(422, f"Unsupported file type '{ext}'.")
+            contents = await uploaded.read()
+            size_mb = len(contents) / (1024 * 1024)
+            if size_mb > MAX_FILE_SIZE_MB:
+                raise HTTPException(413, f"File too large ({size_mb:.1f}MB).")
+            job_id_temp = str(uuid.uuid4())
+            safe_filename = f"{job_id_temp}_{Path(uploaded.filename).name}"
+            file_path = str(UPLOAD_DIR / safe_filename)
+            with open(file_path, "wb") as fh:
+                fh.write(contents)
+            try:
+                parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
+                parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
+            finally:
+                if os.path.exists(file_path):
+                    os.remove(file_path)
+        if parsed_texts:
+            text_content = "\n\n".join(parsed_texts)
+
+    job_id = str(uuid.uuid4())
+    params = {
+        "oracle_release": oracle_release,
+        "module": module,
+        "user_id": current_user["id"],
+        "enterprise": True,
+    }
+
+    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=params)
+    JOB_STORE[job_id] = job
+
+    background_tasks.add_task(run_enterprise_impact_job, job_id, text_content, params, current_user["id"])
+
+    logger.info(f"[Enterprise {job_id[:8]}] IMPACT started — release={oracle_release}, module={module}")
+    return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise impact analysis started."})
+
+
+@app.post("/enterprise/video")
+async def enterprise_video(
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    frame_interval: float = Form(default=2.0),
+    max_frames: int = Form(default=60),
+    current_user: dict = Depends(get_current_user),
+):
+    if not is_enterprise_available(video=True):
+        raise HTTPException(503, "No enterprise vision AI providers configured on this server.")
+
+    ext = Path(file.filename).suffix.lower()
+    if ext not in VIDEO_ALLOWED_EXTENSIONS:
+        raise HTTPException(422, f"Unsupported video format '{ext}'. Allowed: {', '.join(VIDEO_ALLOWED_EXTENSIONS)}")
+
+    contents = await file.read()
+    size_mb = len(contents) / (1024 * 1024)
+    if size_mb > VIDEO_MAX_FILE_SIZE_MB:
+        raise HTTPException(413, f"File too large ({size_mb:.0f}MB). Maximum: {VIDEO_MAX_FILE_SIZE_MB}MB.")
+    if len(contents) == 0:
+        raise HTTPException(422, "File is empty.")
+
+    job_id = str(uuid.uuid4())
+    params = {
+        "frame_interval": frame_interval,
+        "max_frames": max_frames,
+        "filename": file.filename,
+        "user_id": current_user["id"],
+        "enterprise": True,
+    }
+
+    job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=params)
+    JOB_STORE[job_id] = job
+
+    background_tasks.add_task(run_enterprise_video_job, job_id, contents, file.filename, params, current_user["id"])
+
+    logger.info(f"[Enterprise {job_id[:8]}] VIDEO started — file={file.filename}, size={size_mb:.1f}MB")
+    return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise video analysis started."})
 
 
 # ─── Status & Download (shared) ───────────────────────────────────────────────
