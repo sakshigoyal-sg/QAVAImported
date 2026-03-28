@@ -51,10 +51,10 @@ class QualityEvaluator:
 
     # Target ratios for coverage balance
     TARGET_RATIOS = {
-        "Positive": 0.40,
-        "Negative": 0.30,
+        "Positive": 0.20,
+        "Negative": 0.40,
         "Boundary": 0.20,
-        "Security": 0.10,
+        "Security": 0.20,
     }
 
     def evaluate(self, entry: dict) -> dict:
@@ -101,6 +101,18 @@ class QualityEvaluator:
             "test_cases_evaluated": len(test_cases),
             "notes": notes,
         }
+
+    def evaluate_job_output(self, job_output: dict) -> dict:
+        """Evaluate quality directly from a test generation job output dict."""
+        test_cases = job_output.get("test_cases", [])
+        if not test_cases:
+            return {"overall": 0, "notes": ["No test cases in job output"]}
+        synthetic_entry = {
+            "type": "test_generation",
+            "data": {"test_cases": test_cases},
+            "summary": job_output.get("generation_stats", {}),
+        }
+        return self.evaluate(synthetic_entry)
 
     # ── Dimension scorers ──────────────────────────────────────────────────────
 
@@ -158,7 +170,12 @@ class QualityEvaluator:
         # Fallback: count from test_cases list
         if not any(counts.values()):
             from collections import Counter
-            c = Counter(tc.get("test_type", "Positive") for tc in test_cases)
+            STANDARD_TYPES = {"Positive", "Negative", "Boundary", "Security"}
+            c = Counter(
+                tc.get("test_type", "Positive")
+                for tc in test_cases
+                if tc.get("test_type") in STANDARD_TYPES
+            )
             counts = {tt: c.get(tt, 0) for tt in self.TARGET_RATIOS}
 
         total_counted = sum(counts.values()) or total

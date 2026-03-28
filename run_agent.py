@@ -4,12 +4,18 @@ Continuously monitors the Oracle Fusion AI Portal, evaluates test quality,
 ingests Oracle Fusion / OIC knowledge, and self-improves via training.
 
 Usage:
-  python run_agent.py                      # one-shot run
-  python run_agent.py --schedule 30        # run every 30 minutes
-  python run_agent.py --ingest-url <url>   # ingest a URL then exit
-  python run_agent.py --ingest-text        # ingest pasted text (stdin) then exit
-  python run_agent.py --report             # print latest insights report then exit
-  python run_agent.py --status             # print agent memory stats then exit
+  python run_agent.py                                # one-shot run
+  python run_agent.py --schedule 30                  # run every 30 minutes
+  python run_agent.py --ingest-url <url>             # ingest a URL then exit
+  python run_agent.py --ingest-text                  # ingest pasted text (stdin) then exit
+  python run_agent.py --ingest-file <path>           # ingest a file (PDF/Excel/Word/video)
+  python run_agent.py --ingest-dir <dir>             # ingest all files in a directory
+  python run_agent.py --review-config <path>         # parse & review a config workbook
+  python run_agent.py --generate-config-tests <path> # generate test cases from config workbook
+  python run_agent.py --impact-analysis <path>       # release impact analysis on config workbook
+  python run_agent.py --diff-configs <old> <new>     # diff two config workbook versions
+  python run_agent.py --report                       # print latest insights report then exit
+  python run_agent.py --status                       # print agent memory stats then exit
 """
 
 import argparse
@@ -47,6 +53,8 @@ _DEFAULT_MODELS = {
     "groq":       "llama-3.3-70b-versatile",
     "openrouter": "meta-llama/llama-3.3-70b-instruct:free",
     "openai":     "gpt-4o",
+    "cerebras":   "llama-3.3-70b",
+    "togetherai": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
 }
 
 _API_KEY_ENV = {
@@ -55,10 +63,12 @@ _API_KEY_ENV = {
     "groq":       "GROQ_API_KEY",
     "openrouter": "OPENROUTER_API_KEY",
     "openai":     "OPENAI_API_KEY",
+    "cerebras":   "CEREBRAS_API_KEY",
+    "togetherai": "TOGETHER_API_KEY",
 }
 
 # Priority order for auto-cascade mode
-_CASCADE_ORDER = ["anthropic", "gemini", "groq", "openrouter"]
+_CASCADE_ORDER = ["anthropic", "gemini", "groq", "cerebras", "openrouter"]
 
 
 def _get_config() -> dict:
@@ -228,6 +238,232 @@ async def cmd_ingest_text(cfg: dict, module: str = ""):
     print(json.dumps(result, indent=2))
 
 
+async def cmd_ingest_file(cfg: dict, path: str, module: str = ""):
+    """Ingest a single PDF, Excel, Word, or video file."""
+    from pathlib import Path as _Path
+    from agent.knowledge_ingester import KnowledgeIngester
+    from agent.memory import AgentMemory
+    p = _Path(path)
+    if not p.exists():
+        print(f"Error: File not found: {path}")
+        return
+    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    ingester = KnowledgeIngester(memory, None)
+    logger.info("Ingesting file: %s (module=%s)", p.name, module or "auto-detect")
+    result = await ingester.ingest_file(str(p), module=module)
+    print(json.dumps(result, indent=2))
+    if result.get("success"):
+        print(f"\n✓ Ingested: {result.get('facts_added',0)} facts, "
+              f"{result.get('practices_added',0)} practices "
+              f"(module: {result.get('module','?')})")
+
+
+async def cmd_ingest_dir(cfg: dict, directory: str, module: str = ""):
+    """Ingest all supported files from a directory recursively."""
+    from pathlib import Path as _Path
+    from agent.knowledge_ingester import KnowledgeIngester
+    from agent.memory import AgentMemory
+    supported = {".pdf", ".xlsx", ".xls", ".docx", ".doc", ".mp4", ".mov", ".avi", ".mkv"}
+    d = _Path(directory)
+    if not d.exists():
+        print(f"Error: Directory not found: {directory}")
+        return
+    files = [f for f in d.rglob("*") if f.suffix.lower() in supported]
+    if not files:
+        print(f"No supported files found in {directory}")
+        print(f"Supported types: {', '.join(sorted(supported))}")
+        return
+    print(f"Found {len(files)} files to ingest...")
+    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    ingester = KnowledgeIngester(memory, None)
+    total_facts = 0
+    total_practices = 0
+    failed = []
+    for f in files:
+        result = await ingester.ingest_file(str(f), module=module)
+        if result.get("success"):
+            facts = result.get("facts_added", 0)
+            practices = result.get("practices_added", 0)
+            total_facts += facts
+            total_practices += practices
+            print(f"  ✓ {f.name:<50} {facts:>3} facts  {practices:>3} practices  [{result.get('module','?')}]")
+        else:
+            failed.append(f.name)
+            print(f"  ✗ {f.name:<50} {result.get('error','unknown error')}")
+    print(f"\n{'='*60}")
+    print(f"Ingestion complete:")
+    print(f"  Files processed : {len(files) - len(failed)}/{len(files)}")
+    print(f"  Total facts     : {total_facts}")
+    print(f"  Total practices : {total_practices}")
+    if failed:
+        print(f"  Failed          : {', '.join(failed)}")
+    print(f"{'='*60}")
+
+
+async def cmd_review_config(cfg: dict, path: str, module: str = "", release_notes: str = ""):
+    """Parse and review an Oracle Fusion config workbook."""
+    from pathlib import Path as _Path
+    from agent.config_workbook_reviewer import ConfigWorkbookReviewer
+    from agent.memory import AgentMemory
+
+    p = _Path(path)
+    if not p.exists():
+        print(f"Error: File not found: {path}")
+        return
+
+    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    reviewer = ConfigWorkbookReviewer(memory)
+
+    print(f"Parsing config workbook: {p.name} ...")
+    workbook_data = reviewer.parse_workbook(str(p))
+    if not workbook_data.get("success"):
+        print(f"Error: {workbook_data.get('error')}")
+        return
+
+    detected_module = module or workbook_data.get("module_detected", "General")
+    workbook_data["module_detected"] = detected_module
+
+    print(f"Module detected: {detected_module}")
+    print(f"Config items found: {workbook_data.get('config_items_count', 0)}")
+    print(f"Is config workbook: {workbook_data.get('is_config_workbook')}")
+
+    validation = reviewer.validate_completeness(workbook_data)
+    impact = reviewer.analyze_release_impact(workbook_data, release_notes=release_notes) if release_notes else None
+    report = reviewer.build_config_report(workbook_data, validation=validation, impact=impact)
+
+    print("\n" + report)
+
+    # Persist to memory
+    memory.store_config_workbook(
+        filename=p.name,
+        module=detected_module,
+        summary={
+            "config_items_count": workbook_data.get("config_items_count", 0),
+            "completeness_score": validation.get("completeness_score", 0),
+            "tbd_count": validation.get("tbd_count", 0),
+            "high_risk_tbd_count": validation.get("high_risk_tbd_count", 0),
+            "sheet_names": workbook_data.get("sheet_names", []),
+        },
+    )
+    print(f"\n✓ Config workbook review stored in agent memory.")
+
+
+async def cmd_generate_config_tests(cfg: dict, path: str, module: str = "", output: str = ""):
+    """Generate test cases from a config workbook and save to JSON."""
+    from pathlib import Path as _Path
+    from agent.config_workbook_reviewer import ConfigWorkbookReviewer
+    from agent.memory import AgentMemory
+
+    p = _Path(path)
+    if not p.exists():
+        print(f"Error: File not found: {path}")
+        return
+
+    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    reviewer = ConfigWorkbookReviewer(memory)
+    workbook_data = reviewer.parse_workbook(str(p))
+    if not workbook_data.get("success"):
+        print(f"Error: {workbook_data.get('error')}")
+        return
+
+    if module:
+        workbook_data["module_detected"] = module
+
+    test_cases = reviewer.generate_config_test_cases(workbook_data)
+    print(f"Generated {len(test_cases)} config test cases (module={workbook_data.get('module_detected')})")
+
+    out_path = output or f"config_tests_{p.stem}.json"
+    import json
+    with open(out_path, "w") as f:
+        json.dump({"test_cases": test_cases, "source": p.name, "module": workbook_data.get("module_detected")}, f, indent=2)
+    print(f"✓ Saved to {out_path}")
+
+    for tc in test_cases[:3]:
+        print(f"  • [{tc['tc_id']}] {tc['tc_name']} ({tc['test_type']})")
+    if len(test_cases) > 3:
+        print(f"  ... and {len(test_cases) - 3} more")
+
+
+async def cmd_impact_analysis(cfg: dict, path: str, module: str = "", release_notes: str = ""):
+    """Run release impact analysis on a config workbook."""
+    from pathlib import Path as _Path
+    from agent.config_workbook_reviewer import ConfigWorkbookReviewer
+    from agent.memory import AgentMemory
+
+    p = _Path(path)
+    if not p.exists():
+        print(f"Error: File not found: {path}")
+        return
+
+    memory = AgentMemory(memory_dir=cfg["memory_dir"])
+    reviewer = ConfigWorkbookReviewer(memory)
+    workbook_data = reviewer.parse_workbook(str(p))
+    if not workbook_data.get("success"):
+        print(f"Error: {workbook_data.get('error')}")
+        return
+
+    if module:
+        workbook_data["module_detected"] = module
+
+    impact = reviewer.analyze_release_impact(workbook_data, release_notes=release_notes)
+    print(json.dumps(impact, indent=2))
+    print(f"\n{'='*60}")
+    print(f"Overall Risk: {impact.get('overall_risk_level')}")
+    print(f"Impacted Items: {impact.get('impacted_items_count')} ({impact.get('high_risk_count')} high-risk)")
+    for rec in impact.get("recommendations", []):
+        print(f"  → {rec}")
+
+
+async def cmd_diff_configs(cfg: dict, old_path: str, new_path: str):
+    """Diff two config workbook versions and identify test script impact."""
+    from pathlib import Path as _Path
+    from agent.config_workbook_reviewer import ConfigWorkbookReviewer
+    from agent.config_diff_engine import ConfigDiffEngine
+
+    for path in (old_path, new_path):
+        if not _Path(path).exists():
+            print(f"Error: File not found: {path}")
+            return
+
+    reviewer = ConfigWorkbookReviewer()
+    engine = ConfigDiffEngine()
+
+    print(f"Parsing old workbook: {_Path(old_path).name}")
+    old_data = reviewer.parse_workbook(old_path)
+    print(f"Parsing new workbook: {_Path(new_path).name}")
+    new_data = reviewer.parse_workbook(new_path)
+
+    if not old_data.get("success") or not new_data.get("success"):
+        print("Error parsing one or both workbooks.")
+        return
+
+    diff = engine.diff_workbook_versions(old_data, new_data)
+    impact = engine.identify_test_script_impact(diff)
+
+    print(f"\n{'='*60}")
+    print(f"Config Diff: {diff['old_filename']} → {diff['new_filename']}")
+    print(f"{'='*60}")
+    print(f"  Added   : {diff['added_count']}")
+    print(f"  Removed : {diff['removed_count']}  {'⚠️  HIGH RISK' if diff['removed_count'] >= 2 else ''}")
+    print(f"  Modified: {diff['modified_count']}")
+    print(f"  Overall Risk: {diff['overall_risk']}")
+    print()
+    print(f"Test Script Impact:")
+    print(f"  Must Retest   : {impact['must_retest_count']}")
+    print(f"  Should Review : {impact['should_review_count']}")
+    print(f"  Low Impact    : {impact['low_impact_count']}")
+    print()
+    plan = impact.get("regression_plan", {})
+    print(f"Regression Plan: {plan.get('recommended_cycle')} — Estimated: {plan.get('total_estimated_effort')}")
+    for phase in plan.get("phases", []):
+        print(f"  Phase {phase['phase']} [{phase['priority']}] {phase['name']} — {phase['estimated_effort']}")
+    print()
+    for rec in impact.get("recommendations", []):
+        print(f"  → {rec}")
+
+    print(json.dumps({"diff": diff, "impact": impact}, indent=2))
+
+
 async def cmd_report(cfg: dict):
     """Print latest insights report."""
     from agent.memory import AgentMemory
@@ -285,6 +521,10 @@ def main():
                         help="Fetch and ingest an Oracle documentation URL")
     parser.add_argument("--ingest-text", action="store_true",
                         help="Ingest text from stdin")
+    parser.add_argument("--ingest-file", metavar="PATH",
+                        help="Ingest a PDF, Excel (.xlsx), Word (.docx), or video file into Oracle KB")
+    parser.add_argument("--ingest-dir", metavar="DIR",
+                        help="Ingest ALL supported files from a directory (PDF/Excel/Word/video)")
     parser.add_argument("--module", default="",
                         help="Oracle module hint for ingestion (P2P/O2C/HCM/SCM/Finance/OIC/Security)")
     parser.add_argument("--upload-to-kb", action="store_true",
@@ -293,6 +533,19 @@ def main():
                         help="Print insights report from agent memory and exit")
     parser.add_argument("--status", action="store_true",
                         help="Print agent stats and exit")
+    # Config Workbook Review commands
+    parser.add_argument("--review-config", metavar="PATH",
+                        help="Parse and review an Oracle Fusion config workbook (Excel)")
+    parser.add_argument("--generate-config-tests", metavar="PATH",
+                        help="Generate test cases from a config workbook and save to JSON")
+    parser.add_argument("--impact-analysis", metavar="PATH",
+                        help="Run release impact analysis on a config workbook")
+    parser.add_argument("--diff-configs", nargs=2, metavar=("OLD_PATH", "NEW_PATH"),
+                        help="Diff two config workbook versions and identify test script impact")
+    parser.add_argument("--release-notes", default="",
+                        help="Release notes text for impact analysis (used with --review-config or --impact-analysis)")
+    parser.add_argument("--output", default="",
+                        help="Output file path (used with --generate-config-tests)")
     args = parser.parse_args()
 
     cfg = _get_config()
@@ -301,10 +554,22 @@ def main():
         asyncio.run(cmd_report(cfg))
     elif args.status:
         asyncio.run(cmd_status(cfg))
+    elif args.review_config:
+        asyncio.run(cmd_review_config(cfg, args.review_config, module=args.module, release_notes=args.release_notes))
+    elif args.generate_config_tests:
+        asyncio.run(cmd_generate_config_tests(cfg, args.generate_config_tests, module=args.module, output=args.output))
+    elif args.impact_analysis:
+        asyncio.run(cmd_impact_analysis(cfg, args.impact_analysis, module=args.module, release_notes=args.release_notes))
+    elif args.diff_configs:
+        asyncio.run(cmd_diff_configs(cfg, args.diff_configs[0], args.diff_configs[1]))
     elif args.ingest_url:
         asyncio.run(cmd_ingest_url(cfg, args.ingest_url, module=args.module, upload_to_kb=args.upload_to_kb))
     elif args.ingest_text:
         asyncio.run(cmd_ingest_text(cfg, module=args.module))
+    elif args.ingest_file:
+        asyncio.run(cmd_ingest_file(cfg, args.ingest_file, module=args.module))
+    elif args.ingest_dir:
+        asyncio.run(cmd_ingest_dir(cfg, args.ingest_dir, module=args.module))
     elif args.schedule:
         asyncio.run(cmd_schedule(cfg, interval_minutes=args.schedule))
     else:

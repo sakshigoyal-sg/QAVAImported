@@ -313,7 +313,7 @@ def extract_custom_paragraphs(text: str, keywords: list[str]) -> list[dict]:
     """
     Scan text for paragraphs containing any of the given keywords (case-insensitive).
     Returns list of {"text": str, "keyword_matched": str}.
-    Used for client-specific customisation extraction (e.g. SolarEdge decisions).
+    Used for client-specific customisation extraction.
     """
     import re
 

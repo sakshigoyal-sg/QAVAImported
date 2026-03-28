@@ -227,6 +227,20 @@ def create_ai_client(provider: str, api_key: str):
         except ImportError:
             raise ImportError("openai package not installed. Run: pip install openai")
 
+    elif provider == "cerebras":
+        try:
+            import openai
+            return openai.OpenAI(api_key=api_key, base_url="https://api.cerebras.ai/v1")
+        except ImportError:
+            raise ImportError("openai package not installed. Run: pip install openai")
+
+    elif provider == "togetherai":
+        try:
+            import openai
+            return openai.OpenAI(api_key=api_key, base_url="https://api.together.xyz/v1")
+        except ImportError:
+            raise ImportError("openai package not installed. Run: pip install openai")
+
     elif provider == "openrouter":
         try:
             import openai
@@ -269,7 +283,7 @@ def create_ai_client(provider: str, api_key: str):
             raise ImportError("google-genai package not installed. Run: pip install google-genai")
 
     else:
-        raise ValueError(f"Unsupported AI provider: {provider}. Use 'anthropic', 'openai', 'groq', 'openrouter', 'gemini', or 'oci'.")
+        raise ValueError(f"Unsupported AI provider: {provider}. Use 'anthropic', 'openai', 'groq', 'openrouter', 'gemini', 'cerebras', 'togetherai', or 'oci'.")
 
 
 def _call_oci(oci_config: dict, model: str, system_prompt: str, user_prompt: str, max_tokens: int) -> str:
@@ -360,7 +374,7 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
         )
         return response.content[0].text
 
-    elif provider in ("openai", "groq", "openrouter"):
+    elif provider in ("openai", "groq", "openrouter", "cerebras", "togetherai"):
         response = client.chat.completions.create(
             model=model,
             max_tokens=max_tokens,
@@ -914,6 +928,36 @@ def _build_kb_context(kb_examples: list) -> str:
     return "\n".join(lines)
 
 
+def _build_similar_tc_context(similar_tcs: list) -> str:
+    """Format individually-retrieved similar test cases as reference examples."""
+    if not similar_tcs:
+        return ""
+    lines = ["\n\nSIMILAR TEST CASES FROM YOUR LIBRARY (use as reference for step patterns, test data values, and expected results — adapt to the new requirements below):"]
+    for i, tc in enumerate(similar_tcs[:10], 1):
+        tc_name = tc.get("tc_name", "")
+        if not tc_name:
+            continue
+        proc = tc.get("process_name", "")
+        lines.append(f"\n[REF-{i:02d}] {tc_name}")
+        if proc:
+            lines.append(f"  Process: {proc}")
+        lines.append(f"  Type: {tc.get('tc_type','?')} | Priority: {tc.get('priority','?')}")
+        if tc.get("preconditions"):
+            lines.append(f"  Preconditions: {tc['preconditions'][:200]}")
+        steps_text = tc.get("steps_text", "")
+        if steps_text:
+            # steps_text is " | " joined "action → expected_result"
+            steps = steps_text.split(" | ")
+            lines.append("  Steps:")
+            for j, step in enumerate(steps[:6], 1):
+                lines.append(f"    {j}. {step.strip()[:180]}")
+        if tc.get("expected_result"):
+            lines.append(f"  Expected: {tc['expected_result'][:200]}")
+        if tc.get("test_data_raw"):
+            lines.append(f"  Test Data: {tc['test_data_raw'][:150]}")
+    return "\n".join(lines)
+
+
 def _build_chunk_prompt(
     detected_module: str,
     detected_release: str,
@@ -1051,7 +1095,7 @@ def _check_na(mandate_entry: dict, section_name: str) -> bool:
 
 
 def generate_test_cases(client, provider: str, model: str, requirements: dict, params: dict,
-                         kb_examples=None, project_config=None) -> dict:
+                         kb_examples=None, similar_tcs=None, project_config=None) -> dict:
     """
     Call 2 — Generate full test cases using multi-pass chunking.
     Supports project_config (ProjectConfig) for:
@@ -1072,6 +1116,9 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     system_prompt = build_system_prompt(detected_module, detected_release)
     module_prefix = (detected_module[:3] if detected_module and detected_module != "AUTO" else "TC").upper()
     kb_block = _build_kb_context(kb_examples or [])
+    similar_block = _build_similar_tc_context(similar_tcs or [])
+    if similar_block:
+        kb_block = similar_block + ("\n" + kb_block if kb_block else "")
     today = _date.today().strftime("%Y-%m-%d")
     context_block = cfg.context_block
     test_type_mandate = cfg.test_type_mandate or None
@@ -1288,6 +1335,43 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 all_test_cases.append(tc)
             all_scenarios.extend(chunk_result.get("test_scenarios", []))
 
+    # ── Auto-synthesize scenarios if AI returned none ─────────────────────
+    # The test-case prompt focuses the model on TCs; scenarios are often skipped.
+    # Build one scenario per distinct l2_process/business-process group.
+    if not all_scenarios and all_test_cases:
+        seen: dict = {}
+        for tc in all_test_cases:
+            label = (
+                tc.get("l2_process")
+                or tc.get("sub_module")
+                or tc.get("module")
+                or "General"
+            )
+            if label not in seen:
+                idx = len(seen) + 1
+                seen[label] = {
+                    "scenario_id": f"TS-{idx:03d}",
+                    "scenario_name": f"{detected_module} — {label}",
+                    "process_id": f"BP-{idx:03d}",
+                    "description": (
+                        f"End-to-end validation of {label} process within {detected_module}"
+                    ),
+                    "test_type": "Regression",
+                    "priority": "P1" if idx == 1 else "P2",
+                    "estimated_duration_mins": max(
+                        20,
+                        sum(
+                            1
+                            for t in all_test_cases
+                            if (t.get("l2_process") or t.get("module")) == label
+                        ) * 5,
+                    ),
+                }
+        all_scenarios = list(seen.values())
+        logger.info(
+            f"[TestGen] Auto-synthesized {len(all_scenarios)} scenario(s) from test case groups"
+        )
+
     # ── Merge custom TCs ───────────────────────────────────────────────────
     for tc in custom_tcs:
         tc.setdefault("created_date", today)
@@ -1439,12 +1523,14 @@ def _coverage_check(expected_sections: list, all_test_cases: list) -> dict:
 # ─── Default Model per Provider ───────────────────────────────────────────────
 
 DEFAULT_MODELS = {
-    "anthropic": "claude-opus-4-5",
-    "openai": "gpt-4o",
-    "groq": "llama-3.3-70b-versatile",
+    "anthropic":  "claude-opus-4-5",
+    "openai":     "gpt-4o",
+    "groq":       "llama-3.3-70b-versatile",
     "openrouter": "anthropic/claude-3.5-sonnet",
-    "gemini": "gemini-2.5-flash",
-    "oci": "cohere.command-r-plus",
+    "gemini":     "gemini-2.5-flash",
+    "oci":        "cohere.command-r-plus",
+    "cerebras":   "llama-3.3-70b",
+    "togetherai": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
 }
 
 def get_default_model(provider: str) -> str:

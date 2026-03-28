@@ -30,7 +30,7 @@ class ProjectConfig:
     section_patterns: list[str] = field(default_factory=list)
 
     # Keywords that identify client-customisation paragraphs (Change 2)
-    # Filled from UI — e.g. "For Parkview", "Parkview decided"
+    # Filled from UI — e.g. project-specific decision keywords
     custom_keywords: list[str] = field(default_factory=list)
 
     # Mandatory test type labels per section (Change 3)
@@ -47,7 +47,7 @@ class ProjectConfig:
 
 # ── Oracle Fusion Inventory Management — applies to ALL clients ────────────────
 # Sections, test types, and integration structure are standard Oracle Inventory.
-# Any client (Parkview, NCRV, etc.) using Oracle Fusion Inventory gets this config.
+# Any client using Oracle Fusion Inventory gets this config.
 
 ORACLE_INVENTORY_CONFIG = ProjectConfig(
     has_3pl=True,

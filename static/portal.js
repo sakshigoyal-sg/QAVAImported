@@ -29,8 +29,45 @@ const BATCH_POLL_MS      = 3000;
 // ── AUTH STATE & HELPERS ─────────────────────────────────
 // ════════════════════════════════════════════════════════
 
-let _authToken = localStorage.getItem('portal_token') || null;
-let _savedKeys = {};
+let _authToken = sessionStorage.getItem('portal_token') || null;
+let _savedKeys = {};       // masked display values {provider: '****XXXX'}
+let _savedProviders = new Set(); // providers that have a saved key in DB
+
+// ════════════════════════════════════════════════════════
+// ── PORTAL MODE (advantage / enterprise) ─────────────────
+// ════════════════════════════════════════════════════════
+
+function getPortalMode() {
+  return localStorage.getItem('portal_mode') || 'advantage';
+}
+
+function setPortalMode(mode) {
+  localStorage.setItem('portal_mode', mode);
+  _applyPortalMode(mode);
+}
+
+function _applyPortalMode(mode) {
+  document.body.setAttribute('data-portal-mode', mode);
+
+  // Update sidebar mode buttons
+  const btnAdv = document.getElementById('mode-btn-advantage');
+  const btnEnt = document.getElementById('mode-btn-enterprise');
+  if (btnAdv) btnAdv.classList.toggle('active', mode === 'advantage');
+  if (btnEnt) btnEnt.classList.toggle('active', mode === 'enterprise');
+
+  // Show/hide enterprise notices
+  ['tg', 'ia', 'vc', 'ng', 'fdd'].forEach(prefix => {
+    const notice = document.getElementById(`${prefix}-enterprise-notice`);
+    if (notice) notice.classList.toggle('hidden', mode !== 'enterprise');
+  });
+
+  // Update button state (api key may no longer be required)
+  if (typeof tgUpdateButton === 'function') tgUpdateButton();
+  if (typeof iaUpdateButton === 'function') iaUpdateButton();
+  if (typeof vcUpdateButton === 'function') vcUpdateButton();
+  if (typeof ngUpdateButton === 'function') ngUpdateButton();
+  if (typeof fddUpdateButton === 'function') fddUpdateButton();
+}
 
 // Batch state (module-level instead of window.* globals)
 let _tgApiKey     = null;
@@ -39,8 +76,8 @@ let _lastBatchId  = null;
 
 function _setToken(token) {
   _authToken = token;
-  if (token) localStorage.setItem('portal_token', token);
-  else        localStorage.removeItem('portal_token');
+  if (token) sessionStorage.setItem('portal_token', token);
+  else        sessionStorage.removeItem('portal_token');
 }
 
 /** Wrapper around fetch() that auto-attaches Bearer token and handles 401. */
@@ -105,7 +142,7 @@ async function authLogin(e) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Login failed');
     _setToken(data.access_token);
-    _onAuthSuccess(data.user, data.saved_keys || {});
+    _onAuthSuccess(data.user, data.saved_keys || {}, data.saved_providers || []);
   } catch (err) {
     errEl.textContent = err.message;
     errEl.classList.remove('hidden');
@@ -133,7 +170,7 @@ async function authRegister(e) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Registration failed');
     _setToken(data.access_token);
-    _onAuthSuccess(data.user, {});
+    _onAuthSuccess(data.user, {}, []);
   } catch (err) {
     errEl.textContent = err.message;
     errEl.classList.remove('hidden');
@@ -145,9 +182,10 @@ async function authRegister(e) {
 function authLogout() {
   _setToken(null);
   _savedKeys = {};
+  _savedProviders = new Set();
   _showAuthOverlay();
   // Clear provider fields for security
-  ['tg-api-key','ia-api-key','vc-api-key'].forEach(id => {
+  ['tg-api-key','ia-api-key','vc-api-key','ng-api-key'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = '';
   });
@@ -157,10 +195,11 @@ function authLogout() {
   });
 }
 
-function _onAuthSuccess(user, savedKeys) {
+function _onAuthSuccess(user, savedKeys, savedProviders) {
   _savedKeys = savedKeys || {};
+  _savedProviders = new Set(savedProviders || Object.keys(_savedKeys));
   _updateSidebarUser(user);
-  _populateSavedKeys(_savedKeys);
+  _updateSavedKeyBadges();
   _hideAuthOverlay();
 }
 
@@ -176,24 +215,25 @@ function _updateSidebarUser(user) {
   if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
 }
 
-function _populateSavedKeys(savedKeys) {
-  if (!savedKeys) return;
-  _savedKeys = savedKeys;
-  // For each prefix, fill the API key field if the current provider matches
-  [['tg', 'tg-api-key'], ['ia', 'ia-api-key'], ['vc', 'vc-api-key']].forEach(([prefix, inputId]) => {
+function _updateSavedKeyBadges() {
+  // Show placeholder hint when a saved key exists for the selected provider.
+  // Never fill the input with the masked value — submit empty and let backend resolve.
+  [['tg', 'tg-api-key'], ['ia', 'ia-api-key'], ['vc', 'vc-api-key'], ['ng', 'ng-api-key']].forEach(([prefix, inputId]) => {
     const providerEl = document.getElementById(`${prefix}-provider`);
     const keyEl      = document.getElementById(inputId);
-    if (!providerEl || !keyEl || keyEl.value) return;  // don't overwrite user-typed keys
+    if (!providerEl || !keyEl) return;
     const provider = providerEl.value;
-    if (savedKeys[provider]) keyEl.value = savedKeys[provider];
+    if (_savedProviders.has(provider) && !keyEl.value) {
+      const masked = _savedKeys[provider] || 'saved';
+      keyEl.placeholder = `Saved key active (${masked}) — type to override`;
+    } else if (!keyEl.value) {
+      keyEl.placeholder = 'Enter API Key';
+    }
   });
-  // OCI
-  if (savedKeys.oci) {
-    ['tg-oci-config','ia-oci-config'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el && !el.value) el.value = savedKeys.oci;
-    });
-  }
+  // Trigger button state refresh
+  ['tgUpdateButton', 'iaUpdateButton', 'vcUpdateButton', 'ngUpdateButton'].forEach(fn => {
+    if (typeof window[fn] === 'function') window[fn]();
+  });
 }
 
 // Called on DOMContentLoaded — validate stored token or show login
@@ -205,7 +245,7 @@ async function _checkAuth() {
     });
     if (res.ok) {
       const data = await res.json();
-      _onAuthSuccess(data, data.saved_keys || {});
+      _onAuthSuccess(data, data.saved_keys || {}, data.saved_providers || []);
     } else {
       _setToken(null);
       _showAuthOverlay();
@@ -219,7 +259,45 @@ async function _checkAuth() {
 
 // ── Page Router ───────────────────────────────────────────────────────────────
 
+let _currentPage = 'testgen';
+let _navWarnTarget = null; // page the user wants to go to, pending confirmation
+
+/** Returns true if the given page has a job actively running. */
+function _pageHasRunningJob(page) {
+  if (page === 'testgen') return !!tgPollInterval || !!_batchPollTimer;
+  if (page === 'impact')  return !!iaPollInterval;
+  if (page === 'video')   return !!vcPollInterval;
+  if (page === 'nextgen') return !!ngImpactPollInterval || !!ngTestPollInterval;
+  if (page === 'fdd')     return !!fddPollTimer;
+  return false;
+}
+
 function navigateTo(page) {
+  if (page === _currentPage) return; // already here
+
+  // If current page has a running job, show warning before leaving
+  if (_pageHasRunningJob(_currentPage)) {
+    _navWarnTarget = page;
+    document.getElementById('nav-warn-modal').classList.remove('hidden');
+    return;
+  }
+
+  _doNavigate(page);
+}
+
+function navWarnStay() {
+  _navWarnTarget = null;
+  document.getElementById('nav-warn-modal').classList.add('hidden');
+}
+
+function navWarnLeave() {
+  const target = _navWarnTarget;
+  _navWarnTarget = null;
+  document.getElementById('nav-warn-modal').classList.add('hidden');
+  _doNavigate(target);
+}
+
+function _doNavigate(page) {
   document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
 
@@ -229,13 +307,17 @@ function navigateTo(page) {
   const navEl = document.querySelector(`.nav-item[data-page="${page}"]`);
   if (navEl) navEl.classList.add('active');
 
+  _currentPage = page;
+
   // Reset page state on navigate
   if (page === 'testgen') { if (typeof tgResetToIdle === 'function') tgResetToIdle(); }
   if (page === 'impact')  { if (typeof iaResetToIdle === 'function') iaResetToIdle(); }
   if (page === 'video')   { if (typeof vcResetToIdle === 'function') vcResetToIdle(); }
+  if (page === 'nextgen') { if (typeof ngResetToIdle === 'function') ngResetToIdle(); }
+  if (page === 'config')  { if (typeof crReset === 'function') crReset(); }
+  if (page === 'fdd')     { if (typeof fddResetToIdle === 'function') fddResetToIdle(); }
   if (page === 'history') loadHistory();
   if (page === 'kb')      { if (typeof kbLoad === 'function') kbLoad(); }
-  if (page === 'enterprise') entCheckProviders();
 }
 
 // ── Provider config hints ─────────────────────────────────────────────────────
@@ -246,6 +328,8 @@ const PROVIDER_HINTS = {
   groq:        { hint: 'Free tier — get your key at console.groq.com', placeholder: 'gsk_...' },
   openrouter:  { hint: 'Access 200+ models — get your key at openrouter.ai/keys', placeholder: 'sk-or-v1-...' },
   gemini:      { hint: 'Get your key at aistudio.google.com',   placeholder: 'AIza...' },
+  cerebras:    { hint: 'Ultra-fast inference — get your key at cloud.cerebras.ai', placeholder: 'csk-...' },
+  togetherai:  { hint: 'Run open-source models — get your key at api.together.ai', placeholder: 'tgp_...' },
   oci:         { hint: 'Paste your OCI config JSON below',      placeholder: '' },
 };
 
@@ -256,6 +340,8 @@ const PROVIDER_PRIVACY = {
   groq:       { level: 'safe',    msg: '&#128274; Groq API: data is not used for model training per their terms of service.' },
   openrouter: { level: 'caution', msg: '&#9888;&#65039; OpenRouter routes to third-party models. Data privacy depends on the model provider. Prefer paid/private models for sensitive documents.' },
   gemini:     { level: 'caution', msg: '&#9888;&#65039; Google AI Studio free tier may use prompts to improve Google products. Use a paid Google Cloud / Vertex AI key for sensitive documents.' },
+  cerebras:   { level: 'safe',    msg: '&#128274; Cerebras API: data is not used for model training. Ultra-fast inference via custom silicon.' },
+  togetherai: { level: 'safe',    msg: '&#128274; Together AI API: data is not used for model training. Runs open-source models including Llama vision models.' },
   oci:        { level: 'safe',    msg: '&#128274; Oracle Cloud Infrastructure: enterprise data isolation, never used for training.' },
 };
 const PROVIDER_MODELS = {
@@ -264,12 +350,23 @@ const PROVIDER_MODELS = {
   groq:       'llama-3.3-70b-versatile',
   openrouter: 'anthropic/claude-3.5-sonnet',
   gemini:     'gemini-2.5-flash',
+  cerebras:   'llama-3.3-70b',
+  togetherai: 'meta-llama/Llama-3.3-70B-Instruct-Turbo',
   oci:        'cohere.command-r-plus',
+};
+
+// Vision-capable model overrides (used in VC section)
+const PROVIDER_VISION_MODELS = {
+  anthropic:  'claude-opus-4-5',
+  openai:     'gpt-4o',
+  gemini:     'gemini-2.5-flash',
+  openrouter: 'meta-llama/Llama-3.2-11B-Vision-Instruct-Turbo:free',
+  togetherai: 'meta-llama/Llama-3.2-11B-Vision-Instruct-Turbo',
 };
 
 function _applyProviderUI(prefix, provider) {
   document.getElementById(`${prefix}-provider`).value = provider;
-  const pageId = prefix === 'tg' ? 'testgen' : prefix === 'ia' ? 'impact' : 'video';
+  const pageId = prefix === 'tg' ? 'testgen' : prefix === 'ia' ? 'impact' : prefix === 'ng' ? 'nextgen' : prefix === 'fdd' ? 'fdd' : 'video';
   document.querySelectorAll(`#page-${pageId} .provider-tab`).forEach(btn => {
     btn.classList.toggle('active', btn.dataset.provider === provider);
   });
@@ -291,14 +388,17 @@ function _applyProviderUI(prefix, provider) {
   }
   if (modelInput) modelInput.placeholder = `e.g. ${PROVIDER_MODELS[provider]} (leave blank for default)`;
 
-  // Auto-fill saved API key for this provider (don't overwrite if user already typed something)
-  if (provider !== 'oci' && _savedKeys[provider]) {
+  // Show saved-key placeholder hint (don't fill with masked value)
+  if (provider !== 'oci') {
     const keyInput = document.getElementById(`${prefix}-api-key`);
-    if (keyInput && !keyInput.value) keyInput.value = _savedKeys[provider];
-  }
-  if (provider === 'oci' && _savedKeys.oci) {
-    const ociInput = document.getElementById(`${prefix}-oci-config`);
-    if (ociInput && !ociInput.value) ociInput.value = _savedKeys.oci;
+    if (keyInput && !keyInput.value) {
+      if (_savedProviders.has(provider)) {
+        const masked = _savedKeys[provider] || 'saved';
+        keyInput.placeholder = `Saved key active (${masked}) — type to override`;
+      } else {
+        keyInput.placeholder = info.placeholder || 'Enter API Key';
+      }
+    }
   }
 
   // Show data privacy note
@@ -321,6 +421,12 @@ function _getApiKey(prefix) {
     return document.getElementById(`${prefix}-oci-config`).value.trim();
   }
   return document.getElementById(`${prefix}-api-key`).value.trim();
+}
+
+/** Returns true if the user has either typed a key or has a saved key in DB for the selected provider. */
+function _hasSavedKey(prefix) {
+  const provider = document.getElementById(`${prefix}-provider`)?.value;
+  return !!_getApiKey(prefix) || _savedProviders.has(provider);
 }
 
 // ── Utilities ─────────────────────────────────────────────────────────────────
@@ -408,13 +514,27 @@ function tgToggleKey() {
 function tgUpdateButton() {
   const btn = document.getElementById('tg-generate-btn');
   if (!btn) return;
-  const apiKey = _getApiKey('tg');
-  const hasFiles = tgSelectedFiles.length > 0;
-  btn.disabled = !hasFiles || !apiKey || !!tgPollInterval;
+  const hasKey = _hasSavedKey('tg');
+  const isEnterprise = getPortalMode() === 'enterprise';
   const note = document.getElementById('tg-generate-note');
+
+  if (tgSource === 'scenario') {
+    const { ok } = tgScenarioValidate();
+    btn.disabled = !ok || (!isEnterprise && !hasKey) || !!tgPollInterval;
+    if (note) {
+      if (!ok) note.textContent = 'Fill in Objective and Expected Result to begin';
+      else if (!isEnterprise && !hasKey) note.textContent = 'Enter your API key to begin';
+      else if (tgPollInterval) note.textContent = 'Processing...';
+      else note.textContent = '';
+    }
+    return;
+  }
+
+  const hasFiles = tgSelectedFiles.length > 0;
+  btn.disabled = !hasFiles || (!isEnterprise && !hasKey) || !!tgPollInterval;
   if (note) {
-    if (!hasFiles) note.textContent = 'Upload files and enter your API key to begin';
-    else if (!apiKey) note.textContent = 'Enter your API key to begin';
+    if (!hasFiles) note.textContent = isEnterprise ? 'Upload files to begin' : 'Upload files and enter your API key to begin';
+    else if (!isEnterprise && !hasKey) note.textContent = 'Enter your API key to begin';
     else if (tgPollInterval) note.textContent = 'Processing...';
     else note.textContent = tgSelectedFiles.length > 1 ? `${tgSelectedFiles.length} files queued` : '';
   }
@@ -423,8 +543,13 @@ function tgUpdateButton() {
 // Drop zone
 document.addEventListener('DOMContentLoaded', () => {
   _checkAuth();   // validate token or show login overlay
+  _applyPortalMode(getPortalMode());  // restore saved mode
   _applyProviderUI('tg', 'anthropic');
   _applyProviderUI('ia', 'anthropic');
+  _applyProviderUI('ng', 'anthropic');
+  _applyProviderUI('fdd', 'anthropic');
+  const ngDropIcon = document.getElementById('ng-drop-icon');
+  if (ngDropIcon) ngDropIcon.innerHTML = _ICON_UPLOAD;
 
   const tgZone = document.getElementById('tg-drop-zone');
   if (tgZone) {
@@ -570,10 +695,12 @@ function tgAutoDetectDocType(filename) {
 }
 
 async function tgStartGeneration() {
+  if (tgSource === 'scenario') { await tgSubmitScenario(); return; }
   if (!tgSelectedFiles.length) return;
-  const apiKey = _getApiKey('tg');
-  if (!apiKey) { alert('Please enter your API key.'); return; }
-  if (tgIsBatchMode) { await batchStartUpload(); return; }
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('tg');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+  if (!isEnterprise && tgIsBatchMode) { await batchStartUpload(); return; }
 
   // Clear any previous error
   const errEl = document.getElementById('tg-error-message');
@@ -589,13 +716,16 @@ async function tgProcessNextFile(apiKey) {
   const file = tgSelectedFiles[tgBatchIndex];
   const total = tgSelectedFiles.length;
   const current = tgBatchIndex + 1;
+  const isEnterprise = getPortalMode() === 'enterprise';
 
   const provider = document.getElementById('tg-provider').value;
   const formData = new FormData();
   formData.append('file', file);
-  formData.append('api_key', apiKey);
-  formData.append('provider', provider);
-  formData.append('model', document.getElementById('tg-model').value.trim());
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('tg-model').value.trim());
+  }
   formData.append('doc_type', document.getElementById('tg-doc-type').value);
   const tgWebhook = (document.getElementById('tg-webhook') || {}).value || '';
   if (tgWebhook.trim()) formData.append('notify_webhook', tgWebhook.trim());
@@ -604,8 +734,9 @@ async function tgProcessNextFile(apiKey) {
   document.getElementById('tg-generate-btn-text').textContent =
     total > 1 ? `Uploading ${current} of ${total}...` : 'Uploading...';
 
+  const uploadUrl = isEnterprise ? '/enterprise/generate' : '/upload';
   try {
-    const res = await _apiFetch('/upload', { method: 'POST', body: formData });
+    const res = await _apiFetch(uploadUrl, { method: 'POST', body: formData });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `Upload failed (${res.status})`);
 
@@ -620,17 +751,20 @@ async function tgProcessNextFile(apiKey) {
 }
 
 function tgStartProgress(current, total, filename) {
+  tgStopAll(); // Prevent orphaned intervals if a new job starts before old one finishes
   tgElapsedSecs = 0;
   _showCards('tg', 'progress');
   ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, null));
 
-  // Update card title to show batch info
+  // Update card title to show batch info (no inline elapsed — it has its own element)
   const cardTitle = document.querySelector('#tg-progress-state .card-title');
   if (cardTitle) {
     cardTitle.innerHTML = total > 1
-      ? `Generating Test Cases <span style="font-weight:300;color:#676775;text-transform:none;letter-spacing:0;font-size:12px;">&mdash; File ${current} of ${total}: ${escapeHtml(filename)}</span> <span class="elapsed-pill" id="tg-elapsed">0s</span>`
-      : `Generating Test Cases <span class="elapsed-pill" id="tg-elapsed">0s</span>`;
+      ? `Generating Test Cases <span style="font-weight:300;color:#676775;text-transform:none;letter-spacing:0;font-size:12px;">&mdash; File ${current} of ${total}: ${escapeHtml(filename)}</span>`
+      : `Generating Test Cases`;
   }
+  const elapsedEl = document.getElementById('tg-elapsed');
+  if (elapsedEl) elapsedEl.textContent = '0s';
 
   tgElapsedInterval = setInterval(() => {
     tgElapsedSecs++;
@@ -753,12 +887,299 @@ function tgResetToIdle() {
   _showCards('tg', 'idle');
   const bar = document.getElementById('tg-progress-bar');
   if (bar) bar.style.width = '0%';
-  document.getElementById('tg-generate-btn-text').textContent = 'Generate Test Cases';
+  const btnText = document.getElementById('tg-generate-btn-text');
+  if (btnText) btnText.textContent = tgSource === 'scenario' ? 'Generate from Scenario' : 'Generate Test Cases';
   const progressEl = document.getElementById('tg-batch-progress');
   if (progressEl) { progressEl.innerHTML = ''; progressEl.classList.add('hidden'); }
   const resultsEl = document.getElementById('tg-batch-results');
   if (resultsEl) resultsEl.classList.add('hidden');
   tgClearFile();
+}
+
+// ── Scenario Builder ──────────────────────────────────────────────────────────
+let tgSource = 'upload'; // 'upload' | 'scenario'
+
+function tgSetSource(mode) {
+  tgSource = mode;
+  document.getElementById('tg-src-btn-upload').classList.toggle('active', mode === 'upload');
+  document.getElementById('tg-src-btn-scenario').classList.toggle('active', mode === 'scenario');
+  document.getElementById('tg-upload-section').classList.toggle('hidden', mode === 'scenario');
+  document.getElementById('tg-scenario-section').classList.toggle('hidden', mode === 'upload');
+  const btnText = document.getElementById('tg-generate-btn-text');
+  if (btnText) btnText.textContent = mode === 'scenario' ? 'Generate from Scenario' : 'Generate Test Cases';
+  if (mode === 'scenario') tgScInitDropdowns();
+  tgUpdateButton();
+}
+
+// ── Oracle Fusion Process Hierarchy ──────────────────────────────────────────
+// Structure: { L0: { L1: { L2: [L3...] } } }
+const TG_SC_HIERARCHY = {
+  "Procure to Pay": {
+    "Sourcing": {
+      "Supplier Management":  ["Register New Supplier","Approve Supplier","Supplier Performance Review","Deactivate Supplier"],
+      "RFQ & Bidding":        ["Create and Publish RFQ","Evaluate Supplier Bids","Award RFQ","Close RFQ"],
+      "Contract Management":  ["Create Purchase Contract","Amend Contract","Renew Contract","Terminate Contract"]
+    },
+    "Procurement": {
+      "Purchase Requisition":  ["Create Requisition","Approve Requisition","Reject Requisition","Cancel Requisition","Resubmit Requisition"],
+      "Purchase Orders":       ["Create Standard PO","Create Blanket PO","Amend Purchase Order","Close Purchase Order","Cancel PO Line"],
+      "Receiving":             ["Receive Goods","Partial Receipt","Return to Supplier","Correct Receipt","Inspect on Receipt"]
+    },
+    "Accounts Payable": {
+      "Invoice Processing":    ["Create Standard Invoice","Match Invoice to PO","Approve Invoice","Reject Invoice","Cancel Invoice","Put Invoice on Hold"],
+      "Payments":              ["Create Payment","Void Payment","Prepayment Application","Bank Reconciliation","Payment Approval"],
+      "Supplier Sites":        ["Create Supplier Site","Update Supplier Bank","Merge Suppliers","Inactivate Supplier Site"]
+    },
+    "Expenses": {
+      "Expense Reports":       ["Create Expense Report","Submit for Approval","Approve Expense Report","Audit Expense Report","Reject Expense Report"],
+      "Corporate Cards":       ["Import Card Transactions","Match Card to Expense","Dispute Card Transaction"],
+      "Cash Advances":         ["Request Advance","Approve Advance","Apply Advance to Report","Return Unused Advance"]
+    }
+  },
+  "Order to Cash": {
+    "Order Management": {
+      "Sales Orders":          ["Create Sales Order","Amend Sales Order","Cancel Sales Order","Apply Order Hold","Release Order Hold"],
+      "Fulfillment":           ["Pick Release","Ship Confirm","Back Order Processing","Drop Ship","Return Material Authorisation"],
+      "Pricing":               ["Apply Price List","Apply Discount","Promotional Pricing","Price Override Approval"]
+    },
+    "Receivables": {
+      "Invoice Processing":    ["Create AR Invoice","Create Credit Memo","Create Debit Memo","Adjust Invoice","Cancel Invoice"],
+      "Cash Application":      ["Apply Receipt to Invoice","Auto-Reconcile Receipts","Unapply Receipt","On-Account Receipt"],
+      "Period Close":          ["AR Period Close","Reconcile AR to GL","Run Aging Report"]
+    },
+    "Collections": {
+      "Dunning":               ["Generate Dunning Letters","Escalate Delinquent Account","Send Payment Reminder"],
+      "Write-Off":             ["Write Off Bad Debt","Reverse Write-Off","Dispute Invoice"],
+      "Promise to Pay":        ["Log Promise to Pay","Broken Promise Follow-up","Settlement Agreement"]
+    },
+    "Revenue Management": {
+      "Revenue Recognition":   ["Create Revenue Contract","Identify Performance Obligations","Allocate Revenue","Satisfy Obligation"],
+      "Billing":               ["Milestone Billing","Usage Billing","Subscription Billing","Bill Plan Amendment"]
+    }
+  },
+  "Record to Report": {
+    "General Ledger": {
+      "Journal Entry":         ["Create Manual Journal","Import Journals from Sub-Ledger","Approve Journal","Post Journal","Reverse Journal","Recurring Journal"],
+      "Period Close":          ["Open Accounting Period","Run Period Close Checklist","Close Period","Reopen Period","Open Next Period"],
+      "Intercompany":          ["Create Intercompany Transaction","Intercompany Reconciliation","Eliminate Intercompany Balances"],
+      "Financial Reporting":   ["Run FSG Report","SmartView Analysis","OTBI Ad-Hoc Report","Publish Financial Statements"]
+    },
+    "Fixed Assets": {
+      "Asset Addition":        ["Add Asset Manually","Mass Addition from AP","CIP Addition","Asset Construction-in-Progress Capitalisation"],
+      "Depreciation":          ["Run Depreciation","Adjust Depreciation Rate","Impairment","Unplanned Depreciation"],
+      "Asset Retirement":      ["Full Retirement","Partial Retirement","Reinstate Asset","Group Asset Retirement"],
+      "Asset Transfer":        ["Transfer Asset","Reclassify Asset","Change Cost Centre","Split Asset"]
+    },
+    "Cash Management": {
+      "Bank Reconciliation":   ["Auto-Reconcile Bank Statement","Manual Reconciliation","Clear Transactions","Reverse Reconciliation"],
+      "Bank Statements":       ["Import Bank Statement","Create Manual Bank Statement","Correct Statement Line"],
+      "Cash Forecasting":      ["Run Cash Forecast","Adjust Forecast","Bank Position Report"]
+    },
+    "Tax": {
+      "Tax Configuration":     ["Define Tax Regime","Set Up Tax Rate","Configure Tax Rules","Tax Exemption Setup"],
+      "Tax Processing":        ["Calculate Tax on Transaction","Override Tax","Apply Exemption","Withholding Tax Processing"],
+      "Tax Reporting":         ["Generate Tax Report","VAT Return","Annual Tax Filing"]
+    }
+  },
+  "Hire to Retire": {
+    "Recruitment": {
+      "Job Requisition":       ["Create Job Requisition","Approve Job Requisition","Modify Requisition","Close Requisition","Reopen Requisition"],
+      "Candidate Management":  ["Source Candidates","Screen Applicants","Schedule Interview","Extend Job Offer","Reject Candidate"],
+      "Onboarding":            ["New Hire Checklist","Collect Pre-Hire Documents","Provision System Access","Complete I-9 / Right to Work"]
+    },
+    "Core HR": {
+      "Employee Lifecycle":    ["Hire Employee","Transfer Employee","Promote Employee","Change Work Schedule","Terminate Employment","Rehire Employee"],
+      "Absence Management":    ["Request Absence","Approve Absence","Reject Absence","Cancel Absence","Bulk Absence Upload"],
+      "Organisation Mgmt":     ["Create Department","Define Position","Update Reporting Line","Reorganisation"]
+    },
+    "Payroll": {
+      "Payroll Processing":    ["Run Quick Pay","Run Payroll","Pre-Payment Processing","Make Payment","Rollback Payroll"],
+      "Costing":               ["Distribute Labour Costs","Process Retro Pay","Prepayments","Costing Corrections"],
+      "Year End":              ["Year End Validation","W-2 / P60 Processing","Year End Reporting","Archive Payroll Year"]
+    },
+    "Compensation": {
+      "Salary Management":     ["Propose Salary Change","Approve Salary Change","Mass Salary Update","Grade Step Progression"],
+      "Bonus & Incentives":    ["Define Bonus Plan","Calculate Bonus","Approve Bonus Payment","Advance Bonus"],
+      "Stock Plans":           ["Grant Options","Vesting","Exercise Options","Cancel Grant"]
+    },
+    "Benefits": {
+      "Enrollment":            ["Open Enrollment","New Hire Enrollment","Life Event Enrollment","Waive Coverage","Dependent Enrollment"],
+      "Plan Administration":   ["Configure Benefit Plan","Define Rate Structure","Manage Coverage Rules","Benefit Plan Termination"]
+    }
+  },
+  "Plan to Produce": {
+    "Supply Chain Planning": {
+      "Demand Planning":       ["Create Demand Plan","Adjust Forecasts","Approve Demand Plan","Publish Demand Plan","Demand Exception Review"],
+      "Supply Planning":       ["Create Supply Plan","Review Plan Recommendations","Approve Plan","Release Planned Orders","Replanning Run"],
+      "S&OP":                  ["Create S&OP Plan","Review S&OP","Reconcile Demand and Supply","Approve and Publish S&OP"]
+    },
+    "Manufacturing": {
+      "Work Orders":           ["Create Work Order","Release Work Order","Complete Work Order","Close Work Order","Scrap Work Order"],
+      "Production Transactions":["Backflush Materials","Record Scrap","Resource Transaction","Operation Completion","Material Issue"],
+      "Quality Management":    ["Create Inspection Plan","Record Quality Results","Disposition Nonconforming Items","Quality Exception"]
+    },
+    "Inventory Management": {
+      "Inventory Transactions":["Miscellaneous Issue","Miscellaneous Receipt","Subinventory Transfer","Lot Split","Lot Merge","Serial Number Tracking"],
+      "Cycle Counting":        ["Create Cycle Count","Generate Count Schedules","Record Count","Approve Count Adjustments","Reconcile"],
+      "Item Management":       ["Create Item","Assign Item to Org","Update Item Attributes","Define UOM","Item Status Change"]
+    }
+  },
+  "Projects": {
+    "Project Costing": {
+      "Project Setup":         ["Create Project","Define Project Plan","Set Up Project Budget","Configure Project Roles","Project Template"],
+      "Cost Collection":       ["Import Labour Costs","Capture Supplier Invoice Costs","Enter Expense Costs","Correct Project Costs"],
+      "Period Close":          ["Generate Cost Distributions","Transfer to GL","Reconcile Project to GL","Close Project Period"]
+    },
+    "Project Billing": {
+      "Invoice Generation":    ["Generate Project Invoice","Review Invoice","Approve Project Invoice","Transfer Invoice to AR","Credit Invoice"],
+      "Revenue Recognition":   ["Generate Revenue","Adjust Revenue Line","Revenue Write-Off","Recognise at Milestone"]
+    },
+    "Project Management": {
+      "Planning":              ["Build Work Breakdown Structure","Assign Resources","Estimate Duration","Set Baseline Schedule","Identify Dependencies"],
+      "Execution & Control":   ["Update Task Progress","Log Project Issue","Manage Project Risks","Change Control Request","Status Report"]
+    }
+  },
+  "Asset Management": {
+    "Asset Maintenance": {
+      "Corrective Maintenance":["Create Maintenance Work Order","Assign Technician","Execute Maintenance","Complete Work Order","Failure Analysis"],
+      "Preventive Maintenance":["Define PM Strategy","Generate PM Work Orders","Execute PM Schedule","Record Maintenance History"],
+      "Asset Inspection":      ["Create Inspection","Record Findings","Generate Corrective Action","Close Inspection"]
+    },
+    "Asset Tracking": {
+      "Asset Register":        ["Add Asset to Register","Update Asset Details","Transfer Asset","Dispose Asset","Reinstate Asset"],
+      "Asset Valuation":       ["Calculate Depreciation","Asset Revaluation","Impairment Review","Fair Value Assessment"]
+    }
+  }
+};
+
+const TG_SC_MODULES = [
+  "Accounts Payable","Accounts Receivable","Asset Management","Benefits","Cash Management",
+  "Collections","Compensation","Contracts","Core HR","Cost Management","Expenses",
+  "Fixed Assets","General Ledger","Grants Management","Inventory Management","Manufacturing",
+  "Order Management","Payroll","Procurement","Projects","Receivables","Recruitment",
+  "Revenue Management","Sourcing","Supply Chain Planning","Tax"
+];
+
+const TG_SC_ROLES = [
+  "AP Specialist","AP Manager","AR Specialist","AR Manager","Accounts Payable Supervisor",
+  "Asset Accountant","Benefits Administrator","Buyer","Cash Manager","Collections Agent",
+  "Compensation Manager","Controller","Cost Accountant","Demand Planner","Financial Analyst",
+  "General Accountant","GL Accountant","HR Business Partner","HR Generalist","HR Manager",
+  "Inventory Manager","Payroll Administrator","Payroll Manager","Procurement Manager",
+  "Project Accountant","Project Manager","Recruiter","Revenue Accountant","Sourcing Manager",
+  "Supply Chain Planner","Tax Manager","Warehouse Manager"
+];
+
+function tgScInitDropdowns() {
+  // Populate L0
+  const l0 = document.getElementById('tg-sc-l0');
+  if (l0 && l0.options.length === 1) {
+    Object.keys(TG_SC_HIERARCHY).forEach(k => l0.add(new Option(k, k)));
+  }
+  // Populate Module
+  const mod = document.getElementById('tg-sc-module');
+  if (mod && mod.options.length === 1) {
+    TG_SC_MODULES.forEach(m => mod.add(new Option(m, m)));
+  }
+  // Populate User Role
+  const role = document.getElementById('tg-sc-user-role');
+  if (role && role.options.length === 1) {
+    TG_SC_ROLES.forEach(r => role.add(new Option(r, r)));
+  }
+}
+
+function _tgScReset(selectId, placeholder, enable) {
+  const el = document.getElementById(selectId);
+  if (!el) return;
+  el.innerHTML = `<option value="">${placeholder}</option>`;
+  el.disabled = !enable;
+}
+
+function tgScOnL0Change() {
+  const l0 = document.getElementById('tg-sc-l0').value;
+  _tgScReset('tg-sc-l1', l0 ? '— Select L1 —' : '— Select L0 first —', !!l0);
+  _tgScReset('tg-sc-l2', '— Select L1 first —', false);
+  _tgScReset('tg-sc-l3', '— Select L2 first —', false);
+  if (l0) {
+    const l1El = document.getElementById('tg-sc-l1');
+    Object.keys(TG_SC_HIERARCHY[l0] || {}).forEach(k => l1El.add(new Option(k, k)));
+  }
+  tgUpdateButton();
+}
+
+function tgScOnL1Change() {
+  const l0 = document.getElementById('tg-sc-l0').value;
+  const l1 = document.getElementById('tg-sc-l1').value;
+  _tgScReset('tg-sc-l2', l1 ? '— Select L2 —' : '— Select L1 first —', !!l1);
+  _tgScReset('tg-sc-l3', '— Select L2 first —', false);
+  if (l0 && l1) {
+    const l2El = document.getElementById('tg-sc-l2');
+    Object.keys((TG_SC_HIERARCHY[l0] || {})[l1] || {}).forEach(k => l2El.add(new Option(k, k)));
+  }
+  tgUpdateButton();
+}
+
+function tgScOnL2Change() {
+  const l0 = document.getElementById('tg-sc-l0').value;
+  const l1 = document.getElementById('tg-sc-l1').value;
+  const l2 = document.getElementById('tg-sc-l2').value;
+  _tgScReset('tg-sc-l3', l2 ? '— Select L3 —' : '— Select L2 first —', !!l2);
+  if (l0 && l1 && l2) {
+    const l3El = document.getElementById('tg-sc-l3');
+    (((TG_SC_HIERARCHY[l0] || {})[l1] || {})[l2] || []).forEach(k => l3El.add(new Option(k, k)));
+  }
+  tgUpdateButton();
+}
+
+function tgScenarioValidate() {
+  const objective = (document.getElementById('tg-sc-objective') || {}).value || '';
+  const expected  = (document.getElementById('tg-sc-expected')  || {}).value || '';
+  return { ok: !!(objective.trim() && expected.trim()) };
+}
+
+async function tgSubmitScenario() {
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('tg');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+
+  if (!tgScenarioValidate().ok) {
+    alert('Test Case Objective and Expected Result are required.');
+    return;
+  }
+
+  const provider = document.getElementById('tg-provider').value;
+  const formData = new FormData();
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('tg-model').value.trim());
+  }
+  formData.append('module',          document.getElementById('tg-sc-module').value.trim());
+  formData.append('oracle_release',  document.getElementById('tg-sc-release').value.trim());
+  formData.append('l0',              document.getElementById('tg-sc-l0').value.trim());
+  formData.append('l1',              document.getElementById('tg-sc-l1').value.trim());
+  formData.append('l2',              document.getElementById('tg-sc-l2').value.trim());
+  formData.append('l3',              document.getElementById('tg-sc-l3').value.trim());
+  formData.append('user_role',       document.getElementById('tg-sc-user-role').value.trim());
+  formData.append('objective',       document.getElementById('tg-sc-objective').value.trim());
+  formData.append('expected_result', document.getElementById('tg-sc-expected').value.trim());
+  formData.append('test_steps',      document.getElementById('tg-sc-steps').value.trim());
+  const webhook = (document.getElementById('tg-webhook') || {}).value || '';
+  if (webhook.trim()) formData.append('notify_webhook', webhook.trim());
+
+  const endpoint = isEnterprise ? '/enterprise/scenario/generate' : '/scenario/generate';
+
+  try {
+    const res = await _apiFetch(endpoint, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
+
+    tgJobId = data.job_id;
+    tgStartProgress(1, 1, 'Scenario');
+  } catch (err) {
+    _showCards('tg', 'error');
+    document.getElementById('tg-error-message').textContent = err.message;
+  }
 }
 
 
@@ -794,16 +1215,18 @@ function iaToggleInput(mode) {
 function iaUpdateButton() {
   const btn = document.getElementById('ia-analyze-btn');
   if (!btn) return;
-  const apiKey = _getApiKey('ia');
-  // Text/file input is optional — AI uses its knowledge if nothing pasted
+  const hasKey = _hasSavedKey('ia');
+  const isEnterprise = getPortalMode() === 'enterprise';
   const hasFile = iaInputMode === 'file' && iaSelectedFiles.length > 0;
   const hasPaste = iaInputMode === 'paste' && !!document.getElementById('ia-release-text').value.trim();
-  const hasContent = hasFile || hasPaste;
-  btn.disabled = !apiKey || !!iaPollInterval;
+  // In file mode a file is required; in paste mode content is optional (AI uses built-in knowledge)
+  const contentOk = iaInputMode === 'paste' || hasFile;
+  btn.disabled = (!isEnterprise && !hasKey) || !contentOk || !!iaPollInterval;
   const note = document.getElementById('ia-generate-note');
   if (note) {
-    if (!apiKey) note.textContent = 'Enter your API key to begin';
-    else if (!hasContent) note.textContent = 'No notes pasted — AI will use its built-in release knowledge';
+    if (!isEnterprise && !hasKey) note.textContent = 'Enter your API key to begin';
+    else if (!contentOk) note.textContent = 'Upload a file to begin';
+    else if (!hasPaste) note.textContent = 'No notes pasted — AI will use its built-in release knowledge';
     else note.textContent = '';
   }
 }
@@ -881,8 +1304,9 @@ function iaClearFile() {
 }
 
 async function iaStartAnalysis() {
-  const apiKey = _getApiKey('ia');
-  if (!apiKey) { alert('Please enter your API key.'); return; }
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('ia');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
 
   // Clear any previous error
   const errEl = document.getElementById('ia-error-message');
@@ -890,9 +1314,11 @@ async function iaStartAnalysis() {
 
   const provider = document.getElementById('ia-provider').value;
   const formData = new FormData();
-  formData.append('api_key', apiKey);
-  formData.append('provider', provider);
-  formData.append('model', document.getElementById('ia-model').value.trim());
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('ia-model').value.trim());
+  }
   formData.append('oracle_release', document.getElementById('ia-oracle-release').value);
   formData.append('module', document.getElementById('ia-module').value);
 
@@ -911,8 +1337,9 @@ async function iaStartAnalysis() {
   document.getElementById('ia-analyze-btn').disabled = true;
   document.getElementById('ia-analyze-btn-text').textContent = 'Submitting...';
 
+  const analyzeUrl = isEnterprise ? '/enterprise/impact' : '/impact/analyze';
   try {
-    const res = await _apiFetch('/impact/analyze', { method: 'POST', body: formData });
+    const res = await _apiFetch(analyzeUrl, { method: 'POST', body: formData });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
 
@@ -925,6 +1352,7 @@ async function iaStartAnalysis() {
 }
 
 function iaStartProgress() {
+  iaStopAll(); // Prevent orphaned intervals
   iaElapsedSecs = 0;
   _showCards('ia', 'progress');
   ['ia-pstep-analyzing','ia-pstep-generating','ia-pstep-building'].forEach(id => _setStep(id, null));
@@ -1293,7 +1721,8 @@ function vcSelectProvider(p) {
   const hint = document.getElementById('vc-provider-hint');
   if (hint) hint.textContent = info.hint;
   const modelInput = document.getElementById('vc-model');
-  if (modelInput) modelInput.placeholder = `e.g. ${PROVIDER_MODELS[p] || 'gpt-4o'} (leave blank for default)`;
+  const visionDefault = PROVIDER_VISION_MODELS[p] || PROVIDER_MODELS[p] || 'gpt-4o';
+  if (modelInput) modelInput.placeholder = `e.g. ${visionDefault} (leave blank for default)`;
   vcUpdateButton();
 }
 
@@ -1307,12 +1736,13 @@ function vcToggleKey() {
 function vcUpdateButton() {
   const btn = document.getElementById('vc-analyze-btn');
   if (!btn) return;
-  const apiKey = document.getElementById('vc-api-key').value.trim();
-  btn.disabled = !vcSelectedFile || !apiKey || !!vcPollInterval;
+  const hasKey = _hasSavedKey('vc');
+  const isEnterprise = getPortalMode() === 'enterprise';
+  btn.disabled = !vcSelectedFile || (!isEnterprise && !hasKey) || !!vcPollInterval;
   const note = document.getElementById('vc-generate-note');
   if (note) {
-    if (!vcSelectedFile) note.textContent = 'Upload a video and enter your API key to begin';
-    else if (!apiKey) note.textContent = 'Enter your API key to begin';
+    if (!vcSelectedFile) note.textContent = isEnterprise ? 'Upload a video to begin' : 'Upload a video and enter your API key to begin';
+    else if (!isEnterprise && !hasKey) note.textContent = 'Enter your API key to begin';
     else note.textContent = '';
   }
 }
@@ -1378,8 +1808,9 @@ function vcClearFile() {
 
 async function vcStartAnalysis() {
   if (!vcSelectedFile) return;
-  const apiKey = document.getElementById('vc-api-key').value.trim();
-  if (!apiKey) { alert('Please enter your API key.'); return; }
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : document.getElementById('vc-api-key').value.trim();
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
 
   // Clear any previous error
   const errEl = document.getElementById('vc-error-message');
@@ -1388,17 +1819,20 @@ async function vcStartAnalysis() {
   const provider = document.getElementById('vc-provider').value;
   const formData = new FormData();
   formData.append('file', vcSelectedFile);
-  formData.append('api_key', apiKey);
-  formData.append('provider', provider);
-  formData.append('model', document.getElementById('vc-model').value.trim());
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('vc-model').value.trim());
+  }
   formData.append('frame_interval', document.getElementById('vc-interval').value);
   formData.append('max_frames', document.getElementById('vc-maxframes').value);
 
   document.getElementById('vc-analyze-btn').disabled = true;
   document.getElementById('vc-analyze-btn-text').textContent = 'Uploading...';
 
+  const uploadUrl = isEnterprise ? '/enterprise/video' : '/video/upload';
   try {
-    const res = await _apiFetch('/video/upload', { method: 'POST', body: formData });
+    const res = await _apiFetch(uploadUrl, { method: 'POST', body: formData });
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `Upload failed (${res.status})`);
     vcJobId = data.job_id;
@@ -1410,6 +1844,7 @@ async function vcStartAnalysis() {
 }
 
 function vcStartProgress() {
+  vcStopAll(); // Prevent orphaned intervals
   vcElapsedSecs = 0;
   _showCards('vc', 'progress');
   ['vc-pstep-extracting','vc-pstep-analyzing','vc-pstep-consolidating','vc-pstep-building'].forEach(id => _setStep(id, null));
@@ -1582,7 +2017,7 @@ function _showTrainingToast(jobType, stats) {
     detail = 'Result auto-saved';
   }
 
-  sub.innerHTML = `${escapeHtml(detail)} &mdash; now available for Claude, Grok, OpenAI &amp; Gemini`;
+  sub.innerHTML = `${escapeHtml(detail)} &mdash; agent auto-trained &amp; available across all providers`;
   toast.classList.remove('hidden');
   // Auto-dismiss after 7s
   clearTimeout(toast._dismissTimer);
@@ -1614,7 +2049,7 @@ async function kbLoad() {
     kbRenderStats(statsData, kbAllEntries);
     kbApplyFilters();
   } catch (e) {
-    console.error('Knowledge Base load failed:', e);
+    // KB load failure is non-fatal — silently ignore to avoid leaking error details
   }
 }
 
@@ -2461,4 +2896,1271 @@ function entShowResult(section, data) {
       ${stats.executive_summary ? `<div class="ent-summary">${escapeHtml(stats.executive_summary)}</div>` : ''}
       ${downloadsHtml}
     </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// NEXT GEN ANALYSIS
+// ═══════════════════════════════════════════════════════════════════════
+
+let ngSelectedFile = null;
+let ngImpactJobId = null;
+let ngTestJobId = null;
+let ngImpactPollInterval = null;
+let ngTestPollInterval = null;
+let ngStartTime = null;
+let ngPhase1Time = null;
+let ngPhase2Time = null;
+let ngTestCaseCount = 0;
+let ngImpactContext = '';  // impact summary passed to phase 2 as context
+
+function ngSetView(view) {
+  document.getElementById('ng-nextgen-view').classList.toggle('hidden', view !== 'nextgen');
+  document.getElementById('ng-compare-view').classList.toggle('hidden', view !== 'compare');
+  document.getElementById('ng-view-btn-nextgen').classList.toggle('active', view === 'nextgen');
+  document.getElementById('ng-view-btn-compare').classList.toggle('active', view === 'compare');
+}
+
+function ngSetStep(step) {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById(`ng-step-${i}`);
+    if (!el) continue;
+    el.classList.remove('active', 'done');
+    if (i < step) el.classList.add('done');
+    else if (i === step) el.classList.add('active');
+  }
+}
+
+function ngSelectProvider(p) {
+  _applyProviderUI('ng', p);
+  ngUpdateButton();
+}
+
+function ngToggleKey() {
+  const input = document.getElementById('ng-api-key');
+  const btn = document.getElementById('ng-toggle-key-btn');
+  if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+  else { input.type = 'password'; btn.innerHTML = '&#128065;'; }
+}
+
+function ngOnFileSelected(input) {
+  if (input.files[0]) ngHandleFile(input.files[0]);
+}
+
+function ngHandleDrop(e) {
+  e.preventDefault();
+  document.getElementById('ng-drop-zone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) ngHandleFile(file);
+}
+
+function ngHandleFile(file) {
+  const allowed = ['.pdf', '.docx', '.doc', '.xlsx', '.xls'];
+  const ext = '.' + file.name.split('.').pop().toLowerCase();
+  if (!allowed.includes(ext)) { alert(`Unsupported type: ${ext}`); return; }
+  if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) { alert(`File too large (max ${MAX_FILE_SIZE_MB} MB).`); return; }
+  ngSelectedFile = file;
+  const icon = document.getElementById('ng-drop-icon');
+  const text = document.getElementById('ng-drop-text');
+  const sub  = document.getElementById('ng-drop-sub');
+  const zone = document.getElementById('ng-drop-zone');
+  if (icon) icon.innerHTML = _ICON_OK;
+  if (text) text.textContent = escapeHtml(file.name);
+  if (sub)  sub.textContent  = formatFileSize(file.size) + ' · click to change';
+  if (zone) zone.classList.add('has-file');
+  const clearRow = document.getElementById('ng-file-clear');
+  if (clearRow) clearRow.classList.remove('hidden');
+  ngUpdateButton();
+}
+
+function ngClearFile() {
+  ngSelectedFile = null;
+  const icon = document.getElementById('ng-drop-icon');
+  const text = document.getElementById('ng-drop-text');
+  const sub  = document.getElementById('ng-drop-sub');
+  const zone = document.getElementById('ng-drop-zone');
+  if (icon) icon.innerHTML = _ICON_UPLOAD;
+  if (text) { text.innerHTML = 'Drop your FDD / TDD or <span class="drop-link">browse</span>'; }
+  if (sub)  sub.innerHTML = 'PDF &middot; DOCX &middot; XLSX &mdash; up to 50 MB &mdash; or leave blank';
+  if (zone) zone.classList.remove('has-file');
+  const inp = document.getElementById('ng-file-input');
+  if (inp) inp.value = '';
+  const clearRow = document.getElementById('ng-file-clear');
+  if (clearRow) clearRow.classList.add('hidden');
+  ngUpdateButton();
+}
+
+function ngUpdateButton() {
+  const btn = document.getElementById('ng-run-btn');
+  if (!btn) return;
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const hasKey = isEnterprise || _hasSavedKey('ng');
+  const isRunning = !!ngImpactPollInterval || !!ngTestPollInterval;
+  // File is now optional — only API key is required (in advantage mode)
+  btn.disabled = !hasKey || isRunning;
+  const note = document.getElementById('ng-run-note');
+  if (note) {
+    if (!hasKey) note.textContent = 'Enter your API key to begin';
+    else if (isRunning) note.textContent = 'Analysis in progress…';
+    else if (!ngSelectedFile) note.textContent = 'Ready — will use AI knowledge for selected release & module';
+    else note.textContent = 'Ready — document + AI knowledge will be used';
+  }
+}
+
+function ngShowResultsArea() {
+  document.getElementById('ng-state-idle').classList.add('hidden');
+}
+
+async function ngRunAnalysis() {
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('ng');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+
+  // Reset state
+  ngImpactJobId = null;
+  ngTestJobId = null;
+  ngTestCaseCount = 0;
+  ngStartTime = Date.now();
+  ngPhase1Time = Date.now();
+
+  // Reset UI
+  ['ng-impact-result-card','ng-tests-result-card','ng-metrics-bar','ng-error-card'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+
+  document.getElementById('ng-state-idle').classList.add('hidden');
+  document.getElementById('ng-progress-card').classList.remove('hidden');
+
+  // Phase indicators
+  _ngSetPhaseStatus(1, 'running', 'Running…');
+  _ngSetPhaseStatus(2, 'waiting', 'Waiting…');
+
+  document.getElementById('ng-progress-label').textContent = 'Analyzing release impact…';
+  document.getElementById('ng-progress-sub').textContent = 'Phase 1 of 2';
+
+  ngSetStep(2);
+
+  const provider = document.getElementById('ng-provider').value;
+  const formData = new FormData();
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('ng-model').value.trim());
+  }
+  formData.append('oracle_release', document.getElementById('ng-release').value);
+  formData.append('module', document.getElementById('ng-module').value);
+  formData.append('release_text', '');
+
+  document.getElementById('ng-run-btn').disabled = true;
+  document.getElementById('ng-run-note').textContent = 'Phase 1 of 2: Analyzing impact…';
+
+  const impactUrl = isEnterprise ? '/enterprise/impact' : '/impact/analyze';
+  try {
+    const res = await _apiFetch(impactUrl, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
+    ngImpactJobId = data.job_id;
+    ngImpactPollInterval = setInterval(() => ngPollImpact(isEnterprise, apiKey), 2500);
+  } catch (err) {
+    ngShowError(err.message);
+  }
+}
+
+function _ngSetPhaseStatus(phase, state, text) {
+  const dot   = document.getElementById(`ng-phase-${phase}-dot`);
+  const label = document.getElementById(`ng-phase-${phase}-status`);
+  if (dot) {
+    dot.classList.remove('ng-phase-active', 'ng-phase-done', 'ng-phase-waiting');
+    if (state === 'running') dot.classList.add('ng-phase-active');
+    else if (state === 'done') dot.classList.add('ng-phase-done');
+    else dot.classList.add('ng-phase-waiting');
+  }
+  if (label) label.textContent = text;
+}
+
+async function ngPollImpact(isEnterprise, apiKey) {
+  if (!ngImpactJobId) return;
+  try {
+    const res = await _apiFetch(`/status/${ngImpactJobId}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.status === 'complete') {
+      clearInterval(ngImpactPollInterval); ngImpactPollInterval = null;
+      _ngSetPhaseStatus(1, 'done', `Done (${Math.round((Date.now()-ngPhase1Time)/1000)}s)`);
+      ngShowImpactResult(data);
+      ngSetStep(3);
+      ngPhase2Time = Date.now();
+      document.getElementById('ng-progress-label').textContent = 'Generating targeted test cases…';
+      document.getElementById('ng-progress-sub').textContent = 'Phase 2 of 2';
+      document.getElementById('ng-run-note').textContent = 'Phase 2 of 2: Generating test cases…';
+      _ngSetPhaseStatus(2, 'running', 'Running…');
+      await ngPhase2TestGen(isEnterprise, apiKey);
+    } else if (data.status === 'failed') {
+      clearInterval(ngImpactPollInterval); ngImpactPollInterval = null;
+      ngShowError(data.error_message || 'Impact analysis failed.');
+    }
+  } catch (_) {}
+}
+
+function ngShowImpactResult(data) {
+  const card = document.getElementById('ng-impact-result-card');
+  if (card) card.classList.remove('hidden');
+  const stats = (data.result && data.result.params) ? data.result.params : (data.result || {});
+  const elapsed = Math.round((Date.now() - ngPhase1Time) / 1000);
+  const impactCount = stats.impact_count || stats.total_impacts || '—';
+  const riskLevel = stats.risk_level || stats.overall_risk || '—';
+  const dlLink = data.job_id ? `<a class="ng-dl-inline" href="/download/${data.job_id}?format=excel" target="_blank">&#8659; Download</a>` : '';
+  const statsEl = document.getElementById('ng-impact-stats');
+  if (statsEl) statsEl.innerHTML = `<div class="ng-stat-row"><span class="ng-stat-item"><strong>${impactCount}</strong> impacts</span><span class="ng-stat-dot">·</span><span class="ng-stat-item">Risk: <strong>${riskLevel}</strong></span><span class="ng-stat-dot">·</span><span class="ng-stat-item">${elapsed}s</span>${dlLink ? '<span class="ng-stat-dot">·</span>' + dlLink : ''}</div>`;
+  const bodyEl = document.getElementById('ng-impact-body');
+  const summary = stats.executive_summary || stats.summary || '';
+  // Build impact context string to pass to phase 2 (gives test gen useful context)
+  const release = document.getElementById('ng-release').value;
+  const module = document.getElementById('ng-module').value;
+  ngImpactContext = [
+    `Oracle Release: ${release}`,
+    `Module: ${module}`,
+    summary ? `Impact Summary: ${summary}` : '',
+    data.message ? `Details: ${data.message}` : '',
+  ].filter(Boolean).join('\n');
+  if (bodyEl) {
+    if (summary) bodyEl.innerHTML = `<div class="ng-result-summary">${escapeHtml(summary)}</div>`;
+    else bodyEl.innerHTML = `<p class="ng-result-empty-text">Impact analysis complete.${data.job_id ? ` <a href="/download/${data.job_id}?format=excel" target="_blank" style="color:var(--ib-red)">Download full report</a>.` : ''}</p>`;
+  }
+}
+
+async function ngPhase2TestGen(isEnterprise, apiKey) {
+  const provider = document.getElementById('ng-provider').value;
+  const release = document.getElementById('ng-release').value;
+  const module = document.getElementById('ng-module').value;
+  const formData = new FormData();
+
+  let testUrl;
+  if (ngSelectedFile) {
+    // Document-based path (existing endpoints)
+    formData.append('file', ngSelectedFile);
+    if (!isEnterprise) {
+      formData.append('api_key', apiKey);
+      formData.append('provider', provider);
+      formData.append('model', document.getElementById('ng-model').value.trim());
+    }
+    formData.append('doc_type', 'AUTO');
+    testUrl = isEnterprise ? '/enterprise/generate' : '/upload';
+  } else {
+    // No file — use release-knowledge endpoint
+    if (!isEnterprise) {
+      formData.append('api_key', apiKey);
+      formData.append('provider', provider);
+      formData.append('model', document.getElementById('ng-model').value.trim());
+    }
+    formData.append('oracle_release', release);
+    formData.append('module', module);
+    formData.append('impact_context', ngImpactContext);
+    testUrl = isEnterprise ? '/enterprise/nextgen/generate-from-release' : '/nextgen/generate-from-release';
+  }
+
+  try {
+    const res = await _apiFetch(testUrl, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
+    ngTestJobId = data.job_id;
+    ngTestPollInterval = setInterval(ngPollTestGen, 2500);
+  } catch (err) {
+    _ngSetPhaseStatus(2, 'done', 'Failed');
+    const errEl = document.getElementById('ng-tests-error');
+    if (errEl) { errEl.classList.remove('hidden'); errEl.textContent = `Test generation failed: ${err.message}`; }
+    ngSetStep(4);
+    ngFinalise();
+  }
+}
+
+async function ngPollTestGen() {
+  if (!ngTestJobId) return;
+  try {
+    const res = await _apiFetch(`/status/${ngTestJobId}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.status === 'complete') {
+      clearInterval(ngTestPollInterval); ngTestPollInterval = null;
+      _ngSetPhaseStatus(2, 'done', `Done (${Math.round((Date.now()-ngPhase2Time)/1000)}s)`);
+      ngShowTestResult(data);
+      ngSetStep(4);
+      ngFinalise();
+    } else if (data.status === 'failed') {
+      clearInterval(ngTestPollInterval); ngTestPollInterval = null;
+      _ngSetPhaseStatus(2, 'done', data.error === 'no_cases' ? '0 cases' : 'Failed');
+      const card = document.getElementById('ng-tests-result-card');
+      if (card) card.classList.remove('hidden');
+      const errEl = document.getElementById('ng-tests-error');
+      if (errEl) { errEl.classList.remove('hidden'); errEl.textContent = data.error === 'no_cases' ? 'No test cases could be generated for this document.' : (data.error_message || 'Test generation failed.'); }
+      ngSetStep(4);
+      ngFinalise();
+    }
+  } catch (_) {}
+}
+
+function ngShowTestResult(data) {
+  const card = document.getElementById('ng-tests-result-card');
+  if (card) card.classList.remove('hidden');
+  const stats = (data.result && data.result.params) ? data.result.params : (data.result || {});
+  const elapsed = Math.round((Date.now() - ngPhase2Time) / 1000);
+  ngTestCaseCount = stats.test_case_count || stats.total_test_cases || 0;
+  const module = stats.module || stats.detected_module || '—';
+  const dlLink = data.job_id ? `<a class="ng-dl-inline" href="/download/${data.job_id}?format=excel" target="_blank">&#8659; Download</a>` : '';
+  const statsEl = document.getElementById('ng-tests-stats');
+  if (statsEl) statsEl.innerHTML = `<div class="ng-stat-row"><span class="ng-stat-item"><strong>${ngTestCaseCount || '—'}</strong> test cases</span><span class="ng-stat-dot">·</span><span class="ng-stat-item">Module: <strong>${module}</strong></span><span class="ng-stat-dot">·</span><span class="ng-stat-item">${elapsed}s</span>${dlLink ? '<span class="ng-stat-dot">·</span>' + dlLink : ''}</div>`;
+  const bodyEl = document.getElementById('ng-tests-body');
+  const summary = stats.executive_summary || stats.summary || '';
+  if (bodyEl) {
+    if (summary) bodyEl.innerHTML = `<div class="ng-result-summary">${escapeHtml(summary)}</div>`;
+    else bodyEl.innerHTML = `<p class="ng-result-empty-text">Test cases generated.${data.job_id ? ` <a href="/download/${data.job_id}?format=excel" target="_blank" style="color:var(--ib-red)">Download test suite</a>.` : ''}</p>`;
+  }
+}
+
+function ngFinalise() {
+  document.getElementById('ng-progress-card').classList.add('hidden');
+  const totalTime = Math.round((Date.now() - ngStartTime) / 1000);
+  const metricsBar = document.getElementById('ng-metrics-bar');
+  if (metricsBar) {
+    metricsBar.classList.remove('hidden');
+    const timeEl = document.getElementById('ng-metric-time');
+    if (timeEl) timeEl.textContent = formatElapsed(totalTime);
+    const tcEl = document.getElementById('ng-metric-tc');
+    if (tcEl) tcEl.textContent = ngTestCaseCount || '—';
+  }
+  document.getElementById('ng-run-btn').disabled = false;
+  document.getElementById('ng-run-note').textContent = 'Complete — run again with a different document';
+}
+
+function ngShowError(message) {
+  document.getElementById('ng-progress-card').classList.add('hidden');
+  const errCard = document.getElementById('ng-error-card');
+  if (errCard) errCard.classList.remove('hidden');
+  const errMsg = document.getElementById('ng-error-message');
+  if (errMsg) errMsg.textContent = message;
+  document.getElementById('ng-run-btn').disabled = false;
+  ngUpdateButton();
+}
+
+function ngReset() {
+  if (ngImpactPollInterval) { clearInterval(ngImpactPollInterval); ngImpactPollInterval = null; }
+  if (ngTestPollInterval) { clearInterval(ngTestPollInterval); ngTestPollInterval = null; }
+  ngImpactJobId = null; ngTestJobId = null; ngImpactContext = '';
+  ngClearFile();
+  ngSetStep(1);
+  ['ng-impact-result-card','ng-tests-result-card','ng-metrics-bar','ng-error-card','ng-progress-card'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+  document.getElementById('ng-state-idle').classList.remove('hidden');
+  document.getElementById('ng-run-btn').innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Run Next Gen Analysis`;
+  ngUpdateButton();
+}
+
+function ngResetToIdle() {
+  if (!ngImpactPollInterval && !ngTestPollInterval) ngReset();
+}
+
+
+// ══════════════════════════════════════════════════════════════
+//  CONFIG WORKBOOK REVIEW  (cr prefix)
+// ══════════════════════════════════════════════════════════════
+
+let _crFile       = null;
+let _crStartTime  = 0;
+let _crElapsedInt = null;
+let _crResult     = null;
+
+// ── File selection ────────────────────────────────────────────
+
+function crOnFileSelected(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  _crFile = file;
+  const info = document.getElementById('cr-file-info');
+  info.textContent = `${file.name} — ${(file.size / 1024).toFixed(0)} KB`;
+  info.classList.remove('hidden');
+  document.getElementById('cr-drop-text').textContent = file.name;
+  document.getElementById('cr-review-btn').disabled = false;
+  document.getElementById('cr-btn-note').textContent = 'Ready to review';
+}
+
+// Drag-and-drop wiring
+document.addEventListener('DOMContentLoaded', function() {
+  const dz = document.getElementById('cr-drop-zone');
+  if (!dz) return;
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault();
+    dz.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) crOnFileSelected({ target: { files: [file] } });
+  });
+});
+
+// ── Start review ──────────────────────────────────────────────
+
+async function crStartReview() {
+  if (!_crFile) return;
+
+  document.getElementById('cr-idle-state').classList.add('hidden');
+  document.getElementById('cr-results-state').classList.add('hidden');
+  document.getElementById('cr-error-state').classList.add('hidden');
+  document.getElementById('cr-progress-state').classList.remove('hidden');
+
+  _crStartTime = Date.now();
+  _crElapsedInt = setInterval(() => {
+    document.getElementById('cr-elapsed').textContent =
+      Math.round((Date.now() - _crStartTime) / 1000) + 's';
+  }, 1000);
+
+  _crSetProgress(20, 'Parsing workbook sheets...');
+  setTimeout(() => _crSetProgress(55, 'Validating completeness...'), 700);
+  setTimeout(() => _crSetProgress(85, 'Generating test cases...'), 1400);
+
+  try {
+    const form = new FormData();
+    form.append('file', _crFile);
+    form.append('module', document.getElementById('cr-module').value);
+    form.append('oracle_release', document.getElementById('cr-oracle-release').value);
+    form.append('release_notes', document.getElementById('cr-release-notes').value);
+    form.append('generate_tests', document.getElementById('cr-gen-tests').checked ? 'true' : 'false');
+
+    const res = await _apiFetch('/api/review-config', { method: 'POST', body: form });
+    const data = await res.json();
+
+    clearInterval(_crElapsedInt);
+    const elapsed = Math.round((Date.now() - _crStartTime) / 1000);
+
+    if (!res.ok || !data.success) {
+      _crShowError(data.detail || data.error || 'Review failed.');
+      return;
+    }
+
+    _crResult = data;
+    _crSetProgress(100, 'Complete');
+    setTimeout(() => _crShowResults(data, elapsed), 300);
+
+  } catch (err) {
+    clearInterval(_crElapsedInt);
+    _crShowError(err.message || 'Unexpected error.');
+  }
+}
+
+function _crSetProgress(pct, msg) {
+  document.getElementById('cr-progress-bar').style.width = pct + '%';
+  document.getElementById('cr-progress-pct').textContent = pct + '%';
+  document.getElementById('cr-progress-msg').textContent = msg;
+  // Activate matching step indicator
+  const steps = [
+    { id: 'cr-step-parse',    threshold: 20 },
+    { id: 'cr-step-validate', threshold: 55 },
+    { id: 'cr-step-tests',    threshold: 85 },
+  ];
+  steps.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (el) el.classList.toggle('active', pct >= s.threshold);
+  });
+}
+
+// ── Show results ──────────────────────────────────────────────
+
+function _crShowResults(data, elapsedSecs) {
+  document.getElementById('cr-progress-state').classList.add('hidden');
+  document.getElementById('cr-results-state').classList.remove('hidden');
+
+  const v     = data.validation || {};
+  const score = v.completeness_score || 0;
+  const status = v.status || 'UNKNOWN';
+  const scoreColor = score >= 80 ? '#15803d' : score >= 60 ? '#b45309' : '#b91c1c';
+  const statusIcon = status === 'PASS' ? '✅' : status === 'WARNING' ? '⚠️' : '❌';
+
+  // Header meta
+  document.getElementById('cr-results-title').textContent = data.filename || 'Config Workbook Report';
+  document.getElementById('cr-results-subtitle').textContent =
+    `Module: ${data.module || 'General'} · Release ${data.oracle_release || '26A'} · ${data.config_items_count || 0} config items · ${(data.sheet_names || []).slice(0,4).join(', ')}`;
+  document.getElementById('cr-results-time').textContent = elapsedSecs + 's';
+
+  // Score badge in page header
+  const badge = document.getElementById('cr-score-badge');
+  if (badge) {
+    badge.innerHTML = `<span style="font-size:20px;font-weight:700;color:${scoreColor}">${score}/100</span><span style="font-size:11px;opacity:.8">${status}</span>`;
+    badge.style.display = 'flex';
+    badge.style.gap = '4px';
+    badge.style.alignItems = 'center';
+    badge.style.padding = '6px 14px';
+    badge.style.borderRadius = '6px';
+    badge.style.background = score >= 80 ? '#dcfce7' : score >= 60 ? '#fef3c7' : '#fee2e2';
+  }
+
+  // Stat tiles
+  document.getElementById('cr-stats-grid').innerHTML = `
+    <div class="stat-card"><div class="stat-value" style="color:${scoreColor}">${score}/100</div><div class="stat-label">Completeness ${statusIcon}</div></div>
+    <div class="stat-card"><div class="stat-value">${v.total_items || 0}</div><div class="stat-label">Config Items</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${(v.tbd_count||0)>0?'#b45309':'#15803d'}">${v.tbd_count || 0}</div><div class="stat-label">TBD / Pending</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${(v.high_risk_tbd_count||0)>0?'#b91c1c':'#15803d'}">${v.high_risk_tbd_count || 0}</div><div class="stat-label">High-Risk TBD</div></div>
+    <div class="stat-card"><div class="stat-value">${data.test_cases_count || 0}</div><div class="stat-label">Tests Generated</div></div>
+  `;
+
+  // Issues
+  const issues = v.issues || [];
+  const issuesBox = document.getElementById('cr-issues-box');
+  if (issues.length) {
+    document.getElementById('cr-issues-list').innerHTML =
+      issues.map(i => `<li>${escapeHtml(i)}</li>`).join('');
+    issuesBox.classList.remove('hidden');
+  } else {
+    issuesBox.classList.add('hidden');
+  }
+
+  // High-risk TBD items
+  const hrItems = v.high_risk_tbd_items || [];
+  const hrBox = document.getElementById('cr-highrisk-box');
+  if (hrItems.length) {
+    document.getElementById('cr-highrisk-list').innerHTML = hrItems.map(i =>
+      `<li><strong>${escapeHtml(i.parameter)}</strong> <span style="color:var(--ib-text-2);font-size:12px">(Sheet: ${escapeHtml(i.sheet)})</span></li>`
+    ).join('');
+    hrBox.classList.remove('hidden');
+  } else {
+    hrBox.classList.add('hidden');
+  }
+
+  // Release impact — always shown (analysis always runs now)
+  const impact = data.impact;
+  const impactBox = document.getElementById('cr-impact-box');
+  if (impact) {
+    const risk      = impact.overall_risk_level || 'LOW';
+    const riskEmoji = risk === 'HIGH' ? '🔴' : risk === 'MEDIUM' ? '🟡' : '🟢';
+    const riskColor = risk === 'HIGH' ? '#b91c1c' : risk === 'MEDIUM' ? '#b45309' : '#15803d';
+    const rn        = impact.release_notes_provided;
+
+    const releaseTag = impact.oracle_release || data.oracle_release || '26A';
+    let html = `<div style="font-weight:700;font-size:13px;color:${riskColor};margin-bottom:10px">
+      ${riskEmoji} Overall Impact Risk: ${risk} &nbsp;·&nbsp;
+      Release <span style="background:#1e3c78;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px">${escapeHtml(releaseTag)}</span> &nbsp;·&nbsp;
+      ${impact.impacted_items_count||0} config items mapped &nbsp;·&nbsp;
+      ${impact.high_risk_count||0} high-priority areas
+      ${rn ? ' &nbsp;·&nbsp; <span style="color:#0ea5e9">📋 Release notes applied</span>' : ''}
+    </div>`;
+
+    // Impacted areas grouped cards
+    const areas = impact.impacted_areas || [];
+    if (areas.length) {
+      const highAreas = areas.filter(a => a.severity === 'HIGH');
+      const medAreas  = areas.filter(a => a.severity !== 'HIGH');
+
+      if (highAreas.length) {
+        html += `<div style="margin-bottom:8px;font-weight:600;font-size:11px;text-transform:uppercase;color:#b91c1c;letter-spacing:.04em">⚠️ High-Priority Areas to Test (${highAreas.length})</div>`;
+        html += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-bottom:14px">`;
+        highAreas.forEach(a => {
+          html += `<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 10px;min-width:0">
+            <div style="font-weight:600;font-size:11px;color:#991b1b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.area)}</div>
+            <div style="font-size:10px;color:#6b7280;margin-top:3px;line-height:1.4">${escapeHtml(a.test_focus)}</div>
+            ${a.driven_by&&a.driven_by.length ? `<div style="font-size:10px;color:#9ca3af;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Driven by: ${a.driven_by.map(escapeHtml).join(', ')}</div>` : ''}
+          </div>`;
+        });
+        html += `</div>`;
+      }
+
+      if (medAreas.length) {
+        html += `<div style="margin-bottom:8px;font-weight:600;font-size:11px;text-transform:uppercase;color:#b45309;letter-spacing:.04em">📋 Medium-Priority Areas (${medAreas.length})</div>`;
+        html += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-bottom:14px">`;
+        medAreas.forEach(a => {
+          html += `<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;padding:8px 10px;min-width:0">
+            <div style="font-weight:600;font-size:11px;color:#92400e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.area)}</div>
+            <div style="font-size:10px;color:#6b7280;margin-top:3px;line-height:1.4">${escapeHtml(a.test_focus)}</div>
+          </div>`;
+        });
+        html += `</div>`;
+      }
+    }
+
+    // TBD risks
+    const tbd = impact.tbd_risks || [];
+    if (tbd.length) {
+      html += `<div style="margin-bottom:6px;font-weight:600;font-size:11px;color:#6b7280">
+        ⏳ TBD Items — Impact Unknown Until Decided (${tbd.length})</div>`;
+      html += `<ul style="margin:0 0 10px 16px;padding:0;font-size:11px;color:#6b7280">` +
+        tbd.slice(0,6).map(t => `<li><b>${escapeHtml(t.parameter)}</b> (${escapeHtml(t.sheet)})</li>`).join('') +
+        `</ul>`;
+    }
+
+    // Recommendations
+    const recs = impact.recommendations || [];
+    if (recs.length) {
+      html += `<div style="margin-bottom:5px;font-weight:600;font-size:11px;text-transform:uppercase;color:#1e3c78;letter-spacing:.04em">
+        ✅ Recommendations</div>`;
+      html += `<ul class="cr-issues-list">` +
+        recs.map(r => `<li>${escapeHtml(r)}</li>`).join('') + `</ul>`;
+    }
+
+    document.getElementById('cr-impact-content').innerHTML = html;
+    impactBox.classList.remove('hidden');
+  } else {
+    impactBox.classList.add('hidden');
+  }
+
+  // Full markdown report
+  document.getElementById('cr-report-text').textContent = data.report || '';
+
+  // Download bar — enable buttons when files are ready
+  const excelBtn  = document.getElementById('cr-download-excel-btn');
+  const wordBtn   = document.getElementById('cr-download-word-btn');
+  const dlStatus  = document.getElementById('cr-download-status');
+  if (data.excel_file) {
+    excelBtn.disabled = false;
+    excelBtn.style.opacity = '1';
+    excelBtn.style.cursor  = 'pointer';
+  }
+  if (data.word_file) {
+    wordBtn.disabled = false;
+    wordBtn.style.opacity = '1';
+    wordBtn.style.cursor  = 'pointer';
+  }
+  if (data.excel_file && data.word_file) {
+    dlStatus.textContent = 'Ready to download';
+    dlStatus.style.color = '#15803d';
+  } else if (data.excel_file || data.word_file) {
+    dlStatus.textContent = 'Partial — one file ready';
+    dlStatus.style.color = '#b45309';
+  } else {
+    const err = data.excel_error || data.word_error || 'unknown error';
+    dlStatus.textContent = 'Generation failed: ' + err;
+    dlStatus.style.color = '#b91c1c';
+    dlStatus.title = [data.excel_error, data.word_error].filter(Boolean).join(' | ');
+  }
+}
+
+// ── Downloads ─────────────────────────────────────────────────
+
+function crDownloadExcel() {
+  if (!_crResult || !_crResult.excel_file) return;
+  const a = document.createElement('a');
+  a.href = `/api/config-download?filename=${encodeURIComponent(_crResult.excel_file)}&token=${_authToken || ''}`;
+  a.download = _crResult.excel_file;
+  a.click();
+}
+
+function crDownloadWord() {
+  if (!_crResult || !_crResult.word_file) return;
+  const a = document.createElement('a');
+  a.href = `/api/config-download?filename=${encodeURIComponent(_crResult.word_file)}&token=${_authToken || ''}`;
+  a.download = _crResult.word_file;
+  a.click();
+}
+
+// ── Error + reset ─────────────────────────────────────────────
+
+function _crShowError(msg) {
+  clearInterval(_crElapsedInt);
+  document.getElementById('cr-progress-state').classList.add('hidden');
+  document.getElementById('cr-error-msg').textContent = msg;
+  document.getElementById('cr-error-state').classList.remove('hidden');
+}
+
+function crReset() {
+  clearInterval(_crElapsedInt);
+  _crFile = null;
+  _crResult = null;
+  const fi = document.getElementById('cr-file-input');
+  if (fi) fi.value = '';
+  document.getElementById('cr-file-info').classList.add('hidden');
+  document.getElementById('cr-drop-text').textContent = 'Drop your Oracle config workbook here';
+  document.getElementById('cr-review-btn').disabled = true;
+  document.getElementById('cr-btn-note').textContent = 'Upload a config workbook to begin';
+  const badge = document.getElementById('cr-score-badge');
+  if (badge) badge.style.display = 'none';
+  document.getElementById('cr-oracle-release').value = '26A';
+  document.getElementById('cr-release-notes').value = '';
+  document.getElementById('cr-gen-tests').checked = true;
+  // Reset download bar
+  ['cr-download-excel-btn','cr-download-word-btn'].forEach(id => {
+    const b = document.getElementById(id);
+    b.disabled = true; b.style.opacity = '.5'; b.style.cursor = 'not-allowed';
+  });
+  const dlStatus = document.getElementById('cr-download-status');
+  if (dlStatus) { dlStatus.textContent = 'Generating files\u2026'; dlStatus.style.color = '#94a3b8'; }
+  ['cr-results-state','cr-error-state','cr-progress-state'].forEach(id =>
+    document.getElementById(id).classList.add('hidden'));
+  document.getElementById('cr-idle-state').classList.remove('hidden');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── FDD GENERATOR MODULE ─────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── State ────────────────────────────────────────────────────────────────────
+let fddFiles          = [];   // Array of File objects
+let fddJobId          = null;
+let fddPollTimer      = null;
+let fddCurrentData    = null;
+let fddElapsedInt     = null;
+let fddStartTime      = null;
+
+const FDD_TEXT_EXT  = new Set(['.pdf','.docx','.doc','.txt','.md','.xlsx','.xls']);
+const FDD_IMAGE_EXT = new Set(['.png','.jpg','.jpeg','.gif','.webp']);
+const FDD_VIDEO_EXT = new Set(['.mp4','.mov','.avi','.webm','.mkv']);
+const FDD_AUDIO_EXT = new Set(['.mp3','.wav','.m4a']);
+const FDD_MAX_MB    = 200;
+
+const FDD_STEPS = [
+  'Uploading files',
+  'Extracting content',
+  'Synthesising FDD elements',
+  'Generating document sections',
+  'Building test cases',
+  'Creating exports',
+  'Complete',
+];
+
+// ── File type helpers ─────────────────────────────────────────────────────────
+
+function _fddFileIcon(ext) {
+  if (FDD_IMAGE_EXT.has(ext)) return '🖼';
+  if (FDD_VIDEO_EXT.has(ext)) return '🎬';
+  if (FDD_AUDIO_EXT.has(ext)) return '🔊';
+  if (ext === '.pdf')         return '📄';
+  if (ext === '.docx' || ext === '.doc') return '📝';
+  if (ext === '.xlsx' || ext === '.xls') return '📊';
+  return '📃';
+}
+
+function _fddFileExt(file) {
+  return '.' + file.name.split('.').pop().toLowerCase();
+}
+
+function _fddAllowed(ext) {
+  return FDD_TEXT_EXT.has(ext) || FDD_IMAGE_EXT.has(ext) || FDD_VIDEO_EXT.has(ext) || FDD_AUDIO_EXT.has(ext);
+}
+
+// ── Drop zone ─────────────────────────────────────────────────────────────────
+
+function fddDragOver(e) {
+  e.preventDefault();
+  document.getElementById('fdd-drop-zone').classList.add('drag-over');
+}
+
+function fddDragLeave(e) {
+  document.getElementById('fdd-drop-zone').classList.remove('drag-over');
+}
+
+function fddDrop(e) {
+  e.preventDefault();
+  document.getElementById('fdd-drop-zone').classList.remove('drag-over');
+  _fddAddFiles(Array.from(e.dataTransfer.files));
+}
+
+function fddFilesSelected(input) {
+  // input may be an HTMLInputElement (onchange="fddFilesSelected(this)") or FileList
+  const files = input instanceof FileList ? input : (input.files || []);
+  _fddAddFiles(Array.from(files));
+  if (input instanceof HTMLInputElement) input.value = '';
+}
+
+function _fddAddFiles(incoming) {
+  const errors = [];
+  incoming.forEach(f => {
+    const ext = _fddFileExt(f);
+    if (!_fddAllowed(ext)) { errors.push(`${f.name}: unsupported type`); return; }
+    if (f.size > FDD_MAX_MB * 1024 * 1024) { errors.push(`${f.name}: exceeds ${FDD_MAX_MB} MB limit`); return; }
+    if (fddFiles.some(x => x.name === f.name && x.size === f.size)) return; // dedupe
+    fddFiles.push(f);
+  });
+  if (errors.length) alert('Some files were skipped:\n' + errors.join('\n'));
+  _fddRenderFileList();
+  fddUpdateButton();
+}
+
+function _fddRenderFileList() {
+  const list = document.getElementById('fdd-file-list');
+  const zone = document.getElementById('fdd-drop-zone');
+  if (!list) return;
+
+  if (fddFiles.length === 0) {
+    list.innerHTML = '';
+    zone.classList.remove('has-file');
+    document.getElementById('fdd-drop-text').textContent = 'Drop files here or click to browse';
+    return;
+  }
+
+  zone.classList.add('has-file');
+  document.getElementById('fdd-drop-text').textContent = `${fddFiles.length} file${fddFiles.length > 1 ? 's' : ''} ready`;
+
+  list.innerHTML = fddFiles.map((f, i) => {
+    const ext = _fddFileExt(f);
+    return `<div class="fdd-file-item">
+      <span class="fdd-file-icon">${_fddFileIcon(ext)}</span>
+      <span class="fdd-file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
+      <span class="fdd-file-size">${formatFileSize(f.size)}</span>
+      <button class="fdd-file-remove" onclick="fddRemoveFile(${i})" title="Remove">&times;</button>
+    </div>`;
+  }).join('');
+}
+
+function fddRemoveFile(idx) {
+  fddFiles.splice(idx, 1);
+  _fddRenderFileList();
+  fddUpdateButton();
+}
+
+// ── Provider ──────────────────────────────────────────────────────────────────
+
+function fddSelectProvider(p) {
+  _applyProviderUI('fdd', p);
+  fddUpdateButton();
+}
+
+function fddToggleKey() {
+  const input = document.getElementById('fdd-api-key');
+  const btn   = document.getElementById('fdd-toggle-key-btn');
+  if (!input) return;
+  if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+  else { input.type = 'password'; btn.innerHTML = '&#128065;'; }
+}
+
+// ── Button state ──────────────────────────────────────────────────────────────
+
+function fddUpdateButton() {
+  const btn = document.getElementById('fdd-generate-btn');
+  if (!btn) return;
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const hasKey  = isEnterprise || _hasSavedKey('fdd');
+  const hasFile = fddFiles.length > 0;
+  const running = !!fddPollTimer;
+  btn.disabled = !hasKey || !hasFile || running;
+
+  const note = document.getElementById('fdd-btn-note');
+  if (note) {
+    if (!hasFile)       note.textContent = 'Add at least one file to begin';
+    else if (!hasKey)   note.textContent = 'Enter your API key to begin';
+    else if (running)   note.textContent = 'Generation in progress…';
+    else                note.textContent = `Ready — ${fddFiles.length} file${fddFiles.length > 1 ? 's' : ''} queued`;
+  }
+}
+
+// ── Step tracker (TG-style horizontal steps) ──────────────────────────────────
+
+const FDD_PSTEPS = ['fdd-pstep-uploading','fdd-pstep-parsing','fdd-pstep-generating','fdd-pstep-exporting'];
+
+function _fddUpdateSteps(status, message) {
+  const msg = (message || '').toLowerCase();
+  let active = 0;
+  if (status === 'queued' || msg.includes('upload'))                                         active = 0;
+  else if (msg.includes('extract') || msg.includes('pars') || status === 'parsing')          active = 1;
+  else if (msg.includes('synth') || msg.includes('section') || status === 'generating')      active = 2;
+  else if (msg.includes('export') || msg.includes('build') || msg.includes('test case'))     active = 3;
+  else if (status === 'analyzing')                                                            active = 1;
+  FDD_PSTEPS.forEach((id, i) => {
+    if (i < active)      _setStep(id, 'done');
+    else if (i === active) _setStep(id, 'active');
+    else                 _setStep(id, null);
+  });
+}
+
+function _fddResetSteps() {
+  FDD_PSTEPS.forEach(id => _setStep(id, null));
+}
+
+// ── Generate ──────────────────────────────────────────────────────────────────
+
+async function fddGenerate() {
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('fdd');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+  if (fddFiles.length === 0)    { alert('Please add at least one file.'); return; }
+
+  fddJobId       = null;
+  fddCurrentData = null;
+  fddStartTime   = Date.now();
+
+  // Show progress UI
+  document.getElementById('fdd-idle-card')?.classList.add('hidden');
+  document.getElementById('fdd-result-panel')?.classList.add('hidden');
+  document.getElementById('fdd-error-card')?.classList.add('hidden');
+  document.getElementById('fdd-progress-card')?.classList.remove('hidden');
+
+  _fddResetSteps();
+  _fddUpdateSteps('queued', '');
+  _fddSetProgressBar(5);
+  const msgEl = document.getElementById('fdd-progress-msg');
+  if (msgEl) msgEl.textContent = 'Uploading files…';
+  const elEl = document.getElementById('fdd-elapsed');
+  if (elEl) elEl.textContent = '0s';
+
+  fddElapsedInt = setInterval(() => {
+    const el = document.getElementById('fdd-elapsed');
+    if (el) el.textContent = formatElapsed((Date.now() - fddStartTime) / 1000);
+  }, 1000);
+
+  document.getElementById('fdd-generate-btn').disabled = true;
+
+  const formData = new FormData();
+  fddFiles.forEach(f => formData.append('files', f));
+
+  const projectName = (document.getElementById('fdd-project-name')?.value || '').trim();
+  if (projectName) formData.append('project_name', projectName);
+
+  if (!isEnterprise) {
+    formData.append('api_key',  apiKey);
+    formData.append('provider', document.getElementById('fdd-provider').value);
+    const model = (document.getElementById('fdd-model')?.value || '').trim();
+    if (model) formData.append('model', model);
+  }
+
+  const endpoint = isEnterprise ? '/enterprise/fdd/generate' : '/fdd/generate';
+  try {
+    const res  = await _apiFetch(endpoint, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
+    fddJobId = data.job_id;
+    fddPollTimer = setInterval(fddPoll, POLL_INTERVAL_MS);
+  } catch (err) {
+    _fddShowError(err.message || 'Submission failed');
+  }
+}
+
+// ── Poll ──────────────────────────────────────────────────────────────────────
+
+async function fddPoll() {
+  if (!fddJobId) return;
+  try {
+    const res  = await _apiFetch(`/status/${fddJobId}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Poll failed');
+
+    const status  = data.status;
+    const message = data.message || '';
+    const pct     = data.progress ?? 0;
+
+    _fddUpdateSteps(status, message);
+    _fddSetProgressBar(pct);
+    const lbl = document.getElementById('fdd-progress-msg');
+    if (lbl) lbl.textContent = message || 'Processing…';
+
+    if (status === 'complete') {
+      clearInterval(fddPollTimer);
+      fddPollTimer = null;
+      clearInterval(fddElapsedInt);
+      fddElapsedInt = null;
+      FDD_PSTEPS.forEach(id => _setStep(id, 'done'));
+      _fddSetProgressBar(100);
+      const elapsed = fddStartTime ? (Date.now() - fddStartTime) / 1000 : 0;
+      fddCurrentData = data.result;
+      _fddShowResult(data.result, elapsed);
+    } else if (status === 'failed') {
+      clearInterval(fddPollTimer);
+      fddPollTimer = null;
+      clearInterval(fddElapsedInt);
+      fddElapsedInt = null;
+      _fddShowError(message || 'Generation failed');
+    }
+  } catch (err) {
+    // Transient network error — keep polling
+    console.warn('FDD poll error:', err.message);
+  }
+}
+
+function _fddSetProgressBar(pct) {
+  const v = Math.min(100, Math.max(0, pct));
+  const bar = document.getElementById('fdd-progress-bar');
+  if (bar) bar.style.width = v + '%';
+  const pctEl = document.getElementById('fdd-progress-pct');
+  if (pctEl) pctEl.textContent = Math.round(v) + '%';
+}
+
+// ── Result rendering ──────────────────────────────────────────────────────────
+
+const FDD_SECTION_TITLES = [
+  '', // 0 unused
+  'Executive Summary',
+  'Project Overview & Scope',
+  'Functional Requirements',
+  'Business Process Flows',
+  'Data Requirements & Integration',
+  'System Configuration',
+  'User Roles & Security',
+  'Test Cases & Acceptance Criteria',
+  'Implementation Risks & Mitigations',
+  'Appendix',
+];
+
+function _fddShowResult(result, elapsedSecs) {
+  if (!result) { _fddShowError('No result data received'); return; }
+
+  document.getElementById('fdd-progress-card')?.classList.add('hidden');
+  document.getElementById('fdd-idle-card')?.classList.add('hidden');
+  document.getElementById('fdd-result-panel')?.classList.remove('hidden');
+
+  // Stats
+  const tcCount  = (result.test_cases || []).length;
+  const frCount  = (result.synthesis?.functional_requirements || []).length;
+  const bpCount  = (result.synthesis?.business_processes || []).length;
+  const srcCount = (result.source_files || []).length;
+
+  const banner = document.getElementById('fdd-result-banner');
+  if (banner) {
+    banner.innerHTML = [
+      { val: tcCount,  lbl: 'Test Cases',     color: 'var(--ib-red)' },
+      { val: frCount,  lbl: 'Functional Reqs', color: '#7c3aed' },
+      { val: bpCount,  lbl: 'Processes',       color: '#0891b2' },
+      { val: srcCount, lbl: 'Source Files',    color: '#059669' },
+    ].map(s => `<div class="stat-card" style="--color:${s.color}">
+      <span class="stat-value">${s.val}</span>
+      <div class="stat-label">${s.lbl}</div>
+    </div>`).join('');
+  }
+
+  const subtitle = document.getElementById('fdd-results-subtitle');
+  if (subtitle) subtitle.textContent = `${srcCount} source file${srcCount !== 1 ? 's' : ''} · ${tcCount} test case${tcCount !== 1 ? 's' : ''} generated`;
+
+  if (elapsedSecs !== undefined) {
+    const el = document.getElementById('fdd-result-time');
+    if (el) el.textContent = formatElapsed(elapsedSecs);
+  }
+
+  fddSwitchTab('preview');
+  fddUpdateButton();
+}
+
+function fddSwitchTab(name) {
+  ['preview','testcases','rawjson'].forEach(t => {
+    document.getElementById(`fdd-tab-${t}`)?.classList.toggle('active', t === name);
+    document.getElementById(`fdd-panel-${t}`)?.classList.toggle('hidden', t !== name);
+  });
+
+  if (name === 'preview')   _fddRenderPreview();
+  if (name === 'testcases') _fddRenderTestCases(fddCurrentData?.test_cases || []);
+  if (name === 'rawjson')   _fddRenderRawJson();
+}
+
+function _fddRenderPreview() {
+  const container = document.getElementById('fdd-preview-content') || document.getElementById('fdd-sections-container');
+  if (!container || !fddCurrentData) return;
+
+  const sections = fddCurrentData.sections || {};
+  const html = [];
+
+  for (let i = 1; i <= 10; i++) {
+    const key  = `section_${i}`;
+    const data = sections[key];
+    if (!data) continue;
+    const title = FDD_SECTION_TITLES[i] || `Section ${i}`;
+    html.push(`<div class="fdd-section-card">
+      <div class="fdd-section-header" onclick="_fddToggleSection(this)">
+        <span class="fdd-section-num">§${i}</span>
+        <span class="fdd-section-title">${escapeHtml(title)}</span>
+        <span class="fdd-section-chevron">▾</span>
+      </div>
+      <div class="fdd-section-body">
+        ${_fddRenderSection(i, data)}
+      </div>
+    </div>`);
+  }
+
+  container.innerHTML = html.join('') || '<p class="fdd-empty">No sections generated.</p>';
+}
+
+function _fddToggleSection(header) {
+  const body = header.nextElementSibling;
+  const chev = header.querySelector('.fdd-section-chevron');
+  if (!body) return;
+  const collapsed = body.classList.toggle('collapsed');
+  if (chev) chev.textContent = collapsed ? '▸' : '▾';
+}
+
+function _fddRenderSection(num, data) {
+  if (!data || typeof data !== 'object') return '<p class="fdd-empty">No content.</p>';
+  const parts = [];
+
+  // Render common fields depending on section type
+  const renderParagraph = v => `<p class="fdd-para">${escapeHtml(String(v || ''))}</p>`;
+  const renderList = arr => Array.isArray(arr) && arr.length
+    ? `<ul class="fdd-list">${arr.map(x => `<li>${escapeHtml(String(x))}</li>`).join('')}</ul>`
+    : '';
+  const renderKV = obj => {
+    if (!obj || typeof obj !== 'object') return '';
+    return Object.entries(obj).map(([k, v]) => {
+      const label = k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      const val   = Array.isArray(v) ? renderList(v) : `<span>${escapeHtml(String(v || ''))}</span>`;
+      return `<div class="fdd-kv"><span class="fdd-kv-key">${escapeHtml(label)}</span>${val}</div>`;
+    }).join('');
+  };
+
+  // Section 8 test cases handled in separate tab — skip preview here
+  if (num === 8) {
+    const tcCount = (fddCurrentData?.test_cases || []).length;
+    return `<p class="fdd-para">This section contains <strong>${tcCount} test case${tcCount !== 1 ? 's' : ''}</strong>. Switch to the <em>Test Cases</em> tab for the full listing.</p>`;
+  }
+
+  // Generic rendering: iterate top-level keys
+  for (const [k, v] of Object.entries(data)) {
+    const label = k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    if (Array.isArray(v)) {
+      if (v.length === 0) continue;
+      if (typeof v[0] === 'object') {
+        // Array of objects (e.g. requirements, processes)
+        parts.push(`<h4 class="fdd-subhead">${escapeHtml(label)}</h4>`);
+        v.forEach((item, idx) => {
+          parts.push(`<div class="fdd-sub-card">${renderKV(item)}</div>`);
+        });
+      } else {
+        parts.push(`<h4 class="fdd-subhead">${escapeHtml(label)}</h4>${renderList(v)}`);
+      }
+    } else if (v && typeof v === 'object') {
+      parts.push(`<h4 class="fdd-subhead">${escapeHtml(label)}</h4>${renderKV(v)}`);
+    } else if (v !== null && v !== undefined && v !== '') {
+      parts.push(`<div class="fdd-kv"><span class="fdd-kv-key">${escapeHtml(label)}</span><span>${escapeHtml(String(v))}</span></div>`);
+    }
+  }
+
+  return parts.join('') || '<p class="fdd-empty">No content.</p>';
+}
+
+// ── Test Cases tab ────────────────────────────────────────────────────────────
+
+function _fddRenderTestCases(tcs) {
+  const container = document.getElementById('fdd-tc-list') || document.getElementById('fdd-tc-table-container');
+  if (!container) return;
+  if (!tcs || tcs.length === 0) {
+    container.innerHTML = '<p class="fdd-empty">No test cases generated.</p>';
+    return;
+  }
+  _fddRenderTCFiltered(tcs, '');
+}
+
+function fddFilterTC(query) {
+  const tcs = fddCurrentData?.test_cases || [];
+  _fddRenderTCFiltered(tcs, query);
+}
+
+function _fddRenderTCFiltered(tcs, query) {
+  const container = document.getElementById('fdd-tc-list') || document.getElementById('fdd-tc-table-container');
+  if (!container) return;
+  const q = (query || '').toLowerCase();
+  const filtered = q ? tcs.filter(tc =>
+    (tc.tc_id || '').toLowerCase().includes(q) ||
+    (tc.title || '').toLowerCase().includes(q) ||
+    (tc.process_area || '').toLowerCase().includes(q) ||
+    (tc.test_type || '').toLowerCase().includes(q)
+  ) : tcs;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<p class="fdd-empty">No matching test cases.</p>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(tc => {
+    const steps = (tc.steps || []).map((s, i) =>
+      `<li><strong>${s.step_no || i + 1}.</strong> ${escapeHtml(s.action || '')} <em>→ ${escapeHtml(s.expected_result || '')}</em></li>`
+    ).join('');
+    const preconds = (tc.preconditions || []).map(p => `<li>${escapeHtml(p)}</li>`).join('');
+    return `<div class="fdd-tc-card">
+      <div class="fdd-tc-header">
+        <span class="fdd-tc-id">${escapeHtml(tc.tc_id || '')}</span>
+        <span class="fdd-tc-title">${escapeHtml(tc.title || '')}</span>
+        <span class="fdd-tc-badge fdd-tc-type">${escapeHtml(tc.test_type || '')}</span>
+        <span class="fdd-tc-badge fdd-tc-area">${escapeHtml(tc.process_area || '')}</span>
+      </div>
+      ${preconds ? `<div class="fdd-tc-section"><strong>Preconditions:</strong><ul>${preconds}</ul></div>` : ''}
+      ${steps ? `<div class="fdd-tc-section"><strong>Steps:</strong><ol>${steps}</ol></div>` : ''}
+      ${tc.expected_result ? `<div class="fdd-tc-section"><strong>Expected Result:</strong> <span>${escapeHtml(tc.expected_result)}</span></div>` : ''}
+      ${tc.pass_criteria ? `<div class="fdd-tc-section"><strong>Pass Criteria:</strong> <span>${escapeHtml(tc.pass_criteria)}</span></div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── Raw JSON tab ──────────────────────────────────────────────────────────────
+
+function _fddRenderRawJson() {
+  const el = document.getElementById('fdd-raw-json');
+  if (!el || !fddCurrentData) return;
+  try {
+    el.textContent = JSON.stringify(fddCurrentData.synthesis || fddCurrentData, null, 2);
+  } catch {
+    el.textContent = '(unable to serialise result)';
+  }
+}
+
+// ── Download ──────────────────────────────────────────────────────────────────
+
+async function fddDownload(format) {
+  if (!fddJobId) return;
+  const btn = document.getElementById(`fdd-dl-${format}`);
+  if (btn) { btn.disabled = true; btn.textContent = 'Downloading…'; }
+  try {
+    const res = await _apiFetch(`/download/${fddJobId}?format=${format}`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Download failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    const cd   = res.headers.get('content-disposition') || '';
+    const fnMatch = cd.match(/filename[^;=\n]*=["']?([^"'\n;]+)/i);
+    a.href     = url;
+    a.download = fnMatch ? fnMatch[1] : `FDD_${fddJobId.slice(0,8)}.${format === 'word' ? 'docx' : format === 'pdf' ? 'pdf' : 'xlsx'}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    alert('Download failed: ' + err.message);
+  } finally {
+    const labels = { word: 'Word (.docx)', pdf: 'PDF', excel: 'Excel (.xlsx)' };
+    if (btn) { btn.disabled = false; btn.textContent = labels[format] || format; }
+  }
+}
+
+// ── Error ─────────────────────────────────────────────────────────────────────
+
+function _fddShowError(msg) {
+  clearInterval(fddPollTimer);  fddPollTimer  = null;
+  clearInterval(fddElapsedInt); fddElapsedInt = null;
+
+  document.getElementById('fdd-progress-card')?.classList.add('hidden');
+
+  const errCard = document.getElementById('fdd-error-card');
+  if (errCard) {
+    errCard.classList.remove('hidden');
+    const msgEl = document.getElementById('fdd-error-msg');
+    if (msgEl) msgEl.textContent = msg;
+  } else {
+    alert('FDD Error: ' + msg);
+  }
+
+  fddUpdateButton();
+}
+
+// ── Cancel / Reset ────────────────────────────────────────────────────────────
+
+async function fddCancel() {
+  if (fddJobId) {
+    try { await _apiFetch(`/jobs/${fddJobId}`, { method: 'DELETE' }); } catch {}
+  }
+  fddResetToIdle();
+}
+
+function fddResetToIdle() {
+  clearInterval(fddPollTimer);  fddPollTimer  = null;
+  clearInterval(fddElapsedInt); fddElapsedInt = null;
+  fddJobId       = null;
+  fddCurrentData = null;
+  fddStartTime   = null;
+
+  document.getElementById('fdd-idle-card')?.classList.remove('hidden');
+  document.getElementById('fdd-progress-card')?.classList.add('hidden');
+  document.getElementById('fdd-error-card')?.classList.add('hidden');
+  document.getElementById('fdd-result-panel')?.classList.add('hidden');
+
+  _fddSetProgressBar(0);
+  _fddResetSteps();
+
+  const msgEl = document.getElementById('fdd-progress-msg');
+  if (msgEl) msgEl.textContent = 'Starting…';
+  const elEl = document.getElementById('fdd-elapsed');
+  if (elEl) elEl.textContent = '0s';
+
+  fddUpdateButton();
 }

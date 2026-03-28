@@ -41,6 +41,12 @@
     <div class="brand-sub" style="color:rgba(255,255,255,0.5);font-size:10px;letter-spacing:0.06em;text-transform:uppercase;margin-top:6px;">Oracle AI Assistant</div>
   </div>
 
+  <!-- Mode Switcher -->
+  <div class="mode-switcher">
+    <button class="mode-btn active" id="mode-btn-advantage" onclick="setPortalMode('advantage')">Advantage User</button>
+    <button class="mode-btn" id="mode-btn-enterprise" onclick="setPortalMode('enterprise')">Enterprise User</button>
+  </div>
+
   <div class="sidebar-divider"></div>
 
   <div class="sidebar-section-label">TOOLS</div>
@@ -52,6 +58,25 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
     Oracle Release Analysis
   </a>
+  <a class="nav-item" onclick="navigateTo('config')" data-page="config">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+    Config Review
+    <span class="ng-nav-badge">NEW</span>
+  </a>
+  <a class="nav-item" onclick="navigateTo('video')" data-page="video">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+    Vision Plus
+  </a>
+  <a class="nav-item" onclick="navigateTo('nextgen')" data-page="nextgen">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    Next Gen Analysis
+    <span class="ng-nav-badge">NEW</span>
+  </a>
+  <a class="nav-item" onclick="navigateTo('fdd')" data-page="fdd">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    FDD Generator
+    <span class="ng-nav-badge">NEW</span>
+  </a>
 
   <div class="sidebar-divider"></div>
 
@@ -61,26 +86,11 @@
     Job History
   </a>
 
-          <div class="sidebar-divider"></div>
-          <div class="sidebar-section-label">LEARN</div>
-          <a class="nav-item" onclick="navigateTo('kb')" data-page="kb">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            Knowledge Base
-          </a>
-
   <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">CAPTURE</div>
-  <a class="nav-item" onclick="navigateTo('video')" data-page="video">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-    Video Capture
-  </a>
-
-  <div class="sidebar-divider"></div>
-  <div class="sidebar-section-label">ENTERPRISE</div>
-  <a class="nav-item enterprise-nav-item" onclick="navigateTo('enterprise')" data-page="enterprise">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
-    Enterprise AI
-    <span class="enterprise-nav-badge">PRO</span>
+  <div class="sidebar-section-label">LEARN</div>
+  <a class="nav-item" onclick="navigateTo('kb')" data-page="kb">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    Knowledge Base
   </a>
 
   <!-- User info + sign out -->
@@ -186,6 +196,12 @@
       </div>
     </div>
 
+    <!-- Enterprise mode notice (hidden in advantage mode) -->
+    <div class="enterprise-mode-notice hidden" id="tg-enterprise-notice">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
+      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
+    </div>
+
     <!-- ── Row 1: Config Bar ── -->
     <div class="card tg-config-bar">
       <input type="hidden" id="tg-provider" value="anthropic" />
@@ -201,6 +217,8 @@
             <button class="provider-tab" data-provider="groq" onclick="tgSelectProvider('groq')"><span class="tab-dot groq"></span>Groq</button>
             <button class="provider-tab" data-provider="openrouter" onclick="tgSelectProvider('openrouter')"><span class="tab-dot openrouter"></span>OpenRouter</button>
             <button class="provider-tab" data-provider="gemini" onclick="tgSelectProvider('gemini')"><span class="tab-dot gemini"></span>Gemini</button>
+            <button class="provider-tab" data-provider="cerebras" onclick="tgSelectProvider('cerebras')"><span class="tab-dot cerebras"></span>Cerebras</button>
+            <button class="provider-tab" data-provider="togetherai" onclick="tgSelectProvider('togetherai')"><span class="tab-dot togetherai"></span>Together AI</button>
             <button class="provider-tab" data-provider="oci" onclick="tgSelectProvider('oci')"><span class="tab-dot oci"></span>Oracle</button>
           </div>
           <div class="provider-privacy-note" id="tg-privacy-note"></div>
@@ -240,8 +258,23 @@
       </div>
     </div>
 
-    <!-- ── Row 2: Upload ── -->
+    <!-- ── Row 2: Upload / Scenario ── -->
     <div class="card" id="tg-idle-state" style="margin-top:16px">
+
+      <!-- Source toggle -->
+      <div class="tg-source-toggle">
+        <button class="tg-source-btn active" id="tg-src-btn-upload" onclick="tgSetSource('upload')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          Upload Document
+        </button>
+        <button class="tg-source-btn" id="tg-src-btn-scenario" onclick="tgSetSource('scenario')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+          Build Scenario
+        </button>
+      </div>
+
+      <!-- Upload section (default) -->
+      <div id="tg-upload-section" style="margin-top:14px">
       <div class="drop-zone" id="tg-drop-zone" onclick="document.getElementById('tg-file-input').click()">
         <input type="file" id="tg-file-input" accept=".pdf,.docx,.doc,.xlsx,.xls,.zip" style="display:none" multiple onchange="tgOnFileSelected(event)" />
         <div class="drop-icon" id="tg-drop-icon">
@@ -254,11 +287,100 @@
 
       <!-- Batch progress (shown when ZIP selected) -->
       <div id="tg-batch-progress" class="hidden" style="margin-top:14px"></div>
-      <div class="card hidden" id="tg-batch-results" style="margin-top:12px;background:#f0fdf4;border:1px solid #bbf7d0">
+      <div class="card hidden" id="tg-batch-results" style="margin-top:12px;background:var(--green-soft);border:1px solid #86efac">
         <div class="card-title">Batch Complete</div>
         <div id="tg-batch-summary" style="font-size:13px;color:#374151;margin-bottom:10px"></div>
         <button class="btn-primary" onclick="batchDownload()">&#128229; Download All (ZIP)</button>
       </div>
+      </div><!-- /tg-upload-section -->
+
+      <!-- Scenario Builder section (hidden by default) -->
+      <div id="tg-scenario-section" class="hidden" style="margin-top:14px">
+        <div class="tg-sc-grid">
+          <!-- Row 1: L0 (full width) -->
+          <div class="field-group tg-sc-full">
+            <label class="field-label">L0 — Process Pillar <span class="optional-tag">optional</span></label>
+            <select id="tg-sc-l0" class="field-input" onchange="tgScOnL0Change()">
+              <option value="">— Select pillar —</option>
+            </select>
+          </div>
+
+          <!-- Row 2: L1 + L2 -->
+          <div class="field-group">
+            <label class="field-label">L1 — Process Group <span class="optional-tag">optional</span></label>
+            <select id="tg-sc-l1" class="field-input" onchange="tgScOnL1Change()" disabled>
+              <option value="">— Select L0 first —</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">L2 — Process Area <span class="optional-tag">optional</span></label>
+            <select id="tg-sc-l2" class="field-input" onchange="tgScOnL2Change()" disabled>
+              <option value="">— Select L1 first —</option>
+            </select>
+          </div>
+
+          <!-- Row 3: L3 + User Role -->
+          <div class="field-group">
+            <label class="field-label">L3 — Scenario / Activity <span class="optional-tag">optional</span></label>
+            <select id="tg-sc-l3" class="field-input" onchange="tgUpdateButton()" disabled>
+              <option value="">— Select L2 first —</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">User Role <span class="optional-tag">optional</span></label>
+            <select id="tg-sc-user-role" class="field-input">
+              <option value="">— Select role —</option>
+            </select>
+          </div>
+
+          <!-- Row 4: Module + Oracle Release -->
+          <div class="field-group">
+            <label class="field-label">Module <span class="optional-tag">optional</span></label>
+            <select id="tg-sc-module" class="field-input">
+              <option value="">— Select module —</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Oracle Release <span class="optional-tag">optional</span></label>
+            <select id="tg-sc-release" class="field-input">
+              <option value="">— Select release —</option>
+              <option value="26A">26A (2026)</option>
+              <option value="25D">25D (2025)</option>
+              <option value="25C">25C (2025)</option>
+              <option value="25B">25B (2025)</option>
+              <option value="25A">25A (2025)</option>
+              <option value="24D">24D (2024)</option>
+              <option value="24C">24C (2024)</option>
+              <option value="24B">24B (2024)</option>
+              <option value="24A">24A (2024)</option>
+              <option value="23D">23D (2023)</option>
+            </select>
+          </div>
+
+          <!-- Row 5: Objective (full width) -->
+          <div class="field-group tg-sc-full">
+            <label class="field-label">Test Case Objective <span class="required">*</span></label>
+            <input type="text" id="tg-sc-objective" class="field-input" placeholder="What scenario are you testing?" oninput="tgUpdateButton()" />
+          </div>
+
+          <!-- Row 6: Expected Result (full width) -->
+          <div class="field-group tg-sc-full">
+            <label class="field-label">Expected Result <span class="required">*</span></label>
+            <input type="text" id="tg-sc-expected" class="field-input" placeholder="What should happen when the scenario succeeds?" oninput="tgUpdateButton()" />
+          </div>
+
+          <!-- Row 7: Test Steps (full width, optional) -->
+          <div class="field-group tg-sc-full">
+            <label class="field-label">Test Steps <span class="optional-tag">optional</span></label>
+            <textarea id="tg-sc-steps" class="field-input tg-sc-steps-ta" rows="3"
+              placeholder="Provide step hints (e.g. 1. Navigate to PO screen  2. Enter supplier  3. Submit). The AI will expand and enrich these."></textarea>
+          </div>
+        </div>
+        <div class="tg-sc-hint">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          The AI uses your scenario context plus Oracle module training to generate full positive, negative, and edge-case test cases.
+        </div>
+      </div><!-- /tg-scenario-section -->
 
       <!-- Notification settings (collapsed by default) -->
       <details class="notify-details" id="tg-notify-section">
@@ -440,11 +562,17 @@
       <div class="header-badge impact-badge" id="ia-risk-badge" style="display:none"></div>
     </div>
 
+    <!-- Enterprise mode notice -->
+    <div class="enterprise-mode-notice hidden" id="ia-enterprise-notice">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
+      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
+    </div>
+
     <div class="portal-layout">
 
       <div class="config-panel">
 
-        <div class="card">
+        <div class="card" id="ia-provider-card">
           <div class="card-title">AI Provider</div>
           <input type="hidden" id="ia-provider" value="anthropic" />
           <div class="provider-tabs">
@@ -462,6 +590,12 @@
             </button>
             <button class="provider-tab" data-provider="gemini" onclick="iaSelectProvider('gemini')">
               <span class="tab-dot gemini"></span>Gemini
+            </button>
+            <button class="provider-tab" data-provider="cerebras" onclick="iaSelectProvider('cerebras')">
+              <span class="tab-dot cerebras"></span>Cerebras
+            </button>
+            <button class="provider-tab" data-provider="togetherai" onclick="iaSelectProvider('togetherai')">
+              <span class="tab-dot togetherai"></span>Together AI
             </button>
             <button class="provider-tab" data-provider="oci" onclick="iaSelectProvider('oci')">
               <span class="tab-dot oci"></span>Oracle
@@ -484,7 +618,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="ia-model-card">
           <div class="card-title">Model <span class="optional-tag">optional</span></div>
           <input type="text" id="ia-model" class="field-input" placeholder="e.g. claude-opus-4-5 (leave blank for default)" />
         </div>
@@ -554,7 +688,7 @@
             </details>
 
             <div class="generate-row mt-3">
-              <button id="ia-analyze-btn" class="btn-primary btn-impact" onclick="iaStartAnalysis()" disabled>
+              <button id="ia-analyze-btn" class="btn-primary" onclick="iaStartAnalysis()" disabled>
                 <span id="ia-analyze-btn-text">Analyze Impact</span>
               </button>
               <span class="generate-note" id="ia-generate-note">Enter release notes and your API key to begin</span>
@@ -606,7 +740,7 @@
           </div>
 
           <div class="download-row">
-            <button class="btn-primary btn-impact" onclick="downloadFile('ia', 'excel')">&#128229; Excel Report</button>
+            <button class="btn-primary" onclick="downloadFile('ia', 'excel')">&#128229; Excel Report</button>
             <button class="btn-outline" onclick="downloadFile('ia', 'word')">&#128196; Word Report</button>
             <button class="btn-outline" onclick="downloadFile('ia', 'json')">{ } JSON</button>
             <button class="btn-outline" onclick="jiraOpenModal('ia')">&#128196; Export to Jira</button>
@@ -762,9 +896,15 @@
     <div class="page-header">
       <div>
         <div class="page-eyebrow">Automation Evidence Analyzer</div>
-        <h1 class="page-title">Video Test Capture</h1>
+        <h1 class="page-title">Vision Plus</h1>
         <p class="page-subtitle">Upload an Oracle Fusion screen recording to automatically extract test steps and generate a structured test case document</p>
       </div>
+    </div>
+
+    <!-- Enterprise mode notice -->
+    <div class="enterprise-mode-notice hidden" id="vc-enterprise-notice">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
+      Enterprise Mode &mdash; Vision AI managed by InfoBeans (Claude / Gemini). No API key required.
     </div>
 
     <div class="portal-layout">
@@ -772,7 +912,7 @@
       <!-- Left: Config -->
       <div class="config-panel">
 
-        <div class="card">
+        <div class="card" id="vc-provider-card">
           <div class="card-title">AI Provider</div>
           <input type="hidden" id="vc-provider" value="anthropic" />
           <div class="provider-tabs">
@@ -788,10 +928,13 @@
             <button class="provider-tab" data-provider="gemini" onclick="vcSelectProvider('gemini')">
               <span class="tab-dot gemini"></span>Gemini
             </button>
+            <button class="provider-tab" data-provider="togetherai" onclick="vcSelectProvider('togetherai')">
+              <span class="tab-dot togetherai"></span>Together AI
+            </button>
           </div>
           <div class="provider-privacy-note" id="vc-privacy-note"></div>
           <div class="field-hint mt-2" style="color:#b45309;background:#fef3c7;padding:6px 10px;border-radius:4px;font-size:11px;">
-            Vision requires Claude, GPT-4o, or Gemini. Groq/OCI not supported.
+            Vision requires Claude, GPT-4o, Gemini, OpenRouter, or Together AI (Llama Vision). Groq/Cerebras/OCI not supported.
           </div>
           <div id="vc-key-panel" class="field-group mt-3">
             <label class="field-label">API Key <span class="required">*</span></label>
@@ -802,7 +945,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" id="vc-model-card">
           <div class="card-title">Model <span class="optional-tag">optional</span></div>
           <input type="text" id="vc-model" class="field-input" placeholder="e.g. claude-opus-4-5 (leave blank for default)" />
         </div>
@@ -915,254 +1058,699 @@
     </div>
   </div><!-- /page-video -->
 
-<!-- ═══════════════════════ ENTERPRISE PAGE ═══════════════════════ -->
-<div class="page hidden" id="page-enterprise">
+  <!-- ─────────────── PAGE: NEXT GEN ANALYSIS ─────────────── -->
+  <div id="page-nextgen" class="page hidden">
 
-  <!-- Header banner -->
-  <div class="ent-header">
-    <div class="ent-header-left">
-      <div class="ent-badge">ENTERPRISE</div>
+    <!-- Header -->
+    <div class="page-header ng-page-header">
       <div>
-        <h1 class="ent-title">Enterprise AI Platform</h1>
-        <p class="ent-subtitle">Powered by InfoBeans AI — no API keys required. Backend-managed, cross-trained, enterprise-grade.</p>
+        <div class="page-eyebrow">Workflow Intelligence</div>
+        <h1 class="page-title">Next Gen Analysis</h1>
+        <p class="page-subtitle">Upload once. Impact analysis + targeted test cases in a single automated run — no tab-switching, no copy-paste.</p>
+      </div>
+      <div class="ng-view-toggle">
+        <button class="ng-view-btn active" id="ng-view-btn-nextgen" onclick="ngSetView('nextgen')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Next Gen
+        </button>
+        <button class="ng-view-btn" id="ng-view-btn-compare" onclick="ngSetView('compare')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="18"/><rect x="14" y="3" width="7" height="18"/></svg>
+          Compare
+        </button>
       </div>
     </div>
-    <div class="ent-provider-status" id="ent-provider-status">
-      <span class="ent-provider-dot"></span>
-      <span id="ent-provider-text">Checking AI availability...</span>
+
+    <!-- Enterprise mode notice -->
+    <div class="enterprise-mode-notice hidden" id="ng-enterprise-notice">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
+      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
     </div>
-  </div>
 
-  <!-- Sub-section tabs -->
-  <div class="ent-tabs">
-    <button class="ent-tab active" id="ent-tab-testgen" onclick="entSwitchTab('testgen')">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
-      Test Generation
-    </button>
-    <button class="ent-tab" id="ent-tab-impact" onclick="entSwitchTab('impact')">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-      Impact Analysis
-    </button>
-    <button class="ent-tab" id="ent-tab-video" onclick="entSwitchTab('video')">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-      Video Capture
-    </button>
-  </div>
+    <!-- ══ NEXT GEN VIEW ══ -->
+    <div id="ng-nextgen-view">
 
-  <!-- ── Test Generation sub-section ── -->
-  <div class="ent-section" id="ent-section-testgen">
-    <div class="ent-two-col">
-      <div class="ent-panel">
-        <div class="ent-panel-title">Upload Document</div>
-
-        <div class="field-group">
-          <label class="field-label">FDD / TDD / Requirements Document</label>
-          <div class="ent-upload-zone" id="ent-tg-drop-zone"
-               onclick="document.getElementById('ent-tg-file').click()"
-               ondragover="event.preventDefault();this.classList.add('drag-over')"
-               ondragleave="this.classList.remove('drag-over')"
-               ondrop="entTgHandleDrop(event)">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            <div class="ent-upload-text">Drop your document here or <span>browse</span></div>
-            <div class="ent-upload-hint">PDF, DOCX, XLSX — up to 50MB</div>
+      <!-- Workflow Stepper -->
+      <div class="ng-stepper">
+        <div class="ng-step active" id="ng-step-1">
+          <div class="ng-step-circle">1</div>
+          <div class="ng-step-label">Configure</div>
+        </div>
+        <div class="ng-step-connector"></div>
+        <div class="ng-step" id="ng-step-2">
+          <div class="ng-step-circle">2</div>
+          <div class="ng-step-label">Impact Analysis</div>
+        </div>
+        <div class="ng-step-connector"></div>
+        <div class="ng-step" id="ng-step-3">
+          <div class="ng-step-circle">3</div>
+          <div class="ng-step-label">Test Cases</div>
+        </div>
+        <div class="ng-step-connector"></div>
+        <div class="ng-step" id="ng-step-4">
+          <div class="ng-step-circle">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          <input type="file" id="ent-tg-file" class="hidden"
-                 accept=".pdf,.docx,.doc,.xlsx,.xls"
-                 onchange="entTgFileSelected(this)" />
-          <div class="ent-file-chip hidden" id="ent-tg-file-chip">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg>
-            <span id="ent-tg-file-name"></span>
-            <button onclick="entTgClearFile()" title="Remove">&#215;</button>
+          <div class="ng-step-label">Complete</div>
+        </div>
+      </div>
+
+      <!-- Main layout -->
+      <div class="ng-layout">
+
+        <!-- Left: Config -->
+        <div class="ng-config-col">
+
+          <!-- Provider card (hidden in enterprise mode) -->
+          <div class="card" id="ng-provider-card">
+            <div class="card-title">AI Provider</div>
+            <input type="hidden" id="ng-provider" value="anthropic" />
+            <div class="provider-tabs">
+              <button class="provider-tab active" data-provider="anthropic" onclick="ngSelectProvider('anthropic')"><span class="tab-dot claude"></span>Claude</button>
+              <button class="provider-tab" data-provider="openai" onclick="ngSelectProvider('openai')"><span class="tab-dot openai"></span>OpenAI</button>
+              <button class="provider-tab" data-provider="groq" onclick="ngSelectProvider('groq')"><span class="tab-dot groq"></span>Groq</button>
+              <button class="provider-tab" data-provider="openrouter" onclick="ngSelectProvider('openrouter')"><span class="tab-dot openrouter"></span>OpenRouter</button>
+              <button class="provider-tab" data-provider="gemini" onclick="ngSelectProvider('gemini')"><span class="tab-dot gemini"></span>Gemini</button>
+              <button class="provider-tab" data-provider="cerebras" onclick="ngSelectProvider('cerebras')"><span class="tab-dot cerebras"></span>Cerebras</button>
+              <button class="provider-tab" data-provider="togetherai" onclick="ngSelectProvider('togetherai')"><span class="tab-dot togetherai"></span>Together AI</button>
+            </div>
+            <div class="provider-privacy-note" id="ng-privacy-note"></div>
+            <div id="ng-key-panel" class="field-group mt-3">
+              <label class="field-label">API Key <span class="required">*</span></label>
+              <div class="key-row">
+                <input type="password" id="ng-api-key" class="field-input" placeholder="sk-ant-api03-..." autocomplete="new-password" oninput="ngUpdateButton()" />
+                <button class="key-toggle" onclick="ngToggleKey()" id="ng-toggle-key-btn" title="Show/Hide">&#128065;</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Model card (hidden in enterprise) -->
+          <div class="card" id="ng-model-card">
+            <div class="card-title">Model <span class="optional-tag">optional</span></div>
+            <input type="text" id="ng-model" class="field-input" placeholder="Default model" />
+          </div>
+
+          <!-- Document upload (optional) -->
+          <div class="card">
+            <div class="card-title">Document <span class="optional-tag">optional</span></div>
+            <div class="ng-no-doc-hint">No document? Select a release &amp; module below — the AI will use its built-in Oracle knowledge.</div>
+            <div class="drop-zone" id="ng-drop-zone"
+                 onclick="document.getElementById('ng-file-input').click()"
+                 ondragover="event.preventDefault();this.classList.add('drag-over')"
+                 ondragleave="this.classList.remove('drag-over')"
+                 ondrop="ngHandleDrop(event)">
+              <div class="drop-icon" id="ng-drop-icon"></div>
+              <div class="drop-text" id="ng-drop-text">Drop your FDD / TDD or <span class="drop-link">browse</span></div>
+              <div class="drop-sub" id="ng-drop-sub">PDF &middot; DOCX &middot; XLSX &mdash; up to 50 MB &mdash; or leave blank</div>
+            </div>
+            <input type="file" id="ng-file-input" class="hidden" accept=".pdf,.docx,.doc,.xlsx,.xls" onchange="ngOnFileSelected(this)" />
+            <div class="ng-file-clear hidden" id="ng-file-clear">
+              <button onclick="ngClearFile()" class="ng-clear-btn">&#215; Remove file</button>
+            </div>
+          </div>
+
+          <!-- Analysis Options -->
+          <div class="card">
+            <div class="card-title">Options</div>
+            <div class="field-group">
+              <label class="field-label">Oracle Release</label>
+              <select id="ng-release" class="field-input">
+                <option value="AUTO" selected>Auto-detect</option>
+                <option value="26A">26A &mdash; January 2026</option>
+                <option value="25D">25D &mdash; October 2025</option>
+                <option value="25C">25C &mdash; July 2025</option>
+                <option value="25B">25B &mdash; April 2025</option>
+              </select>
+            </div>
+            <div class="field-group mt-3">
+              <label class="field-label">Module</label>
+              <select id="ng-module" class="field-input">
+                <option value="All" selected>All Modules</option>
+                <option value="Procurement">Procurement</option>
+                <option value="Finance">Finance / Financials</option>
+                <option value="HCM">HCM</option>
+                <option value="SCM">SCM / Inventory</option>
+                <option value="OIC">OIC / Integrations</option>
+                <option value="Projects">Projects</option>
+                <option value="CX">CX / Sales</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Run button -->
+          <button class="ng-run-btn" id="ng-run-btn" onclick="ngRunAnalysis()" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Run Next Gen Analysis
+          </button>
+          <div class="ng-run-note" id="ng-run-note">Upload a document to begin</div>
+
+        </div><!-- /ng-config-col -->
+
+        <!-- Right: Results -->
+        <div class="ng-results-col">
+
+          <!-- Idle state -->
+          <div class="ng-idle-state" id="ng-state-idle">
+            <div class="ng-idle-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3 class="ng-idle-title">Automated Two-Phase Analysis</h3>
+            <p class="ng-idle-desc">Configure your document on the left, then click <strong>Run Next Gen Analysis</strong> to automatically run both Impact Analysis and Test Case Generation in sequence.</p>
+            <div class="ng-idle-flow">
+              <div class="ng-idle-flow-step">
+                <div class="ng-idle-flow-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                </div>
+                <div class="ng-idle-flow-text">
+                  <strong>Phase 1</strong>
+                  <span>Impact Analysis — identifies affected modules, risks, integration touch points</span>
+                </div>
+              </div>
+              <div class="ng-idle-flow-arrow">&#8595;</div>
+              <div class="ng-idle-flow-step">
+                <div class="ng-idle-flow-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+                </div>
+                <div class="ng-idle-flow-text">
+                  <strong>Phase 2</strong>
+                  <span>Test Case Generation — builds targeted test cases from the same document</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Progress card (shown during either phase) -->
+          <div class="ng-progress-card hidden" id="ng-progress-card">
+            <div class="ng-progress-header">
+              <div class="ng-progress-spinner"></div>
+              <div>
+                <div class="ng-progress-label" id="ng-progress-label">Running...</div>
+                <div class="ng-progress-sub" id="ng-progress-sub">Step 1 of 2</div>
+              </div>
+            </div>
+            <div class="ng-progress-steps">
+              <div class="ng-phase-row" id="ng-phase-1-row">
+                <div class="ng-phase-dot ng-phase-active" id="ng-phase-1-dot"></div>
+                <span class="ng-phase-label" id="ng-phase-1-label">Impact Analysis</span>
+                <span class="ng-phase-status" id="ng-phase-1-status">Running...</span>
+              </div>
+              <div class="ng-phase-row" id="ng-phase-2-row">
+                <div class="ng-phase-dot" id="ng-phase-2-dot"></div>
+                <span class="ng-phase-label" id="ng-phase-2-label">Test Case Generation</span>
+                <span class="ng-phase-status" id="ng-phase-2-status">Waiting...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Impact result card (shown after phase 1 completes) -->
+          <div class="ng-result-card hidden" id="ng-impact-result-card">
+            <div class="ng-result-header">
+              <div class="ng-result-badge">Phase 1</div>
+              <div class="ng-result-title">Impact Analysis</div>
+              <div class="ng-result-check">&#10003; Done</div>
+            </div>
+            <div class="ng-result-stats" id="ng-impact-stats"></div>
+            <div class="ng-result-body" id="ng-impact-body"></div>
+          </div>
+
+          <!-- Test cases result card (shown after phase 2 completes) -->
+          <div class="ng-result-card hidden" id="ng-tests-result-card">
+            <div class="ng-result-header">
+              <div class="ng-result-badge ng-result-badge-2">Phase 2</div>
+              <div class="ng-result-title">Test Case Generation</div>
+              <div class="ng-result-check">&#10003; Done</div>
+            </div>
+            <div class="ng-result-stats" id="ng-tests-stats"></div>
+            <div class="ng-result-body" id="ng-tests-body"></div>
+            <div class="ng-tests-error hidden" id="ng-tests-error"></div>
+          </div>
+
+          <!-- Metrics bar (shown when complete) -->
+          <div class="ng-metrics-bar hidden" id="ng-metrics-bar">
+            <div class="ng-metric">
+              <div class="ng-metric-val">2</div>
+              <div class="ng-metric-lbl">Jobs automated</div>
+            </div>
+            <div class="ng-metric-sep"></div>
+            <div class="ng-metric">
+              <div class="ng-metric-val" id="ng-metric-time">—</div>
+              <div class="ng-metric-lbl">Total time</div>
+            </div>
+            <div class="ng-metric-sep"></div>
+            <div class="ng-metric">
+              <div class="ng-metric-val">1</div>
+              <div class="ng-metric-lbl">Upload needed</div>
+            </div>
+            <div class="ng-metric-sep"></div>
+            <div class="ng-metric">
+              <div class="ng-metric-val ng-metric-green" id="ng-metric-tc">—</div>
+              <div class="ng-metric-lbl">Test cases</div>
+            </div>
+            <div class="ng-metrics-reset">
+              <button class="ng-reset-btn" onclick="ngReset()">&#8635; Run Again</button>
+            </div>
+          </div>
+
+          <!-- Error state -->
+          <div class="ng-error-card hidden" id="ng-error-card">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div id="ng-error-message">An error occurred.</div>
+            <button class="ng-reset-btn" onclick="ngReset()">Try Again</button>
+          </div>
+
+        </div><!-- /ng-results-col -->
+
+      </div><!-- /ng-layout -->
+
+    </div><!-- /ng-nextgen-view -->
+
+    <!-- ══ COMPARE VIEW ══ -->
+    <div id="ng-compare-view" class="hidden">
+      <div class="ng-compare-intro">
+        <p>See how the <strong>Next Gen</strong> chained workflow compares to the <strong>Traditional</strong> multi-step approach.</p>
+      </div>
+      <div class="ng-compare-grid">
+
+        <!-- Traditional column -->
+        <div class="ng-compare-card ng-compare-old">
+          <div class="ng-compare-tag">Traditional</div>
+          <h3 class="ng-compare-heading">Multi-Step Manual Workflow</h3>
+          <p class="ng-compare-sub">Using the existing separate tools</p>
+          <ol class="ng-compare-steps-list">
+            <li>Navigate to <strong>Oracle Release Analysis</strong></li>
+            <li>Upload document, select provider, enter API key</li>
+            <li>Wait for impact analysis to complete</li>
+            <li>Manually review and note impacted areas</li>
+            <li>Navigate to <strong>Generate Test Cases</strong></li>
+            <li>Upload the same document again</li>
+            <li>Enter API key again</li>
+            <li>Wait for test generation to complete</li>
+            <li>Manually cross-reference both results</li>
+          </ol>
+          <div class="ng-compare-footer">
+            <div class="ng-compare-pill ng-compare-pill-old">3 tool navigations</div>
+            <div class="ng-compare-pill ng-compare-pill-old">2 uploads</div>
+            <div class="ng-compare-pill ng-compare-pill-old">Manual steps</div>
           </div>
         </div>
 
-        <div class="ent-fields-row">
+        <!-- Next Gen column -->
+        <div class="ng-compare-card ng-compare-new">
+          <div class="ng-compare-tag ng-compare-tag-new">Next Gen</div>
+          <h3 class="ng-compare-heading">Automated Chained Workflow</h3>
+          <p class="ng-compare-sub">Single run, both results delivered</p>
+          <ol class="ng-compare-steps-list">
+            <li>Navigate to <strong>Next Gen Analysis</strong></li>
+            <li>Upload document once, set release &amp; module</li>
+            <li>Click <strong>Run Next Gen Analysis</strong></li>
+            <li>Phase 1 runs automatically — Impact Analysis</li>
+            <li>Phase 2 chains automatically — Test Cases</li>
+            <li>Both results appear side-by-side</li>
+            <li>Download both reports with one click</li>
+          </ol>
+          <div class="ng-compare-footer">
+            <div class="ng-compare-pill ng-compare-pill-new">1 navigation</div>
+            <div class="ng-compare-pill ng-compare-pill-new">1 upload</div>
+            <div class="ng-compare-pill ng-compare-pill-new">Fully automated</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="ng-compare-cta">
+        <button class="ng-run-btn" onclick="ngSetView('nextgen')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Try Next Gen Analysis
+        </button>
+      </div>
+    </div><!-- /ng-compare-view -->
+
+  </div><!-- /page-nextgen -->
+
+  <!-- ─────────────── PAGE: CONFIG WORKBOOK REVIEW ─────────────── -->
+  <div id="page-config" class="page hidden">
+
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">Setup &amp; Configuration Intelligence</div>
+        <h1 class="page-title">Config Workbook Review</h1>
+        <p class="page-subtitle">Upload an Oracle Fusion configuration workbook to validate completeness, detect TBD items, assess release risk, and generate targeted test cases</p>
+      </div>
+      <div class="header-badge" id="cr-score-badge" style="display:none"></div>
+    </div>
+
+    <div class="portal-layout">
+
+      <!-- Left panel: options -->
+      <div class="config-panel">
+        <div class="card">
+          <div class="card-title">Review Options</div>
           <div class="field-group">
+            <label class="field-label">Oracle Module <span class="optional-tag">optional</span></label>
+            <select id="cr-module" class="field-input">
+              <option value="">Auto-detect</option>
+              <option value="P2P">P2P — Procure to Pay</option>
+              <option value="O2C">O2C — Order to Cash</option>
+              <option value="HCM">HCM — Human Capital Management</option>
+              <option value="SCM">SCM — Supply Chain</option>
+              <option value="Finance">Finance / Financials</option>
+              <option value="OIC">OIC — Integration Cloud</option>
+              <option value="Security">Security &amp; Roles</option>
+            </select>
+            <div class="field-hint">Override auto-detection if the module is not identified correctly.</div>
+          </div>
+          <div class="field-group mt-3">
             <label class="field-label">Oracle Release</label>
-            <select class="field-input" id="ent-tg-release">
-              <option value="AUTO">Auto-detect</option>
-              <option value="26A">26A</option>
-              <option value="25D">25D</option>
-              <option value="25C">25C</option>
-              <option value="25B">25B</option>
-              <option value="25A">25A</option>
+            <select id="cr-oracle-release" class="field-input">
+              <option value="26A" selected>26A &mdash; January 2026</option>
+              <option value="25D">25D &mdash; October 2025</option>
+              <option value="25C">25C &mdash; July 2025</option>
+              <option value="25B">25B &mdash; April 2025</option>
+              <option value="25A">25A &mdash; January 2025</option>
+              <option value="24D">24D &mdash; October 2024</option>
             </select>
+            <div class="field-hint">Used to tag the review and cross-reference known changes in the selected release.</div>
           </div>
-          <div class="field-group">
-            <label class="field-label">Module</label>
-            <select class="field-input" id="ent-tg-module">
-              <option value="AUTO">Auto-detect</option>
-              <option value="Procurement">Procurement / P2P</option>
-              <option value="Finance">Finance / AP / AR</option>
-              <option value="HCM">HCM / HR</option>
-              <option value="SCM">SCM / Inventory</option>
-              <option value="OIC">OIC / Integrations</option>
-              <option value="Projects">Projects</option>
-              <option value="CX">CX / Sales</option>
-            </select>
+          <div class="field-group mt-3">
+            <label class="field-label">Release Notes <span class="optional-tag">optional</span></label>
+            <textarea id="cr-release-notes" class="field-input" rows="4"
+              placeholder="Paste Oracle release notes to highlight which config items are touched by this release..."></textarea>
+            <div class="field-hint">Pasting notes escalates affected items to HIGH risk and tags them as release-touched.</div>
+          </div>
+          <div class="field-group mt-3">
+            <label class="field-label checkbox-label">
+              <input type="checkbox" id="cr-gen-tests" checked />
+              Generate config test cases
+            </label>
+            <div class="field-hint">Creates targeted test cases for high-risk and TBD config items.</div>
           </div>
         </div>
 
-        <div class="field-group">
-          <label class="field-label">Client / Project Name <span class="field-optional">(optional)</span></label>
-          <input type="text" id="ent-tg-client" class="field-input" placeholder="e.g. Acme Corporation" />
+        <div class="card cr-info-card">
+          <div class="card-title">What gets checked</div>
+          <ul class="cr-check-list">
+            <li><span class="cr-check-icon">&#10003;</span> Mandatory fields per module (Business Unit, Ledger, Approval Hierarchy&hellip;)</li>
+            <li><span class="cr-check-icon">&#10003;</span> TBD / pending decisions that block UAT</li>
+            <li><span class="cr-check-icon cr-check-red">&#9888;</span> High-risk items: approval, matching policy, payroll, SoD</li>
+            <li><span class="cr-check-icon">&#10003;</span> Release impact — which items are affected by the chosen release</li>
+            <li><span class="cr-check-icon">&#10003;</span> Auto-generate CFG-NNN test cases for all findings</li>
+          </ul>
+          <div class="field-hint mt-2">Supported: Excel (.xlsx, .xls) with &ge;3 setup / config / design-decision sheet names.</div>
         </div>
-
-        <div class="ent-ai-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          AI provider auto-selected &bull; KB-enhanced &bull; Cross-trained
-        </div>
-
-        <button class="ent-submit-btn" id="ent-tg-submit" onclick="entTgSubmit()" disabled>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-          Generate Test Cases
-        </button>
       </div>
 
-      <div class="ent-panel">
-        <div class="ent-panel-title">Results</div>
-        <div class="ent-result-area" id="ent-tg-result">
-          <div class="ent-result-empty">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
-            <p>Upload a document and click Generate to begin</p>
+      <!-- Right panel: work area -->
+      <div class="work-panel">
+
+        <!-- Idle: drop zone -->
+        <div id="cr-idle-state">
+          <div class="card">
+            <div class="card-title">Upload Config Workbook</div>
+            <div class="drop-zone" id="cr-drop-zone" onclick="document.getElementById('cr-file-input').click()">
+              <input type="file" id="cr-file-input" accept=".xlsx,.xls" style="display:none" onchange="crOnFileSelected(event)" />
+              <div class="drop-icon" id="cr-drop-icon">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+              </div>
+              <div class="drop-text" id="cr-drop-text">Drop your Oracle config workbook here</div>
+              <div class="drop-sub">Excel (.xlsx / .xls) &mdash; Setup, Configuration, Design Decisions workbooks &mdash; up to 50 MB &middot; or <span class="drop-link">browse files</span></div>
+            </div>
+            <div id="cr-file-info" class="file-info-bar hidden"></div>
+            <div class="generate-row mt-3">
+              <button id="cr-review-btn" class="btn-primary" onclick="crStartReview()" disabled>
+                &#128270; Review Config Workbook
+              </button>
+              <span class="generate-note" id="cr-btn-note">Upload a config workbook to begin</span>
+            </div>
           </div>
         </div>
+
+        <!-- Processing -->
+        <div class="card hidden" id="cr-progress-state">
+          <div class="progress-header">
+            <div>
+              <div class="card-title">Reviewing Config Workbook</div>
+              <div class="progress-sub" id="cr-progress-msg">Parsing workbook...</div>
+            </div>
+            <span class="elapsed-pill" id="cr-elapsed">0s</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="cr-progress-bar" style="width:0%"></div>
+          </div>
+          <div class="progress-pct-row">
+            <span id="cr-progress-pct">0%</span>
+          </div>
+          <div class="step-indicators">
+            <div class="step-item" id="cr-step-parse"><span class="step-dot"></span>Parsing</div>
+            <div class="step-arrow">&#8250;</div>
+            <div class="step-item" id="cr-step-validate"><span class="step-dot"></span>Validating</div>
+            <div class="step-arrow">&#8250;</div>
+            <div class="step-item" id="cr-step-tests"><span class="step-dot"></span>Generating Tests</div>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="card hidden" id="cr-results-state">
+          <div class="results-header">
+            <div>
+              <div class="results-eyebrow">Review Complete</div>
+              <div class="card-title" id="cr-results-title" style="margin-bottom:2px">Config Workbook Report</div>
+              <div class="results-subtitle" id="cr-results-subtitle"></div>
+            </div>
+            <span class="elapsed-pill" id="cr-results-time">0s</span>
+          </div>
+
+          <!-- Download bar — always visible once results are shown -->
+          <div id="cr-download-bar">
+            <span style="font-size:12px;font-weight:600;color:#64748b;flex:1">&#128190; Download Review Outputs:</span>
+            <button class="btn-primary" id="cr-download-excel-btn" onclick="crDownloadExcel()" disabled>
+              &#128229; Excel Report
+            </button>
+            <button class="btn-outline" id="cr-download-word-btn" onclick="crDownloadWord()" disabled>
+              &#128196; Word Report
+            </button>
+            <span id="cr-download-status" style="font-size:11px;color:#94a3b8">Generating files&hellip;</span>
+          </div>
+
+          <div class="stats-row" id="cr-stats-grid"></div>
+
+          <div id="cr-issues-box" class="cr-issues-box hidden">
+            <div class="cr-issues-title">&#9888; Issues Found</div>
+            <ul id="cr-issues-list" class="cr-issues-list"></ul>
+          </div>
+
+          <div id="cr-highrisk-box" class="cr-highrisk-box hidden">
+            <div class="cr-issues-title cr-red">&#128683; High-Risk TBD Items &mdash; Must Resolve Before UAT</div>
+            <ul id="cr-highrisk-list" class="cr-issues-list"></ul>
+          </div>
+
+          <div id="cr-impact-box" class="hidden">
+            <div class="cr-section-label">Release Impact &amp; Impacted Areas</div>
+            <div id="cr-impact-content" class="cr-impact-content"></div>
+          </div>
+
+          <details class="cr-report-details">
+            <summary class="cr-report-summary">&#128196; Full Config Report</summary>
+            <pre id="cr-report-text" class="cr-report-pre"></pre>
+          </details>
+
+          <div class="download-row mt-3">
+            <button class="btn-ghost" onclick="crReset()">&#8617; Review Another</button>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div class="card hidden" id="cr-error-state">
+          <div class="error-icon">&#9888;</div>
+          <div class="error-title">Review Failed</div>
+          <div class="error-msg" id="cr-error-msg"></div>
+          <button class="btn-outline mt-3" onclick="crReset()">&#8617; Try Again</button>
+        </div>
+
+      </div><!-- /work-panel -->
+    </div><!-- /portal-layout -->
+  </div><!-- /page-config -->
+
+  <!-- ═══════════════════ PAGE: FDD GENERATOR ═══════════════════ -->
+  <div id="page-fdd" class="page hidden">
+
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">AI Document Generation</div>
+        <h1 class="page-title">FDD Generator</h1>
+        <p class="page-subtitle">Generate a professional 10-section Functional Design Document from source files — documents, spreadsheets, images, and screen recordings.</p>
       </div>
     </div>
-  </div>
 
-  <!-- ── Impact Analysis sub-section ── -->
-  <div class="ent-section hidden" id="ent-section-impact">
-    <div class="ent-two-col">
-      <div class="ent-panel">
-        <div class="ent-panel-title">Release Notes</div>
-
-        <div class="ent-fields-row">
-          <div class="field-group">
-            <label class="field-label">Oracle Release</label>
-            <select class="field-input" id="ent-ia-release">
-              <option value="26A">26A</option>
-              <option value="25D">25D</option>
-              <option value="25C">25C</option>
-              <option value="25B">25B</option>
-              <option value="25A">25A</option>
-            </select>
-          </div>
-          <div class="field-group">
-            <label class="field-label">Module</label>
-            <select class="field-input" id="ent-ia-module">
-              <option value="All">All Modules</option>
-              <option value="Procurement">Procurement</option>
-              <option value="Finance">Finance</option>
-              <option value="HCM">HCM</option>
-              <option value="SCM">SCM</option>
-              <option value="OIC">OIC</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label">Paste Release Notes <span class="field-optional">(optional — leave blank to use AI knowledge)</span></label>
-          <textarea id="ent-ia-text" class="field-input" rows="8"
-                    placeholder="Paste Oracle release notes here, or leave blank to use the AI's built-in knowledge for the selected release..."></textarea>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label">Or upload release notes file <span class="field-optional">(optional)</span></label>
-          <input type="file" id="ent-ia-file" class="field-input-file"
-                 accept=".pdf,.docx,.doc,.xlsx,.xls"
-                 onchange="entIaFileSelected(this)" />
-        </div>
-
-        <div class="ent-ai-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          AI provider auto-selected &bull; KB-enhanced impact patterns
-        </div>
-
-        <button class="ent-submit-btn" id="ent-ia-submit" onclick="entIaSubmit()">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-          Analyse Release Impact
-        </button>
-      </div>
-
-      <div class="ent-panel">
-        <div class="ent-panel-title">Results</div>
-        <div class="ent-result-area" id="ent-ia-result">
-          <div class="ent-result-empty">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <p>Configure release details and click Analyse to begin</p>
-          </div>
-        </div>
-      </div>
+    <div class="enterprise-mode-notice hidden" id="fdd-enterprise-notice">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
+      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
     </div>
-  </div>
 
-  <!-- ── Video Capture sub-section ── -->
-  <div class="ent-section hidden" id="ent-section-video">
-    <div class="ent-two-col">
-      <div class="ent-panel">
-        <div class="ent-panel-title">Upload Video</div>
+    <div class="portal-layout">
 
-        <div class="field-group">
-          <label class="field-label">Oracle Fusion Screen Recording</label>
-          <div class="ent-upload-zone" id="ent-vc-drop-zone"
-               onclick="document.getElementById('ent-vc-file').click()"
-               ondragover="event.preventDefault();this.classList.add('drag-over')"
-               ondragleave="this.classList.remove('drag-over')"
-               ondrop="entVcHandleDrop(event)">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            <div class="ent-upload-text">Drop your video here or <span>browse</span></div>
-            <div class="ent-upload-hint">MP4, MOV, AVI, MKV, WEBM — up to 500MB</div>
+      <!-- ── LEFT: Config ── -->
+      <div class="config-panel">
+
+        <!-- AI Provider -->
+        <div class="card" id="fdd-provider-card">
+          <div class="card-title">AI Provider</div>
+          <input type="hidden" id="fdd-provider" value="anthropic">
+          <div class="provider-tabs">
+            <button class="provider-tab active" data-provider="anthropic" onclick="fddSelectProvider('anthropic')"><span class="tab-dot claude"></span>Claude</button>
+            <button class="provider-tab" data-provider="openai"    onclick="fddSelectProvider('openai')"><span class="tab-dot openai"></span>OpenAI</button>
+            <button class="provider-tab" data-provider="gemini"    onclick="fddSelectProvider('gemini')"><span class="tab-dot gemini"></span>Gemini</button>
+            <button class="provider-tab" data-provider="groq"      onclick="fddSelectProvider('groq')"><span class="tab-dot groq"></span>Groq</button>
           </div>
-          <input type="file" id="ent-vc-file" class="hidden"
-                 accept=".mp4,.mov,.avi,.mkv,.webm"
-                 onchange="entVcFileSelected(this)" />
-          <div class="ent-file-chip hidden" id="ent-vc-file-chip">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            <span id="ent-vc-file-name"></span>
-            <button onclick="entVcClearFile()" title="Remove">&#215;</button>
+          <div class="provider-privacy-note" id="fdd-privacy-note"></div>
+          <div id="fdd-key-panel" class="field-group mt-3">
+            <label class="field-label">API Key <span class="required">*</span></label>
+            <div class="key-row">
+              <input type="password" id="fdd-api-key" class="field-input" placeholder="Enter API Key" autocomplete="new-password" oninput="fddUpdateButton()">
+              <button class="key-toggle" id="fdd-toggle-key-btn" onclick="fddToggleKey()" title="Show/Hide">&#128065;</button>
+            </div>
+            <div class="field-hint" id="fdd-provider-hint"></div>
           </div>
         </div>
 
-        <div class="ent-fields-row">
+        <!-- Settings -->
+        <div class="card">
+          <div class="card-title">Settings</div>
           <div class="field-group">
-            <label class="field-label">Frame Interval (sec)</label>
-            <input type="number" id="ent-vc-interval" class="field-input" value="2" min="1" max="10" step="0.5" />
+            <label class="field-label">Project Name <span class="optional-tag">optional</span></label>
+            <input type="text" id="fdd-project-name" class="field-input" placeholder="e.g. Oracle Fusion Cloud Phase 2">
           </div>
-          <div class="field-group">
-            <label class="field-label">Max Frames</label>
-            <input type="number" id="ent-vc-maxframes" class="field-input" value="60" min="10" max="120" />
+          <div class="field-group mt-3">
+            <label class="field-label">Model <span class="optional-tag">optional</span></label>
+            <input type="text" id="fdd-model" class="field-input" placeholder="Default model">
+            <div class="field-hint">Leave blank to use the provider&rsquo;s default.</div>
+          </div>
+        </div>
+
+      </div><!-- /config-panel -->
+
+      <!-- ── RIGHT: Work Panel ── -->
+      <div class="work-panel">
+
+        <!-- Upload -->
+        <div class="card" id="fdd-idle-card">
+          <div class="card-title">Source Files</div>
+          <div class="drop-zone" id="fdd-drop-zone"
+               onclick="document.getElementById('fdd-file-input').click()"
+               ondragover="fddDragOver(event)" ondragleave="fddDragLeave(event)" ondrop="fddDrop(event)">
+            <div class="drop-icon">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="drop-text" id="fdd-drop-text">Drop files here or <span class="drop-link">browse</span></div>
+            <div class="drop-sub">PDF &middot; DOCX &middot; XLSX &middot; PNG &middot; JPG &middot; MP4 &middot; WEBM &mdash; up to 200 MB &middot; multiple files</div>
+          </div>
+          <input type="file" id="fdd-file-input" multiple
+                 accept=".pdf,.docx,.doc,.txt,.md,.xlsx,.xls,.png,.jpg,.jpeg,.gif,.webp,.mp4,.mov,.avi,.webm,.mkv,.mp3,.wav,.m4a"
+                 style="display:none" onchange="fddFilesSelected(this)">
+          <div id="fdd-file-list"></div>
+          <div class="generate-row">
+            <button class="btn-primary" id="fdd-generate-btn" onclick="fddGenerate()" disabled>Generate FDD</button>
+            <span class="generate-note" id="fdd-btn-note">Add at least one file to begin</span>
           </div>
         </div>
 
-        <div class="ent-ai-badge">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          Vision AI auto-selected (Claude / Gemini)
-        </div>
-
-        <button class="ent-submit-btn" id="ent-vc-submit" onclick="entVcSubmit()" disabled>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-          Capture Test Steps
-        </button>
-      </div>
-
-      <div class="ent-panel">
-        <div class="ent-panel-title">Results</div>
-        <div class="ent-result-area" id="ent-vc-result">
-          <div class="ent-result-empty">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-            <p>Upload a video and click Capture to begin</p>
+        <!-- Progress -->
+        <div class="card hidden" id="fdd-progress-card">
+          <div class="progress-header">
+            <div>
+              <div class="card-title">Generating FDD</div>
+              <div class="progress-sub" id="fdd-progress-msg">Starting…</div>
+            </div>
+            <span class="elapsed-pill" id="fdd-elapsed">0s</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="fdd-progress-bar" style="width:0%"></div>
+          </div>
+          <div class="progress-pct-row">
+            <span id="fdd-progress-pct">0%</span>
+            <button class="btn-abort" id="fdd-cancel-btn" onclick="fddCancel()">&#9632; Cancel</button>
+          </div>
+          <div class="step-indicators">
+            <div class="step-item" id="fdd-pstep-uploading"><span class="step-dot"></span>Uploading</div>
+            <div class="step-arrow">&#8250;</div>
+            <div class="step-item" id="fdd-pstep-parsing"><span class="step-dot"></span>Parsing</div>
+            <div class="step-arrow">&#8250;</div>
+            <div class="step-item" id="fdd-pstep-generating"><span class="step-dot"></span>Generating</div>
+            <div class="step-arrow">&#8250;</div>
+            <div class="step-item" id="fdd-pstep-exporting"><span class="step-dot"></span>Exporting</div>
           </div>
         </div>
-      </div>
-    </div>
-  </div>
 
-</div><!-- /page-enterprise -->
+        <!-- Results -->
+        <div class="card hidden" id="fdd-result-panel">
+          <div class="results-header">
+            <div>
+              <div class="results-eyebrow">Complete</div>
+              <div class="card-title" style="margin-bottom:2px">FDD Ready</div>
+              <div class="results-subtitle" id="fdd-results-subtitle"></div>
+            </div>
+            <span class="elapsed-pill" id="fdd-result-time">0s</span>
+          </div>
+
+          <div class="stats-row" id="fdd-result-banner"></div>
+
+          <div class="download-row">
+            <button class="btn-primary" id="fdd-dl-word"  onclick="fddDownload('word')">&#128229; Download DOCX</button>
+            <button class="btn-outline" id="fdd-dl-pdf"   onclick="fddDownload('pdf')">&#128196; Download PDF</button>
+            <button class="btn-outline" id="fdd-dl-excel" onclick="fddDownload('excel')">&#128202; Test Cases Excel</button>
+            <button class="btn-ghost"   onclick="fddResetToIdle()">&#8617; New FDD</button>
+          </div>
+
+          <div class="fdd-tabs">
+            <button class="fdd-tab active" id="fdd-tab-preview"   onclick="fddSwitchTab('preview')">Preview</button>
+            <button class="fdd-tab"        id="fdd-tab-testcases" onclick="fddSwitchTab('testcases')">Test Cases</button>
+            <button class="fdd-tab"        id="fdd-tab-rawjson"   onclick="fddSwitchTab('rawjson')">Raw JSON</button>
+          </div>
+
+          <div id="fdd-panel-preview">
+            <div id="fdd-preview-content"></div>
+          </div>
+          <div id="fdd-panel-testcases" class="hidden">
+            <input type="text" id="fdd-tc-filter" class="field-input" placeholder="Filter by ID, title, or process area&hellip;" oninput="fddFilterTC(this.value)" style="margin-bottom:14px;">
+            <div id="fdd-tc-list"></div>
+          </div>
+          <div id="fdd-panel-rawjson" class="hidden">
+            <pre id="fdd-raw-json" style="background:var(--gray-bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px;font-size:11px;line-height:1.6;overflow:auto;max-height:600px;white-space:pre-wrap;word-break:break-all;margin:0;"></pre>
+          </div>
+        </div>
+
+        <!-- Error -->
+        <div class="card error-card hidden" id="fdd-error-card">
+          <div class="error-icon">&#9888;</div>
+          <div class="error-title">Generation Failed</div>
+          <div class="error-message" id="fdd-error-msg"></div>
+          <button class="btn-outline" onclick="fddResetToIdle()">&#8617; Try Again</button>
+        </div>
+
+      </div><!-- /work-panel -->
+    </div><!-- /portal-layout -->
+
+  </div><!-- /page-fdd -->
 
 </main>
 
 <script src="portal.js"></script>
+
+<!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
+<div id="nav-warn-modal" class="modal-overlay hidden">
+  <div class="modal-box" style="max-width:420px">
+    <div class="modal-header">
+      <div class="modal-title">&#9888;&#xFE0F; Job Still Running</div>
+    </div>
+    <div class="modal-body">
+      <p style="margin:0 0 10px;color:var(--text-primary);line-height:1.55;">
+        A job is currently in progress. If you navigate away now, you won't be able to track its progress — and it <strong>will not appear in History</strong> once you leave this page.
+      </p>
+      <p style="margin:0;color:var(--text-muted);font-size:13px;">The AI process will continue running in the background, but results won't be retrievable from this session.</p>
+    </div>
+    <div class="modal-footer" style="gap:10px">
+      <button class="btn-outline" onclick="navWarnStay()">Stay on Page</button>
+      <button class="btn-danger" onclick="navWarnLeave()">Leave Anyway</button>
+    </div>
+  </div>
+</div>
 
 <!-- ─── Jira Export Modal ─────────────────────────────────────────── -->
 <div id="jira-modal" class="modal-overlay hidden" onclick="if(event.target===this)jiraCloseModal()">
@@ -1209,6 +1797,7 @@
     </div>
   </div>
 </div>
+
 <!-- ─── Training Toast ─── -->
 <div id="training-toast" class="training-toast hidden">
   <div class="training-toast-icon">&#127968;</div>

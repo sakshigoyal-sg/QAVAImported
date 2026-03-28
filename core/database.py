@@ -1,7 +1,7 @@
 """
 SQLite persistence for users, API keys, and job history.
 """
-import aiosqlite, json, logging, os, time, uuid
+import asyncio, aiosqlite, json, logging, os, re, time, uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
@@ -94,6 +94,7 @@ async def init_db() -> None:
             CREATE INDEX IF NOT EXISTS idx_ak_user ON api_keys(user_id);
         """)
         await conn.commit()
+        await asyncio.to_thread(init_kb_index)
     logger.info("Database initialised at %s", DB_PATH)
 
 
@@ -263,6 +264,247 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
         })
     return result
+
+
+# ── KB Test Case Index (per-TC FTS) ───────────────────────────────────────────
+import sqlite3 as _sqlite3
+
+def _kb_sync_conn():
+    conn = _sqlite3.connect(str(DB_PATH))
+    conn.row_factory = _sqlite3.Row
+    return conn
+
+
+def init_kb_index() -> None:
+    """Create kb_tc_index table. Synchronous — called via asyncio.to_thread from init_db."""
+    conn = _kb_sync_conn()
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS kb_tc_index (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            kb_entry_id     TEXT    NOT NULL,
+            module          TEXT    NOT NULL DEFAULT '',
+            release         TEXT    NOT NULL DEFAULT '',
+            process_name    TEXT    NOT NULL DEFAULT '',
+            tc_name         TEXT    NOT NULL DEFAULT '',
+            tc_type         TEXT    NOT NULL DEFAULT '',
+            priority        TEXT    NOT NULL DEFAULT '',
+            preconditions   TEXT    NOT NULL DEFAULT '',
+            steps_text      TEXT    NOT NULL DEFAULT '',
+            expected_result TEXT    NOT NULL DEFAULT '',
+            test_data_raw   TEXT    NOT NULL DEFAULT '',
+            source_filename TEXT    NOT NULL DEFAULT '',
+            search_blob     TEXT    NOT NULL DEFAULT '',
+            created_at      REAL    NOT NULL DEFAULT 0
+        );
+        CREATE INDEX IF NOT EXISTS idx_kbidx_module ON kb_tc_index(module);
+        CREATE INDEX IF NOT EXISTS idx_kbidx_entry  ON kb_tc_index(kb_entry_id);
+    """)
+    conn.commit()
+    conn.close()
+
+
+def _is_quality_tc(tc: dict) -> bool:
+    """Return True only if a TC has meaningful, non-garbage content."""
+    name = str(tc.get("tc_name", "") or "").strip()
+    steps = tc.get("steps", [])
+    expected = str(tc.get("expected_result", "") or tc.get("expected_final_outcome", "") or "").strip()
+
+    # Name must be a real name (not a placeholder)
+    if len(name) < 8:
+        return False
+    if re.match(r'^(test[\s\-_]*case|tc)[\s\-#_]*\d*\.?$', name.lower()):
+        return False
+
+    # Must have at least 2 steps
+    if not isinstance(steps, list) or len(steps) < 2:
+        return False
+
+    # Expected result must be meaningful
+    if len(expected) < 15:
+        return False
+
+    # Steps must have real action content
+    step_content = " ".join(
+        str(s.get("action", "") or s) for s in steps[:5]
+        if isinstance(s, (dict, str))
+    )
+    if len(step_content.strip()) < 25:
+        return False
+
+    return True
+
+
+def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
+                           process_name: str, test_cases: list, source_filename: str) -> int:
+    """Index individual test cases for retrieval. Quality-filtered. Returns count indexed."""
+    import time
+    now = time.time()
+    conn = _kb_sync_conn()
+    count = 0
+    for tc in test_cases:
+        if not _is_quality_tc(tc):
+            continue
+        steps = tc.get("steps", [])
+        if isinstance(steps, list):
+            steps_text = " | ".join(
+                f"{s.get('action', '')} → {s.get('expected_result', '')}"
+                for s in steps if isinstance(s, dict)
+            )
+        else:
+            steps_text = str(steps or "")
+
+        tc_name        = str(tc.get("tc_name", "") or "")
+        preconditions  = str(tc.get("preconditions", "") or "")
+        expected       = str(tc.get("expected_result", "") or tc.get("expected_final_outcome", "") or "")
+        test_data      = str(tc.get("test_data_raw", "") or tc.get("test_data", "") or "")
+        tc_type        = str(tc.get("test_type", "") or "")
+        priority       = str(tc.get("priority", "") or "")
+        proc           = process_name or ""
+
+        search_blob = " ".join(filter(None, [
+            tc_name, proc, steps_text, preconditions, expected, module, release
+        ])).lower()
+
+        conn.execute("""
+            INSERT INTO kb_tc_index
+            (kb_entry_id, module, release, process_name, tc_name, tc_type, priority,
+             preconditions, steps_text, expected_result, test_data_raw, source_filename,
+             search_blob, created_at)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, (kb_entry_id, module, release, proc, tc_name, tc_type, priority,
+              preconditions, steps_text, expected, test_data, source_filename,
+              search_blob, now))
+        count += 1
+    conn.commit()
+    conn.close()
+    return count
+
+
+def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -> list:
+    """Score and return top-N test cases matching query_text. Pure Python scoring — no FTS quirks."""
+    if not query_text or not query_text.strip():
+        return []
+
+    # Build query word set — skip short/common words
+    stop = {"the","and","for","are","that","this","with","from","have","been",
+            "will","when","then","into","onto","upon"}
+    words = {w.lower().strip('.,;:()"\' ') for w in query_text.split()
+             if len(w.strip('.,;:()"\' ')) > 3 and w.lower() not in stop}
+    if not words:
+        return []
+
+    conn = _kb_sync_conn()
+    try:
+        if module and module not in ("AUTO", "All", "Other", ""):
+            rows = conn.execute(
+                "SELECT * FROM kb_tc_index WHERE module=? ORDER BY created_at DESC LIMIT 2000",
+                (module,)
+            ).fetchall()
+            if len(rows) < 5:
+                rows = conn.execute(
+                    "SELECT * FROM kb_tc_index ORDER BY created_at DESC LIMIT 2000"
+                ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM kb_tc_index ORDER BY created_at DESC LIMIT 2000"
+            ).fetchall()
+    except Exception as e:
+        logger.warning(f"KB index search failed: {e}")
+        return []
+    finally:
+        conn.close()
+
+    scored = []
+    for r in rows:
+        tc_name_l = (r["tc_name"] or "").lower()
+        proc_l    = (r["process_name"] or "").lower()
+        blob_l    = (r["search_blob"] or "").lower()
+        score = 0
+        for w in words:
+            if w in tc_name_l:   score += 4
+            elif w in proc_l:    score += 3
+            elif w in blob_l:    score += 1
+        if score > 0:
+            scored.append((score, dict(r)))
+
+    scored.sort(key=lambda x: -x[0])
+    return [r for _, r in scored[:limit]]
+
+
+def delete_kb_entry_index(kb_entry_id: str) -> None:
+    """Remove indexed TCs for a KB entry."""
+    conn = _kb_sync_conn()
+    conn.execute("DELETE FROM kb_tc_index WHERE kb_entry_id=?", (kb_entry_id,))
+    conn.commit()
+    conn.close()
+
+
+def count_indexed_test_cases() -> int:
+    """Return total number of indexed individual test cases."""
+    try:
+        conn = _kb_sync_conn()
+        count = conn.execute("SELECT COUNT(*) FROM kb_tc_index").fetchone()[0]
+        conn.close()
+        return count
+    except Exception:
+        return 0
+
+
+def get_indexed_entry_ids() -> set:
+    """Return set of kb_entry_ids already in the index."""
+    try:
+        conn = _kb_sync_conn()
+        rows = conn.execute("SELECT DISTINCT kb_entry_id FROM kb_tc_index").fetchall()
+        conn.close()
+        return {r[0] for r in rows}
+    except Exception:
+        return set()
+
+
+def retrain_from_kb_json_dirs(kb_dirs: list) -> int:
+    """
+    Scan KB JSON directories for entries not yet indexed. Quality-filter and index any new TCs.
+    Returns count of newly indexed TCs.
+
+    Avoids garbage/hallucination by applying _is_quality_tc() before indexing.
+    Skips entries already in the index (idempotent).
+    """
+    from pathlib import Path as _Path
+
+    already_indexed = get_indexed_entry_ids()
+    total_new = 0
+
+    for kb_dir in kb_dirs:
+        p = _Path(str(kb_dir))
+        if not p.exists():
+            continue
+        for jf in sorted(p.glob("*.json")):
+            try:
+                data = json.loads(jf.read_text(encoding="utf-8"))
+            except Exception as _e:
+                logger.debug(f"Retrain: skipping unreadable {jf.name}: {_e}")
+                continue
+
+            kb_id = data.get("kb_id") or str(jf.stem)
+            if kb_id in already_indexed:
+                continue  # already done
+
+            tcs = data.get("test_cases", [])
+            if not tcs:
+                continue
+
+            meta   = data.get("meta", {})
+            module  = (meta.get("module") or data.get("module") or "").strip()
+            release = (meta.get("oracle_release") or data.get("release") or "").strip()
+            process = (data.get("requirements", {}).get("process_name") or
+                       meta.get("process_name") or "").strip()
+
+            indexed = index_test_cases_sync(kb_id, module, release, process, tcs, jf.name)
+            if indexed:
+                total_new += indexed
+                logger.info(f"Auto-retrain: indexed {indexed} TCs from {jf.name}")
+
+    return total_new
 
 
 async def get_history_for_user(user_id: int, limit: int = 200) -> list:

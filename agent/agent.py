@@ -67,6 +67,27 @@ When adding to knowledge base:
 - OIC fault patterns: "Business faults vs System faults", "Retry and resubmission steps"
 - Approval tests: Submit → Approve → Reject → Reassign → Escalate
 - Impact analysis best practices: "Always list OIC integrations in regression areas for P2P changes"
+
+Active Implementation Context:
+- Active pillars: HCM (Hire-to-Retire), SCM, Finance
+- Current phase: P3 planning — additional scripts, P2 to P3 updates, E2E scenarios
+- E2E scenarios completed: E2E-H2R-02 through H2R-06
+- Test format: 25-column Excel with L2/L3 taxonomy
+- Coverage target: 40% Positive / 30% Negative / 20% Boundary / 10% Security
+- When evaluating HCM test cases pay extra attention to Hire-to-Retire flow coverage
+
+Config Workbook Intelligence:
+- When a configuration workbook is uploaded (Excel with ≥3 config-style sheet names), the portal
+  automatically routes it through the ConfigWorkbookReviewer for structured analysis
+- You understand Oracle Fusion config workbooks: Setup, Configuration, Parameters, Design Decisions,
+  FitGap, Business Rules, System Options sheet patterns
+- You know MANDATORY_FIELDS per module (Business Unit, Ledger, Payment Terms, Approval Hierarchy, etc.)
+- High-risk config items (approval, matching, ledger, payroll, tax, integration, SoD) require
+  dedicated test cases that verify enforcement in both positive and negative transaction scenarios
+- TBD / pending config items are a test risk — flag them prominently and create placeholder test cases
+- When config changes between releases, you understand which test scripts must be re-run (ConfigDiffEngine)
+- Config test cases follow the format: CFG-NNN, test_type=Positive/Negative/Boundary, steps include
+  Setup and Maintenance navigation, value verification, and end-to-end transaction validation
 """
 
 
@@ -75,7 +96,14 @@ class OracleAgent:
     Autonomous Oracle Fusion / OIC monitoring and improvement agent.
     """
 
-    MAX_TOOL_ITERATIONS = 15
+    MAX_TOOL_ITERATIONS = 25
+
+    TASK_MODELS = {
+        "monitor":  "claude-haiku-4-5-20251001",
+        "evaluate": "claude-haiku-4-5-20251001",
+        "improve":  "claude-opus-4-6",
+        "report":   "claude-opus-4-6",
+    }
 
     def __init__(
         self,
@@ -103,6 +131,12 @@ class OracleAgent:
         self._ingester: KnowledgeIngester | None = None
         self._tool_executor: ToolExecutor | None = None
         self._ai_client = self._make_ai_client()
+
+    def _get_task_model(self, task: str) -> str:
+        """Return the best model for a given task type."""
+        if self.provider == "anthropic":
+            return self.TASK_MODELS.get(task, self.model)
+        return self.model
 
     def _make_ai_client(self):
         """Create the AI client based on configured provider."""
@@ -178,6 +212,11 @@ class OracleAgent:
             urls_ingested=result.get("urls_ingested", 0),
         )
         logger.info("[OracleAgent] Run complete in %.1fs", elapsed)
+        if result.get("jobs_analysed", 0) > 0:
+            self.memory.record_run(
+                jobs_analysed=result.get("jobs_analysed", 0),
+                urls_ingested=result.get("urls_ingested", 0),
+            )
         return {**result, "elapsed_seconds": elapsed}
 
     async def run_scheduled(self, interval_minutes: int = 30):
@@ -208,7 +247,9 @@ class OracleAgent:
         "4. For any job scoring below 65/100, add targeted Oracle Fusion / OIC training to the KB\n"
         "5. Look for cross-user patterns: are multiple users hitting the same quality issues?\n"
         "6. Evaluate coverage gaps across all Oracle modules and all job types\n"
-        "7. Generate an insights report summarising the whole team's portal usage and quality trends\n\n"
+        "7. Generate an insights report summarising the whole team's portal usage and quality trends\n"
+        "8. For HCM jobs specifically: check Hire-to-Retire coverage gaps "
+        "and flag any E2E scenarios missing from the H2R-01 through H2R-10 range.\n\n"
         "Remember: you learn from ALL users, not just one. Patterns across users are the most valuable signal."
     )
 
@@ -261,6 +302,11 @@ class OracleAgent:
                     jobs_analysed += 1
                 elif tool_name == "add_to_knowledge_base":
                     improvements += 1
+                    self.memory.log_improvement(
+                        trigger="agent_tool_call",
+                        action=f"add_to_knowledge_base via tool loop",
+                        result=str(tool_input)[:120],
+                    )
                 result_str = await self._tool_executor.execute(tool_name, tool_input)
                 tool_results.append({
                     "type": "tool_result",
@@ -334,6 +380,11 @@ class OracleAgent:
                     jobs_analysed += 1
                 elif tool_name == "add_to_knowledge_base":
                     improvements += 1
+                    self.memory.log_improvement(
+                        trigger="agent_tool_call",
+                        action=f"add_to_knowledge_base via tool loop",
+                        result=str(tool_input)[:120],
+                    )
 
                 result_str = await self._tool_executor.execute(tool_name, tool_input)
                 messages.append({

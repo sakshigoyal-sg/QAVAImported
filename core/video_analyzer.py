@@ -49,7 +49,7 @@ QUALITY STANDARDS:
 
 def check_vision_support(provider: str) -> bool:
     """Return True if provider supports vision/image input."""
-    return provider.lower() in ("anthropic", "openai", "gemini")
+    return provider.lower() in ("anthropic", "openai", "gemini", "openrouter", "togetherai")
 
 
 def extract_frames(video_path: str, interval_secs: float = 2.0, max_frames: int = 60, similarity_threshold: float = 0.93) -> list:
@@ -377,7 +377,7 @@ def analyze_video(
     progress_fn(stage: str, pct: int, message: str)
     """
     if not check_vision_support(provider):
-        raise ValueError(f"Vision analysis requires Anthropic, OpenAI, or Google Gemini. Provider '{provider}' does not support image input.")
+        raise ValueError(f"Vision analysis requires Anthropic, OpenAI, Gemini, OpenRouter, or Together AI. Provider '{provider}' does not support image input.")
 
     interval = float(params.get("frame_interval", 2.0))
     max_frames = int(params.get("max_frames", 60))

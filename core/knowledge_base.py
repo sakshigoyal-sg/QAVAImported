@@ -250,6 +250,16 @@ class KnowledgeBase:
         extra = MODULE_KEYWORDS.get(module.lower(), [])
         return self._retrieve("impact_analysis", module, release, extra, max_results)
 
+    def retrieve_relevant_test_cases(self, query_text: str, module: str = "", limit: int = 10) -> list:
+        """Search the per-TC index for test cases most relevant to query_text.
+        Returns list of individual TC dicts (not KB entry dicts)."""
+        try:
+            import core.database as _db
+            return _db.search_test_cases_sync(query_text, module, limit)
+        except Exception as e:
+            logger.warning(f"KB TC retrieval failed: {e}")
+            return []
+
     # ── Management ────────────────────────────────────────────────────────────
 
     def list_entries(self, entry_type: str = None) -> list:
@@ -273,16 +283,29 @@ class KnowledgeBase:
 
     def delete_entry(self, kb_id: str) -> bool:
         prefix = kb_id[:8]
+        found = False
         for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
             if not subdir.exists():
                 continue
             for f in subdir.glob(f"kb_{prefix}_*.json"):
                 try:
+                    # Find full kb_id from file content before deleting
+                    try:
+                        data = json.loads(f.read_text())
+                        full_id = data.get("kb_id", kb_id)
+                    except Exception:
+                        full_id = kb_id
                     f.unlink()
-                    return True
+                    found = True
+                    # Also remove from TC index
+                    try:
+                        import core.database as _db
+                        _db.delete_kb_entry_index(full_id)
+                    except Exception:
+                        pass
                 except Exception:
                     pass
-        return False
+        return found
 
     def get_stats(self) -> dict:
         tg = list(SUBDIR_TG.glob("*.json")) if SUBDIR_TG.exists() else []
@@ -290,6 +313,11 @@ class KnowledgeBase:
         va = list(SUBDIR_VA.glob("*.json")) if SUBDIR_VA.exists() else []
         tr = list(SUBDIR_TR.glob("*.json")) if SUBDIR_TR.exists() else []
         total_bytes = sum(f.stat().st_size for f in tg + ia + va + tr if f.exists())
+        try:
+            import core.database as _db
+            indexed_tc_count = _db.count_indexed_test_cases()
+        except Exception:
+            indexed_tc_count = 0
         return {
             "total_entries": len(tg) + len(ia) + len(va) + len(tr),
             "test_generation_count": len(tg),
@@ -297,6 +325,7 @@ class KnowledgeBase:
             "video_analysis_count": len(va),
             "training_count": len(tr),
             "storage_kb": round(total_bytes / 1024, 1),
+            "indexed_test_cases": indexed_tc_count,
         }
 
     def save_training_upload(self, training_type: str, module: str, filename: str,
@@ -328,6 +357,16 @@ class KnowledgeBase:
         SUBDIR_TR.mkdir(parents=True, exist_ok=True)
         fname = SUBDIR_TR / f"kb_{kb_id[:8]}_{safe_module}_{training_type}.json"
         fname.write_text(json.dumps(entry, indent=2, default=str))
+        # Index individual test cases for per-TC retrieval
+        if training_type == "test_cases" and test_cases:
+            try:
+                import core.database as _db
+                indexed = _db.index_test_cases_sync(
+                    kb_id, module, "", "", test_cases, filename
+                )
+                logger.info(f"KB indexed {indexed} individual test cases for {kb_id[:8]}")
+            except Exception as _idx_err:
+                logger.warning(f"KB indexing failed: {_idx_err}")
         logger.info(f"KB saved training/{training_type} {kb_id[:8]} ({module}, {len(test_cases)} TCs)")
         return kb_id
 

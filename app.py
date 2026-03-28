@@ -9,6 +9,7 @@ import asyncio
 import io
 import logging
 import os
+import re
 import time
 import uuid
 import zipfile as _zipfile
@@ -22,9 +23,9 @@ from typing import Optional
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent / ".env")
 
-from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
@@ -43,6 +44,7 @@ from core.test_generator import (
 )
 from core.video_analyzer import analyze_video
 from core.video_output_builder import build_video_excel, build_video_json
+from core.config_output_builder import build_config_excel, build_config_word
 from core.knowledge_base import KnowledgeBase
 kb = KnowledgeBase()
 from core.enterprise_provider import get_enterprise_providers, get_available_provider_names, is_enterprise_available
@@ -54,9 +56,15 @@ UPLOAD_DIR = BASE_DIR / "uploads"
 OUTPUT_DIR = BASE_DIR / "outputs"
 MAX_FILE_SIZE_MB = 50
 ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc", ".xlsx", ".xls"}
-ALLOWED_PROVIDERS = {"anthropic", "openai", "groq", "openrouter", "gemini", "oci"}
+ALLOWED_PROVIDERS = {"anthropic", "openai", "groq", "openrouter", "gemini", "oci", "cerebras", "togetherai"}
 VIDEO_ALLOWED_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
 VIDEO_MAX_FILE_SIZE_MB = 500
+FDD_TEXT_EXT   = {".pdf", ".docx", ".doc", ".txt", ".md", ".xlsx", ".xls"}
+FDD_IMAGE_EXT  = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
+FDD_VIDEO_EXT  = {".mp4", ".mov", ".avi", ".webm", ".mkv"}
+FDD_AUDIO_EXT  = {".mp3", ".wav", ".m4a"}
+FDD_ALL_EXT    = FDD_TEXT_EXT | FDD_IMAGE_EXT | FDD_VIDEO_EXT | FDD_AUDIO_EXT
+FDD_MAX_FILE_SIZE_MB = 200
 JOB_EXPIRY_SECONDS = 172800  # 2 days
 MAX_JOB_STORE_SIZE = 500
 
@@ -82,6 +90,7 @@ class JobType(str, Enum):
     TEST_GENERATION = "test_generation"
     IMPACT_ANALYSIS = "impact_analysis"
     VIDEO_ANALYSIS = "video_analysis"
+    FDD_GENERATION  = "fdd_generation"
 
 
 @dataclass
@@ -97,8 +106,10 @@ class Job:
     output_excel_path: Optional[str] = None
     output_json_path: Optional[str] = None
     output_word_path: Optional[str] = None
+    output_pdf_path: Optional[str] = None
     stats: dict = field(default_factory=dict)
     params: dict = field(default_factory=dict)
+    result: Optional[dict] = None
 
 
 JOB_STORE: dict[str, Job] = {}
@@ -133,12 +144,27 @@ def _update_job(job: Job, status: JobStatus, progress: int, message: str):
     logger.info(f"[Job {job.job_id[:8]}] {progress}% — {message}")
 
 
+_SENSITIVE_PARAM_KEYS = {"api_key", "password", "secret", "token", "fernet_key", "notify_webhook", "oci_config"}
+_API_KEY_RE = re.compile(
+    r'sk-ant-api\S+|sk-ant-\S+|gsk_\S+|sk-or-v1-\S+|AIza\S+',
+    re.IGNORECASE
+)
+
+
 def _safe_params(params: dict) -> dict:
-    """Return params dict with api_key redacted (safe for logging/history)."""
+    """Return params dict with all sensitive fields redacted (safe for logging/history)."""
     p = dict(params)
-    if "api_key" in p:
-        p["api_key"] = "***"
+    for k in list(p.keys()):
+        if k.lower() in _SENSITIVE_PARAM_KEYS or any(s in k.lower() for s in ("key", "token", "secret", "password")):
+            p[k] = "***"
     return p
+
+
+def _sanitize_error(msg: str) -> str:
+    """Strip API key patterns from error strings before storing or returning."""
+    if not msg:
+        return msg
+    return _API_KEY_RE.sub("[REDACTED]", str(msg))
 
 
 def _resolve_ai_config(params: dict) -> tuple:
@@ -284,6 +310,7 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         # ── Step 5: Generate test cases ──
         _update_job(job, JobStatus.GENERATING, 60, "Generating test cases...")
         kb_examples = []
+        similar_tcs = []
         try:
             detected_module = requirements.get("module", params.get("module", "AUTO"))
             detected_release = requirements.get("release", params.get("oracle_release", "AUTO"))
@@ -292,11 +319,24 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             )
             if kb_examples:
                 logger.info(f"[Job {job_id[:8]}] Injecting {len(kb_examples)} KB examples into prompt")
+            # Per-TC retrieval: build query from FR descriptions
+            fr_query = " ".join(
+                str(fr.get("description", ""))
+                for fr in requirements.get("functional_requirements", [])[:20]
+            )
+            if not fr_query.strip():
+                fr_query = requirements.get("process_name", "") or params.get("module", "")
+            if fr_query.strip():
+                similar_tcs = await asyncio.to_thread(
+                    kb.retrieve_relevant_test_cases, fr_query, detected_module, 10
+                )
+                if similar_tcs:
+                    logger.info(f"[Job {job_id[:8]}] Found {len(similar_tcs)} similar TCs from library")
         except Exception as _kb_err:
             logger.warning(f"KB retrieval skipped: {_kb_err}")
         test_data = await asyncio.to_thread(
             generate_test_cases, client, provider, model, requirements, params,
-            kb_examples=kb_examples, project_config=project_cfg
+            kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
         )
 
         tc_count = len(test_data.get("test_cases", []))
@@ -354,10 +394,27 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             "detected_module": requirements.get("module", ""),
             "detected_release": requirements.get("release", ""),
         }
+        kb_entry_id = None
         try:
-            await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
+            kb_entry_id = await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
         except Exception as _kb_err:
             logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
+        # Agent auto-training: index ALL quality TCs (not just the 10 saved to KB JSON)
+        if kb_entry_id:
+            try:
+                all_tcs = test_data.get("test_cases", [])
+                indexed = await asyncio.to_thread(
+                    _db.index_test_cases_sync,
+                    kb_entry_id,
+                    requirements.get("module", ""),
+                    requirements.get("release", ""),
+                    requirements.get("process_name", ""),
+                    all_tcs,
+                    params.get("filename", ""),
+                )
+                logger.info(f"[Job {job_id[:8]}] Agent auto-trained {indexed} quality TCs into KB index")
+            except Exception as _idx_err:
+                logger.warning(f"[Job {job_id[:8]}] Auto-index skipped: {_idx_err}")
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(
@@ -367,9 +424,9 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
 
     except Exception as e:
         job.status = JobStatus.FAILED
-        job.error = str(e)
+        job.error = _sanitize_error(str(e))
         job.progress = 0
-        job.message = f"Failed: {str(e)}"
+        job.message = f"Failed: {_sanitize_error(str(e))}"
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.exception(f"[Job {job_id[:8]}] ❌ Failed: {e}")
@@ -450,9 +507,9 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
 
     except Exception as e:
         job.status = JobStatus.FAILED
-        job.error = str(e)
+        job.error = _sanitize_error(str(e))
         job.progress = 0
-        job.message = f"Failed: {str(e)}"
+        job.message = f"Failed: {_sanitize_error(str(e))}"
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.exception(f"[Job {job_id[:8]}] ❌ Impact job failed: {e}")
@@ -516,9 +573,9 @@ async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int 
 
     except Exception as e:
         job.status = JobStatus.FAILED
-        job.error = str(e)
+        job.error = _sanitize_error(str(e))
         job.progress = 0
-        job.message = f"Failed: {str(e)}"
+        job.message = f"Failed: {_sanitize_error(str(e))}"
         await _db.upsert_job(job, user_id)
         logger.exception(f"[Job {job_id[:8]}] Video job failed: {e}")
     finally:
@@ -526,15 +583,11 @@ async def run_video_job(job_id: str, file_path: str, params: dict, user_id: int 
 
 
 async def run_batch_job(batch_id: str, file_entries: list, params: dict):
-    """Process each file in a ZIP batch sequentially. file_entries: list of (filename, bytes)."""
+    """Process each file in a ZIP batch sequentially. file_entries: list of (filename, file_path)."""
     batch = BATCH_JOB_STORE[batch_id]
 
-    for filename, file_bytes in file_entries:
+    for filename, file_path in file_entries:
         job_id = str(uuid.uuid4())
-        safe_name = f"{job_id}_{Path(filename).name}"
-        file_path = str(UPLOAD_DIR / safe_name)
-        with open(file_path, "wb") as fh:
-            fh.write(file_bytes)
 
         file_params = {**params, "original_filename": filename}
         sub_job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(file_params))
@@ -698,6 +751,123 @@ async def run_enterprise_video_job(job_id: str, file_bytes: bytes, original_file
     logger.error(f"[Enterprise {job_id[:8]}] All video providers exhausted")
 
 
+# ─── Background: FDD Generation Job ──────────────────────────────────────────
+
+async def run_fdd_job(job_id: str, file_entries: list, params: dict, user_id: int = 0):
+    """
+    FDD generation background job.
+    file_entries: list of {"filename": str, "path": str}
+    """
+    from generators.fdd_generator import generate_fdd
+    from generators.fdd_docx_export import build_fdd_docx
+    from generators.fdd_pdf_export import build_fdd_pdf
+    from generators.fdd_excel_export import build_fdd_excel
+
+    job = JOB_STORE[job_id]
+    start_time = time.time()
+
+    try:
+        _update_job(job, JobStatus.ANALYZING, 5, "Setting up AI provider...")
+        provider, api_key, model = _resolve_ai_config(params)
+        client = await asyncio.to_thread(create_ai_client, provider, api_key)
+
+        def progress_fn(stage: str, pct: int, message: str):
+            status_map = {
+                "extracting":    JobStatus.PARSING,
+                "synthesizing":  JobStatus.ANALYZING,
+                "generating":    JobStatus.GENERATING,
+                "testcases":     JobStatus.GENERATING,
+                "building":      JobStatus.BUILDING,
+            }
+            _update_job(job, status_map.get(stage, JobStatus.ANALYZING), pct, message)
+
+        fdd_data = await asyncio.to_thread(
+            generate_fdd, client, provider, model, file_entries, params, progress_fn
+        )
+
+        _update_job(job, JobStatus.BUILDING, 92, "Building DOCX, PDF and Excel...")
+        elapsed = time.time() - start_time
+
+        word_path, pdf_path, excel_path = await asyncio.gather(
+            asyncio.to_thread(build_fdd_docx,  fdd_data, str(OUTPUT_DIR), job_id),
+            asyncio.to_thread(build_fdd_pdf,   fdd_data, str(OUTPUT_DIR), job_id),
+            asyncio.to_thread(build_fdd_excel, fdd_data, str(OUTPUT_DIR), job_id),
+        )
+
+        stats = fdd_data.get("stats", {})
+        job.status             = JobStatus.COMPLETE
+        job.progress           = 100
+        job.message            = (
+            f"Complete! {stats.get('functional_requirements_count', 0)} FRs, "
+            f"{stats.get('test_cases_count', 0)} test cases, "
+            f"{stats.get('source_files_count', 0)} source files."
+        )
+        job.completed_at       = time.time()
+        job.output_word_path   = word_path
+        job.output_pdf_path    = pdf_path
+        job.output_excel_path  = excel_path
+        job.stats              = {**stats, "elapsed_seconds": round(elapsed, 1)}
+        job.result             = fdd_data
+        await _db.upsert_job(job, user_id)
+        logger.info(f"[FDD {job_id[:8]}] Complete in {elapsed:.1f}s")
+
+    except Exception as exc:
+        job.status  = JobStatus.FAILED
+        job.error   = _sanitize_error(str(exc))
+        job.progress = 0
+        job.message = f"Failed: {_sanitize_error(str(exc))}"
+        await _db.upsert_job(job, user_id)
+        logger.exception(f"[FDD {job_id[:8]}] Failed: {exc}")
+
+    finally:
+        for entry in file_entries:
+            _cleanup_file(entry.get("path", ""))
+
+
+async def run_enterprise_fdd_job(
+    job_id: str, file_bytes_list: list, params: dict, user_id: int = 0
+):
+    """Enterprise FDD: tries providers in cascade order. file_bytes_list: list of (filename, bytes)."""
+    providers = get_enterprise_providers()
+    if not providers:
+        job = JOB_STORE[job_id]
+        job.status  = JobStatus.FAILED
+        job.error   = "No enterprise AI provider keys configured."
+        job.message = "Enterprise configuration error: no AI provider keys found."
+        await _db.upsert_job(job, user_id)
+        return
+
+    for attempt, (provider, api_key, model) in enumerate(providers):
+        job = JOB_STORE[job_id]
+        if attempt > 0:
+            job.status   = JobStatus.QUEUED
+            job.error    = None
+            job.progress = 0
+            job.message  = f"Retrying with {provider}..."
+
+        # Write bytes to fresh temp files for this attempt
+        attempt_entries = []
+        for filename, file_bytes in file_bytes_list:
+            aid = str(uuid.uuid4())
+            safe_name = f"{aid}_{Path(filename).name}"
+            fpath = str(UPLOAD_DIR / safe_name)
+            with open(fpath, "wb") as fh:
+                fh.write(file_bytes)
+            attempt_entries.append({"filename": filename, "path": fpath})
+
+        attempt_params = {**params, "provider": provider, "api_key": api_key,
+                          "model": model, "enterprise_provider": provider}
+        await run_fdd_job(job_id, attempt_entries, attempt_params, user_id)
+
+        job = JOB_STORE.get(job_id)
+        if not job or job.status == JobStatus.COMPLETE:
+            logger.info(f"[Enterprise FDD {job_id[:8]}] Success with: {provider}")
+            return
+        logger.warning(f"[Enterprise FDD {job_id[:8]}] Provider {provider} failed, trying next...")
+
+    logger.error(f"[Enterprise FDD {job_id[:8]}] All providers exhausted")
+
+
 # ─── Periodic Cleanup ─────────────────────────────────────────────────────────
 
 async def cleanup_old_jobs():
@@ -712,7 +882,7 @@ async def cleanup_old_jobs():
         for jid in expired:
             job = JOB_STORE.pop(jid, None)
             if job:
-                for path in [job.output_excel_path, job.output_json_path, job.output_word_path]:
+                for path in [job.output_excel_path, job.output_json_path, job.output_word_path, job.output_pdf_path]:
                     if path:
                         try:
                             os.remove(path)
@@ -741,9 +911,40 @@ async def cleanup_old_jobs():
         if len(JOB_STORE) > MAX_JOB_STORE_SIZE:
             oldest = sorted(JOB_STORE.items(), key=lambda x: x[1].created_at)
             evict_count = len(JOB_STORE) - MAX_JOB_STORE_SIZE
-            for jid, _ in oldest[:evict_count]:
+            for jid, old_job in oldest[:evict_count]:
+                for path in [old_job.output_excel_path, old_job.output_json_path, old_job.output_word_path]:
+                    if path and os.path.exists(path):
+                        try:
+                            os.remove(path)
+                        except Exception:
+                            pass
                 JOB_STORE.pop(jid, None)
             logger.info(f"Evicted {evict_count} jobs from store (size limit).")
+
+
+# ─── Agent Daily Retraining Loop ─────────────────────────────────────────────
+
+async def _daily_retrain_loop():
+    """
+    Background task: every 24 h, scan all KB JSON directories and index any quality
+    test cases from entries not yet in kb_tc_index.  This ensures the agent learns
+    from every completed job automatically without manual intervention.
+    """
+    from core.knowledge_base import SUBDIR_TG, SUBDIR_TR, SUBDIR_VA
+    while True:
+        await asyncio.sleep(86400)  # 24 hours
+        try:
+            logger.info("Daily agent retraining started — scanning KB JSON files...")
+            new_count = await asyncio.to_thread(
+                _db.retrain_from_kb_json_dirs, [SUBDIR_TG, SUBDIR_TR, SUBDIR_VA]
+            )
+            total = await asyncio.to_thread(_db.count_indexed_test_cases)
+            logger.info(
+                f"Daily agent retraining complete: +{new_count} new TCs indexed "
+                f"({total} total in library)"
+            )
+        except Exception as _e:
+            logger.warning(f"Daily agent retraining failed: {_e}")
 
 
 # ─── FastAPI App ──────────────────────────────────────────────────────────────
@@ -752,6 +953,7 @@ async def cleanup_old_jobs():
 async def lifespan(app: FastAPI):
     await _db.init_db()
     asyncio.create_task(cleanup_old_jobs())
+    asyncio.create_task(_daily_retrain_loop())
     logger.info("Oracle Fusion AI Portal started.")
     kb.ensure_dirs()
     yield
@@ -768,9 +970,20 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:8000", "http://127.0.0.1:8000"],
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+    allow_headers=["Authorization", "Content-Type", "Accept"],
 )
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["X-XSS-Protection"] = "1; mode=block"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    return response
 
 
 # ─── Health ───────────────────────────────────────────────────────────────────
@@ -800,8 +1013,8 @@ class LoginRequest(BaseModel):
 
 @app.post("/auth/register")
 async def auth_register(req: RegisterRequest):
-    if len(req.password) < 6:
-        raise HTTPException(400, "Password must be at least 6 characters")
+    if len(req.password) < 8:
+        raise HTTPException(400, "Password must be at least 8 characters")
     existing = await _db.get_user_by_email(req.email)
     if existing:
         raise HTTPException(409, "Email already registered")
@@ -810,6 +1023,26 @@ async def auth_register(req: RegisterRequest):
     user = await _db.create_user(req.email, req.username, hashed)
     token = create_access_token(user["id"], user["email"])
     return {"access_token": token, "token_type": "bearer", "user": user}
+
+
+def _mask_api_key(raw: str) -> str:
+    """Return a masked version of an API key for display (last 4 chars visible)."""
+    if not raw or len(raw) < 8:
+        return "***"
+    return f"{'*' * (len(raw) - 4)}{raw[-4:]}"
+
+
+def _mask_saved_keys(keys: dict) -> dict:
+    """Mask all key values so full secrets are never sent to the client."""
+    return {provider: _mask_api_key(key) for provider, key in keys.items()}
+
+
+async def _resolve_api_key(api_key: str, provider: str, user_id: int) -> str:
+    """Return the API key: uses the provided value, or falls back to the DB-stored key."""
+    if api_key and api_key.strip():
+        return api_key.strip()
+    saved = await _db.get_api_keys_for_user(user_id)
+    return saved.get(provider.lower(), "").strip()
 
 
 @app.post("/auth/login")
@@ -827,7 +1060,8 @@ async def auth_login(req: LoginRequest):
         "access_token": token,
         "token_type": "bearer",
         "user": public_user,
-        "saved_keys": saved_keys,
+        "saved_keys": _mask_saved_keys(saved_keys),
+        "saved_providers": list(saved_keys.keys()),  # provider list for UI hints
     }
 
 
@@ -835,11 +1069,27 @@ async def auth_login(req: LoginRequest):
 async def auth_me(current_user: dict = Depends(get_current_user)):
     saved_keys = await _db.get_api_keys_for_user(current_user["id"])
     return {
-        "id":         current_user["id"],
-        "email":      current_user["email"],
-        "username":   current_user["username"],
-        "saved_keys": saved_keys,
+        "id":              current_user["id"],
+        "email":           current_user["email"],
+        "username":        current_user["username"],
+        "saved_keys":      _mask_saved_keys(saved_keys),
+        "saved_providers": list(saved_keys.keys()),
     }
+
+
+@app.post("/auth/save-key")
+async def auth_save_key(
+    provider: str = Form(...),
+    api_key: str = Form(...),
+    current_user: dict = Depends(get_current_user),
+):
+    """Save (encrypt + store) a user's API key for a provider."""
+    if provider not in ALLOWED_PROVIDERS:
+        raise HTTPException(400, f"Unknown provider: {provider}")
+    if not api_key.strip():
+        raise HTTPException(400, "API key cannot be empty.")
+    await _db.upsert_api_key(current_user["id"], provider, api_key.strip())
+    return {"saved": True, "provider": provider}
 
 
 @app.post("/auth/logout")
@@ -857,7 +1107,7 @@ async def upload_document(
     oracle_release: str = Form(default="AUTO"),
     module: str = Form(default="AUTO"),
     provider: str = Form(default="anthropic"),
-    api_key: str = Form(...),
+    api_key: str = Form(default=""),
     model: str = Form(default=""),
     notify_webhook: str = Form(default=""),
     client_name: str = Form(default=""),
@@ -871,8 +1121,9 @@ async def upload_document(
             detail=f"Unsupported file type '{ext}'. Allowed: {', '.join(ALLOWED_EXTENSIONS)}",
         )
 
-    if not api_key or not api_key.strip():
-        raise HTTPException(status_code=422, detail="API key is required.")
+    api_key = await _resolve_api_key(api_key, provider, current_user["id"])
+    if not api_key:
+        raise HTTPException(status_code=422, detail="API key is required. Please enter a key or save one in settings.")
 
     if provider.lower() not in ALLOWED_PROVIDERS:
         raise HTTPException(status_code=422, detail=f"Provider must be one of: {', '.join(ALLOWED_PROVIDERS)}.")
@@ -934,7 +1185,7 @@ async def upload_document(
 async def analyze_impact(
     background_tasks: BackgroundTasks,
     provider: str = Form(default="anthropic"),
-    api_key: str = Form(...),
+    api_key: str = Form(default=""),
     model: str = Form(default=""),
     oracle_release: str = Form(default="26A"),
     module: str = Form(default="All"),
@@ -943,8 +1194,9 @@ async def analyze_impact(
     notify_webhook: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
 ):
-    if not api_key or not api_key.strip():
-        raise HTTPException(status_code=422, detail="API key is required.")
+    api_key = await _resolve_api_key(api_key, provider, current_user["id"])
+    if not api_key:
+        raise HTTPException(status_code=422, detail="API key is required. Please enter a key or save one in settings.")
 
     if provider.lower() not in ALLOWED_PROVIDERS:
         raise HTTPException(status_code=422, detail=f"Provider must be one of: {', '.join(ALLOWED_PROVIDERS)}.")
@@ -1017,7 +1269,7 @@ async def upload_video(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),
     provider: str = Form(default="anthropic"),
-    api_key: str = Form(...),
+    api_key: str = Form(default=""),
     model: str = Form(default=""),
     frame_interval: float = Form(default=2.0),
     max_frames: int = Form(default=60),
@@ -1027,8 +1279,9 @@ async def upload_video(
     if ext not in VIDEO_ALLOWED_EXTENSIONS:
         raise HTTPException(status_code=422, detail=f"Unsupported video format '{ext}'. Allowed: {', '.join(VIDEO_ALLOWED_EXTENSIONS)}")
 
-    if not api_key or not api_key.strip():
-        raise HTTPException(status_code=422, detail="API key is required.")
+    api_key = await _resolve_api_key(api_key, provider, current_user["id"])
+    if not api_key:
+        raise HTTPException(status_code=422, detail="API key is required. Please enter a key or save one in settings.")
 
     if provider.lower() not in {"anthropic", "openai", "openrouter", "gemini"}:
         raise HTTPException(status_code=422, detail="Video analysis requires Anthropic, OpenAI, OpenRouter, or Google Gemini. Groq and OCI do not support vision.")
@@ -1117,7 +1370,7 @@ async def enterprise_generate(
         "enterprise": True,
     }
 
-    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=params)
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
     JOB_STORE[job_id] = job
 
     background_tasks.add_task(
@@ -1177,7 +1430,7 @@ async def enterprise_impact(
         "enterprise": True,
     }
 
-    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=params)
+    job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params))
     JOB_STORE[job_id] = job
 
     background_tasks.add_task(run_enterprise_impact_job, job_id, text_content, params, current_user["id"])
@@ -1217,13 +1470,125 @@ async def enterprise_video(
         "enterprise": True,
     }
 
-    job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=params)
+    job = Job(job_id=job_id, job_type=JobType.VIDEO_ANALYSIS, params=_safe_params(params))
     JOB_STORE[job_id] = job
 
     background_tasks.add_task(run_enterprise_video_job, job_id, contents, file.filename, params, current_user["id"])
 
     logger.info(f"[Enterprise {job_id[:8]}] VIDEO started — file={file.filename}, size={size_mb:.1f}MB")
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued", "message": "Enterprise video analysis started."})
+
+
+# ─── FDD Generation ───────────────────────────────────────────────────────────
+
+@app.post("/fdd/generate")
+async def fdd_generate(
+    background_tasks: BackgroundTasks,
+    files: list[UploadFile] = File(...),
+    provider: str = Form(default="anthropic"),
+    api_key: str = Form(default=""),
+    model: str = Form(default=""),
+    project_name: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
+):
+    """Accept multiple files, start FDD generation job."""
+    api_key = await _resolve_api_key(api_key, provider, current_user["id"])
+    if not api_key:
+        raise HTTPException(422, "API key is required. Please enter a key or save one in settings.")
+    if provider.lower() not in ALLOWED_PROVIDERS:
+        raise HTTPException(422, f"Provider must be one of: {', '.join(ALLOWED_PROVIDERS)}.")
+
+    upload_files = [f for f in (files or []) if f and f.filename]
+    if not upload_files:
+        raise HTTPException(422, "At least one file is required.")
+
+    file_entries = []
+    for uploaded in upload_files:
+        ext = Path(uploaded.filename).suffix.lower()
+        if ext not in FDD_ALL_EXT:
+            raise HTTPException(422,
+                f"Unsupported file type '{ext}' in {uploaded.filename}. "
+                f"Supported: {', '.join(sorted(FDD_ALL_EXT))}")
+        contents = await uploaded.read()
+        size_mb = len(contents) / (1024 * 1024)
+        if size_mb > FDD_MAX_FILE_SIZE_MB:
+            raise HTTPException(413, f"{uploaded.filename} too large ({size_mb:.1f}MB). Max: {FDD_MAX_FILE_SIZE_MB}MB.")
+        if len(contents) == 0:
+            raise HTTPException(422, f"{uploaded.filename} is empty.")
+
+        fid = str(uuid.uuid4())
+        safe_name = f"{fid}_{Path(uploaded.filename).name}"
+        fpath = str(UPLOAD_DIR / safe_name)
+        with open(fpath, "wb") as fh:
+            fh.write(contents)
+        file_entries.append({"filename": uploaded.filename, "path": fpath})
+
+    job_id = str(uuid.uuid4())
+    params = {
+        "provider":     provider.lower(),
+        "api_key":      api_key.strip(),
+        "model":        model.strip() or None,
+        "project_name": project_name.strip() or "Oracle Fusion Cloud Implementation",
+        "user_id":      current_user["id"],
+    }
+
+    job = Job(job_id=job_id, job_type=JobType.FDD_GENERATION, params=_safe_params(params))
+    JOB_STORE[job_id] = job
+    background_tasks.add_task(run_fdd_job, job_id, file_entries, params, current_user["id"])
+
+    logger.info(f"[FDD {job_id[:8]}] Started — {len(file_entries)} files, provider={provider}")
+    return JSONResponse(status_code=202, content={
+        "job_id": job_id, "status": "queued",
+        "message": f"FDD generation started for {len(file_entries)} file(s).",
+    })
+
+
+@app.post("/enterprise/fdd/generate")
+async def enterprise_fdd_generate(
+    background_tasks: BackgroundTasks,
+    files: list[UploadFile] = File(...),
+    project_name: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
+):
+    """Enterprise FDD generation — uses server-side cascade providers."""
+    if not is_enterprise_available():
+        raise HTTPException(503, "No enterprise AI providers are configured on this server.")
+
+    upload_files = [f for f in (files or []) if f and f.filename]
+    if not upload_files:
+        raise HTTPException(422, "At least one file is required.")
+
+    file_bytes_list = []
+    for uploaded in upload_files:
+        ext = Path(uploaded.filename).suffix.lower()
+        if ext not in FDD_ALL_EXT:
+            raise HTTPException(422, f"Unsupported file type '{ext}' in {uploaded.filename}.")
+        contents = await uploaded.read()
+        size_mb = len(contents) / (1024 * 1024)
+        if size_mb > FDD_MAX_FILE_SIZE_MB:
+            raise HTTPException(413, f"{uploaded.filename} too large ({size_mb:.1f}MB).")
+        if len(contents) == 0:
+            raise HTTPException(422, f"{uploaded.filename} is empty.")
+        file_bytes_list.append((uploaded.filename, contents))
+
+    job_id = str(uuid.uuid4())
+    params = {
+        "project_name": project_name.strip() or "Oracle Fusion Cloud Implementation",
+        "user_id":      current_user["id"],
+        "enterprise":   True,
+    }
+
+    job = Job(job_id=job_id, job_type=JobType.FDD_GENERATION, params=_safe_params(params))
+    JOB_STORE[job_id] = job
+    background_tasks.add_task(
+        run_enterprise_fdd_job, job_id, file_bytes_list, params, current_user["id"]
+    )
+
+    logger.info(f"[Enterprise FDD {job_id[:8]}] Started — {len(file_bytes_list)} files")
+    return JSONResponse(status_code=202, content={
+        "job_id": job_id, "status": "queued",
+        "message": f"Enterprise FDD generation started for {len(file_bytes_list)} file(s).",
+    })
 
 
 # ─── Status & Download (shared) ───────────────────────────────────────────────
@@ -1236,7 +1601,7 @@ async def get_status(job_id: str, current_user: dict = Depends(get_current_user)
 
     elapsed = round(time.time() - job.created_at, 1)
 
-    return {
+    resp = {
         "job_id": job_id,
         "job_type": job.job_type,
         "status": job.status,
@@ -1246,6 +1611,9 @@ async def get_status(job_id: str, current_user: dict = Depends(get_current_user)
         "elapsed_seconds": elapsed,
         "stats": job.stats if job.status == JobStatus.COMPLETE else {},
     }
+    if job.status == JobStatus.COMPLETE and job.result is not None:
+        resp["result"] = job.result
+    return resp
 
 
 @app.delete("/jobs/{job_id}")
@@ -1280,8 +1648,11 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
     elif format == "word":
         path = job.output_word_path
         media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    elif format == "pdf":
+        path = job.output_pdf_path
+        media_type = "application/pdf"
     else:
-        raise HTTPException(status_code=400, detail="format must be 'excel', 'json', or 'word'.")
+        raise HTTPException(status_code=400, detail="format must be 'excel', 'json', 'word', or 'pdf'.")
 
     if not path or not os.path.exists(path):
         raise HTTPException(status_code=404, detail="Output file not found. It may have expired.")
@@ -1850,16 +2221,21 @@ async def batch_upload(
         members = members[:BATCH_MAX_FILES]
         logger.warning(f"Batch ZIP truncated to {BATCH_MAX_FILES} files.")
 
-    # Extract to memory
+    # Extract to disk (streaming) — avoids loading all files into RAM at once
     file_entries = []
     for member_name in members:
         try:
-            file_bytes = zf.read(member_name)
             filename = Path(member_name).name
-            file_entries.append((filename, file_bytes))
+            safe_name = f"{uuid.uuid4()}_{filename}"
+            dest_path = str(UPLOAD_DIR / safe_name)
+            with zf.open(member_name) as src, open(dest_path, "wb") as dst:
+                while chunk := src.read(65536):
+                    dst.write(chunk)
+            file_entries.append((filename, dest_path))
         except Exception as e:
-            logger.warning(f"Could not read {member_name} from ZIP: {e}")
+            logger.warning(f"Could not extract {member_name} from ZIP: {e}")
     zf.close()
+    del contents  # Release the in-memory ZIP bytes
 
     if not file_entries:
         raise HTTPException(status_code=422, detail="Could not read any files from ZIP.")
@@ -2016,6 +2392,542 @@ async def test_oci_connection(body: OCITestRequest, current_user: dict = Depends
         })
     except Exception as e:
         return JSONResponse({"success": False, "error": str(e)})
+
+
+# ─── Config Workbook Review ───────────────────────────────────────────────────
+
+@app.post("/api/review-config")
+async def review_config_workbook(
+    file: UploadFile = File(...),
+    module: str = Form(default=""),
+    oracle_release: str = Form(default="26A"),
+    release_notes: str = Form(default=""),
+    generate_tests: str = Form(default="true"),
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Parse and review an Oracle Fusion config workbook.
+    Returns completeness score, validation issues, impact analysis, and optionally
+    generated test cases — all synchronously (no job queue needed).
+    """
+    ext = Path(file.filename).suffix.lower()
+    if ext not in (".xlsx", ".xls"):
+        raise HTTPException(422, "Config Review requires an Excel file (.xlsx or .xls).")
+
+    contents = await file.read()
+    size_mb = len(contents) / (1024 * 1024)
+    if size_mb > MAX_FILE_SIZE_MB:
+        raise HTTPException(413, f"File too large ({size_mb:.1f} MB). Maximum: {MAX_FILE_SIZE_MB} MB.")
+    if len(contents) == 0:
+        raise HTTPException(422, "File is empty.")
+
+    # Write to temp path so openpyxl can open it
+    import tempfile, json as _json_lib
+    with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as tmp:
+        tmp.write(contents)
+        tmp_path = tmp.name
+
+    try:
+        from agent.config_workbook_reviewer import ConfigWorkbookReviewer
+        reviewer = ConfigWorkbookReviewer()
+
+        workbook_data = await asyncio.to_thread(reviewer.parse_workbook, tmp_path)
+        if not workbook_data.get("success"):
+            raise HTTPException(422, workbook_data.get("error", "Failed to parse workbook."))
+
+        # Apply overrides
+        if module.strip():
+            workbook_data["module_detected"] = module.strip()
+        workbook_data["oracle_release"] = oracle_release.strip() or "26A"
+
+        # Validation
+        validation = await asyncio.to_thread(reviewer.validate_completeness, workbook_data)
+
+        # Impact analysis — always run; release notes add extra prioritisation
+        impact = await asyncio.to_thread(
+            reviewer.analyze_release_impact, workbook_data, release_notes.strip()
+        )
+        impact["oracle_release"] = workbook_data["oracle_release"]
+
+        # Test case generation
+        test_cases = []
+        if generate_tests.lower() in ("true", "1", "yes"):
+            test_cases = await asyncio.to_thread(reviewer.generate_config_test_cases, workbook_data)
+
+        # Build markdown report
+        report = await asyncio.to_thread(
+            reviewer.build_config_report, workbook_data, validation, impact
+        )
+
+        # Build Excel + Word output files
+        import traceback as _tb
+        excel_path, word_path = None, None
+        excel_error, word_error = None, None
+        try:
+            excel_path = await asyncio.to_thread(
+                build_config_excel, workbook_data, validation, test_cases, impact, str(OUTPUT_DIR)
+            )
+        except Exception as ex:
+            excel_error = f"{type(ex).__name__}: {ex}"
+            logger.error("[ConfigReview] Excel build failed: %s\n%s", ex, _tb.format_exc())
+        try:
+            word_path = await asyncio.to_thread(
+                build_config_word, workbook_data, validation, test_cases, impact, str(OUTPUT_DIR)
+            )
+        except Exception as ex:
+            word_error = f"{type(ex).__name__}: {ex}"
+            logger.error("[ConfigReview] Word build failed: %s\n%s", ex, _tb.format_exc())
+
+        logger.info(
+            "[ConfigReview] user=%s file=%s module=%s score=%d tcs=%d excel=%s word=%s",
+            current_user.get("id"), file.filename,
+            workbook_data.get("module_detected"), validation.get("completeness_score", 0),
+            len(test_cases), Path(excel_path).name if excel_path else None,
+            Path(word_path).name if word_path else None,
+        )
+
+        return JSONResponse({
+            "success": True,
+            "filename": file.filename,
+            "module": workbook_data.get("module_detected", "General"),
+            "oracle_release": workbook_data.get("oracle_release", "26A"),
+            "is_config_workbook": workbook_data.get("is_config_workbook", False),
+            "config_items_count": workbook_data.get("config_items_count", 0),
+            "sheet_names": workbook_data.get("sheet_names", []),
+            "validation": validation,
+            "impact": impact,
+            "test_cases": test_cases,
+            "test_cases_count": len(test_cases),
+            "report": report,
+            "excel_file": Path(excel_path).name if excel_path else None,
+            "word_file": Path(word_path).name if word_path else None,
+            "excel_error": excel_error,
+            "word_error": word_error,
+        })
+
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error("[ConfigReview] Error: %s", e, exc_info=True)
+        raise HTTPException(500, f"Config review failed: {e}")
+    finally:
+        _cleanup_file(tmp_path)
+
+
+@app.get("/api/config-download")
+async def config_download(filename: str, current_user: dict = Depends(get_current_user)):
+    """Download a generated config review output file (Excel or Word)."""
+    # Sanitise: only allow basenames that live in OUTPUT_DIR
+    safe_name = Path(filename).name
+    file_path = OUTPUT_DIR / safe_name
+    if not file_path.exists():
+        raise HTTPException(404, "File not found or has expired.")
+
+    suffix = file_path.suffix.lower()
+    if suffix == ".xlsx":
+        media_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    elif suffix in (".docx", ".doc"):
+        media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    else:
+        raise HTTPException(400, "Unsupported file type.")
+
+    return FileResponse(
+        path=str(file_path),
+        media_type=media_type,
+        filename=safe_name,
+        headers={"Content-Disposition": f'attachment; filename="{safe_name}"'},
+    )
+
+
+# ─── Scenario Builder ─────────────────────────────────────────────────────────
+
+def _build_scenario_context(params: dict) -> str:
+    parts = ["=== TEST SCENARIO DEFINITION ==="]
+    if params.get("objective", "").strip():
+        parts.append(f"Test Case Objective: {params['objective']}")
+    hierarchy = []
+    for level, label in [("l0", "L0"), ("l1", "L1"), ("l2", "L2"), ("l3", "L3")]:
+        val = params.get(level, "").strip()
+        if val:
+            hierarchy.append(f"  {label}: {val}")
+    if hierarchy:
+        parts.append("Process Hierarchy:\n" + "\n".join(hierarchy))
+    if params.get("user_role", "").strip():
+        parts.append(f"User Role: {params['user_role']}")
+    if params.get("module", "").strip():
+        parts.append(f"Module: {params['module']}")
+    if params.get("oracle_release", "").strip():
+        parts.append(f"Oracle Release: {params['oracle_release']}")
+    if params.get("expected_result", "").strip():
+        parts.append(f"Expected Result: {params['expected_result']}")
+    if params.get("test_steps", "").strip():
+        parts.append(f"Test Steps (user-provided hints):\n{params['test_steps']}")
+    return "\n\n".join(parts)
+
+
+async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
+    job = JOB_STORE[job_id]
+    start_time = time.time()
+    try:
+        _update_job(job, JobStatus.ANALYZING, 15, "Connecting to AI provider...")
+        provider, api_key, model = _resolve_ai_config(params)
+        job.params = _safe_params(params)
+        client = await asyncio.to_thread(create_ai_client, provider, api_key)
+        module = params.get("module", "").strip() or "Oracle Fusion"
+        oracle_release = params.get("oracle_release", "").strip() or "26A"
+        scenario_context = _build_scenario_context(params)
+        requirements = {
+            "module": module, "release": oracle_release,
+            "functional_requirements": [{"id": "FR-001", "process_id": "",
+                "description": params.get("objective", ""),
+                "acceptance_criteria": params.get("expected_result", "")}],
+            "business_processes": [], "_raw_text": scenario_context,
+            "_doc_sections": [], "source": "scenario_builder",
+        }
+        _update_job(job, JobStatus.ANALYZING, 35, f"Analyzing scenario with {model}...")
+        kb_examples = []
+        similar_tcs = []
+        try:
+            kb_examples = await asyncio.to_thread(kb.retrieve_test_examples, module, oracle_release, "FDD")
+            sc_query = f"{params.get('objective','')} {params.get('expected_result','')} {params.get('l1','')} {params.get('l2','')}"
+            if sc_query.strip():
+                similar_tcs = await asyncio.to_thread(
+                    kb.retrieve_relevant_test_cases, sc_query, module, 8
+                )
+                if similar_tcs:
+                    logger.info(f"[Job {job_id[:8]}] Found {len(similar_tcs)} similar TCs for scenario")
+        except Exception as _kb_err:
+            logger.warning(f"KB retrieval skipped: {_kb_err}")
+        from core.project_config import build_client_config
+        project_cfg = build_client_config(client_name="", module=module, context_block=scenario_context)
+        _update_job(job, JobStatus.GENERATING, 55, "Generating test cases from scenario...")
+        test_data = await asyncio.to_thread(
+            generate_test_cases, client, provider, model, requirements, params,
+            kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
+        )
+        tc_count = len(test_data.get("test_cases", []))
+        sc_count = len(test_data.get("test_scenarios", []))
+        if tc_count == 0:
+            elapsed = time.time() - start_time
+            job.status = JobStatus.FAILED; job.progress = 0; job.error = "no_cases"
+            job.message = "0 test cases generated. Please refine the objective or expected result."
+            job.completed_at = time.time()
+            job.stats = {"elapsed_seconds": round(elapsed, 1), "module": module, "source": "scenario_builder"}
+            await _db.upsert_job(job, user_id); return
+        _update_job(job, JobStatus.BUILDING, 80, f"Generated {tc_count} test cases. Building output files...")
+        elapsed = time.time() - start_time
+        excel_path, json_path, word_path = await asyncio.gather(
+            asyncio.to_thread(build_excel, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
+            asyncio.to_thread(build_json, requirements, test_data, params, str(OUTPUT_DIR), elapsed),
+            asyncio.to_thread(build_word, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
+        )
+        job.status = JobStatus.COMPLETE; job.progress = 100
+        job.message = f"Complete! {sc_count} scenarios, {tc_count} test cases generated."
+        job.completed_at = time.time()
+        job.output_excel_path = excel_path; job.output_json_path = json_path; job.output_word_path = word_path
+        job.stats = {**test_data.get("generation_stats", {}), "elapsed_seconds": round(elapsed, 1),
+                     "detected_module": module, "source": "scenario_builder"}
+        kb_entry_id = None
+        try:
+            kb_entry_id = await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
+        except Exception as _kb_err:
+            logger.warning(f"KB save skipped: {_kb_err}")
+        if kb_entry_id:
+            try:
+                indexed = await asyncio.to_thread(
+                    _db.index_test_cases_sync, kb_entry_id,
+                    requirements.get("module", ""), requirements.get("release", ""),
+                    requirements.get("process_name", ""), test_data.get("test_cases", []),
+                    params.get("filename", ""),
+                )
+                logger.info(f"[Job {job_id[:8]}] Agent auto-trained {indexed} quality TCs")
+            except Exception as _idx_err:
+                logger.warning(f"Auto-index skipped: {_idx_err}")
+        await _db.upsert_job(job, user_id)
+        await _send_notifications(job, params)
+        logger.info(f"[Job {job_id[:8]}] ✅ Scenario gen complete — {tc_count} test cases")
+    except Exception as e:
+        job.status = JobStatus.FAILED
+        job.error = _sanitize_error(str(e))
+        job.progress = 0
+        job.message = f"Failed: {_sanitize_error(str(e))}"
+        await _db.upsert_job(job, user_id)
+        logger.exception(f"[Job {job_id[:8]}] ❌ Scenario gen failed: {e}")
+
+
+async def run_scenario_job_with_fallback(job_id: str, params: dict, user_id: int = 0):
+    """Try user's provider first; cascade through enterprise providers on failure."""
+    await run_scenario_job(job_id, params, user_id)
+    job = JOB_STORE.get(job_id)
+    if not job or job.status == JobStatus.COMPLETE:
+        return
+    providers = get_enterprise_providers()
+    if not providers:
+        return
+    for provider, api_key, model in providers:
+        job = JOB_STORE[job_id]
+        job.status = JobStatus.QUEUED; job.error = None; job.progress = 0
+        job.message = f"Retrying with {provider}..."
+        logger.info(f"[Job {job_id[:8]}] Scenario fallback → {provider}")
+        fallback_params = {**params, "provider": provider, "api_key": api_key, "model": model}
+        await run_scenario_job(job_id, fallback_params, user_id)
+        job = JOB_STORE.get(job_id)
+        if not job or job.status == JobStatus.COMPLETE:
+            return
+        logger.warning(f"[Job {job_id[:8]}] {provider} failed ({job.error}), trying next...")
+    logger.error(f"[Job {job_id[:8]}] All scenario providers exhausted")
+
+
+async def run_enterprise_scenario_job(job_id: str, params: dict, user_id: int = 0):
+    """Enterprise cascade: exhausts all configured providers."""
+    providers = get_enterprise_providers()
+    if not providers:
+        job = JOB_STORE[job_id]; job.status = JobStatus.FAILED
+        job.error = "No enterprise AI provider keys configured."
+        job.message = "Enterprise configuration error: no AI provider keys found."
+        await _db.upsert_job(job, user_id); return
+    for attempt, (provider, api_key, model) in enumerate(providers):
+        job = JOB_STORE[job_id]
+        if attempt > 0:
+            job.status = JobStatus.QUEUED; job.error = None; job.progress = 0
+            job.message = f"Retrying with {provider}..."
+            logger.info(f"[Enterprise {job_id[:8]}] Trying {attempt+1}/{len(providers)}: {provider}")
+        attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model}
+        await run_scenario_job(job_id, attempt_params, user_id)
+        job = JOB_STORE.get(job_id)
+        if not job: return
+        if job.status == JobStatus.COMPLETE:
+            logger.info(f"[Enterprise {job_id[:8]}] Scenario success with: {provider}"); return
+        logger.warning(f"[Enterprise {job_id[:8]}] {provider} failed ({job.error}), trying next...")
+    logger.error(f"[Enterprise {job_id[:8]}] All providers exhausted")
+
+
+# ─── Release-knowledge test generation (no file required) ────────────────────
+
+async def run_generation_from_release_job(job_id: str, params: dict, impact_context: str = "", user_id: int = 0):
+    job = JOB_STORE[job_id]; start_time = time.time()
+    try:
+        _update_job(job, JobStatus.ANALYZING, 15, "Connecting to AI provider...")
+        provider, api_key, model = _resolve_ai_config(params)
+        job.params = _safe_params(params)
+        client = await asyncio.to_thread(create_ai_client, provider, api_key)
+        oracle_release = params.get("oracle_release", "26A")
+        module = params.get("module", "All")
+        requirements = {"module": module, "release": oracle_release,
+            "functional_requirements": [], "business_processes": [],
+            "_raw_text": impact_context, "_doc_sections": [], "source": "release_knowledge"}
+        _update_job(job, JobStatus.ANALYZING, 35, f"Analyzing {oracle_release} {module} with {model}...")
+        kb_examples = []
+        similar_tcs = []
+        try:
+            kb_examples = await asyncio.to_thread(kb.retrieve_test_examples, module, oracle_release, "RELEASE")
+            rel_query = f"{module} {oracle_release} {params.get('impact_context','')}"
+            if rel_query.strip():
+                similar_tcs = await asyncio.to_thread(
+                    kb.retrieve_relevant_test_cases, rel_query, module, 8
+                )
+        except Exception as _kb_err:
+            logger.warning(f"KB retrieval skipped: {_kb_err}")
+        _update_job(job, JobStatus.GENERATING, 55, "Generating test cases from release knowledge...")
+        test_data = await asyncio.to_thread(generate_test_cases, client, provider, model, requirements, params, kb_examples=kb_examples, similar_tcs=similar_tcs)
+        tc_count = len(test_data.get("test_cases", []))
+        sc_count = len(test_data.get("test_scenarios", []))
+        if tc_count == 0:
+            elapsed = time.time() - start_time
+            job.status = JobStatus.FAILED; job.progress = 0; job.error = "no_cases"
+            job.message = "0 test cases generated. Try a more specific module or add release notes."
+            job.completed_at = time.time()
+            job.stats = {"elapsed_seconds": round(elapsed, 1), "oracle_release": oracle_release, "module": module}
+            await _db.upsert_job(job, user_id); return
+        _update_job(job, JobStatus.BUILDING, 80, f"Generated {tc_count} test cases. Building output files...")
+        elapsed = time.time() - start_time
+        excel_path, json_path, word_path = await asyncio.gather(
+            asyncio.to_thread(build_excel, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
+            asyncio.to_thread(build_json, requirements, test_data, params, str(OUTPUT_DIR), elapsed),
+            asyncio.to_thread(build_word, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
+        )
+        job.status = JobStatus.COMPLETE; job.progress = 100
+        job.message = f"Complete! {sc_count} scenarios, {tc_count} test cases generated."
+        job.completed_at = time.time()
+        job.output_excel_path = excel_path; job.output_json_path = json_path; job.output_word_path = word_path
+        job.stats = {**test_data.get("generation_stats", {}), "elapsed_seconds": round(elapsed, 1),
+                     "oracle_release": oracle_release, "detected_module": module, "source": "release_knowledge"}
+        kb_entry_id = None
+        try:
+            kb_entry_id = await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
+        except Exception as _kb_err:
+            logger.warning(f"KB save skipped: {_kb_err}")
+        if kb_entry_id:
+            try:
+                indexed = await asyncio.to_thread(
+                    _db.index_test_cases_sync, kb_entry_id,
+                    requirements.get("module", ""), requirements.get("release", ""),
+                    requirements.get("process_name", ""), test_data.get("test_cases", []),
+                    params.get("filename", ""),
+                )
+                logger.info(f"[Job {job_id[:8]}] Agent auto-trained {indexed} quality TCs")
+            except Exception as _idx_err:
+                logger.warning(f"Auto-index skipped: {_idx_err}")
+        await _db.upsert_job(job, user_id)
+        await _send_notifications(job, params)
+        logger.info(f"[Job {job_id[:8]}] ✅ Release-knowledge gen complete — {tc_count} test cases")
+    except Exception as e:
+        job.status = JobStatus.FAILED
+        job.error = _sanitize_error(str(e)); job.progress = 0
+        job.message = f"Failed: {_sanitize_error(str(e))}"
+        await _db.upsert_job(job, user_id)
+        logger.exception(f"[Job {job_id[:8]}] ❌ Failed: {e}")
+
+
+async def run_enterprise_generation_from_release_job(job_id: str, params: dict, impact_context: str = "", user_id: int = 0):
+    providers = get_enterprise_providers()
+    if not providers:
+        job = JOB_STORE[job_id]; job.status = JobStatus.FAILED
+        job.error = "No enterprise AI provider keys configured."
+        job.message = "Enterprise configuration error: no AI provider keys found."
+        await _db.upsert_job(job, user_id); return
+    for attempt, (provider, api_key, model) in enumerate(providers):
+        job = JOB_STORE[job_id]
+        if attempt > 0:
+            job.status = JobStatus.QUEUED; job.error = None; job.progress = 0
+            job.message = f"Retrying with {provider}..."
+            logger.info(f"[Enterprise {job_id[:8]}] Trying {attempt+1}/{len(providers)}: {provider}")
+        attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model, "enterprise_provider": provider}
+        await run_generation_from_release_job(job_id, attempt_params, impact_context, user_id)
+        job = JOB_STORE.get(job_id)
+        if not job: return
+        if job.status == JobStatus.COMPLETE:
+            logger.info(f"[Enterprise {job_id[:8]}] Release-knowledge gen success with: {provider}"); return
+        if job.error == "no_cases": return
+        logger.warning(f"[Enterprise {job_id[:8]}] {provider} failed, trying next...")
+    logger.error(f"[Enterprise {job_id[:8]}] All providers exhausted")
+
+
+# ─── Scenario endpoints ────────────────────────────────────────────────────────
+
+@app.post("/scenario/generate")
+async def scenario_generate(
+    background_tasks: BackgroundTasks,
+    api_key: str = Form(default=""),
+    provider: str = Form(default="anthropic"),
+    model: str = Form(default=""),
+    module: str = Form(default=""),
+    oracle_release: str = Form(default=""),
+    l0: str = Form(default=""), l1: str = Form(default=""),
+    l2: str = Form(default=""), l3: str = Form(default=""),
+    user_role: str = Form(default=""),
+    objective: str = Form(...),
+    expected_result: str = Form(...),
+    test_steps: str = Form(default=""),
+    notify_webhook: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
+):
+    if provider not in ALLOWED_PROVIDERS:
+        raise HTTPException(400, f"Unknown provider: {provider}")
+    api_key = await _resolve_api_key(api_key, provider, current_user["id"])
+    if not api_key:
+        raise HTTPException(400, "API key is required. Please enter a key or save one in settings.")
+    if not objective.strip():
+        raise HTTPException(400, "Test case objective is required.")
+    if not expected_result.strip():
+        raise HTTPException(400, "Expected result is required.")
+    job_id = str(uuid.uuid4())
+    params = {"api_key": api_key.strip(), "provider": provider, "model": model.strip(),
+              "module": module.strip(), "oracle_release": oracle_release.strip(),
+              "l0": l0.strip(), "l1": l1.strip(), "l2": l2.strip(), "l3": l3.strip(),
+              "user_role": user_role.strip(), "objective": objective.strip(),
+              "expected_result": expected_result.strip(), "test_steps": test_steps.strip(),
+              "doc_type": "SCENARIO_BUILDER", "notify_webhook": notify_webhook.strip(),
+              "user_id": current_user["id"]}
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
+    JOB_STORE[job_id] = job
+    await _db.upsert_job(job, current_user["id"])
+    background_tasks.add_task(run_scenario_job_with_fallback, job_id, params, current_user["id"])
+    logger.info(f"[Job {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
+    return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
+
+
+@app.post("/enterprise/scenario/generate")
+async def enterprise_scenario_generate(
+    background_tasks: BackgroundTasks,
+    module: str = Form(default=""), oracle_release: str = Form(default=""),
+    l0: str = Form(default=""), l1: str = Form(default=""),
+    l2: str = Form(default=""), l3: str = Form(default=""),
+    user_role: str = Form(default=""),
+    objective: str = Form(...), expected_result: str = Form(...),
+    test_steps: str = Form(default=""),
+    notify_webhook: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
+):
+    if not is_enterprise_available():
+        raise HTTPException(503, "No enterprise AI providers are configured on this server.")
+    if not objective.strip():
+        raise HTTPException(400, "Test case objective is required.")
+    if not expected_result.strip():
+        raise HTTPException(400, "Expected result is required.")
+    job_id = str(uuid.uuid4())
+    params = {"module": module.strip(), "oracle_release": oracle_release.strip(),
+              "l0": l0.strip(), "l1": l1.strip(), "l2": l2.strip(), "l3": l3.strip(),
+              "user_role": user_role.strip(), "objective": objective.strip(),
+              "expected_result": expected_result.strip(), "test_steps": test_steps.strip(),
+              "doc_type": "SCENARIO_BUILDER", "notify_webhook": notify_webhook.strip(),
+              "user_id": current_user["id"], "enterprise": True}
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
+    JOB_STORE[job_id] = job
+    await _db.upsert_job(job, current_user["id"])
+    background_tasks.add_task(run_enterprise_scenario_job, job_id, params, current_user["id"])
+    logger.info(f"[Enterprise {job_id[:8]}] SCENARIO started — module={module}, objective={objective[:60]}")
+    return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
+
+
+# ─── Next Gen: release-knowledge test generation endpoints ────────────────────
+
+@app.post("/nextgen/generate-from-release")
+async def nextgen_generate_from_release(
+    background_tasks: BackgroundTasks,
+    api_key: str = Form(default=""), provider: str = Form(default="anthropic"),
+    model: str = Form(default=""), oracle_release: str = Form(default="26A"),
+    module: str = Form(default="All"), impact_context: str = Form(default=""),
+    notify_webhook: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
+):
+    if provider not in ALLOWED_PROVIDERS:
+        raise HTTPException(400, f"Unknown provider: {provider}")
+    api_key = await _resolve_api_key(api_key, provider, current_user["id"])
+    if not api_key:
+        raise HTTPException(400, "API key is required. Please enter a key or save one in settings.")
+    job_id = str(uuid.uuid4())
+    params = {"api_key": api_key.strip(), "provider": provider, "model": model.strip(),
+              "oracle_release": oracle_release, "module": module,
+              "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": notify_webhook.strip(),
+              "user_id": current_user["id"]}
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
+    JOB_STORE[job_id] = job
+    await _db.upsert_job(job, current_user["id"])
+    background_tasks.add_task(run_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
+    logger.info(f"[Job {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
+    return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
+
+
+@app.post("/enterprise/nextgen/generate-from-release")
+async def enterprise_nextgen_generate_from_release(
+    background_tasks: BackgroundTasks,
+    oracle_release: str = Form(default="26A"), module: str = Form(default="All"),
+    impact_context: str = Form(default=""), notify_webhook: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
+):
+    if not is_enterprise_available():
+        raise HTTPException(503, "No enterprise AI providers are configured on this server.")
+    job_id = str(uuid.uuid4())
+    params = {"oracle_release": oracle_release, "module": module,
+              "doc_type": "RELEASE_KNOWLEDGE", "notify_webhook": notify_webhook.strip(),
+              "user_id": current_user["id"], "enterprise": True}
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
+    JOB_STORE[job_id] = job
+    await _db.upsert_job(job, current_user["id"])
+    background_tasks.add_task(run_enterprise_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
+    logger.info(f"[Enterprise {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
+    return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
 
 
 # ─── Static Frontend ──────────────────────────────────────────────────────────

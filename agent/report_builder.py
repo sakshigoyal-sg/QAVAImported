@@ -73,6 +73,19 @@ def build_insights_report(
             )
         lines.append("")
 
+    lines += ["", "**Quality Trend:**"]
+    if len(recent_scores) >= 4:
+        half = len(recent_scores) // 2
+        older = sum(s.get("overall", 0) for s in recent_scores[half:]) / half
+        newer = sum(s.get("overall", 0) for s in recent_scores[:half]) / half
+        delta = round(newer - older, 1)
+        arrow = "📈" if delta > 2 else "📉" if delta < -2 else "➡️"
+        lines.append(f"{arrow} Trend: {'+' if delta >= 0 else ''}{delta} points "
+                     f"({'improving' if delta > 2 else 'declining' if delta < -2 else 'stable'})")
+    else:
+        lines.append("_Not enough data yet — need 4+ scored jobs for trend analysis._")
+    lines.append("")
+
     # Oracle Knowledge Summary
     lines += [
         "## 3. Oracle Knowledge Base (Agent Memory)",
@@ -104,10 +117,19 @@ def build_insights_report(
             lines.append(f"- `{imp.get('timestamp', '')}` — {imp.get('action', '')} _(trigger: {imp.get('trigger', '')})_")
         lines.append("")
 
+    # HCM H2R coverage section
+    lines += [
+        "## 5. HCM — Hire-to-Retire E2E Coverage",
+        "",
+        "Active E2E Scenarios: H2R-02 through H2R-06",
+        "Remaining to complete: H2R-01, H2R-07 through H2R-10",
+        "",
+    ]
+
     # Recommendations
     if include_recommendations:
         lines += [
-            "## 5. Recommendations",
+            "## 6. Recommendations",
             "",
         ]
         recs = _build_recommendations(avg_quality, knowledge_summary, kb_stats)

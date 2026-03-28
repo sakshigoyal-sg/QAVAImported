@@ -26,6 +26,7 @@ _DEFAULT_STATE: dict = {
         # job_id -> {overall, granularity, test_data_completeness, coverage_balance, oracle_ui_specificity, timestamp}
     },
     "improvement_history": [],  # list of {timestamp, trigger, action, result}
+    "config_workbooks": [],     # list of {filename, module, parsed_at, summary}
     "agent_stats": {
         "runs_total": 0,
         "jobs_analysed": 0,
@@ -327,6 +328,20 @@ class AgentMemory:
     def get_facts_for_module(self, module: str) -> list[dict]:
         return [f for f in self._state["oracle_knowledge"].get("facts", []) if f.get("module") == module]
 
+    def search_knowledge(self, query: str, module: str = "", n: int = 10) -> list[dict]:
+        """Keyword search over stored facts. Returns top-n most relevant."""
+        query_words = set(query.lower().split())
+        facts = self._state["oracle_knowledge"].get("facts", [])
+        if module:
+            facts = [f for f in facts if f.get("module") == module]
+        scored = []
+        for fact in facts:
+            score = len(query_words & set(fact.get("fact", "").lower().split()))
+            if score > 0:
+                scored.append((score, fact))
+        scored.sort(key=lambda x: x[0], reverse=True)
+        return [f for _, f in scored[:n]]
+
     def get_best_practices(self, area: str = "") -> list[dict]:
         bps = self._state["oracle_knowledge"].get("best_practices", [])
         if area:
@@ -340,8 +355,12 @@ class AgentMemory:
 
     # ── Quality Scores ─────────────────────────────────────────────────────────
 
-    def record_quality_score(self, job_id: str, scores: dict):
-        self._state["quality_scores"][job_id] = {**scores, "timestamp": _now()}
+    def record_quality_score(self, job_id: str, scores: dict, module: str = ""):
+        self._state["quality_scores"][job_id] = {
+            **scores,
+            "module": module or scores.get("module", "general"),
+            "timestamp": _now(),
+        }
         self._save()
 
     def get_recent_quality_scores(self, n: int = 10) -> list[dict]:
@@ -359,6 +378,37 @@ class AgentMemory:
             d: round(sum(s.get(d, 0) for s in scores) / len(scores), 1)
             for d in dims
         }
+
+    def get_quality_trend(self, last_n: int = 20) -> dict:
+        """Return quality trend: improving, declining, or stable."""
+        recent = self.get_recent_quality_scores(last_n)
+        if len(recent) < 4:
+            return {"trend": "insufficient_data", "delta": 0}
+        half = len(recent) // 2
+        older_avg = sum(s.get("overall", 0) for s in recent[half:]) / half
+        newer_avg = sum(s.get("overall", 0) for s in recent[:half]) / half
+        delta = round(newer_avg - older_avg, 1)
+        trend = "improving" if delta > 2 else "declining" if delta < -2 else "stable"
+        return {
+            "trend": trend,
+            "delta": delta,
+            "older_avg": round(older_avg, 1),
+            "newer_avg": round(newer_avg, 1),
+        }
+
+    def get_low_quality_modules(self, threshold: float = 65.0) -> list[str]:
+        """Return modules whose average quality score is below threshold."""
+        from collections import defaultdict
+        scores = list(self._state["quality_scores"].values())
+        if not scores:
+            return []
+        module_scores = defaultdict(list)
+        for s in scores:
+            m = s.get("module", "general")
+            if s.get("overall", 0) > 0:
+                module_scores[m].append(s["overall"])
+        return [m for m, vals in module_scores.items()
+                if (sum(vals) / len(vals)) < threshold]
 
     # ── Improvement History ────────────────────────────────────────────────────
 
@@ -385,6 +435,34 @@ class AgentMemory:
 
     def get_stats(self) -> dict:
         return dict(self._state["agent_stats"])
+
+    # ── Config Workbooks ───────────────────────────────────────────────────────
+
+    def store_config_workbook(self, filename: str, module: str, summary: dict):
+        """Persist a parsed config workbook summary to memory."""
+        workbooks = self._state.setdefault("config_workbooks", [])
+        # Replace if same filename already stored
+        workbooks[:] = [w for w in workbooks if w.get("filename") != filename]
+        workbooks.append({
+            "filename": filename,
+            "module": module,
+            "parsed_at": _now(),
+            "summary": summary,
+        })
+        self._save()
+
+    def get_config_workbooks(self) -> list[dict]:
+        """Return all stored config workbook summaries."""
+        return list(self._state.get("config_workbooks", []))
+
+    def get_latest_config(self, module: str = "") -> dict | None:
+        """Return the most recently ingested config workbook, optionally filtered by module."""
+        workbooks = self._state.get("config_workbooks", [])
+        if module:
+            workbooks = [w for w in workbooks if w.get("module", "").lower() == module.lower()]
+        if not workbooks:
+            return None
+        return max(workbooks, key=lambda w: w.get("parsed_at", ""))
 
 
 def _now() -> str:

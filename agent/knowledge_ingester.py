@@ -88,6 +88,168 @@ class KnowledgeIngester:
             "module": result["module"],
         }
 
+    async def ingest_file(self, path: str, module: str = "") -> dict:
+        """Ingest PDF, Excel, Word, or video file into Oracle knowledge base.
+        Excel files that look like Oracle config workbooks (≥3 matching sheet names)
+        are routed through ConfigWorkbookReviewer for structured analysis."""
+        from pathlib import Path as _Path
+        p = _Path(path)
+        if not p.exists():
+            return {"success": False, "error": f"File not found: {path}"}
+        ext = p.suffix.lower()
+
+        # ── Config workbook fast-path for Excel files ──────────────────────────
+        if ext in (".xlsx", ".xls"):
+            try:
+                import openpyxl
+                wb = openpyxl.load_workbook(str(p), read_only=True, data_only=True)
+                sheet_names = list(wb.sheetnames)
+                wb.close()
+                from .config_workbook_reviewer import is_config_workbook, ConfigWorkbookReviewer
+                if is_config_workbook(sheet_names):
+                    logger.info("[Ingester] %s detected as config workbook — routing to ConfigWorkbookReviewer", p.name)
+                    reviewer = ConfigWorkbookReviewer(self.memory)
+                    workbook_data = reviewer.parse_workbook(str(p))
+                    if not workbook_data.get("success"):
+                        return {"success": False, "error": workbook_data.get("error", "Parse failed")}
+                    detected_module = module or workbook_data.get("module_detected", "General")
+                    workbook_data["module_detected"] = detected_module
+                    validation = reviewer.validate_completeness(workbook_data)
+                    # Store in memory if memory is available
+                    if self.memory:
+                        self.memory.store_config_workbook(
+                            filename=p.name,
+                            module=detected_module,
+                            summary={
+                                "config_items_count": workbook_data.get("config_items_count", 0),
+                                "completeness_score": validation.get("completeness_score", 0),
+                                "tbd_count": validation.get("tbd_count", 0),
+                                "high_risk_tbd_count": validation.get("high_risk_tbd_count", 0),
+                                "sheet_names": workbook_data.get("sheet_names", []),
+                            },
+                        )
+                    logger.info(
+                        "[Ingester] Config workbook %s → %d items, score=%d, module=%s",
+                        p.name, workbook_data.get("config_items_count", 0),
+                        validation.get("completeness_score", 0), detected_module,
+                    )
+                    return {
+                        "success": True,
+                        "file": p.name,
+                        "file_type": ext,
+                        "ingestion_type": "config_workbook",
+                        "module": detected_module,
+                        "config_items_count": workbook_data.get("config_items_count", 0),
+                        "completeness_score": validation.get("completeness_score", 0),
+                        "tbd_count": validation.get("tbd_count", 0),
+                        "high_risk_tbd_count": validation.get("high_risk_tbd_count", 0),
+                        "missing_mandatory_fields": validation.get("missing_mandatory_fields", []),
+                        "validation_status": validation.get("status", "UNKNOWN"),
+                        "workbook_data": workbook_data,
+                        "validation": validation,
+                    }
+            except Exception as _e:
+                logger.warning("[Ingester] Config workbook check failed for %s: %s — falling back to standard extraction", p.name, _e)
+
+        # ── Standard extraction path ───────────────────────────────────────────
+        text = ""
+        try:
+            if ext == ".pdf":
+                text = self._extract_pdf(str(p))
+            elif ext in (".xlsx", ".xls"):
+                text = self._extract_excel(str(p))
+            elif ext in (".docx", ".doc"):
+                text = self._extract_word(str(p))
+            elif ext in (".mp4", ".mov", ".avi", ".mkv", ".webm"):
+                text = await self._transcribe_video(str(p))
+            else:
+                return {
+                    "success": False,
+                    "error": f"Unsupported: {ext}. Use .pdf .xlsx .xls .docx .doc .mp4 .mov .avi .mkv"
+                }
+        except ImportError as e:
+            return {"success": False, "error": f"Missing package: {e}"}
+        except Exception as e:
+            return {"success": False, "error": f"Extraction failed: {e}"}
+        if not text.strip():
+            return {"success": False, "error": "No text extracted from file"}
+        detected_module = module or self._detect_module(text)
+        result = self._parse_content(text, source=str(p), module=detected_module)
+        await self._store(result, source=str(p), title=p.stem)
+        logger.info("[Ingester] %s → %d facts, %d practices (module=%s)",
+                    p.name, result["facts_count"], result["practices_count"], detected_module)
+        return {
+            "success": True,
+            "file": p.name,
+            "file_type": ext,
+            "ingestion_type": "knowledge",
+            "facts_added": result["facts_count"],
+            "practices_added": result["practices_count"],
+            "module": result["module"],
+            "chars_extracted": len(text),
+        }
+
+    def _extract_pdf(self, path: str) -> str:
+        try:
+            import pypdf
+            reader_cls = pypdf.PdfReader
+        except ImportError:
+            import PyPDF2 as pypdf2
+            reader_cls = pypdf2.PdfReader
+        parts = []
+        with open(path, "rb") as f:
+            reader = reader_cls(f)
+            for page in reader.pages:
+                t = page.extract_text() or ""
+                if t.strip():
+                    parts.append(t)
+        return " ".join(parts)[:60000]
+
+    def _extract_excel(self, path: str) -> str:
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
+        rows = []
+        for sheet in wb.worksheets:
+            rows.append(f"\n=== Sheet: {sheet.title} ===")
+            header_row = None
+            for row_idx, row in enumerate(sheet.iter_rows(values_only=True)):
+                cells = [str(c).strip() for c in row
+                         if c is not None and str(c).strip() not in ("None", "")]
+                if not cells:
+                    continue
+                if row_idx == 0:
+                    header_row = cells
+                    rows.append("Headers: " + " | ".join(cells))
+                else:
+                    if header_row and len(cells) == len(header_row):
+                        rows.append(" | ".join(f"{h}: {v}" for h, v in zip(header_row, cells)))
+                    else:
+                        rows.append(" | ".join(cells))
+        wb.close()
+        return "\n".join(rows)[:60000]
+
+    def _extract_word(self, path: str) -> str:
+        import docx
+        doc = docx.Document(path)
+        parts = []
+        for para in doc.paragraphs:
+            if para.text.strip():
+                parts.append(para.text.strip())
+        for table in doc.tables:
+            for row in table.rows:
+                cells = [c.text.strip() for c in row.cells if c.text.strip()]
+                if cells:
+                    parts.append(" | ".join(cells))
+        return "\n".join(parts)[:60000]
+
+    async def _transcribe_video(self, path: str) -> str:
+        import whisper, asyncio
+        loop = asyncio.get_event_loop()
+        def _run():
+            m = whisper.load_model("base")
+            return m.transcribe(path, fp16=False).get("text", "")
+        return await loop.run_in_executor(None, _run)
+
     async def ingest_best_practice(self, practice: str, area: str):
         """Add a single best practice directly."""
         self.memory.add_best_practice(practice, area)
@@ -154,28 +316,37 @@ class KnowledgeIngester:
         facts = []
         practices = []
 
+        _ORACLE_RELEVANCE = [
+            "oracle", "fusion", "oic", "navigate", "click", "select",
+            "enter", "submit", "purchase order", "invoice", "payment",
+            "supplier", "requisition", "employee", "payroll", "inventory",
+            "integration", "adapter", "mapping", "journal", "ledger",
+            "approval", "workflow", "test case", "test step", "test data",
+            "error", "issue", "fail", "resolve", "configure", "setup",
+            "validation", "procurement", "receivables", "payables",
+            "hcm", "scm", "navigator", "springboard", "worklist",
+            "business unit", "period", "save and close", "manage",
+            "create order", "release", "confirm", "transfer",
+            "hire to retire", "h2r", "e2e",
+        ]
+
         sentences = re.split(r"(?<=[.!?])\s+", text)
         for sent in sentences:
             sent = sent.strip()
-            if len(sent) < 20 or len(sent) > 500:
+            if len(sent) < 30 or len(sent) > 500:
                 continue
-
             sent_lower = sent.lower()
 
-            # Best practice detection
-            if any(kw in sent_lower for kw in ["best practice", "recommend", "should always", "ensure that", "must be"]):
-                if any(kw in sent_lower for kw in _SECTION_KEYWORDS):
-                    practices.append(sent)
-                    continue
+            if any(kw in sent_lower for kw in [
+                "best practice", "recommend", "should always",
+                "ensure that", "must be", "it is important",
+                "always include", "never use", "avoid",
+            ]):
+                practices.append(sent)
+                continue
 
-            # Fact detection: Oracle-specific content
-            if any(kw in sent_lower for kw in _SECTION_KEYWORDS):
-                if any(kw in sent_lower for kw in ["navigate", "click", "select", "enter", "submit"]):
-                    facts.append(sent)
-                elif any(kw in sent_lower for kw in ["error", "issue", "fail", "resolve", "troubleshoot"]):
-                    facts.append(sent)
-                elif any(kw in sent_lower for kw in ["integration", "oic", "adapter", "mapping"]):
-                    facts.append(sent)
+            if any(kw in sent_lower for kw in _ORACLE_RELEVANCE):
+                facts.append(sent)
 
         # Deduplicate
         facts = list(dict.fromkeys(facts))[:20]
