@@ -15,10 +15,16 @@ logger = logging.getLogger(__name__)
 # ── JWT config ────────────────────────────────────────────────────────────────
 _raw_secret = os.environ.get("PORTAL_JWT_SECRET", "").strip()
 if not _raw_secret:
+    if os.environ.get("ENV", "development").lower() == "production":
+        raise RuntimeError(
+            "PORTAL_JWT_SECRET environment variable is required in production. "
+            "Generate one with: python -c \"import secrets; print(secrets.token_hex(32))\""
+        )
     _raw_secret = secrets.token_hex(32)
     logger.warning(
-        "PORTAL_JWT_SECRET not set — using ephemeral key. "
-        "All tokens will be invalidated on server restart."
+        "PORTAL_JWT_SECRET not set — using ephemeral key (development only). "
+        "All tokens will be invalidated on server restart. "
+        "Set PORTAL_JWT_SECRET env var before deploying to production."
     )
 
 SECRET_KEY    = _raw_secret

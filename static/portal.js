@@ -34,11 +34,11 @@ let _savedKeys = {};       // masked display values {provider: '****XXXX'}
 let _savedProviders = new Set(); // providers that have a saved key in DB
 
 // ════════════════════════════════════════════════════════
-// ── PORTAL MODE (advantage / enterprise) ─────────────────
+// ── PORTAL MODE (lite / enterprise) ─────────────────
 // ════════════════════════════════════════════════════════
 
 function getPortalMode() {
-  return localStorage.getItem('portal_mode') || 'advantage';
+  return localStorage.getItem('portal_mode') || 'lite';
 }
 
 function setPortalMode(mode) {
@@ -50,13 +50,13 @@ function _applyPortalMode(mode) {
   document.body.setAttribute('data-portal-mode', mode);
 
   // Update sidebar mode buttons
-  const btnAdv = document.getElementById('mode-btn-advantage');
+  const btnAdv = document.getElementById('mode-btn-lite');
   const btnEnt = document.getElementById('mode-btn-enterprise');
-  if (btnAdv) btnAdv.classList.toggle('active', mode === 'advantage');
+  if (btnAdv) btnAdv.classList.toggle('active', mode === 'lite');
   if (btnEnt) btnEnt.classList.toggle('active', mode === 'enterprise');
 
   // Show/hide enterprise notices
-  ['tg', 'ia', 'vc', 'ng', 'fdd'].forEach(prefix => {
+  ['tg', 'ia', 'vc', 'ng', 'fdd', 'cr'].forEach(prefix => {
     const notice = document.getElementById(`${prefix}-enterprise-notice`);
     if (notice) notice.classList.toggle('hidden', mode !== 'enterprise');
   });
@@ -335,14 +335,14 @@ const PROVIDER_HINTS = {
 
 // Data privacy notes shown under provider selector
 const PROVIDER_PRIVACY = {
-  anthropic:  { level: 'safe',    msg: '&#128274; Anthropic API: your data is never used to train models (confirmed by Anthropic policy).' },
-  openai:     { level: 'safe',    msg: '&#128274; OpenAI API: data submitted via API is not used for training by default.' },
-  groq:       { level: 'safe',    msg: '&#128274; Groq API: data is not used for model training per their terms of service.' },
-  openrouter: { level: 'caution', msg: '&#9888;&#65039; OpenRouter routes to third-party models. Data privacy depends on the model provider. Prefer paid/private models for sensitive documents.' },
-  gemini:     { level: 'caution', msg: '&#9888;&#65039; Google AI Studio free tier may use prompts to improve Google products. Use a paid Google Cloud / Vertex AI key for sensitive documents.' },
-  cerebras:   { level: 'safe',    msg: '&#128274; Cerebras API: data is not used for model training. Ultra-fast inference via custom silicon.' },
-  togetherai: { level: 'safe',    msg: '&#128274; Together AI API: data is not used for model training. Runs open-source models including Llama vision models.' },
-  oci:        { level: 'safe',    msg: '&#128274; Oracle Cloud Infrastructure: enterprise data isolation, never used for training.' },
+  anthropic:  { level: 'safe',    msg: '🔒 Anthropic API: your data is never used to train models (confirmed by Anthropic policy).' },
+  openai:     { level: 'safe',    msg: '🔒 OpenAI API: data submitted via API is not used for training by default.' },
+  groq:       { level: 'safe',    msg: '🔒 Groq API: data is not used for model training per their terms of service.' },
+  openrouter: { level: 'caution', msg: '⚠️ OpenRouter routes to third-party models. Data privacy depends on the model provider. Prefer paid/private models for sensitive documents.' },
+  gemini:     { level: 'caution', msg: '⚠️ Google AI Studio free tier may use prompts to improve Google products. Use a paid Google Cloud / Vertex AI key for sensitive documents.' },
+  cerebras:   { level: 'safe',    msg: '🔒 Cerebras API: data is not used for model training. Ultra-fast inference via custom silicon.' },
+  togetherai: { level: 'safe',    msg: '🔒 Together AI API: data is not used for model training. Runs open-source models including Llama vision models.' },
+  oci:        { level: 'safe',    msg: '🔒 Oracle Cloud Infrastructure: enterprise data isolation, never used for training.' },
 };
 const PROVIDER_MODELS = {
   anthropic:  'claude-opus-4-5',
@@ -407,10 +407,10 @@ function _applyProviderUI(prefix, provider) {
     const p = PROVIDER_PRIVACY[provider];
     if (p) {
       privacyEl.className = `provider-privacy-note privacy-${p.level}`;
-      privacyEl.innerHTML = p.msg;
+      privacyEl.textContent = p.msg;
     } else {
       privacyEl.className = 'provider-privacy-note';
-      privacyEl.innerHTML = '';
+      privacyEl.textContent = '';
     }
   }
 }
@@ -2995,7 +2995,7 @@ function ngUpdateButton() {
   const isEnterprise = getPortalMode() === 'enterprise';
   const hasKey = isEnterprise || _hasSavedKey('ng');
   const isRunning = !!ngImpactPollInterval || !!ngTestPollInterval;
-  // File is now optional — only API key is required (in advantage mode)
+  // File is now optional — only API key is required (in lite mode)
   btn.disabled = !hasKey || isRunning;
   const note = document.getElementById('ng-run-note');
   if (note) {
@@ -4164,3 +4164,329 @@ function fddResetToIdle() {
 
   fddUpdateButton();
 }
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// EST — TEST ESTIMATION ENGINE
+// ═══════════════════════════════════════════════════════════════════════════════
+
+let _estTaxonomy   = null;
+let _estLastResult = null;
+
+async function estInit() {
+  if (_estTaxonomy) return;
+  try {
+    const res  = await _apiFetch('/api/estimation/taxonomy');
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Failed to load taxonomy');
+    _estTaxonomy = data;
+    estBuildModuleSelector();
+  } catch (err) {
+    const el = document.getElementById('est-module-selector');
+    if (el) el.innerHTML = `<div style="color:#DC2626;font-size:12px;">Could not load taxonomy: ${err.message}</div>`;
+  }
+}
+
+function estBuildModuleSelector() {
+  if (!_estTaxonomy) return;
+  const container = document.getElementById('est-module-selector');
+  if (!container) return;
+  container.innerHTML = '';
+  const standard   = Object.entries(_estTaxonomy).filter(([, v]) =>  v.standard);
+  const specialist = Object.entries(_estTaxonomy).filter(([, v]) => !v.standard);
+  standard.forEach(([name, data]) => container.appendChild(_estBuildL0Card(name, data, true)));
+  const specLabel = document.createElement('div');
+  specLabel.style.cssText = 'font-size:11px;font-weight:600;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.05em;padding:10px 0 4px;';
+  specLabel.textContent = 'SPECIALIST — expand to include';
+  container.appendChild(specLabel);
+  specialist.forEach(([name, data]) => container.appendChild(_estBuildL0Card(name, data, false)));
+}
+
+function _estBuildL0Card(l0Name, l0Data, expanded) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.cssText = 'margin-bottom:6px;padding:10px 12px;';
+  const hdr = document.createElement('div');
+  hdr.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.id   = `est-l0-${l0Data.code}`;
+  cb.style.cssText = 'width:14px;height:14px;cursor:pointer;accent-color:#EA1B3D;flex-shrink:0;';
+  cb.addEventListener('change', () => _estL0Changed(l0Name, l0Data.code));
+  const lbl = document.createElement('label');
+  lbl.htmlFor = cb.id;
+  lbl.style.cssText = 'font-weight:600;font-size:13px;color:#1F2937;cursor:pointer;flex:1;';
+  lbl.textContent = l0Name;
+  const badge = document.createElement('span');
+  badge.style.cssText = 'font-size:10px;font-weight:600;color:#6B7280;background:#F3F4F6;padding:1px 5px;border-radius:3px;';
+  badge.textContent = l0Data.code;
+  const l3info = document.createElement('span');
+  l3info.style.cssText = 'font-size:10px;color:#9CA3AF;';
+  l3info.textContent = `${l0Data.l3_count} L3s`;
+  const arrow = document.createElement('span');
+  arrow.className = 'est-arrow';
+  arrow.style.cssText = 'font-size:10px;color:#9CA3AF;';
+  arrow.textContent = expanded ? '▲' : '▼';
+  hdr.append(cb, lbl, badge, l3info, arrow);
+  hdr.addEventListener('click', (e) => {
+    if (e.target === cb) return;
+    const body = card.querySelector('[data-l1-body]');
+    if (!body) return;
+    const visible = body.style.display !== 'none';
+    body.style.display = visible ? 'none' : 'block';
+    arrow.textContent  = visible ? '▼' : '▲';
+  });
+  const body = document.createElement('div');
+  body.setAttribute('data-l1-body', '1');
+  body.style.cssText = `display:${expanded ? 'block' : 'none'};margin-top:8px;padding-top:8px;border-top:1px solid #F3F4F6;`;
+  (l0Data.l1s || []).forEach(l1 => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:3px 0;';
+    const l1cb   = document.createElement('input');
+    const safeId = `est-l1-${l0Data.code}-${l1.name.replace(/[^a-zA-Z0-9]/g, '_')}`;
+    l1cb.type = 'checkbox';
+    l1cb.id   = safeId;
+    l1cb.dataset.l0 = l0Name;
+    l1cb.dataset.l1 = l1.name;
+    l1cb.style.cssText = 'width:13px;height:13px;cursor:pointer;accent-color:#EA1B3D;flex-shrink:0;';
+    l1cb.addEventListener('change', estUpdateEstimateButton);
+    const l1lbl = document.createElement('label');
+    l1lbl.htmlFor = safeId;
+    l1lbl.style.cssText = 'font-size:12px;color:#374151;cursor:pointer;flex:1;';
+    l1lbl.textContent = l1.name;
+    const l3badge = document.createElement('span');
+    l3badge.style.cssText = 'font-size:10px;color:#9CA3AF;white-space:nowrap;';
+    l3badge.textContent = `${l1.l3_count} L3s`;
+    row.append(l1cb, l1lbl, l3badge);
+    body.appendChild(row);
+  });
+  card.append(hdr, body);
+  return card;
+}
+
+function _estL0Changed(l0Name, l0Code) {
+  const l0cb    = document.getElementById(`est-l0-${l0Code}`);
+  const checked = l0cb ? l0cb.checked : false;
+  document.querySelectorAll('#est-module-selector [data-l1]').forEach(cb => {
+    if (cb.dataset.l0 === l0Name) cb.checked = checked;
+  });
+  if (checked) {
+    const card = l0cb?.closest('.card');
+    if (card) {
+      const body  = card.querySelector('[data-l1-body]');
+      const arrow = card.querySelector('.est-arrow');
+      if (body)  body.style.display = 'block';
+      if (arrow) arrow.textContent  = '▲';
+    }
+  }
+  estUpdateEstimateButton();
+}
+
+function _estGetScope() {
+  const scope = {};
+  document.querySelectorAll('#est-module-selector [data-l1]:checked').forEach(cb => {
+    const l0 = cb.dataset.l0;
+    const l1 = cb.dataset.l1;
+    if (!scope[l0]) scope[l0] = [];
+    scope[l0].push(l1);
+  });
+  return scope;
+}
+
+function estUpdateEstimateButton() {
+  const hasScope = Object.keys(_estGetScope()).length > 0;
+  const btn  = document.getElementById('est-calculate-btn');
+  const hint = document.getElementById('est-calc-hint');
+  if (btn)  btn.disabled       = !hasScope;
+  if (hint) hint.style.display = hasScope ? 'none' : 'inline';
+}
+
+function estShowUatFields() {
+  const phase   = document.getElementById('est-phase')?.value || 'full';
+  const showUat = phase === 'uat' || phase === 'full';
+  const fields  = document.getElementById('est-uat-fields');
+  if (fields) fields.style.display = showUat ? 'block' : 'none';
+}
+
+function estToggleManualCount() {
+  const on  = document.getElementById('est-manual-count-toggle')?.checked;
+  const fld = document.getElementById('est-manual-count-field');
+  if (fld) fld.style.display = on ? 'block' : 'none';
+  // grey out coverage when manual — it no longer affects SIT count
+  const cov = document.getElementById('est-coverage');
+  if (cov) cov.disabled = !!on;
+  estUpdateEstimateButton();
+}
+
+async function estCalculate() {
+  const scope = _estGetScope();
+  if (!Object.keys(scope).length) { alert('Please select at least one L1 process.'); return; }
+  const phaseVal    = document.getElementById('est-phase')?.value || 'full';
+  const phases      = phaseVal === 'full' ? ['sit', 'e2e', 'uat'] : [phaseVal];
+  const manualOn    = document.getElementById('est-manual-count-toggle')?.checked;
+  const manualCount = manualOn ? (parseInt(document.getElementById('est-manual-count')?.value) || 0) : 0;
+  const payload  = {
+    selected_scope:      scope,
+    phases,
+    coverage:            document.getElementById('est-coverage')?.value               || 'full',
+    oic_flows:           parseInt(document.getElementById('est-oic')?.value)          || 0,
+    fbdi_objects:        parseInt(document.getElementById('est-fbdi')?.value)         || 0,
+    ai_assisted:         document.getElementById('est-ai-toggle')?.checked            ?? true,
+    team_experience:     document.getElementById('est-experience')?.value             || 'experienced',
+    uat_personas:        parseInt(document.getElementById('est-uat-personas')?.value) || 5,
+    sme_availability:    document.getElementById('est-sme')?.value                    || 'good',
+    uat_cycles:          parseInt(document.getElementById('est-uat-cycles')?.value)   || 1,
+    manual_script_count: manualCount,
+  };
+  _estShowState('progress');
+  try {
+    const res  = await _apiFetch('/api/estimation/calculate', { method: 'POST', body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Calculation failed');
+    _estShowResults(data);
+  } catch (err) {
+    _estShowState('error');
+    const el = document.getElementById('est-error-msg');
+    if (el) el.textContent = err.message;
+  }
+}
+
+function _estShowResults(data) {
+  _estLastResult = data;
+  const c = data.combined;
+  _estSetText('est-metric-scripts', c.total_scripts.toLocaleString());
+  _estSetText('est-metric-days',    c.total_days.toFixed(1) + ' days');
+  _estSetText('est-metric-weeks',   c.calendar_weeks + ' wks');
+  _estSetText('est-metric-team',    c.team_size + ' people');
+  const savingEl = document.getElementById('est-ai-saving');
+  if (savingEl) {
+    savingEl.style.display = c.ai_saving_vs_manual_percent > 0 ? 'block' : 'none';
+    if (c.ai_saving_vs_manual_percent > 0)
+      savingEl.textContent = `\u26a1 ${c.ai_saving_vs_manual_percent}% faster than manual scripting with AI assistance`;
+  }
+  // Show manual override notice if active
+  const modeEl = document.getElementById('est-mode-badge');
+  if (modeEl) {
+    if (c.script_count_mode === 'manual') {
+      modeEl.style.display = 'inline-block';
+      modeEl.textContent   = `\u270F Manual override: ${c.manual_script_count.toLocaleString()} SIT scripts`;
+    } else {
+      modeEl.style.display = 'none';
+    }
+  }
+  _estBuildPhaseTabs(data);
+  _estBuildTeamTable(c.team_composition);
+  _estShowState('results');
+}
+
+function _estBuildPhaseTabs(data) {
+  const tabBar = document.getElementById('est-phase-tabs');
+  const panels = document.getElementById('est-phase-panels');
+  if (!tabBar || !panels) return;
+  tabBar.innerHTML = ''; panels.innerHTML = '';
+  data.combined.phases.forEach((phase, i) => {
+    const phaseData = data[phase];
+    if (!phaseData) return;
+    const btn = document.createElement('button');
+    btn.className   = 'fdd-tab' + (i === 0 ? ' active' : '');
+    btn.textContent = phase.toUpperCase();
+    btn.onclick = () => {
+      tabBar.querySelectorAll('.fdd-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      panels.querySelectorAll('[data-phase-panel]').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`est-panel-${phase}`)?.classList.remove('hidden');
+    };
+    tabBar.appendChild(btn);
+    const panel = document.createElement('div');
+    panel.id = `est-panel-${phase}`;
+    panel.setAttribute('data-phase-panel', phase);
+    if (i > 0) panel.classList.add('hidden');
+    panel.innerHTML = _estPhaseHTML(phase, phaseData);
+    panels.appendChild(panel);
+  });
+}
+
+function _estPhaseHTML(phase, d) {
+  const td  = 'padding:6px 10px;border:1px solid #E5E7EB;font-size:12px;';
+  const th  = td + 'background:#F9FAFB;font-weight:600;';
+  const tot = td + 'background:#FFF0F2;font-weight:600;';
+  const alt = td + 'background:#F9FAFB;';
+  if (phase === 'sit') {
+    const chainHTML = (d.chains||[]).map(c => `<div style="font-size:12px;padding:2px 0;">\u2022 <strong>${c.name}</strong> &mdash; ${c.minutes===0?'<span style="color:#10B981">Reuse (0 min)</span>':c.minutes+' min setup'}</div>`).join('');
+    return `<table style="width:100%;border-collapse:collapse;">
+      <tr><th style="${th}text-align:left;">Activity</th><th style="${th}text-align:right;width:120px;">Person-Days</th></tr>
+      <tr><td style="${td}">Script Generation (AI)</td><td style="${td}text-align:right;">${d.write_days}</td></tr>
+      <tr><td style="${alt}">Analyst Review (all scripts, avg 8 min)</td><td style="${alt}text-align:right;">${d.review_all_days}</td></tr>
+      <tr><td style="${td}">Lead Review (complex 30%, 6 min)</td><td style="${td}text-align:right;">${d.review_lead_days}</td></tr>
+      <tr><td style="${alt}">Test Execution</td><td style="${alt}text-align:right;">${d.exec_days}</td></tr>
+      <tr><td style="${td}">Data Setup (chain model)</td><td style="${td}text-align:right;">${d.data_days}</td></tr>
+      <tr><td style="${alt}">Defect Buffer (15%)</td><td style="${alt}text-align:right;">${d.buffer_days}</td></tr>
+      <tr><td style="${tot}">TOTAL SIT &mdash; ${d.scripts} scripts</td><td style="${tot}text-align:right;">${d.total_days}</td></tr>
+    </table>${chainHTML?`<div style="margin-top:10px;"><div style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;margin-bottom:4px;">Data Chains</div>${chainHTML}</div>`:''}`;
+  }
+  if (phase === 'e2e') {
+    return `<table style="width:100%;border-collapse:collapse;">
+      <tr><th style="${th}text-align:left;">Activity</th><th style="${th}text-align:left;width:130px;">Owner</th><th style="${th}text-align:right;width:120px;">Person-Days</th></tr>
+      <tr><td style="${td}">Flow Composition (link existing SIT scripts)</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.compose_days}</td></tr>
+      <tr><td style="${alt}">Gap Script Writing (${d.gap_scripts} new bridging scripts)</td><td style="${alt}">Your team</td><td style="${alt}text-align:right;">${d.gap_write_days}</td></tr>
+      <tr><td style="${td}">Scenario Execution (all ${d.scenarios} flows)</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.exec_days}</td></tr>
+      <tr><td style="${alt}">Data Setup (reuse from SIT)</td><td style="${alt}">Your team</td><td style="${alt}text-align:right;">${d.data_days}</td></tr>
+      <tr><td style="${td}">Defect Buffer (25% cross-module)</td><td style="${td}">Shared</td><td style="${td}text-align:right;">${d.buffer_days}</td></tr>
+      <tr><td style="${tot}" colspan="2">TOTAL E2E &mdash; ${d.scenarios} scenarios (${d.gap_scripts} new scripts)</td><td style="${tot}text-align:right;">${d.total_days}</td></tr>
+    </table>`;
+  }
+  if (phase === 'uat') {
+    const facilit_d = Math.round(((d.your_effort_days||0) - (d.signoff_days||0) - (d.adapt_days||0) - (d.write_days||0) - (d.data_id_days||0)) * 10) / 10;
+    return `<table style="width:100%;border-collapse:collapse;">
+      <tr><th style="${th}text-align:left;">Activity</th><th style="${th}text-align:left;width:130px;">Owner</th><th style="${th}text-align:right;width:120px;">Person-Days</th></tr>
+      <tr><td style="${td}">Script Adaptation (reused scripts)</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.adapt_days}</td></tr>
+      <tr><td style="${alt}">Data Identification (all scripts)</td><td style="${alt}">Your team</td><td style="${alt}text-align:right;">${d.data_id_days}</td></tr>
+      <tr><td style="${td}">New Script Writing (${d.new_scripts} scripts)</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.write_days}</td></tr>
+      <tr><td style="${alt}">Test Facilitation</td><td style="${alt}">Your team</td><td style="${alt}text-align:right;">${facilit_d}</td></tr>
+      <tr><td style="${td}">Sign-off per pillar</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.signoff_days}</td></tr>
+      <tr><td style="${alt}">UAT Execution (\u00d7${d.uat_cycles} cycle)</td><td style="${alt}"><strong>Client (SMEs)</strong></td><td style="${alt}text-align:right;">${d.exec_days}</td></tr>
+      <tr><td style="${td}">Defect Buffer (20%)</td><td style="${td}">Shared</td><td style="${td}text-align:right;">${d.buffer_days}</td></tr>
+      <tr><td style="${tot}" colspan="2">TOTAL UAT &mdash; ${d.scripts} scripts (${d.sit_reused} SIT + ${d.e2e_reused} E2E reused + ${d.new_scripts} new)</td><td style="${tot}text-align:right;">${d.total_days}</td></tr>
+    </table>`;
+  }
+  return '';
+}
+
+function _estBuildTeamTable(team) {
+  const el = document.getElementById('est-team-table');
+  if (!el || !team?.length) return;
+  const td = 'padding:5px 8px;border:1px solid #E5E7EB;font-size:12px;';
+  const th = td + 'background:#F9FAFB;font-weight:600;';
+  el.innerHTML = `<div style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;margin-bottom:6px;">Recommended Team</div>
+    <table style="width:100%;border-collapse:collapse;">
+      <tr><th style="${th}">Role</th><th style="${th}text-align:center;width:50px;">#</th><th style="${th}text-align:center;width:110px;">Utilization</th></tr>
+      ${team.map((t,i)=>`<tr style="${i%2?'background:#F9FAFB;':''}"><td style="${td}">${t.role}</td><td style="${td}text-align:center;">${t.count}</td><td style="${td}text-align:center;">${t.utilization}</td></tr>`).join('')}
+    </table>`;
+}
+
+async function estExport() {
+  if (!_estLastResult) return;
+  const btn = document.getElementById('est-export-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Exporting\u2026'; }
+  try {
+    const res = await _apiFetch('/api/estimation/export', { method: 'POST', body: JSON.stringify(_estLastResult) });
+    if (!res.ok) { const e = await res.json(); throw new Error(e.detail || 'Export failed'); }
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = `Oracle_Test_Estimation_${new Date().toISOString().slice(0,10)}.xlsx`;
+    a.click(); URL.revokeObjectURL(url);
+  } catch (err) { alert('Export failed: ' + err.message); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = '\u{1F4E5} Download Excel'; } }
+}
+
+function _estShowState(state) {
+  ['idle','progress','results','error'].forEach(s => {
+    const el = document.getElementById(`est-state-${s}`);
+    if (el) el.classList.toggle('hidden', s !== state);
+  });
+}
+
+function estResetToIdle() { _estLastResult = null; _estShowState('idle'); }
+
+function _estSetText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }

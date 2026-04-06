@@ -14,6 +14,8 @@ import time
 import uuid
 import zipfile as _zipfile
 from contextlib import asynccontextmanager
+
+import aiofiles
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import Enum
@@ -23,14 +25,21 @@ from typing import Optional
 from dotenv import load_dotenv
 load_dotenv(Path(__file__).parent / ".env")
 
+# Configure structured logging as early as possible (before any other imports
+# that create module-level loggers).
+from core.logging_config import configure_logging
+configure_logging()
+
 from fastapi import BackgroundTasks, Depends, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field, field_validator
+from typing import Literal
 
 import core.database as _db
 from core.auth import get_current_user, hash_password, verify_password, create_access_token
+from core.settings import settings
 
 from core.document_parser import parse_document
 from core.output_builder import build_excel, build_json, build_word
@@ -49,30 +58,72 @@ from core.knowledge_base import KnowledgeBase
 kb = KnowledgeBase()
 from core.enterprise_provider import get_enterprise_providers, get_available_provider_names, is_enterprise_available
 
-# ─── Config ───────────────────────────────────────────────────────────────────
+# ─── Config (all constants sourced from core.settings) ────────────────────────
 
-BASE_DIR = Path(__file__).parent
-UPLOAD_DIR = BASE_DIR / "uploads"
-OUTPUT_DIR = BASE_DIR / "outputs"
-MAX_FILE_SIZE_MB = 50
-ALLOWED_EXTENSIONS = {".pdf", ".docx", ".doc", ".xlsx", ".xls"}
-ALLOWED_PROVIDERS = {"anthropic", "openai", "groq", "openrouter", "gemini", "oci", "cerebras", "togetherai"}
-VIDEO_ALLOWED_EXTENSIONS = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
-VIDEO_MAX_FILE_SIZE_MB = 500
-FDD_TEXT_EXT   = {".pdf", ".docx", ".doc", ".txt", ".md", ".xlsx", ".xls"}
-FDD_IMAGE_EXT  = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
-FDD_VIDEO_EXT  = {".mp4", ".mov", ".avi", ".webm", ".mkv"}
-FDD_AUDIO_EXT  = {".mp3", ".wav", ".m4a"}
-FDD_ALL_EXT    = FDD_TEXT_EXT | FDD_IMAGE_EXT | FDD_VIDEO_EXT | FDD_AUDIO_EXT
-FDD_MAX_FILE_SIZE_MB = 200
-JOB_EXPIRY_SECONDS = 172800  # 2 days
-MAX_JOB_STORE_SIZE = 500
+BASE_DIR   = settings.base_dir
+UPLOAD_DIR = settings.upload_dir
+OUTPUT_DIR = settings.output_dir
+
+MAX_FILE_SIZE_MB       = settings.max_file_size_mb
+ALLOWED_EXTENSIONS     = settings.allowed_extensions
+ALLOWED_PROVIDERS      = settings.allowed_providers
+VIDEO_ALLOWED_EXTENSIONS = settings.video_allowed_extensions
+VIDEO_MAX_FILE_SIZE_MB = settings.video_max_file_size_mb
+FDD_ALL_EXT            = settings.fdd_all_extensions
+FDD_MAX_FILE_SIZE_MB   = settings.fdd_max_file_size_mb
+JOB_EXPIRY_SECONDS     = settings.job_expiry_seconds
+MAX_JOB_STORE_SIZE     = settings.max_job_store_size
 
 UPLOAD_DIR.mkdir(exist_ok=True)
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger(__name__)
+
+# ─── Request / Response Validation Models ─────────────────────────────────────
+
+_AllowedProvider = Literal[
+    "anthropic", "openai", "groq", "openrouter",
+    "gemini", "oci", "cerebras", "togetherai",
+]
+_AllowedDocType = Literal["FDD", "TDD", "EXISTING_TC", "AUTO"]
+_AllowedFormat  = Literal["excel", "json", "word", "pdf"]
+
+
+class LoginRequest(BaseModel):
+    email: str    = Field(..., min_length=1, max_length=255)
+    password: str = Field(..., min_length=1, max_length=256)
+
+
+class RegisterRequest(BaseModel):
+    email:    str = Field(..., min_length=3,  max_length=255, pattern=r".+@.+\..+")
+    password: str = Field(..., min_length=8,  max_length=256)
+    username: str = Field(..., min_length=1,  max_length=100)
+
+
+class ImpactAnalysisBody(BaseModel):
+    """Used when release notes are submitted as JSON (non-file path)."""
+    provider:       _AllowedProvider = "anthropic"
+    api_key:        str               = Field(default="", max_length=512)
+    model:          str               = Field(default="", max_length=128)
+    oracle_release: str               = Field(default="26A", max_length=10)
+    pillar:         str               = Field(default="All",  max_length=50)
+    release_text:   str               = Field(default="",     max_length=500_000)
+
+    @field_validator("provider", mode="before")
+    @classmethod
+    def _lower_provider(cls, v: str) -> str:
+        return v.lower()
+
+
+class SaveApiKeyRequest(BaseModel):
+    provider: _AllowedProvider
+    api_key:  str = Field(..., min_length=1, max_length=512)
+
+    @field_validator("provider", mode="before")
+    @classmethod
+    def _lower_provider(cls, v: str) -> str:
+        return v.lower()
+
 
 # ─── Job Store ────────────────────────────────────────────────────────────────
 
@@ -617,8 +668,8 @@ async def run_batch_job(batch_id: str, file_entries: list, params: dict):
     zip_buffer.seek(0)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     zip_path = str(OUTPUT_DIR / f"batch_{batch_id[:8]}_{timestamp}.zip")
-    with open(zip_path, "wb") as fh:
-        fh.write(zip_buffer.getvalue())
+    async with aiofiles.open(zip_path, "wb") as fh:
+        await fh.write(zip_buffer.getvalue())
 
     succeeded = sum(1 for s in batch.sub_jobs if s.status == "complete")
     failed = len(batch.sub_jobs) - succeeded
@@ -628,11 +679,31 @@ async def run_batch_job(batch_id: str, file_entries: list, params: dict):
     logger.info(f"Batch {batch_id[:8]} complete: {succeeded} succeeded, {failed} failed.")
 
 
-# ─── Enterprise: cascade wrapper jobs ─────────────────────────────────────────
+# ─── Enterprise: cascade wrapper helper ───────────────────────────────────────
 
-async def run_enterprise_generation_job(job_id: str, file_bytes: bytes, original_filename: str, params: dict, user_id: int = 0):
-    """Enterprise test generation: tries providers in cascade order, falls back on API failure."""
-    providers = get_enterprise_providers()
+async def _write_temp_file(filename: str, data: bytes) -> str:
+    """Write *data* to a uniquely-named temp file under UPLOAD_DIR and return its path."""
+    safe_name = f"{uuid.uuid4()}_{Path(filename).name}"
+    file_path = str(UPLOAD_DIR / safe_name)
+    async with aiofiles.open(file_path, "wb") as fh:
+        await fh.write(data)
+    return file_path
+
+
+async def _run_enterprise_cascade(
+    job_id: str,
+    runner,
+    providers: list,
+    user_id: int,
+    label: str = "Enterprise",
+) -> None:
+    """
+    Generic cascade driver: try each (provider, api_key, model) in *providers*
+    calling *runner(job_id, provider, api_key, model, user_id)* until one succeeds.
+
+    *runner* is a coroutine factory — a callable that returns a coroutine.
+    The job is marked FAILED if all providers are exhausted.
+    """
     if not providers:
         job = JOB_STORE[job_id]
         job.status = JobStatus.FAILED
@@ -642,111 +713,71 @@ async def run_enterprise_generation_job(job_id: str, file_bytes: bytes, original
         return
 
     for attempt, (provider, api_key, model) in enumerate(providers):
-        job = JOB_STORE[job_id]
-        # Reset job state for each attempt (except first)
+        job = JOB_STORE.get(job_id)
+        if not job:
+            return
+
         if attempt > 0:
             job.status = JobStatus.QUEUED
             job.error = None
             job.progress = 0
             job.message = f"Retrying with {provider}..."
-            logger.info(f"[Enterprise {job_id[:8]}] Trying provider {attempt+1}/{len(providers)}: {provider}")
+            logger.info(f"[{label} {job_id[:8]}] Trying provider {attempt + 1}/{len(providers)}: {provider}")
 
-        # Write bytes to a fresh temp file for this attempt
-        attempt_job_id = str(uuid.uuid4())
-        safe_name = f"{attempt_job_id}_{Path(original_filename).name}"
-        file_path = str(UPLOAD_DIR / safe_name)
-        with open(file_path, "wb") as fh:
-            fh.write(file_bytes)
-
-        attempt_params = {
-            **params,
-            "provider": provider,
-            "api_key": api_key,
-            "model": model,
-            "enterprise_provider": provider,
-        }
-
-        await run_generation_job(job_id, file_path, attempt_params, user_id)
+        await runner(provider, api_key, model)
 
         job = JOB_STORE.get(job_id)
         if not job:
             return
         if job.status == JobStatus.COMPLETE:
-            logger.info(f"[Enterprise {job_id[:8]}] Success with provider: {provider}")
+            logger.info(f"[{label} {job_id[:8]}] Success with: {provider}")
             return
         if job.error == "no_cases":
-            logger.info(f"[Enterprise {job_id[:8]}] 0 cases from {provider} — not retrying")
+            logger.info(f"[{label} {job_id[:8]}] 0 cases from {provider} — not retrying")
             return
-        # API failure — try next provider
-        logger.warning(f"[Enterprise {job_id[:8]}] Provider {provider} failed (error={job.error!r}), trying next...")
+        logger.warning(f"[{label} {job_id[:8]}] Provider {provider} failed (error={job.error!r}), trying next...")
 
-    logger.error(f"[Enterprise {job_id[:8]}] All providers exhausted")
+    logger.error(f"[{label} {job_id[:8]}] All providers exhausted")
+
+
+# ─── Enterprise: cascade wrapper jobs ─────────────────────────────────────────
+
+async def run_enterprise_generation_job(job_id: str, file_bytes: bytes, original_filename: str, params: dict, user_id: int = 0):
+    """Enterprise test generation: tries providers in cascade order, falls back on API failure."""
+    providers = get_enterprise_providers()
+
+    async def _runner(provider: str, api_key: str, model: str):
+        file_path = await _write_temp_file(original_filename, file_bytes)
+        attempt_params = {**params, "provider": provider, "api_key": api_key,
+                          "model": model, "enterprise_provider": provider}
+        await run_generation_job(job_id, file_path, attempt_params, user_id)
+
+    await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="Enterprise")
 
 
 async def run_enterprise_impact_job(job_id: str, release_text: str, params: dict, user_id: int = 0):
     """Enterprise impact analysis: tries providers in cascade order."""
     providers = get_enterprise_providers()
-    if not providers:
-        job = JOB_STORE[job_id]
-        job.status = JobStatus.FAILED
-        job.error = "No enterprise AI provider keys configured."
-        job.message = "Enterprise configuration error."
-        await _db.upsert_job(job, user_id)
-        return
 
-    for attempt, (provider, api_key, model) in enumerate(providers):
-        job = JOB_STORE[job_id]
-        if attempt > 0:
-            job.status = JobStatus.QUEUED
-            job.error = None
-            job.progress = 0
-            job.message = f"Retrying with {provider}..."
-
-        attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model, "enterprise_provider": provider}
+    async def _runner(provider: str, api_key: str, model: str):
+        attempt_params = {**params, "provider": provider, "api_key": api_key,
+                          "model": model, "enterprise_provider": provider}
         await run_impact_job(job_id, release_text, attempt_params, user_id)
 
-        job = JOB_STORE.get(job_id)
-        if not job or job.status == JobStatus.COMPLETE:
-            logger.info(f"[Enterprise {job_id[:8]}] Impact success with: {provider}")
-            return
-        logger.warning(f"[Enterprise {job_id[:8]}] Impact provider {provider} failed, trying next...")
-
-    logger.error(f"[Enterprise {job_id[:8]}] All impact providers exhausted")
+    await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="Enterprise-Impact")
 
 
 async def run_enterprise_video_job(job_id: str, file_bytes: bytes, original_filename: str, params: dict, user_id: int = 0):
     """Enterprise video analysis: tries vision-capable providers in cascade order."""
     providers = get_enterprise_providers(video=True)
-    if not providers:
-        job = JOB_STORE[job_id]
-        job.status = JobStatus.FAILED
-        job.error = "No enterprise vision provider keys configured."
-        job.message = "Enterprise configuration error: no vision-capable AI keys found."
-        await _db.upsert_job(job, user_id)
-        return
 
-    for attempt, (provider, api_key, model) in enumerate(providers):
-        job = JOB_STORE[job_id]
-        if attempt > 0:
-            job.status = JobStatus.QUEUED
-            job.error = None
-            job.progress = 0
-            job.message = f"Retrying with {provider}..."
-
-        attempt_job_id = str(uuid.uuid4())
-        safe_name = f"{attempt_job_id}_{Path(original_filename).name}"
-        file_path = str(UPLOAD_DIR / safe_name)
-        with open(file_path, "wb") as fh:
-            fh.write(file_bytes)
-
-        attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model, "enterprise_provider": provider}
+    async def _runner(provider: str, api_key: str, model: str):
+        file_path = await _write_temp_file(original_filename, file_bytes)
+        attempt_params = {**params, "provider": provider, "api_key": api_key,
+                          "model": model, "enterprise_provider": provider}
         await run_video_job(job_id, file_path, attempt_params, user_id)
 
-        job = JOB_STORE.get(job_id)
-        if not job or job.status == JobStatus.COMPLETE:
-            logger.info(f"[Enterprise {job_id[:8]}] Video success with: {provider}")
-            return
-        logger.warning(f"[Enterprise {job_id[:8]}] Video provider {provider} failed, trying next...")
+    await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="Enterprise-Video")
 
     logger.error(f"[Enterprise {job_id[:8]}] All video providers exhausted")
 
@@ -829,43 +860,17 @@ async def run_enterprise_fdd_job(
 ):
     """Enterprise FDD: tries providers in cascade order. file_bytes_list: list of (filename, bytes)."""
     providers = get_enterprise_providers()
-    if not providers:
-        job = JOB_STORE[job_id]
-        job.status  = JobStatus.FAILED
-        job.error   = "No enterprise AI provider keys configured."
-        job.message = "Enterprise configuration error: no AI provider keys found."
-        await _db.upsert_job(job, user_id)
-        return
 
-    for attempt, (provider, api_key, model) in enumerate(providers):
-        job = JOB_STORE[job_id]
-        if attempt > 0:
-            job.status   = JobStatus.QUEUED
-            job.error    = None
-            job.progress = 0
-            job.message  = f"Retrying with {provider}..."
-
-        # Write bytes to fresh temp files for this attempt
-        attempt_entries = []
-        for filename, file_bytes in file_bytes_list:
-            aid = str(uuid.uuid4())
-            safe_name = f"{aid}_{Path(filename).name}"
-            fpath = str(UPLOAD_DIR / safe_name)
-            with open(fpath, "wb") as fh:
-                fh.write(file_bytes)
-            attempt_entries.append({"filename": filename, "path": fpath})
-
+    async def _runner(provider: str, api_key: str, model: str):
+        attempt_entries = [
+            {"filename": fn, "path": await _write_temp_file(fn, fb)}
+            for fn, fb in file_bytes_list
+        ]
         attempt_params = {**params, "provider": provider, "api_key": api_key,
                           "model": model, "enterprise_provider": provider}
         await run_fdd_job(job_id, attempt_entries, attempt_params, user_id)
 
-        job = JOB_STORE.get(job_id)
-        if not job or job.status == JobStatus.COMPLETE:
-            logger.info(f"[Enterprise FDD {job_id[:8]}] Success with: {provider}")
-            return
-        logger.warning(f"[Enterprise FDD {job_id[:8]}] Provider {provider} failed, trying next...")
-
-    logger.error(f"[Enterprise FDD {job_id[:8]}] All providers exhausted")
+    await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="Enterprise-FDD")
 
 
 # ─── Periodic Cleanup ─────────────────────────────────────────────────────────
@@ -873,7 +878,7 @@ async def run_enterprise_fdd_job(
 async def cleanup_old_jobs():
     """Remove jobs and output files older than JOB_EXPIRY_SECONDS."""
     while True:
-        await asyncio.sleep(1800)  # every 30 minutes
+        await asyncio.sleep(settings.cleanup_interval_seconds)
         now = time.time()
         expired = [
             jid for jid, job in list(JOB_STORE.items())
@@ -932,7 +937,7 @@ async def _daily_retrain_loop():
     """
     from core.knowledge_base import SUBDIR_TG, SUBDIR_TR, SUBDIR_VA
     while True:
-        await asyncio.sleep(86400)  # 24 hours
+        await asyncio.sleep(settings.retrain_interval_seconds)
         try:
             logger.info("Daily agent retraining started — scanning KB JSON files...")
             new_count = await asyncio.to_thread(
@@ -960,15 +965,17 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="Oracle Fusion AI Portal",
-    description="AI-powered test case generation and release impact analysis for Oracle Fusion Cloud",
-    version="1.3.0",
+    title=settings.app_title,
+    description=settings.app_description,
+    version=settings.app_version,
     lifespan=lifespan,
+    docs_url="/api/docs",
+    redoc_url="/api/redoc",
 )
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:8000", "http://127.0.0.1:8000"],
+    allow_origins=settings.allowed_origins,
     allow_credentials=True,
     allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type", "Accept"],
@@ -998,21 +1005,12 @@ async def health():
     }
 
 
-# ── Auth request models ───────────────────────────────────────────────────────
-
-class RegisterRequest(BaseModel):
-    email: str
-    username: str
-    password: str
-
-class LoginRequest(BaseModel):
-    email: str
-    password: str
-
 # ── Auth endpoints ─────────────────────────────────────────────────────────────
+# Request models (LoginRequest, RegisterRequest) are defined at module level above.
 
 @app.post("/auth/register")
 async def auth_register(req: RegisterRequest):
+    # min_length=8 on the model already validates this, but keep for a friendly message:
     if len(req.password) < 8:
         raise HTTPException(400, "Password must be at least 8 characters")
     existing = await _db.get_user_by_email(req.email)
@@ -1139,11 +1137,7 @@ async def upload_document(
         raise HTTPException(status_code=422, detail="File is empty.")
 
     job_id = str(uuid.uuid4())
-    safe_filename = f"{job_id}_{Path(file.filename).name}"
-    file_path = str(UPLOAD_DIR / safe_filename)
-
-    with open(file_path, "wb") as f:
-        f.write(contents)
+    file_path = await _write_temp_file(file.filename, contents)
 
     webhook = notify_webhook.strip() or None
     if webhook:
@@ -1218,17 +1212,12 @@ async def analyze_impact(
             if size_mb > MAX_FILE_SIZE_MB:
                 raise HTTPException(status_code=413, detail=f"File too large ({size_mb:.1f}MB).")
 
-            job_id_temp = str(uuid.uuid4())
-            safe_filename = f"{job_id_temp}_{Path(uploaded.filename).name}"
-            file_path = str(UPLOAD_DIR / safe_filename)
-            with open(file_path, "wb") as fh:
-                fh.write(contents)
+            file_path = await _write_temp_file(uploaded.filename, contents)
             try:
                 parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
                 parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
             finally:
-                if os.path.exists(file_path):
-                    os.remove(file_path)
+                _cleanup_file(file_path)
 
         if parsed_texts:
             text_content = "\n\n".join(parsed_texts)
@@ -1294,10 +1283,7 @@ async def upload_video(
         raise HTTPException(status_code=422, detail="File is empty.")
 
     job_id = str(uuid.uuid4())
-    safe_filename = f"{job_id}_{Path(file.filename).name}"
-    file_path = str(UPLOAD_DIR / safe_filename)
-    with open(file_path, "wb") as fh:
-        fh.write(contents)
+    file_path = await _write_temp_file(file.filename, contents)
 
     params = {
         "provider": provider.lower(),
@@ -1408,17 +1394,12 @@ async def enterprise_impact(
             size_mb = len(contents) / (1024 * 1024)
             if size_mb > MAX_FILE_SIZE_MB:
                 raise HTTPException(413, f"File too large ({size_mb:.1f}MB).")
-            job_id_temp = str(uuid.uuid4())
-            safe_filename = f"{job_id_temp}_{Path(uploaded.filename).name}"
-            file_path = str(UPLOAD_DIR / safe_filename)
-            with open(file_path, "wb") as fh:
-                fh.write(contents)
+            file_path = await _write_temp_file(uploaded.filename, contents)
             try:
                 parsed = await asyncio.to_thread(parse_document, file_path, "AUTO")
                 parsed_texts.append(f"=== File: {uploaded.filename} ===\n{parsed.raw_text}")
             finally:
-                if os.path.exists(file_path):
-                    os.remove(file_path)
+                _cleanup_file(file_path)
         if parsed_texts:
             text_content = "\n\n".join(parsed_texts)
 
@@ -1516,11 +1497,7 @@ async def fdd_generate(
         if len(contents) == 0:
             raise HTTPException(422, f"{uploaded.filename} is empty.")
 
-        fid = str(uuid.uuid4())
-        safe_name = f"{fid}_{Path(uploaded.filename).name}"
-        fpath = str(UPLOAD_DIR / safe_name)
-        with open(fpath, "wb") as fh:
-            fh.write(contents)
+        fpath = await _write_temp_file(uploaded.filename, contents)
         file_entries.append({"filename": uploaded.filename, "path": fpath})
 
     job_id = str(uuid.uuid4())
@@ -1593,11 +1570,18 @@ async def enterprise_fdd_generate(
 
 # ─── Status & Download (shared) ───────────────────────────────────────────────
 
+def _assert_job_owner(job: "Job", current_user: dict) -> None:
+    """Raise 403 if the job does not belong to the requesting user."""
+    if job.params.get("user_id") != current_user["id"]:
+        raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+
+
 @app.get("/status/{job_id}")
 async def get_status(job_id: str, current_user: dict = Depends(get_current_user)):
     job = JOB_STORE.get(job_id)
     if not job:
         raise HTTPException(status_code=404, detail=f"Job '{job_id}' not found.")
+    _assert_job_owner(job, current_user)
 
     elapsed = round(time.time() - job.created_at, 1)
 
@@ -1622,6 +1606,7 @@ async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)
     job = JOB_STORE.get(job_id)
     if not job:
         raise HTTPException(status_code=404, detail="Job not found.")
+    _assert_job_owner(job, current_user)
     if job.status in (JobStatus.COMPLETE, JobStatus.FAILED):
         return JSONResponse({"cancelled": False, "reason": "Job already finished."})
     job.status = JobStatus.FAILED
@@ -1636,6 +1621,7 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
     job = JOB_STORE.get(job_id)
     if not job:
         raise HTTPException(status_code=404, detail="Job not found.")
+    _assert_job_owner(job, current_user)
     if job.status != JobStatus.COMPLETE:
         raise HTTPException(status_code=400, detail=f"Job is not complete (status: {job.status}).")
 
@@ -2928,6 +2914,88 @@ async def enterprise_nextgen_generate_from_release(
     background_tasks.add_task(run_enterprise_generation_from_release_job, job_id, params, impact_context.strip(), current_user["id"])
     logger.info(f"[Enterprise {job_id[:8]}] RELEASE_TC started — release={oracle_release}, module={module}")
     return JSONResponse(status_code=202, content={"job_id": job_id, "status": "queued"})
+
+
+# ─── Test Estimation Engine ───────────────────────────────────────────────────
+
+from pydantic import BaseModel as _BaseModel
+
+class _EstimationRequest(_BaseModel):
+    selected_scope:      dict
+    phases:              list
+    coverage:            str  = "full"
+    oic_flows:           int  = 0
+    fbdi_objects:        int  = 0
+    ai_assisted:         bool = True
+    team_experience:     str  = "experienced"
+    uat_personas:        int  = 5
+    sme_availability:    str  = "good"
+    uat_cycles:          int  = 1
+    manual_script_count: int  = 0
+
+
+@app.get("/api/estimation/taxonomy")
+async def estimation_taxonomy(current_user: dict = Depends(get_current_user)):
+    """Return the Oracle Fusion process taxonomy for the estimation module selector."""
+    from core.estimation_engine import get_taxonomy_summary
+    return JSONResponse(content=await asyncio.to_thread(get_taxonomy_summary))
+
+
+@app.post("/api/estimation/calculate")
+async def estimation_calculate(
+    payload: _EstimationRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """Run the estimation engine and return results as JSON (no job queue — pure calculation)."""
+    if not payload.selected_scope:
+        raise HTTPException(422, "selected_scope must not be empty.")
+    valid_phases = {"sit", "e2e", "uat"}
+    bad = [p for p in payload.phases if p not in valid_phases]
+    if bad:
+        raise HTTPException(422, f"Unknown phases: {bad}. Must be sit, e2e, or uat.")
+    from core.estimation_engine import calculate_estimation
+    try:
+        result = await asyncio.to_thread(
+            calculate_estimation,
+            payload.selected_scope,
+            payload.phases,
+            payload.coverage,
+            payload.oic_flows,
+            payload.fbdi_objects,
+            payload.ai_assisted,
+            payload.team_experience,
+            payload.uat_personas,
+            payload.sme_availability,
+            payload.uat_cycles,
+            payload.manual_script_count,
+        )
+        return JSONResponse(content=result)
+    except Exception as exc:
+        logger.error("[Estimation] Calculation error: %s", exc)
+        raise HTTPException(500, f"Estimation failed: {exc}")
+
+
+@app.post("/api/estimation/export")
+async def estimation_export(
+    payload: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """Generate and return an Excel workbook from a previously calculated estimation result."""
+    if not isinstance(payload, dict) or "combined" not in payload:
+        raise HTTPException(422, "Invalid estimation result payload.")
+    from core.estimation_output_builder import build_estimation_excel
+    try:
+        out_path = await asyncio.to_thread(build_estimation_excel, payload, str(OUTPUT_DIR))
+        filename = Path(out_path).name
+        return FileResponse(
+            path=out_path,
+            media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            filename=filename,
+            headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+        )
+    except Exception as exc:
+        logger.error("[Estimation] Excel export error: %s", exc)
+        raise HTTPException(500, f"Export failed: {exc}")
 
 
 # ─── Static Frontend ──────────────────────────────────────────────────────────

@@ -1,5 +1,5 @@
 """
-Claude tool definitions and ToolExecutor for the Oracle Autonomous Agent.
+LLM tool definitions and ToolExecutor for the Oracle Autonomous Agent.
 Tools cover: portal monitoring, job quality analysis, KB management, knowledge ingestion.
 All tools are Oracle Fusion / OIC focused.
 """
@@ -193,13 +193,13 @@ TOOL_DEFINITIONS = [
 # ── Tool Executor ──────────────────────────────────────────────────────────────
 
 class ToolExecutor:
-    """Executes tool calls from Claude, routing to the appropriate agent method."""
+    """Executes tool calls from the LLM, routing to the appropriate agent method."""
 
     def __init__(self, agent: "OracleAgent"):
         self.agent = agent
 
     async def execute(self, tool_name: str, tool_input: dict) -> str:
-        """Dispatch to the correct handler. Returns a string result for Claude."""
+        """Dispatch to the correct handler. Returns a string result for the LLM."""
         logger.info("[ToolExecutor] Executing: %s(%s)", tool_name, _truncate(tool_input))
         try:
             handler = getattr(self, f"_tool_{tool_name}", None)

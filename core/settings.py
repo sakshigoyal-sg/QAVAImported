@@ -1,0 +1,98 @@
+"""
+Centralised application settings — single source of truth for all constants.
+
+Usage:
+    from core.settings import settings
+
+    print(settings.max_file_size_mb)
+    print(settings.job_expiry_seconds)
+
+All values can be overridden via environment variables (case-insensitive).
+Example: MAX_FILE_SIZE_MB=100 uvicorn app:app
+"""
+from __future__ import annotations
+
+import os
+from pathlib import Path
+from typing import Set
+
+# ---------------------------------------------------------------------------
+# Simple settings class (avoids adding pydantic-settings as a new dep while
+# still providing a single, typed, importable config object).
+# ---------------------------------------------------------------------------
+
+class _Settings:
+    # ── Paths ──────────────────────────────────────────────────────────────
+    base_dir: Path = Path(__file__).parent.parent
+    upload_dir: Path = base_dir / "uploads"
+    output_dir: Path = base_dir / "outputs"
+    data_dir: Path = base_dir / "data"
+    config_dir: Path = base_dir / "config"
+
+    # ── File limits ────────────────────────────────────────────────────────
+    max_file_size_mb: int = int(os.environ.get("MAX_FILE_SIZE_MB", 50))
+    video_max_file_size_mb: int = int(os.environ.get("VIDEO_MAX_FILE_SIZE_MB", 500))
+    fdd_max_file_size_mb: int = int(os.environ.get("FDD_MAX_FILE_SIZE_MB", 200))
+
+    # ── Allowed file extensions ────────────────────────────────────────────
+    allowed_extensions: Set[str] = {".pdf", ".docx", ".doc", ".xlsx", ".xls"}
+    video_allowed_extensions: Set[str] = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
+
+    _fdd_text_ext:  Set[str] = {".pdf", ".docx", ".doc", ".txt", ".md", ".xlsx", ".xls"}
+    _fdd_image_ext: Set[str] = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
+    _fdd_video_ext: Set[str] = {".mp4", ".mov", ".avi", ".webm", ".mkv"}
+    _fdd_audio_ext: Set[str] = {".mp3", ".wav", ".m4a"}
+
+    @property
+    def fdd_all_extensions(self) -> Set[str]:
+        return (self._fdd_text_ext | self._fdd_image_ext
+                | self._fdd_video_ext | self._fdd_audio_ext)
+
+    # ── Job store ──────────────────────────────────────────────────────────
+    job_expiry_seconds: int = int(os.environ.get("JOB_EXPIRY_SECONDS", 172800))   # 2 days
+    max_job_store_size: int = int(os.environ.get("MAX_JOB_STORE_SIZE", 500))
+    cleanup_interval_seconds: int = int(os.environ.get("CLEANUP_INTERVAL_SECONDS", 1800))  # 30 min
+
+    # ── Background retraining ──────────────────────────────────────────────
+    retrain_interval_seconds: int = int(os.environ.get("RETRAIN_INTERVAL_SECONDS", 86400))  # 24 h
+
+    # ── Allowed AI providers ───────────────────────────────────────────────
+    allowed_providers: Set[str] = {
+        "anthropic", "openai", "groq", "openrouter",
+        "gemini", "oci", "cerebras", "togetherai",
+    }
+
+    # ── CORS ───────────────────────────────────────────────────────────────
+    @property
+    def allowed_origins(self) -> list[str]:
+        raw = os.environ.get(
+            "ALLOWED_ORIGINS",
+            "http://localhost:8000,http://127.0.0.1:8000",
+        )
+        return [o.strip() for o in raw.split(",") if o.strip()]
+
+    # ── Environment ────────────────────────────────────────────────────────
+    @property
+    def env(self) -> str:
+        return os.environ.get("ENV", "development").lower()
+
+    @property
+    def is_production(self) -> bool:
+        return self.env == "production"
+
+    # ── Application metadata ───────────────────────────────────────────────
+    app_version: str = "1.4.0"
+    app_title: str = "Oracle Fusion AI Portal"
+    app_description: str = (
+        "AI-powered test case generation and release impact analysis "
+        "for Oracle Fusion Cloud"
+    )
+
+    def __repr__(self) -> str:
+        return (
+            f"<Settings env={self.env} max_file_size_mb={self.max_file_size_mb} "
+            f"job_expiry={self.job_expiry_seconds}s>"
+        )
+
+
+settings = _Settings()

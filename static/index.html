@@ -43,7 +43,7 @@
 
   <!-- Mode Switcher -->
   <div class="mode-switcher">
-    <button class="mode-btn active" id="mode-btn-advantage" onclick="setPortalMode('advantage')">Advantage User</button>
+    <button class="mode-btn active" id="mode-btn-lite" onclick="setPortalMode('lite')">Lite User</button>
     <button class="mode-btn" id="mode-btn-enterprise" onclick="setPortalMode('enterprise')">Enterprise User</button>
   </div>
 
@@ -67,14 +67,21 @@
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
     Vision Plus
   </a>
+  <!-- HIDDEN by Shailesh — Next Gen Analysis needs to be refined before re-enabling
   <a class="nav-item" onclick="navigateTo('nextgen')" data-page="nextgen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
     Next Gen Analysis
     <span class="ng-nav-badge">NEW</span>
   </a>
+  -->
   <a class="nav-item" onclick="navigateTo('fdd')" data-page="fdd">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
     FDD Generator
+    <span class="ng-nav-badge">NEW</span>
+  </a>
+  <a class="nav-item" onclick="navigateTo('est'); estInit();" data-page="est">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="7" y1="8" x2="7" y2="13"/><line x1="12" y1="6" x2="12" y2="13"/><line x1="17" y1="10" x2="17" y2="13"/></svg>
+    Test Estimation
     <span class="ng-nav-badge">NEW</span>
   </a>
 
@@ -196,7 +203,7 @@
       </div>
     </div>
 
-    <!-- Enterprise mode notice (hidden in advantage mode) -->
+    <!-- Enterprise mode notice (hidden in lite mode) -->
     <div class="enterprise-mode-notice hidden" id="tg-enterprise-notice">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
       Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
@@ -1058,8 +1065,9 @@
     </div>
   </div><!-- /page-video -->
 
+  <!-- HIDDEN by Shailesh — Next Gen Analysis needs to be refined before re-enabling -->
   <!-- ─────────────── PAGE: NEXT GEN ANALYSIS ─────────────── -->
-  <div id="page-nextgen" class="page hidden">
+  <div id="page-nextgen" class="page hidden" style="display:none !important">
 
     <!-- Header -->
     <div class="page-header ng-page-header">
@@ -1397,6 +1405,11 @@
       <div class="header-badge" id="cr-score-badge" style="display:none"></div>
     </div>
 
+    <div class="enterprise-mode-notice hidden" id="cr-enterprise-notice">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/><path d="M8 7V5a2 2 0 00-4 0v2"/></svg>
+      Enterprise Mode &mdash; AI provider managed by InfoBeans. No API key required.
+    </div>
+
     <div class="portal-layout">
 
       <!-- Left panel: options -->
@@ -1728,6 +1741,210 @@
     </div><!-- /portal-layout -->
 
   </div><!-- /page-fdd -->
+
+  <!-- ═══════════════════ PAGE: TEST ESTIMATION ENGINE ═══════════════════ -->
+  <div id="page-est" class="page hidden">
+
+    <div class="page-header">
+      <div>
+        <div class="page-eyebrow">Testing Intelligence</div>
+        <h1 class="page-title">Test Estimation Engine</h1>
+        <p class="page-subtitle">Select Oracle Fusion modules and L1 processes to generate a data-driven effort estimate — scripts, person-days, team composition, and calendar timeline.</p>
+      </div>
+    </div>
+
+    <div class="portal-layout">
+
+      <!-- ── LEFT: Module Scope Selector ── -->
+      <div class="config-panel">
+        <div class="card">
+          <div class="card-title">Step 1 &mdash; Module Scope</div>
+          <div style="font-size:12px;color:#6B7280;margin-bottom:10px;">Select L0 processes, then pick which L1s are in scope. Calculations are based on L3 process count.</div>
+          <div id="est-module-selector">
+            <div style="display:flex;align-items:center;gap:6px;color:#9CA3AF;font-size:12px;">
+              <div class="loading" style="width:12px;height:12px;border-width:2px;"></div>
+              Loading taxonomy&hellip;
+            </div>
+          </div>
+        </div>
+      </div><!-- /config-panel -->
+
+      <!-- ── RIGHT: Parameters + Results ── -->
+      <div class="work-panel">
+
+        <!-- Parameters (idle state) -->
+        <div id="est-state-idle">
+
+          <div class="card">
+            <div class="card-title">Step 2 &mdash; Engagement Parameters</div>
+
+            <div class="field-group">
+              <label class="field-label">Phases in scope <span class="required">*</span></label>
+              <select id="est-phase" class="field-input" onchange="estShowUatFields(); estUpdateEstimateButton();">
+                <option value="full">Full Engagement &mdash; SIT + E2E + UAT</option>
+                <option value="sit">SIT only</option>
+                <option value="e2e">E2E only</option>
+                <option value="uat">UAT only</option>
+              </select>
+            </div>
+
+            <div class="field-group mt-3">
+              <label class="field-label">Coverage depth</label>
+              <select id="est-coverage" class="field-input">
+                <option value="full">Full Coverage &mdash; all L3 processes</option>
+                <option value="critical_path">Critical Path &mdash; 60% of scripts</option>
+                <option value="happy_path">Happy Path only &mdash; 35% of scripts</option>
+              </select>
+            </div>
+
+            <!-- SIT Script Count Mode -->
+            <div style="margin-top:12px;padding:12px;background:#F0F9FF;border-radius:6px;border:1px solid #BAE6FD;">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <input type="checkbox" id="est-manual-count-toggle" style="width:16px;height:16px;cursor:pointer;accent-color:#EA1B3D;" onchange="estToggleManualCount()">
+                <label for="est-manual-count-toggle" style="font-size:13px;font-weight:600;color:#0C4A6E;cursor:pointer;">Override SIT script count manually</label>
+              </div>
+              <div style="font-size:12px;color:#0369A1;margin-bottom:8px;">By default, scripts are auto-calculated from L3 process counts. Enable this to enter your own expected number.</div>
+              <div id="est-manual-count-field" style="display:none;">
+                <label class="field-label">Expected SIT test scripts</label>
+                <input type="number" id="est-manual-count" class="field-input" placeholder="e.g. 500" min="1"
+                       style="max-width:200px;" oninput="estUpdateEstimateButton()">
+                <div class="field-hint">E2E and UAT will be derived from this number</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+              <div class="field-group">
+                <label class="field-label">OIC Integration Flows <span class="optional-tag">optional</span></label>
+                <input type="number" id="est-oic" class="field-input" placeholder="0" min="0" value="0">
+                <div class="field-hint">~5 test cases per flow</div>
+              </div>
+              <div class="field-group">
+                <label class="field-label">Conversion / FBDI Objects <span class="optional-tag">optional</span></label>
+                <input type="number" id="est-fbdi" class="field-input" placeholder="0" min="0" value="0">
+                <div class="field-hint">~3 test cases per object</div>
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+              <div class="field-group">
+                <label class="field-label">Team experience</label>
+                <select id="est-experience" class="field-input">
+                  <option value="experienced">Experienced &mdash; Oracle background</option>
+                  <option value="expert">Expert &mdash; Oracle specialists</option>
+                  <option value="new">New to Oracle &mdash; learning curve applied</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label">AI-assisted writing</label>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:6px;">
+                  <input type="checkbox" id="est-ai-toggle" checked style="width:16px;height:16px;cursor:pointer;accent-color:#EA1B3D;">
+                  <label for="est-ai-toggle" style="font-size:13px;color:#374151;cursor:pointer;">Yes &mdash; AI generates, analyst reviews</label>
+                </div>
+              </div>
+            </div>
+
+            <!-- UAT-specific fields -->
+            <div id="est-uat-fields" style="margin-top:12px;padding:12px;background:#F9FAFB;border-radius:6px;border:1px solid #E5E7EB;">
+              <div style="font-size:12px;font-weight:600;color:#6B7280;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.04em;">UAT Parameters</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+                <div class="field-group">
+                  <label class="field-label">Business personas / roles</label>
+                  <input type="number" id="est-uat-personas" class="field-input" placeholder="5" min="1" value="5">
+                </div>
+                <div class="field-group">
+                  <label class="field-label">SME availability</label>
+                  <select id="est-sme" class="field-input">
+                    <option value="good">Good &mdash; dedicated UAT time</option>
+                    <option value="limited">Limited &mdash; part-time</option>
+                    <option value="poor">Poor &mdash; hard to engage</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label">UAT cycles</label>
+                  <select id="est-uat-cycles" class="field-input">
+                    <option value="1">1 cycle</option>
+                    <option value="2">2 cycles</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- /parameters card -->
+
+          <div style="margin-top:12px;">
+            <button class="btn-primary" id="est-calculate-btn" onclick="estCalculate()" disabled>
+              &#128202; Calculate Estimation
+            </button>
+            <span style="font-size:12px;color:#9CA3AF;margin-left:10px;" id="est-calc-hint">Select at least one L1 process to begin</span>
+          </div>
+
+        </div><!-- /est-state-idle -->
+
+        <!-- Progress state -->
+        <div id="est-state-progress" class="card hidden" style="margin-top:0;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="loading"></div>
+            <div>
+              <div class="card-title" style="margin-bottom:2px;">Calculating&hellip;</div>
+              <div style="font-size:13px;color:#6B7280;">Running estimation engine against taxonomy data</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Results state -->
+        <div id="est-state-results" class="hidden">
+
+          <div class="stats-row" style="margin-bottom:12px;">
+            <div class="stat-card">
+              <div class="stat-label">Total Scripts</div>
+              <div class="stat-value" id="est-metric-scripts">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Person-Days</div>
+              <div class="stat-value" id="est-metric-days">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Calendar Weeks</div>
+              <div class="stat-value" id="est-metric-weeks">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Peak Team Size</div>
+              <div class="stat-value" id="est-metric-team">—</div>
+            </div>
+          </div>
+
+          <div id="est-ai-saving" style="display:none;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:6px;padding:6px 12px;font-size:12px;color:#166534;margin-bottom:8px;"></div>
+          <div id="est-mode-badge" style="display:none;background:#FFF7ED;border:1px solid #FED7AA;border-radius:6px;padding:6px 12px;font-size:12px;color:#92400E;margin-bottom:12px;"></div>
+
+          <div class="card">
+            <div class="card-title">Phase Breakdown</div>
+            <div class="fdd-tabs" id="est-phase-tabs" style="margin-bottom:12px;"></div>
+            <div id="est-phase-panels"></div>
+          </div>
+
+          <div class="card" style="margin-top:12px;">
+            <div id="est-team-table"></div>
+          </div>
+
+          <div class="download-row" style="margin-top:12px;">
+            <button class="btn-primary" id="est-export-btn" onclick="estExport()">&#128229; Download Excel</button>
+            <button class="btn-ghost" onclick="estResetToIdle()">&#8617; New Estimation</button>
+          </div>
+
+        </div><!-- /est-state-results -->
+
+        <!-- Error state -->
+        <div id="est-state-error" class="card error-card hidden" style="margin-top:0;">
+          <div class="error-icon">&#9888;</div>
+          <div class="error-title">Estimation Failed</div>
+          <div class="error-message" id="est-error-msg"></div>
+          <button class="btn-outline" onclick="estResetToIdle()">&#8617; Try Again</button>
+        </div>
+
+      </div><!-- /work-panel -->
+    </div><!-- /portal-layout -->
+
+  </div><!-- /page-est -->
 
 </main>
 

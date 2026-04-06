@@ -1,0 +1,1689 @@
+{
+  "Acquire to Retire": {
+    "code": "A2R",
+    "standard": true,
+    "l1s": {
+      "Asset Lifecycle Management": {
+        "Plan Capital Assets": [
+          "Forecast Asset Requirements",
+          "Assess Risks",
+          "Evaluate Buy, Build, Lease Alternatives",
+          "Establish Capital Plan",
+          "Establish Asset Budget"
+        ],
+        "Acquire Assets": [
+          "Initiate Asset Acquisition Request",
+          "Approve Asset Acquisition Request",
+          "Determine Method of Asset Acquisition",
+          "Initiate Asset Acquisition",
+          "Receive and Accept Asset",
+          "Record Asset Acquisition"
+        ],
+        "Prepare and Deploy Assets": [
+          "Set Up and Configure Asset",
+          "Test and Accept Asset",
+          "Insure Asset",
+          "Certify Asset",
+          "Determine Maintenance Requirements",
+          "Assign Asset to Custodian",
+          "Accept Asset Custody and Deploy",
+          "Manage Asset Deployment"
+        ],
+        "Utilize Assets": [
+          "Maintain Asset Attributes",
+          "Maintain Asset Financial and Reporting Attributes",
+          "Manage Asset Records",
+          "Track Asset Assignment and Location",
+          "Perform Asset Physical Inventory",
+          "Capitalize Assets",
+          "Depreciate Assets",
+          "Impair Assets",
+          "Revalue Assets",
+          "Report and Reconcile Asset Activities",
+          "Manage IT Assets"
+        ],
+        "Maintain Assets": [
+          "Define Maintainable Asset",
+          "Forecast Maintenance Requirements",
+          "Establish Maintenance Budget",
+          "Establish Service Level Agreements",
+          "Establish Maintenance Programs",
+          "Establish Preventive Maintenance Schedule",
+          "Establish Condition Based Maintenance Requirements",
+          "Request Non-Scheduled Maintenance",
+          "Manage Resource Pools and Schedules",
+          "Schedule Maintenance and Repair",
+          "Manage Maintenance Work Orders",
+          "Complete Required Maintenance",
+          "Manage Contract Maintenance",
+          "Manage Asset Warranties",
+          "Manage Maintenance Records"
+        ],
+        "Manage Customer Asset Information": [
+          "Define Customer Asset",
+          "Configure Customer Asset",
+          "Process Customer Asset Transactions",
+          "Manage Customer Asset Meter Information"
+        ],
+        "Analyze Asset Lifecycle Management": [
+          "Generate Asset Lifecycle Management Intelligence",
+          "Analyze Asset Lifecycle Management Performance"
+        ],
+        "Retire Assets": [
+          "Initiate Asset Retirement",
+          "Dispose of Asset",
+          "Record Asset Retirement",
+          "Record Asset Reinstatement"
+        ]
+      },
+      "Lease Management": {
+        "Manage Leased Assets": [
+          "Create Lease",
+          "Manage Lease Lifecycle",
+          "Manage Lease Payments",
+          "Process Lease Payments and Accruals"
+        ]
+      }
+    },
+    "l2_count": 9,
+    "l3_count": 59
+  },
+  "Cloud Service Management": {
+    "code": "CSM",
+    "standard": false,
+    "l1s": {
+      "Establish Cloud Service Governance": {
+        "Generate Cloud Service Strategy": [
+          "Review strategies and identify Cloud Enablers",
+          "Define Cloud Strategy and Goals",
+          "Manage KPIs to Reflect New Strategy and Goals",
+          "Approve/ Reject Business Case"
+        ],
+        "Manage Cloud Service Portfolio": [
+          "Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy",
+          "Conduct Feasibility Study for Each New, Changed or Decommissioned Service",
+          "Prioritise and Update OCA Services Roadmap",
+          "Communicate to Governance Board",
+          "Approve/ Reject Change Request"
+        ],
+        "Manage Cloud Service Financial Framework": [
+          "Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)",
+          "Implement Finance Policies, Procedures & Regulations",
+          "Review Performance against Financial KPIs"
+        ]
+      },
+      "Manage Cloud Service": {
+        "Administer Cloud Services": [
+          "Administer Oracle Cloud Account & Services",
+          "Manage System Performance",
+          "Manage Availability"
+        ],
+        "Provide Cloud Service Support": [
+          "Manage Incidents",
+          "Manage Problems",
+          "Manage Requests"
+        ],
+        "Secure Cloud Applications and Data": [
+          "Manage Access",
+          "Manage Data",
+          "Respond to Audit"
+        ],
+        "Plan Cloud Service Updates": [
+          "Maintain 52 Week Rolling Plan"
+        ],
+        "Manage Environments": [
+          "Manage Environment Lifecycle",
+          "Manage Environment Refreshes"
+        ],
+        "Manage Cloud Service Updates": [
+          "Manage Innovation Project",
+          "Manage Mandatory Quarterly Release",
+          "Apply Emergency Maintenance",
+          "Manage Configuration Updates",
+          "Manage Integration Updates",
+          "Manage BI Analytics and Reporting updates",
+          "Manage PaaS Extension updates"
+        ],
+        "Manage Cloud Service Testing": [
+          "Update Testing Strategy and Procedures to Incorporate Cloud Solution Architecture",
+          "Manage Testing Tools",
+          "Manage Test Scripts"
+        ],
+        "Manage Cloud Service Skills and Knowledge": [
+          "Manage Training Tools",
+          "Manage Training Content",
+          "Manage Training Delivery",
+          "Manage Super User Network"
+        ]
+      },
+      "Optimise Business Adoption of Cloud Services": {
+        "Evaluate Proposed Cloud Service Updates": [
+          "Assess Usefulness/ Applicability of New Functionality",
+          "Create Proposal in Response to Business event/ Opportunity",
+          "Review performance of In-flight OCA Services and Programmed Against KPIs/ budget",
+          "Update Cloud Services Roadmap"
+        ],
+        "Confirm Impact of Adopting Cloud Services": [
+          "Conduct OCA Service Impact Assessment",
+          "Update Cloud Solution Roadmap"
+        ]
+      }
+    },
+    "l2_count": 13,
+    "l3_count": 44
+  },
+  "Hire to Retire": {
+    "code": "APP",
+    "standard": true,
+    "l1s": {
+      "Applicant Lifecycle": {
+        "Plan Recruiting": [
+          "Define Recruiting Strategy",
+          "Define Recruiting Goals and Measurements"
+        ],
+        "Create and Manage Job Requisitions": [
+          "Create Job Requisitions",
+          "Post Job Requisitions",
+          "Manage Job Requisition Lifecycle"
+        ],
+        "Source and Manage Candidates": [
+          "Source Candidates",
+          "Manage Candidates",
+          "Manage Candidate Pools",
+          "Manage Recruitment Campaigns",
+          "Manage Agency Sourcing"
+        ],
+        "Manage Candidate Experience": [
+          "Manage Career Sites",
+          "Search Jobs",
+          "Apply for Jobs",
+          "Refer Jobs"
+        ],
+        "Manage Candidate Lifecycle": [
+          "Manage Candidate Job Applications",
+          "Manage Interviews",
+          "Create Job Offer",
+          "Extend and Accept Offers",
+          "Manage Background Checks with Partner Integration"
+        ],
+        "Onboard Resources": [
+          "Move to HR",
+          "Manage Onboarding Journeys",
+          "Complete New Hire Onboarding",
+          "Complete Crossboarding Tasks"
+        ],
+        "Analyze Recruiting": [
+          "Generate Recruiting Intelligence",
+          "Analyze Recruiting Effectiveness"
+        ]
+      },
+      "Employee Lifecycle": {
+        "Plan Workforce Deployment": [
+          "Manage Enterprise Structures",
+          "Manage Organizational Structures",
+          "Manage Divisions",
+          "Manage Departments",
+          "Manage Disability Organizations",
+          "Manage Grades (Grades, Grade Ladders, Grade Rates)",
+          "Manage Job Families",
+          "Manage Jobs",
+          "Manage Locations",
+          "Manage Reporting Establishments",
+          "Manage Positions",
+          "Manage Salary Basis"
+        ],
+        "Add Resources": [
+          "Manage Pending Worker",
+          "Hire or Rehire an Employee",
+          "Place or Renew Placement of a Contingent Worker",
+          "Add a Nonworker",
+          "Manage Employment Start Dates"
+        ],
+        "Manage Workforce Lifecycle": [
+          "Manage Temporary Assignment",
+          "Manage Work Relationships",
+          "Manage Areas of Responsibility",
+          "Promote Worker",
+          "Transfer Worker within the Same Legal Entity",
+          "Manage Direct Reports",
+          "Add Secondary Assignment",
+          "Manage Existing Assignment",
+          "End Assignment",
+          "Transfer Worker to a Different Legal Entity",
+          "Change Location",
+          "Change Working Hours",
+          "Manage Person Identifiers for External Applications",
+          "Add or Change Manager",
+          "Manage Role and Approval Delegation",
+          "Manage Journeys"
+        ],
+        "Manage Workforce Records": [
+          "Manage Records Retention Program",
+          "Share Data Access",
+          "Manage Documents of Record",
+          "Manage Seniority Dates",
+          "Use the Worker Directory"
+        ],
+        "Manage Labor Relations": [
+          "Manage Labor Unions & Collective Agreements",
+          "Manage Employment Contracts",
+          "Manage Mass Employee Communications"
+        ],
+        "Manage Employee Relations": [
+          "Manage Grievances",
+          "Manage Disciplinary Actions"
+        ],
+        "Manage Schedules": [
+          "Manage Work Pattern Structures",
+          "Manage and Assign Work Patterns",
+          "View Calendar",
+          "Manage Public Holidays and Other Events"
+        ],
+        "Manage Absences": [
+          "Maintain Absence Enrollments",
+          "Schedule and Record Absences",
+          "Manage Absence Processing",
+          "Report and Analyze Absence Data",
+          "Manage Leave of Absence",
+          "Manage Absence Donation"
+        ],
+        "Manage Personal Information": [
+          "Manage Demographic and Disability Information",
+          "Manage Family and Emergency Contacts",
+          "Manage Identification Information",
+          "Manage Contact Information"
+        ],
+        "Provide Employee Help Desk Support": [
+          "Capture Issue",
+          "Route and Assign Issue",
+          "Diagnose and Resolve Issue",
+          "Manage Help Desk Knowledge"
+        ],
+        "Manage Corporate Social Responsibilities": [
+          "Manage Volunteering",
+          "Participate in Volunteering"
+        ],
+        "Analyze Workforce Deployment": [
+          "Model Workforce Changes",
+          "Analyze Workforce Modeling Changes"
+        ],
+        "Manage Environment, Health and Safety": [
+          "Manage Environment, Health and Safety Incident",
+          "Create Environment, Health and Safety Incident",
+          "Manage Environment, Health and Safety Incident Investigation",
+          "Manage Environment, Health and Safety Incident Actions",
+          "Manage Environment, Health and Safety Incident Events",
+          "Close Environment, Health and Safety Incident"
+        ],
+        "Manage Separations": [
+          "Voluntary Resignation",
+          "Terminate Employee Work Relationship",
+          "Retirement",
+          "End Contingent Worker Placement",
+          "End Nonworker Relationship",
+          "Reverse or Correct Termination"
+        ],
+        "Manage Time and Labor": [
+          "Maintain Time and Labor Profiles and Rules",
+          "Report Time",
+          "Transfer Time",
+          "Approve Time",
+          "Monitor Time",
+          "Request Time Change"
+        ],
+        "Determine Staffing Strategy": [
+          "Set Baseline Staffing Strategy",
+          "Determine Demand",
+          "Create and Maintain Workload Plans"
+        ],
+        "Identify Scheduling Criteria": [
+          "Manage Work Pattern Structures",
+          "Manage Schedule & Attendance Rules",
+          "Create Schedule Generation Profiles"
+        ],
+        "Create and Manage Staffing Schedules": [
+          "Generate Draft and Planned Schedules",
+          "Employee Self Scheduling",
+          "Balance Schedule",
+          "Publish Schedule",
+          "Employee Schedule Updates"
+        ]
+      },
+      "Rewards Lifecycle": {
+        "Plan Compensation Strategy": [
+          "Define Compensation Strategy",
+          "Analyze Compensation Market Data",
+          "Analyze Compensation Plans",
+          "Analyze Performance Incentive Plans",
+          "Analyze Sales Compensation Incentive Plans",
+          "Analyze Benefit Plans",
+          "Analyze Pension Plans",
+          "Analyze Compensation Strategy",
+          "Define Compensation Management Goals and Measurements",
+          "Define Compensation Policies",
+          "Establish Compensation Budgets"
+        ],
+        "Define and Manage Compensation": [
+          "Manage Compensation Budgets",
+          "Manage Base Pay",
+          "Manage Individual Compensation",
+          "Manage Workforce Compensation",
+          "Administer Workforce Compensation",
+          "Manage Personal Contributions",
+          "Manage Compensation Survey",
+          "Grade Step Progression",
+          "Grade Rate Synchronization",
+          "View Compensation History",
+          "Compensation Change Statements",
+          "Transfer Data to HR / Payroll"
+        ],
+        "Manage Employee Benefits Enrollment": [
+          "Initiate New Hire Employee Benefits",
+          "Elect Benefits",
+          "Manage Life Events W/O Employee Enrollment Opportunity",
+          "Maintain Benefits Enrollments",
+          "Manage Life Events with Employee Enrollment Opportunity",
+          "Manage Benefits Communications",
+          "Manage Self-Assigned Life Event",
+          "Manage Employee Age Band Changes",
+          "Manage People to Cover",
+          "Manage Dependent Age Out",
+          "Manage Domestic Partner with Imputed Income"
+        ],
+        "Manage Stock Plans": [
+          "Manage Stock Option Plans",
+          "Administer Stock Purchase Plans",
+          "Maintain Stock Grants",
+          "Manage Stock Options",
+          "Manage Stock Purchases",
+          "Request Stock Action",
+          "Process Stock Actions",
+          "Report Earnings",
+          "Maintain Stock History"
+        ],
+        "Manage Pensions & Retirement Plans": [
+          "Manage Defined Benefits",
+          "Managed Defined Contribution"
+        ],
+        "Manage Total Compensation": [
+          "Generate Total Compensation Statements",
+          "View Total Compensation Statements"
+        ],
+        "Manage Benefits Certification": [
+          "Manage Dependent Certification with Suspension",
+          "Manage Dependent/Participation Certification W/O Suspension",
+          "Manage Participant Enrollment Certification (EOI)",
+          "Drop Dependent with Certification",
+          "Manage DOR Approval"
+        ],
+        "Manage Wellness": [
+          "Manage Employee Wellness Activities",
+          "Manage Wellness Competitions",
+          "Manage Corporate Wellness Goals",
+          "Manage Personal Wellness Goals",
+          "Manage Team Wellness Goals"
+        ],
+        "Manage Benefits Administration": [
+          "Processing Life Events",
+          "Manage Court Orders",
+          "Manage Benefits Plans, Programs, and Events",
+          "Adding/Removing Life Events (Admin)",
+          "Manage Benefits Billing",
+          "Manage Claim Reimbursements",
+          "Mange Open Enrollment",
+          "ACA Administration",
+          "Manage GTL Imputed Income"
+        ],
+        "Manage Non-Employee Benefits": [
+          "Manage Retiree Benefits",
+          "Manage Cobra"
+        ],
+        "Analyze Benefits & Compensation Management": [
+          "Generate Benefits & Compensation Management Intelligence",
+          "Analyze Benefits & Compensation Management Performance"
+        ]
+      },
+      "Talent Lifecycle": {
+        "Plan Organizational Development Needs": [
+          "Define Organizational Goals",
+          "Define Organization Talent Requirements",
+          "Manage Model Profile",
+          "Analyze Competency Gaps",
+          "Manage Talent Review",
+          "Plan Successions",
+          "Manage Talent Pools"
+        ],
+        "Manage Worker Performance": [
+          "Manage Worker Goals",
+          "Evaluate Worker Performance",
+          "Manage Performance Improvement Plan",
+          "Performance Check Ins"
+        ],
+        "Manage Worker Development": [
+          "Manage Talent Profiles",
+          "Plan Career Paths & Training Requirements",
+          "Manage Individual Development Plan"
+        ],
+        "Manage Learning Programs": [
+          "Manage Catalog Resources",
+          "Manage External Providers",
+          "Manage Learning Catalog",
+          "Manage Catalog Options",
+          "Manage Curriculum"
+        ],
+        "Manage Learning Assignments": [
+          "Define Target Audience",
+          "Assign Training",
+          "Review Learner Participation",
+          "Manage My Team's Learning Assignments",
+          "Manage My Learning Assignments"
+        ],
+        "Manage Collaborative Learning": [
+          "Create and Manage Video",
+          "Create and Manage Learning Journey",
+          "Create and Manage Community"
+        ],
+        "Analyze Workforce Development": [
+          "Generate Workforce Development Intelligence",
+          "Analyze Workforce Development Performance"
+        ]
+      },
+      "Rewards Lifecycle - Payroll": {
+        "Manage Employee Payroll Data": [
+          "Maintain Personal Payroll Information",
+          "Manage Payroll Transactions",
+          "Process Wage Attachments"
+        ],
+        "Manage On-Cycle Payroll Pre-Processing": [
+          "Manage Inbound Interfaces",
+          "Perform Pre-Payroll Processes"
+        ],
+        "Manage On-Cycle Payroll Processing": [
+          "Produce & Distribute On-Cycle Payroll",
+          "Calculate Cost Distributions"
+        ],
+        "Manage On-Cycle Post Payroll Processing": [
+          "Distribute Payroll Payments",
+          "Distribute Third Party Payments",
+          "Distribute Payroll Accounting Information",
+          "Manage Outbound Interfaces"
+        ],
+        "Manage Off-Cycle Payroll": [
+          "Produce and Distribute Off-Cycle Payments",
+          "Payment Reissue Request",
+          "Process Payroll Replacements and Reversals"
+        ],
+        "Manage Payroll Statutory Reporting": [
+          "Manage Regulatory and Tax Reporting",
+          "Manage Year End Reporting",
+          "Manage Year End Corrections"
+        ]
+      }
+    },
+    "l2_count": 49,
+    "l3_count": 235
+  },
+  "Lead to Order": {
+    "code": "L2O",
+    "standard": false,
+    "l1s": {
+      "Sales": {
+        "Manage Sales Planning and Forecasting": [
+          "Establish Sales Plan",
+          "Manage Sales Forecast",
+          "Review Pipeline",
+          "Manage Pipeline"
+        ],
+        "Manage Sales Budget": [
+          "Formulate Sales Budget",
+          "Execute Sales Budget"
+        ],
+        "Manage Sales Incentive Programs": [
+          "Manage Sales Goals",
+          "Manage Sales Quotas",
+          "Manage Sales Force Incentive Programs",
+          "Manage Channel Incentive Programs"
+        ],
+        "Manage Partners": [
+          "Manage Partner Programs",
+          "Manage Partner Enrollment",
+          "Manage Partner Budgets",
+          "Manage Partner Claims",
+          "Manage Partner Accounts",
+          "Analyze Partner Performance",
+          "Manage Partner Marketing Development Funds"
+        ],
+        "Manage Sales Territories": [
+          "Collect Marketplace Data",
+          "Maintain Sales Territories"
+        ],
+        "Manage Sales Accounts": [
+          "Create Account Plan",
+          "Approve Account Plan",
+          "Manage Customers and Prospects",
+          "Manage Contacts",
+          "Manage Sales Competitors",
+          "Manage Sales References"
+        ],
+        "Manage Sales Operations": [
+          "Manage Configuration for Sales Planning & Forecasting",
+          "Manage Sales System/User Access",
+          "Manage Sales System Configurations",
+          "Manage Export/Import Jobs"
+        ],
+        "Pursue Leads and Opportunities": [
+          "Manage Opportunities",
+          "Assess Opportunity",
+          "Manage Sales Activities",
+          "Manage Sales Revenue",
+          "Manage Sales Competitive Information",
+          "Leverage Sales References",
+          "Connect Marketing & Sales Funnel",
+          "Realize Nurture Programs",
+          "Realize Retargeting Programs",
+          "Track Live Lead Behavior",
+          "Handover Marketing Qualified Leads to Sales",
+          "Analyze Sales Qualified Leads",
+          "Optimize All Automated Lead to Order Campaigns"
+        ],
+        "Manage Customer Contracts": [
+          "Manage Customer Contract Policy and Standards",
+          "Create Customer Contract",
+          "Negotiate Customer Contract",
+          "Approve Customer Contract",
+          "Monitor Customer Contract",
+          "Manage Customer Contract Releases",
+          "Manage Customer Contract Revenue",
+          "Manage Customer Contract Billing",
+          "Amend Customer Contract",
+          "Renew Customer Contract",
+          "Close Customer Contract",
+          "Manage Subcontracts"
+        ],
+        "Manage Quotes": [
+          "Create Quote",
+          "Create Proposal",
+          "Approve Proposal"
+        ],
+        "Manage Seller Negotiations": [
+          "Award Seller Negotiation",
+          "Capture Bidder Response",
+          "Create Seller Negotiation",
+          "Determine Seller Requirements",
+          "Evaluate Seller Negotiation",
+          "Manage Seller Negotiation Lifecycle"
+        ],
+        "Manage Incentive Compensation": [
+          "Model and Configure Incentive Plans",
+          "Manage Incentive Compensation Processes and Workload",
+          "Configure Credit and Rollup Rules",
+          "Assign Incentive and Draw Plans",
+          "Review and Accept Incentive Plan",
+          "Collect Transactions and Performance Data",
+          "Credit Participants",
+          "Calculate Incentive Earnings",
+          "Determine Incentive Payments",
+          "Approve and Distribute Payments",
+          "Monitor Performance and Review Incentive Results",
+          "Manage Incentive Disputes"
+        ],
+        "Analyze Sales": [
+          "Generate Sales Intelligence",
+          "Analyze Sales Performance"
+        ],
+        "Manage Subscriptions": [
+          "Create Subscription",
+          "Validate and Approve Subscription",
+          "Activate Subscription",
+          "Amend Subscription",
+          "Renew Subscription",
+          "Update Subscription Usage",
+          "Terminate Subscription"
+        ],
+        "Acquire Trading Community Information": [
+          "Import Trading Community Information",
+          "Purchase Trading Community Information"
+        ],
+        "Manage Trading Community Information": [
+          "Manage Person Information",
+          "Manage Organization Information",
+          "Manage Group Information",
+          "Manage Hierarchy Information",
+          "Manage Customer Account Information",
+          "Manage Location Information",
+          "Purge Trading Community Information"
+        ],
+        "Manage Trading Community Data Quality": [
+          "Cleanse Trading Community Information",
+          "Identify Duplicate Trading Community Information",
+          "Resolve Duplicate Trading Community Information"
+        ],
+        "Analyze Trading Community Information": [
+          "Analyze Data Quality"
+        ],
+        "Manage Enterprise Resource Information": [
+          "Manage Resource Information",
+          "Manage Resource Organization Information",
+          "Manage Resource Team Information",
+          "Manage Group Membership"
+        ],
+        "Manage Trading Community Policies": [
+          "Manage Compliance"
+        ]
+      }
+    },
+    "l2_count": 20,
+    "l3_count": 102
+  },
+  "Order to Cash": {
+    "code": "O2C",
+    "standard": true,
+    "l1s": {
+      "Order Fulfillment": {
+        "Manage Sales Orders": [
+          "Create Sales Orders",
+          "Process Sales Orders",
+          "Manage Open Sales Orders"
+        ],
+        "Manage Demand Releases": [
+          "Forecast Scheduled Demand Requirements",
+          "Manage Demand Schedule",
+          "Release Demand Orders",
+          "Track Cumulative Demand Releases",
+          "Monitor, Analyze and Adjust Demand Forecast"
+        ],
+        "Analyze Order Fulfillment": [
+          "Generate Order Fulfillment Intelligence",
+          "Analyze Order Fulfillment Performance"
+        ],
+        "Manage Fulfilment": [
+          "Fulfill via Drop Shipment",
+          "Fulfill From Inventory",
+          "Manage Outbound Logistics"
+        ],
+        "Manage Returns": [
+          "Authorize Return",
+          "Analyze Return"
+        ],
+        "Manage Customers": [
+          "Define Customer Account",
+          "Manage Receivables Customer Profile Class",
+          "Manage Customers",
+          "Manage Customer Data Uploads",
+          "Manage Data Imports"
+        ],
+        "Manage Landed Costs": [
+          "Manage Landed Cost Estimates",
+          "Manage Actual Landed Costs",
+          "Analyze Landed Costs",
+          "Reconcile Landed Costs"
+        ],
+        "Manage Global Trade": [
+          "Manage International Freight Settlement",
+          "Manage Export Process",
+          "Manage Import Process",
+          "Manage Tariff Data",
+          "Manage Documentation Delivery",
+          "Maintain Automated Export System Certification",
+          "Manage Tariff License and Documentation Compliance",
+          "Enforce International Commercial Terms",
+          "Manage Global VAT",
+          "Manage Global Trade Financing"
+        ]
+      },
+      "Receivables": {
+        "Bill Customers": [
+          "Receive Billing and Adjustment Information",
+          "Process Billing Adjustments",
+          "Create and Process Bill",
+          "Record Accounting for Billing Transactions",
+          "Present Bill"
+        ],
+        "Manage Customer Bills": [
+          "Receive and Pay Bills",
+          "Dispute Bills"
+        ],
+        "Process Customer Payments": [
+          "Receive Payment Information",
+          "Process Receipts",
+          "Process Bank Deposits",
+          "Manage Funds Capture",
+          "Process Bills Receivable",
+          "Apply Customer Payments",
+          "Manage Deductions",
+          "Process Refunds",
+          "Record Accounting for Customer Payments",
+          "Clear Accounts Receivable Transactions"
+        ],
+        "Manage Credit": [
+          "Manage Credit Policies",
+          "Manage Credit Actions",
+          "Manage Credit Authorizations",
+          "Manage Credit Reviews"
+        ],
+        "Manage Collections": [
+          "Manage Collections Policies",
+          "Identify Delinquencies",
+          "Determine Collector Assignments",
+          "Manage Collections Work",
+          "Manage Customer Data",
+          "Process Collections Payments",
+          "Process Collections Promises",
+          "Process Collections Disputes",
+          "Process Collections Adjustments",
+          "Manage Customer Correspondence",
+          "Manage Collections Escalations",
+          "Manage Later Stage Delinquencies",
+          "Document Customer Interactions"
+        ],
+        "Manage Accounts Receivable Balances": [
+          "Manage Inquiries",
+          "Adjust Customer Balances",
+          "Process Late Charges",
+          "Process Statements",
+          "Close Receivables Accounting Period",
+          "Archive and Purge Accounts Receivable"
+        ]
+      },
+      "Materials Management and Logistics": {
+        "Manage Warehouse Administration": [
+          "Define Warehouses, Zones and Stock Locations",
+          "Define Picking and Storage Location Logic",
+          "Maintain Compliance Labeling",
+          "Maintain Material Handling Equipment and Functions",
+          "Define Labor Resources and Task Types"
+        ],
+        "Manage Warehouse Labor": [
+          "Define Engineered Labor Standards",
+          "Analyze Labor Performance"
+        ],
+        "Manage Inventory Operations": [
+          "Define and Maintain Cost Groups",
+          "Manage Consigned Inventory from Supplier",
+          "Manage Consigned Inventory to Customer",
+          "Manage Supplier Managed Inventory from Supplier",
+          "Manage Supplier Managed Inventory to Customer",
+          "Manage Inventory Transactions",
+          "Review Inventory Balances",
+          "Define ABC Classifications",
+          "Perform Cycle Counting",
+          "Perform Physical Inventory Count",
+          "Plan Inventory Replenishment"
+        ],
+        "Manage Inbound Materials Management": [
+          "Perform Yard Management",
+          "Communicate Receiving Messages and Updates with Trading Partners",
+          "Receive Load",
+          "Manage and Disposition Inventory Returns",
+          "Consolidate or Deconsolidate Loads",
+          "Inspect Material",
+          "Put Away Loads",
+          "Manage Supplier Returns",
+          "Manage Receipts of Goods into Inventory"
+        ],
+        "Manage Cross Docking": [
+          "Plan Cross Docks",
+          "Execute Cross Docks"
+        ],
+        "Manage Outbound Materials Management": [
+          "Reserve Inventory",
+          "Manage and Release Pick Waves",
+          "Pick Loads",
+          "Consolidate Orders",
+          "Label Product and Packages",
+          "Capture Shipping Costs and Cost to Charge",
+          "Process and Confirm Shipments",
+          "Plan and Manage Shipments and Loads",
+          "Communicate Shipping Messages and Updates with Trading Partners",
+          "Manage International Trade Orders and Shipments",
+          "Monitor Fulfillment Status"
+        ],
+        "Manage Value-Added Services": [
+          "Pick Production Components/Ingredients",
+          "Capture Genealogy Data",
+          "Put Away Manufacturing Finished Goods"
+        ],
+        "Analyze Materials Management and Logistics": [
+          "Generate Materials Management and Logistics Intelligence",
+          "Analyze Materials Management and Logistics Performance"
+        ]
+      },
+      "Transportation Management": {
+        "Manage Transportation Network": [
+          "Manage Transportation Master Data",
+          "Set Up Workflow"
+        ],
+        "Manage Transportation Sourcing": [
+          "Prepare for Bid",
+          "Create Bid",
+          "Execute Bid",
+          "Analyze Bid",
+          "Award Bid",
+          "Generate Rates"
+        ],
+        "Manage Transportation Orders": [
+          "Capture Transportation Orders",
+          "Process Transportation Orders",
+          "Change Transportation Orders"
+        ],
+        "Manage Shipment Planning and Optimization": [
+          "Plan and Optimize Shipments"
+        ],
+        "Manage Booking / Tendering": [
+          "Manage Shipment Booking / Tendering",
+          "Manage Shipment Appointments",
+          "Export Shipments Information to Eernal Systems"
+        ],
+        "Track Shipments and Manage Events": [
+          "Manage Tracking and Events"
+        ],
+        "Manage Fleet": [
+          "Manage Fleet Trucks, Capacity and Availability"
+        ],
+        "Manage Freight Payment and Audit": [
+          "Manage Freight Invoices",
+          "Manage Freight Payments"
+        ],
+        "Analyze Transportation Management": [
+          "Analyze Transportation Management"
+        ]
+      }
+    },
+    "l2_count": 31,
+    "l3_count": 139
+  },
+  "Plan to Perform": {
+    "code": "P2P",
+    "standard": false,
+    "l1s": {
+      "Planning, Budgeting and Forecasting": {
+        "Define Business Strategy": [
+          "Establish Business Goals and Objectives (Offline)",
+          "Define Enterprise Performance Measurements (Offline)",
+          "Formulate Planning Model"
+        ],
+        "Create Strategic Plans": [
+          "Define Strategic Goals",
+          "Perform Scenario Modeling and Impact Analysis",
+          "Allocate Goals Across Organizations and Lines of Business"
+        ],
+        "Create and Distribute Plans and Budgets": [
+          "Manage Plans and Determine Main KPIs",
+          "Create Workforce Plans",
+          "Create Project Portfolio Plans",
+          "Create Capital Plans",
+          "Create Operational Plans",
+          "Create Financial Plans",
+          "Validate and Reconcile Plans",
+          "Monitor and Manage Budgets Submission Process",
+          "Consolidate Financial Plans"
+        ],
+        "Create and Update Financial Forecasts": [
+          "Manage Actual Data in Forecast",
+          "Create Workforce Forecasts",
+          "Create Project Portfolio Forecasts",
+          "Create Capital Forecasts",
+          "Create Operational Forecasts",
+          "Create Financial Forecasts",
+          "Analyze Forecast Trends",
+          "Consolidate Financial Forecasts"
+        ]
+      },
+      "Reporting and Analysis": {
+        "Manage Enterprise Performance": [
+          "Monitor Enterprise Performance KPIs",
+          "Generate Enterprise Performance Intelligence",
+          "Manage Business Decisions (Offline)"
+        ]
+      }
+    },
+    "l2_count": 5,
+    "l3_count": 26
+  },
+  "Plan to Produce": {
+    "code": "P2M",
+    "standard": false,
+    "l1s": {
+      "Supply Chain Planning": {
+        "Manage Demand Planning": [
+          "Maintain Demand Planning Process",
+          "Manage Demand Planning Inputs",
+          "Manage Demand Plans",
+          "Analyze Demand Plan",
+          "Simulate Demand Plan Changes"
+        ],
+        "Manage Supply Planning": [
+          "Maintain Supply Planning Process",
+          "Manage Supply Planning Inputs",
+          "Manage Supply Plans",
+          "Simulate Supply Plan Changes",
+          "Analyze Supply Plan",
+          "Implement Planning Recommendations"
+        ],
+        "Manage Integrated Demand and Supply Planning": [
+          "Maintain Integrated Demand and Supply Planning Process",
+          "Manage Integrated Demand and Supply Planning Inputs",
+          "Manage Integrated Demand and Supply Plans",
+          "Analyze Integrated Demand and Supply Plan",
+          "Simulate Integrated Demand and Supply Plan Changes"
+        ],
+        "Manage Planning Collaboration": [
+          "Maintain Planning Collaboration Process",
+          "Manage Planning Collaboration Inputs",
+          "Communicate with Trading Partners",
+          "Analyze Collaboration Information",
+          "Manage Supply Collaboration Process",
+          "Manage Contract Manufacturing Collaboration"
+        ],
+        "Manage Replenishment Planning": [
+          "Maintain Replenishment Planning Process",
+          "Manage Replenishment Planning Inputs",
+          "Manage Replenishment Plans",
+          "Analyze Replenishment Plan"
+        ],
+        "Manage Production Scheduling": [
+          "Maintain Production Scheduling Process",
+          "Manage Production Scheduling Inputs",
+          "Schedule Production"
+        ],
+        "Manage Backlog Planning": [
+          "Maintain Backlog Planning Process",
+          "Execute Backlog Planning"
+        ],
+        "Manage Sales and Operations Planning": [
+          "Maintain Sales and Operations Planning Process",
+          "Manage Sales and Operations Planning Inputs",
+          "Manage Sales and Operations Plans",
+          "Simulate Sales and Operations Plan Changes",
+          "Analyze Sales and Operations Plan"
+        ],
+        "Manage Order Promising": [
+          "Collect Order Promising Reference and Transaction Data",
+          "Manage Order Promising Inputs",
+          "Manage Order Promising Rules",
+          "Generate Available to Promise Plan",
+          "Promise Orders",
+          "Promise Orders Based Upon Available to Promise"
+        ],
+        "Analyze Supply Chain Planning": [
+          "Generate Supply Chain Planning Intelligence",
+          "Analyze Supply Chain Planning Performance"
+        ],
+        "Manage Enterprise Quality": [
+          "Collect Quality Inspection Results",
+          "Manage Quality Events"
+        ]
+      },
+      "Production": {
+        "Define Manufacturing Environment": [
+          "Define Manufacturing Setups",
+          "Define Manufacturing Processes",
+          "Define Manufacturing Materials",
+          "Integrate with Third-Party Systems",
+          "Define ETO Environment",
+          "Set Up Operation Outsourcing"
+        ],
+        "Manage Production Master Data": [
+          "Manage General Master Data for Production"
+        ],
+        "Manage Production": [
+          "Manage Discrete Production",
+          "Manage Lot Based Production",
+          "Optimize and Manage Process Based Production",
+          "Sequence and Manage Flow Based Production",
+          "Process Supply Orders",
+          "Manage Supply Orders"
+        ],
+        "Execute Production": [
+          "Issue and Dispense Materials",
+          "Execute Discrete Production",
+          "Execute Operation Outsourcing",
+          "Execute Lot Based Production",
+          "Execute Process Based Production",
+          "Execute Flow Based Production",
+          "Execute Production Subcontracting",
+          "Close Production"
+        ],
+        "Manage Production Costs": [
+          "Define Manufacturing Costs",
+          "Collect Production Costs",
+          "Collect Project Costs"
+        ],
+        "Manage Production Quality": [
+          "Establish Manufacturing Quality Requirements",
+          "Collect Manufacturing Quality Data",
+          "Manage Outside Processing Quality",
+          "Take Action Based on Quality Results"
+        ],
+        "Analyze Production": [
+          "Generate Production Intelligence",
+          "Analyze Production Performance"
+        ]
+      }
+    },
+    "l2_count": 18,
+    "l3_count": 76
+  },
+  "Product Lifecycle Management": {
+    "code": "PLM",
+    "standard": false,
+    "l1s": {
+      "Product Management": {
+        "Manage Product Portfolio": [
+          "Manage Product Portfolio Strategy",
+          "Manage Product Portfolio"
+        ],
+        "Administer Product Master Data": [
+          "Manage Master Data",
+          "Manage Reference Data",
+          "Manage Product Data Tools"
+        ],
+        "Manage Product Innovation": [
+          "Manage Product Ideas",
+          "Manage Product Concepts and Proposals",
+          "Manage Product Requirements"
+        ],
+        "Manage Product Development": [
+          "Manage Development Items",
+          "Manage Third Party Collaboration",
+          "Manage Product Documents & Designs",
+          "Manage Design Structures",
+          "Manage Prototyping"
+        ],
+        "Manage Product Commercialization": [
+          "Consolidate Product Data",
+          "Manage Product Introduction",
+          "Manage Product Definition",
+          "Manage Product Readiness",
+          "Manage Product Launch"
+        ],
+        "Manage Product Quality": [
+          "Establish Quality Control Requirements",
+          "Manage Product Inspection",
+          "Collect Quality Data",
+          "Determine Disposition & Corrective Action",
+          "Issue Resolution"
+        ],
+        "Manage Product Data Governance": [
+          "Manage Product Change Requests",
+          "Manage Product Change Orders",
+          "Publish Change"
+        ],
+        "Manage Product Retirement": [
+          "Perform Cross-Functional Impact Assessment",
+          "Establish Retirement Plan",
+          "Execute Retirement Plan"
+        ],
+        "Analyze Product Lifecycle": [
+          "Generate Product Intelligence",
+          "Monitor Product Performance & Drive Improvements"
+        ]
+      }
+    },
+    "l2_count": 9,
+    "l3_count": 31
+  },
+  "Project to Result": {
+    "code": "P2R",
+    "standard": true,
+    "l1s": {
+      "Project Management": {
+        "Manage Project Portfolio": [
+          "Define Investment Criteria",
+          "Define Project Requirements",
+          "Track and Manage project Requirements",
+          "Estimate Project Cost and Timeline",
+          "Submit Project Request",
+          "Receive Project Requests",
+          "Collect Current Active Project Information",
+          "Evaluate, Prioritize and Balance Project Portfolio",
+          "Select and Approve Projects",
+          "Allocate Funds and Resources",
+          "Monitor and Control Project Portfolio",
+          "Manage Programs"
+        ],
+        "Manage Grants": [
+          "Create Award, Contact and Budgets",
+          "Manage Grants Project Budgets",
+          "Manage Grants Oversight & Reporting",
+          "Manage Award Grants Close Process"
+        ],
+        "Initiate Project": [
+          "Create and Maintain Project Contract",
+          "Define Project",
+          "Define Project Budget",
+          "Manage Project Rate Schedule"
+        ],
+        "Plan Project": [
+          "Define Project Scope and Deliverables",
+          "Define Project Plan Tasks and Schedule",
+          "Define Project Staffing Plan",
+          "Define Project Subcontract Plan",
+          "Define Project Equipment Plan",
+          "Define Project Material Plan",
+          "Define Project Communication Plan",
+          "Define Project Risk Plan",
+          "Submit Project Plan for Approval",
+          "Approve Project Plan"
+        ],
+        "Manage Project Resources": [
+          "Create Resource Demand Forecast",
+          "Manage Resource Supply",
+          "Match Supply to Demand",
+          "Identify Surpluses and Shortfalls",
+          "Establish Resource Plan",
+          "Manage Resource Demand",
+          "Evaluate and Assign Resources",
+          "Maintain Resource Assignments",
+          "Manage Resource Utilization and Analytics"
+        ],
+        "Execute Project": [
+          "Launch Project",
+          "Execute Project Tasks and Deliverables"
+        ],
+        "Manage Project Costs": [
+          "Capture Project Costs",
+          "Process Project Cost Transactions",
+          "Distribute Overhead Costs to Projects",
+          "Record Accounting for Project Costs",
+          "Review and Adjust Project Costs",
+          "Allocate Project Costs",
+          "Record Capital Asset Costs",
+          "Project Period Close"
+        ],
+        "Manage Project Contracts": [
+          "Manage Project Contract Revenue",
+          "Prepare for Project Billing",
+          "Manage Project Contract Billing"
+        ],
+        "Analyze and Control Project": [
+          "Track Project Progress",
+          "Manage Project Changes",
+          "Manage Project Budget",
+          "Manage Project Forecast",
+          "Manage Project Issues",
+          "Manage Project Risks",
+          "Generate Project Management Intelligence",
+          "Analyze Project Management Performance",
+          "Manage Project Performance",
+          "Communicate Project Status"
+        ],
+        "Close Project": [
+          "Complete Project",
+          "Closeout Project and Conduct Post-Mortem",
+          "Close Project Contract"
+        ]
+      }
+    },
+    "l2_count": 10,
+    "l3_count": 65
+  },
+  "Record to Report": {
+    "code": "R2R",
+    "standard": true,
+    "l1s": {
+      "Financial Control": {
+        "Manage Revenue": [
+          "Receive Revenue and Adjustment Information",
+          "Process Revenue and Adjustments",
+          "Record Accounting for Revenue Transactions",
+          "Reconcile Revenue with Billing Information",
+          "Manage Revenue Compliance",
+          "Manage Customer Revenue Lifecycle",
+          "Close Revenue Accounting Period"
+        ],
+        "Maintain Accounting Master Data": [
+          "Maintain Business Unit Data",
+          "Maintain Legal Entity Data",
+          "Maintain Data Access Set Data",
+          "Maintain Cost Organization Data"
+        ],
+        "Manage Budgets": [
+          "Define Budget Components",
+          "Enter Budgets",
+          "Monitor Budgets",
+          "Close Budgets",
+          "Manage Funds Reservations"
+        ],
+        "Capture Transactions": [
+          "Define Allocations and Periodic Entries",
+          "Manage Subledgers",
+          "Record and Edit Standard Journal Entries",
+          "Record Allocations and Periodic Entries",
+          "Manage Intercompany Transactions",
+          "Approve Journals",
+          "Post Journal Entries and Update Ledger Balances"
+        ],
+        "Manage Direct Taxes": [
+          "Tax Reporting Preparations",
+          "Update Return to Accrual Amounts",
+          "Book to Tax Adjustments",
+          "Calculate Deferred Tax",
+          "Calculate and Reconcile Effective Tax Rate (ETR)",
+          "Prepare Tax Journal Entry",
+          "Manage Consolidated Tax Provision",
+          "Manage CBCR Filings (Country by Country)",
+          "Calculate and Manage Pillar 2 Filings",
+          "Manage Tax Filing"
+        ],
+        "Manage Indirect Taxes": [
+          "Manage External Taxable Transactions",
+          "Manage Transaction Taxes",
+          "External Tax Partner Integration",
+          "Calculate Transaction Taxes",
+          "Prepare Transaction Tax Reports",
+          "Manage Withholding Taxes",
+          "Prepare Withholding Tax Reports"
+        ],
+        "Manage Cost and Profit Planning": [
+          "Manage Cost Estimates",
+          "Analyze Product Costs"
+        ],
+        "Manage Receipt Accounting": [
+          "Record Receipt Accounting",
+          "Review Receipt Accounting"
+        ],
+        "Manage Cost Accounting": [
+          "Define Costs",
+          "Manage Standard Costs",
+          "Record Cost Accounting",
+          "Review Cost Accounting",
+          "Manage Inventory Valuation",
+          "Manage Period End",
+          "Audit Cost Accounting",
+          "Analyze Product Costs and Profitability"
+        ],
+        "Close Accounting Period": [
+          "Define Revaluations",
+          "Manage Corporate Close Process",
+          "Revalue Account Balances",
+          "Translate Multiple Currency Balances",
+          "Reconcile Accounts",
+          "Close Ledgers",
+          "Archive and Purge Ledger Information",
+          "Reconciliation Compliance"
+        ]
+      },
+      "Financial Consolidation and Reporting": {
+        "Financial Close Orchestration": [
+          "Prepare Close Tasks",
+          "Publish Close Process",
+          "Monitor Close Process",
+          "End\u00a0Close Process"
+        ],
+        "Consolidate Financial Information": [
+          "Pre-Consolidation Close Preparations",
+          "Manage Financial Data Collection",
+          "Manage Foreign Currency Translations",
+          "Reconcile Intercompany",
+          "Manage Eliminations",
+          "Validate Financial Consolidations"
+        ],
+        "Manage Financial Reporting and Analysis": [
+          "Prepare Financial Reports",
+          "Analyze Financial Performance",
+          "Prepare and Publish Company Reports"
+        ]
+      },
+      "Cash and Treasury Management": {
+        "Manage Cash": [
+          "Manage Cash Pools",
+          "Manage Cash Positioning and Forecasting",
+          "Manage In-House Banking"
+        ],
+        "Manage Cash Transactions": [
+          "Maintain Cash Transactions",
+          "Manage Customer and Supplier Balance Netting",
+          "Record Accounting for Cash Transactions"
+        ],
+        "Manage Investment and Debt": [
+          "Capture Investment and Debt Deals",
+          "Administer Investment and Debt",
+          "Record Accounting for Investment and Debt"
+        ],
+        "Manage Risk": [
+          "Determine Risk Exposures",
+          "Manage Financial Risk",
+          "Record Hedge Accounting"
+        ],
+        "Manage Banking": [
+          "Manage Bank Relationships",
+          "Manage Bank Statements",
+          "Record Accounting for External Cash Transactions"
+        ],
+        "Analyze Cash Management": [
+          "Generate Cash Management Intelligence",
+          "Analyze Cash Management Performance"
+        ]
+      }
+    },
+    "l2_count": 19,
+    "l3_count": 90
+  },
+  "Request to Resolution": {
+    "code": "SR2R",
+    "standard": false,
+    "l1s": {
+      "Customer Service": {
+        "Manage Customer Service": [
+          "Supervise Agents",
+          "Manage Knowledge Base",
+          "Manage Customer Service Resources",
+          "Manage Customer Service Schedules",
+          "Manage Customer Service Work"
+        ],
+        "Manage Web Presence": [
+          "Manage Sites",
+          "Manage Content",
+          "Manage Catalog and Product Merchandising",
+          "Manage Call Deflection Program"
+        ],
+        "Manage Customer Self-Service Users": [
+          "Manage Users and Profiles",
+          "Manage Security and Permissions",
+          "Manage Registration, Authentication and Login",
+          "Maintain Account",
+          "Manage Hierarchy Relationships",
+          "Define Service Coverage Template"
+        ],
+        "Deliver Customer Care": [
+          "Facilitate Live Chat",
+          "Customer Self Service Activity",
+          "Raise Service Request",
+          "Maintain Customer Contact Information",
+          "Review Customer Service Request",
+          "Diagnose Incident",
+          "Manage Escalations",
+          "Manage Customer Service Activities",
+          "Offer Cross-Sell or Upsell",
+          "Perform Remote Fulfilment Requests",
+          "Update Knowledge Base",
+          "Request Customer Feedback"
+        ],
+        "Analyze Customer Service": [
+          "Generate Customer Service Intelligence",
+          "Analyze Customer Service Performance",
+          "Analyze Field Service Performance"
+        ]
+      },
+      "Field Service": {
+        "Manage Spare Parts Logistics": [
+          "Plan Technician Inventory",
+          "Plan Warehouse Inventory",
+          "Replenish Technician Inventory",
+          "Replenish Warehouse Inventory",
+          "Process Excess Returns",
+          "Expedite Priority Orders for Service Technicians",
+          "Recover and Consolidate Defectives",
+          "Repair Defective Returns"
+        ],
+        "Deliver Field Service": [
+          "Schedule and Dispatch Onsite Field Service",
+          "Source and Ship Spare Parts",
+          "Manage Depot Repair",
+          "Deliver In-Moment Cross-/Up-Sell Action"
+        ],
+        "Manage Field Stock": [
+          "Process Debrief"
+        ]
+      }
+    },
+    "l2_count": 8,
+    "l3_count": 43
+  },
+  "Risk and Compliance": {
+    "code": "RAC",
+    "standard": false,
+    "l1s": {
+      "Risk and Compliance": {
+        "Manage Risks and Controls": [
+          "Identify and Manage Business Risk",
+          "Establish Internal Control Program",
+          "Establish Business Process Controls",
+          "Create and Monitor Application Access Controls",
+          "Create and Monitor Transaction Controls",
+          "Create and Monitor Application Configuration Controls",
+          "Manage User Access Certification",
+          "Manage Internal Risks, Controls and Processes",
+          "Manage IT Internal Risks, Controls and Processes",
+          "Assess and Adjust Business Process Controls",
+          "Review and Evaluate Internal Controls",
+          "Assess Effectiveness of Internal Controls",
+          "Conduct Independent Audit and Review of Internal Controls",
+          "Attest to Financial Statements and Internal Controls",
+          "Monitor Internal Controls",
+          "Certify Financial Statements and Internal Controls"
+        ],
+        "Manage Regulatory Compliance": [
+          "Analyze Regulatory Compliance Requirements",
+          "Establish Regulatory Compliance Processes",
+          "Manage Signature-Based Approval",
+          "Audit Regulatory Compliance"
+        ]
+      }
+    },
+    "l2_count": 2,
+    "l3_count": 20
+  },
+  "Source to Pay": {
+    "code": "S2P",
+    "standard": true,
+    "l1s": {
+      "Sourcing": {
+        "Manage Supplier Negotiations": [
+          "Determine Sourcing Requirements",
+          "Create Negotiation",
+          "Approve Negotiation",
+          "Capture Supplier Response",
+          "Manage Negotiation Lifecycle",
+          "Evaluate Negotiation",
+          "Amend Negotiation",
+          "Approve Award",
+          "Award Negotiation"
+        ],
+        "Manage Supplier Agreements": [
+          "Manage Supplier Agreement Standards and Business Rules",
+          "Create Supplier Agreement",
+          "Approve Supplier Agreement",
+          "Dispatch Supplier Agreement",
+          "Manage Supplier Agreement Lifecycle",
+          "Amend Supplier Agreement"
+        ],
+        "Manage Supplier Information": [
+          "Manage Supplier Item Information",
+          "Manage Supplier Registrations",
+          "Manage Supplier Profiles",
+          "Manage Supplier Qualifications"
+        ],
+        "Manage Procurement Catalog": [
+          "Manage Procurement Content"
+        ],
+        "Manage Supplier Contracts": [
+          "Manage Supplier Contract Policy and Standards",
+          "Create Supplier Contract",
+          "Negotiate Supplier Contract",
+          "Approve Supplier Contract",
+          "Monitor Supplier Contract",
+          "Manage Supplier Contract Releases",
+          "Amend Supplier Contract",
+          "Renew Supplier Contract",
+          "Close Supplier Contract"
+        ]
+      },
+      "Purchasing": {
+        "Manage Requisitions": [
+          "Create Requisition",
+          "Approve Requisition",
+          "Process Requisition Lines",
+          "Manage Requisition Lifecycle",
+          "Amend Requisition",
+          "Internal Material Transfer Requisition"
+        ],
+        "Track and Manage Delivery of Goods and Services": [
+          "Receive Goods or Service",
+          "Manage Receipts"
+        ],
+        "Manage Purchase Orders": [
+          "Create Purchase Order",
+          "Approve Purchase Order",
+          "Dispatch Purchase Order",
+          "Manage Purchase Order Lifecycle",
+          "Amend Purchase Order",
+          "Manage Purchase Order Lifecycle Electronic Data Interface (EDI)",
+          "Manage Purchase Order Lifecycle (Non-EDI)"
+        ],
+        "Manage Procurement Cards": [
+          "Issue Procurement Cards",
+          "Verify Procurement Card Transactions",
+          "Process Procurement Card Transactions"
+        ]
+      },
+      "Payables": {
+        "Manage Invoices": [
+          "Submit Invoices",
+          "Receive and Process Invoices",
+          "Audit Invoices",
+          "Approve Invoices",
+          "Record Accounting for Invoices",
+          "Process Invoices for Rebate Claims"
+        ],
+        "Manage Payments": [
+          "Prepare and Record Payments",
+          "Process Payment Files",
+          "Record Accounting for Payments"
+        ],
+        "Manage Accounts Payable Balances": [
+          "Analyze Accounts Payable Balances",
+          "Manage Accounts Payable Disputes",
+          "Close Payables Period"
+        ],
+        "Analyze Procurement": [
+          "Evaluate Procurement Performance",
+          "Evaluate Supplier Performance",
+          "Analyze Spend"
+        ],
+        "Manage Expenses": [
+          "Maintain Expense Policies and Rules",
+          "Maintain Employee Profile",
+          "Request Travel Authorization or Cash Advance",
+          "Process Travel Authorization or Cash Advance",
+          "Manage Trips",
+          "Incur Expenses (Offline)",
+          "Manage Credit Card Data",
+          "Enter Expense Report",
+          "Approve Expense Report",
+          "Audit Expense Report",
+          "Process Expense Reimbursements",
+          "Analyze Expenses",
+          "Provide Expense Employee Help Desk Support"
+        ]
+      }
+    },
+    "l2_count": 14,
+    "l3_count": 75
+  },
+  "Target to Lead": {
+    "code": "T2L",
+    "standard": false,
+    "l1s": {
+      "Marketing": {
+        "Define Marketing Strategy, Plan and Budget": [
+          "Define Marketing Strategy",
+          "Define Enterprise Contact Strategy",
+          "Define High-Level Objectives and Initiatives and Establish Budgets",
+          "Approve Campaigns and Budget Requests",
+          "Establish Marketing Calendar",
+          "Establish High-Level Segments and Contact Planning Rules",
+          "Establish Marketing Measurement Criteria",
+          "Define Marketing Plans",
+          "Define Marketing Campaigns",
+          "Define Partner Business Plans",
+          "Plan and Source Marketing Collateral",
+          "Define End-to-End Customer Experience Strategy",
+          "Define Advertising Strategy"
+        ],
+        "Develop Tactical Campaigns": [
+          "Define Segmentation Strategy",
+          "Define Communication Strategy",
+          "Design and Develop Marketing Content",
+          "Approve Marketing Content",
+          "Implement Marketing Content",
+          "Establish Campaign Calendar",
+          "Design Marketing Campaigns",
+          "Forecast Campaign Expenses and Request Budget",
+          "Identify Sales Prospects and Target Products",
+          "Define Automated / Always On Campaign Flows",
+          "Connect Campaigns into Journeys"
+        ],
+        "Execute Campaigns": [
+          "Test Campaign Readiness",
+          "Launch Campaigns",
+          "Manage Responses",
+          "Manage and Track Marketing Expenses"
+        ],
+        "Manage Leads": [
+          "Register and Approve Leads",
+          "Process Leads",
+          "Follow Up Leads",
+          "Collect & Manage Consent",
+          "Collect & Manage Interests",
+          "Collect & Manage Preferences",
+          "Collect & Manage Contact Details",
+          "Collect & Manage Behavioral Data",
+          "Collect & Manage Transactional Data",
+          "Develop & Manage Signup Forms",
+          "Manage Lead Scored"
+        ],
+        "Manage Trade Promotions": [
+          "Establish Promotions",
+          "Define Trade Promotion Campaigns",
+          "Execute Trade Promotion Campaigns",
+          "Authorize Payments and Create Claims",
+          "Process Claims for Payment",
+          "Record Promotion Liability Entries"
+        ],
+        "Define Loyalty Strategy": [
+          "Define Loyalty Objectives",
+          "Establish Loyalty Plans",
+          "Define Loyalty Partnership Strategy",
+          "Define Loyalty Program Structure",
+          "Define Loyalty Member Acquisition Strategy",
+          "Define Loyalty Product Portfolio",
+          "Define Advocacy & Referral Strategy"
+        ],
+        "Analyze Marketing": [
+          "Generate Marketing Intelligence",
+          "Analyze Marketing Performance",
+          "Evaluate Marketing Effectiveness",
+          "Evaluate Promotions and Pricing Effectiveness",
+          "Evaluate Loyalty Program Effectiveness"
+        ],
+        "Manage Loyalty Programs": [
+          "Define Loyalty Programs",
+          "Enroll Loyalty Partners",
+          "Manage Loyalty Partnerships",
+          "Define Loyalty Promotions",
+          "Manage Loyalty Product Portfolio",
+          "Manage Loyalty Memberships",
+          "Execute Loyalty Promotions",
+          "Execute Advocacy & Referral Strategy"
+        ],
+        "Plan Pricing": [
+          "Establish Pricing Segments and Strategies",
+          "Establish Pricing Rules"
+        ],
+        "Manage Pricing": [
+          "Create Pricing Rules",
+          "Run Pricing Rules",
+          "Enforce Pricing Rules"
+        ],
+        "Analyze Pricing": [
+          "Analyze Pricing Performance",
+          "Generate Pricing Intelligence"
+        ]
+      }
+    },
+    "l2_count": 11,
+    "l3_count": 72
+  }
+}

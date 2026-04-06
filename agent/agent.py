@@ -1,6 +1,6 @@
 """
 OracleAgent — the core autonomous agent loop.
-Uses Claude's tool_use API to reason, analyse portal jobs,
+Uses the AI tool_use API to reason, analyse portal jobs,
 evaluate quality, ingest Oracle Fusion / OIC knowledge, and self-improve.
 """
 
@@ -188,7 +188,7 @@ class OracleAgent:
         """
         Run one full agent cycle:
         1. Login to portal
-        2. Claude tool_use loop (max MAX_TOOL_ITERATIONS)
+        2. LLM tool_use loop (max MAX_TOOL_ITERATIONS)
         3. Return summary
         """
         start = time.time()
@@ -256,7 +256,7 @@ class OracleAgent:
     # ── Anthropic tool-use loop ────────────────────────────────────────────────
 
     async def _run_tool_loop_anthropic(self) -> dict:
-        """Multi-turn Claude tool_use loop (Anthropic provider)."""
+        """Multi-turn LLM tool_use loop (Anthropic provider)."""
         messages = [{"role": "user", "content": self._RUN_PROMPT}]
         jobs_analysed = 0
         improvements = 0
@@ -328,7 +328,7 @@ class OracleAgent:
     # ── OpenAI-compatible tool loop (Groq / OpenAI) ───────────────────────────
 
     async def _run_tool_loop_openai(self) -> dict:
-        """Multi-turn function-calling loop for OpenAI-compatible providers (Groq, OpenAI)."""
+        """Multi-turn function-calling loop for OpenAI-compatible providers (Groq, OpenAI, etc.)."""
         import json as _json
 
         openai_tools = to_openai_tools(TOOL_DEFINITIONS)

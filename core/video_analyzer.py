@@ -1,6 +1,6 @@
 """
 Video Analyzer — AI-powered test step extraction from Oracle Fusion screen recordings.
-Extracts frames using OpenCV, analyzes with Claude/OpenAI Vision API.
+Extracts frames using OpenCV, analyzes with a vision-capable LLM (Anthropic, OpenAI, Gemini, etc.).
 """
 import base64, json, logging, time, os, tempfile
 from typing import Callable, Optional
@@ -116,7 +116,7 @@ def extract_frames(video_path: str, interval_secs: float = 2.0, max_frames: int 
 
 
 def _call_vision_anthropic(client, model: str, frames: list, step_offset: int) -> list:
-    """Analyze a batch of frames with Anthropic Claude Vision."""
+    """Analyze a batch of frames using the Anthropic Vision API."""
     content = [
         {
             "type": "text",
