@@ -1,0 +1,818 @@
+{
+  "kb_id": "10285203-a5ad-4914-b82b-f4209f03461f",
+  "entry_type": "test_generation",
+  "created_at": "2026-03-17T02:28:04.738886+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "SCM",
+    "oracle_release": "22C",
+    "doc_type": "TDD",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "65999fa1-d875-403f-ad5b-1291bd7891a0_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": "Inventory Management"
+  },
+  "keywords": [
+    "22c",
+    "fulfillment",
+    "inspect",
+    "inventory",
+    "item master",
+    "load",
+    "lot number",
+    "material",
+    "order management",
+    "receive",
+    "scm",
+    "serial number",
+    "shipping",
+    "subinventory",
+    "supply chain",
+    "tdd",
+    "warehouse"
+  ],
+  "summary": {
+    "scenarios_count": 2,
+    "test_cases_count": 6,
+    "requirements_count": 2,
+    "elapsed_seconds": 42.7,
+    "positive_count": 2,
+    "negative_count": 2,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Inventory Management",
+    "module": "SCM",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Inbound Materials Management",
+        "description": "The Inventory Inbound Material Management processes involve Receiving Agent, Warehouse Operator, Warehouse Manager and Inventory Manager roles. Inbound Logistics Management involves creation of Purchase Order & Transfer Order Receipts, Inspect, Put-Away, Correction and Returns.",
+        "roles": [
+          "Receiving Agent",
+          "Warehouse Operator",
+          "Warehouse Manager",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Active supplier",
+          "Open purchase order",
+          "Available inventory organization"
+        ],
+        "navigation_path": "Navigator > Procurement > Receiving",
+        "workflow_steps": [
+          "Receive Load",
+          "Inspect Material",
+          "Put Away Loads",
+          "Manage Supplier Returns"
+        ],
+        "business_rules": [
+          "PO amount > 10000 requires VP approval"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Manage Inventory",
+        "description": "Manage inventory to improve inventory visibility, ensure inventory accuracy, reduce inventory levels, and control inventory operations.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Active inventory organization",
+          "Available inventory"
+        ],
+        "navigation_path": "Navigator > Inventory > Manage Inventory",
+        "workflow_steps": [
+          "Manage Inventory Transactions",
+          "Review Inventory Balances",
+          "Define ABC Classifications"
+        ],
+        "business_rules": [
+          "Inventory level < minimum threshold triggers replenishment"
+        ],
+        "complexity": "Medium",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-003",
+        "name": "Outbound Materials Management",
+        "description": "Manage outbound logistics quickly and accurately process shipments and satisfy customer demand.",
+        "roles": [
+          "Shipping Agent",
+          "Warehouse Operator"
+        ],
+        "preconditions": [
+          "Active sales order",
+          "Available inventory"
+        ],
+        "navigation_path": "Navigator > Order Management > Shipping",
+        "workflow_steps": [
+          "Reserve Inventory",
+          "Manage and Release Pick Waves",
+          "Pick Loads"
+        ],
+        "business_rules": [
+          "Sales order > 100 units requires special handling"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "Receive Load",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Inventory is updated correctly after receiving load",
+        "validation_rules": [
+          "PO Number: mandatory, max 20 chars",
+          "Supplier: mandatory, max 50 chars"
+        ],
+        "business_rules": [
+          "PO amount > 10000 requires VP approval"
+        ],
+        "field_definitions": [
+          {
+            "field": "PO Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": [
+              "PO-001",
+              "PO-002"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid PO Number: PO Number is required"
+        ],
+        "data_elements": [
+          "PO Number",
+          "Supplier"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "description": "Inspect Material",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Material is inspected correctly",
+        "validation_rules": [
+          "Material: mandatory, max 50 chars"
+        ],
+        "business_rules": [
+          "Material inspection is required for all incoming shipments"
+        ],
+        "field_definitions": [
+          {
+            "field": "Material",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 50,
+            "valid_values": [
+              "Material-001",
+              "Material-002"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid Material: Material is required"
+        ],
+        "data_elements": [
+          "Material"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "SCM-001",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validates receiving load with valid data and authorized role",
+      "tc_name": "SCM - Inventory Management - Receive Load - Positive",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as Warehouse Manager role",
+        "Supplier exists with status Active",
+        "Open purchase order exists"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Item Description": "Widget Assembly Part A",
+        "Organization": "M1 Seattle Manufacturing",
+        "Subinventory": "FGI-FINISHED-GOODS",
+        "Quantity": "100",
+        "Unit of Measure": "EA",
+        "Lot Number": "LOT-2026-001",
+        "Serial Number": "SN-2026-00001",
+        "Source Organization": "M1 Seattle Manufacturing",
+        "Destination Organization": "V1 Vision Operations",
+        "PO Number": "PO-001",
+        "Supplier": "ACME Corp"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receiving' in the Supply Chain Execution section",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Receipt' in the Receiving workarea",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving > Create Receipt",
+          "ui_element": "Create Receipt",
+          "test_data_value": null,
+          "expected_result": "Create Receipt form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'PO-001' in the PO Number field",
+          "navigation_path": "",
+          "ui_element": "PO Number",
+          "test_data_value": "PO-001",
+          "expected_result": "PO Number field shows 'PO-001'"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter 'ACME Corp' in the Supplier field",
+          "navigation_path": "",
+          "ui_element": "Supplier",
+          "test_data_value": "ACME Corp",
+          "expected_result": "Supplier field shows 'ACME Corp'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Receipt is created and saved successfully"
+        }
+      ],
+      "expected_final_outcome": "The receipt is created and saved successfully",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create a supplier and open purchase order before test",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle API",
+      "oracle_notes": "Requires Warehouse Manager role",
+      "created_date": "2026-03-17"
+    },
+    {
+      "s_no": 2,
+      "tc_id": "SCM-002",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validates receiving load with missing PO Number",
+      "tc_name": "SCM - Inventory Management - Receive Load - Negative",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Warehouse Manager role",
+        "Supplier exists with status Active",
+        "Open purchase order exists"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Item Description": "Widget Assembly Part A",
+        "Organization": "M1 Seattle Manufacturing",
+        "Subinventory": "FGI-FINISHED-GOODS",
+        "Quantity": "100",
+        "Unit of Measure": "EA",
+        "Lot Number": "LOT-2026-001",
+        "Serial Number": "SN-2026-00001",
+        "Source Organization": "M1 Seattle Manufacturing",
+        "Destination Organization": "V1 Vision Operations",
+        "PO Number": "",
+        "Supplier": "ACME Corp"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receiving' in the Supply Chain Execution section",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Receipt' in the Receiving workarea",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving > Create Receipt",
+          "ui_element": "Create Receipt",
+          "test_data_value": null,
+          "expected_result": "Create Receipt form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter '' in the PO Number field",
+          "navigation_path": "",
+          "ui_element": "PO Number",
+          "test_data_value": "",
+          "expected_result": "PO Number field shows ''"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter 'ACME Corp' in the Supplier field",
+          "navigation_path": "",
+          "ui_element": "Supplier",
+          "test_data_value": "ACME Corp",
+          "expected_result": "Supplier field shows 'ACME Corp'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Error message is displayed",
+          "expected_error_message": "PO Number is required"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed indicating that PO Number is required",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "PO Number is required",
+      "test_data_setup": "Create a supplier and open purchase order before test",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle API",
+      "oracle_notes": "Requires Warehouse Manager role",
+      "created_date": "2026-03-17"
+    },
+    {
+      "s_no": 3,
+      "tc_id": "SCM-003",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validates receiving load with PO Number exceeding maximum length",
+      "tc_name": "SCM - Inventory Management - Receive Load - Boundary",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Warehouse Manager role",
+        "Supplier exists with status Active",
+        "Open purchase order exists"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Item Description": "Widget Assembly Part A",
+        "Organization": "M1 Seattle Manufacturing",
+        "Subinventory": "FGI-FINISHED-GOODS",
+        "Quantity": "100",
+        "Unit of Measure": "EA",
+        "Lot Number": "LOT-2026-001",
+        "Serial Number": "SN-2026-00001",
+        "Source Organization": "M1 Seattle Manufacturing",
+        "Destination Organization": "V1 Vision Operations",
+        "PO Number": "PO-0012345678901234567890",
+        "Supplier": "ACME Corp"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receiving' in the Supply Chain Execution section",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Receipt' in the Receiving workarea",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving > Create Receipt",
+          "ui_element": "Create Receipt",
+          "test_data_value": null,
+          "expected_result": "Create Receipt form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'PO-0012345678901234567890' in the PO Number field",
+          "navigation_path": "",
+          "ui_element": "PO Number",
+          "test_data_value": "PO-0012345678901234567890",
+          "expected_result": "PO Number field shows 'PO-0012345678901234567890'"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter 'ACME Corp' in the Supplier field",
+          "navigation_path": "",
+          "ui_element": "Supplier",
+          "test_data_value": "ACME Corp",
+          "expected_result": "Supplier field shows 'ACME Corp'"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Error message is displayed",
+          "expected_error_message": "PO Number exceeds maximum length of 20 characters"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed indicating that PO Number exceeds maximum length",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "PO Number exceeds maximum length of 20 characters",
+      "test_data_setup": "Create a supplier and open purchase order before test",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle API",
+      "oracle_notes": "Requires Warehouse Manager role",
+      "created_date": "2026-03-17"
+    },
+    {
+      "s_no": 4,
+      "tc_id": "SCM-004",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validates inspecting material with valid data",
+      "tc_name": "SCM - Inventory Management - Inspect Material - Positive",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as Warehouse Manager role",
+        "Material exists with status Active"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Item Description": "Widget Assembly Part A",
+        "Organization": "M1 Seattle Manufacturing",
+        "Subinventory": "FGI-FINISHED-GOODS",
+        "Quantity": "100",
+        "Unit of Measure": "EA",
+        "Lot Number": "LOT-2026-001",
+        "Serial Number": "SN-2026-00001",
+        "Source Organization": "M1 Seattle Manufacturing",
+        "Destination Organization": "V1 Vision Operations",
+        "Material": "Material-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in the Supply Chain Execution section",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Inventory Management",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Inspect Material' in the Inventory Management workarea",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Inspect Material",
+          "ui_element": "Inspect Material",
+          "test_data_value": null,
+          "expected_result": "Inspect Material form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'Material-001' in the Material field",
+          "navigation_path": "",
+          "ui_element": "Material",
+          "test_data_value": "Material-001",
+          "expected_result": "Material field shows 'Material-001'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Material is inspected and saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Material is inspected and saved successfully",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create a material before test",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle API",
+      "oracle_notes": "Requires Warehouse Manager role",
+      "created_date": "2026-03-17"
+    },
+    {
+      "s_no": 5,
+      "tc_id": "SCM-005",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validates inspecting material with missing material",
+      "tc_name": "SCM - Inventory Management - Inspect Material - Negative",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Warehouse Manager role",
+        "Material exists with status Active"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Item Description": "Widget Assembly Part A",
+        "Organization": "M1 Seattle Manufacturing",
+        "Subinventory": "FGI-FINISHED-GOODS",
+        "Quantity": "100",
+        "Unit of Measure": "EA",
+        "Lot Number": "LOT-2026-001",
+        "Serial Number": "SN-2026-00001",
+        "Source Organization": "M1 Seattle Manufacturing",
+        "Destination Organization": "V1 Vision Operations",
+        "Material": ""
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in the Supply Chain Execution section",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Inventory Management",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Inspect Material' in the Inventory Management workarea",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Inspect Material",
+          "ui_element": "Inspect Material",
+          "test_data_value": null,
+          "expected_result": "Inspect Material form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter '' in the Material field",
+          "navigation_path": "",
+          "ui_element": "Material",
+          "test_data_value": "",
+          "expected_result": "Material field shows ''"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Error message is displayed",
+          "expected_error_message": "Material is required"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed indicating that material is required",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Material is required",
+      "test_data_setup": "Create a material before test",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle API",
+      "oracle_notes": "Requires Warehouse Manager role",
+      "created_date": "2026-03-17"
+    },
+    {
+      "s_no": 6,
+      "tc_id": "SCM-006",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validates inspecting material with material exceeding maximum length",
+      "tc_name": "SCM - Inventory Management - Inspect Material - Boundary",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Warehouse Manager role",
+        "Material exists with status Active"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Item Description": "Widget Assembly Part A",
+        "Organization": "M1 Seattle Manufacturing",
+        "Subinventory": "FGI-FINISHED-GOODS",
+        "Quantity": "100",
+        "Unit of Measure": "EA",
+        "Lot Number": "LOT-2026-001",
+        "Serial Number": "SN-2026-00001",
+        "Source Organization": "M1 Seattle Manufacturing",
+        "Destination Organization": "V1 Vision Operations",
+        "Material": "Material-0012345678901234567890"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Warehouse Manager",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Inventory Management' in the Supply Chain Execution section",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Inventory Management",
+          "test_data_value": null,
+          "expected_result": "Inventory Management workarea page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Inspect Material' in the Inventory Management workarea",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Inspect Material",
+          "ui_element": "Inspect Material",
+          "test_data_value": null,
+          "expected_result": "Inspect Material form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter 'Material-0012345678901234567890' in the Material field",
+          "navigation_path": "",
+          "ui_element": "Material",
+          "test_data_value": "Material-0012345678901234567890",
+          "expected_result": "Material field shows 'Material-0012345678901234567890'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "",
+          "ui_element": "Save and Close",
+          "test_data_value": null,
+          "expected_result": "Error message is displayed",
+          "expected_error_message": "Material exceeds maximum length of 50 characters"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed indicating that material exceeds maximum length",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Material exceeds maximum length of 50 characters",
+      "test_data_setup": "Create a material before test",
+      "automation_feasibility": "High",
+      "automation_notes": "Can be automated using Oracle API",
+      "oracle_notes": "Requires Warehouse Manager role",
+      "created_date": "2026-03-17"
+    }
+  ]
+}

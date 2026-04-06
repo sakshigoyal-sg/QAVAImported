@@ -1,0 +1,380 @@
+{
+  "kb_id": "58fa7ca0-0ae1-428a-a924-52870d91616d",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-17T09:45:17.468742+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "financials - general ledger",
+    "financials - payables",
+    "human capital management - core hr",
+    "human capital management - talent management",
+    "platform - security",
+    "procurement - supplier management",
+    "projects - project management",
+    "scm - order management"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 5,
+    "breaking_changes": 0,
+    "elapsed_seconds": 44.1
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "Extensive Redwood UI enablement for core HR processes and setup pages significantly alters user experience and configuration management.",
+      "impact_description": "The Redwood experience is broadly enabled for Person Management and Workforce Structures. Functional Setup Manager (FSM) now launches Redwood setup pages directly for Document Types and Workforce Structures, changing administrator workflows. Data export/import behavior for setup data changes when Redwood is enabled for workforce structures, potentially impacting migrations.",
+      "affected_features": [
+        "Person Management UI (Redwood)",
+        "Employment Details UI (Redwood)",
+        "Workforce Structures Setup (Redwood)",
+        "Manage Document Types (Redwood)",
+        "FSM Navigation",
+        "Setup Data Export/Import"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > My Client Groups > Person Management; Navigator > My Client Groups > Workforce Structures; Navigator > Setup and Maintenance",
+      "key_changes": [
+        "FSM launches Redwood setup pages directly for specific areas",
+        "Redwood UI for Person Management and Employment",
+        "Redwood UI for Workforce Structures setup",
+        "Changes to setup data migration behavior for Redwood objects"
+      ]
+    },
+    {
+      "module_name": "Procurement - Supplier Management",
+      "severity": "High",
+      "severity_justification": "Significant new Redwood setup and expanded approval attributes for supplier registration and profile changes require mandatory configuration updates and extensive testing.",
+      "impact_description": "The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approval requirements. New approval-rule attributes are available for Business Classifications Changed, Contact Changed, and Payment Methods Changed, necessitating AME rule reviews.",
+      "affected_features": [
+        "Supplier Registration (Redwood)",
+        "Supplier Profile Management (Redwood)",
+        "Manage Supplier Profile Content",
+        "Supplier Approval Workflows"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Suppliers > Register Supplier; Navigator > Setup and Maintenance > Procurement > Supplier Configuration",
+      "key_changes": [
+        "New Redwood setup pages for supplier profile sections and required attachments",
+        "Expanded AME approval attributes for supplier changes",
+        "Redwood UI for supplier registration and profile updates"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "Redwood UI enhancements for journals and account inquiry improve usability but require user training, while intercompany enhancements might necessitate process adjustments.",
+      "impact_description": "The Journals and Account Inspector interfaces have received Redwood experience enhancements, improving usability for ledger and journal entries. Enhanced intercompany matching and reconciliation capabilities offer greater efficiency, but existing intercompany processes may need review and adjustment to leverage new features.",
+      "affected_features": [
+        "Create Journal (Redwood)",
+        "Manage Journals (Redwood)",
+        "Account Inspector (Redwood)",
+        "Intercompany Reconciliation",
+        "Automated Intercompany Matching"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > General Ledger > Journals; Navigator > General Ledger > Period Close > Intercompany Transactions",
+      "key_changes": [
+        "Redwood UI for Journal Entry and Inquiry",
+        "Redwood UI for Account Inspector",
+        "New options for Intercompany Matching and Reconciliation"
+      ]
+    },
+    {
+      "module_name": "Financials - Payables",
+      "severity": "Medium",
+      "severity_justification": "Redwood for invoice processing alters the user experience, while Intelligent Document Recognition (IDR) enhancements improve efficiency but require recalibration and testing.",
+      "impact_description": "The Invoice Workbench and related invoice entry processes are transitioning to the Redwood experience, streamlining user interaction. Intelligent Document Recognition (IDR) features have been enhanced for improved accuracy and new data extraction capabilities, requiring thorough testing with existing invoice templates and formats to maintain recognition rates.",
+      "affected_features": [
+        "Create Invoice (Redwood)",
+        "Manage Invoices (Redwood)",
+        "Intelligent Document Recognition (IDR) for Payables Invoices",
+        "Invoice Scanning and Upload"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Payables > Invoices > Create Invoice",
+      "key_changes": [
+        "Redwood UI for Invoice creation and management",
+        "Enhanced IDR capabilities for invoice data extraction",
+        "Potential changes to IDR processing rules and templates"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Talent Management",
+      "severity": "Medium",
+      "severity_justification": "Expanded Redwood experiences for performance and goals, along with new AI-driven features, require user training and validation of skill recommendations.",
+      "impact_description": "The Redwood experience is expanded for Performance Management and Goals, including anytime feedback and goal setup. New AI-driven skill recommendations are integrated, enhancing talent profiles and development plans. Users will need training on the new interfaces, and organizations should validate the accuracy and relevance of AI-generated recommendations.",
+      "affected_features": [
+        "Performance Document UI (Redwood)",
+        "Goals Management (Redwood)",
+        "Anytime Feedback (Redwood)",
+        "Skills Advisor / Recommendations",
+        "Talent Profile Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Performance; Navigator > My Client Groups > Goals",
+      "key_changes": [
+        "Redwood UI for Performance and Goals",
+        "Introduction of AI-powered skill recommendations",
+        "Enhanced anytime feedback functionality"
+      ]
+    },
+    {
+      "module_name": "SCM - Order Management",
+      "severity": "Medium",
+      "severity_justification": "Redwood UI for order entry and expanded order promising capabilities require user training and validation of order fulfillment logic.",
+      "impact_description": "The Redwood experience is now available for Order Entry and Order Lines, offering a more intuitive interface for sales order creation and management. Enhanced Order Promising capabilities provide more accurate delivery dates based on supply chain constraints. Existing order entry and fulfillment processes should be reviewed and tested to ensure compatibility and leverage new features.",
+      "affected_features": [
+        "Create Order (Redwood)",
+        "Manage Orders (Redwood)",
+        "Order Promising rules and capabilities",
+        "Global Order Promising"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Order Management > Orders",
+      "key_changes": [
+        "Redwood UI for Order Entry and Order Lines",
+        "Improved accuracy and configuration for Order Promising"
+      ]
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "severity": "Medium",
+      "severity_justification": "Redwood UI for project creation and task management alters the user experience, necessitating user training and regression testing for project-related transactions.",
+      "impact_description": "The Project Creation and Task Management functionalities have adopted the Redwood experience, streamlining project setup and execution. This change primarily affects the user interface and navigation for project managers and team members. Existing project processes, integrations, and reports should be validated against the new UI.",
+      "affected_features": [
+        "Create Project (Redwood)",
+        "Manage Projects (Redwood)",
+        "Manage Tasks (Redwood)",
+        "Project Structure and WBS"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Projects > Project Management > Project Financials",
+      "key_changes": [
+        "Redwood UI for Project Creation",
+        "Redwood UI for Task Management and Project Planning"
+      ]
+    },
+    {
+      "module_name": "Platform - Security",
+      "severity": "High",
+      "severity_justification": "Introduction of new security privileges and roles for Redwood pages requires a comprehensive review of existing custom roles to prevent access issues.",
+      "impact_description": "New security privileges and data security policies have been introduced to govern access to the new Redwood pages and functionalities across all pillars (e.g., HCM Person Management, Supplier Management, Financials Invoices). Existing custom roles will need a thorough review and potential updates to ensure continued access and appropriate segregation of duties.",
+      "affected_features": [
+        "Security Console",
+        "Role Based Access Control (RBAC)",
+        "Data Security Policies",
+        "Custom Roles and Privileges"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Tools > Security Console",
+      "key_changes": [
+        "New functional and data security privileges for Redwood UIs",
+        "Potential changes to existing privilege grants for modified pages",
+        "Impact on custom roles needing access to new Redwood functionality"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Options",
+      "severity": "High",
+      "description": "Numerous new profile options are introduced or modified to enable/disable Redwood experiences at a global or module-specific level. Mandatory review and update of profile option settings are required to control Redwood adoption and ensure consistent UI experiences.",
+      "action_required": "Review and configure the following profile options: 'ORA_FND_ENABLE_REDWOOD_UI' (Global Redwood UI), 'ORA_HCM_VBCS_PWA_ENABLED' (HCM Redwood UI), 'ORA_PER_EMPL_CLE_DASHBOARD_REDWOOD_ENABLED' (HCM Redwood Dashboard), 'ORA_PRC_ENABLE_REDWOOD_SUPPLIER_REG' (Procurement Supplier Registration Redwood). Set according to the organization's Redwood adoption strategy.",
+      "module": "Platform / All Modules",
+      "navigation_path": "Navigator > Setup and Maintenance > Search > Manage Administrator Profile Values"
+    },
+    {
+      "config_area": "Approval Management Engine (AME) Rules",
+      "severity": "High",
+      "description": "New approval attributes for Supplier Profile Change Requests are introduced for Redwood-enabled processes. Existing AME rules for supplier changes may need to be updated to incorporate or explicitly exclude these new attributes (e.g., 'Business Classifications Changed', 'Contact Changed', 'Payment Methods Changed').",
+      "action_required": "Review existing AME rules for 'Supplier Profile Change Request' transactions. Update approval conditions to leverage new attributes or ensure existing rules continue to function as intended without disruption from the new attributes. Thoroughly test all supplier approval workflows.",
+      "module": "Procurement",
+      "navigation_path": "Navigator > Tools > Approval Rules; Navigator > Setup and Maintenance > Procurement > Manage Purchasing Document Approvals"
+    },
+    {
+      "config_area": "Fast Formulas",
+      "severity": "Medium",
+      "description": "New database items (DBIs) and contexts are introduced for HCM Fast Formulas, particularly related to enhanced Person Management and Absence Management features in Redwood. Existing formulas referencing impacted areas might need review.",
+      "action_required": "Review all custom HCM Fast Formulas, especially those for Payroll, Absence, and Benefits. Validate against new DBIs and contexts. Test formula execution thoroughly, particularly for calculations and data retrieval related to person and assignment attributes.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > My Client Groups > Fast Formulas"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Low",
+      "description": "While not a breaking change, new data models or enhanced fields associated with Redwood-enabled entities (e.g., Supplier Profiles, Person Records) may require updates to custom BIP reports to include new data points or ensure existing fields map correctly if underlying views change.",
+      "action_required": "Identify custom BIP reports that query data from modules with significant Redwood UI changes (HCM, Procurement, Financials). Validate report output and consider updating templates to incorporate new fields or adjust for any data model variations.",
+      "module": "Platform / All Modules",
+      "navigation_path": "Navigator > Tools > Reports and Analytics > Browse Catalog"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/hcmRestApi/resources/11.13.18.05/workers",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "New fields related to the Redwood Person Management experience have been added to the worker resource, including additional attributes for personal and employment details. Existing integrations will continue to function but may benefit from retrieving these new fields.",
+      "recommended_action": "Review existing integrations consuming worker data. Update API calls to retrieve new fields if required by downstream systems. Test existing integrations to ensure no unexpected behavior due to schema enhancements.",
+      "module": "Human Capital Management",
+      "affected_systems": [
+        "HRIS systems",
+        "Payroll integrations",
+        "Benefits providers"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The Purchase Order REST API has been enhanced with support for additional attributes and potentially altered behavior related to Redwood PO creation flows, especially for complex PO types or attributes. Existing fields are largely compatible but new fields or validation rules might be present.",
+      "recommended_action": "Review documentation for new fields and updated validation logic. Perform comprehensive regression testing for all integrations creating or updating Purchase Orders, especially those involving complex scenarios or custom attributes. Consider updating payloads to leverage new capabilities.",
+      "module": "Procurement",
+      "affected_systems": [
+        "SRM systems",
+        "Planning systems",
+        "Custom procurement portals"
+      ]
+    },
+    {
+      "integration_name": "FBDI Templates for Suppliers",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The FBDI templates for Supplier Import and Supplier Profile Import have been updated to support new fields and attributes introduced by the Redwood Supplier Management experience, particularly for supplier profile sections and classifications.",
+      "recommended_action": "Download and review the latest FBDI templates for Supplier Import. Update existing data loads and mappings to align with any new or modified columns. Test full FBDI cycles for supplier creation and updates to ensure successful processing.",
+      "module": "Procurement",
+      "affected_systems": [
+        "Supplier onboarding systems",
+        "MDM systems"
+      ]
+    },
+    {
+      "integration_name": "Intelligent Document Recognition (IDR)",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "Improvements to IDR for Payables Invoices may affect the recognition and extraction of data from scanned documents. While generally an enhancement, existing invoice formats might require recalibration or review of extraction rules to optimize performance with the new engine.",
+      "recommended_action": "Conduct thorough testing with a diverse set of historical and new invoice images to validate IDR accuracy. Review and potentially adjust IDR configuration or training data if recognition rates change. Communicate new capabilities to AP teams.",
+      "module": "Financials",
+      "affected_systems": [
+        "Scanning solutions",
+        "ECM systems",
+        "AP automation tools"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "HCM > Person Management > Hire/Update Employee",
+      "priority": "P1",
+      "rationale": "Extensive Redwood UI changes for Person Management and Employment Details may affect the entire hire-to-retire process, including data entry, validation, and saving.",
+      "test_scope": "Verify new hire, rehire, termination, and assignment change processes using the Redwood UI. Test different employee types, legal employers, and attribute changes (e.g., name, address, job, location).",
+      "test_scenarios": [
+        "Hire a new employee with all required details via Redwood UI, verify data integrity.",
+        "Perform a global transfer for an existing employee via Redwood UI, verify system updates.",
+        "Update personal and assignment details for an employee (e.g., address, manager) via Redwood UI."
+      ],
+      "estimated_cycles": 3,
+      "module": "Human Capital Management"
+    },
+    {
+      "area": "Procurement > Supplier Management > Supplier Registration & Profile Update",
+      "priority": "P1",
+      "rationale": "Major Redwood UI and configuration changes for supplier registration and profile updates, combined with new AME approval attributes, require comprehensive validation.",
+      "test_scope": "Test new supplier registration (internal/external), supplier-initiated profile changes, and internal profile updates across various business classifications and attachment requirements. Verify approval routing with new AME attributes.",
+      "test_scenarios": [
+        "Register a new supplier via the Redwood UI, verifying all sections and attachments are correctly handled.",
+        "Submit a supplier profile change request (e.g., update contact, payment method, business classification), verify AME approval routing.",
+        "Internal user updates a supplier's tax details and verifies approval workflow."
+      ],
+      "estimated_cycles": 3,
+      "module": "Procurement"
+    },
+    {
+      "area": "Financials > General Ledger > Journal Entry and Posting",
+      "priority": "P2",
+      "rationale": "Redwood UI for journal entry may affect user experience, data entry, validation, and integration with subledgers.",
+      "test_scope": "Create manual journals, recurring journals, and auto-reverse journals using the Redwood UI. Verify posting, unposting, and inquiry. Validate subledger journal transfer and posting.",
+      "test_scenarios": [
+        "Create a manual journal entry with multiple lines via Redwood UI and post successfully.",
+        "Create an intercompany journal via Redwood UI and verify correct accounting and posting.",
+        "Query existing journals using the Account Inspector Redwood UI and verify data display."
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials"
+    },
+    {
+      "area": "Financials > Payables > Invoice Processing (Manual & IDR)",
+      "priority": "P2",
+      "rationale": "Redwood UI for invoice creation and enhancements to IDR require testing of both manual entry and automated processing workflows.",
+      "test_scope": "Create standard invoices manually through the Redwood UI. Upload scanned invoices for IDR processing, verifying data extraction, matching, and approval workflows for various invoice types (PO-matched, non-PO, services).",
+      "test_scenarios": [
+        "Create a standard PO-matched invoice via Redwood UI, verify 3-way match and approval.",
+        "Scan and upload an invoice via IDR, verify accurate data extraction and subsequent processing.",
+        "Process an expense report invoice via Redwood UI and ensure correct cost center allocation."
+      ],
+      "estimated_cycles": 3,
+      "module": "Financials"
+    },
+    {
+      "area": "HCM > Absence Management > Absence Recording & Approvals",
+      "priority": "P2",
+      "rationale": "Redwood UI for absence recording and management may affect employee self-service and manager approvals.",
+      "test_scope": "Employees record various absence types (sick, vacation, leave) using the Redwood UI. Managers approve/reject absences. Verify accrual updates and integration with payroll.",
+      "test_scenarios": [
+        "Employee submits a vacation absence request via Redwood UI and manager approves.",
+        "Employee submits a sick leave request and verifies accrual balance update.",
+        "Administrator reviews absence records via Redwood UI and verifies system accuracy."
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management"
+    },
+    {
+      "area": "Platform > Integrations > REST API for Worker Data",
+      "priority": "P1",
+      "rationale": "Changes to worker resource attributes via new Redwood features might impact integrations consuming worker data.",
+      "test_scope": "Execute GET requests for worker data, including retrieving new fields. Create/update worker data via POST/PATCH requests to ensure compatibility and validation.",
+      "test_scenarios": [
+        "Perform a GET request on '/hcmRestApi/resources/11.13.18.05/workers' to retrieve worker details and verify the presence of new fields.",
+        "Perform a PATCH request to update worker information (e.g., address, contact) and verify data integrity in Fusion.",
+        "Test bulk data extraction using the API to ensure performance and data consistency."
+      ],
+      "estimated_cycles": 2,
+      "module": "Platform"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Evaluate and Configure Redwood Profile Options",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review all new and updated profile options related to Redwood experience enablement (e.g., ORA_FND_ENABLE_REDWOOD_UI, ORA_HCM_VBCS_PWA_ENABLED). Determine the organization's strategy for phased Redwood adoption and configure these options accordingly. Pay attention to 'Site' vs. 'User' level settings.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Perform Comprehensive Custom Role Analysis",
+      "priority": "Immediate",
+      "category": "Security",
+      "description": "Conduct a detailed audit of all custom roles. Identify any new or modified security privileges associated with Redwood-enabled pages and functionalities across HCM, Procurement, and Financials. Update custom roles by adding necessary privileges to ensure users retain access to critical business functions. Thoroughly test user access post-update.",
+      "owner_role": "Security Administrator / Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    }
+  ],
+  "executive_summary": ""
+}

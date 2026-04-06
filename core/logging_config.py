@@ -1,0 +1,119 @@
+"""
+Structured logging configuration for Oracle Fusion AI Portal.
+
+In production (ENV=production) logs are emitted as JSON, making them
+machine-readable for log aggregation systems (ELK, CloudWatch, Datadog, etc.).
+
+In development the default human-readable format is preserved.
+
+Usage:
+    from core.logging_config import configure_logging
+    configure_logging()          # call once at app startup
+
+All loggers created after this call will inherit the root configuration.
+"""
+from __future__ import annotations
+
+import json
+import logging
+import os
+import re
+import time
+from typing import Any
+
+# ── Sensitive-value redaction ──────────────────────────────────────────────────
+
+_SENSITIVE_KEYS = frozenset({
+    "api_key", "password", "secret", "token", "fernet_key",
+    "notify_webhook", "oci_config", "authorization",
+})
+_API_KEY_RE = re.compile(
+    r"(sk-ant-api|sk-ant-|gsk_|sk-or-v1-|AIza)\S+",
+    re.IGNORECASE,
+)
+
+
+def _redact(value: Any) -> Any:
+    """Recursively redact sensitive values from dicts/lists/strings."""
+    if isinstance(value, dict):
+        return {
+            k: "***" if any(s in k.lower() for s in ("key", "token", "secret", "password", "webhook"))
+            else _redact(v)
+            for k, v in value.items()
+        }
+    if isinstance(value, list):
+        return [_redact(v) for v in value]
+    if isinstance(value, str):
+        return _API_KEY_RE.sub("[REDACTED]", value)
+    return value
+
+
+# ── JSON formatter ─────────────────────────────────────────────────────────────
+
+class _JsonFormatter(logging.Formatter):
+    """Emit each log record as a single JSON line."""
+
+    def format(self, record: logging.LogRecord) -> str:
+        payload: dict = {
+            "ts":       self.formatTime(record, datefmt="%Y-%m-%dT%H:%M:%S"),
+            "level":    record.levelname,
+            "logger":   record.name,
+            "msg":      _redact(record.getMessage()),
+        }
+
+        # Structured extra fields (passed via `extra={"job_id": ...}`)
+        for key in ("job_id", "user_id", "provider", "job_type"):
+            val = record.__dict__.get(key)
+            if val is not None:
+                payload[key] = val
+
+        if record.exc_info:
+            payload["exc"] = self.formatException(record.exc_info)
+
+        return json.dumps(payload, ensure_ascii=False)
+
+
+# ── Human-readable formatter (development) ────────────────────────────────────
+
+_DEV_FORMAT = "%(asctime)s [%(levelname)s] %(name)s — %(message)s"
+_DEV_DATE   = "%Y-%m-%d %H:%M:%S"
+
+
+# ── Public configuration function ─────────────────────────────────────────────
+
+def configure_logging(level: str | None = None) -> None:
+    """
+    Configure root logger.
+
+    - production  → JSON to stdout
+    - development → coloured plain-text to stdout
+    """
+    env   = os.environ.get("ENV", "development").lower()
+    level = level or os.environ.get("LOG_LEVEL", "INFO").upper()
+
+    root = logging.getLogger()
+    root.setLevel(level)
+
+    # Remove any handlers added by basicConfig / uvicorn
+    root.handlers.clear()
+
+    handler = logging.StreamHandler()
+    handler.setLevel(level)
+
+    if env == "production":
+        handler.setFormatter(_JsonFormatter())
+    else:
+        handler.setFormatter(logging.Formatter(_DEV_FORMAT, datefmt=_DEV_DATE))
+
+    root.addHandler(handler)
+
+    # Quieten noisy third-party loggers
+    for noisy in ("httpcore", "httpx", "uvicorn.access", "multipart"):
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+
+    logging.getLogger(__name__).info(
+        "Logging configured: env=%s level=%s format=%s",
+        env,
+        level,
+        "json" if env == "production" else "text",
+    )

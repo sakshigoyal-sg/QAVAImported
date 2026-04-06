@@ -1,0 +1,377 @@
+{
+  "kb_id": "8c4ec23b-9dec-4f3f-9844-2e7e99959a92",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-15T17:40:44.521132+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "absence",
+    "benefits",
+    "breaking",
+    "compensation",
+    "deprecated",
+    "employee",
+    "financials - accounts payable",
+    "financials - general ledger",
+    "hcm",
+    "human capital",
+    "human capital management - core hr",
+    "human capital management - payroll",
+    "human capital management - time and labor",
+    "learning",
+    "payroll",
+    "performance",
+    "procurement",
+    "recruiting",
+    "succession",
+    "supply chain management - inventory",
+    "supply chain management - order management",
+    "talent",
+    "workforce"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 3,
+    "breaking_changes": 1,
+    "elapsed_seconds": 7.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "Changes to Functional Setup Manager navigation and workflows require comprehensive validation and testing.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Redwood Setup Pages"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Workforce Structures",
+      "key_changes": [
+        "FSM launches Redwood pages directly",
+        "Setup data export/import behavior changes when Redwood enabled"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to budgeting and forecasting capabilities require review and testing to ensure accurate financial reporting.",
+      "impact_description": "The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This change requires review and testing to ensure accurate financial reporting.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "Enhanced budgeting and forecasting capabilities"
+      ]
+    },
+    {
+      "module_name": "Procurement",
+      "severity": "High",
+      "severity_justification": "Changes to supplier registration and profile change request setup require comprehensive validation and testing.",
+      "impact_description": "Supplier Registration and Profile Change Request setup has materially expanded in Redwood, introducing centralized admin control over required sections, attachments, and approval requirements. New approval-rule attributes include Business Classifications Changed, Contact Changed, and Payment Methods Changed.",
+      "affected_features": [
+        "Supplier Registration",
+        "Profile Change Request"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Suppliers",
+      "key_changes": [
+        "New Redwood setup page for supplier profile sections",
+        "Required attachments configurable by section"
+      ]
+    },
+    {
+      "module_name": "Supply Chain Management - Inventory",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to inventory management capabilities require review and testing to ensure accurate inventory tracking.",
+      "impact_description": "The inventory management capabilities have been enhanced, allowing for more accurate and efficient inventory tracking. This change requires review and testing to ensure accurate inventory tracking.",
+      "affected_features": [
+        "Inventory Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory",
+      "key_changes": [
+        "Enhanced inventory management capabilities"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Payroll",
+      "severity": "Low",
+      "severity_justification": "Changes to payroll processing are minor and do not require significant testing.",
+      "impact_description": "Minor updates to payroll processing have been made, including changes to tax calculations and reporting.",
+      "affected_features": [
+        "Payroll Processing"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Human Capital Management > Payroll",
+      "key_changes": [
+        "Minor updates to payroll processing"
+      ]
+    },
+    {
+      "module_name": "Financials - Accounts Payable",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to accounts payable capabilities require review and testing to ensure accurate payment processing.",
+      "impact_description": "The accounts payable capabilities have been enhanced, allowing for more accurate and efficient payment processing. This change requires review and testing to ensure accurate payment processing.",
+      "affected_features": [
+        "Accounts Payable"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > Accounts Payable",
+      "key_changes": [
+        "Enhanced accounts payable capabilities"
+      ]
+    },
+    {
+      "module_name": "Supply Chain Management - Order Management",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to order management capabilities require review and testing to ensure accurate order fulfillment.",
+      "impact_description": "The order management capabilities have been enhanced, allowing for more accurate and efficient order fulfillment. This change requires review and testing to ensure accurate order fulfillment.",
+      "affected_features": [
+        "Order Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Order Management",
+      "key_changes": [
+        "Enhanced order management capabilities"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Time and Labor",
+      "severity": "Low",
+      "severity_justification": "Changes to time and labor tracking are minor and do not require significant testing.",
+      "impact_description": "Minor updates to time and labor tracking have been made, including changes to reporting and analytics.",
+      "affected_features": [
+        "Time and Labor Tracking"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Human Capital Management > Time and Labor",
+      "key_changes": [
+        "Minor updates to time and labor tracking"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "Changes to approval management engine rules require review and update to ensure compliance with business policies.",
+      "action_required": "Review and update approval management engine rules to ensure compliance with business policies.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management Engine Rules"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "Medium",
+      "description": "Changes to profile options require review and update to ensure correct setup and navigation.",
+      "action_required": "Review and update profile options to ensure correct setup and navigation.",
+      "module": "Financials",
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Low",
+      "description": "Minor updates to BIP report templates have been made, including changes to formatting and layout.",
+      "action_required": "Review and update BIP report templates as needed.",
+      "module": "Supply Chain Management",
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Report Templates"
+    },
+    {
+      "config_area": "Lookups",
+      "severity": "Medium",
+      "description": "Changes to lookups require review and update to ensure accurate data tracking.",
+      "action_required": "Review and update lookups to ensure accurate data tracking.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Breaking",
+      "description": "Changes to the purchase orders API require update to ensure correct integration with downstream systems.",
+      "recommended_action": "Update the purchase orders API to ensure correct integration with downstream systems.",
+      "module": "Procurement",
+      "affected_systems": [
+        "Downstream System 1",
+        "Downstream System 2"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/suppliers",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "Enhancements to the suppliers API require review and testing to ensure accurate supplier data tracking.",
+      "recommended_action": "Review and test the suppliers API to ensure accurate supplier data tracking.",
+      "module": "Supply Chain Management",
+      "affected_systems": [
+        "Downstream System 3",
+        "Downstream System 4"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/inventory",
+      "severity": "Low",
+      "change_type": "Deprecated",
+      "description": "The inventory API has been deprecated and will be removed in a future release.",
+      "recommended_action": "Update integrations to use the new inventory API.",
+      "module": "Supply Chain Management",
+      "affected_systems": [
+        "Downstream System 5",
+        "Downstream System 6"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "Changes to the purchase orders API and supplier registration require comprehensive testing to ensure accurate payment processing.",
+      "test_scope": "Test the creation of standard POs with 3-way match validation to ensure accurate payment processing.",
+      "test_scenarios": [
+        "Create a standard PO with 3-way match validation and verify payment processing.",
+        "Create a standard PO with 3-way match validation and verify payment processing with a different supplier."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement"
+    },
+    {
+      "area": "Financials > Accounts Payable > Payment Processing",
+      "priority": "P2",
+      "rationale": "Enhancements to accounts payable capabilities require review and testing to ensure accurate payment processing.",
+      "test_scope": "Test the payment processing functionality to ensure accurate payment processing.",
+      "test_scenarios": [
+        "Test payment processing with a single invoice.",
+        "Test payment processing with multiple invoices."
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials"
+    },
+    {
+      "area": "Supply Chain Management > Order Management > Order Fulfillment",
+      "priority": "P3",
+      "rationale": "Enhancements to order management capabilities require review and testing to ensure accurate order fulfillment.",
+      "test_scope": "Test the order fulfillment functionality to ensure accurate order fulfillment.",
+      "test_scenarios": [
+        "Test order fulfillment with a single order.",
+        "Test order fulfillment with multiple orders."
+      ],
+      "estimated_cycles": 1,
+      "module": "Supply Chain Management"
+    },
+    {
+      "area": "Human Capital Management > Core HR > Employee Data",
+      "priority": "P1",
+      "rationale": "Changes to Functional Setup Manager navigation and workflows require comprehensive testing to ensure accurate employee data tracking.",
+      "test_scope": "Test the employee data functionality to ensure accurate employee data tracking.",
+      "test_scenarios": [
+        "Test employee data creation and update.",
+        "Test employee data reporting and analytics."
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management"
+    },
+    {
+      "area": "Financials > General Ledger > Budgeting and Forecasting",
+      "priority": "P2",
+      "rationale": "Enhancements to budgeting and forecasting capabilities require review and testing to ensure accurate financial reporting.",
+      "test_scope": "Test the budgeting and forecasting functionality to ensure accurate financial reporting.",
+      "test_scenarios": [
+        "Test budgeting and forecasting with a single budget.",
+        "Test budgeting and forecasting with multiple budgets."
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials"
+    },
+    {
+      "area": "Supply Chain Management > Inventory > Inventory Tracking",
+      "priority": "P3",
+      "rationale": "Enhancements to inventory management capabilities require review and testing to ensure accurate inventory tracking.",
+      "test_scope": "Test the inventory tracking functionality to ensure accurate inventory tracking.",
+      "test_scenarios": [
+        "Test inventory tracking with a single item.",
+        "Test inventory tracking with multiple items."
+      ],
+      "estimated_cycles": 1,
+      "module": "Supply Chain Management"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Approval Management Engine Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update approval management engine rules to ensure compliance with business policies.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update Profile Options",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review and update profile options to ensure correct setup and navigation.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Test Payment Processing",
+      "priority": "Short-Term",
+      "category": "Testing",
+      "description": "Test payment processing to ensure accurate payment processing.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001",
+        "RA-002"
+      ]
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Review and Update BIP Report Templates",
+      "priority": "Long-Term",
+      "category": "Configuration",
+      "description": "Review and update BIP report templates as needed.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001",
+        "RA-002",
+        "RA-003"
+      ]
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Update Integrations",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "Update integrations to ensure correct integration with downstream systems.",
+      "owner_role": "Technical Architect",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    }
+  ],
+  "executive_summary": "The 26A release of Oracle Fusion Cloud introduces significant changes across various modules, including Human Capital Management, Financials, Procurement, and Supply Chain Management. The overall risk rating for this release is High, due to the number of breaking changes and enhancements that require comprehensive testing and validation. The top 3 highest-risk areas are changes to Functional Setup Manager navigation and workflows, enhancements to budgeting and forecasting capabilities, and changes to supplier registration and profile change request setup. Immediate actions include reviewing and updating approval management engine rules, updating profile options, and testing payment processing. The estimated total testing effort is Medium to High, and the go/no-go recommendation is to proceed with the upgrade after completing all recommended actions."
+}

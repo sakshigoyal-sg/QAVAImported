@@ -1,0 +1,342 @@
+{
+  "kb_id": "24da025a-d8b0-4e22-b868-b146ae09dff6",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-14T08:40:32.465982+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "common platform / ai agent studio",
+    "common ux / redwood platform",
+    "deprecated",
+    "field service",
+    "fixed assets",
+    "human capital management (hcm)",
+    "joint venture management",
+    "maintenance management",
+    "oracle digital assistant",
+    "procurement",
+    "receivables / order-to-cash",
+    "removed",
+    "supply chain management (scm)",
+    "u.s. federal financials"
+  ],
+  "summary": {
+    "total_impacted_modules": 12,
+    "high_severity_count": 10,
+    "breaking_changes": 1,
+    "elapsed_seconds": 126.9
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management (HCM)",
+      "severity": "High",
+      "severity_justification": "Multiple breaking changes to FSM navigation, setup data export/import behavior for workforce structures, and mandatory profile option matrix changes affecting Redwood page enablement across payroll, compensation, learning, and employment pages.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly for Document Types and Workforce Structures, fundamentally changing implementation team navigation and setup workflows. Setup data export/import behavior changes when Redwood is enabled, with FSM scope explicitly not supporting Enterprise HCM Information, Legal Entity HCM Information, and Legal Reporting Unit HCM Information migration. Business rules are expanding for person name/address attributes, Eligible Jobs, and legal employer filtering on Redwood employment pages, requiring comprehensive validation of field visibility, required-field behavior, and defaulting logic.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Workforce Structures Setup",
+        "Document Types Setup",
+        "Legal Employer Change Dashboard",
+        "Redwood Employment Pages",
+        "Course Management",
+        "Compensation Management",
+        "Payroll Payslip",
+        "Person Costing"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > My Client Groups > Workforce Structures",
+      "key_changes": [
+        "FSM launches Redwood pages directly for Document Types and Workforce Structures",
+        "Setup data export/import behavior changes when Redwood enabled for workforce structures",
+        "FSM scope not supported for Enterprise HCM Information, Legal Entity HCM Information, Legal Reporting Unit HCM Information",
+        "New business rule attributes for person name and address on Redwood employment pages",
+        "Legal employer filtering now applies to location, job, and department in Redwood employment processes",
+        "Legal Employer Change Dashboard requires ORA_HCM_VBCS_PWA_ENABLED and ORA_PER_EMPL_CLE_DASHBOARD_REDWOOD_ENABLED",
+        "Course Management requires self-paced learning, Redwood assignment management, unified catalog, and ORA_WLF_ENABLE_REDWOOD_COURSES profile option",
+        "Some profile-driven behavior planned to become automatic by 26D"
+      ]
+    },
+    {
+      "module_name": "Procurement",
+      "severity": "High",
+      "severity_justification": "Critical approval configuration change where supplier profile changes may bypass approval if new entity-level setup is not configured, representing a significant internal control risk.",
+      "impact_description": "Supplier Registration and Profile Change Request setup has materially expanded in Redwood with centralized admin control over required sections, attachments, business relationships, and approval requirements. The new mandatory setup task 'Configure Supplier Profile Change Request' introduces entity-level approval controls where, by default, supplier-profile changes process WITHOUT approval if no profile entity is selected. New approval-rule attributes include Business Classifications Changed, Contact Changed, Contact User Accounts Changed, and Payment Methods Changed.",
+      "affected_features": [
+        "Supplier Registration",
+        "Supplier Profile Change Request",
+        "Manage Suppliers",
+        "Supplier Self-Registration Portal",
+        "Sourcing Negotiations",
+        "Contracts Access Groups"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Suppliers > Manage Suppliers",
+      "key_changes": [
+        "New Redwood setup page for supplier profile sections: required/enabled/hidden configuration",
+        "Required attachments configurable by section (e.g., bank accounts)",
+        "Default business relationships configurable by registration source",
+        "Custom welcome/success messages for supplier registration now admin-configurable",
+        "New setup task: Configure Supplier Profile Change Request (MANDATORY)",
+        "Default behavior: supplier-profile changes process WITHOUT approval if no profile entity selected",
+        "New approval attributes: Business Classifications Changed, Contact Changed, Contact User Accounts Changed, Payment Methods Changed",
+        "External supplier registration custom content/messaging now configurable through Redwood setup"
+      ]
+    },
+    {
+      "module_name": "Supply Chain Management (SCM)",
+      "severity": "High",
+      "severity_justification": "Direct integration changes between Supply Chain Orchestration, Inventory, and Manufacturing require architecture review, plus Order-to-Cash messaging model simplification requires migration and regression testing.",
+      "impact_description": "Supply Chain Orchestration introduces new direct integrations with Inventory and Manufacturing as opt-in items, potentially changing integration architecture and dependency mapping. Order-to-Cash messaging setup is simplified by allowing default connections for each outbound document with partner identification from payload, changing the setup model to providers, delivery methods, connections, and document properties. This represents a fundamental shift in B2B messaging architecture that requires migration planning.",
+      "affected_features": [
+        "Supply Chain Orchestration",
+        "Order-to-Cash Messaging",
+        "B2B Connections",
+        "B2B Documents",
+        "Inventory Integration",
+        "Manufacturing Integration"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Supply Chain Execution > Supply Chain Orchestration",
+      "key_changes": [
+        "New direct integrations between Supply Chain Orchestration and Inventory",
+        "New direct integrations between Supply Chain Orchestration and Manufacturing",
+        "O2C messaging setup simplified: default connection per outbound document type",
+        "Partner identification now derived from message payload",
+        "New setup model: define providers, delivery methods, connections, document properties",
+        "Customer-specific O2C messaging setup requirements reduced"
+      ]
+    },
+    {
+      "module_name": "Maintenance Management",
+      "severity": "Medium",
+      "severity_justification": "New setup features for organizational relationships, maintenance parameters, and work order release approvals with electronic signatures introduce compliance-relevant configuration changes.",
+      "impact_description": "26A introduces setup-level changes including maintenance organization relationships, asset maintenance parameters, and work order release approvals with Oracle Electronic Records and Electronic Signatures integration. Redwood extraction from read-optimized data store is also added. These changes affect organizational structure, compliance controls, and data access patterns for maintenance operations.",
+      "affected_features": [
+        "Maintenance Organizations",
+        "Asset Maintenance Parameters",
+        "Work Order Release Approvals",
+        "Electronic Records and Electronic Signatures",
+        "Maintenance Redwood Extraction"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Execution > Maintenance Management",
+      "key_changes": [
+        "New setup: Set Up Maintenance Organization Relationships",
+        "New setup: Define Asset Maintenance Parameters",
+        "Work Order Release Approvals now integrate with Oracle Electronic Records and Electronic Signatures",
+        "Redwood extraction available from read-optimized data store"
+      ]
+    },
+    {
+      "module_name": "Field Service",
+      "severity": "High",
+      "severity_justification": "Breaking change: direct connectivity from Oracle Field Service to Oracle Analytics is removed, requiring mandatory analytics reconfiguration before upgrade.",
+      "impact_description": "Direct connectivity from Oracle Field Service to Oracle Analytics will NOT be available from 26A, requiring customers to reconfigure analytics usage through Oracle's updated model. Additionally, Fusion Field Service now consumes Maintenance data directly, allowing standard fields and DFFs from Oracle Maintenance to appear on Field Service pages without custom properties, field maps, or OIC synchronization flows. This eliminates custom integration work but requires review of current OIC mappings and DFF exposure strategy.",
+      "affected_features": [
+        "Field Service Analytics",
+        "Oracle Analytics Integration",
+        "Maintenance Data Integration",
+        "DFF Field Mapping",
+        "OIC Synchronization"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Field Service > Field Service Administration",
+      "key_changes": [
+        "BREAKING: Direct connectivity from Field Service to Oracle Analytics removed in 26A",
+        "Analytics must be reconfigured through updated Oracle model",
+        "Maintenance standard fields now appear directly on Field Service pages without custom mapping",
+        "Maintenance DFFs now appear on Field Service pages without OIC synchronization",
+        "Custom properties and field maps for Maintenance data no longer required",
+        "OIC synchronization flows for Maintenance-Field Service integration may be obsoleted"
+      ]
+    },
+    {
+      "module_name": "Fixed Assets",
+      "severity": "High",
+      "severity_justification": "Automated Asset Creation from Payables Invoices can bypass approval workflows, required DFFs, and segregation-of-duties controls if misconfigured, presenting significant internal control risk.",
+      "impact_description": "New automation for transferring Payables invoice lines to Asset Books using second balancing segment logic and default posting behavior. Admins enable this under Manage Asset Books with options including 'Default status to Post for Payables invoice lines' and 'Second balancing'. Oracle explicitly warns NOT to enable where approvals, required DFF/global descriptive data, or segregation-of-duties review steps would be bypassed. This is a high-risk control change requiring careful configuration and regression testing.",
+      "affected_features": [
+        "Manage Asset Books",
+        "Payables Invoice Integration",
+        "Asset Creation Automation",
+        "Second Balancing Segment",
+        "Asset Posting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Fixed Assets > Fixed Assets > Manage Asset Books",
+      "key_changes": [
+        "Automated asset creation from Payables invoice lines now available",
+        "Second balancing segment logic for Payables-to-Assets transfer",
+        "New option: Default status to Post for Payables invoice lines",
+        "WARNING: Do not enable if approvals would be bypassed",
+        "WARNING: Do not enable if required DFF/global descriptive data would be bypassed",
+        "WARNING: Do not enable if segregation-of-duties review would be bypassed"
+      ]
+    },
+    {
+      "module_name": "Joint Venture Management",
+      "severity": "Low",
+      "severity_justification": "Setup simplification through account set classification changes filtering behavior but does not break existing functionality.",
+      "impact_description": "Admins can now classify account sets in Manage Joint Venture Account Sets into categories: Distributable, Distribution only, Billable asset, Assignment rule, Overhead, and Partner contribution. These classifications control which account sets appear for specific joint venture setups, improving configuration governance but changing how setup choices are filtered and presented.",
+      "affected_features": [
+        "Manage Joint Venture Account Sets",
+        "Joint Venture Setup",
+        "Account Set Classification"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Joint Venture Management > Setup > Manage Joint Venture Account Sets",
+      "key_changes": [
+        "New account set classifications: Distributable, Distribution only, Billable asset, Assignment rule, Overhead, Partner contribution",
+        "Classifications control which account sets appear in specific JV setup contexts",
+        "Improved filtering and governance for JV configuration"
+      ]
+    },
+    {
+      "module_name": "Receivables / Order-to-Cash",
+      "severity": "Medium",
+      "severity_justification": "B2B messaging configuration model change requires migration review and document exchange regression testing.",
+      "impact_description": "Order-to-Cash B2B messaging configuration follows the same simplified pattern as SCM, with connection/provider/delivery-method setup replacing more complex customer-specific configurations. Customers with AR/B2B/O2C document exchange must review B2B Connections, B2B Documents, partner identification settings, and document property mappings as part of 26A readiness.",
+      "affected_features": [
+        "B2B Connections",
+        "B2B Documents",
+        "Partner Identification",
+        "Document Property Mappings",
+        "AR Document Exchange"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Receivables > Setup > B2B Messaging",
+      "key_changes": [
+        "B2B messaging setup model simplified with providers, delivery methods, connections",
+        "Partner identification from payload reduces manual configuration",
+        "Document property mappings require review and potential migration"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Options - HCM Redwood Enablement",
+      "severity": "High",
+      "description": "Multiple profile options control Redwood page enablement in HCM. ORA_HCM_VBCS_PWA_ENABLED is the global base switch required for all HCM Redwood pages. Area-specific profile options include ORA_PER_EMPL_CLE_DASHBOARD_REDWOOD_ENABLED (Legal Employer Change Dashboard), ORA_WLF_ENABLE_REDWOOD_COURSES (Course Management), plus payroll, compensation, and recruiting page-specific switches. Without proper inventory, environments will behave inconsistently after patching.",
+      "action_required": "1) Export current profile option values from all pods using SQL: SELECT profile_option_name, profile_option_value FROM fnd_profile_option_values WHERE profile_option_name LIKE 'ORA_HCM%' OR profile_option_name LIKE 'ORA_PER%' OR profile_option_name LIKE 'ORA_WLF%'. 2) Create inventory spreadsheet mapping profile options to Redwood pages. 3) Document current enablement state by pod. 4) Plan Redwood rollout sequencing for 26A. 5) Create test matrix for each enabled page combination.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Search: Manage Administrator Profile Values"
+    },
+    {
+      "config_area": "Profile Options - AI and Digital Assistant",
+      "severity": "Medium",
+      "description": "AI-related profile flags control agent behavior, topic enablement, and digital assistant skill activation. These profiles must be reviewed when enabling AI Agent Studio capabilities or updating digital assistant deployments to ensure API/URL/ML compatibility with Fusion version.",
+      "action_required": "1) Inventory all AI-related profile options using SQL: SELECT * FROM fnd_profile_option_values WHERE profile_option_name LIKE '%AI%' OR profile_option_name LIKE '%AGENT%' OR profile_option_name LIKE '%ASSISTANT%'. 2) Document current digital assistant skill versions. 3) Map skill versions to Fusion 26A compatibility matrix from Oracle. 4) Plan skill upgrade/replacement for deprecated skills (Expenses, Candidate Experience, Internal Candidate Experience V1).",
+      "module": "Common Platform",
+      "navigation_path": "Navigator > Setup and Maintenance > Search: Manage Administrator Profile Values"
+    },
+    {
+      "config_area": "Approval Management Engine (AME) - Supplier Profile Change Request",
+      "severity": "High",
+      "description": "New setup task 'Configure Supplier Profile Change Request' controls which supplier profile entities require approval. By DEFAULT, if no profile entity is selected, supplier-profile changes process WITHOUT approval. New approval attributes available: Business Classifications Changed, Contact Changed, Contact User Accounts Changed, Payment Methods Changed. This is a critical internal control configuration.",
+      "action_required": "1) Navigate to Setup and Maintenance > Search: Configure Supplier Profile Change Request. 2) Document all supplier profile entities currently subject to approval in your organization's policy. 3) Select ALL profile entities that should require approval (bank accounts, contacts, addresses, business classifications, payment methods). 4) Configure AME rules using new attributes: Business Classifications Changed, Contact Changed, Contact User Accounts Changed, Payment Methods Changed. 5) Test supplier profile change workflow to verify approvals route correctly. 6) Document configuration in SOX controls evidence.",
+      "module": "Procurement",
+      "navigation_path": "Navigator > Setup and Maintenance > Search: Configure Supplier Profile Change Request"
+    },
+    {
+      "config_area": "Functional Setup Manager (FSM) - Setup Task Navigation",
+      "severity": "Medium",
+      "description": "FSM now launches Redwood pages directly for HCM Document Types and Workforce Structures setup when Redwood is enabled, changing implementation team navigation workflows. FSM scope is explicitly NOT supported for Enterprise HCM Information, Legal Entity HCM Information, and Legal Reporting Unit HCM Information.",
+      "action_required": "1) Identify all implementation tasks using FSM for HCM setup. 2) Document new navigation paths for Document Types and Workforce Structures in Redwood. 3) Update implementation runbooks and training materials. 4) Test FSM task completion for all HCM setup areas. 5) Validate that unsupported scope areas (Enterprise HCM Info, Legal Entity HCM Info, Legal Reporting Unit HCM Info) have alternative migration approaches documented.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Setup: Human Capital Management"
+    },
+    {
+      "config_area": "Asset Books - Automated Asset Creation from Payables",
+      "severity": "High",
+      "description": "New configuration under Manage Asset Books enables automated transfer of Payables invoice lines to Asset Books using second balancing segment logic. Options include 'Default status to Post for Payables invoice lines' and 'Second balancing'. Oracle explicitly warns this can bypass approvals, required DFFs, and SOD controls if misconfigured.",
+      "action_required": "1) Navigate to Navigator > Fixed Assets > Manage Asset Books. 2) Review each asset book for new automation options. 3) DO NOT enable 'Default status to Post' if: a) Asset additions require approval workflow, b) Required DFFs must be validated before posting, c) SOD requires separation of AP and FA posting. 4) If enabling, document controls evidence showing automation is appropriate. 5) Configure second balancing segment logic per asset book. 6) Test Payables-to-Assets flow with various invoice types.",
+      "module": "Fixed Assets",
+      "navigation_path": "Navigator > Fixed Assets > Fixed Assets > Manage Asset Books"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/analytics/api - Oracle Field Service to Oracle Analytics",
+      "severity": "High",
+      "change_type": "Removed",
+      "description": "Direct connectivity from Oracle Field Service to Oracle Analytics is REMOVED in 26A. Customers currently using this direct analytics connection will experience reporting failures. Oracle requires reconfiguration through an updated analytics model.",
+      "recommended_action": "1) Inventory all Field Service reports/dashboards using direct Analytics connectivity. 2) Review Oracle's updated analytics model documentation for Field Service. 3) Reconfigure analytics data flows using supported 26A model. 4) Rebuild impacted reports/dashboards in new model. 5) Test all Field Service analytics before go-live. 6) Update scheduled report distributions. 7) Communicate reporting changes to Field Service users.",
+      "module": "Field Service",
+      "affected_systems": [
+        "Oracle Analytics Cloud",
+        "Oracle Business Intelligence",
+        "Field Service Reporting",
+        "Custom Analytics Dashboards"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/maintenance/* - Maintenance to Field Service Integration",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "Fusion Field Service now consumes Maintenance data directly without custom properties, field maps, or OIC synchronization flows. Standard fields and DFFs from Oracle Maintenance appear on Field Service pages natively. This may obsolete existing OIC integrations.",
+      "recommended_action": "1) Inventory all OIC flows synchronizing Maintenance to Field Service data. 2) Identify custom field mappings currently maintained in OIC. 3) Configure standard field and DFF visibility in native Field Service setup. 4) Test that Maintenance data appears correctly on Field Service pages. 5) Evaluate deprecation timeline for OIC synchronization flows. 6) Document new configuration replacing OIC mappings. 7) Plan OIC flow decommissioning if native integration is sufficient.",
+      "module": "Field Service / Maintenance",
+      "affected_systems": [
+        "Oracle Integration Cloud (OIC)",
+        "Custom Field Mappings",
+        "Maintenance DFF Extensions",
+        "Field Service Mobile"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/suppliers/* - Supplier Profile REST APIs",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "Supplier Profile REST APIs are affected by new approval configuration. API calls that update supplier profiles may now trigger approval workflows based on new entity-level approval settings. New attributes available in approval payloads: Business Classifications Changed, Contact Changed, Contact User Accounts Changed, Payment Methods Changed.",
+      "recommended_action": "1) Inventory all integrations calling Supplier Profile REST APIs. 2) Identify which integrations update profile entities now subject to approval. 3) Test API calls against supplier profiles with approval-enabled entities. 4) Update integration error handling for approval-pending responses. 5) Validate downstream systems handle delayed updates due to approval workflow. 6) Document expected behavior changes for integration partners.",
+      "module": "Procurement",
+      "affected_systems": [
+        "Supplier Portals",
+        "Procurement Integration Hub",
+        "Master Data Management",
+        "Third-Party Supplier Systems"
+      ]
+    },
+    {
+      "integration_name": "Oracle Digital Assistant Skills API",
+      "severity": "High",
+      "change_type": "Deprecated",
+      "description": "Expenses, Candidate Experience, and Internal Candidate Experience V1 digital assistant skills are deprecated. SaaS skill versions must align with current Fusion version for API/URL/ML compatibility. Misaligned skills may experience API failures, incorrect URL routing, or ML model incompatibility.",
+      "recommended_action": "1) Inventory all deployed digital assistant skills. 2) Identify skills using deprecated versions (Expenses, Candidate Experience, Internal Candidate Experience V1). 3) Download updated skill versions from Oracle Digital Assistant skill store. 4) Test updated skills in non-production environment. 5) Validate all intents and utterances function correctly. 6) Update deployment mappings for new skill versions. 7) Plan production skill deployment during upgrade window. 8) Communicate chatbot changes to end users.",
+      "module": "Oracle Digital Assistant",
+      "affected_systems": [
+        "Oracle Digital Assistant",
+        "Fusion HCM Recruiting",
+        "Fusion Expenses",
+        "Microsoft Teams Integration",
+        "Slack Integration",
+        "Custom Chatbot Channels"
+      ]
+    },
+    {
+      "integration_name": "Supply Chain Orchestration Direct Integrations",
+      "severity": "Medium",
+      "change_type": "New",
+      "description": "New direct integrations between Supply Chain Orchestration and Inventory/Manufacturing are available as opt-in. These may change integration architecture and dependency mapping for orchestration-heavy flows.",
+      "recommended_action": "1) Review Supply Chain Orchestration current integration architecture. 2) Identify OIC or custom integrations connecting Orchestration to Inventory/Manufacturing. 3) Evaluate new direct integration capabilities against current design. 4) If adopting, plan architecture changes and test thoroughly. 5) Update integration documentation and runbooks. 6) Train support team on new integration patterns.",
+      "module": "Supply Chain Management",
+      "affected_systems": [
+        "Oracle Integration Cloud (OIC)",
+        "Inventory Management",
+        "Manufacturing Execution",
+        "Custom Orchestration Flows"
+      ]
+    }
+  ],
+  "regression_test_areas": [],
+  "recommended_actions": [],
+  "executive_summary": ""
+}

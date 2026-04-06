@@ -1,0 +1,372 @@
+{
+  "kb_id": "f2f2fada-dd46-4607-8b26-2773ee35bf4e",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-14T12:04:26.050973+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "absence",
+    "benefits",
+    "breaking",
+    "employee",
+    "financials - accounts payable",
+    "financials - general ledger",
+    "hcm",
+    "human capital",
+    "human capital management - core hr",
+    "human capital management - workforce management",
+    "payroll",
+    "procurement",
+    "procurement - contracts",
+    "recruiting",
+    "supply chain management - inventory",
+    "supply chain management - order management",
+    "talent",
+    "workforce"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 5,
+    "breaking_changes": 1,
+    "elapsed_seconds": 8.1
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "The expansion of Redwood setup pages and changes to business rules require comprehensive validation and testing.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly for Document Types and Workforce Structures, changing implementation team navigation and setup workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation.",
+      "affected_features": [
+        "Manage Workforce Structures",
+        "Document Types"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Workforce Structures",
+      "key_changes": [
+        "FSM launches Redwood pages directly",
+        "Setup data export/import behavior changes when Redwood enabled"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "The changes to budgeting and forecasting require review and testing to ensure accurate financial reporting.",
+      "impact_description": "The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This change requires review and testing to ensure accurate financial reporting.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "Enhanced budgeting and forecasting capabilities"
+      ]
+    },
+    {
+      "module_name": "Procurement",
+      "severity": "High",
+      "severity_justification": "The changes to Supplier Registration and Profile Change Request setup require comprehensive testing and validation.",
+      "impact_description": "Supplier Registration and Profile Change Request setup has been expanded in Redwood, introducing centralized admin control over required sections, attachments, and approval requirements. New approval-rule attributes include Business Classifications Changed, Contact Changed, and Payment Methods Changed.",
+      "affected_features": [
+        "Supplier Registration",
+        "Profile Change Request"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Suppliers",
+      "key_changes": [
+        "New Redwood setup page for supplier profile sections",
+        "Required attachments configurable by section"
+      ]
+    },
+    {
+      "module_name": "Supply Chain Management - Inventory",
+      "severity": "Medium",
+      "severity_justification": "The changes to inventory management require review and testing to ensure accurate tracking and reporting.",
+      "impact_description": "The inventory management capabilities have been enhanced, allowing for more detailed and accurate tracking and reporting. This change requires review and testing to ensure accurate inventory management.",
+      "affected_features": [
+        "Inventory Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory",
+      "key_changes": [
+        "Enhanced inventory management capabilities"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Workforce Management",
+      "severity": "High",
+      "severity_justification": "The changes to the View Legal Employer Changes dashboard require comprehensive testing and validation.",
+      "impact_description": "The View Legal Employer Changes dashboard requires both ORA_HCM_VBCS_PWA_ENABLED and ORA_PER_EMPL_CLE_DASHBOARD_REDWOOD_ENABLED profile options to be active. New business rule support enables filtering based on legal employer for location, job, and department fields in Redwood employment processes, changing how assignment data is validated and displayed.",
+      "affected_features": [
+        "View Legal Employer Changes dashboard"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Workforce Management",
+      "key_changes": [
+        "Dual profile option requirement for Legal Employer Changes dashboard",
+        "Business rule support for Redwood Eligible Jobs"
+      ]
+    },
+    {
+      "module_name": "Financials - Accounts Payable",
+      "severity": "Medium",
+      "severity_justification": "The changes to accounts payable require review and testing to ensure accurate payment processing.",
+      "impact_description": "The accounts payable capabilities have been enhanced, allowing for more detailed and accurate payment processing. This change requires review and testing to ensure accurate payment processing.",
+      "affected_features": [
+        "Accounts Payable"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > Accounts Payable",
+      "key_changes": [
+        "Enhanced accounts payable capabilities"
+      ]
+    },
+    {
+      "module_name": "Procurement - Contracts",
+      "severity": "Medium",
+      "severity_justification": "The changes to contract management require review and testing to ensure accurate contract tracking and reporting.",
+      "impact_description": "The contract management capabilities have been enhanced, allowing for more detailed and accurate contract tracking and reporting. This change requires review and testing to ensure accurate contract management.",
+      "affected_features": [
+        "Contract Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Contracts",
+      "key_changes": [
+        "Enhanced contract management capabilities"
+      ]
+    },
+    {
+      "module_name": "Supply Chain Management - Order Management",
+      "severity": "Medium",
+      "severity_justification": "The changes to order management require review and testing to ensure accurate order tracking and reporting.",
+      "impact_description": "The order management capabilities have been enhanced, allowing for more detailed and accurate order tracking and reporting. This change requires review and testing to ensure accurate order management.",
+      "affected_features": [
+        "Order Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Order Management",
+      "key_changes": [
+        "Enhanced order management capabilities"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "The changes to approval management require review and testing to ensure accurate approval routing.",
+      "action_required": "Review and update approval rules to ensure accurate approval routing.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Medium",
+      "description": "The changes to BIP report templates require review and testing to ensure accurate reporting.",
+      "action_required": "Review and update BIP report templates to ensure accurate reporting.",
+      "module": "Financials",
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Report Templates"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "High",
+      "description": "The changes to profile options require review and testing to ensure accurate configuration.",
+      "action_required": "Review and update profile options to ensure accurate configuration.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options"
+    },
+    {
+      "config_area": "Lookups",
+      "severity": "Medium",
+      "description": "The changes to lookups require review and testing to ensure accurate data validation.",
+      "action_required": "Review and update lookups to ensure accurate data validation.",
+      "module": "Procurement",
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Breaking",
+      "description": "The changes to the purchase orders API require review and testing to ensure accurate integration.",
+      "recommended_action": "Review and update the purchase orders API to ensure accurate integration.",
+      "module": "Procurement",
+      "affected_systems": [
+        "Procurement System",
+        "ERP System"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/suppliers",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The changes to the suppliers API require review and testing to ensure accurate integration.",
+      "recommended_action": "Review and update the suppliers API to ensure accurate integration.",
+      "module": "Procurement",
+      "affected_systems": [
+        "Procurement System",
+        "ERP System"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/invoices",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The changes to the invoices API require review and testing to ensure accurate integration.",
+      "recommended_action": "Review and update the invoices API to ensure accurate integration.",
+      "module": "Financials",
+      "affected_systems": [
+        "Financials System",
+        "ERP System"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The changes to the purchase orders API require comprehensive testing to ensure accurate integration.",
+      "test_scope": "Create a standard PO with a unit price above tolerance and verify approval routing.",
+      "test_scenarios": [
+        "Create a standard PO with a unit price above tolerance and verify approval routing.",
+        "Create a standard PO with a unit price below tolerance and verify approval routing."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement"
+    },
+    {
+      "area": "Financials > Accounts Payable > Payment Processing",
+      "priority": "P2",
+      "rationale": "The changes to the accounts payable capabilities require review and testing to ensure accurate payment processing.",
+      "test_scope": "Create an invoice and verify payment processing.",
+      "test_scenarios": [
+        "Create an invoice with a valid payment method and verify payment processing.",
+        "Create an invoice with an invalid payment method and verify payment processing."
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials"
+    },
+    {
+      "area": "Human Capital Management > Workforce Management > View Legal Employer Changes",
+      "priority": "P1",
+      "rationale": "The changes to the View Legal Employer Changes dashboard require comprehensive testing to ensure accurate configuration.",
+      "test_scope": "Verify that the View Legal Employer Changes dashboard is displayed correctly and that the required profile options are active.",
+      "test_scenarios": [
+        "Verify that the View Legal Employer Changes dashboard is displayed correctly.",
+        "Verify that the required profile options are active."
+      ],
+      "estimated_cycles": 1,
+      "module": "Human Capital Management"
+    },
+    {
+      "area": "Supply Chain Management > Inventory > Inventory Management",
+      "priority": "P2",
+      "rationale": "The changes to the inventory management capabilities require review and testing to ensure accurate inventory tracking and reporting.",
+      "test_scope": "Create an inventory transaction and verify that it is tracked and reported correctly.",
+      "test_scenarios": [
+        "Create an inventory transaction with a valid item and verify that it is tracked and reported correctly.",
+        "Create an inventory transaction with an invalid item and verify that it is tracked and reported correctly."
+      ],
+      "estimated_cycles": 1,
+      "module": "Supply Chain Management"
+    },
+    {
+      "area": "Procurement > Contracts > Contract Management",
+      "priority": "P2",
+      "rationale": "The changes to the contract management capabilities require review and testing to ensure accurate contract tracking and reporting.",
+      "test_scope": "Create a contract and verify that it is tracked and reported correctly.",
+      "test_scenarios": [
+        "Create a contract with a valid contract type and verify that it is tracked and reported correctly.",
+        "Create a contract with an invalid contract type and verify that it is tracked and reported correctly."
+      ],
+      "estimated_cycles": 1,
+      "module": "Procurement"
+    },
+    {
+      "area": "Financials > General Ledger > Budgeting and Forecasting",
+      "priority": "P2",
+      "rationale": "The changes to the budgeting and forecasting capabilities require review and testing to ensure accurate financial planning.",
+      "test_scope": "Create a budget and verify that it is tracked and reported correctly.",
+      "test_scenarios": [
+        "Create a budget with a valid budget type and verify that it is tracked and reported correctly.",
+        "Create a budget with an invalid budget type and verify that it is tracked and reported correctly."
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Redwood Enablement",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update profile options for Redwood enablement to ensure correct setup and navigation.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Test Purchase Orders API",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "Review and update the purchase orders API to ensure accurate integration.",
+      "owner_role": "Technical Architect",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Update Approval Rules",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review and update approval rules to ensure accurate approval routing.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Test Inventory Management",
+      "priority": "Short-Term",
+      "category": "Testing",
+      "description": "Create an inventory transaction and verify that it is tracked and reported correctly.",
+      "owner_role": "Quality Assurance Engineer",
+      "effort": "Medium",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-002"
+      ]
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Review Contract Management",
+      "priority": "Long-Term",
+      "category": "Configuration",
+      "description": "Review and update contract management capabilities to ensure accurate contract tracking and reporting.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001"
+      ]
+    }
+  ],
+  "executive_summary": "Oracle Fusion Cloud release 26A introduces significant changes across Human Capital Management (HCM), Financials, Procurement, Supply Chain Management (SCM), and Platform/Integration. The overall risk rating is High due to the potential impact on existing configurations and integrations. The top 3 highest-risk areas are the changes to the purchase orders API, the View Legal Employer Changes dashboard, and the Manage Workforce Structures feature. Immediate actions are required to review and update profile options for Redwood enablement, test the purchase orders API, and update approval rules. The estimated total testing effort is High, and a go/no-go recommendation is contingent upon successful testing and validation of the changes."
+}

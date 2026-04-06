@@ -1,0 +1,197 @@
+{
+  "kb_id": "e69c342e-0071-4180-ba1a-26f3d83e5c40",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-14T09:02:58.486464+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "financials - general ledger",
+    "human capital management - core hr",
+    "procurement",
+    "supply chain management - maintenance"
+  ],
+  "summary": {
+    "total_impacted_modules": 4,
+    "high_severity_count": 3,
+    "breaking_changes": 0,
+    "elapsed_seconds": 5.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "Redwood enablement changes setup navigation and business rules, affecting implementation team workflows and requiring thorough profile option management.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation.",
+      "affected_features": [
+        "Redwood Employment Pages",
+        "Workforce Structures"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Workforce Structures",
+      "key_changes": [
+        "FSM launches Redwood pages directly",
+        "Setup data export/import behavior changes when Redwood enabled"
+      ]
+    },
+    {
+      "module_name": "Procurement",
+      "severity": "High",
+      "severity_justification": "New Redwood setup page for supplier profile sections and approval requirements introduces significant config-level changes, affecting supplier onboarding governance and requiring careful review of approval routing and profile entity setup.",
+      "impact_description": "Supplier Registration and Profile Change Request setup has materially expanded in Redwood, introducing centralized admin control over required sections, attachments, and approval requirements. New approval-rule attributes include Business Classifications Changed, Contact Changed, and Payment Methods Changed.",
+      "affected_features": [
+        "Supplier Profile Sections",
+        "Approval Requirements"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Suppliers",
+      "key_changes": [
+        "New Redwood setup page for supplier profile sections",
+        "Required attachments configurable by section"
+      ]
+    },
+    {
+      "module_name": "Supply Chain Management - Maintenance",
+      "severity": "Medium",
+      "severity_justification": "Introduction of Redwood extraction from a read-optimized data store and changes to maintenance setup features, such as maintenance organization relationships and asset maintenance parameters, require review and testing.",
+      "impact_description": "Maintenance setup features have been expanded in Redwood, including maintenance organization relationships and asset maintenance parameters. Redwood extraction from a read-optimized data store has been introduced.",
+      "affected_features": [
+        "Maintenance Organization Relationships",
+        "Asset Maintenance Parameters"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Supply Chain Management > Maintenance",
+      "key_changes": [
+        "Maintenance organization relationships",
+        "Asset maintenance parameters"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Low",
+      "severity_justification": "Automated asset creation from payables invoices requires setup around transferring payables invoice lines to asset books, but the impact is relatively low.",
+      "impact_description": "Automated asset creation from payables invoices requires setup around transferring payables invoice lines to asset books using second balancing segment logic and default posting behavior.",
+      "affected_features": [
+        "Asset Creation",
+        "Payables Invoices"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Financials > Fixed Assets",
+      "key_changes": [
+        "Automated asset creation from payables invoices"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Options",
+      "severity": "High",
+      "description": "Redwood enablement requires careful management of profile options, including global base switches like ORA_HCM_VBCS_PWA_ENABLED and page-specific options.",
+      "action_required": "Review and update profile options for Redwood enablement",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options"
+    },
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "Medium",
+      "description": "Changes to supplier profile approvals and maintenance work order approvals require review and update of approval rules and routing.",
+      "action_required": "Review and update approval rules for supplier profiles and maintenance work orders",
+      "module": "Procurement",
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management"
+    },
+    {
+      "config_area": "Lookup Types",
+      "severity": "Low",
+      "description": "New lookup types have been introduced for supplier profile sections and approval requirements.",
+      "action_required": "Review and update lookup types for supplier profiles and approvals",
+      "module": "Procurement",
+      "navigation_path": "Navigator > Setup and Maintenance > Lookup Types"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/supplierProfiles",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "description": "New Redwood setup page for supplier profiles introduces changes to supplier profile API, including new fields for required sections and approval requirements.",
+      "recommended_action": "Update integration to accommodate new supplier profile fields and approval requirements",
+      "module": "Procurement",
+      "affected_systems": [
+        "Supplier Portal",
+        "ERP System"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/maintenanceOrders",
+      "severity": "Medium",
+      "change_type": "New",
+      "description": "Introduction of Redwood extraction from a read-optimized data store for maintenance orders requires update to integration.",
+      "recommended_action": "Update integration to accommodate new maintenance order API",
+      "module": "Supply Chain Management",
+      "affected_systems": [
+        "Maintenance System",
+        "ERP System"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "Changes to supplier profile approvals and maintenance work order approvals require thorough testing of PO creation and 3-way match validation.",
+      "test_scope": "Test PO creation with different supplier profiles and approval requirements, ensuring 3-way match validation works correctly.",
+      "test_scenarios": [
+        "Create PO with unit price above tolerance and verify approval routing",
+        "Create PO with unit price below tolerance and verify automatic approval"
+      ],
+      "estimated_cycles": 3,
+      "module": "Procurement"
+    },
+    {
+      "area": "Human Capital Management > Manage Workforce Structures > Redwood Employment Pages",
+      "priority": "P2",
+      "rationale": "Redwood enablement changes setup navigation and business rules, requiring thorough testing of workforce structure management and employment page validation.",
+      "test_scope": "Test workforce structure management and employment page validation, ensuring Redwood pages work correctly and business rules are applied as expected.",
+      "test_scenarios": [
+        "Create workforce structure with different employment pages and verify validation",
+        "Update workforce structure and verify changes are reflected in employment pages"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Redwood Enablement",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update profile options for Redwood enablement, ensuring correct setup and navigation for implementation teams.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update Approval Rules",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review and update approval rules for supplier profiles and maintenance work orders, ensuring correct approval routing and validation.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud release 26A introduces significant changes across various modules, requiring careful review and update of profile options, setup tasks, and migration approaches. The overall risk rating is High, with top 3 highest-risk areas being Redwood enablement, approval configuration, and native integration pattern changes. Immediate actions are recommended to review and update profile options, approval rules, and integration changes. Estimated total testing effort is Medium to High, and a go-live recommendation is contingent on successful completion of regression testing and configuration updates."
+}

@@ -1,0 +1,547 @@
+"""
+SQLite persistence for users, API keys, and job history.
+"""
+import asyncio, aiosqlite, json, logging, os, re, time, uuid
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Optional
+from cryptography.fernet import Fernet
+
+logger = logging.getLogger(__name__)
+
+BASE_DIR = Path(__file__).parent.parent
+DB_PATH = BASE_DIR / "data" / "portal.db"
+_FERNET_KEY_PATH = BASE_DIR / "data" / ".fernet_key"
+
+_fernet: Optional[Fernet] = None
+
+
+def _init_fernet() -> Fernet:
+    global _fernet
+    if _fernet:
+        return _fernet
+    env_key = os.environ.get("PORTAL_FERNET_KEY", "").strip().encode()
+    if env_key:
+        key = env_key
+    elif _FERNET_KEY_PATH.exists():
+        key = _FERNET_KEY_PATH.read_bytes().strip()
+    else:
+        key = Fernet.generate_key()
+        _FERNET_KEY_PATH.parent.mkdir(parents=True, exist_ok=True)
+        _FERNET_KEY_PATH.write_bytes(key)
+        logger.warning("Generated new Fernet key at %s — back this up!", _FERNET_KEY_PATH)
+    _fernet = Fernet(key)
+    return _fernet
+
+
+def encrypt_api_key(raw: str) -> str:
+    return _init_fernet().encrypt(raw.encode()).decode()
+
+
+def decrypt_api_key(enc: str) -> str:
+    try:
+        return _init_fernet().decrypt(enc.encode()).decode()
+    except Exception:
+        return ""
+
+
+async def init_db() -> None:
+    """Create tables and indexes. Called at app startup."""
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    _init_fernet()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.executescript("""
+            PRAGMA journal_mode=WAL;
+            PRAGMA foreign_keys=ON;
+
+            CREATE TABLE IF NOT EXISTS users (
+                id           INTEGER PRIMARY KEY AUTOINCREMENT,
+                email        TEXT    NOT NULL UNIQUE,
+                username     TEXT    NOT NULL,
+                hashed_pw    TEXT    NOT NULL,
+                created_at   REAL    NOT NULL,
+                last_login   REAL
+            );
+
+            CREATE TABLE IF NOT EXISTS api_keys (
+                id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id       INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                provider      TEXT    NOT NULL,
+                encrypted_key TEXT    NOT NULL,
+                updated_at    REAL    NOT NULL,
+                UNIQUE(user_id, provider)
+            );
+
+            CREATE TABLE IF NOT EXISTS job_history (
+                id                INTEGER PRIMARY KEY AUTOINCREMENT,
+                job_id            TEXT    NOT NULL UNIQUE,
+                user_id           INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                job_type          TEXT    NOT NULL,
+                status            TEXT    NOT NULL,
+                progress          INTEGER NOT NULL DEFAULT 0,
+                message           TEXT    NOT NULL DEFAULT '',
+                error             TEXT,
+                created_at        REAL    NOT NULL,
+                completed_at      REAL,
+                params_json       TEXT    NOT NULL DEFAULT '{}',
+                stats_json        TEXT    NOT NULL DEFAULT '{}',
+                output_excel_path TEXT,
+                output_json_path  TEXT,
+                output_word_path  TEXT
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_jh_user ON job_history(user_id, created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_ak_user ON api_keys(user_id);
+        """)
+        await conn.commit()
+        await asyncio.to_thread(init_kb_index)
+    logger.info("Database initialised at %s", DB_PATH)
+
+
+# ── User operations ───────────────────────────────────────────────────────────
+
+async def create_user(email: str, username: str, hashed_pw: str) -> dict:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO users (email, username, hashed_pw, created_at) VALUES (?,?,?,?)",
+            (email.lower().strip(), username.strip(), hashed_pw, now)
+        )
+        await conn.commit()
+        user_id = cur.lastrowid
+    return {"id": user_id, "email": email, "username": username}
+
+
+async def get_user_by_email(email: str) -> Optional[dict]:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT id, email, username, hashed_pw, created_at, last_login FROM users WHERE email=?",
+            (email.lower().strip(),)
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def get_user_by_id(user_id: int) -> Optional[dict]:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT id, email, username, created_at, last_login FROM users WHERE id=?",
+            (user_id,)
+        ) as cur:
+            row = await cur.fetchone()
+            return dict(row) if row else None
+
+
+async def update_last_login(user_id: int) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("UPDATE users SET last_login=? WHERE id=?", (time.time(), user_id))
+        await conn.commit()
+
+
+# ── API key operations ────────────────────────────────────────────────────────
+
+async def upsert_api_key(user_id: int, provider: str, raw_key: str) -> None:
+    if not raw_key or not raw_key.strip():
+        return
+    enc = encrypt_api_key(raw_key.strip())
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("""
+            INSERT INTO api_keys (user_id, provider, encrypted_key, updated_at)
+            VALUES (?,?,?,?)
+            ON CONFLICT(user_id, provider) DO UPDATE SET
+                encrypted_key = excluded.encrypted_key,
+                updated_at    = excluded.updated_at
+        """, (user_id, provider, enc, now))
+        await conn.commit()
+
+
+async def get_api_keys_for_user(user_id: int) -> dict:
+    """Returns {provider: decrypted_key} for all saved providers."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT provider, encrypted_key FROM api_keys WHERE user_id=?", (user_id,)
+        ) as cur:
+            rows = await cur.fetchall()
+    result = {}
+    for row in rows:
+        result[row["provider"]] = decrypt_api_key(row["encrypted_key"])
+    return result
+
+
+# ── Job history operations ────────────────────────────────────────────────────
+
+async def upsert_job(job, user_id: int) -> None:
+    """Persist a job to history. Accepts the in-memory Job dataclass."""
+    try:
+        params = dict(getattr(job, "params", {}) or {})
+        params.pop("api_key", None)  # never store the raw API key
+        stats = dict(getattr(job, "stats", {}) or {})
+
+        async with aiosqlite.connect(DB_PATH) as conn:
+            await conn.execute("""
+                INSERT INTO job_history
+                    (job_id, user_id, job_type, status, progress, message, error,
+                     created_at, completed_at, params_json, stats_json,
+                     output_excel_path, output_json_path, output_word_path)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                ON CONFLICT(job_id) DO UPDATE SET
+                    status            = excluded.status,
+                    progress          = excluded.progress,
+                    message           = excluded.message,
+                    error             = excluded.error,
+                    completed_at      = excluded.completed_at,
+                    stats_json        = excluded.stats_json,
+                    output_excel_path = excluded.output_excel_path,
+                    output_json_path  = excluded.output_json_path,
+                    output_word_path  = excluded.output_word_path
+            """, (
+                job.job_id,
+                user_id,
+                getattr(job, "job_type", "unknown").value if hasattr(getattr(job, "job_type", None), "value") else str(getattr(job, "job_type", "")),
+                getattr(job, "status", "unknown").value if hasattr(getattr(job, "status", None), "value") else str(getattr(job, "status", "")),
+                getattr(job, "progress", 0),
+                getattr(job, "message", ""),
+                getattr(job, "error", None),
+                getattr(job, "created_at", time.time()),
+                time.time(),
+                json.dumps(params, default=str),
+                json.dumps(stats, default=str),
+                getattr(job, "output_excel_path", None),
+                getattr(job, "output_json_path", None),
+                getattr(job, "output_word_path", None),
+            ))
+            await conn.commit()
+    except Exception as e:
+        logger.warning("upsert_job failed for %s: %s", getattr(job, "job_id", "?"), e)
+
+
+async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
+    """Return job history across ALL users — for agent/admin use."""
+    import os as _os
+    type_filter = "WHERE jh.job_type = ?" if job_type else ""
+    params = (job_type, limit) if job_type else (limit,)
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(f"""
+            SELECT jh.job_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
+                   jh.created_at, jh.completed_at, jh.params_json, jh.stats_json,
+                   jh.output_excel_path, jh.output_json_path, jh.output_word_path,
+                   u.email AS user_email, u.username AS user_name
+            FROM job_history jh
+            JOIN users u ON u.id = jh.user_id
+            {type_filter}
+            ORDER BY jh.created_at DESC
+            LIMIT ?
+        """, params) as cur:
+            rows = await cur.fetchall()
+    result = []
+    for r in rows:
+        params_d = json.loads(r["params_json"] or "{}")
+        stats_d  = json.loads(r["stats_json"]  or "{}")
+        completed_at = r["completed_at"] or time.time()
+        elapsed = round(completed_at - r["created_at"], 1)
+        result.append({
+            "job_id":          r["job_id"],
+            "job_type":        r["job_type"],
+            "status":          r["status"],
+            "progress":        r["progress"],
+            "message":         r["message"],
+            "error":           r["error"],
+            "created_at":      r["created_at"],
+            "completed_at":    r["completed_at"],
+            "elapsed_seconds": elapsed,
+            "stats":           stats_d,
+            "params":          params_d,
+            "user_email":      r["user_email"],
+            "user_name":       r["user_name"],
+            "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
+            "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
+            "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
+        })
+    return result
+
+
+# ── KB Test Case Index (per-TC FTS) ───────────────────────────────────────────
+import sqlite3 as _sqlite3
+
+def _kb_sync_conn():
+    conn = _sqlite3.connect(str(DB_PATH))
+    conn.row_factory = _sqlite3.Row
+    return conn
+
+
+def init_kb_index() -> None:
+    """Create kb_tc_index table. Synchronous — called via asyncio.to_thread from init_db."""
+    conn = _kb_sync_conn()
+    conn.executescript("""
+        CREATE TABLE IF NOT EXISTS kb_tc_index (
+            id              INTEGER PRIMARY KEY AUTOINCREMENT,
+            kb_entry_id     TEXT    NOT NULL,
+            module          TEXT    NOT NULL DEFAULT '',
+            release         TEXT    NOT NULL DEFAULT '',
+            process_name    TEXT    NOT NULL DEFAULT '',
+            tc_name         TEXT    NOT NULL DEFAULT '',
+            tc_type         TEXT    NOT NULL DEFAULT '',
+            priority        TEXT    NOT NULL DEFAULT '',
+            preconditions   TEXT    NOT NULL DEFAULT '',
+            steps_text      TEXT    NOT NULL DEFAULT '',
+            expected_result TEXT    NOT NULL DEFAULT '',
+            test_data_raw   TEXT    NOT NULL DEFAULT '',
+            source_filename TEXT    NOT NULL DEFAULT '',
+            search_blob     TEXT    NOT NULL DEFAULT '',
+            created_at      REAL    NOT NULL DEFAULT 0
+        );
+        CREATE INDEX IF NOT EXISTS idx_kbidx_module ON kb_tc_index(module);
+        CREATE INDEX IF NOT EXISTS idx_kbidx_entry  ON kb_tc_index(kb_entry_id);
+    """)
+    conn.commit()
+    conn.close()
+
+
+def _is_quality_tc(tc: dict) -> bool:
+    """Return True only if a TC has meaningful, non-garbage content."""
+    name = str(tc.get("tc_name", "") or "").strip()
+    steps = tc.get("steps", [])
+    expected = str(tc.get("expected_result", "") or tc.get("expected_final_outcome", "") or "").strip()
+
+    # Name must be a real name (not a placeholder)
+    if len(name) < 8:
+        return False
+    if re.match(r'^(test[\s\-_]*case|tc)[\s\-#_]*\d*\.?$', name.lower()):
+        return False
+
+    # Must have at least 2 steps
+    if not isinstance(steps, list) or len(steps) < 2:
+        return False
+
+    # Expected result must be meaningful
+    if len(expected) < 15:
+        return False
+
+    # Steps must have real action content
+    step_content = " ".join(
+        str(s.get("action", "") or s) for s in steps[:5]
+        if isinstance(s, (dict, str))
+    )
+    if len(step_content.strip()) < 25:
+        return False
+
+    return True
+
+
+def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
+                           process_name: str, test_cases: list, source_filename: str) -> int:
+    """Index individual test cases for retrieval. Quality-filtered. Returns count indexed."""
+    import time
+    now = time.time()
+    conn = _kb_sync_conn()
+    count = 0
+    for tc in test_cases:
+        if not _is_quality_tc(tc):
+            continue
+        steps = tc.get("steps", [])
+        if isinstance(steps, list):
+            steps_text = " | ".join(
+                f"{s.get('action', '')} → {s.get('expected_result', '')}"
+                for s in steps if isinstance(s, dict)
+            )
+        else:
+            steps_text = str(steps or "")
+
+        tc_name        = str(tc.get("tc_name", "") or "")
+        preconditions  = str(tc.get("preconditions", "") or "")
+        expected       = str(tc.get("expected_result", "") or tc.get("expected_final_outcome", "") or "")
+        test_data      = str(tc.get("test_data_raw", "") or tc.get("test_data", "") or "")
+        tc_type        = str(tc.get("test_type", "") or "")
+        priority       = str(tc.get("priority", "") or "")
+        proc           = process_name or ""
+
+        search_blob = " ".join(filter(None, [
+            tc_name, proc, steps_text, preconditions, expected, module, release
+        ])).lower()
+
+        conn.execute("""
+            INSERT INTO kb_tc_index
+            (kb_entry_id, module, release, process_name, tc_name, tc_type, priority,
+             preconditions, steps_text, expected_result, test_data_raw, source_filename,
+             search_blob, created_at)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """, (kb_entry_id, module, release, proc, tc_name, tc_type, priority,
+              preconditions, steps_text, expected, test_data, source_filename,
+              search_blob, now))
+        count += 1
+    conn.commit()
+    conn.close()
+    return count
+
+
+def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -> list:
+    """Score and return top-N test cases matching query_text. Pure Python scoring — no FTS quirks."""
+    if not query_text or not query_text.strip():
+        return []
+
+    # Build query word set — skip short/common words
+    stop = {"the","and","for","are","that","this","with","from","have","been",
+            "will","when","then","into","onto","upon"}
+    words = {w.lower().strip('.,;:()"\' ') for w in query_text.split()
+             if len(w.strip('.,;:()"\' ')) > 3 and w.lower() not in stop}
+    if not words:
+        return []
+
+    conn = _kb_sync_conn()
+    try:
+        if module and module not in ("AUTO", "All", "Other", ""):
+            rows = conn.execute(
+                "SELECT * FROM kb_tc_index WHERE module=? ORDER BY created_at DESC LIMIT 2000",
+                (module,)
+            ).fetchall()
+            if len(rows) < 5:
+                rows = conn.execute(
+                    "SELECT * FROM kb_tc_index ORDER BY created_at DESC LIMIT 2000"
+                ).fetchall()
+        else:
+            rows = conn.execute(
+                "SELECT * FROM kb_tc_index ORDER BY created_at DESC LIMIT 2000"
+            ).fetchall()
+    except Exception as e:
+        logger.warning(f"KB index search failed: {e}")
+        return []
+    finally:
+        conn.close()
+
+    scored = []
+    for r in rows:
+        tc_name_l = (r["tc_name"] or "").lower()
+        proc_l    = (r["process_name"] or "").lower()
+        blob_l    = (r["search_blob"] or "").lower()
+        score = 0
+        for w in words:
+            if w in tc_name_l:   score += 4
+            elif w in proc_l:    score += 3
+            elif w in blob_l:    score += 1
+        if score > 0:
+            scored.append((score, dict(r)))
+
+    scored.sort(key=lambda x: -x[0])
+    return [r for _, r in scored[:limit]]
+
+
+def delete_kb_entry_index(kb_entry_id: str) -> None:
+    """Remove indexed TCs for a KB entry."""
+    conn = _kb_sync_conn()
+    conn.execute("DELETE FROM kb_tc_index WHERE kb_entry_id=?", (kb_entry_id,))
+    conn.commit()
+    conn.close()
+
+
+def count_indexed_test_cases() -> int:
+    """Return total number of indexed individual test cases."""
+    try:
+        conn = _kb_sync_conn()
+        count = conn.execute("SELECT COUNT(*) FROM kb_tc_index").fetchone()[0]
+        conn.close()
+        return count
+    except Exception:
+        return 0
+
+
+def get_indexed_entry_ids() -> set:
+    """Return set of kb_entry_ids already in the index."""
+    try:
+        conn = _kb_sync_conn()
+        rows = conn.execute("SELECT DISTINCT kb_entry_id FROM kb_tc_index").fetchall()
+        conn.close()
+        return {r[0] for r in rows}
+    except Exception:
+        return set()
+
+
+def retrain_from_kb_json_dirs(kb_dirs: list) -> int:
+    """
+    Scan KB JSON directories for entries not yet indexed. Quality-filter and index any new TCs.
+    Returns count of newly indexed TCs.
+
+    Avoids garbage/hallucination by applying _is_quality_tc() before indexing.
+    Skips entries already in the index (idempotent).
+    """
+    from pathlib import Path as _Path
+
+    already_indexed = get_indexed_entry_ids()
+    total_new = 0
+
+    for kb_dir in kb_dirs:
+        p = _Path(str(kb_dir))
+        if not p.exists():
+            continue
+        for jf in sorted(p.glob("*.json")):
+            try:
+                data = json.loads(jf.read_text(encoding="utf-8"))
+            except Exception as _e:
+                logger.debug(f"Retrain: skipping unreadable {jf.name}: {_e}")
+                continue
+
+            kb_id = data.get("kb_id") or str(jf.stem)
+            if kb_id in already_indexed:
+                continue  # already done
+
+            tcs = data.get("test_cases", [])
+            if not tcs:
+                continue
+
+            meta   = data.get("meta", {})
+            module  = (meta.get("module") or data.get("module") or "").strip()
+            release = (meta.get("oracle_release") or data.get("release") or "").strip()
+            process = (data.get("requirements", {}).get("process_name") or
+                       meta.get("process_name") or "").strip()
+
+            indexed = index_test_cases_sync(kb_id, module, release, process, tcs, jf.name)
+            if indexed:
+                total_new += indexed
+                logger.info(f"Auto-retrain: indexed {indexed} TCs from {jf.name}")
+
+    return total_new
+
+
+async def get_history_for_user(user_id: int, limit: int = 200) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("""
+            SELECT job_id, job_type, status, progress, message, error,
+                   created_at, completed_at, params_json, stats_json,
+                   output_excel_path, output_json_path, output_word_path
+            FROM job_history
+            WHERE user_id = ?
+            ORDER BY created_at DESC
+            LIMIT ?
+        """, (user_id, limit)) as cur:
+            rows = await cur.fetchall()
+
+    import os as _os
+    result = []
+    for r in rows:
+        params = json.loads(r["params_json"] or "{}")
+        stats  = json.loads(r["stats_json"]  or "{}")
+        completed_at = r["completed_at"] or time.time()
+        elapsed = round(completed_at - r["created_at"], 1)
+        result.append({
+            "job_id":          r["job_id"],
+            "job_type":        r["job_type"],
+            "status":          r["status"],
+            "progress":        r["progress"],
+            "message":         r["message"],
+            "error":           r["error"],
+            "created_at":      r["created_at"],
+            "completed_at":    r["completed_at"],
+            "elapsed_seconds": elapsed,
+            "stats":           stats,
+            "params":          params,
+            "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
+            "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
+            "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
+        })
+    return result

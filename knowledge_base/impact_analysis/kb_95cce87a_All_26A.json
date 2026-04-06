@@ -1,0 +1,259 @@
+{
+  "kb_id": "95cce87a-ddc7-4c23-953d-9a84245b9213",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-14T09:05:33.715734+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "field service",
+    "financials - fixed assets",
+    "financials - joint venture management",
+    "financials - receivables",
+    "financials - u.s. federal financials",
+    "human capital management - compensation",
+    "human capital management - core hr",
+    "human capital management - learning",
+    "human capital management - payroll",
+    "human capital management - recruiting",
+    "human capital management - workforce management",
+    "platform - ai agent studio",
+    "platform - digital assistant",
+    "platform - functional setup manager",
+    "platform - security console",
+    "procurement - contracts",
+    "procurement - sourcing",
+    "procurement - supplier management",
+    "supply chain management - inventory",
+    "supply chain management - maintenance",
+    "supply chain management - manufacturing",
+    "supply chain management - order management"
+  ],
+  "summary": {
+    "total_impacted_modules": 22,
+    "high_severity_count": 15,
+    "breaking_changes": 0,
+    "elapsed_seconds": 129.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "Fundamental FSM navigation changes, setup data export/import behavior modifications when Redwood enabled, and FSM scope exclusions for critical workforce structure entities create implementation workflow disruption and data migration risks.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly for Document Types and Workforce Structures instead of forcing classic pages. Setup data export/import behavior changes materially when Redwood is enabled for workforce structures. FSM scope explicitly does NOT support Enterprise HCM Information, Legal Entity HCM Information, and Legal Reporting Unit HCM Information, requiring alternative migration strategies for these configuration areas.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Document Types Setup",
+        "Workforce Structures Setup",
+        "Enterprise HCM Information",
+        "Legal Entity HCM Information",
+        "Legal Reporting Unit HCM Information"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > My Client Groups > Workforce Structures",
+      "key_changes": [
+        "FSM launches Redwood pages directly for Document Types and Workforce Structures",
+        "Setup data export/import behavior changes when Redwood enabled",
+        "FSM scope exclusion for Enterprise/Legal Entity/Legal Reporting Unit HCM Information",
+        "Business rules expanded for person name and address attributes",
+        "Legal employer-based filtering on location, job, and department in Redwood employment processes"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Workforce Management",
+      "severity": "High",
+      "severity_justification": "View Legal Employer Changes dashboard requires dual profile option enablement, and business rule expansions for Eligible Jobs filtering introduce new validation complexity.",
+      "impact_description": "The View Legal Employer Changes dashboard requires both ORA_HCM_VBCS_PWA_ENABLED and ORA_PER_EMPL_CLE_DASHBOARD_REDWOOD_ENABLED profile options to be active. New business rule support enables filtering based on legal employer for location, job, and department fields in Redwood employment processes, changing how assignment data is validated and displayed.",
+      "affected_features": [
+        "View Legal Employer Changes Dashboard",
+        "Eligible Jobs",
+        "Employment Processes",
+        "Assignment Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Employment",
+      "key_changes": [
+        "Dual profile option requirement for Legal Employer Changes dashboard",
+        "Business rule support for Redwood Eligible Jobs",
+        "New filtering behavior based on legal employer for location, job, and department",
+        "Business-rule-related enablement for recruiting offer flows"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Payroll",
+      "severity": "Medium",
+      "severity_justification": "Payroll Redwood pages require dedicated profile options beyond base enablement, and some current profile-driven behaviors will become automatic by 26D, creating a stabilization imperative.",
+      "impact_description": "Payroll Redwood pages including payslip viewing and person costing require dedicated profile options beyond the base ORA_HCM_VBCS_PWA_ENABLED switch. Oracle warns that certain current profile-driven behavior is planned to become automatic by 26D, making 26A a critical stabilization release for payroll configuration review and cleanup before automatic behavior enforcement.",
+      "affected_features": [
+        "Payslip Viewing",
+        "Person Costing",
+        "Payroll Dashboard",
+        "Payroll Calculation"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Payroll",
+      "key_changes": [
+        "Dedicated profile options required for Payroll Redwood pages",
+        "Profile-driven behavior planned to become automatic by 26D",
+        "Person costing Redwood page enablement pattern",
+        "Payslip viewing requires feature-specific profile option"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Learning",
+      "severity": "Medium",
+      "severity_justification": "Redwood Course Management requires five-level enablement cascade including self-paced learning, assignment management, catalog administration, 26A feature opt-in, and dedicated profile option.",
+      "impact_description": "Redwood Course Management requires enabling self-paced learning, Redwood assignment management, unified catalog administration/access control, the 26A feature itself, and the profile ORA_WLF_ENABLE_REDWOOD_COURSES. This five-level enablement cascade creates complex dependency management and potential for partial enablement states causing user confusion.",
+      "affected_features": [
+        "Course Management",
+        "Self-Paced Learning",
+        "Assignment Management",
+        "Unified Catalog Administration",
+        "Learning Catalog Access Control"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Learning",
+      "key_changes": [
+        "Five-level enablement cascade for Redwood Course Management",
+        "ORA_WLF_ENABLE_REDWOOD_COURSES profile option requirement",
+        "Unified catalog administration dependency",
+        "Self-paced learning prerequisite",
+        "Redwood assignment management prerequisite"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Compensation",
+      "severity": "Medium",
+      "severity_justification": "Compensation Redwood behavior controlled through site-level profile values introduces organization-wide impact from configuration changes.",
+      "impact_description": "Compensation Redwood behavior is now controlled through site-level profile values rather than user-level settings, meaning configuration changes have organization-wide impact. This requires careful rollout planning and comprehensive regression testing across all compensation processes before enabling Redwood at the site level.",
+      "affected_features": [
+        "Compensation Management",
+        "Salary Planning",
+        "Total Compensation Statements",
+        "Compensation History"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Compensation",
+      "key_changes": [
+        "Site-level profile value control for Compensation Redwood behavior",
+        "Organization-wide impact from configuration changes",
+        "Redwood page-specific enablement continues"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Recruiting",
+      "severity": "Medium",
+      "severity_justification": "Business-rule-related enablement for recruiting offer flows and deprecated Digital Assistant skills create both configuration and integration impacts.",
+      "impact_description": "Business rule support extends to recruiting offer flows in Redwood pages, enabling conditional field visibility and validation. Oracle explicitly flags that Candidate Experience and Internal Candidate Experience V1 Digital Assistant skills are deprecated and should be replaced or aligned with current Fusion version for API/URL/ML compatibility.",
+      "affected_features": [
+        "Recruiting Offer Flows",
+        "Candidate Experience",
+        "Internal Candidate Experience",
+        "Digital Assistant Skills"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Hiring",
+      "key_changes": [
+        "Business-rule-related enablement for recruiting offer flows",
+        "Candidate Experience Digital Assistant skill deprecated",
+        "Internal Candidate Experience V1 skill deprecated",
+        "SaaS skill version alignment requirement"
+      ]
+    },
+    {
+      "module_name": "Procurement - Supplier Management",
+      "severity": "High",
+      "severity_justification": "Materially expanded Supplier Registration and Profile Change Request setup introduces centralized governance controls and new approval-bypass risk if entity-level approval setup is not configured.",
+      "impact_description": "New Redwood setup page enables admins to configure which supplier profile sections are required/enabled/hidden, required attachments for sections like bank accounts, default business relationships by registration source, and custom welcome/success messages. Critical: By default, if no profile entity is selected for approval in Configure Supplier Profile Change Request, supplier-profile changes will process WITHOUT approval, creating potential compliance exposure.",
+      "affected_features": [
+        "Supplier Registration",
+        "Supplier Profile Change Request",
+        "Bank Account Management",
+        "Business Relationship Configuration",
+        "Supplier Onboarding"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Suppliers",
+      "key_changes": [
+        "New Redwood setup page for supplier profile sections",
+        "Required attachments configurable by section including bank accounts",
+        "Default business relationships by registration source",
+        "Custom welcome/success messages for supplier registration",
+        "Entity-level approval requirements for profile changes",
+        "New approval-rule attributes: Business Classifications Changed, Contact Changed, Contact User Accounts Changed, Payment Methods Changed"
+      ]
+    },
+    {
+      "module_name": "Procurement - Sourcing",
+      "severity": "Medium",
+      "severity_justification": "Sourcing Redwood capabilities marked as Opt In plus Setup Required, with negotiation features requiring explicit enablement.",
+      "impact_description": "Multiple sourcing capabilities in 26A are marked as Opt In plus Setup Required in Oracle's procurement summary. Redwood sourcing pages require explicit feature opt-in and configuration review. Negotiation features and enhanced sourcing workflows need proactive enablement rather than automatic activation.",
+      "affected_features": [
+        "Sourcing Negotiations",
+        "Award Negotiations",
+        "Supplier Qualifications",
+        "Sourcing Projects"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Sourcing",
+      "key_changes": [
+        "Sourcing Redwood capabilities require Opt In plus Setup",
+        "Negotiation features require explicit enablement",
+        "Enhanced sourcing workflow configuration options"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Options - HCM Redwood Enablement",
+      "severity": "High",
+      "description": "Multiple profile options control Redwood page enablement in HCM: ORA_HCM_VBCS_PWA_ENABLED (base switch), ORA_PER_EMPL_CLE_DASHBOARD_REDWOOD_ENABLED (Legal Employer Changes), ORA_WLF_ENABLE_REDWOOD_COURSES (Learning), plus area-specific options for Payroll payslip/person costing. Profile-driven behaviors planned to become automatic by 26D require proactive 26A cleanup.",
+      "action_required": "1. Create comprehensive inventory of all HCM Redwood profile options and current values by site. 2. Document which pages are live in Redwood vs classic. 3. Validate dual-profile requirements (base + feature-specific). 4. Review Oracle documentation for behaviors becoming automatic by 26D and plan stabilization.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Search: Manage Administrator Profile Values"
+    },
+    {
+      "config_area": "Profile Options - Compensation Site-Level Settings",
+      "severity": "Medium",
+      "description": "Compensation Redwood behavior is now controlled through site-level profile values rather than user-level settings. Configuration changes have organization-wide impact affecting all compensation processes and users.",
+      "action_required": "1. Identify current site-level profile values for Compensation Redwood. 2. Plan phased rollout with pilot group before organization-wide enablement. 3. Document rollback procedure if issues identified. 4. Coordinate with compensation team on testing timeline.",
+      "module": "Human Capital Management - Compensation",
+      "navigation_path": "Navigator > Setup and Maintenance > Search: Manage Administrator Profile Values"
+    },
+    {
+      "config_area": "Supplier Profile Change Request Configuration",
+      "severity": "High",
+      "description": "New required setup task 'Configure Supplier Profile Change Request' controls entity-level approval requirements. By DEFAULT, if no profile entity is selected, supplier-profile changes will process WITHOUT approval. New approval-rule attributes include Business Classifications Changed, Contact Changed, Contact User Accounts Changed, and Payment Methods Changed.",
+      "action_required": "1. Navigate to Configure Supplier Profile Change Request setup task. 2. Review and select all profile entities requiring approval (Bank Accounts, Contacts, Payment Methods, Business Classifications). 3. Configure approval rules using new attributes. 4. Validate approval routing with test supplier profile changes. 5. Document current vs desired approval behavior.",
+      "module": "Procurement - Supplier Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Search: Configure Supplier Profile Change Request"
+    },
+    {
+      "config_area": "Supplier Registration Configuration",
+      "severity": "High",
+      "description": "New Redwood setup page centralizes supplier registration configuration: required/enabled/hidden profile sections, required attachments by section (e.g., bank accounts), default business relationships by registration source, and custom welcome/success messages for external supplier registration.",
+      "action_required": "1. Access new Redwood Supplier Registration setup page. 2. Review and configure required vs optional profile sections. 3. Define required attachments for sensitive sections (bank accounts, tax information). 4. Set default business relationships by registration source. 5. Configure custom welcome/success messages for supplier onboarding program. 6. Test external supplier registration flow end-to-end.",
+      "module": "Procurement - Supplier Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Search: Configure Supplier Registration"
+    },
+    {
+      "config_area": "O2C Messaging - Provider and Connection Setup",
+      "severity": "High",
+      "description": "Order-to-Cash B2B messaging setup model changes from customer-specific configuration to provider/connection-based architecture. New setup requires: defining providers, defining delivery methods, creating connections, and enabling document properties for partner identification from payload. Default connection now used for each outbound document.",
+      "action_required": "1. Inventory current B2B messaging configurations and connections. 2. Define providers in new setup model. 3. Configure delivery methods per provider. 4. Create connections with default connection assignment per outbound document type. 5. Enable document properties for partner identification from payload. 6. Test all outbound B2B document flows. 7. Validate partner identification is working from payload.",
+      "module": "Supply Chain Management - Order Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Search: Manage B2B Trading Partner Connections"
+    }
+  ],
+  "impacted_integrations": [],
+  "regression_test_areas": [],
+  "recommended_actions": [],
+  "executive_summary": ""
+}

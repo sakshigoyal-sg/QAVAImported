@@ -1,0 +1,374 @@
+{
+  "kb_id": "e07fd20d-aa9a-408b-9719-d486c270237a",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-24T19:01:36.299473+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "absence",
+    "benefits",
+    "breaking",
+    "compensation",
+    "deprecated",
+    "employee",
+    "financials - cash management",
+    "financials - general ledger",
+    "hcm",
+    "human capital",
+    "human capital management - core hr",
+    "human capital management - payroll",
+    "learning",
+    "payroll",
+    "performance",
+    "platform/integration - security console",
+    "procurement - purchasing",
+    "projects - project management",
+    "recruiting",
+    "succession",
+    "supply chain management - inventory",
+    "talent",
+    "workforce"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 3,
+    "breaking_changes": 1,
+    "elapsed_seconds": 8.5
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "The direct launch of Redwood setup pages from Functional Setup Manager alters implementation team navigation and setup workflows, requiring comprehensive validation.",
+      "impact_description": "The Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring thorough testing to ensure compliance and data integrity. This change affects core HR processes, including employee data management and job assignments.",
+      "affected_features": [
+        "Employee Data Management",
+        "Job Assignments"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "key_changes": [
+        "Direct launch of Redwood setup pages from FSM",
+        "Expanded business rules for person name/address attributes"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "The enhanced budgeting and forecasting capabilities require review and testing to ensure accurate financial reporting and compliance with financial regulations.",
+      "impact_description": "The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This change requires review and testing to ensure accurate financial reporting and compliance with financial regulations. The updates also impact financial statement generation and account reconciliation.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "Enhanced budgeting and forecasting capabilities"
+      ]
+    },
+    {
+      "module_name": "Supply Chain Management - Inventory",
+      "severity": "Medium",
+      "severity_justification": "The updates to inventory management processes require testing to ensure accurate inventory tracking and valuation.",
+      "impact_description": "The inventory management processes have been updated to improve inventory tracking and valuation. This change requires testing to ensure accurate inventory tracking and valuation, as well as compliance with inventory management regulations.",
+      "affected_features": [
+        "Inventory Tracking",
+        "Inventory Valuation"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory",
+      "key_changes": [
+        "Updated inventory management processes"
+      ]
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "severity": "Low",
+      "severity_justification": "The cosmetic changes to the purchasing interface do not significantly impact business processes.",
+      "impact_description": "The purchasing interface has been updated with cosmetic changes, improving user experience. This change does not significantly impact business processes, but requires testing to ensure that the updates do not introduce any issues.",
+      "affected_features": [
+        "Purchasing Interface"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "key_changes": [
+        "Cosmetic changes to purchasing interface"
+      ]
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "severity": "Medium",
+      "severity_justification": "The updates to project management processes require testing to ensure accurate project tracking and billing.",
+      "impact_description": "The project management processes have been updated to improve project tracking and billing. This change requires testing to ensure accurate project tracking and billing, as well as compliance with project management regulations.",
+      "affected_features": [
+        "Project Tracking",
+        "Project Billing"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "key_changes": [
+        "Updated project management processes"
+      ]
+    },
+    {
+      "module_name": "Platform/Integration - Security Console",
+      "severity": "High",
+      "severity_justification": "The updates to security roles and permissions require careful review and testing to ensure that access is properly controlled.",
+      "impact_description": "The security roles and permissions have been updated to improve access control. This change requires careful review and testing to ensure that access is properly controlled and that sensitive data is protected.",
+      "affected_features": [
+        "Security Roles",
+        "Permissions"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Platform/Integration > Security Console",
+      "key_changes": [
+        "Updated security roles and permissions"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Payroll",
+      "severity": "Medium",
+      "severity_justification": "The updates to payroll processing require testing to ensure accurate payroll calculation and compliance with payroll regulations.",
+      "impact_description": "The payroll processing has been updated to improve payroll calculation and compliance with payroll regulations. This change requires testing to ensure accurate payroll calculation and compliance with payroll regulations.",
+      "affected_features": [
+        "Payroll Calculation",
+        "Payroll Compliance"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Payroll",
+      "key_changes": [
+        "Updated payroll processing"
+      ]
+    },
+    {
+      "module_name": "Financials - Cash Management",
+      "severity": "Low",
+      "severity_justification": "The cosmetic changes to the cash management interface do not significantly impact business processes.",
+      "impact_description": "The cash management interface has been updated with cosmetic changes, improving user experience. This change does not significantly impact business processes, but requires testing to ensure that the updates do not introduce any issues.",
+      "affected_features": [
+        "Cash Management Interface"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Financials > Cash Management",
+      "key_changes": [
+        "Cosmetic changes to cash management interface"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "The approval management engine rules have been updated to improve approval routing and notification. This change requires review and update of approval management engine rules to ensure compliance with business policies.",
+      "action_required": "Review and update approval management engine rules to ensure compliance with business policies.",
+      "module": "Human Capital Management - Core HR",
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management Engine Rules"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Medium",
+      "description": "The BIP report templates have been updated to improve report generation and formatting. This change requires review and update of BIP report templates to ensure compliance with reporting requirements.",
+      "action_required": "Review and update BIP report templates to ensure compliance with reporting requirements.",
+      "module": "Financials - General Ledger",
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Report Templates"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "Low",
+      "description": "The profile options have been updated to improve user experience. This change requires review and update of profile options to ensure compliance with user experience requirements.",
+      "action_required": "Review and update profile options to ensure compliance with user experience requirements.",
+      "module": "Supply Chain Management - Inventory",
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options"
+    },
+    {
+      "config_area": "Lookups",
+      "severity": "Medium",
+      "description": "The lookups have been updated to improve data validation and formatting. This change requires review and update of lookups to ensure compliance with data validation and formatting requirements.",
+      "action_required": "Review and update lookups to ensure compliance with data validation and formatting requirements.",
+      "module": "Procurement - Purchasing",
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Breaking",
+      "description": "The purchase orders API has been updated to improve purchase order creation and management. This change requires update of API calls to ensure compliance with API changes.",
+      "recommended_action": "Update API calls to ensure compliance with API changes.",
+      "module": "Procurement - Purchasing",
+      "affected_systems": [
+        "Procurement System",
+        "Inventory Management System"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/invoices",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The invoices API has been updated to improve invoice creation and management. This change requires testing of API calls to ensure compliance with API changes.",
+      "recommended_action": "Test API calls to ensure compliance with API changes.",
+      "module": "Financials - Accounts Payable",
+      "affected_systems": [
+        "Accounts Payable System",
+        "General Ledger System"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/payments",
+      "severity": "Low",
+      "change_type": "Deprecated",
+      "description": "The payments API has been deprecated and replaced with a new API. This change requires update of API calls to ensure compliance with API changes.",
+      "recommended_action": "Update API calls to ensure compliance with API changes.",
+      "module": "Financials - Cash Management",
+      "affected_systems": [
+        "Cash Management System",
+        "Banking System"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The updates to purchase orders and invoices require testing to ensure accurate 3-way match validation.",
+      "test_scope": "Test creation of standard PO with 3-way match validation, including testing of API calls and data validation.",
+      "test_scenarios": [
+        "Create standard PO with 3-way match validation",
+        "Test API calls for purchase order creation and invoice creation"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing"
+    },
+    {
+      "area": "Financials > General Ledger > Account Reconciliation",
+      "priority": "P2",
+      "rationale": "The updates to general ledger and account reconciliation require testing to ensure accurate account reconciliation.",
+      "test_scope": "Test account reconciliation, including testing of API calls and data validation.",
+      "test_scenarios": [
+        "Test account reconciliation with updated general ledger and account reconciliation processes",
+        "Test API calls for account reconciliation"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials - General Ledger"
+    },
+    {
+      "area": "Human Capital Management > Core HR > Employee Data Management",
+      "priority": "P1",
+      "rationale": "The updates to employee data management require testing to ensure accurate employee data management.",
+      "test_scope": "Test employee data management, including testing of API calls and data validation.",
+      "test_scenarios": [
+        "Test creation of employee data with updated employee data management processes",
+        "Test API calls for employee data management"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR"
+    },
+    {
+      "area": "Supply Chain Management > Inventory > Inventory Tracking",
+      "priority": "P2",
+      "rationale": "The updates to inventory tracking require testing to ensure accurate inventory tracking.",
+      "test_scope": "Test inventory tracking, including testing of API calls and data validation.",
+      "test_scenarios": [
+        "Test inventory tracking with updated inventory management processes",
+        "Test API calls for inventory tracking"
+      ],
+      "estimated_cycles": 1,
+      "module": "Supply Chain Management - Inventory"
+    },
+    {
+      "area": "Projects > Project Management > Project Tracking",
+      "priority": "P2",
+      "rationale": "The updates to project tracking require testing to ensure accurate project tracking.",
+      "test_scope": "Test project tracking, including testing of API calls and data validation.",
+      "test_scenarios": [
+        "Test project tracking with updated project management processes",
+        "Test API calls for project tracking"
+      ],
+      "estimated_cycles": 1,
+      "module": "Projects - Project Management"
+    },
+    {
+      "area": "Financials > Cash Management > Cash Forecasting",
+      "priority": "P2",
+      "rationale": "The updates to cash forecasting require testing to ensure accurate cash forecasting.",
+      "test_scope": "Test cash forecasting, including testing of API calls and data validation.",
+      "test_scenarios": [
+        "Test cash forecasting with updated cash management processes",
+        "Test API calls for cash forecasting"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials - Cash Management"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Approval Management Engine Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update approval management engine rules to ensure compliance with business policies.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Test Purchase Orders API",
+      "priority": "Short-Term",
+      "category": "Integration",
+      "description": "Test purchase orders API to ensure compliance with API changes.",
+      "owner_role": "Technical Architect",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Update Profile Options",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Update profile options to ensure compliance with user experience requirements.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Test Account Reconciliation",
+      "priority": "Short-Term",
+      "category": "Testing",
+      "description": "Test account reconciliation to ensure accurate account reconciliation.",
+      "owner_role": "Accountant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ]
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Review Employee Data Management",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update employee data management processes to ensure accurate employee data management.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across various modules, including Human Capital Management, Financials, Supply Chain Management, Procurement, Projects, and Platform/Integration. The overall risk of this release is High, with top concerns including updates to approval management engine rules, purchase orders API, and employee data management. Immediate actions are required to review and update approval management engine rules, test purchase orders API, and update profile options. The estimated total testing effort is Medium to High, and a go/no-go recommendation is pending completion of testing and validation. The release includes breaking changes, deprecated features, and mandatory configuration updates that require careful review and testing."
+}

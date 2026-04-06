@@ -1,0 +1,1050 @@
+{
+  "kb_id": "e42a70c2-6dad-49c4-90bc-911e5084ee84",
+  "entry_type": "test_generation",
+  "created_at": "2026-03-16T10:51:34.344387+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "SCM - Inventory Management",
+    "oracle_release": "22C",
+    "doc_type": "TDD",
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "source_filename": "25ed1db4-dc72-49d6-adbf-99ccf4e59a9b_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": "SolarEdge Inventory Management Foundation Design"
+  },
+  "keywords": [
+    "22c",
+    "scm - inventory management",
+    "tdd"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 8,
+    "requirements_count": 0,
+    "elapsed_seconds": 292.0,
+    "positive_count": 4,
+    "negative_count": 3,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "SolarEdge Inventory Management Foundation Design",
+    "module": "SCM - Inventory Management",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Communicate Receiving Messages and Updates with Trading Partners",
+        "description": "Suppliers enter and manage Advance Shipment Notices either by sending electronic messages in a standardized format or by using Oracle Supplier Portal. In a distributed warehouse configuration, communicate electronic receipt information with a Logistics Service Provider (3PL) or an external Warehouse Management System. When Inventory Management operates as hub system for external 3PL/WMS, Advanced Shipment Notifications will be received and processed in Inventory and from there distributed to the appropriate execution system.",
+        "roles": [
+          "Receiving Agent",
+          "Warehouse Operator",
+          "Warehouse Manager",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Purchase Order exists",
+          "Supplier is configured in the system",
+          "3PL/WMS integration is active",
+          "Incoterms are defined on purchasing documents"
+        ],
+        "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Receive Expected Shipments",
+        "workflow_steps": [
+          "Step 1: Supplier creates ASN through electronic messages, EDI, Supplier Portal upload, or manual upload",
+          "Step 2: System receives and processes ASN in Inventory Management",
+          "Step 3: ASN data is distributed to appropriate 3PL/WMS execution system",
+          "Step 4: Upon ASN creation, data is extracted based on incoterm",
+          "Step 5: Data is sent to SE TMS application via integration for logistics operation arrangement",
+          "Step 6: System calculates goods in transit value based on Incoterms and purchasing price"
+        ],
+        "business_rules": [
+          "ASNs are used to account for stock traveling to SolarEdge locations to provide accurate inventory valuation",
+          "Depending on Incoterms agreed for a shipment, ownership of goods in transit may already be included in SolarEdge inventory value",
+          "For CM supply requests, Transfer Order will be created to transfer RM from front warehouse to CM warehouse through an extension",
+          "For PO created by SE for CM, PO receipt is done in an asset sub-inventory where it is in SE accounts"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Receive Load",
+        "description": "Receive inventory items using one screen and monitor inbound receiving activities. Receive inventory items to expense or asset sub inventories and receive and record expense items to the requester. Receipts and record of expense items to the requester will be executed in Self Service Receipts (My Receipts in Oracle Procurement).",
+        "roles": [
+          "Receiving Agent",
+          "Warehouse Operator"
+        ],
+        "preconditions": [
+          "Purchase Order exists with destination type Inventory",
+          "ASN may be created with expected serial numbers",
+          "3PL/WMS integration is active for external execution"
+        ],
+        "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Receive Items",
+        "workflow_steps": [
+          "Step 1: Warehouse operator accesses receiving screen",
+          "Step 2: System displays expected shipments based on PO or Transfer Order",
+          "Step 3: Operator records receipt of predefined substitute items if allowed",
+          "Step 4: Operator records and/or matches unordered receipts",
+          "Step 5: Operator corrects discrepancies on receipts",
+          "Step 6: System captures serial numbers for RMA receipts",
+          "Step 7: For 3PL, receipt is interfaced through integration to Inventory Management"
+        ],
+        "business_rules": [
+          "Process is relevant for all orders having destination type Inventory",
+          "Process is not relevant for orders having destination type expense (Self Service Receipts used instead)",
+          "For RMA receipts in WMS facilities, ASN file with expected serial numbers must be created automatically in integration layer",
+          "RMAs are generated in CREdge CRM system by logging a case referring to serial numbers for return",
+          "One line created for each expected serial number in Order Management",
+          "Expected serial number stored in extensible flexfield (EFF)",
+          "If different serial is returned, it will not be recognized",
+          "3PL may communicate only Pallet/Box level information - serial numbers derived from PaaS table",
+          "For partial LPN receipt, partial LPN data with serial numbers must be created manually by SE in Oracle Fusion"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-003",
+        "name": "Manage and Disposition Inventory Returns",
+        "description": "Process items returned by customers (Return Material Authorizations, RMAs) and execution of a refurbishment process if appropriate. The creation of RMAs is described in the Order Management Foundation Design Document.",
+        "roles": [
+          "Warehouse Operator",
+          "Warehouse Manager"
+        ],
+        "preconditions": [
+          "RMA created in Order Management",
+          "Serial numbers identified in CREdge CRM",
+          "Receiving location configured"
+        ],
+        "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Manage Returns",
+        "workflow_steps": [
+          "Step 1: Customer initiates return through CREdge CRM system",
+          "Step 2: Case logged with serial numbers to be returned",
+          "Step 3: RMA lines created in Order Management with expected serial in EFF",
+          "Step 4: Generate Receipt Advice job extracts expected receipt lines",
+          "Step 5: ASN files created reading expected serial from EFF",
+          "Step 6: Material received at distribution center",
+          "Step 7: Refurbishment process executed if appropriate"
+        ],
+        "business_rules": [
+          "RMAs always refer to one or multiple serial numbers that need to be returned (usually for refurbishment)",
+          "Expected serial number must be shared by CREdge to Oracle Order Management",
+          "Solution only applies when receiving RMA in first destination distribution center",
+          "Solution does not apply to subsequent internal transfers"
+        ],
+        "complexity": "Medium",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-004",
+        "name": "Inspect Material",
+        "description": "Inspect material received from a supplier. Accept or reject items and provide detailed information about the inspection for quality purposes. Whenever transactions are not directly entered into Inventory Management screens because interfaced from external execution systems (3PL/WMS), inspection details will be captured through the execution systems.",
+        "roles": [
+          "Warehouse Operator",
+          "Quality Inspector"
+        ],
+        "preconditions": [
+          "Material received in warehouse",
+          "Quality inspection plans configured",
+          "Material status values defined"
+        ],
+        "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Inspect Materials",
+        "workflow_steps": [
+          "Step 1: 3PL/WMS performs quality check on received material",
+          "Step 2: System determines if material is conformant or not",
+          "Step 3: Material delivered with or without lock code based on quality check",
+          "Step 4: If quality control failed, material locked and cannot be used",
+          "Step 5: Receipt execution interfaced to Inventory Management",
+          "Step 6: Material received to allocatable or non-allocatable subinventory based on lock code",
+          "Step 7: For deeper quality control items, material put-away to quarantine area",
+          "Step 8: Quality inspection executed using SCM Cloud Quality Management",
+          "Step 9: Lots passing inspection get Active status automatically",
+          "Step 10: Lots failing inspection assigned material status making lot unavailable"
+        ],
+        "business_rules": [
+          "Material reject may translate as receipt of locked (unavailable) lot of materials or goods",
+          "Some materials may have default material status 'Awaiting Quality Control' set at item-organization level",
+          "Put-away strategy drives materials with Awaiting Quality Control status to quarantine area",
+          "Inspection plans determine characteristics to be inspected and acceptable range of values",
+          "Visual controls in quarantine area indicate which lots passed control and which are on hold"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-005",
+        "name": "Put Away Loads",
+        "description": "Put away material either to an expense or inventory destination followed by a receiving transaction. For inventory items, provide the sub inventory and locator. For expense items, to be received using My Receipts screen in Procurement, provide the deliver-to location.",
+        "roles": [
+          "Warehouse Operator"
+        ],
+        "preconditions": [
+          "Material received",
+          "Subinventory and locator configured",
+          "Lot and serial number information available"
+        ],
+        "navigation_path": "Navigator > Supply Chain Execution > Inventory Management > Put Away",
+        "workflow_steps": [
+          "Step 1: Operator selects received material for put-away",
+          "Step 2: System displays lot and serial number information",
+          "Step 3: Operator specifies subinventory destination (expense or inventory)",
+          "Step 4: For inventory items, operator specifies locator",
+          "Step 5: System captures packing unit information from external execution system",
+          "Step 6: Operator splits lines if necessary",
+          "Step 7: System updates inventory stock balances"
+        ],
+        "business_rules": [
+          "Most materials purchased by SolarEdge will be lot controlled",
+          "All finished products will be serial number controlled",
+          "For organizations supported by 3PL/WMS, stock locators will not be configured in Inventory Management",
+          "Lot, Serial Numbers and Packing Units reported to Inventory Management from 3PL/WMS",
+          "Specific subinventories used for available material versus locked material"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": []
+  },
+  "test_cases": [
+    {
+      "test_case_id": "TC_INV_001",
+      "test_case_name": "Verify successful item creation in Inventory Management",
+      "description": "Verify that a user with appropriate permissions can create a new inventory item with all required attributes and the item is saved successfully in the system",
+      "priority": "High",
+      "test_type": "Positive",
+      "preconditions": [
+        "User has 'Inventory Manager' role assigned in Oracle Fusion Cloud",
+        "Organization 'Vision Operations' is active and accessible",
+        "Item Class 'Root Item Class' exists in the system",
+        "Unit of Measure 'Each' is defined and active",
+        "User has access to Inventory Management module"
+      ],
+      "test_data": {
+        "Item Number": "INV-LAPTOP-2024-001",
+        "Item Description": "Dell Latitude 5540 Business Laptop 16GB RAM 512GB SSD",
+        "Organization": "Vision Operations",
+        "Item Class": "Root Item Class",
+        "Primary Unit of Measure": "Each",
+        "Item Status": "Active",
+        "Inventory Item Flag": "Yes",
+        "Stockable Flag": "Yes",
+        "Transactable Flag": "Yes",
+        "List Price": "1450.00",
+        "Item Type": "Finished Good"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager",
+          "expected_result": "Oracle Fusion Cloud homepage displays with Navigator menu accessible and user name shown in top-right corner",
+          "test_data_used": "Username: inv.manager@vision.com, Password: [valid password]"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the Navigator menu icon (hamburger icon) in the top-left corner of the Oracle Fusion homepage",
+          "expected_result": "Navigator menu panel slides open from the left side displaying all available module categories",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu to expand the section",
+          "expected_result": "Supply Chain Execution section expands showing sub-options including Inventory Management",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 4,
+          "action": "Click 'Inventory Management' under the Supply Chain Execution section",
+          "expected_result": "Inventory Management work area opens displaying the Inventory Management dashboard",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 5,
+          "action": "Click the 'Tasks' panel icon on the right side of the Inventory Management page",
+          "expected_result": "Tasks panel slides open displaying available inventory tasks including item management options",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 6,
+          "action": "Click 'Manage Items' link in the Tasks panel",
+          "expected_result": "Manage Items search page opens with Organization field and search criteria fields displayed",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 7,
+          "action": "Click the 'Organization' dropdown field and select 'Vision Operations' from the list",
+          "expected_result": "Organization field is populated with 'Vision Operations'",
+          "test_data_used": "Organization: Vision Operations"
+        },
+        {
+          "step_number": 8,
+          "action": "Click the 'Create Item' button (plus icon) in the toolbar above the search results area",
+          "expected_result": "Create Item dialog window opens with Item Class selection and basic item fields displayed",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 9,
+          "action": "Click the 'Item Class' dropdown and select 'Root Item Class' from the available options",
+          "expected_result": "Item Class field is populated with 'Root Item Class' and additional attribute fields appear based on the class template",
+          "test_data_used": "Item Class: Root Item Class"
+        },
+        {
+          "step_number": 10,
+          "action": "Enter 'INV-LAPTOP-2024-001' in the Item field",
+          "expected_result": "Item field displays 'INV-LAPTOP-2024-001'",
+          "test_data_used": "Item Number: INV-LAPTOP-2024-001"
+        },
+        {
+          "step_number": 11,
+          "action": "Enter 'Dell Latitude 5540 Business Laptop 16GB RAM 512GB SSD' in the Description field",
+          "expected_result": "Description field displays the full item description text",
+          "test_data_used": "Item Description: Dell Latitude 5540 Business Laptop 16GB RAM 512GB SSD"
+        },
+        {
+          "step_number": 12,
+          "action": "Click the 'Primary Unit of Measure' dropdown and select 'Each' from the list",
+          "expected_result": "Primary Unit of Measure field displays 'Each'",
+          "test_data_used": "Primary Unit of Measure: Each"
+        },
+        {
+          "step_number": 13,
+          "action": "Click the 'Item Status' dropdown and select 'Active' from the list",
+          "expected_result": "Item Status field displays 'Active'",
+          "test_data_used": "Item Status: Active"
+        },
+        {
+          "step_number": 14,
+          "action": "Click the 'Save and Close' button in the Create Item dialog",
+          "expected_result": "Confirmation message 'Item INV-LAPTOP-2024-001 was created.' appears and dialog closes returning to Manage Items page",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 15,
+          "action": "Enter 'INV-LAPTOP-2024-001' in the Item search field and click 'Search' button",
+          "expected_result": "Search results display the newly created item 'INV-LAPTOP-2024-001' with Description 'Dell Latitude 5540 Business Laptop 16GB RAM 512GB SSD' and Status 'Active'",
+          "test_data_used": "Item Number: INV-LAPTOP-2024-001"
+        }
+      ],
+      "expected_result": "New inventory item INV-LAPTOP-2024-001 is successfully created in Vision Operations organization with all specified attributes and appears in search results",
+      "created_date": "2026-03-16",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM - Inventory Management",
+      "sub_module": "",
+      "summary": "",
+      "s_no": 1,
+      "tc_id": "SCM-001"
+    },
+    {
+      "test_case_id": "TC_INV_002",
+      "test_case_name": "Verify item creation fails without mandatory Item Number",
+      "description": "Verify that the system displays appropriate validation error when attempting to create an item without entering the mandatory Item Number field",
+      "priority": "High",
+      "test_type": "Negative",
+      "preconditions": [
+        "User has 'Inventory Manager' role assigned in Oracle Fusion Cloud",
+        "Organization 'Vision Operations' is active and accessible",
+        "Item Class 'Root Item Class' exists in the system",
+        "User has access to Inventory Management module"
+      ],
+      "test_data": {
+        "Item Number": "",
+        "Item Description": "Test Item Without Number",
+        "Organization": "Vision Operations",
+        "Item Class": "Root Item Class",
+        "Primary Unit of Measure": "Each"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager",
+          "expected_result": "Oracle Fusion Cloud homepage displays with Navigator menu accessible",
+          "test_data_used": "Username: inv.manager@vision.com, Password: [valid password]"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the Navigator menu icon (hamburger icon) in the top-left corner of the Oracle Fusion homepage",
+          "expected_result": "Navigator menu panel slides open from the left side",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu to expand the section",
+          "expected_result": "Supply Chain Execution section expands showing sub-options",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 4,
+          "action": "Click 'Inventory Management' under the Supply Chain Execution section",
+          "expected_result": "Inventory Management work area opens displaying the dashboard",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 5,
+          "action": "Click the 'Tasks' panel icon on the right side of the page",
+          "expected_result": "Tasks panel slides open displaying available inventory tasks",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 6,
+          "action": "Click 'Manage Items' link in the Tasks panel",
+          "expected_result": "Manage Items search page opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 7,
+          "action": "Click the 'Organization' dropdown field and select 'Vision Operations'",
+          "expected_result": "Organization field is populated with 'Vision Operations'",
+          "test_data_used": "Organization: Vision Operations"
+        },
+        {
+          "step_number": 8,
+          "action": "Click the 'Create Item' button in the toolbar",
+          "expected_result": "Create Item dialog window opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 9,
+          "action": "Click the 'Item Class' dropdown and select 'Root Item Class'",
+          "expected_result": "Item Class field is populated with 'Root Item Class'",
+          "test_data_used": "Item Class: Root Item Class"
+        },
+        {
+          "step_number": 10,
+          "action": "Leave the Item field empty and enter 'Test Item Without Number' in the Description field",
+          "expected_result": "Description field displays 'Test Item Without Number' and Item field remains blank",
+          "test_data_used": "Item Description: Test Item Without Number"
+        },
+        {
+          "step_number": 11,
+          "action": "Click the 'Primary Unit of Measure' dropdown and select 'Each'",
+          "expected_result": "Primary Unit of Measure field displays 'Each'",
+          "test_data_used": "Primary Unit of Measure: Each"
+        },
+        {
+          "step_number": 12,
+          "action": "Click the 'Save and Close' button in the Create Item dialog",
+          "expected_result": "Validation error message appears: 'You must enter a value for Item.' The dialog remains open and item is not created",
+          "test_data_used": "None"
+        }
+      ],
+      "expected_result": "System displays validation error 'You must enter a value for Item.' and prevents item creation without mandatory Item Number",
+      "created_date": "2026-03-16",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM - Inventory Management",
+      "sub_module": "",
+      "summary": "",
+      "s_no": 2,
+      "tc_id": "SCM-002"
+    },
+    {
+      "test_case_id": "TC_INV_003",
+      "test_case_name": "Verify item description field maximum character boundary",
+      "description": "Verify that the system enforces the maximum character limit on the Item Description field and displays appropriate validation when limit is exceeded",
+      "priority": "Medium",
+      "test_type": "Boundary",
+      "preconditions": [
+        "User has 'Inventory Manager' role assigned in Oracle Fusion Cloud",
+        "Organization 'Vision Operations' is active and accessible",
+        "Item Class 'Root Item Class' exists in the system"
+      ],
+      "test_data": {
+        "Item Number": "INV-BOUNDARY-TEST-001",
+        "Item Description 240 chars": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat Duis aute",
+        "Item Description 241 chars": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat Duis autea",
+        "Organization": "Vision Operations",
+        "Item Class": "Root Item Class",
+        "Primary Unit of Measure": "Each"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager",
+          "expected_result": "Oracle Fusion Cloud homepage displays with Navigator menu accessible",
+          "test_data_used": "Username: inv.manager@vision.com, Password: [valid password]"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the Navigator menu icon in the top-left corner of the Oracle Fusion homepage",
+          "expected_result": "Navigator menu panel slides open",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 3,
+          "action": "Click 'Supply Chain Execution' then 'Inventory Management'",
+          "expected_result": "Inventory Management work area opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the 'Tasks' panel icon and click 'Manage Items'",
+          "expected_result": "Manage Items search page opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 5,
+          "action": "Select 'Vision Operations' in the Organization dropdown and click 'Create Item' button",
+          "expected_result": "Create Item dialog window opens",
+          "test_data_used": "Organization: Vision Operations"
+        },
+        {
+          "step_number": 6,
+          "action": "Select 'Root Item Class' in the Item Class dropdown",
+          "expected_result": "Item Class field is populated and template fields appear",
+          "test_data_used": "Item Class: Root Item Class"
+        },
+        {
+          "step_number": 7,
+          "action": "Enter 'INV-BOUNDARY-TEST-001' in the Item field",
+          "expected_result": "Item field displays 'INV-BOUNDARY-TEST-001'",
+          "test_data_used": "Item Number: INV-BOUNDARY-TEST-001"
+        },
+        {
+          "step_number": 8,
+          "action": "Enter exactly 241 characters in the Description field: 'Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat Duis autea'",
+          "expected_result": "System either truncates the input to 240 characters or displays character limit warning 'Description cannot exceed 240 characters.'",
+          "test_data_used": "Item Description: 241 character string"
+        },
+        {
+          "step_number": 9,
+          "action": "Clear the Description field and enter exactly 240 characters: 'Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat Duis aute'",
+          "expected_result": "Description field accepts all 240 characters without error",
+          "test_data_used": "Item Description: 240 character string"
+        },
+        {
+          "step_number": 10,
+          "action": "Select 'Each' in the Primary Unit of Measure dropdown and click 'Save and Close'",
+          "expected_result": "Item is created successfully with confirmation message 'Item INV-BOUNDARY-TEST-001 was created.'",
+          "test_data_used": "Primary Unit of Measure: Each"
+        }
+      ],
+      "expected_result": "System enforces 240 character maximum limit on Description field and allows item creation with exactly 240 characters",
+      "created_date": "2026-03-16",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM - Inventory Management",
+      "sub_module": "",
+      "summary": "",
+      "s_no": 3,
+      "tc_id": "SCM-003"
+    },
+    {
+      "test_case_id": "TC_INV_004",
+      "test_case_name": "Verify inventory item transfer between subinventories",
+      "description": "Verify that a user can successfully transfer inventory items from one subinventory to another within the same organization",
+      "priority": "High",
+      "test_type": "Positive",
+      "preconditions": [
+        "User has 'Inventory Manager' role assigned",
+        "Item 'INV-LAPTOP-2024-001' exists with on-hand quantity of 10 in Source Subinventory 'STORES'",
+        "Destination Subinventory 'FGI' exists and is active in Vision Operations",
+        "Both subinventories allow the item to be stored",
+        "User has transact privileges for both subinventories"
+      ],
+      "test_data": {
+        "Organization": "Vision Operations",
+        "Item Number": "INV-LAPTOP-2024-001",
+        "Source Subinventory": "STORES",
+        "Destination Subinventory": "FGI",
+        "Transfer Quantity": "5",
+        "Transaction Type": "Subinventory Transfer",
+        "Transaction Date": "Current System Date",
+        "Transaction Reason": "Stock Rebalancing"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager",
+          "expected_result": "Oracle Fusion Cloud homepage displays successfully",
+          "test_data_used": "Username: inv.manager@vision.com, Password: [valid password]"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the Navigator menu icon in the top-left corner",
+          "expected_result": "Navigator menu panel opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 3,
+          "action": "Click 'Supply Chain Execution' then click 'Inventory Management'",
+          "expected_result": "Inventory Management work area opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the 'Tasks' panel icon on the right side of the page",
+          "expected_result": "Tasks panel opens displaying available tasks",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 5,
+          "action": "Click 'Create Transfer' link under the Inventory Transactions section in Tasks panel",
+          "expected_result": "Create Transfer page opens with header fields displayed",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 6,
+          "action": "Click the 'Organization' dropdown and select 'Vision Operations'",
+          "expected_result": "Organization field displays 'Vision Operations' and subinventory fields become active",
+          "test_data_used": "Organization: Vision Operations"
+        },
+        {
+          "step_number": 7,
+          "action": "Click the 'Source Subinventory' field and select 'STORES' from the dropdown",
+          "expected_result": "Source Subinventory field displays 'STORES'",
+          "test_data_used": "Source Subinventory: STORES"
+        },
+        {
+          "step_number": 8,
+          "action": "Click the 'Destination Subinventory' field and select 'FGI' from the dropdown",
+          "expected_result": "Destination Subinventory field displays 'FGI'",
+          "test_data_used": "Destination Subinventory: FGI"
+        },
+        {
+          "step_number": 9,
+          "action": "Click the 'Item' field in the Lines section and enter 'INV-LAPTOP-2024-001'",
+          "expected_result": "Item field auto-completes showing 'INV-LAPTOP-2024-001 - Dell Latitude 5540 Business Laptop' with available quantity displayed",
+          "test_data_used": "Item Number: INV-LAPTOP-2024-001"
+        },
+        {
+          "step_number": 10,
+          "action": "Tab to the 'Quantity' field and enter '5'",
+          "expected_result": "Quantity field displays '5' and UOM shows 'Each'",
+          "test_data_used": "Transfer Quantity: 5"
+        },
+        {
+          "step_number": 11,
+          "action": "Click the 'Submit' button in the page header",
+          "expected_result": "Confirmation message appears: 'Transaction was submitted successfully. Transaction Batch ID: [number]' and page is cleared for next transaction",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 12,
+          "action": "Navigate to Tasks panel and click 'View Item Quantities'",
+          "expected_result": "View Item Quantities page opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 13,
+          "action": "Enter 'INV-LAPTOP-2024-001' in Item field, select 'Vision Operations' as Organization, and click 'Search'",
+          "expected_result": "Search results show on-hand quantity of 5 in STORES subinventory and 5 in FGI subinventory confirming successful transfer",
+          "test_data_used": "Item Number: INV-LAPTOP-2024-001, Organization: Vision Operations"
+        }
+      ],
+      "expected_result": "Inventory transfer of 5 units from STORES to FGI subinventory completes successfully with updated on-hand balances in both locations",
+      "created_date": "2026-03-16",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM - Inventory Management",
+      "sub_module": "",
+      "summary": "",
+      "s_no": 4,
+      "tc_id": "SCM-004"
+    },
+    {
+      "test_case_id": "TC_INV_005",
+      "test_case_name": "Verify transfer fails when quantity exceeds on-hand balance",
+      "description": "Verify that the system prevents inventory transfer when the requested quantity exceeds the available on-hand quantity in the source subinventory",
+      "priority": "High",
+      "test_type": "Negative",
+      "preconditions": [
+        "User has 'Inventory Manager' role assigned",
+        "Item 'INV-LAPTOP-2024-001' exists with on-hand quantity of 5 in Source Subinventory 'FGI'",
+        "Destination Subinventory 'SHIPPING' exists and is active"
+      ],
+      "test_data": {
+        "Organization": "Vision Operations",
+        "Item Number": "INV-LAPTOP-2024-001",
+        "Source Subinventory": "FGI",
+        "Destination Subinventory": "SHIPPING",
+        "Transfer Quantity": "10",
+        "Available Quantity": "5"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager",
+          "expected_result": "Oracle Fusion Cloud homepage displays successfully",
+          "test_data_used": "Username: inv.manager@vision.com, Password: [valid password]"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the Navigator menu icon and navigate to Supply Chain Execution > Inventory Management",
+          "expected_result": "Inventory Management work area opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the 'Tasks' panel icon and click 'Create Transfer'",
+          "expected_result": "Create Transfer page opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 4,
+          "action": "Select 'Vision Operations' in the Organization dropdown",
+          "expected_result": "Organization is set to Vision Operations",
+          "test_data_used": "Organization: Vision Operations"
+        },
+        {
+          "step_number": 5,
+          "action": "Select 'FGI' in the Source Subinventory field",
+          "expected_result": "Source Subinventory displays 'FGI'",
+          "test_data_used": "Source Subinventory: FGI"
+        },
+        {
+          "step_number": 6,
+          "action": "Select 'SHIPPING' in the Destination Subinventory field",
+          "expected_result": "Destination Subinventory displays 'SHIPPING'",
+          "test_data_used": "Destination Subinventory: SHIPPING"
+        },
+        {
+          "step_number": 7,
+          "action": "Enter 'INV-LAPTOP-2024-001' in the Item field",
+          "expected_result": "Item field shows item with available quantity indicator showing '5 available'",
+          "test_data_used": "Item Number: INV-LAPTOP-2024-001"
+        },
+        {
+          "step_number": 8,
+          "action": "Enter '10' in the Quantity field (exceeds available quantity of 5)",
+          "expected_result": "Quantity field displays '10'",
+          "test_data_used": "Transfer Quantity: 10"
+        },
+        {
+          "step_number": 9,
+          "action": "Click the 'Submit' button in the page header",
+          "expected_result": "Error message appears: 'The transaction quantity 10 exceeds the available on-hand quantity 5 for item INV-LAPTOP-2024-001 in subinventory FGI.' Transfer is not processed",
+          "test_data_used": "None"
+        }
+      ],
+      "expected_result": "System displays error message preventing transfer when requested quantity exceeds on-hand balance",
+      "created_date": "2026-03-16",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM - Inventory Management",
+      "sub_module": "",
+      "summary": "",
+      "s_no": 5,
+      "tc_id": "SCM-005"
+    },
+    {
+      "test_case_id": "TC_INV_006",
+      "test_case_name": "Verify cycle count creation and approval workflow",
+      "description": "Verify that a user can create a cycle count request for specific items and the count is processed through approval workflow",
+      "priority": "High",
+      "test_type": "Positive",
+      "preconditions": [
+        "User has 'Inventory Manager' role with cycle count privileges",
+        "Organization 'Vision Operations' is configured for cycle counting",
+        "Subinventory 'STORES' has items with on-hand quantities",
+        "Cycle Count Header 'MONTHLY-COUNT-2024' exists and is active",
+        "Approval workflow is configured for cycle counts"
+      ],
+      "test_data": {
+        "Organization": "Vision Operations",
+        "Cycle Count Name": "MONTHLY-COUNT-2024",
+        "Subinventory": "STORES",
+        "Item Number": "INV-LAPTOP-2024-001",
+        "System Quantity": "5",
+        "Count Quantity": "5",
+        "Variance": "0",
+        "Count Date": "Current System Date"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager",
+          "expected_result": "Oracle Fusion Cloud homepage displays successfully",
+          "test_data_used": "Username: inv.manager@vision.com, Password: [valid password]"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the Navigator menu icon and navigate to Supply Chain Execution > Inventory Management",
+          "expected_result": "Inventory Management work area opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the 'Tasks' panel icon on the right side of the page",
+          "expected_result": "Tasks panel opens with inventory task options",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 4,
+          "action": "Click 'Manage Cycle Counts' link in the Tasks panel",
+          "expected_result": "Manage Cycle Counts page opens with search criteria fields",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 5,
+          "action": "Select 'Vision Operations' in the Organization dropdown and click 'Search'",
+          "expected_result": "List of cycle counts for Vision Operations organization displays including 'MONTHLY-COUNT-2024'",
+          "test_data_used": "Organization: Vision Operations"
+        },
+        {
+          "step_number": 6,
+          "action": "Click on the 'MONTHLY-COUNT-2024' cycle count name link to open it",
+          "expected_result": "Cycle Count details page opens showing count header information and scheduled items",
+          "test_data_used": "Cycle Count Name: MONTHLY-COUNT-2024"
+        },
+        {
+          "step_number": 7,
+          "action": "Click the 'Generate Count Sequences' button in the action toolbar",
+          "expected_result": "Count sequences are generated and confirmation message 'Count sequences generated successfully' appears",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 8,
+          "action": "Click the 'Enter Counts' button in the action toolbar",
+          "expected_result": "Enter Counts page opens with list of items scheduled for counting",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 9,
+          "action": "Locate item 'INV-LAPTOP-2024-001' in the count list and click on the row to select it",
+          "expected_result": "Item row is highlighted showing System Quantity of 5 and empty Count Quantity field",
+          "test_data_used": "Item Number: INV-LAPTOP-2024-001, System Quantity: 5"
+        },
+        {
+          "step_number": 10,
+          "action": "Enter '5' in the Count Quantity field for item INV-LAPTOP-2024-001",
+          "expected_result": "Count Quantity field displays '5' and Variance column shows '0'",
+          "test_data_used": "Count Quantity: 5"
+        },
+        {
+          "step_number": 11,
+          "action": "Click the 'Save' button to save the count entry",
+          "expected_result": "Count entry is saved and status changes to 'Counted'",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 12,
+          "action": "Click the 'Submit for Approval' button in the action toolbar",
+          "expected_result": "Confirmation message 'Cycle count submitted for approval successfully' appears and count status changes to 'Pending Approval'",
+          "test_data_used": "None"
+        }
+      ],
+      "expected_result": "Cycle count is created with accurate count entry showing zero variance and successfully submitted for approval workflow",
+      "created_date": "2026-03-16",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM - Inventory Management",
+      "sub_module": "",
+      "summary": "",
+      "s_no": 6,
+      "tc_id": "SCM-006"
+    },
+    {
+      "test_case_id": "TC_INV_007",
+      "test_case_name": "Verify miscellaneous receipt transaction for inventory increase",
+      "description": "Verify that a user can perform a miscellaneous receipt transaction to increase inventory on-hand quantity with proper account distribution",
+      "priority": "High",
+      "test_type": "Positive",
+      "preconditions": [
+        "User has 'Inventory Manager' role with transaction privileges",
+        "Organization 'Vision Operations' is active",
+        "Item 'INV-LAPTOP-2024-001' exists and is transactable",
+        "Subinventory 'STORES' is active and allows receipts",
+        "Transaction Type 'Miscellaneous Receipt' is defined and active",
+        "Charge Account '01-110-7410-0000-000' is valid"
+      ],
+      "test_data": {
+        "Organization": "Vision Operations",
+        "Transaction Type": "Miscellaneous Receipt",
+        "Item Number": "INV-LAPTOP-2024-001",
+        "Subinventory": "STORES",
+        "Quantity": "10",
+        "Unit of Measure": "Each",
+        "Charge Account": "01-110-7410-0000-000",
+        "Transaction Reason": "Initial Stock Receipt",
+        "Transaction Date": "Current System Date"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager",
+          "expected_result": "Oracle Fusion Cloud homepage displays successfully",
+          "test_data_used": "Username: inv.manager@vision.com, Password: [valid password]"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the Navigator menu icon and navigate to Supply Chain Execution > Inventory Management",
+          "expected_result": "Inventory Management work area opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the 'Tasks' panel icon and click 'Create Miscellaneous Transaction' link",
+          "expected_result": "Create Miscellaneous Transaction page opens with transaction header fields",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 4,
+          "action": "Click the 'Organization' dropdown and select 'Vision Operations'",
+          "expected_result": "Organization field displays 'Vision Operations'",
+          "test_data_used": "Organization: Vision Operations"
+        },
+        {
+          "step_number": 5,
+          "action": "Click the 'Transaction Type' dropdown and select 'Miscellaneous Receipt'",
+          "expected_result": "Transaction Type displays 'Miscellaneous Receipt' and Account field becomes visible",
+          "test_data_used": "Transaction Type: Miscellaneous Receipt"
+        },
+        {
+          "step_number": 6,
+          "action": "Click the 'Subinventory' dropdown and select 'STORES'",
+          "expected_result": "Subinventory field displays 'STORES'",
+          "test_data_used": "Subinventory: STORES"
+        },
+        {
+          "step_number": 7,
+          "action": "Click the 'Item' field and enter 'INV-LAPTOP-2024-001'",
+          "expected_result": "Item field auto-completes with 'INV-LAPTOP-2024-001 - Dell Latitude 5540 Business Laptop' and UOM defaults to 'Each'",
+          "test_data_used": "Item Number: INV-LAPTOP-2024-001"
+        },
+        {
+          "step_number": 8,
+          "action": "Enter '10' in the 'Quantity' field",
+          "expected_result": "Quantity field displays '10'",
+          "test_data_used": "Quantity: 10"
+        },
+        {
+          "step_number": 9,
+          "action": "Click the 'Account' field and enter '01-110-7410-0000-000' then press Tab",
+          "expected_result": "Account field validates and displays '01-110-7410-0000-000 - Inventory Adjustment Account'",
+          "test_data_used": "Charge Account: 01-110-7410-0000-000"
+        },
+        {
+          "step_number": 10,
+          "action": "Enter 'Initial Stock Receipt' in the 'Transaction Reason' field",
+          "expected_result": "Transaction Reason field displays 'Initial Stock Receipt'",
+          "test_data_used": "Transaction Reason: Initial Stock Receipt"
+        },
+        {
+          "step_number": 11,
+          "action": "Click the 'Submit' button in the page action toolbar",
+          "expected_result": "Confirmation message appears: 'Miscellaneous transaction was created successfully. Transaction ID: [number]'",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 12,
+          "action": "Navigate to Tasks panel and click 'View Item Quantities' to verify the receipt",
+          "expected_result": "View Item Quantities page opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 13,
+          "action": "Search for Item 'INV-LAPTOP-2024-001' in Organization 'Vision Operations' Subinventory 'STORES'",
+          "expected_result": "On-hand quantity shows increase of 10 units reflecting the miscellaneous receipt transaction",
+          "test_data_used": "Item Number: INV-LAPTOP-2024-001, Subinventory: STORES"
+        }
+      ],
+      "expected_result": "Miscellaneous receipt transaction completes successfully increasing on-hand inventory by 10 units with proper account distribution",
+      "created_date": "2026-03-16",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM - Inventory Management",
+      "sub_module": "",
+      "summary": "",
+      "s_no": 7,
+      "tc_id": "SCM-007"
+    },
+    {
+      "test_case_id": "TC_INV_008",
+      "test_case_name": "Verify duplicate item number rejection",
+      "description": "Verify that the system prevents creation of an item with a duplicate item number that already exists in the same organization",
+      "priority": "High",
+      "test_type": "Negative",
+      "preconditions": [
+        "User has 'Inventory Manager' role assigned",
+        "Organization 'Vision Operations' is active",
+        "Item 'INV-LAPTOP-2024-001' already exists in Vision Operations organization"
+      ],
+      "test_data": {
+        "Item Number": "INV-LAPTOP-2024-001",
+        "Item Description": "Duplicate Test Item",
+        "Organization": "Vision Operations",
+        "Item Class": "Root Item Class",
+        "Primary Unit of Measure": "Each"
+      },
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud as Inventory Manager",
+          "expected_result": "Oracle Fusion Cloud homepage displays successfully",
+          "test_data_used": "Username: inv.manager@vision.com, Password: [valid password]"
+        },
+        {
+          "step_number": 2,
+          "action": "Click the Navigator menu icon and navigate to Supply Chain Execution > Inventory Management",
+          "expected_result": "Inventory Management work area opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 3,
+          "action": "Click the 'Tasks' panel icon and click 'Manage Items'",
+          "expected_result": "Manage Items search page opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 4,
+          "action": "Select 'Vision Operations' in the Organization dropdown",
+          "expected_result": "Organization is set to Vision Operations",
+          "test_data_used": "Organization: Vision Operations"
+        },
+        {
+          "step_number": 5,
+          "action": "Click the 'Create Item' button in the toolbar",
+          "expected_result": "Create Item dialog opens",
+          "test_data_used": "None"
+        },
+        {
+          "step_number": 6,
+          "action": "Select 'Root Item Class' in the Item Class dropdown",
+          "expected_result": "Item Class is selected and template fields appear",
+          "test_data_used": "Item Class: Root Item Class"
+        },
+        {
+          "step_number": 7,
+          "action": "Enter 'INV-LAPTOP-2024-001' in the Item field (existing item number)",
+          "expected_result": "Item field displays 'INV-LAPTOP-2024-001'",
+          "test_data_used": "Item Number: INV-LAPTOP-2024-001"
+        },
+        {
+          "step_number": 8,
+          "action": "Enter 'Duplicate Test Item' in the Description field",
+          "expected_result": "Description field displays 'Duplicate Test Item'",
+          "test_data_used": "Item Description: Duplicate Test Item"
+        },
+        {
+          "step_number": 9,
+          "action": "Select 'Each' in the Primary Unit of Measure dropdown",
+          "expected_result": "Primary Unit of Measure displays 'Each'",
+          "test_data_used": "Primary Unit of Measure: Each"
+        },
+        {
+          "step_number": 10,
+          "action": "Click the 'Save and Close' button",
+          "expected_result": "Error message appears: 'Item INV-LAPTOP-2024-001 already exists in organization Vision Operations. Enter a unique item number.' Dialog remains open and item is not created",
+          "test_data_used": "None"
+        }
+      ],
+      "expected_result": "System displays duplicate item error and prevents creation of item with existing item number in the same organization",
+      "created_date": "2026-03-16",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "SCM - Inventory Management",
+      "sub_module": "",
+      "summary": "",
+      "s_no": 8,
+      "tc_id": "SCM-008"
+    }
+  ]
+}

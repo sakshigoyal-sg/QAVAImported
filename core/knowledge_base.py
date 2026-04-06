@@ -1,0 +1,386 @@
+"""
+Knowledge Base — file-based few-shot learning store.
+Auto-saves completed jobs and injects relevant examples into AI prompts.
+Storage: knowledge_base/{test_generation,impact_analysis}/*.json
+"""
+import json
+import logging
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+logger = logging.getLogger(__name__)
+
+KB_DIR = Path(__file__).parent.parent / "knowledge_base"
+SUBDIR_TG = KB_DIR / "test_generation"
+SUBDIR_IA = KB_DIR / "impact_analysis"
+SUBDIR_VA = KB_DIR / "video_analysis"
+SUBDIR_TR = KB_DIR / "training"          # uploaded test cases / business processes
+MAX_EXAMPLES = 3
+
+MODULE_KEYWORDS = {
+    "procurement": ["procurement", "purchase order", "po", "supplier", "requisition", "receiving", "buyer", "sourcing", "contract", "blanket po", "purchase agreement"],
+    "finance":     ["finance", "financial", "payables", "receivables", "general ledger", "gl", "ap", "ar", "journal", "period close", "subledger", "reconciliation", "cash management", "fixed assets"],
+    "payables":    ["payables", "ap", "invoice", "payment", "supplier invoice", "prepayment", "withholding", "payment terms", "debit memo"],
+    "receivables": ["receivables", "ar", "customer invoice", "receipt", "collection", "credit memo", "dunning", "lockbox", "revenue recognition"],
+    "assets":      ["assets", "fixed assets", "depreciation", "asset retirement", "capital project", "lease", "asset book", "asset lifecycle"],
+    "hcm":         ["hcm", "human capital", "payroll", "employee", "workforce", "benefits", "talent", "recruiting", "absence", "compensation", "performance", "succession", "learning"],
+    "scm":         ["scm", "supply chain", "inventory", "shipping", "warehouse", "fulfillment", "order management", "item master", "lot number", "serial number", "subinventory"],
+    "projects":    ["projects", "project", "billing", "costing", "time and labor", "grants", "project portfolio", "task", "resource", "budgeting", "project accounting"],
+    "manufacturing": ["manufacturing", "work order", "bom", "production", "quality", "inspection", "discrete manufacturing", "process manufacturing", "routing", "wip"],
+    "tax":         ["tax", "vat", "gst", "withholding tax", "tax regime", "tax rule", "tax configuration", "e-invoicing", "peppol"],
+    "planning":    ["planning", "supply planning", "demand management", "forecast", "mrp", "safety stock", "replenishment", "constraint-based planning"],
+    "epm":         ["epm", "planning", "budgeting", "financial consolidation", "close", "narrative reporting", "account reconciliation", "profitability"],
+}
+
+
+class KnowledgeBase:
+
+    def ensure_dirs(self):
+        SUBDIR_TG.mkdir(parents=True, exist_ok=True)
+        SUBDIR_IA.mkdir(parents=True, exist_ok=True)
+        SUBDIR_TR.mkdir(parents=True, exist_ok=True)
+        SUBDIR_VA.mkdir(parents=True, exist_ok=True)
+
+    # ── Save ──────────────────────────────────────────────────────────────────
+
+    def save_test_generation(self, requirements: dict, test_data: dict, params: dict, job_stats: dict) -> str:
+        kb_id = str(uuid.uuid4())
+        module = (requirements.get("module") or params.get("module") or "Other").strip()
+        release = (requirements.get("release") or params.get("oracle_release") or "AUTO").strip()
+
+        keywords = set()
+        keywords.add(module.lower())
+        keywords.add(release.lower())
+        keywords.add((params.get("doc_type") or "").lower())
+        for alias in MODULE_KEYWORDS.get(module.lower(), []):
+            keywords.add(alias)
+        for req in requirements.get("functional_requirements", [])[:10]:
+            for word in str(req.get("description", "")).lower().split()[:5]:
+                if len(word) > 3:
+                    keywords.add(word)
+        keywords.discard("")
+
+        all_tcs = test_data.get("test_cases", [])
+
+        entry = {
+            "kb_id": kb_id,
+            "entry_type": "test_generation",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "source": "auto_save",
+            "meta": {
+                "module": module,
+                "oracle_release": release,
+                "doc_type": params.get("doc_type", ""),
+                "provider": params.get("provider", ""),
+                "model": params.get("model", ""),
+                "source_filename": params.get("filename", ""),
+                "process_name": requirements.get("process_name", ""),
+            },
+            "keywords": sorted(keywords),
+            "summary": {
+                "scenarios_count": len(test_data.get("test_scenarios", [])),
+                "test_cases_count": len(all_tcs),
+                "requirements_count": len(requirements.get("functional_requirements", [])),
+                "elapsed_seconds": job_stats.get("elapsed_seconds", 0),
+                "positive_count":  job_stats.get("positive_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Positive")),
+                "negative_count":  job_stats.get("negative_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Negative")),
+                "boundary_count":  job_stats.get("boundary_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Boundary")),
+                "security_count":  job_stats.get("security_count",  sum(1 for tc in all_tcs if tc.get("test_type") == "Security")),
+            },
+            "requirements": {
+                "process_name": requirements.get("process_name", ""),
+                "module": module,
+                "business_processes": requirements.get("business_processes", [])[:5],
+                "functional_requirements": requirements.get("functional_requirements", [])[:10],
+            },
+            "test_cases": all_tcs[:10],
+        }
+
+        safe_module = module.replace(" ", "_")[:20]
+        fname = SUBDIR_TG / f"kb_{kb_id[:8]}_{safe_module}_{release}.json"
+        fname.write_text(json.dumps(entry, indent=2, default=str))
+        logger.info(f"KB saved test_generation {kb_id[:8]} ({module}/{release})")
+        return kb_id
+
+    def save_impact_analysis(self, impact_data: dict, params: dict, job_stats: dict) -> str:
+        kb_id = str(uuid.uuid4())
+        module = (params.get("module") or "All").strip()
+        release = (params.get("oracle_release") or impact_data.get("release_version") or "AUTO").strip()
+
+        keywords = set()
+        keywords.add(module.lower())
+        keywords.add(release.lower())
+        for alias in MODULE_KEYWORDS.get(module.lower(), []):
+            keywords.add(alias)
+        for mod in impact_data.get("impacted_modules", []):
+            keywords.add(mod.get("module_name", "").lower())
+        for integ in impact_data.get("impacted_integrations", []):
+            if integ.get("change_type") in ("Breaking", "Deprecated", "Removed"):
+                keywords.add(integ.get("change_type", "").lower())
+        keywords.discard("")
+
+        entry = {
+            "kb_id": kb_id,
+            "entry_type": "impact_analysis",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "source": "auto_save",
+            "meta": {
+                "module": module,
+                "oracle_release": release,
+                "provider": params.get("provider", ""),
+                "model": params.get("model", ""),
+                "overall_risk": impact_data.get("overall_risk", "Unknown"),
+            },
+            "keywords": sorted(keywords),
+            "summary": {
+                "total_impacted_modules": job_stats.get("total_impacted_modules", 0),
+                "high_severity_count": job_stats.get("high_severity_count", 0),
+                "breaking_changes": job_stats.get("breaking_changes", 0),
+                "elapsed_seconds": job_stats.get("elapsed_seconds", 0),
+            },
+            "impacted_modules": impact_data.get("impacted_modules", [])[:8],
+            "impacted_configurations": impact_data.get("impacted_configurations", [])[:5],
+            "impacted_integrations": impact_data.get("impacted_integrations", [])[:5],
+            "regression_test_areas": impact_data.get("regression_test_areas", [])[:6],
+            "recommended_actions": impact_data.get("recommended_actions", [])[:5],
+            "executive_summary": impact_data.get("executive_summary", ""),
+        }
+
+        safe_module = module.replace(" ", "_")[:20]
+        fname = SUBDIR_IA / f"kb_{kb_id[:8]}_{safe_module}_{release}.json"
+        fname.write_text(json.dumps(entry, indent=2, default=str))
+        logger.info(f"KB saved impact_analysis {kb_id[:8]} ({module}/{release})")
+        return kb_id
+
+    def save_video_analysis(self, test_case: dict, params: dict, job_stats: dict) -> str:
+        kb_id = str(uuid.uuid4())
+        module = (test_case.get("oracle_module") or params.get("module") or "Other").strip()
+        process = (test_case.get("process_name") or "").strip()
+
+        keywords = set()
+        keywords.add(module.lower())
+        keywords.add((params.get("provider") or "").lower())
+        for alias in MODULE_KEYWORDS.get(module.lower(), []):
+            keywords.add(alias)
+        if process:
+            for word in process.lower().split()[:6]:
+                if len(word) > 3:
+                    keywords.add(word)
+        keywords.discard("")
+
+        entry = {
+            "kb_id": kb_id,
+            "entry_type": "video_analysis",
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "source": "auto_save",
+            "meta": {
+                "module": module,
+                "process_name": process,
+                "test_case_name": test_case.get("test_case_name", ""),
+                "provider": params.get("provider", ""),
+                "model": params.get("model", ""),
+                "source_filename": params.get("filename", ""),
+                "actual_result": test_case.get("actual_result_from_video", ""),
+                "automation_feasibility": test_case.get("automation_feasibility", ""),
+            },
+            "keywords": sorted(keywords),
+            "summary": {
+                "steps_count": len(test_case.get("steps", [])),
+                "frames_analyzed": job_stats.get("frames_analyzed", 0),
+                "elapsed_seconds": job_stats.get("elapsed_seconds", 0),
+            },
+            "steps": test_case.get("steps", [])[:10],
+            "preconditions": test_case.get("preconditions", []),
+            "test_data_summary": test_case.get("test_data_summary", {}),
+            "expected_final_outcome": test_case.get("expected_final_outcome", ""),
+        }
+
+        safe_module = module.replace(" ", "_")[:20]
+        fname = SUBDIR_VA / f"kb_{kb_id[:8]}_{safe_module}_video.json"
+        fname.write_text(json.dumps(entry, indent=2, default=str))
+        logger.info(f"KB saved video_analysis {kb_id[:8]} ({module}/{process})")
+        return kb_id
+
+    # ── Retrieve ──────────────────────────────────────────────────────────────
+
+    def _load_all(self, entry_type: str) -> list:
+        subdir = (SUBDIR_TG if entry_type == "test_generation"
+                  else SUBDIR_VA if entry_type == "video_analysis"
+                  else SUBDIR_TR if entry_type == "training"
+                  else SUBDIR_IA)
+        entries = []
+        if not subdir.exists():
+            return entries
+        for f in subdir.glob("*.json"):
+            try:
+                entries.append(json.loads(f.read_text()))
+            except Exception as e:
+                logger.warning(f"KB: skipping corrupt file {f.name}: {e}")
+        return entries
+
+    def _score(self, entry: dict, module: str, release: str, extra_keywords: list) -> int:
+        score = 0
+        meta = entry.get("meta", {})
+        if meta.get("module", "").lower() == module.lower():
+            score += 40
+        if meta.get("oracle_release", "").lower() == release.lower():
+            score += 30
+        entry_kws = set(entry.get("keywords", []))
+        for kw in extra_keywords:
+            if kw.lower() in entry_kws:
+                score += 5
+        return min(score, 100)
+
+    def retrieve_video_examples(self, module: str, max_results: int = MAX_EXAMPLES) -> list:
+        extra = MODULE_KEYWORDS.get(module.lower(), [])
+        return self._retrieve("video_analysis", module, "", extra, max_results)
+
+    def _retrieve(self, entry_type: str, module: str, release: str, extra_keywords: list, max_results: int) -> list:
+        entries = self._load_all(entry_type)
+        scored = [(self._score(e, module, release, extra_keywords), e) for e in entries]
+        scored.sort(key=lambda x: x[0], reverse=True)
+        return [e for score, e in scored if score > 0][:max_results]
+
+    def retrieve_test_examples(self, module: str, release: str, doc_type: str = "", max_results: int = MAX_EXAMPLES) -> list:
+        extra = MODULE_KEYWORDS.get(module.lower(), []) + ([doc_type.lower()] if doc_type else [])
+        return self._retrieve("test_generation", module, release, extra, max_results)
+
+    def retrieve_impact_examples(self, module: str, release: str, max_results: int = MAX_EXAMPLES) -> list:
+        extra = MODULE_KEYWORDS.get(module.lower(), [])
+        return self._retrieve("impact_analysis", module, release, extra, max_results)
+
+    def retrieve_relevant_test_cases(self, query_text: str, module: str = "", limit: int = 10) -> list:
+        """Search the per-TC index for test cases most relevant to query_text.
+        Returns list of individual TC dicts (not KB entry dicts)."""
+        try:
+            import core.database as _db
+            return _db.search_test_cases_sync(query_text, module, limit)
+        except Exception as e:
+            logger.warning(f"KB TC retrieval failed: {e}")
+            return []
+
+    # ── Management ────────────────────────────────────────────────────────────
+
+    def list_entries(self, entry_type: str = None) -> list:
+        results = []
+        types = ["test_generation", "impact_analysis", "video_analysis", "training"] if not entry_type else [entry_type]
+        for et in types:
+            for entry in self._load_all(et):
+                results.append({
+                    "kb_id": entry.get("kb_id"),
+                    "entry_type": entry.get("entry_type"),
+                    "created_at": entry.get("created_at"),
+                    "source": entry.get("source"),
+                    "meta": entry.get("meta"),
+                    "summary": entry.get("summary"),
+                    "keywords": entry.get("keywords", [])[:8],
+                    "recommended_actions": entry.get("recommended_actions", []),
+                    "regression_test_areas": entry.get("regression_test_areas", []),
+                })
+        results.sort(key=lambda x: x.get("created_at", ""), reverse=True)
+        return results
+
+    def delete_entry(self, kb_id: str) -> bool:
+        prefix = kb_id[:8]
+        found = False
+        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
+            if not subdir.exists():
+                continue
+            for f in subdir.glob(f"kb_{prefix}_*.json"):
+                try:
+                    # Find full kb_id from file content before deleting
+                    try:
+                        data = json.loads(f.read_text())
+                        full_id = data.get("kb_id", kb_id)
+                    except Exception:
+                        full_id = kb_id
+                    f.unlink()
+                    found = True
+                    # Also remove from TC index
+                    try:
+                        import core.database as _db
+                        _db.delete_kb_entry_index(full_id)
+                    except Exception:
+                        pass
+                except Exception:
+                    pass
+        return found
+
+    def get_stats(self) -> dict:
+        tg = list(SUBDIR_TG.glob("*.json")) if SUBDIR_TG.exists() else []
+        ia = list(SUBDIR_IA.glob("*.json")) if SUBDIR_IA.exists() else []
+        va = list(SUBDIR_VA.glob("*.json")) if SUBDIR_VA.exists() else []
+        tr = list(SUBDIR_TR.glob("*.json")) if SUBDIR_TR.exists() else []
+        total_bytes = sum(f.stat().st_size for f in tg + ia + va + tr if f.exists())
+        try:
+            import core.database as _db
+            indexed_tc_count = _db.count_indexed_test_cases()
+        except Exception:
+            indexed_tc_count = 0
+        return {
+            "total_entries": len(tg) + len(ia) + len(va) + len(tr),
+            "test_generation_count": len(tg),
+            "impact_analysis_count": len(ia),
+            "video_analysis_count": len(va),
+            "training_count": len(tr),
+            "storage_kb": round(total_bytes / 1024, 1),
+            "indexed_test_cases": indexed_tc_count,
+        }
+
+    def save_training_upload(self, training_type: str, module: str, filename: str,
+                              test_cases: list, process_text: str, keywords: list) -> str:
+        """Save an uploaded training file (test cases or business process doc) to KB."""
+        kb_id = str(uuid.uuid4())
+        safe_module = module.replace(" ", "_")[:20]
+        entry = {
+            "kb_id": kb_id,
+            "entry_type": "training",
+            "training_type": training_type,          # "test_cases" | "business_process"
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "source": "user_upload",
+            "meta": {
+                "module": module,
+                "source_filename": filename,
+                "training_type": training_type,
+                "test_case_count": len(test_cases),
+            },
+            "keywords": sorted(set(keywords)),
+            "summary": {
+                "test_case_count": len(test_cases),
+                "filename": filename,
+                "training_type": training_type,
+            },
+            "test_cases": test_cases[:50],           # keep up to 50 for few-shot use
+            "process_text": process_text[:8000],     # business process raw text
+        }
+        SUBDIR_TR.mkdir(parents=True, exist_ok=True)
+        fname = SUBDIR_TR / f"kb_{kb_id[:8]}_{safe_module}_{training_type}.json"
+        fname.write_text(json.dumps(entry, indent=2, default=str))
+        # Index individual test cases for per-TC retrieval
+        if training_type == "test_cases" and test_cases:
+            try:
+                import core.database as _db
+                indexed = _db.index_test_cases_sync(
+                    kb_id, module, "", "", test_cases, filename
+                )
+                logger.info(f"KB indexed {indexed} individual test cases for {kb_id[:8]}")
+            except Exception as _idx_err:
+                logger.warning(f"KB indexing failed: {_idx_err}")
+        logger.info(f"KB saved training/{training_type} {kb_id[:8]} ({module}, {len(test_cases)} TCs)")
+        return kb_id
+
+    def import_from_json(self, file_bytes: bytes, entry_type: str) -> str:
+        data = json.loads(file_bytes.decode("utf-8"))
+        data["kb_id"] = str(uuid.uuid4())
+        data["entry_type"] = entry_type
+        data["source"] = "user_upload"
+        data["created_at"] = datetime.now(timezone.utc).isoformat()
+        if "meta" not in data:
+            data["meta"] = {}
+        subdir = SUBDIR_TG if entry_type == "test_generation" else SUBDIR_IA
+        module = data.get("meta", {}).get("module", "unknown").replace(" ", "_")[:20]
+        release = data.get("meta", {}).get("oracle_release", "AUTO")
+        fname = subdir / f"kb_{data['kb_id'][:8]}_{module}_{release}.json"
+        fname.write_text(json.dumps(data, indent=2, default=str))
+        return data["kb_id"]

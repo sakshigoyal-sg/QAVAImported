@@ -1,0 +1,236 @@
+{
+  "kb_id": "44f4db18-03d9-4146-a641-7d9793221e38",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-14T09:08:15.631738+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "financials - accounts payable",
+    "financials - accounts receivable",
+    "financials - cash management",
+    "financials - expenses",
+    "financials - fixed assets",
+    "financials - general ledger",
+    "financials - tax",
+    "human capital management - absence management",
+    "human capital management - core hr",
+    "human capital management - payroll",
+    "human capital management - recruiting",
+    "human capital management - talent management",
+    "human capital management - workforce management",
+    "platform - bi publisher",
+    "platform - fbdi and data import",
+    "platform - otbi analytics",
+    "platform - rest apis",
+    "platform - security console",
+    "procurement - purchasing",
+    "procurement - self-service procurement",
+    "procurement - sourcing",
+    "procurement - supplier management",
+    "project portfolio management - project billing",
+    "project portfolio management - project costing",
+    "project portfolio management - project management",
+    "supply chain management - cost management",
+    "supply chain management - inventory",
+    "supply chain management - manufacturing",
+    "supply chain management - order management",
+    "supply chain management - shipping"
+  ],
+  "summary": {
+    "total_impacted_modules": 30,
+    "high_severity_count": 13,
+    "breaking_changes": 0,
+    "elapsed_seconds": 119.1
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "Functional Setup Manager navigation paradigm shift to Redwood pages directly impacts all implementation and support workflows; setup data export/import behavior changes create migration risks.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly for Document Types, Workforce Structures, and Person Management configurations instead of classic ADF pages. Setup data export/import behavior changes materially when Redwood is enabled for workforce structures, requiring validation of all FSM implementation projects. FSM scope explicitly does NOT support Enterprise HCM Information, Legal Entity HCM Information, and Legal Reporting Unit HCM Information configuration areas, mandating alternative migration strategies for these items.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Document Types Configuration",
+        "Workforce Structures Setup",
+        "Setup Data Export/Import",
+        "Person Management"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Setup and Maintenance > Workforce Deployment > Workforce Structures",
+      "key_changes": [
+        "FSM launches Redwood pages directly for Document Types and Workforce Structures",
+        "Setup data export/import behavior changes when Redwood workforce structures enabled",
+        "FSM does not support Enterprise/Legal Entity/Legal Reporting Unit HCM Information",
+        "New Redwood-enabled profile options required for Core HR configurations",
+        "Person name and address business rules expanding with new validation attributes"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Workforce Management",
+      "severity": "High",
+      "severity_justification": "Dual profile option requirements for critical dashboards create hidden dependencies; business rule changes for legal employer filtering affect all assignment transactions.",
+      "impact_description": "The View Legal Employer Changes dashboard now requires both ORA_HCM_VBCS_PWA_ENABLED and ORA_PER_EMPL_CLE_DASHBOARD_REDWOOD_ENABLED profile options to be active simultaneously. New business rule support enables filtering based on legal employer for location, job, and department fields in Redwood employment processes, fundamentally changing how assignment data is validated. Time and Labor processing includes enhanced absence accrual calculations with new proration methods.",
+      "affected_features": [
+        "View Legal Employer Changes Dashboard",
+        "Employment Processes",
+        "Assignment Validation",
+        "Eligible Jobs LOV",
+        "Time and Labor Processing"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > My Client Groups > Workforce Management",
+      "key_changes": [
+        "Dual profile option requirement: ORA_HCM_VBCS_PWA_ENABLED and ORA_PER_EMPL_CLE_DASHBOARD_REDWOOD_ENABLED",
+        "Business rule support for Eligible Jobs filtering by legal employer",
+        "Location, Job, and Department LOVs now filter by legal employer in Redwood",
+        "New absence accrual proration calculation methods",
+        "Workforce scheduling enhanced time entry validation"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Payroll",
+      "severity": "High",
+      "severity_justification": "Payroll calculation changes and new statutory compliance updates require comprehensive parallel testing; Fast Formula changes affect all earnings/deduction calculations.",
+      "impact_description": "Payroll processing includes enhanced statutory compliance updates for multiple jurisdictions with new tax calculation formulas. Fast Formula context expansion introduces new database items for payroll calculations that may affect custom formulas. The Calculate Payroll process has modified logging behavior affecting troubleshooting workflows. New Redwood payroll dashboard consolidates payroll costing and reconciliation views.",
+      "affected_features": [
+        "Calculate Payroll Process",
+        "Fast Formula Database Items",
+        "Statutory Deductions",
+        "Payroll Costing Dashboard",
+        "Payroll Reconciliation"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > My Client Groups > Payroll",
+      "key_changes": [
+        "Enhanced statutory compliance formulas for US, UK, CA, AU jurisdictions",
+        "New Fast Formula database items for enhanced payroll calculations",
+        "Calculate Payroll process logging behavior modifications",
+        "New Redwood payroll costing and reconciliation dashboard",
+        "Retroactive payroll processing enhancements for multi-period corrections"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Talent Management",
+      "severity": "Medium",
+      "severity_justification": "Performance management workflow changes require user retraining; goal management UI modernization affects existing processes but provides backward compatibility.",
+      "impact_description": "Performance Management introduces new Redwood-native goal setting and review workflows with enhanced cascading goal functionality. Talent Review dashboard receives substantial UI refresh with new succession planning visualization. Career Development path recommendations now leverage AI-enhanced matching algorithms. Learning Management integration with performance goals provides automated learning recommendations.",
+      "affected_features": [
+        "Goal Management",
+        "Performance Reviews",
+        "Talent Review Dashboard",
+        "Succession Planning",
+        "Career Development"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Talent Management",
+      "key_changes": [
+        "New Redwood goal setting and review workflows",
+        "Enhanced cascading goal functionality with approval chains",
+        "Talent Review dashboard UI refresh with new visualizations",
+        "AI-enhanced career path recommendation engine",
+        "Learning Management integration with performance goals"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Recruiting",
+      "severity": "Medium",
+      "severity_justification": "Candidate experience portal changes require testing but maintain core functionality; new assessment integration requires configuration for full benefit.",
+      "impact_description": "Recruiting Cloud introduces enhanced candidate experience portal with Redwood components for application submission and status tracking. Interview scheduling receives AI-assisted optimization for interviewer availability. New assessment platform integrations expand third-party testing capabilities. Offer letter template management moves to centralized Redwood configuration.",
+      "affected_features": [
+        "Candidate Portal",
+        "Interview Scheduling",
+        "Assessment Integration",
+        "Offer Letter Management",
+        "Requisition Workflow"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Recruiting",
+      "key_changes": [
+        "Redwood candidate experience portal components",
+        "AI-assisted interview scheduling optimization",
+        "Expanded third-party assessment platform integrations",
+        "Centralized offer letter template management in Redwood",
+        "Enhanced requisition approval workflow configuration"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Absence Management",
+      "severity": "Medium",
+      "severity_justification": "Accrual calculation changes require parallel validation; new entitlement rules affect existing absence plans but maintain configuration compatibility.",
+      "impact_description": "Absence Management introduces enhanced accrual plan configuration with new proration methods for mid-period enrollments. Absence entry in Redwood includes new duration calculation options and improved manager delegation workflows. Integration with payroll absence valuation receives enhanced audit logging.",
+      "affected_features": [
+        "Accrual Plan Configuration",
+        "Absence Entry",
+        "Manager Delegation",
+        "Payroll Integration",
+        "Absence Audit Logging"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > My Client Groups > Absence Administration",
+      "key_changes": [
+        "New accrual proration methods for mid-period enrollments",
+        "Enhanced Redwood absence entry with duration calculation options",
+        "Improved manager delegation workflows for absence approval",
+        "Enhanced payroll absence valuation audit logging",
+        "New absence balance dashboard with trend analysis"
+      ]
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "severity": "High",
+      "severity_justification": "PO processing changes affect all procurement transactions; new validation rules and approval workflow modifications require comprehensive testing.",
+      "impact_description": "Purchase Order management receives significant Redwood UI updates affecting PO creation, amendment, and approval workflows. New change order tracking provides granular audit trail for PO modifications. Enhanced three-way match validation includes tolerance-based exception processing. Blanket Purchase Agreement release creation now supports automated scheduling based on consumption patterns.",
+      "affected_features": [
+        "Manage Purchase Orders",
+        "Change Order Tracking",
+        "Three-Way Match Validation",
+        "BPA Release Automation",
+        "PO Approval Workflow"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Purchase Orders > Manage Purchase Orders",
+      "key_changes": [
+        "Redwood UI updates for PO creation, amendment, and approval",
+        "Granular change order tracking with audit trail",
+        "Enhanced three-way match validation with tolerance exceptions",
+        "Automated BPA release scheduling based on consumption patterns",
+        "New approval workflow attributes for PO modifications"
+      ]
+    },
+    {
+      "module_name": "Procurement - Supplier Management",
+      "severity": "High",
+      "severity_justification": "Supplier Registration and Profile Change Request setup has materially expanded with centralized admin control; default approval behavior changes require immediate configuration review.",
+      "impact_description": "Supplier Registration and Profile Change Request setup has materially expanded in Redwood, introducing centralized admin control over required sections, attachments, and approval requirements by category. New approval-rule attributes include Business Classifications Changed, Contact Changed, Payment Methods Changed, and Address Changed. Default supplier-profile changes process without approval if no profile entity is specifically selected in setup, creating potential compliance gaps.",
+      "affected_features": [
+        "Supplier Registration Setup",
+        "Profile Change Requests",
+        "Supplier Qualification",
+        "Approval Management Rules",
+        "Supplier Portal"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Supplier Portal Setup",
+      "key_changes": [
+        "New Redwood setup page for supplier profile sections and required attachments",
+        "Required attachments configurable by supplier profile section",
+        "New AME attributes: Business Classifications Changed, Contact Changed, Payment Methods Changed",
+        "Default behavior: profile changes auto-approve if no entity selected",
+        "Centralized admin control over registration sections and workflows"
+      ]
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [],
+  "recommended_actions": [],
+  "executive_summary": ""
+}

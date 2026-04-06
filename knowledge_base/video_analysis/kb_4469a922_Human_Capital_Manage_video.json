@@ -1,0 +1,86 @@
+{
+  "kb_id": "4469a922-4706-4439-bebf-fc9212eb19ba",
+  "entry_type": "video_analysis",
+  "created_at": "2026-03-16T09:56:23.383973+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "Human Capital Management (HCM)",
+    "process_name": "Create New Absence Request",
+    "test_case_name": "Time and Absences - Navigate to New Absence Creation Page",
+    "provider": "anthropic",
+    "model": "claude-opus-4-5",
+    "source_filename": "video.webm",
+    "actual_result": "Inconclusive",
+    "automation_feasibility": "High"
+  },
+  "keywords": [
+    "absence",
+    "anthropic",
+    "create",
+    "human capital management (hcm)",
+    "request"
+  ],
+  "summary": {
+    "steps_count": 5,
+    "frames_analyzed": 12,
+    "elapsed_seconds": 69.6
+  },
+  "steps": [
+    {
+      "step_no": 1,
+      "timestamp": "00:18",
+      "action": "Enter username and login to Oracle Fusion Cloud",
+      "navigation_path": "Oracle Cloud Sign In",
+      "ui_element": "Username field",
+      "test_data": "Isabelle.Ross",
+      "expected_result": "User credentials accepted and authentication proceeds"
+    },
+    {
+      "step_no": 2,
+      "timestamp": "00:32",
+      "action": "Verify successful login to Oracle Fusion Cloud",
+      "navigation_path": "Home",
+      "ui_element": "Home Page",
+      "test_data": null,
+      "expected_result": "Welcome page displayed for user Isabelle Ross with notification banner indicating new home page"
+    },
+    {
+      "step_no": 3,
+      "timestamp": "00:46",
+      "action": "Click Done button to dismiss Welcome to Oracle Cloud Success Navigator dialog",
+      "navigation_path": "Home",
+      "ui_element": "Done button",
+      "test_data": null,
+      "expected_result": "Welcome dialog closes and Home page displays Me tab with Quick Actions and Apps sections"
+    },
+    {
+      "step_no": 4,
+      "timestamp": "01:00",
+      "action": "Click Time and Absences tile to access the module",
+      "navigation_path": "Navigator > Me > Time and Absences",
+      "ui_element": "Time and Absences tile",
+      "test_data": null,
+      "expected_result": "Time and Absences landing page displays with options: Current Time Card, Add Time Card, Existing Time Cards, Time Change Requests"
+    },
+    {
+      "step_no": 5,
+      "timestamp": "01:16",
+      "action": "Navigate to New Absence creation page",
+      "navigation_path": "Navigator > Me > Time and Absences > New Absence",
+      "ui_element": "New Absence link/button",
+      "test_data": null,
+      "expected_result": "New Absence page displays for Isabelle Ross with Save and Submit buttons visible and absence form ready for input"
+    }
+  ],
+  "preconditions": [
+    "User has valid Oracle Fusion Cloud credentials",
+    "User Isabelle Ross has Employee role with Time and Absences access",
+    "Time and Absences module is enabled for the business unit",
+    "User has absence plans configured for their assignment"
+  ],
+  "test_data_summary": {
+    "Username": "Isabelle.Ross",
+    "Employee Name": "Isabelle Ross"
+  },
+  "expected_final_outcome": "New Absence creation page successfully loaded for employee Isabelle Ross with Save and Submit action buttons available, ready for absence type selection and date entry"
+}

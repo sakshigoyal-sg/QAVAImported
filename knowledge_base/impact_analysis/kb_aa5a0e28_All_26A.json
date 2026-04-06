@@ -1,0 +1,327 @@
+{
+  "kb_id": "aa5a0e28-9633-452a-bc1c-6f2b117b5d49",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-30T06:38:00.269024+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "breaking",
+    "financials - general ledger",
+    "hcm - payroll",
+    "human capital management - core hr",
+    "platform - security console",
+    "procurement - purchasing",
+    "procurement - supplier management",
+    "projects - project management",
+    "scm - inventory"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 5,
+    "breaking_changes": 1,
+    "elapsed_seconds": 8.0
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "The Redwood experience is broadly enabled, changing administrator workflows and navigation.",
+      "impact_description": "The Redwood experience is now enabled for Person Management and Workforce Structures, introducing a new UI and changing data export/import behavior. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation.",
+      "affected_features": [
+        "Person Management",
+        "Workforce Structures"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "key_changes": [
+        "FSM launches Redwood pages directly",
+        "Redwood UI for Person Management and Employment"
+      ]
+    },
+    {
+      "module_name": "Procurement - Supplier Management",
+      "severity": "High",
+      "severity_justification": "The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing centralized administrative control.",
+      "impact_description": "The Supplier Registration and Profile Change Request processes have been converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approval requirements. New approval-rule attributes are available for Business Classifications Changed, Contact Changed, and Payment Methods Changed.",
+      "affected_features": [
+        "Supplier Registration",
+        "Profile Change Request"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Supplier Management",
+      "key_changes": [
+        "New Redwood setup pages for supplier profile sections",
+        "Expanded AME approval attributes for supplier changes"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "New accounting rules and improved support for multiple ledgers provide enhanced financial reporting and compliance capabilities.",
+      "impact_description": "New accounting rules and improved support for multiple ledgers provide enhanced financial reporting and compliance capabilities. However, existing accounting setups and reports may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Accounting Rules",
+        "Multiple Ledgers"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "New accounting rules",
+        "Improved support for multiple ledgers"
+      ]
+    },
+    {
+      "module_name": "SCM - Inventory",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to inventory management and improved support for warehouse management provide better visibility and control over inventory.",
+      "impact_description": "Enhancements to inventory management and improved support for warehouse management provide better visibility and control over inventory. However, existing inventory setups and reports may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Inventory Management",
+        "Warehouse Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory",
+      "key_changes": [
+        "Enhanced inventory management",
+        "Improved warehouse management"
+      ]
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "severity": "Low",
+      "severity_justification": "Minor UI changes and improved performance provide a better user experience.",
+      "impact_description": "Minor UI changes and improved performance provide a better user experience. However, no significant changes to project management functionality are introduced.",
+      "affected_features": [
+        "Project Management"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "key_changes": [
+        "Minor UI changes",
+        "Improved performance"
+      ]
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "severity": "High",
+      "severity_justification": "Changes to security roles and privileges require updates to user access and security configurations.",
+      "impact_description": "Changes to security roles and privileges require updates to user access and security configurations. New security features and enhancements to existing ones provide better control over user access and data security.",
+      "affected_features": [
+        "Security Roles",
+        "Privileges"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "key_changes": [
+        "Changes to security roles and privileges",
+        "New security features"
+      ]
+    },
+    {
+      "module_name": "HCM - Payroll",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to payroll processing and improved support for benefits administration provide better visibility and control over payroll.",
+      "impact_description": "Enhancements to payroll processing and improved support for benefits administration provide better visibility and control over payroll. However, existing payroll setups and reports may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Payroll Processing",
+        "Benefits Administration"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Payroll",
+      "key_changes": [
+        "Enhanced payroll processing",
+        "Improved benefits administration"
+      ]
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "severity": "Medium",
+      "severity_justification": "Enhancements to purchasing and improved support for supplier management provide better visibility and control over purchasing.",
+      "impact_description": "Enhancements to purchasing and improved support for supplier management provide better visibility and control over purchasing. However, existing purchasing setups and reports may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Purchasing",
+        "Supplier Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "key_changes": [
+        "Enhanced purchasing",
+        "Improved supplier management"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "AME rules require updates to accommodate changes to supplier registration and profile change requests.",
+      "action_required": "Review and update AME rules to ensure compatibility with Redwood experience.",
+      "module": "Procurement - Supplier Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management Engine Rules"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Medium",
+      "description": "BIP report templates require updates to accommodate changes to accounting rules and multiple ledgers.",
+      "action_required": "Review and update BIP report templates to ensure compatibility with new accounting rules and multiple ledgers.",
+      "module": "Financials - General Ledger",
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Report Templates"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "High",
+      "description": "Profile options require updates to accommodate changes to Redwood experience and security roles.",
+      "action_required": "Review and update profile options to ensure compatibility with Redwood experience and security roles.",
+      "module": "Platform - Security Console",
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options"
+    },
+    {
+      "config_area": "Lookups",
+      "severity": "Medium",
+      "description": "Lookups require updates to accommodate changes to inventory management and warehouse management.",
+      "action_required": "Review and update lookups to ensure compatibility with changes to inventory management and warehouse management.",
+      "module": "SCM - Inventory",
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Breaking",
+      "description": "The purchase orders API has been updated to accommodate changes to Redwood experience and supplier registration.",
+      "recommended_action": "Update the purchase orders API to ensure compatibility with Redwood experience and supplier registration.",
+      "module": "Procurement - Purchasing",
+      "affected_systems": [
+        "Downstream System 1",
+        "External System 2"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/invoices",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The invoices API has been updated to accommodate changes to accounting rules and multiple ledgers.",
+      "recommended_action": "Update the invoices API to ensure compatibility with new accounting rules and multiple ledgers.",
+      "module": "Financials - General Ledger",
+      "affected_systems": [
+        "Downstream System 1",
+        "External System 2"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "Changes to Redwood experience and supplier registration require verification of 3-way match validation.",
+      "test_scope": "Verify that 3-way match validation works correctly for standard POs.",
+      "test_scenarios": [
+        "Create a standard PO with a unit price above tolerance and verify that the 3-way match validation works correctly.",
+        "Create a standard PO with a unit price below tolerance and verify that the 3-way match validation works correctly."
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing"
+    },
+    {
+      "area": "Financials > Create Journal Entry > Accounting Rules",
+      "priority": "P1",
+      "rationale": "Changes to accounting rules require verification of journal entry creation.",
+      "test_scope": "Verify that journal entries can be created correctly with the new accounting rules.",
+      "test_scenarios": [
+        "Create a journal entry with a debit and credit account and verify that the accounting rules work correctly.",
+        "Create a journal entry with a debit and credit account and verify that the accounting rules work correctly for multiple ledgers."
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger"
+    },
+    {
+      "area": "SCM > Create Inventory Transaction > Warehouse Management",
+      "priority": "P2",
+      "rationale": "Changes to inventory management and warehouse management require verification of inventory transactions.",
+      "test_scope": "Verify that inventory transactions can be created correctly with the changes to inventory management and warehouse management.",
+      "test_scenarios": [
+        "Create an inventory transaction with a warehouse location and verify that the transaction works correctly.",
+        "Create an inventory transaction without a warehouse location and verify that the transaction works correctly."
+      ],
+      "estimated_cycles": 2,
+      "module": "SCM - Inventory"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Redwood Experience",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review the Redwood experience to ensure compatibility with existing configurations and workflows.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ]
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update AME Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update AME rules to ensure compatibility with changes to supplier registration and profile change requests.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Review Profile Options",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review profile options to ensure compatibility with changes to Redwood experience and security roles.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Update BIP Report Templates",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Update BIP report templates to ensure compatibility with changes to accounting rules and multiple ledgers.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Review Lookups",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review lookups to ensure compatibility with changes to inventory management and warehouse management.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001"
+      ]
+    }
+  ],
+  "executive_summary": "Oracle Fusion Cloud release 26A introduces significant changes across all pillars, with a high overall risk rating due to the adoption of Redwood experience and changes to accounting rules. The top three concerns are the updates to AME rules, profile options, and BIP report templates. Immediate actions are required to review the Redwood experience, update AME rules, and review profile options. The estimated total testing effort is high, and a go/no-go recommendation is contingent on the successful completion of these actions. The release requires careful planning and execution to ensure a successful upgrade."
+}

@@ -1,0 +1,312 @@
+{
+  "kb_id": "3f94e4a7-73bc-423b-91cb-386cf776f282",
+  "entry_type": "test_generation",
+  "created_at": "2026-03-17T09:04:57.614580+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "SCM",
+    "oracle_release": "AUTO",
+    "doc_type": "TDD",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "deefb517-0d4e-4eec-848b-b681704e6ff5_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": ""
+  },
+  "keywords": [
+    "allow",
+    "auto",
+    "from",
+    "fulfillment",
+    "inspect",
+    "inventory",
+    "item master",
+    "items",
+    "lot number",
+    "material",
+    "must",
+    "order management",
+    "receive",
+    "received",
+    "scm",
+    "serial number",
+    "shipping",
+    "subinventory",
+    "supply chain",
+    "system",
+    "tdd",
+    "using",
+    "warehouse"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 0,
+    "requirements_count": 4,
+    "elapsed_seconds": 173.8,
+    "positive_count": 0,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "SCM",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Inbound Materials Management",
+        "description": "The Inventory Inbound Material Management processes involve Receiving Agent, Warehouse Operator, Warehouse Manager and Inventory Manager roles. Inbound Logistics Management involves creation of Purchase Order & Transfer Order Receipts, Inspect, Put-Away, Correction and Returns.",
+        "roles": [
+          "Inventory Manager",
+          "Warehouse Manager",
+          "Receiving Agent",
+          "Warehouse Operator"
+        ],
+        "preconditions": [
+          "Valid Purchase Order",
+          "Valid Transfer Order"
+        ],
+        "navigation_path": "Navigator > Supply Chain Management > Inventory Management > Manage Inventory",
+        "workflow_steps": [
+          "Create Purchase Order",
+          "Receive Load",
+          "Inspect Material",
+          "Put Away Loads"
+        ],
+        "business_rules": [
+          "Material received is of acceptable quantity and quality"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Manage Inventory",
+        "description": "Manage inventory to improve inventory visibility, ensure inventory accuracy, reduce inventory levels, and control inventory operations.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Valid Inventory Organization"
+        ],
+        "navigation_path": "Navigator > Supply Chain Management > Inventory Management > Manage Inventory",
+        "workflow_steps": [
+          "Review Inventory Balances",
+          "Define ABC Classifications",
+          "Perform Cycle Counting"
+        ],
+        "business_rules": [
+          "Inventory levels are within acceptable limits"
+        ],
+        "complexity": "Medium",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-003",
+        "name": "Outbound Materials Management",
+        "description": "Manage outbound logistics quickly and accurately process shipments and satisfy customer demand.",
+        "roles": [
+          "Warehouse Manager",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Valid Sales Order"
+        ],
+        "navigation_path": "Navigator > Supply Chain Management > Inventory Management > Manage Inventory",
+        "workflow_steps": [
+          "Reserve Inventory",
+          "Manage and Release Pick Waves",
+          "Pick Loads"
+        ],
+        "business_rules": [
+          "Inventory is reserved against demand"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-004",
+        "name": "Receiving and Inspection",
+        "description": "The process of receiving and inspecting goods in the warehouse, updating inventory levels and tracking material movements.",
+        "roles": [
+          "Warehouse Operator",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Goods have been delivered to the warehouse"
+        ],
+        "navigation_path": "Navigator > SCM > Inventory Management > Receiving",
+        "workflow_steps": [
+          "Receive goods",
+          "Inspect goods",
+          "Update inventory levels"
+        ],
+        "business_rules": [
+          "All goods must be inspected before updating inventory levels"
+        ],
+        "complexity": "Medium",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-005",
+        "name": "Inventory Transactions",
+        "description": "The process of managing inventory transactions, including movement requests and transfer orders.",
+        "roles": [
+          "Warehouse Operator",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Inventory levels have been updated"
+        ],
+        "navigation_path": "Navigator > SCM > Inventory Management > Transactions",
+        "workflow_steps": [
+          "Create movement request",
+          "Approve movement request",
+          "Process transfer order"
+        ],
+        "business_rules": [
+          "All inventory transactions must be approved by the Inventory Manager"
+        ],
+        "complexity": "Medium",
+        "priority": "P2"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "Receive inventory items using one screen and monitor inbound receiving activities.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Inventory items are received and updated in the system.",
+        "validation_rules": [
+          "Item Number: mandatory, max 30 chars"
+        ],
+        "business_rules": [
+          "Material received is of acceptable quantity and quality"
+        ],
+        "field_definitions": [
+          {
+            "field": "Item Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 30,
+            "valid_values": null,
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid Item Number: Item Number is required"
+        ],
+        "data_elements": [
+          "Item Number"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "description": "Inspect material received from a supplier.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Material is inspected and updated in the system.",
+        "validation_rules": [
+          "Inspection Status: mandatory, max 10 chars"
+        ],
+        "business_rules": [
+          "Material is inspected for quality"
+        ],
+        "field_definitions": [
+          {
+            "field": "Inspection Status",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 10,
+            "valid_values": [
+              "Pass",
+              "Fail"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid Inspection Status: Inspection Status is required"
+        ],
+        "data_elements": [
+          "Inspection Status"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-003",
+        "description": "The system must allow for the creation of inventory organizations, including manufacturing facilities, contract manufacturing organizations, and storage facilities.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "The system creates an inventory organization with the specified details.",
+        "validation_rules": [
+          "Inventory Organization Name: mandatory, max 240 chars"
+        ],
+        "business_rules": [
+          "Each inventory organization must have a unique name"
+        ],
+        "field_definitions": [
+          {
+            "field": "Inventory Organization Name",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 240,
+            "valid_values": null,
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Inventory Organization Name is blank: Please enter a valid name"
+        ],
+        "data_elements": [
+          "Inventory Organization Name"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-004",
+        "description": "The system must allow for the creation of subinventories, including quarantine, RMA, and finished goods subinventories.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "The system creates a subinventory with the specified details.",
+        "validation_rules": [
+          "Subinventory Code: mandatory, max 20 chars"
+        ],
+        "business_rules": [
+          "Each subinventory must have a unique code"
+        ],
+        "field_definitions": [
+          {
+            "field": "Subinventory Code",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": null,
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Subinventory Code is blank: Please enter a valid code"
+        ],
+        "data_elements": [
+          "Subinventory Code"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      }
+    ]
+  },
+  "test_cases": []
+}

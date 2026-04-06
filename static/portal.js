@@ -1,0 +1,4578 @@
+// Oracle Fusion AI Portal — Multi-page JS controller
+
+// ════════════════════════════════════════════════════════
+// ── CONSTANTS ────────────────────────────────────────────
+// ════════════════════════════════════════════════════════
+
+const JOB_STATUS = Object.freeze({
+  QUEUED:     'queued',
+  PARSING:    'parsing',
+  ANALYZING:  'analyzing',
+  GENERATING: 'generating',
+  BUILDING:   'building',
+  COMPLETE:   'complete',
+  FAILED:     'failed',
+});
+
+const JOB_TYPE_LABELS = Object.freeze({
+  test_generation: 'Test Generation',
+  impact_analysis: 'Impact Analysis',
+  video_analysis:  'Video Analysis',
+});
+
+const MAX_FILE_SIZE_MB   = 50;
+const MAX_VIDEO_SIZE_MB  = 500;
+const POLL_INTERVAL_MS   = 2000;
+const BATCH_POLL_MS      = 3000;
+
+// ════════════════════════════════════════════════════════
+// ── AUTH STATE & HELPERS ─────────────────────────────────
+// ════════════════════════════════════════════════════════
+
+let _authToken = sessionStorage.getItem('portal_token') || null;
+let _savedKeys = {};       // masked display values {provider: '****XXXX'}
+let _savedProviders = new Set(); // providers that have a saved key in DB
+
+// ════════════════════════════════════════════════════════
+// ── PORTAL MODE (lite / enterprise) ─────────────────
+// ════════════════════════════════════════════════════════
+
+function getPortalMode() {
+  return localStorage.getItem('portal_mode') || 'lite';
+}
+
+function setPortalMode(mode) {
+  localStorage.setItem('portal_mode', mode);
+  _applyPortalMode(mode);
+}
+
+function _applyPortalMode(mode) {
+  document.body.setAttribute('data-portal-mode', mode);
+
+  // Update sidebar mode buttons
+  const btnAdv = document.getElementById('mode-btn-lite');
+  const btnEnt = document.getElementById('mode-btn-enterprise');
+  if (btnAdv) btnAdv.classList.toggle('active', mode === 'lite');
+  if (btnEnt) btnEnt.classList.toggle('active', mode === 'enterprise');
+
+  // Show/hide enterprise notices
+  ['tg', 'ia', 'vc', 'ng', 'fdd', 'cr'].forEach(prefix => {
+    const notice = document.getElementById(`${prefix}-enterprise-notice`);
+    if (notice) notice.classList.toggle('hidden', mode !== 'enterprise');
+  });
+
+  // Update button state (api key may no longer be required)
+  if (typeof tgUpdateButton === 'function') tgUpdateButton();
+  if (typeof iaUpdateButton === 'function') iaUpdateButton();
+  if (typeof vcUpdateButton === 'function') vcUpdateButton();
+  if (typeof ngUpdateButton === 'function') ngUpdateButton();
+  if (typeof fddUpdateButton === 'function') fddUpdateButton();
+}
+
+// Batch state (module-level instead of window.* globals)
+let _tgApiKey     = null;
+let _tgBatchTotal = 1;
+let _lastBatchId  = null;
+
+function _setToken(token) {
+  _authToken = token;
+  if (token) sessionStorage.setItem('portal_token', token);
+  else        sessionStorage.removeItem('portal_token');
+}
+
+/** Wrapper around fetch() that auto-attaches Bearer token and handles 401. */
+// ── Fetch timeout constants ────────────────────────────────────────────────────
+const FETCH_TIMEOUT_UPLOAD = 120_000;  // 2 min — file uploads can be large
+const FETCH_TIMEOUT_POLL   =  30_000;  // 30 s  — status polls should be instant
+const FETCH_TIMEOUT_DEFAULT=  60_000;  // 1 min — general API calls
+
+// ── Max poll cycles before auto-failing (prevents infinite polling) ────────────
+// Each module polls every 2–3 s; 150 cycles ≈ 5 minutes maximum wait
+const MAX_POLL_CYCLES = 150;
+
+async function _apiFetch(url, options = {}) {
+  const headers = { ...(options.headers || {}) };
+  if (_authToken) headers['Authorization'] = `Bearer ${_authToken}`;
+  // Don't set Content-Type for FormData — browser sets boundary automatically
+  if (options.body && !(options.body instanceof FormData) && !headers['Content-Type']) {
+    headers['Content-Type'] = 'application/json';
+  }
+  // Abort if the request hangs — prevents UI getting stuck on unresponsive server
+  const isUpload = /\/(upload|batch)/.test(url);
+  const isPoll   = /\/status\//.test(url);
+  const timeoutMs = isUpload ? FETCH_TIMEOUT_UPLOAD : isPoll ? FETCH_TIMEOUT_POLL : FETCH_TIMEOUT_DEFAULT;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, headers, signal: controller.signal });
+    if (res.status === 401) {
+      _setToken(null);
+      _showAuthOverlay();
+      throw new Error('Session expired. Please sign in again.');
+    }
+    return res;
+  } catch (err) {
+    if (err.name === 'AbortError') throw new Error('Request timed out — server took too long to respond. Please try again.');
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Open full-screen login overlay, hide the app. */
+function _showAuthOverlay() {
+  const overlay = document.getElementById('auth-overlay');
+  const sidebar = document.querySelector('.sidebar');
+  const main    = document.querySelector('.main-content');
+  if (overlay) overlay.classList.remove('hidden');
+  if (sidebar) sidebar.style.visibility = 'hidden';
+  if (main)    main.style.visibility    = 'hidden';
+}
+
+/** Close login overlay, show the app. */
+function _hideAuthOverlay() {
+  const overlay = document.getElementById('auth-overlay');
+  const sidebar = document.querySelector('.sidebar');
+  const main    = document.querySelector('.main-content');
+  if (overlay) overlay.classList.add('hidden');
+  if (sidebar) sidebar.style.visibility = '';
+  if (main)    main.style.visibility    = '';
+}
+
+function authShowTab(tab) {
+  document.getElementById('auth-login-form').classList.toggle('hidden', tab !== 'login');
+  document.getElementById('auth-register-form').classList.toggle('hidden', tab !== 'register');
+  document.getElementById('auth-tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('auth-tab-register').classList.toggle('active', tab !== 'login');
+}
+
+async function authLogin(e) {
+  e.preventDefault();
+  const btn    = document.getElementById('auth-login-btn');
+  const errEl  = document.getElementById('auth-login-error');
+  errEl.classList.add('hidden');
+  btn.disabled = true; btn.textContent = 'Signing in…';
+  try {
+    const res = await fetch('/auth/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email:    document.getElementById('auth-login-email').value.trim(),
+        password: document.getElementById('auth-login-password').value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Login failed');
+    _setToken(data.access_token);
+    _onAuthSuccess(data.user, data.saved_keys || {}, data.saved_providers || []);
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Sign In';
+  }
+}
+
+async function authRegister(e) {
+  e.preventDefault();
+  const btn   = document.getElementById('auth-register-btn');
+  const errEl = document.getElementById('auth-register-error');
+  errEl.classList.add('hidden');
+  btn.disabled = true; btn.textContent = 'Creating account…';
+  try {
+    const res = await fetch('/auth/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: document.getElementById('auth-reg-name').value.trim(),
+        email:    document.getElementById('auth-reg-email').value.trim(),
+        password: document.getElementById('auth-reg-password').value,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Registration failed');
+    _setToken(data.access_token);
+    _onAuthSuccess(data.user, {}, []);
+  } catch (err) {
+    errEl.textContent = err.message;
+    errEl.classList.remove('hidden');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Create Account';
+  }
+}
+
+function authLogout() {
+  _setToken(null);
+  _savedKeys = {};
+  _savedProviders = new Set();
+  _showAuthOverlay();
+  // Clear provider fields for security
+  ['tg-api-key','ia-api-key','vc-api-key','ng-api-key'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  ['tg-oci-config','ia-oci-config'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+function _onAuthSuccess(user, savedKeys, savedProviders) {
+  _savedKeys = savedKeys || {};
+  _savedProviders = new Set(savedProviders || Object.keys(_savedKeys));
+  _updateSidebarUser(user);
+  _updateSavedKeyBadges();
+  _hideAuthOverlay();
+}
+
+function _updateSidebarUser(user) {
+  const widget = document.getElementById('sidebar-user');
+  if (widget) widget.classList.remove('hidden');
+  const nameEl   = document.getElementById('sidebar-user-name');
+  const emailEl  = document.getElementById('sidebar-user-email');
+  const avatarEl = document.getElementById('sidebar-avatar');
+  const name = user.username || user.email || '?';
+  if (nameEl)   nameEl.textContent  = name;
+  if (emailEl)  emailEl.textContent = user.email || '';
+  if (avatarEl) avatarEl.textContent = name.charAt(0).toUpperCase();
+}
+
+function _updateSavedKeyBadges() {
+  // Show placeholder hint when a saved key exists for the selected provider.
+  // Never fill the input with the masked value — submit empty and let backend resolve.
+  [['tg', 'tg-api-key'], ['ia', 'ia-api-key'], ['vc', 'vc-api-key'], ['ng', 'ng-api-key']].forEach(([prefix, inputId]) => {
+    const providerEl = document.getElementById(`${prefix}-provider`);
+    const keyEl      = document.getElementById(inputId);
+    if (!providerEl || !keyEl) return;
+    const provider = providerEl.value;
+    if (_savedProviders.has(provider) && !keyEl.value) {
+      const masked = _savedKeys[provider] || 'saved';
+      keyEl.placeholder = `Saved key active (${masked}) — type to override`;
+    } else if (!keyEl.value) {
+      keyEl.placeholder = 'Enter API Key';
+    }
+  });
+  // Trigger button state refresh
+  ['tgUpdateButton', 'iaUpdateButton', 'vcUpdateButton', 'ngUpdateButton'].forEach(fn => {
+    if (typeof window[fn] === 'function') window[fn]();
+  });
+}
+
+// Called on DOMContentLoaded — validate stored token or show login
+async function _checkAuth() {
+  if (!_authToken) { _showAuthOverlay(); return; }
+  try {
+    const res = await fetch('/auth/me', {
+      headers: { 'Authorization': `Bearer ${_authToken}` },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      _onAuthSuccess(data, data.saved_keys || {}, data.saved_providers || []);
+    } else {
+      _setToken(null);
+      _showAuthOverlay();
+    }
+  } catch {
+    // Network error — still show app if we have a token (offline tolerance)
+    if (_authToken) _hideAuthOverlay();
+    else _showAuthOverlay();
+  }
+}
+
+// ── Page Router ───────────────────────────────────────────────────────────────
+
+let _currentPage = 'testgen';
+let _navWarnTarget = null; // page the user wants to go to, pending confirmation
+
+/** Returns true if the given page has a job actively running. */
+function _pageHasRunningJob(page) {
+  if (page === 'testgen') return !!tgPollInterval || !!_batchPollTimer;
+  if (page === 'impact')  return !!iaPollInterval;
+  if (page === 'video')   return !!vcPollInterval;
+  if (page === 'nextgen') return !!ngImpactPollInterval || !!ngTestPollInterval;
+  if (page === 'fdd')     return !!fddPollTimer;
+  return false;
+}
+
+function navigateTo(page) {
+  if (page === _currentPage) return; // already here
+
+  // If current page has a running job, show warning before leaving
+  if (_pageHasRunningJob(_currentPage)) {
+    _navWarnTarget = page;
+    document.getElementById('nav-warn-modal').classList.remove('hidden');
+    return;
+  }
+
+  _doNavigate(page);
+}
+
+function navWarnStay() {
+  _navWarnTarget = null;
+  document.getElementById('nav-warn-modal').classList.add('hidden');
+}
+
+function navWarnLeave() {
+  const target = _navWarnTarget;
+  _navWarnTarget = null;
+  document.getElementById('nav-warn-modal').classList.add('hidden');
+  _doNavigate(target);
+}
+
+function _doNavigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const pageEl = document.getElementById('page-' + page);
+  if (pageEl) pageEl.classList.remove('hidden');
+
+  const navEl = document.querySelector(`.nav-item[data-page="${page}"]`);
+  if (navEl) navEl.classList.add('active');
+
+  _currentPage = page;
+
+  // Reset page state on navigate
+  if (page === 'testgen') { if (typeof tgResetToIdle === 'function') tgResetToIdle(); }
+  if (page === 'impact')  { if (typeof iaResetToIdle === 'function') iaResetToIdle(); }
+  if (page === 'video')   { if (typeof vcResetToIdle === 'function') vcResetToIdle(); }
+  if (page === 'nextgen') { if (typeof ngResetToIdle === 'function') ngResetToIdle(); }
+  if (page === 'config')  { if (typeof crReset === 'function') crReset(); }
+  if (page === 'fdd')     { if (typeof fddResetToIdle === 'function') fddResetToIdle(); }
+  if (page === 'history') loadHistory();
+  if (page === 'kb')      { if (typeof kbLoad === 'function') kbLoad(); }
+}
+
+// ── Provider config hints ─────────────────────────────────────────────────────
+
+const PROVIDER_HINTS = {
+  anthropic:   { hint: 'Get your key at console.anthropic.com', placeholder: 'sk-ant-api03-...' },
+  openai:      { hint: 'Get your key at platform.openai.com',   placeholder: 'sk-proj-...' },
+  groq:        { hint: 'Free tier — get your key at console.groq.com', placeholder: 'gsk_...' },
+  openrouter:  { hint: 'Access 200+ models — get your key at openrouter.ai/keys', placeholder: 'sk-or-v1-...' },
+  gemini:      { hint: 'Get your key at aistudio.google.com',   placeholder: 'AIza...' },
+  cerebras:    { hint: 'Ultra-fast inference — get your key at cloud.cerebras.ai', placeholder: 'csk-...' },
+  togetherai:  { hint: 'Run open-source models — get your key at api.together.ai', placeholder: 'tgp_...' },
+  oci:         { hint: 'Paste your OCI config JSON below',      placeholder: '' },
+};
+
+// Data privacy notes shown under provider selector
+const PROVIDER_PRIVACY = {
+  anthropic:  { level: 'safe',    msg: '🔒 Anthropic API: your data is never used to train models (confirmed by Anthropic policy).' },
+  openai:     { level: 'safe',    msg: '🔒 OpenAI API: data submitted via API is not used for training by default.' },
+  groq:       { level: 'safe',    msg: '🔒 Groq API: data is not used for model training per their terms of service.' },
+  openrouter: { level: 'caution', msg: '⚠️ OpenRouter routes to third-party models. Data privacy depends on the model provider. Prefer paid/private models for sensitive documents.' },
+  gemini:     { level: 'caution', msg: '⚠️ Google AI Studio free tier may use prompts to improve Google products. Use a paid Google Cloud / Vertex AI key for sensitive documents.' },
+  cerebras:   { level: 'safe',    msg: '🔒 Cerebras API: data is not used for model training. Ultra-fast inference via custom silicon.' },
+  togetherai: { level: 'safe',    msg: '🔒 Together AI API: data is not used for model training. Runs open-source models including Llama vision models.' },
+  oci:        { level: 'safe',    msg: '🔒 Oracle Cloud Infrastructure: enterprise data isolation, never used for training.' },
+};
+const PROVIDER_MODELS = {
+  anthropic:  'claude-opus-4-5',
+  openai:     'gpt-4o',
+  groq:       'llama-3.3-70b-versatile',
+  openrouter: 'anthropic/claude-3.5-sonnet',
+  gemini:     'gemini-2.5-flash',
+  cerebras:   'llama-3.3-70b',
+  togetherai: 'meta-llama/Llama-3.3-70B-Instruct-Turbo',
+  oci:        'cohere.command-r-plus',
+};
+
+// Vision-capable model overrides (used in VC section)
+const PROVIDER_VISION_MODELS = {
+  anthropic:  'claude-opus-4-5',
+  openai:     'gpt-4o',
+  gemini:     'gemini-2.5-flash',
+  openrouter: 'meta-llama/Llama-3.2-11B-Vision-Instruct-Turbo:free',
+  togetherai: 'meta-llama/Llama-3.2-11B-Vision-Instruct-Turbo',
+};
+
+function _applyProviderUI(prefix, provider) {
+  document.getElementById(`${prefix}-provider`).value = provider;
+  const pageId = prefix === 'tg' ? 'testgen' : prefix === 'ia' ? 'impact' : prefix === 'ng' ? 'nextgen' : prefix === 'fdd' ? 'fdd' : 'video';
+  document.querySelectorAll(`#page-${pageId} .provider-tab`).forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.provider === provider);
+  });
+
+  const info = PROVIDER_HINTS[provider] || PROVIDER_HINTS.anthropic;
+  const keyPanel = document.getElementById(`${prefix}-key-panel`);
+  const ociPanel = document.getElementById(`${prefix}-oci-panel`);
+  const modelInput = document.getElementById(`${prefix}-model`);
+  const hintEl = document.getElementById(`${prefix}-provider-hint`);
+
+  if (provider === 'oci') {
+    if (keyPanel) keyPanel.classList.add('hidden');
+    if (ociPanel) ociPanel.classList.remove('hidden');
+  } else {
+    if (keyPanel) keyPanel.classList.remove('hidden');
+    if (ociPanel) ociPanel.classList.add('hidden');
+    const apiKeyEl = document.getElementById(`${prefix}-api-key`);
+    if (apiKeyEl) apiKeyEl.placeholder = info.placeholder;
+  }
+  if (modelInput) modelInput.placeholder = `e.g. ${PROVIDER_MODELS[provider]} (leave blank for default)`;
+
+  // Show saved-key placeholder hint (don't fill with masked value)
+  if (provider !== 'oci') {
+    const keyInput = document.getElementById(`${prefix}-api-key`);
+    if (keyInput && !keyInput.value) {
+      if (_savedProviders.has(provider)) {
+        const masked = _savedKeys[provider] || 'saved';
+        keyInput.placeholder = `Saved key active (${masked}) — type to override`;
+      } else {
+        keyInput.placeholder = info.placeholder || 'Enter API Key';
+      }
+    }
+  }
+
+  // Show data privacy note
+  const privacyEl = document.getElementById(`${prefix}-privacy-note`);
+  if (privacyEl) {
+    const p = PROVIDER_PRIVACY[provider];
+    if (p) {
+      privacyEl.className = `provider-privacy-note privacy-${p.level}`;
+      privacyEl.textContent = p.msg;
+    } else {
+      privacyEl.className = 'provider-privacy-note';
+      privacyEl.textContent = '';
+    }
+  }
+}
+
+function _getApiKey(prefix) {
+  const provider = document.getElementById(`${prefix}-provider`).value;
+  if (provider === 'oci') {
+    return document.getElementById(`${prefix}-oci-config`).value.trim();
+  }
+  return document.getElementById(`${prefix}-api-key`).value.trim();
+}
+
+/** Returns true if the user has either typed a key or has a saved key in DB for the selected provider. */
+function _hasSavedKey(prefix) {
+  const provider = document.getElementById(`${prefix}-provider`)?.value;
+  return !!_getApiKey(prefix) || _savedProviders.has(provider);
+}
+
+// ── Utilities ─────────────────────────────────────────────────────────────────
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function formatElapsed(secs) {
+  secs = Math.floor(secs);
+  if (secs < 60) return secs + 's';
+  return Math.floor(secs / 60) + 'm ' + (secs % 60) + 's';
+}
+
+function formatFileSize(bytes) {
+  if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  if (bytes >= 1024)        return (bytes / 1024).toFixed(1) + ' KB';
+  return bytes + ' B';
+}
+
+function _debounce(fn, delay) {
+  let timer;
+  return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
+}
+
+/** Create an interval with simple exponential backoff on consecutive errors.
+ *  Returns { stop } — call stop() to cancel. */
+function _startPoller(pollFn, baseIntervalMs, maxIntervalMs = 30000) {
+  let delay = baseIntervalMs;
+  let errors = 0;
+  let timer = null;
+
+  async function tick() {
+    try {
+      await pollFn();
+      errors = 0;
+      delay = baseIntervalMs;
+    } catch {
+      errors++;
+      delay = Math.min(delay * 2, maxIntervalMs);
+    }
+    if (timer !== null) timer = setTimeout(tick, delay);
+  }
+
+  timer = setTimeout(tick, delay);
+  return { stop() { clearTimeout(timer); timer = null; } };
+}
+
+function _showCards(prefix, active) {
+  const cards = ['idle', 'progress', 'results', 'error'];
+  cards.forEach(name => {
+    const el = document.getElementById(`${prefix}-${name}-state`);
+    if (el) el.classList.toggle('hidden', name !== active);
+  });
+}
+
+function _setStep(id, state) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.classList.remove('active', 'done');
+  if (state) el.classList.add(state);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// TEST GENERATOR
+// ═══════════════════════════════════════════════════════════════════════
+
+let tgJobId = null;
+let tgPollInterval = null;
+let tgPollCount = 0;  // guard: auto-fail after MAX_POLL_CYCLES
+let tgElapsedInterval = null;
+let tgElapsedSecs = 0;
+let tgSelectedFiles = [];   // multi-file queue
+let tgBatchIndex = 0;       // current file being processed
+let tgIsBatchMode = false;  // true when a ZIP file is selected
+
+function tgSelectProvider(p) { _applyProviderUI('tg', p); tgUpdateButton(); }
+
+function tgToggleKey() {
+  const input = document.getElementById('tg-api-key');
+  const btn = document.getElementById('tg-toggle-key-btn');
+  if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+  else { input.type = 'password'; btn.textContent = '👁'; }
+}
+
+function tgUpdateButton() {
+  const btn = document.getElementById('tg-generate-btn');
+  if (!btn) return;
+  const hasKey = _hasSavedKey('tg');
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const note = document.getElementById('tg-generate-note');
+
+  if (tgSource === 'scenario') {
+    const { ok } = tgScenarioValidate();
+    btn.disabled = !ok || (!isEnterprise && !hasKey) || !!tgPollInterval;
+    if (note) {
+      if (!ok) note.textContent = 'Fill in Objective and Expected Result to begin';
+      else if (!isEnterprise && !hasKey) note.textContent = 'Enter your API key to begin';
+      else if (tgPollInterval) note.textContent = 'Processing...';
+      else note.textContent = '';
+    }
+    return;
+  }
+
+  const hasFiles = tgSelectedFiles.length > 0;
+  btn.disabled = !hasFiles || (!isEnterprise && !hasKey) || !!tgPollInterval;
+  if (note) {
+    if (!hasFiles) note.textContent = isEnterprise ? 'Upload files to begin' : 'Upload files and enter your API key to begin';
+    else if (!isEnterprise && !hasKey) note.textContent = 'Enter your API key to begin';
+    else if (tgPollInterval) note.textContent = 'Processing...';
+    else note.textContent = tgSelectedFiles.length > 1 ? `${tgSelectedFiles.length} files queued` : '';
+  }
+}
+
+// Drop zone
+document.addEventListener('DOMContentLoaded', () => {
+  _checkAuth();   // validate token or show login overlay
+  _applyPortalMode(getPortalMode());  // restore saved mode
+  _applyProviderUI('tg', 'anthropic');
+  _applyProviderUI('ia', 'anthropic');
+  _applyProviderUI('ng', 'anthropic');
+  _applyProviderUI('fdd', 'anthropic');
+  const ngDropIcon = document.getElementById('ng-drop-icon');
+  if (ngDropIcon) ngDropIcon.innerHTML = _ICON_UPLOAD;
+
+  const tgZone = document.getElementById('tg-drop-zone');
+  if (tgZone) {
+    tgZone.addEventListener('dragover', e => { e.preventDefault(); tgZone.classList.add('drag-over'); });
+    tgZone.addEventListener('dragleave', () => tgZone.classList.remove('drag-over'));
+    tgZone.addEventListener('drop', e => {
+      e.preventDefault();
+      tgZone.classList.remove('drag-over');
+      const files = Array.from(e.dataTransfer.files);
+      if (files.length) tgHandleFiles(files);
+    });
+  }
+
+  const iaZone = document.getElementById('ia-drop-zone');
+  if (iaZone) {
+    iaZone.addEventListener('dragover', e => { e.preventDefault(); iaZone.classList.add('drag-over'); });
+    iaZone.addEventListener('dragleave', () => iaZone.classList.remove('drag-over'));
+    iaZone.addEventListener('drop', e => {
+      e.preventDefault();
+      iaZone.classList.remove('drag-over');
+      const files = Array.from(e.dataTransfer.files);
+      if (files.length) iaHandleFiles(files);
+    });
+  }
+});
+
+function tgOnFileSelected(event) {
+  const files = Array.from(event.target.files);
+  if (files.length) tgHandleFiles(files);
+}
+
+function tgHandleFiles(files) {
+  // ZIP file = batch mode
+  if (files.length === 1 && files[0].name.toLowerCase().endsWith('.zip')) {
+    tgIsBatchMode = true;
+    tgSelectedFiles = [files[0]];
+    tgSetDropZone('has-file', files[0].name, `${formatFileSize(files[0].size)} · Batch mode — click to change`);
+    const icon = document.getElementById('tg-drop-icon');
+    if (icon) icon.innerHTML = _ICON_OK;
+    const info = document.getElementById('tg-file-info');
+    if (info) info.classList.add('hidden');
+    const btn = document.getElementById('tg-generate-btn');
+    const btnText = document.getElementById('tg-generate-btn-text');
+    if (btnText) btnText.textContent = 'Upload & Process Batch';
+    tgUpdateButton();
+    return;
+  }
+
+  // Normal mode
+  tgIsBatchMode = false;
+  const allowed = ['.pdf', '.docx', '.doc', '.xlsx', '.xls'];
+  const valid = []; const errors = [];
+
+  files.forEach(file => {
+    const ext = '.' + file.name.split('.').pop().toLowerCase();
+    const sizeMB = file.size / (1024 * 1024);
+    if (!allowed.includes(ext)) errors.push(`"${file.name}": unsupported type`);
+    else if (sizeMB > MAX_FILE_SIZE_MB) errors.push(`"${file.name}": too large (${sizeMB.toFixed(1)} MB, max ${MAX_FILE_SIZE_MB} MB)`);
+    else valid.push(file);
+  });
+
+  valid.forEach(f => {
+    if (!tgSelectedFiles.find(x => x.name === f.name)) tgSelectedFiles.push(f);
+  });
+
+  if (tgSelectedFiles.length === 0) {
+    tgSetDropZone('error', errors[0] || 'No valid files', 'Click to try again');
+    tgUpdateButton();
+    return;
+  }
+
+  tgRenderFileList();
+  if (tgSelectedFiles.length === 1) tgAutoDetectDocType(tgSelectedFiles[0].name);
+  if (errors.length) setTimeout(() => alert('Some files were skipped:\n' + errors.join('\n')), 100);
+  const btnText = document.getElementById('tg-generate-btn-text');
+  if (btnText) btnText.textContent = 'Generate Test Cases';
+  tgUpdateButton();
+}
+
+function tgRenderFileList() {
+  const count = tgSelectedFiles.length;
+  if (count === 0) { tgSetDropZone('idle', 'Drop your FDD, TDD, or Test Case file here', ''); return; }
+
+  const zone = document.getElementById('tg-drop-zone');
+  zone.classList.add('has-file');
+  const icon = document.getElementById('tg-drop-icon');
+  if (icon) icon.innerHTML = count > 1
+    ? `<div class="file-count-badge">${count}</div>`
+    : _ICON_OK;
+  document.getElementById('tg-drop-text').textContent = count === 1
+    ? tgSelectedFiles[0].name
+    : `${count} files selected`;
+  document.getElementById('tg-drop-sub').textContent = count === 1
+    ? `${formatFileSize(tgSelectedFiles[0].size)} · Click to add more`
+    : `Click to add more files`;
+
+  // Render file list below zone
+  const info = document.getElementById('tg-file-info');
+  info.classList.remove('hidden');
+  info.innerHTML = tgSelectedFiles.map((f, i) => {
+    return `<div class="file-list-row"><span class="file-list-num">${i+1}</span><span class="file-info-name">${escapeHtml(f.name)}</span><span class="file-info-size">${formatFileSize(f.size)}</span><span class="file-remove" onclick="tgRemoveFile(${i})" title="Remove">&#10005;</span></div>`;
+  }).join('');
+}
+
+function tgRemoveFile(idx) {
+  tgSelectedFiles.splice(idx, 1);
+  tgRenderFileList();
+  tgUpdateButton();
+}
+
+const _ICON_UPLOAD = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>`;
+const _ICON_OK    = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>`;
+const _ICON_ERR   = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
+
+function tgSetDropZone(state, text, sub) {
+  const zone = document.getElementById('tg-drop-zone');
+  zone.classList.toggle('has-file', state === 'ok');
+  const icon = document.getElementById('tg-drop-icon');
+  if (icon) icon.innerHTML = state === 'ok' ? _ICON_OK : state === 'error' ? _ICON_ERR : _ICON_UPLOAD;
+  document.getElementById('tg-drop-text').textContent = text;
+  document.getElementById('tg-drop-sub').innerHTML = state === 'idle'
+    ? `PDF &middot; DOCX &middot; XLSX &mdash; up to 30 MB &middot; or <span class="drop-link">browse files</span>`
+    : sub;
+}
+
+function tgClearFile() {
+  tgSelectedFiles = [];
+  tgSetDropZone('idle', 'Drop your FDD, TDD, or Test Case files here', '');
+  const info = document.getElementById('tg-file-info');
+  info.classList.add('hidden');
+  info.innerHTML = '';
+  document.getElementById('tg-file-input').value = '';
+  tgUpdateButton();
+}
+
+function tgAutoDetectDocType(filename) {
+  const lower = filename.toLowerCase();
+  const sel = document.getElementById('tg-doc-type');
+  if (lower.includes('fdd') || lower.includes('functional')) sel.value = 'FDD';
+  else if (lower.includes('tdd') || lower.includes('technical')) sel.value = 'TDD';
+  else if (lower.includes('tc') || lower.includes('test')) sel.value = 'EXISTING_TC';
+  else sel.value = 'AUTO';
+}
+
+async function tgStartGeneration() {
+  if (tgSource === 'scenario') { await tgSubmitScenario(); return; }
+  if (!tgSelectedFiles.length) return;
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('tg');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+  if (!isEnterprise && tgIsBatchMode) { await batchStartUpload(); return; }
+
+  // Clear any previous error
+  const errEl = document.getElementById('tg-error-message');
+  if (errEl) errEl.textContent = '';
+
+  tgBatchIndex = 0;
+  await tgProcessNextFile(apiKey);
+}
+
+async function tgProcessNextFile(apiKey) {
+  if (tgBatchIndex >= tgSelectedFiles.length) return;
+
+  const file = tgSelectedFiles[tgBatchIndex];
+  const total = tgSelectedFiles.length;
+  const current = tgBatchIndex + 1;
+  const isEnterprise = getPortalMode() === 'enterprise';
+
+  const provider = document.getElementById('tg-provider').value;
+  const formData = new FormData();
+  formData.append('file', file);
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('tg-model').value.trim());
+  }
+  formData.append('doc_type', document.getElementById('tg-doc-type').value);
+  const tgWebhook = (document.getElementById('tg-webhook') || {}).value || '';
+  if (tgWebhook.trim()) formData.append('notify_webhook', tgWebhook.trim());
+
+  document.getElementById('tg-generate-btn').disabled = true;
+  document.getElementById('tg-generate-btn-text').textContent =
+    total > 1 ? `Uploading ${current} of ${total}...` : 'Uploading...';
+
+  const uploadUrl = isEnterprise ? '/enterprise/generate' : '/upload';
+  try {
+    const res = await _apiFetch(uploadUrl, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Upload failed (${res.status})`);
+
+    tgJobId = data.job_id;
+    _tgApiKey     = apiKey;
+    _tgBatchTotal = total;
+    tgStartProgress(current, total, file.name);
+  } catch (err) {
+    _showCards('tg', 'error');
+    document.getElementById('tg-error-message').textContent = err.message;
+  }
+}
+
+function tgStartProgress(current, total, filename) {
+  tgStopAll(); // Prevent orphaned intervals if a new job starts before old one finishes
+  tgElapsedSecs = 0;
+  _showCards('tg', 'progress');
+  ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, null));
+
+  // Update card title to show batch info (no inline elapsed — it has its own element)
+  const cardTitle = document.querySelector('#tg-progress-state .card-title');
+  if (cardTitle) {
+    cardTitle.innerHTML = total > 1
+      ? `Generating Test Cases <span style="font-weight:300;color:#676775;text-transform:none;letter-spacing:0;font-size:12px;">&mdash; File ${current} of ${total}: ${escapeHtml(filename)}</span>`
+      : `Generating Test Cases`;
+  }
+  const elapsedEl = document.getElementById('tg-elapsed');
+  if (elapsedEl) elapsedEl.textContent = '0s';
+
+  tgElapsedInterval = setInterval(() => {
+    tgElapsedSecs++;
+    const el = document.getElementById('tg-elapsed');
+    if (el) el.textContent = formatElapsed(tgElapsedSecs);
+  }, 1000);
+
+  tgPollCount = 0;
+  tgPollInterval = setInterval(tgPoll, 2000);
+}
+
+async function tgPoll() {
+  if (!tgJobId) return;
+  if (++tgPollCount > MAX_POLL_CYCLES) {
+    tgStopAll(); _showCards('tg', 'error');
+    document.getElementById('tg-error-message').textContent = 'Job is taking too long and may have stalled. Please try again.';
+    return;
+  }
+  try {
+    const res = await _apiFetch(`/status/${tgJobId}`);
+    if (!res.ok) {
+      if (res.status === 404) { tgStopAll(); _showCards('tg', 'error'); document.getElementById('tg-error-message').textContent = 'Job not found. Server may have restarted.'; }
+      return;
+    }
+    const data = await res.json();
+    tgUpdateProgress(data);
+    if (data.status === JOB_STATUS.COMPLETE) {
+      tgStopAll();
+      tgBatchIndex++;
+      const total = _tgBatchTotal || 1;
+      if (tgBatchIndex < tgSelectedFiles.length) {
+        // More files to process — show a brief "File N done" then start next
+        const msgEl = document.getElementById('tg-progress-msg');
+        if (msgEl) msgEl.textContent = `File ${tgBatchIndex} of ${total} complete. Starting next...`;
+        setTimeout(() => tgProcessNextFile(_tgApiKey), 800);
+      } else {
+        // All files done — show results for last job; history has all
+        tgShowResults(data);
+      }
+    }
+    else if (data.status === JOB_STATUS.FAILED) { tgStopAll(); _showCards('tg', 'error'); document.getElementById('tg-error-message').textContent = data.error || 'Generation failed.'; }
+  } catch (err) {
+    tgStopAll();
+    _showCards('tg', 'error');
+    document.getElementById('tg-error-message').textContent = 'Lost connection to server.';
+  }
+}
+
+function tgUpdateProgress(data) {
+  const pct = data.progress || 0;
+  const bar = document.getElementById('tg-progress-bar');
+  if (bar) bar.style.width = pct + '%';
+  const pctEl = document.getElementById('tg-progress-pct');
+  if (pctEl) pctEl.textContent = pct + '%';
+  const msgEl = document.getElementById('tg-progress-msg');
+  if (msgEl) msgEl.textContent = data.message || '';
+
+  const s = data.status;
+  if (s === 'parsing') { _setStep('tg-pstep-parsing', 'active'); }
+  else if (s === 'analyzing') { _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'active'); }
+  else if (s === 'generating') { _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'active'); }
+  else if (s === 'building') { _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'done'); _setStep('tg-pstep-building', 'active'); }
+  else if (s === 'complete') { ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, 'done')); }
+}
+
+function tgShowResults(data) {
+  const stats = data.stats || {};
+  const elapsed = stats.elapsed_seconds || tgElapsedSecs;
+
+  document.getElementById('tg-results-time').textContent = formatElapsed(elapsed);
+  const detectedModule = stats.detected_module || 'Oracle Fusion';
+  const detectedRelease = stats.detected_release || '';
+  const subtitle = detectedRelease ? `${detectedModule} · ${detectedRelease} · Ready for download` : `${detectedModule} · Ready for download`;
+  document.getElementById('tg-results-subtitle').textContent = subtitle;
+
+  const statCards = [
+    { value: stats.scenarios_count || 0, label: 'Scenarios', color: '#1E3C78' },
+    { value: stats.test_cases_count || 0, label: 'Test Cases', color: '#C50034' },
+    { value: stats.positive_count || 0, label: 'Positive', color: '#065f46' },
+    { value: stats.negative_count || 0, label: 'Negative', color: '#991b1b' },
+    { value: stats.security_count || 0, label: 'Security', color: '#9d174d' },
+    { value: stats.requirements_covered || 0, label: 'Req. Covered', color: '#1a7a3c' },
+  ];
+  document.getElementById('tg-stats-grid').innerHTML = statCards.map(s =>
+    `<div class="stat-card" style="--color:${s.color}"><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>`
+  ).join('');
+
+  const total = Math.max(stats.test_cases_count || 1, 1);
+  const pos = stats.positive_count || 0;
+  const neg = stats.negative_count || 0;
+  const bnd = stats.boundary_count || 0;
+
+  document.getElementById('tg-bar-positive').style.width = Math.round((pos / total) * 100) + '%';
+  document.getElementById('tg-bar-negative').style.width = Math.round((neg / total) * 100) + '%';
+  document.getElementById('tg-bar-boundary').style.width = Math.round((bnd / total) * 100) + '%';
+  document.getElementById('tg-count-positive').textContent = pos;
+  document.getElementById('tg-count-negative').textContent = neg;
+  document.getElementById('tg-count-boundary').textContent = bnd;
+  document.getElementById('tg-breakdown-total').textContent = `${total} total`;
+
+  _showCards('tg', 'results');
+  _showTrainingToast('test_generation', stats);
+}
+
+function tgStopAll() {
+  if (tgPollInterval) { clearInterval(tgPollInterval); tgPollInterval = null; }
+  if (tgElapsedInterval) { clearInterval(tgElapsedInterval); tgElapsedInterval = null; }
+}
+
+async function tgAbort() {
+  if (!tgJobId) return;
+  if (!confirm('Cancel this job? The AI process will be stopped.')) return;
+  try {
+    await _apiFetch(`/jobs/${tgJobId}`, { method: 'DELETE' });
+  } catch (e) { /* ignore */ }
+  tgStopAll();
+  _showCards('tg', 'error');
+  document.getElementById('tg-error-message').textContent = 'Job cancelled by user.';
+}
+
+function tgResetToIdle() {
+  tgStopAll();
+  tgJobId = null;
+  tgBatchIndex = 0;
+  tgIsBatchMode = false;
+  _showCards('tg', 'idle');
+  const bar = document.getElementById('tg-progress-bar');
+  if (bar) bar.style.width = '0%';
+  const btnText = document.getElementById('tg-generate-btn-text');
+  if (btnText) btnText.textContent = tgSource === 'scenario' ? 'Generate from Scenario' : 'Generate Test Cases';
+  const progressEl = document.getElementById('tg-batch-progress');
+  if (progressEl) { progressEl.innerHTML = ''; progressEl.classList.add('hidden'); }
+  const resultsEl = document.getElementById('tg-batch-results');
+  if (resultsEl) resultsEl.classList.add('hidden');
+  tgClearFile();
+}
+
+// ── Scenario Builder ──────────────────────────────────────────────────────────
+let tgSource = 'upload'; // 'upload' | 'scenario'
+
+function tgSetSource(mode) {
+  tgSource = mode;
+  document.getElementById('tg-src-btn-upload').classList.toggle('active', mode === 'upload');
+  document.getElementById('tg-src-btn-scenario').classList.toggle('active', mode === 'scenario');
+  document.getElementById('tg-upload-section').classList.toggle('hidden', mode === 'scenario');
+  document.getElementById('tg-scenario-section').classList.toggle('hidden', mode === 'upload');
+  const btnText = document.getElementById('tg-generate-btn-text');
+  if (btnText) btnText.textContent = mode === 'scenario' ? 'Generate from Scenario' : 'Generate Test Cases';
+  if (mode === 'scenario') tgScInitDropdowns();
+  tgUpdateButton();
+}
+
+// ── Oracle Fusion Process Hierarchy ──────────────────────────────────────────
+// Structure: { L0: { L1: { L2: [L3...] } } }
+const TG_SC_HIERARCHY = {
+  "Procure to Pay": {
+    "Sourcing": {
+      "Supplier Management":  ["Register New Supplier","Approve Supplier","Supplier Performance Review","Deactivate Supplier"],
+      "RFQ & Bidding":        ["Create and Publish RFQ","Evaluate Supplier Bids","Award RFQ","Close RFQ"],
+      "Contract Management":  ["Create Purchase Contract","Amend Contract","Renew Contract","Terminate Contract"]
+    },
+    "Procurement": {
+      "Purchase Requisition":  ["Create Requisition","Approve Requisition","Reject Requisition","Cancel Requisition","Resubmit Requisition"],
+      "Purchase Orders":       ["Create Standard PO","Create Blanket PO","Amend Purchase Order","Close Purchase Order","Cancel PO Line"],
+      "Receiving":             ["Receive Goods","Partial Receipt","Return to Supplier","Correct Receipt","Inspect on Receipt"]
+    },
+    "Accounts Payable": {
+      "Invoice Processing":    ["Create Standard Invoice","Match Invoice to PO","Approve Invoice","Reject Invoice","Cancel Invoice","Put Invoice on Hold"],
+      "Payments":              ["Create Payment","Void Payment","Prepayment Application","Bank Reconciliation","Payment Approval"],
+      "Supplier Sites":        ["Create Supplier Site","Update Supplier Bank","Merge Suppliers","Inactivate Supplier Site"]
+    },
+    "Expenses": {
+      "Expense Reports":       ["Create Expense Report","Submit for Approval","Approve Expense Report","Audit Expense Report","Reject Expense Report"],
+      "Corporate Cards":       ["Import Card Transactions","Match Card to Expense","Dispute Card Transaction"],
+      "Cash Advances":         ["Request Advance","Approve Advance","Apply Advance to Report","Return Unused Advance"]
+    }
+  },
+  "Order to Cash": {
+    "Order Management": {
+      "Sales Orders":          ["Create Sales Order","Amend Sales Order","Cancel Sales Order","Apply Order Hold","Release Order Hold"],
+      "Fulfillment":           ["Pick Release","Ship Confirm","Back Order Processing","Drop Ship","Return Material Authorisation"],
+      "Pricing":               ["Apply Price List","Apply Discount","Promotional Pricing","Price Override Approval"]
+    },
+    "Receivables": {
+      "Invoice Processing":    ["Create AR Invoice","Create Credit Memo","Create Debit Memo","Adjust Invoice","Cancel Invoice"],
+      "Cash Application":      ["Apply Receipt to Invoice","Auto-Reconcile Receipts","Unapply Receipt","On-Account Receipt"],
+      "Period Close":          ["AR Period Close","Reconcile AR to GL","Run Aging Report"]
+    },
+    "Collections": {
+      "Dunning":               ["Generate Dunning Letters","Escalate Delinquent Account","Send Payment Reminder"],
+      "Write-Off":             ["Write Off Bad Debt","Reverse Write-Off","Dispute Invoice"],
+      "Promise to Pay":        ["Log Promise to Pay","Broken Promise Follow-up","Settlement Agreement"]
+    },
+    "Revenue Management": {
+      "Revenue Recognition":   ["Create Revenue Contract","Identify Performance Obligations","Allocate Revenue","Satisfy Obligation"],
+      "Billing":               ["Milestone Billing","Usage Billing","Subscription Billing","Bill Plan Amendment"]
+    }
+  },
+  "Record to Report": {
+    "General Ledger": {
+      "Journal Entry":         ["Create Manual Journal","Import Journals from Sub-Ledger","Approve Journal","Post Journal","Reverse Journal","Recurring Journal"],
+      "Period Close":          ["Open Accounting Period","Run Period Close Checklist","Close Period","Reopen Period","Open Next Period"],
+      "Intercompany":          ["Create Intercompany Transaction","Intercompany Reconciliation","Eliminate Intercompany Balances"],
+      "Financial Reporting":   ["Run FSG Report","SmartView Analysis","OTBI Ad-Hoc Report","Publish Financial Statements"]
+    },
+    "Fixed Assets": {
+      "Asset Addition":        ["Add Asset Manually","Mass Addition from AP","CIP Addition","Asset Construction-in-Progress Capitalisation"],
+      "Depreciation":          ["Run Depreciation","Adjust Depreciation Rate","Impairment","Unplanned Depreciation"],
+      "Asset Retirement":      ["Full Retirement","Partial Retirement","Reinstate Asset","Group Asset Retirement"],
+      "Asset Transfer":        ["Transfer Asset","Reclassify Asset","Change Cost Centre","Split Asset"]
+    },
+    "Cash Management": {
+      "Bank Reconciliation":   ["Auto-Reconcile Bank Statement","Manual Reconciliation","Clear Transactions","Reverse Reconciliation"],
+      "Bank Statements":       ["Import Bank Statement","Create Manual Bank Statement","Correct Statement Line"],
+      "Cash Forecasting":      ["Run Cash Forecast","Adjust Forecast","Bank Position Report"]
+    },
+    "Tax": {
+      "Tax Configuration":     ["Define Tax Regime","Set Up Tax Rate","Configure Tax Rules","Tax Exemption Setup"],
+      "Tax Processing":        ["Calculate Tax on Transaction","Override Tax","Apply Exemption","Withholding Tax Processing"],
+      "Tax Reporting":         ["Generate Tax Report","VAT Return","Annual Tax Filing"]
+    }
+  },
+  "Hire to Retire": {
+    "Recruitment": {
+      "Job Requisition":       ["Create Job Requisition","Approve Job Requisition","Modify Requisition","Close Requisition","Reopen Requisition"],
+      "Candidate Management":  ["Source Candidates","Screen Applicants","Schedule Interview","Extend Job Offer","Reject Candidate"],
+      "Onboarding":            ["New Hire Checklist","Collect Pre-Hire Documents","Provision System Access","Complete I-9 / Right to Work"]
+    },
+    "Core HR": {
+      "Employee Lifecycle":    ["Hire Employee","Transfer Employee","Promote Employee","Change Work Schedule","Terminate Employment","Rehire Employee"],
+      "Absence Management":    ["Request Absence","Approve Absence","Reject Absence","Cancel Absence","Bulk Absence Upload"],
+      "Organisation Mgmt":     ["Create Department","Define Position","Update Reporting Line","Reorganisation"]
+    },
+    "Payroll": {
+      "Payroll Processing":    ["Run Quick Pay","Run Payroll","Pre-Payment Processing","Make Payment","Rollback Payroll"],
+      "Costing":               ["Distribute Labour Costs","Process Retro Pay","Prepayments","Costing Corrections"],
+      "Year End":              ["Year End Validation","W-2 / P60 Processing","Year End Reporting","Archive Payroll Year"]
+    },
+    "Compensation": {
+      "Salary Management":     ["Propose Salary Change","Approve Salary Change","Mass Salary Update","Grade Step Progression"],
+      "Bonus & Incentives":    ["Define Bonus Plan","Calculate Bonus","Approve Bonus Payment","Advance Bonus"],
+      "Stock Plans":           ["Grant Options","Vesting","Exercise Options","Cancel Grant"]
+    },
+    "Benefits": {
+      "Enrollment":            ["Open Enrollment","New Hire Enrollment","Life Event Enrollment","Waive Coverage","Dependent Enrollment"],
+      "Plan Administration":   ["Configure Benefit Plan","Define Rate Structure","Manage Coverage Rules","Benefit Plan Termination"]
+    }
+  },
+  "Plan to Produce": {
+    "Supply Chain Planning": {
+      "Demand Planning":       ["Create Demand Plan","Adjust Forecasts","Approve Demand Plan","Publish Demand Plan","Demand Exception Review"],
+      "Supply Planning":       ["Create Supply Plan","Review Plan Recommendations","Approve Plan","Release Planned Orders","Replanning Run"],
+      "S&OP":                  ["Create S&OP Plan","Review S&OP","Reconcile Demand and Supply","Approve and Publish S&OP"]
+    },
+    "Manufacturing": {
+      "Work Orders":           ["Create Work Order","Release Work Order","Complete Work Order","Close Work Order","Scrap Work Order"],
+      "Production Transactions":["Backflush Materials","Record Scrap","Resource Transaction","Operation Completion","Material Issue"],
+      "Quality Management":    ["Create Inspection Plan","Record Quality Results","Disposition Nonconforming Items","Quality Exception"]
+    },
+    "Inventory Management": {
+      "Inventory Transactions":["Miscellaneous Issue","Miscellaneous Receipt","Subinventory Transfer","Lot Split","Lot Merge","Serial Number Tracking"],
+      "Cycle Counting":        ["Create Cycle Count","Generate Count Schedules","Record Count","Approve Count Adjustments","Reconcile"],
+      "Item Management":       ["Create Item","Assign Item to Org","Update Item Attributes","Define UOM","Item Status Change"]
+    }
+  },
+  "Projects": {
+    "Project Costing": {
+      "Project Setup":         ["Create Project","Define Project Plan","Set Up Project Budget","Configure Project Roles","Project Template"],
+      "Cost Collection":       ["Import Labour Costs","Capture Supplier Invoice Costs","Enter Expense Costs","Correct Project Costs"],
+      "Period Close":          ["Generate Cost Distributions","Transfer to GL","Reconcile Project to GL","Close Project Period"]
+    },
+    "Project Billing": {
+      "Invoice Generation":    ["Generate Project Invoice","Review Invoice","Approve Project Invoice","Transfer Invoice to AR","Credit Invoice"],
+      "Revenue Recognition":   ["Generate Revenue","Adjust Revenue Line","Revenue Write-Off","Recognise at Milestone"]
+    },
+    "Project Management": {
+      "Planning":              ["Build Work Breakdown Structure","Assign Resources","Estimate Duration","Set Baseline Schedule","Identify Dependencies"],
+      "Execution & Control":   ["Update Task Progress","Log Project Issue","Manage Project Risks","Change Control Request","Status Report"]
+    }
+  },
+  "Asset Management": {
+    "Asset Maintenance": {
+      "Corrective Maintenance":["Create Maintenance Work Order","Assign Technician","Execute Maintenance","Complete Work Order","Failure Analysis"],
+      "Preventive Maintenance":["Define PM Strategy","Generate PM Work Orders","Execute PM Schedule","Record Maintenance History"],
+      "Asset Inspection":      ["Create Inspection","Record Findings","Generate Corrective Action","Close Inspection"]
+    },
+    "Asset Tracking": {
+      "Asset Register":        ["Add Asset to Register","Update Asset Details","Transfer Asset","Dispose Asset","Reinstate Asset"],
+      "Asset Valuation":       ["Calculate Depreciation","Asset Revaluation","Impairment Review","Fair Value Assessment"]
+    }
+  }
+};
+
+const TG_SC_MODULES = [
+  "Accounts Payable","Accounts Receivable","Asset Management","Benefits","Cash Management",
+  "Collections","Compensation","Contracts","Core HR","Cost Management","Expenses",
+  "Fixed Assets","General Ledger","Grants Management","Inventory Management","Manufacturing",
+  "Order Management","Payroll","Procurement","Projects","Receivables","Recruitment",
+  "Revenue Management","Sourcing","Supply Chain Planning","Tax"
+];
+
+const TG_SC_ROLES = [
+  "AP Specialist","AP Manager","AR Specialist","AR Manager","Accounts Payable Supervisor",
+  "Asset Accountant","Benefits Administrator","Buyer","Cash Manager","Collections Agent",
+  "Compensation Manager","Controller","Cost Accountant","Demand Planner","Financial Analyst",
+  "General Accountant","GL Accountant","HR Business Partner","HR Generalist","HR Manager",
+  "Inventory Manager","Payroll Administrator","Payroll Manager","Procurement Manager",
+  "Project Accountant","Project Manager","Recruiter","Revenue Accountant","Sourcing Manager",
+  "Supply Chain Planner","Tax Manager","Warehouse Manager"
+];
+
+function tgScInitDropdowns() {
+  // Populate L0
+  const l0 = document.getElementById('tg-sc-l0');
+  if (l0 && l0.options.length === 1) {
+    Object.keys(TG_SC_HIERARCHY).forEach(k => l0.add(new Option(k, k)));
+  }
+  // Populate Module
+  const mod = document.getElementById('tg-sc-module');
+  if (mod && mod.options.length === 1) {
+    TG_SC_MODULES.forEach(m => mod.add(new Option(m, m)));
+  }
+  // Populate User Role
+  const role = document.getElementById('tg-sc-user-role');
+  if (role && role.options.length === 1) {
+    TG_SC_ROLES.forEach(r => role.add(new Option(r, r)));
+  }
+}
+
+function _tgScReset(selectId, placeholder, enable) {
+  const el = document.getElementById(selectId);
+  if (!el) return;
+  el.innerHTML = `<option value="">${placeholder}</option>`;
+  el.disabled = !enable;
+}
+
+function tgScOnL0Change() {
+  const l0 = document.getElementById('tg-sc-l0').value;
+  _tgScReset('tg-sc-l1', l0 ? '— Select L1 —' : '— Select L0 first —', !!l0);
+  _tgScReset('tg-sc-l2', '— Select L1 first —', false);
+  _tgScReset('tg-sc-l3', '— Select L2 first —', false);
+  if (l0) {
+    const l1El = document.getElementById('tg-sc-l1');
+    Object.keys(TG_SC_HIERARCHY[l0] || {}).forEach(k => l1El.add(new Option(k, k)));
+  }
+  tgUpdateButton();
+}
+
+function tgScOnL1Change() {
+  const l0 = document.getElementById('tg-sc-l0').value;
+  const l1 = document.getElementById('tg-sc-l1').value;
+  _tgScReset('tg-sc-l2', l1 ? '— Select L2 —' : '— Select L1 first —', !!l1);
+  _tgScReset('tg-sc-l3', '— Select L2 first —', false);
+  if (l0 && l1) {
+    const l2El = document.getElementById('tg-sc-l2');
+    Object.keys((TG_SC_HIERARCHY[l0] || {})[l1] || {}).forEach(k => l2El.add(new Option(k, k)));
+  }
+  tgUpdateButton();
+}
+
+function tgScOnL2Change() {
+  const l0 = document.getElementById('tg-sc-l0').value;
+  const l1 = document.getElementById('tg-sc-l1').value;
+  const l2 = document.getElementById('tg-sc-l2').value;
+  _tgScReset('tg-sc-l3', l2 ? '— Select L3 —' : '— Select L2 first —', !!l2);
+  if (l0 && l1 && l2) {
+    const l3El = document.getElementById('tg-sc-l3');
+    (((TG_SC_HIERARCHY[l0] || {})[l1] || {})[l2] || []).forEach(k => l3El.add(new Option(k, k)));
+  }
+  tgUpdateButton();
+}
+
+function tgScenarioValidate() {
+  const objective = (document.getElementById('tg-sc-objective') || {}).value || '';
+  const expected  = (document.getElementById('tg-sc-expected')  || {}).value || '';
+  return { ok: !!(objective.trim() && expected.trim()) };
+}
+
+async function tgSubmitScenario() {
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('tg');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+
+  if (!tgScenarioValidate().ok) {
+    alert('Test Case Objective and Expected Result are required.');
+    return;
+  }
+
+  const provider = document.getElementById('tg-provider').value;
+  const formData = new FormData();
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('tg-model').value.trim());
+  }
+  formData.append('module',          document.getElementById('tg-sc-module').value.trim());
+  formData.append('oracle_release',  document.getElementById('tg-sc-release').value.trim());
+  formData.append('l0',              document.getElementById('tg-sc-l0').value.trim());
+  formData.append('l1',              document.getElementById('tg-sc-l1').value.trim());
+  formData.append('l2',              document.getElementById('tg-sc-l2').value.trim());
+  formData.append('l3',              document.getElementById('tg-sc-l3').value.trim());
+  formData.append('user_role',       document.getElementById('tg-sc-user-role').value.trim());
+  formData.append('objective',       document.getElementById('tg-sc-objective').value.trim());
+  formData.append('expected_result', document.getElementById('tg-sc-expected').value.trim());
+  formData.append('test_steps',      document.getElementById('tg-sc-steps').value.trim());
+  const webhook = (document.getElementById('tg-webhook') || {}).value || '';
+  if (webhook.trim()) formData.append('notify_webhook', webhook.trim());
+
+  const endpoint = isEnterprise ? '/enterprise/scenario/generate' : '/scenario/generate';
+
+  try {
+    const res = await _apiFetch(endpoint, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
+
+    tgJobId = data.job_id;
+    tgStartProgress(1, 1, 'Scenario');
+  } catch (err) {
+    _showCards('tg', 'error');
+    document.getElementById('tg-error-message').textContent = err.message;
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════
+// IMPACT ANALYZER
+// ═══════════════════════════════════════════════════════════════════════
+
+let iaJobId = null;
+let iaPollInterval = null;
+let iaPollCount = 0;
+let iaElapsedInterval = null;
+let iaElapsedSecs = 0;
+let iaSelectedFiles = [];
+let iaInputMode = 'paste'; // 'paste' | 'file'
+
+function iaSelectProvider(p) { _applyProviderUI('ia', p); iaUpdateButton(); }
+
+function iaToggleKey() {
+  const input = document.getElementById('ia-api-key');
+  const btn = document.getElementById('ia-toggle-key-btn');
+  if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+  else { input.type = 'password'; btn.textContent = '👁'; }
+}
+
+function iaToggleInput(mode) {
+  iaInputMode = mode;
+  document.getElementById('ia-paste-panel').classList.toggle('hidden', mode !== 'paste');
+  document.getElementById('ia-file-panel').classList.toggle('hidden', mode !== 'file');
+  document.getElementById('ia-btn-paste').classList.toggle('active', mode === 'paste');
+  document.getElementById('ia-btn-file').classList.toggle('active', mode === 'file');
+  iaUpdateButton();
+}
+
+function iaUpdateButton() {
+  const btn = document.getElementById('ia-analyze-btn');
+  if (!btn) return;
+  const hasKey = _hasSavedKey('ia');
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const hasFile = iaInputMode === 'file' && iaSelectedFiles.length > 0;
+  const hasPaste = iaInputMode === 'paste' && !!document.getElementById('ia-release-text').value.trim();
+  // In file mode a file is required; in paste mode content is optional (AI uses built-in knowledge)
+  const contentOk = iaInputMode === 'paste' || hasFile;
+  btn.disabled = (!isEnterprise && !hasKey) || !contentOk || !!iaPollInterval;
+  const note = document.getElementById('ia-generate-note');
+  if (note) {
+    if (!isEnterprise && !hasKey) note.textContent = 'Enter your API key to begin';
+    else if (!contentOk) note.textContent = 'Upload a file to begin';
+    else if (!hasPaste) note.textContent = 'No notes pasted — AI will use its built-in release knowledge';
+    else note.textContent = '';
+  }
+}
+
+function iaOnFileSelected(event) {
+  const files = Array.from(event.target.files);
+  if (files.length) iaHandleFiles(files);
+}
+
+function iaHandleFiles(files) {
+  const allowed = ['.pdf', '.docx', '.doc', '.xlsx', '.xls'];
+  const valid = []; const errors = [];
+  files.forEach(file => {
+    const ext = '.' + file.name.split('.').pop().toLowerCase();
+    const sizeMB = file.size / (1024 * 1024);
+    if (!allowed.includes(ext)) errors.push(`"${file.name}": unsupported type`);
+    else if (sizeMB > MAX_FILE_SIZE_MB) errors.push(`"${file.name}": too large (${sizeMB.toFixed(1)} MB, max ${MAX_FILE_SIZE_MB} MB)`);
+    else valid.push(file);
+  });
+  valid.forEach(f => {
+    if (!iaSelectedFiles.find(x => x.name === f.name)) iaSelectedFiles.push(f);
+  });
+  if (iaSelectedFiles.length === 0) {
+    iaSetDropZone('error', errors[0] || 'No valid files', 'Click to try again');
+    iaUpdateButton(); return;
+  }
+  iaRenderFileList();
+  if (errors.length) setTimeout(() => alert('Some files were skipped:\n' + errors.join('\n')), 100);
+  iaUpdateButton();
+}
+
+function iaRenderFileList() {
+  const count = iaSelectedFiles.length;
+  if (count === 0) { iaSetDropZone('idle', 'Drop release notes files here', ''); return; }
+  const zone = document.getElementById('ia-drop-zone');
+  zone.classList.add('has-file');
+  const icon = document.getElementById('ia-drop-icon');
+  if (icon) icon.innerHTML = count > 1 ? `<div class="file-count-badge">${count}</div>` : _ICON_OK;
+  document.getElementById('ia-drop-text').textContent = count === 1 ? iaSelectedFiles[0].name : `${count} files selected`;
+  document.getElementById('ia-drop-sub').textContent = count === 1
+    ? `${formatFileSize(iaSelectedFiles[0].size)} · Click to add more`
+    : 'Click to add more files';
+  const info = document.getElementById('ia-file-info');
+  info.classList.remove('hidden');
+  info.innerHTML = iaSelectedFiles.map((f, i) => {
+    return `<div class="file-list-row"><span class="file-list-num">${i+1}</span><span class="file-info-name">${escapeHtml(f.name)}</span><span class="file-info-size">${formatFileSize(f.size)}</span><span class="file-remove" onclick="iaRemoveFile(${i})" title="Remove">&#10005;</span></div>`;
+  }).join('');
+}
+
+function iaRemoveFile(idx) {
+  iaSelectedFiles.splice(idx, 1);
+  iaRenderFileList();
+  iaUpdateButton();
+}
+
+function iaSetDropZone(state, text, sub) {
+  const zone = document.getElementById('ia-drop-zone');
+  zone.classList.toggle('has-file', state === 'ok');
+  const icon = document.getElementById('ia-drop-icon');
+  if (icon) icon.innerHTML = state === 'ok' ? _ICON_OK : state === 'error' ? _ICON_ERR : _ICON_UPLOAD;
+  document.getElementById('ia-drop-text').textContent = text;
+  document.getElementById('ia-drop-sub').innerHTML = state === 'idle'
+    ? `PDF &middot; DOCX &middot; XLSX &mdash; up to 30 MB each &middot; or <span class="drop-link">browse files</span>`
+    : sub;
+}
+
+function iaClearFile() {
+  iaSelectedFiles = [];
+  iaSetDropZone('idle', 'Drop release notes files here', '');
+  const info = document.getElementById('ia-file-info');
+  info.classList.add('hidden');
+  info.innerHTML = '';
+  document.getElementById('ia-file-input').value = '';
+  iaUpdateButton();
+}
+
+async function iaStartAnalysis() {
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('ia');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+
+  // Clear any previous error
+  const errEl = document.getElementById('ia-error-message');
+  if (errEl) errEl.textContent = '';
+
+  const provider = document.getElementById('ia-provider').value;
+  const formData = new FormData();
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('ia-model').value.trim());
+  }
+  formData.append('oracle_release', document.getElementById('ia-oracle-release').value);
+  formData.append('module', document.getElementById('ia-module').value);
+
+  if (iaInputMode === 'paste') {
+    const text = document.getElementById('ia-release-text').value.trim();
+    if (!text) { alert('Please paste release notes text.'); return; }
+    formData.append('release_text', text);
+  } else {
+    if (!iaSelectedFiles.length) { alert('Please select a file.'); return; }
+    // For multiple files: append them all; backend will concatenate parsed text
+    iaSelectedFiles.forEach(f => formData.append('file', f));
+  }
+  const iaWebhook = (document.getElementById('ia-webhook') || {}).value || '';
+  if (iaWebhook.trim()) formData.append('notify_webhook', iaWebhook.trim());
+
+  document.getElementById('ia-analyze-btn').disabled = true;
+  document.getElementById('ia-analyze-btn-text').textContent = 'Submitting...';
+
+  const analyzeUrl = isEnterprise ? '/enterprise/impact' : '/impact/analyze';
+  try {
+    const res = await _apiFetch(analyzeUrl, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
+
+    iaJobId = data.job_id;
+    iaStartProgress();
+  } catch (err) {
+    _showCards('ia', 'error');
+    document.getElementById('ia-error-message').textContent = err.message;
+  }
+}
+
+function iaStartProgress() {
+  iaStopAll(); // Prevent orphaned intervals
+  iaElapsedSecs = 0;
+  _showCards('ia', 'progress');
+  ['ia-pstep-analyzing','ia-pstep-generating','ia-pstep-building'].forEach(id => _setStep(id, null));
+
+  iaElapsedInterval = setInterval(() => {
+    iaElapsedSecs++;
+    const el = document.getElementById('ia-elapsed');
+    if (el) el.textContent = formatElapsed(iaElapsedSecs);
+  }, 1000);
+
+  iaPollCount = 0;
+  iaPollInterval = setInterval(iaPoll, 2000);
+}
+
+async function iaPoll() {
+  if (!iaJobId) return;
+  if (++iaPollCount > MAX_POLL_CYCLES) {
+    iaStopAll(); _showCards('ia', 'error');
+    document.getElementById('ia-error-message').textContent = 'Job is taking too long and may have stalled. Please try again.';
+    return;
+  }
+  try {
+    const res = await _apiFetch(`/status/${iaJobId}`);
+    if (!res.ok) {
+      if (res.status === 404) { iaStopAll(); _showCards('ia', 'error'); document.getElementById('ia-error-message').textContent = 'Job not found.'; }
+      return;
+    }
+    const data = await res.json();
+    iaUpdateProgress(data);
+    if (data.status === JOB_STATUS.COMPLETE) { iaStopAll(); iaShowResults(data); }
+    else if (data.status === JOB_STATUS.FAILED) { iaStopAll(); _showCards('ia', 'error'); document.getElementById('ia-error-message').textContent = data.error || 'Analysis failed.'; }
+  } catch (err) {
+    iaStopAll();
+    _showCards('ia', 'error');
+    document.getElementById('ia-error-message').textContent = 'Lost connection to server.';
+  }
+}
+
+function iaUpdateProgress(data) {
+  const pct = data.progress || 0;
+  const bar = document.getElementById('ia-progress-bar');
+  if (bar) bar.style.width = pct + '%';
+  const pctEl = document.getElementById('ia-progress-pct');
+  if (pctEl) pctEl.textContent = pct + '%';
+  const msgEl = document.getElementById('ia-progress-msg');
+  if (msgEl) msgEl.textContent = data.message || '';
+
+  const s = data.status;
+  if (s === 'analyzing' || s === 'queued') { _setStep('ia-pstep-analyzing', 'active'); }
+  else if (s === 'generating') { _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'active'); }
+  else if (s === 'building') { _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'done'); _setStep('ia-pstep-building', 'active'); }
+  else if (s === 'complete') { ['ia-pstep-analyzing','ia-pstep-generating','ia-pstep-building'].forEach(id => _setStep(id, 'done')); }
+}
+
+async function iaShowResults(data) {
+  const stats = data.stats || {};
+  const elapsed = stats.elapsed_seconds || iaElapsedSecs;
+  const risk = stats.overall_risk || 'Unknown';
+  const release = stats.release_version || document.getElementById('ia-oracle-release').value;
+
+  document.getElementById('ia-results-time').textContent = formatElapsed(elapsed);
+  document.getElementById('ia-results-subtitle').textContent = `Oracle ${release} · Overall Risk: ${risk}`;
+
+  const riskBadge = document.getElementById('ia-risk-badge');
+  if (riskBadge) {
+    riskBadge.textContent = `Risk: ${risk}`;
+    riskBadge.className = 'header-badge impact-badge risk-' + risk.toLowerCase();
+    riskBadge.style.display = '';
+  }
+
+  const statCards = [
+    { value: stats.total_impacted_modules || 0, label: 'Modules Impacted', color: '#ea1b3d' },
+    { value: stats.high_severity_count || 0,    label: 'High Severity',    color: '#b91c1c' },
+    { value: stats.breaking_changes || 0,        label: 'Breaking Changes', color: '#92400e' },
+    { value: stats.total_regression_areas || 0,  label: 'Regression Areas', color: '#15803d' },
+    { value: stats.total_actions || 0,            label: 'Actions Required', color: '#7c1fa8' },
+    { value: stats.deprecated_items || 0,         label: 'Deprecated',      color: '#b45309' },
+  ];
+  document.getElementById('ia-stats-grid').innerHTML = statCards.map(s =>
+    `<div class="stat-card" style="--color:${s.color}"><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>`
+  ).join('');
+
+  const summary = stats.executive_summary;
+  if (summary) {
+    document.getElementById('ia-summary-text').textContent = summary;
+    document.getElementById('ia-summary-box').style.display = 'block';
+  }
+
+  // Fetch JSON and render in-page detailed view
+  try {
+    const res = await _apiFetch(`/download/${iaJobId}?format=json`);
+    if (res.ok) {
+      const blob = await res.blob();
+      const text = await blob.text();
+      const full = JSON.parse(text);
+      const analysis = full.analysis || full;
+      iaRenderDetailedView(analysis);
+    }
+  } catch (e) { /* detail view optional */ }
+
+  _showCards('ia', 'results');
+  _showTrainingToast('impact_analysis', stats);
+}
+
+function iaRenderDetailedView(analysis) {
+  const container = document.getElementById('ia-detail-view');
+  if (!container) return;
+
+  const SCOLOR = { High: '#b91c1c', Medium: '#b45309', Low: '#15803d' };
+  const PCOLOR = { P1: '#b91c1c', P2: '#b45309', P3: '#15803d' };
+  const CTAG   = { Breaking: '#b91c1c', Removed: '#7f1d1d', Deprecated: '#b45309', Enhanced: '#1d4ed8', New: '#15803d' };
+
+  const badge = (text, color) =>
+    `<span style="display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${color}20;color:${color};border:1px solid ${color}40;letter-spacing:0.04em;">${escapeHtml(text)}</span>`;
+
+  const section = (title, html) =>
+    `<div class="ia-detail-section"><div class="ia-detail-section-title">${escapeHtml(title)}</div>${html}</div>`;
+
+  let html = '';
+
+  // Impacted Modules
+  const modules = analysis.impacted_modules || [];
+  if (modules.length) {
+    const rows = modules.map(m => `
+      <div class="ia-detail-row">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">${escapeHtml(m.module_name)}</span>
+          ${badge(m.severity, SCOLOR[m.severity] || '#374151')}
+          ${badge('Effort: ' + m.effort_estimate, '#374151')}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(m.impact_description || '')}</p>
+        ${m.navigation_path ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(m.navigation_path)}</div>` : ''}
+        ${m.affected_features?.length ? `<div class="ia-detail-tags">${m.affected_features.map(f => `<span class="ia-tag">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
+      </div>`).join('');
+    html += section(`Impacted Modules (${modules.length})`, rows);
+  }
+
+  // Impacted Configurations
+  const configs = analysis.impacted_configurations || [];
+  if (configs.length) {
+    const rows = configs.map(c => `
+      <div class="ia-detail-row">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">${escapeHtml(c.config_area)}</span>
+          ${badge(c.severity, SCOLOR[c.severity] || '#374151')}
+          ${c.module ? badge(c.module, '#374151') : ''}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(c.description || '')}</p>
+        ${c.action_required ? `<div class="ia-detail-action">&#10003; ${escapeHtml(c.action_required)}</div>` : ''}
+        ${c.navigation_path ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(c.navigation_path)}</div>` : ''}
+      </div>`).join('');
+    html += section(`Configuration Changes (${configs.length})`, rows);
+  }
+
+  // Integrations
+  const ints = analysis.impacted_integrations || [];
+  if (ints.length) {
+    const rows = ints.map(i => `
+      <div class="ia-detail-row">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name mono">${escapeHtml(i.integration_name)}</span>
+          ${badge(i.change_type, CTAG[i.change_type] || '#374151')}
+          ${badge(i.severity, SCOLOR[i.severity] || '#374151')}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(i.description || '')}</p>
+        ${i.recommended_action ? `<div class="ia-detail-action">&#10003; ${escapeHtml(i.recommended_action)}</div>` : ''}
+      </div>`).join('');
+    html += section(`Integration Changes (${ints.length})`, rows);
+  }
+
+  // Recommended Actions
+  const actions = analysis.recommended_actions || [];
+  if (actions.length) {
+    const rows = actions.map(a => `
+      <div class="ia-detail-row">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-tag-id">${escapeHtml(a.action_id)}</span>
+          <span class="ia-detail-name">${escapeHtml(a.title)}</span>
+          ${badge(a.priority, a.priority === 'Immediate' ? '#b91c1c' : a.priority === 'Short-Term' ? '#b45309' : '#15803d')}
+          ${badge(a.category, '#374151')}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
+        <div class="ia-detail-meta">Owner: ${escapeHtml(a.owner_role || '')} &middot; Effort: ${escapeHtml(a.effort || '')} &middot; ${a.due_before_go_live ? '&#9888; Due before go-live' : 'Can defer'}</div>
+      </div>`).join('');
+    html += section(`Recommended Actions (${actions.length})`, rows);
+  }
+
+  // Regression Areas
+  const regs = analysis.regression_test_areas || [];
+  if (regs.length) {
+    const rows = regs.map(r => `
+      <div class="ia-detail-row">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">${escapeHtml(r.area)}</span>
+          ${badge(r.priority, PCOLOR[r.priority] || '#374151')}
+          ${badge(r.module, '#374151')}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(r.rationale || '')}</p>
+        ${r.test_scope ? `<div class="ia-detail-action">Scope: ${escapeHtml(r.test_scope)}</div>` : ''}
+      </div>`).join('');
+    html += section(`Regression Test Areas (${regs.length})`, rows);
+  }
+
+  container.innerHTML = html;
+  container.style.display = 'block';
+}
+
+function iaStopAll() {
+  if (iaPollInterval) { clearInterval(iaPollInterval); iaPollInterval = null; }
+  if (iaElapsedInterval) { clearInterval(iaElapsedInterval); iaElapsedInterval = null; }
+}
+
+async function iaAbort() {
+  if (!iaJobId) return;
+  if (!confirm('Cancel this impact analysis? The AI process will be stopped.')) return;
+  try {
+    await _apiFetch(`/jobs/${iaJobId}`, { method: 'DELETE' });
+  } catch (e) { /* ignore */ }
+  iaStopAll();
+  _showCards('ia', 'error');
+  document.getElementById('ia-error-message').textContent = 'Analysis cancelled by user.';
+}
+
+function iaResetToIdle() {
+  iaStopAll();
+  iaJobId = null;
+  _showCards('ia', 'idle');
+  const bar = document.getElementById('ia-progress-bar');
+  if (bar) bar.style.width = '0%';
+  document.getElementById('ia-analyze-btn-text').textContent = 'Analyze Impact';
+  document.getElementById('ia-analyze-btn').disabled = true;
+  document.getElementById('ia-summary-box').style.display = 'none';
+  const detail = document.getElementById('ia-detail-view');
+  if (detail) { detail.style.display = 'none'; detail.innerHTML = ''; }
+  const riskBadge = document.getElementById('ia-risk-badge');
+  if (riskBadge) { riskBadge.textContent = ''; riskBadge.style.display = 'none'; riskBadge.className = 'header-badge impact-badge'; }
+  iaClearFile();
+  iaUpdateButton();
+}
+
+
+function iaPrintPDF() {
+  // Show the detail view if hidden, then trigger browser print
+  const detail = document.getElementById('ia-detail-view');
+  if (detail) detail.style.display = 'block';
+  window.print();
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// DOWNLOADS (shared)
+// ═══════════════════════════════════════════════════════════════════════
+
+function downloadFile(prefix, format) {
+  const jobId = prefix === 'tg' ? tgJobId : prefix === 'ia' ? iaJobId : vcJobId;
+  if (!jobId) return;
+  window.location.href = `/download/${jobId}?format=${format}&token=${_authToken || ''}`;
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════
+// JOB HISTORY
+// ═══════════════════════════════════════════════════════════════════════
+
+async function loadHistory() {
+  const listEl = document.getElementById('history-list');
+  const emptyEl = document.getElementById('history-empty');
+  if (!listEl) return;
+
+  listEl.innerHTML = '<div class="history-loading">Loading...</div>';
+
+  try {
+    const res = await _apiFetch('/history');
+    const data = await res.json();
+    const jobs = data.jobs || [];
+
+    if (jobs.length === 0) {
+      listEl.innerHTML = '';
+      if (emptyEl) emptyEl.classList.remove('hidden');
+      return;
+    }
+
+    if (emptyEl) emptyEl.classList.add('hidden');
+
+    listEl.innerHTML = jobs.map(job => {
+      const isComplete  = job.status === JOB_STATUS.COMPLETE;
+      const isFailed    = job.status === JOB_STATUS.FAILED;
+      const isNoCases   = isFailed && job.error === 'no_cases';
+      const isRealFail  = isFailed && !isNoCases;
+      const isRunning   = !isComplete && !isFailed;
+      const typeLabel   = JOB_TYPE_LABELS[job.job_type] || job.job_type;
+      const typeBadge   = job.job_type === 'impact_analysis' ? 'badge-impact' : job.job_type === 'video_analysis' ? 'badge-video' : 'badge-testgen';
+      const statusClass = isComplete ? 'status-complete' : isNoCases ? 'status-nocases' : isFailed ? 'status-failed' : 'status-running';
+      const statusText  = isComplete ? 'Complete' : isNoCases ? '0 Cases' : isFailed ? 'Failed' : job.status;
+
+      const created = new Date(job.created_at * 1000).toLocaleString();
+      const elapsed = formatElapsed(job.elapsed_seconds || 0);
+
+      let statsHtml = '';
+      if (isComplete && job.stats) {
+        const s = job.stats;
+        if (job.job_type === 'test_generation') {
+          statsHtml = `<div class="history-stats"><span>${s.test_cases_count || 0} test cases</span><span>${s.scenarios_count || 0} scenarios</span><span>${s.requirements_covered || 0} req. covered</span></div>`;
+        } else if (job.job_type === 'video_analysis') {
+          statsHtml = `<div class="history-stats"><span>${s.steps_count || 0} steps</span><span>${s.frames_analyzed || 0} frames</span><span>${s.oracle_module || ''}</span></div>`;
+        } else {
+          statsHtml = `<div class="history-stats"><span>${s.total_impacted_modules || 0} modules</span><span>${s.high_severity_count || 0} high severity</span><span>Risk: ${s.overall_risk || '?'}</span></div>`;
+        }
+      }
+
+      const params = job.params || {};
+      const dlHtml = isComplete ? `
+        <div class="history-downloads">
+          ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link">&#128229; Excel</a>` : ''}
+          ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link">{ } JSON</a>` : ''}
+        </div>` : '';
+
+      const cardClass   = isNoCases ? 'history-card-nocases' : isRealFail ? 'history-card-failed' : '';
+      const messageHtml = isNoCases
+        ? `<div class="history-warn">&#9888; ${escapeHtml(job.message || '0 test cases generated.')}</div>`
+        : isRealFail
+        ? `<div class="history-error">&#10060; ${escapeHtml(job.message || 'Job failed.')}</div>`
+        : '';
+
+      return `
+        <div class="history-card ${cardClass}">
+          <div class="history-card-header">
+            <div class="history-card-left">
+              <span class="history-badge ${typeBadge}">${typeLabel}</span>
+              <span class="history-module">${escapeHtml(params.module || params.oracle_release || '')}</span>
+              <span class="history-release">${escapeHtml(params.oracle_release || '')}</span>
+            </div>
+            <span class="history-status ${statusClass}">${statusText}</span>
+          </div>
+          <div class="history-card-body">
+            <div class="history-meta">
+              <span>&#128336; ${created}</span>
+              <span>&#9201; ${elapsed}</span>
+              <span>Provider: ${escapeHtml(params.provider || '')}</span>
+            </div>
+            ${statsHtml}
+            ${messageHtml}
+            ${dlHtml}
+          </div>
+        </div>`;
+    }).join('');
+
+  } catch (err) {
+    listEl.innerHTML = `<div class="history-error-msg">Failed to load history: ${escapeHtml(err.message)}</div>`;
+  }
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════
+// VIDEO TEST CAPTURE
+// ═══════════════════════════════════════════════════════════════════════
+
+let vcJobId = null;
+let vcPollInterval = null;
+let vcPollCount = 0;
+let vcElapsedInterval = null;
+let vcElapsedSecs = 0;
+let vcSelectedFile = null;
+
+const ICON_VIDEO = `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>`;
+
+function vcSelectProvider(p) {
+  document.getElementById('vc-provider').value = p;
+  document.querySelectorAll('#page-video .provider-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.provider === p);
+  });
+  const info = PROVIDER_HINTS[p] || PROVIDER_HINTS.anthropic;
+  document.getElementById('vc-api-key').placeholder = info.placeholder;
+  const hint = document.getElementById('vc-provider-hint');
+  if (hint) hint.textContent = info.hint;
+  const modelInput = document.getElementById('vc-model');
+  const visionDefault = PROVIDER_VISION_MODELS[p] || PROVIDER_MODELS[p] || 'gpt-4o';
+  if (modelInput) modelInput.placeholder = `e.g. ${visionDefault} (leave blank for default)`;
+  vcUpdateButton();
+}
+
+function vcToggleKey() {
+  const input = document.getElementById('vc-api-key');
+  const btn = document.getElementById('vc-toggle-key-btn');
+  if (input.type === 'password') { input.type = 'text'; btn.textContent = '\uD83D\uDE48'; }
+  else { input.type = 'password'; btn.textContent = '\uD83D\uDC41'; }
+}
+
+function vcUpdateButton() {
+  const btn = document.getElementById('vc-analyze-btn');
+  if (!btn) return;
+  const hasKey = _hasSavedKey('vc');
+  const isEnterprise = getPortalMode() === 'enterprise';
+  btn.disabled = !vcSelectedFile || (!isEnterprise && !hasKey) || !!vcPollInterval;
+  const note = document.getElementById('vc-generate-note');
+  if (note) {
+    if (!vcSelectedFile) note.textContent = isEnterprise ? 'Upload a video to begin' : 'Upload a video and enter your API key to begin';
+    else if (!isEnterprise && !hasKey) note.textContent = 'Enter your API key to begin';
+    else note.textContent = '';
+  }
+}
+
+// Setup drag-and-drop for video drop zone (appended to existing DOMContentLoaded flow)
+document.addEventListener('DOMContentLoaded', () => {
+  const vcZone = document.getElementById('vc-drop-zone');
+  if (vcZone) {
+    vcZone.addEventListener('dragover', e => { e.preventDefault(); vcZone.classList.add('drag-over'); });
+    vcZone.addEventListener('dragleave', () => vcZone.classList.remove('drag-over'));
+    vcZone.addEventListener('drop', e => {
+      e.preventDefault();
+      vcZone.classList.remove('drag-over');
+      const f = e.dataTransfer.files[0];
+      if (f) vcHandleFile(f);
+    });
+  }
+});
+
+function vcOnFileSelected(event) {
+  const f = event.target.files[0];
+  if (f) vcHandleFile(f);
+}
+
+function vcHandleFile(file) {
+  const allowed = ['.mp4', '.mov', '.avi', '.mkv', '.webm'];
+  const ext = '.' + file.name.split('.').pop().toLowerCase();
+  if (!allowed.includes(ext)) {
+    vcSetDropZone('error', `Unsupported format: "${ext}"`, 'Click to try again');
+    vcSelectedFile = null; vcUpdateButton(); return;
+  }
+  const sizeMB = file.size / (1024 * 1024);
+  if (sizeMB > 500) {
+    vcSetDropZone('error', `Too large (${sizeMB.toFixed(0)}MB). Max 500MB.`, 'Click to try again');
+    vcSelectedFile = null; vcUpdateButton(); return;
+  }
+  vcSelectedFile = file;
+  vcSetDropZone('ok', file.name, `${sizeMB.toFixed(1)} MB · Click to change`);
+  const info = document.getElementById('vc-file-info');
+  info.classList.remove('hidden');
+  info.innerHTML = `<span>&#127909;</span><span class="file-info-name">${escapeHtml(file.name)}</span><span class="file-info-size">${sizeMB.toFixed(1)} MB</span><span class="file-remove" onclick="vcClearFile()">&#10005;</span>`;
+  vcUpdateButton();
+}
+
+function vcSetDropZone(state, text, sub) {
+  const zone = document.getElementById('vc-drop-zone');
+  zone.classList.toggle('has-file', state === 'ok');
+  const icon = document.getElementById('vc-drop-icon');
+  if (icon) icon.innerHTML = state === 'ok' ? _ICON_OK : state === 'error' ? _ICON_ERR : ICON_VIDEO;
+  document.getElementById('vc-drop-text').textContent = text;
+  document.getElementById('vc-drop-sub').innerHTML = state === 'idle'
+    ? `MP4 &middot; MOV &middot; AVI &middot; MKV &middot; WEBM &mdash; up to 500 MB &middot; or <span class="drop-link">browse files</span>`
+    : sub;
+}
+
+function vcClearFile() {
+  vcSelectedFile = null;
+  vcSetDropZone('idle', 'Drop your screen recording here', '');
+  document.getElementById('vc-file-info').classList.add('hidden');
+  document.getElementById('vc-file-input').value = '';
+  vcUpdateButton();
+}
+
+async function vcStartAnalysis() {
+  if (!vcSelectedFile) return;
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : document.getElementById('vc-api-key').value.trim();
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+
+  // Clear any previous error
+  const errEl = document.getElementById('vc-error-message');
+  if (errEl) errEl.textContent = '';
+
+  const provider = document.getElementById('vc-provider').value;
+  const formData = new FormData();
+  formData.append('file', vcSelectedFile);
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('vc-model').value.trim());
+  }
+  formData.append('frame_interval', document.getElementById('vc-interval').value);
+  formData.append('max_frames', document.getElementById('vc-maxframes').value);
+
+  document.getElementById('vc-analyze-btn').disabled = true;
+  document.getElementById('vc-analyze-btn-text').textContent = 'Uploading...';
+
+  const uploadUrl = isEnterprise ? '/enterprise/video' : '/video/upload';
+  try {
+    const res = await _apiFetch(uploadUrl, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Upload failed (${res.status})`);
+    vcJobId = data.job_id;
+    vcStartProgress();
+  } catch (err) {
+    _showCards('vc', 'error');
+    document.getElementById('vc-error-message').textContent = err.message;
+  }
+}
+
+function vcStartProgress() {
+  vcStopAll(); // Prevent orphaned intervals
+  vcElapsedSecs = 0;
+  _showCards('vc', 'progress');
+  ['vc-pstep-extracting','vc-pstep-analyzing','vc-pstep-consolidating','vc-pstep-building'].forEach(id => _setStep(id, null));
+  vcElapsedInterval = setInterval(() => {
+    vcElapsedSecs++;
+    const el = document.getElementById('vc-elapsed');
+    if (el) el.textContent = formatElapsed(vcElapsedSecs);
+  }, 1000);
+  vcPollCount = 0;
+  vcPollInterval = setInterval(vcPoll, 2000);
+}
+
+async function vcPoll() {
+  if (!vcJobId) return;
+  if (++vcPollCount > MAX_POLL_CYCLES) {
+    vcStopAll(); _showCards('vc', 'error');
+    document.getElementById('vc-error-message').textContent = 'Job is taking too long and may have stalled. Please try again.';
+    return;
+  }
+  try {
+    const res = await _apiFetch(`/status/${vcJobId}`);
+    if (!res.ok) {
+      if (res.status === 404) { vcStopAll(); _showCards('vc', 'error'); document.getElementById('vc-error-message').textContent = 'Job not found.'; }
+      return;
+    }
+    const data = await res.json();
+    vcUpdateProgress(data);
+    if (data.status === 'complete') { vcStopAll(); vcShowResults(data); _showTrainingToast('video_analysis', data.stats); }
+    else if (data.status === 'failed') { vcStopAll(); _showCards('vc', 'error'); document.getElementById('vc-error-message').textContent = data.error || 'Analysis failed.'; }
+  } catch (err) {
+    vcStopAll(); _showCards('vc', 'error');
+    document.getElementById('vc-error-message').textContent = 'Lost connection to server.';
+  }
+}
+
+function vcUpdateProgress(data) {
+  const pct = data.progress || 0;
+  const bar = document.getElementById('vc-progress-bar');
+  if (bar) bar.style.width = pct + '%';
+  const pctEl = document.getElementById('vc-progress-pct');
+  if (pctEl) pctEl.textContent = pct + '%';
+  const msgEl = document.getElementById('vc-progress-msg');
+  if (msgEl) msgEl.textContent = data.message || '';
+
+  const s = data.status;
+  if (s === 'parsing') { _setStep('vc-pstep-extracting', 'active'); }
+  else if (s === 'analyzing') { _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'active'); }
+  else if (s === 'generating') { _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'active'); }
+  else if (s === 'building') { _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'done'); _setStep('vc-pstep-building', 'active'); }
+  else if (s === 'complete') { ['vc-pstep-extracting','vc-pstep-analyzing','vc-pstep-consolidating','vc-pstep-building'].forEach(id => _setStep(id, 'done')); }
+}
+
+async function vcShowResults(data) {
+  const stats = data.stats || {};
+  const elapsed = stats.elapsed_seconds || vcElapsedSecs;
+
+  document.getElementById('vc-results-time').textContent = formatElapsed(elapsed);
+  const tcName = stats.test_case_name || stats.oracle_module || 'Video Test Case';
+  document.getElementById('vc-results-subtitle').textContent = `${tcName} · Ready for download`;
+
+  const statCards = [
+    { value: stats.steps_count || 0,       label: 'Test Steps',      color: '#ea1b3d' },
+    { value: stats.frames_analyzed || 0,   label: 'Frames Analyzed', color: '#1E3C78' },
+    { value: stats.oracle_module || '—',   label: 'Module',          color: '#15803d' },
+    { value: stats.actual_result || '—',   label: 'Result',          color: '#7c1fa8' },
+  ];
+  document.getElementById('vc-stats-grid').innerHTML = statCards.map(s =>
+    `<div class="stat-card" style="--color:${s.color}"><div class="stat-value" style="font-size:${typeof s.value === 'string' && s.value.length > 4 ? '14px' : '28px'}">${escapeHtml(String(s.value))}</div><div class="stat-label">${s.label}</div></div>`
+  ).join('');
+
+  // Fetch JSON and render in-page step preview
+  try {
+    const res = await _apiFetch(`/download/${vcJobId}?format=json`);
+    if (res.ok) {
+      const blob = await res.blob();
+      const full = JSON.parse(await blob.text());
+      const tc = full.test_case || full;
+      vcRenderStepPreview(tc);
+    }
+  } catch (e) { /* preview optional */ }
+
+  _showCards('vc', 'results');
+}
+
+function vcRenderStepPreview(tc) {
+  const container = document.getElementById('vc-step-preview');
+  if (!container) return;
+
+  const steps = tc.steps || [];
+  if (!steps.length) return;
+
+  let html = `<div class="ia-detail-section">
+    <div class="ia-detail-section-title">Extracted Test Steps (${steps.length})</div>
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead>
+        <tr style="background:#f8f8fc;">
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;width:40px;color:#676775;font-weight:600;">#</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;width:55px;color:#676775;font-weight:600;">Time</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;color:#676775;font-weight:600;">Action</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;color:#676775;font-weight:600;">UI Element</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;color:#676775;font-weight:600;">Test Data</th>
+          <th style="padding:8px 10px;text-align:left;border-bottom:2px solid #e5e7eb;color:#676775;font-weight:600;">Expected Result</th>
+        </tr>
+      </thead>
+      <tbody>`;
+
+  steps.forEach((step, i) => {
+    const bg = i % 2 === 0 ? '#fff' : '#f8f8fc';
+    html += `<tr style="background:${bg};">
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#ea1b3d;font-weight:700;">${step.step_no || i+1}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#9ca3af;font-size:11px;">${escapeHtml(step.timestamp || '')}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;">${escapeHtml(step.action || '')}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#1E3C78;font-size:11px;">${escapeHtml(step.ui_element || '')}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;font-family:monospace;font-size:11px;color:#15803d;">${escapeHtml(String(step.test_data || ''))}</td>
+      <td style="padding:8px 10px;border-bottom:1px solid #f0f0f5;color:#676775;font-size:11px;">${escapeHtml(step.expected_result || '')}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div>`;
+
+  // Preconditions
+  const preconds = tc.preconditions || [];
+  if (preconds.length) {
+    html += `<div class="ia-detail-section" style="margin-top:16px;">
+      <div class="ia-detail-section-title">Preconditions</div>
+      ${preconds.map(p => `<div class="ia-detail-row"><p class="ia-detail-desc">&#9656; ${escapeHtml(p)}</p></div>`).join('')}
+    </div>`;
+  }
+
+  // Expected outcome
+  if (tc.expected_final_outcome) {
+    html += `<div class="ia-detail-section" style="margin-top:16px;">
+      <div class="ia-detail-section-title">Expected Final Outcome</div>
+      <div class="ia-detail-row"><p class="ia-detail-desc">${escapeHtml(tc.expected_final_outcome)}</p></div>
+    </div>`;
+  }
+
+  container.innerHTML = html;
+  container.style.display = 'block';
+}
+
+function vcStopAll() {
+  if (vcPollInterval) { clearInterval(vcPollInterval); vcPollInterval = null; }
+  if (vcElapsedInterval) { clearInterval(vcElapsedInterval); vcElapsedInterval = null; }
+}
+
+function vcResetToIdle() {
+  vcStopAll();
+  vcJobId = null;
+  _showCards('vc', 'idle');
+  const bar = document.getElementById('vc-progress-bar');
+  if (bar) bar.style.width = '0%';
+  document.getElementById('vc-analyze-btn-text').textContent = 'Analyze Video';
+  const preview = document.getElementById('vc-step-preview');
+  if (preview) { preview.style.display = 'none'; preview.innerHTML = ''; }
+  vcClearFile();
+}
+
+// ── Training Toast ──────────────────────────────────────────────────────────
+
+function _showTrainingToast(jobType, stats) {
+  const toast = document.getElementById('training-toast');
+  const sub = document.getElementById('training-toast-sub');
+  if (!toast || !sub) return;
+
+  let detail = '';
+  if (jobType === 'impact_analysis') {
+    const release = (stats && stats.release_version) ? ` · ${stats.release_version}` : '';
+    const modules = (stats && stats.total_impacted_modules) ? ` · ${stats.total_impacted_modules} modules` : '';
+    detail = `Impact Analysis${release}${modules}`;
+  } else if (jobType === 'test_generation') {
+    const tc = (stats && stats.test_cases_count) ? ` · ${stats.test_cases_count} test cases` : '';
+    const mod = (stats && stats.detected_module && stats.detected_module !== 'Oracle Fusion') ? ` · ${stats.detected_module}` : '';
+    detail = `Test Generation${mod}${tc}`;
+  } else {
+    detail = 'Result auto-saved';
+  }
+
+  sub.innerHTML = `${escapeHtml(detail)} &mdash; agent auto-trained &amp; available across all providers`;
+  toast.classList.remove('hidden');
+  // Auto-dismiss after 7s
+  clearTimeout(toast._dismissTimer);
+  toast._dismissTimer = setTimeout(() => toast.classList.add('hidden'), 7000);
+}
+
+// ── Knowledge Base ──────────────────────────────────────────────────────────
+
+let kbAllEntries = [];
+let kbUploadFile = null;
+
+function kbToggleImport() {
+  const panel = document.getElementById('kb-import-panel');
+  const btn = document.getElementById('kb-import-toggle-btn');
+  if (!panel) return;
+  const isHidden = panel.classList.toggle('hidden');
+  if (btn) btn.textContent = isHidden ? '↑ Import JSON' : '✕ Close Import';
+}
+
+async function kbLoad() {
+  try {
+    const [entriesRes, statsRes] = await Promise.all([
+      _apiFetch('/kb/entries'),
+      _apiFetch('/kb/stats'),
+    ]);
+    const entriesData = await entriesRes.json();
+    const statsData = await statsRes.json();
+    kbAllEntries = entriesData.entries || [];
+    kbRenderStats(statsData, kbAllEntries);
+    kbApplyFilters();
+  } catch (e) {
+    // KB load failure is non-fatal — silently ignore to avoid leaking error details
+  }
+}
+
+function kbRenderStats(stats, entries = []) {
+  const row = document.getElementById('kb-stats-row');
+  if (!row) return;
+
+  const iaEntries = entries.filter(e => e.entry_type === 'impact_analysis');
+  const tgEntries = entries.filter(e => e.entry_type === 'test_generation');
+  const vaEntries = entries.filter(e => e.entry_type === 'video_analysis');
+
+  const totalSessions      = entries.length;
+  const breakingChanges    = iaEntries.reduce((s, e) => s + ((e.summary || {}).breaking_changes || 0), 0);
+  const highRiskCount      = iaEntries.filter(e => ['High', 'Critical'].includes((e.meta || {}).overall_risk)).length;
+  const actionsCount       = iaEntries.reduce((s, e) => s + ((e.recommended_actions || []).length) + ((e.regression_test_areas || []).length), 0);
+  const testCasesTotal     = tgEntries.reduce((s, e) => s + ((e.summary || {}).test_cases_count || 0), 0);
+  const videoStepsTotal    = vaEntries.reduce((s, e) => s + ((e.summary || {}).steps_count || 0), 0);
+
+  const cards = [
+    { label: 'Sessions Analysed',   value: totalSessions,   color: '#1E3C78', sub: `${tgEntries.length} doc · ${iaEntries.length} impact · ${vaEntries.length} video` },
+    { label: 'Breaking Changes',    value: breakingChanges, color: '#dc2626', sub: `across ${iaEntries.length} impact analyses` },
+    { label: 'High Risks Identified', value: highRiskCount, color: '#ea1b3d', sub: 'High or Critical severity' },
+    { label: 'Actions Suggested',   value: actionsCount,    color: '#7c1fa8', sub: 'Remediations + regression areas' },
+  ];
+
+  row.innerHTML = cards.map(c => `
+    <div class="stat-card" style="--color:${c.color}">
+      <div class="stat-value">${c.value}</div>
+      <div class="stat-label">${c.label}</div>
+      <div class="stat-sub">${c.sub}</div>
+    </div>
+  `).join('');
+
+  const badge = document.getElementById('kb-storage-badge');
+  if (badge) badge.textContent = `💾 ${stats.storage_kb || 0} KB`;
+}
+
+function kbApplyFilters() {
+  const type = document.getElementById('kb-filter-type') ? document.getElementById('kb-filter-type').value : '';
+  const module = document.getElementById('kb-filter-module') ? document.getElementById('kb-filter-module').value : '';
+  let filtered = kbAllEntries;
+  if (type) filtered = filtered.filter(e => e.entry_type === type);
+  if (module) filtered = filtered.filter(e => (e.meta || {}).module === module);
+  const countEl = document.getElementById('kb-filter-count');
+  if (countEl) countEl.textContent = filtered.length + ' entries';
+  kbRenderList(filtered);
+}
+
+function kbRenderList(entries) {
+  const list = document.getElementById('kb-entries-grid');
+  const empty = document.getElementById('kb-empty');
+  if (!list) return;
+  if (!entries.length) {
+    list.innerHTML = '';
+    if (empty) empty.classList.remove('hidden');
+    return;
+  }
+  if (empty) empty.classList.add('hidden');
+  list.innerHTML = entries.map(e => {
+    const meta = e.meta || {};
+    const summary = e.summary || {};
+    const isVA = e.entry_type === 'video_analysis';
+    const isTG = e.entry_type === 'test_generation';
+    const isTR = e.entry_type === 'training';
+    const trainingType = (e.training_type || meta.training_type || '');
+    const typeLabel = isTG ? 'Test Generation' : isVA ? 'Video Analysis' : isTR ? (trainingType === 'business_process' ? 'Business Process' : 'Training: Test Cases') : 'Impact Analysis';
+    const typeCls = isTG ? 'badge-testgen' : isVA ? 'badge-video' : isTR ? 'badge-training' : 'badge-impact';
+    const sourceBadge = e.source === 'auto_save'
+      ? '<span class="kb-source-badge kb-source-auto">AUTO-TRAINED</span>'
+      : '<span class="kb-source-badge kb-source-upload">UPLOADED</span>';
+
+    const riskLevel = (meta.overall_risk || '').replace(/\s/g, '_');
+    const modelShort = meta.model ? meta.model.replace('claude-','').replace('gpt-','').replace('gemini-','') : '';
+
+    let statsHtml = '';
+    if (isTG) {
+      statsHtml = `<div class="history-stats">
+        <span><strong>${summary.test_cases_count || 0}</strong> test cases</span>
+        <span>${summary.requirements_count || 0} requirements</span>
+        <span>${summary.positive_count || 0} pos / ${summary.negative_count || 0} neg / ${summary.boundary_count || 0} boundary</span>
+        <span>${summary.elapsed_seconds ? summary.elapsed_seconds + 's' : ''}</span>
+      </div>`;
+    } else if (isVA) {
+      statsHtml = `<div class="history-stats">
+        <span><strong>${summary.steps_count || 0}</strong> test steps</span>
+        <span>${summary.frames_analyzed || 0} frames analyzed</span>
+        <span>Result: ${escapeHtml(meta.actual_result || '—')}</span>
+        ${meta.process_name ? `<span>${escapeHtml(meta.process_name)}</span>` : ''}
+      </div>`;
+    } else if (isTR) {
+      const tcCount = summary.test_case_count || (e.test_cases || []).length || 0;
+      statsHtml = `<div class="history-stats">
+        <span><strong>${tcCount}</strong> ${trainingType === 'business_process' ? 'pages/sections extracted' : 'test cases imported'}</span>
+        <span>${escapeHtml(trainingType === 'business_process' ? 'Business Process Context' : 'Test Case Training Data')}</span>
+        ${meta.source_filename ? `<span>&#128196; ${escapeHtml(meta.source_filename)}</span>` : ''}
+      </div>`;
+    } else {
+      const actions = (e.recommended_actions || []).slice(0, 3);
+      const regAreas = (e.regression_test_areas || []).slice(0, 3);
+      const actionsHtml = actions.length ? `
+        <div class="kb-actions-section">
+          <div class="kb-actions-title">Recommended Actions</div>
+          ${actions.map(a => `<div class="kb-action-item">
+            <span class="kb-action-priority kb-priority-${(a.priority||'').replace(/\s+/g,'-')}">${escapeHtml(a.priority||'')}</span>
+            <span>${escapeHtml(a.title||'')}</span>
+            <span class="kb-action-cat">${escapeHtml(a.category||'')}</span>
+          </div>`).join('')}
+        </div>` : '';
+      const regHtml = regAreas.length ? `
+        <div class="kb-actions-section">
+          <div class="kb-actions-title">Regression Test Areas</div>
+          ${regAreas.map(r => `<div class="kb-action-item">
+            <span class="kb-action-priority kb-priority-${escapeHtml(r.priority||'')}">${escapeHtml(r.priority||'')}</span>
+            <span>${escapeHtml(r.area||'')}</span>
+          </div>`).join('')}
+        </div>` : '';
+      statsHtml = `<div class="history-stats">
+        <span><strong>${summary.total_impacted_modules || 0}</strong> modules impacted</span>
+        <span>${summary.high_severity_count || 0} high severity</span>
+        <span>${summary.breaking_changes || 0} breaking changes</span>
+        ${meta.overall_risk ? `<span class="kb-risk-badge kb-risk-${riskLevel}">Risk: ${escapeHtml(meta.overall_risk)}</span>` : ''}
+      </div>${actionsHtml}${regHtml}`;
+    }
+
+    const kws = (e.keywords || []).slice(0, 6).map(k =>
+      `<span class="kb-keyword">${escapeHtml(k)}</span>`
+    ).join('');
+
+    const date = e.created_at ? new Date(e.created_at).toLocaleString() : '';
+    const moduleDisplay = !meta.module || meta.module === 'All' ? 'All Modules' : meta.module;
+    const release = meta.oracle_release ? `<span class="history-release">${escapeHtml(meta.oracle_release)}</span>` : '';
+    const moduleSpan = `<span class="history-module">${escapeHtml(moduleDisplay)}</span>`;
+    const modelBadge = modelShort ? `<span class="kb-model-badge" title="${escapeHtml(meta.model || '')}">${escapeHtml(modelShort)}</span>` : '';
+    const providerDot = meta.provider ? `<span class="provider-dot provider-dot-${meta.provider}" title="${escapeHtml(meta.provider)}" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--${meta.provider}-color,#aaa);vertical-align:middle;margin-right:2px"></span>` : '';
+
+    return `
+      <div class="history-card">
+        <div class="history-card-header">
+          <div class="history-card-left">
+            <span class="history-badge ${typeCls}">${typeLabel}</span>
+            ${moduleSpan}
+            ${release}
+            ${sourceBadge}
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            ${providerDot}${modelBadge}
+            <button onclick="kbDelete('${escapeHtml(e.kb_id)}')" class="kb-delete-btn" title="Delete">&#128465;</button>
+          </div>
+        </div>
+        <div class="history-card-body">
+          <div class="history-meta">
+            <span>&#128336; ${escapeHtml(date)}</span>
+            ${meta.doc_type ? `<span>Doc: ${escapeHtml(meta.doc_type)}</span>` : ''}
+            ${meta.source_filename ? `<span title="${escapeHtml(meta.source_filename)}">&#128196; ${escapeHtml(meta.source_filename.length > 30 ? meta.source_filename.slice(0,28)+'…' : meta.source_filename)}</span>` : ''}
+          </div>
+          ${statsHtml}
+          ${kws ? `<div class="kb-keywords-row">${kws}</div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function kbDownloadTemplate() {
+  if (!_authToken) return;
+  window.location.href = `/kb/template?token=${encodeURIComponent(_authToken)}`;
+}
+
+async function kbDelete(kbId) {
+  if (!confirm('Delete this Knowledge Base entry? This cannot be undone.')) return;
+  try {
+    const res = await _apiFetch(`/kb/entries/${kbId}`, { method: 'DELETE' });
+    if (res.ok) kbLoad();
+    else alert('Delete failed.');
+  } catch (e) {
+    alert('Delete failed: ' + e.message);
+  }
+}
+
+const KB_TYPE_CONFIG = {
+  test_cases:       { accept: '.xlsx,.xls,.csv', hint: 'Excel/CSV columns: TC ID, Test Case Name, Test Type, Priority, Steps, Expected Result, Test Data', label: 'Excel / CSV File' },
+  business_process: { accept: '.pdf,.docx,.doc,.txt', hint: 'Upload FDD, TDD, SOP, or any process document (PDF, Word, Text)', label: 'Process Document' },
+  test_generation:  { accept: '.json', hint: 'Export from a previous test generation job (JSON format)', label: 'JSON Export File' },
+  impact_analysis:  { accept: '.json', hint: 'Export from a previous impact analysis job (JSON format)', label: 'JSON Export File' },
+};
+
+function kbUploadTypeChanged() {
+  const type = document.getElementById('kb-upload-type').value;
+  const cfg = KB_TYPE_CONFIG[type] || KB_TYPE_CONFIG.test_cases;
+  const input = document.getElementById('kb-file-input');
+  const hint = document.getElementById('kb-upload-hint');
+  const label = document.getElementById('kb-file-label');
+  const zone = document.getElementById('kb-drop-zone');
+  if (input) input.accept = cfg.accept;
+  if (hint) hint.textContent = cfg.hint;
+  if (label) label.textContent = cfg.label;
+  if (zone) zone.querySelector('.drop-text').textContent = 'Click to select file';
+  kbUploadFile = null;
+  const btn = document.getElementById('kb-upload-btn');
+  if (btn) btn.disabled = true;
+}
+
+function kbOnFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  kbUploadFile = file;
+  const zone = document.getElementById('kb-drop-zone');
+  if (zone) zone.querySelector('.drop-text').textContent = file.name;
+  const btn = document.getElementById('kb-upload-btn');
+  if (btn) btn.disabled = false;
+}
+
+async function kbUpload() {
+  if (!kbUploadFile) return;
+  const statusEl = document.getElementById('kb-upload-status');
+  if (statusEl) { statusEl.style.display = ''; statusEl.style.color = '#6b7280'; statusEl.textContent = 'Uploading and processing...'; }
+  const btn = document.getElementById('kb-upload-btn');
+  if (btn) btn.disabled = true;
+
+  const formData = new FormData();
+  formData.append('file', kbUploadFile);
+  formData.append('entry_type', document.getElementById('kb-upload-type').value);
+  formData.append('module', document.getElementById('kb-upload-module').value);
+
+  try {
+    const res = await _apiFetch('/kb/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Upload failed');
+    const msg = data.test_case_count ? `Imported ${data.test_case_count} test cases — model will use these for future generation.`
+              : data.message || 'Added to Knowledge Base.';
+    if (statusEl) { statusEl.style.color = '#065f46'; statusEl.textContent = msg; }
+    kbUploadFile = null;
+    const fileInput = document.getElementById('kb-file-input');
+    if (fileInput) fileInput.value = '';
+    const zone = document.getElementById('kb-drop-zone');
+    if (zone) zone.querySelector('.drop-text').textContent = 'Click to select file';
+    kbLoad();
+  } catch (e) {
+    if (statusEl) { statusEl.style.color = '#dc2626'; statusEl.textContent = 'Error: ' + e.message; }
+    if (btn) btn.disabled = false;
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ── OCI Config Wizard ─────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════
+
+function ociGoStep(prefix, step) {
+  [1,2,3].forEach(n => {
+    const panel = document.getElementById(`${prefix}-oci-panel-${n}`);
+    const tab   = document.getElementById(`${prefix}-oci-tab-${n}`);
+    if (panel) panel.classList.toggle('active', n === step);
+    if (tab)   tab.classList.toggle('active',   n === step);
+  });
+  if (step === 3) ociUpdatePreview(prefix);
+}
+
+function ociKeyMode(prefix, mode) {
+  document.querySelectorAll(`#${prefix}-oci-panel-2 .oci-key-mode-btn`).forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+  const pasteArea = document.getElementById(`${prefix}-oci-key-paste`);
+  const fileArea  = document.getElementById(`${prefix}-oci-key-file-area`);
+  if (pasteArea)  pasteArea.classList.toggle('hidden', mode !== 'paste');
+  if (fileArea)   fileArea.classList.toggle('hidden',  mode !== 'file');
+}
+
+function ociUpdatePreview(prefix) {
+  const get = id => (document.getElementById(id) || {}).value || '';
+  const cfg = {
+    user:        get(`${prefix}-oci-user`),
+    tenancy:     get(`${prefix}-oci-tenancy`),
+    region:      get(`${prefix}-oci-region`),
+    fingerprint: get(`${prefix}-oci-fingerprint`),
+    key_content: get(`${prefix}-oci-key-paste`) || '(uploaded key)',
+    compartment_id: get(`${prefix}-oci-compartment`),
+    service_endpoint: get(`${prefix}-oci-endpoint`),
+    model_id: get(`${prefix}-oci-model-id`),
+  };
+  const pre = document.getElementById(`${prefix}-oci-preview`);
+  if (pre) pre.textContent = JSON.stringify(cfg, null, 2);
+}
+
+function ociAssemble(prefix) {
+  ociUpdatePreview(prefix);
+  const get = id => (document.getElementById(id) || {}).value || '';
+  const cfg = {
+    user:        get(`${prefix}-oci-user`),
+    tenancy:     get(`${prefix}-oci-tenancy`),
+    region:      get(`${prefix}-oci-region`),
+    fingerprint: get(`${prefix}-oci-fingerprint`),
+    key_content: get(`${prefix}-oci-key-paste`) || '',
+    compartment_id: get(`${prefix}-oci-compartment`),
+    service_endpoint: get(`${prefix}-oci-endpoint`),
+    model_id: get(`${prefix}-oci-model-id`),
+  };
+  const ta = document.getElementById(`${prefix}-oci-config`);
+  if (ta) {
+    ta.value = JSON.stringify(cfg);
+    if (prefix === 'tg') tgUpdateButton();
+    else if (prefix === 'ia') iaUpdateButton();
+    else if (prefix === 'vc') vcUpdateButton();
+  }
+}
+
+async function ociTestConnection(prefix) {
+  ociAssemble(prefix);
+  const ta = document.getElementById(`${prefix}-oci-config`);
+  if (!ta || !ta.value.trim()) { alert('Please fill in all required OCI fields first.'); return; }
+  const btn = document.getElementById(`${prefix}-oci-test-btn`);
+  if (btn) { btn.disabled = true; btn.textContent = 'Testing...'; }
+  try {
+    const res = await _apiFetch('/test-oci-connection', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ oci_config: ta.value }),
+    });
+    const data = await res.json();
+    alert(res.ok ? '✅ ' + (data.message || 'Connection successful!') : '❌ ' + (data.detail || 'Connection failed.'));
+  } catch (e) {
+    alert('❌ Connection test failed: ' + e.message);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = '⚡ Test Connection'; }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ── Jira Export Modal ─────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════
+
+let _jiraTargetPrefix = 'tg';
+
+function jiraOpenModal(prefix) {
+  _jiraTargetPrefix = prefix;
+  const modal = document.getElementById('jira-modal');
+  if (modal) modal.classList.remove('hidden');
+  const statusEl = document.getElementById('jira-status');
+  if (statusEl) { statusEl.className = 'jira-status hidden'; statusEl.textContent = ''; }
+  const btn = document.getElementById('jira-submit-btn');
+  if (btn) { btn.disabled = false; btn.textContent = '🚀 Export Issues'; }
+}
+
+function jiraCloseModal() {
+  const modal = document.getElementById('jira-modal');
+  if (modal) modal.classList.add('hidden');
+}
+
+async function jiraSubmit() {
+  const jiraUrl   = document.getElementById('jira-url').value.trim();
+  const username  = document.getElementById('jira-username').value.trim();
+  const apiToken  = document.getElementById('jira-token').value.trim();
+  const projectKey = document.getElementById('jira-project').value.trim().toUpperCase();
+  const issueType = document.getElementById('jira-issue-type').value;
+
+  if (!jiraUrl || !username || !apiToken || !projectKey) {
+    alert('Please fill in all required fields.');
+    return;
+  }
+
+  const statusEl = document.getElementById('jira-status');
+  const btn = document.getElementById('jira-submit-btn');
+  statusEl.className = 'jira-status loading';
+  statusEl.textContent = 'Exporting test cases to Jira…';
+  statusEl.classList.remove('hidden');
+  btn.disabled = true;
+
+  // Determine job_id based on which page triggered this
+  const jobId = _jiraTargetPrefix === 'tg' ? tgJobId : iaJobId;
+  if (!jobId) {
+    statusEl.className = 'jira-status error';
+    statusEl.textContent = 'No completed job found. Please run a generation first.';
+    btn.disabled = false;
+    return;
+  }
+
+  try {
+    const res = await _apiFetch(`/export/jira/${jobId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jira_url: jiraUrl, username, api_token: apiToken, project_key: projectKey, issue_type: issueType }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Export failed');
+    statusEl.className = 'jira-status success';
+    statusEl.textContent = `✅ Exported ${data.created} issue(s) to Jira. ${data.failed ? data.failed + ' failed.' : ''}`;
+    btn.textContent = '✅ Done';
+  } catch (e) {
+    statusEl.className = 'jira-status error';
+    statusEl.textContent = '❌ Error: ' + e.message;
+    btn.disabled = false;
+    btn.textContent = '🚀 Export Issues';
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ── Batch ZIP Upload ──────────────────────────────────────────────
+// ═══════════════════════════════════════════════════════════════════
+
+let _batchJobId = null;
+let _batchPollTimer = null;
+let _batchPollCount = 0;
+
+function batchHandleFile(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const zone = document.getElementById('tg-batch-dropzone');
+  if (zone) zone.querySelector('.drop-text').textContent = file.name;
+  const btn = document.getElementById('tg-batch-start-btn');
+  if (btn) btn.disabled = false;
+}
+
+async function batchStartUpload() {
+  if (!tgSelectedFiles.length || !tgIsBatchMode) return;
+  const apiKey = _getApiKey('tg');
+  if (!apiKey) { alert('Please enter your API key.'); return; }
+
+  const provider = document.getElementById('tg-provider').value;
+  const webhook  = (document.getElementById('tg-webhook') || {}).value || '';
+
+  const formData = new FormData();
+  formData.append('file', tgSelectedFiles[0]);
+  formData.append('api_key', apiKey);
+  formData.append('provider', provider);
+  formData.append('model', document.getElementById('tg-model').value.trim());
+  formData.append('doc_type', document.getElementById('tg-doc-type').value);
+  if (webhook.trim()) formData.append('notify_webhook', webhook.trim());
+
+  const btn = document.getElementById('tg-generate-btn');
+  if (btn) { btn.disabled = true; }
+  const btnText = document.getElementById('tg-generate-btn-text');
+  if (btnText) btnText.textContent = 'Uploading…';
+
+  const progressEl = document.getElementById('tg-batch-progress');
+  if (progressEl) progressEl.classList.remove('hidden');
+
+  try {
+    const res = await _apiFetch('/batch/upload', { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Batch upload failed');
+    _batchJobId = data.batch_id;
+    _batchPollCount = 0;
+    batchRenderProgress({ status: 'running', completed: 0, total: data.total_files || '?', failed: 0, results: [] });
+    _batchPollTimer = setInterval(batchPoll, 3000);
+  } catch (e) {
+    if (progressEl) progressEl.innerHTML = `<div class="error-msg">❌ ${escapeHtml(e.message)}</div>`;
+    const genBtn = document.getElementById('tg-generate-btn');
+    const genBtnText = document.getElementById('tg-generate-btn-text');
+    if (genBtn) genBtn.disabled = false;
+    if (genBtnText) genBtnText.textContent = 'Upload & Process Batch';
+  }
+}
+
+async function batchPoll() {
+  if (!_batchJobId) return;
+  if (++_batchPollCount > MAX_POLL_CYCLES) {
+    clearInterval(_batchPollTimer); _batchPollTimer = null;
+    const progressEl = document.getElementById('tg-batch-progress');
+    if (progressEl) progressEl.innerHTML = '<div class="error-msg">❌ Batch job is taking too long and may have stalled. Please try again.</div>';
+    return;
+  }
+  try {
+    const res = await _apiFetch(`/batch/status/${_batchJobId}`);
+    const data = await res.json();
+    batchRenderProgress(data);
+    if (data.status === 'complete' || data.status === 'partial' || data.status === 'failed' || data.status === 'done' || data.status === 'error') {
+      clearInterval(_batchPollTimer);
+      _batchPollTimer = null;
+      batchShowResults(data);
+    }
+  } catch (e) {
+    // ignore transient poll errors
+  }
+}
+
+function batchRenderProgress(data) {
+  const progressEl = document.getElementById('tg-batch-progress');
+  if (!progressEl) return;
+  // API returns 'succeeded' not 'completed'
+  const completed = data.succeeded !== undefined ? data.succeeded : (data.completed || 0);
+  const pct = data.total > 0 ? Math.round((completed / data.total) * 100) : 0;
+  progressEl.innerHTML = `
+    <div style="margin-bottom:8px;font-size:13px;color:#374151">
+      Processing batch: <strong>${completed}</strong> / <strong>${data.total}</strong> files
+      ${data.failed ? `&nbsp;·&nbsp;<span style="color:#dc2626">${data.failed} failed</span>` : ''}
+    </div>
+    <div style="background:#e5e7eb;border-radius:6px;height:8px;overflow:hidden">
+      <div style="background:#c50034;height:100%;width:${pct}%;transition:width 0.4s"></div>
+    </div>
+  `;
+}
+
+function batchShowResults(data) {
+  const resultsEl = document.getElementById('tg-batch-results');
+  if (resultsEl) resultsEl.classList.remove('hidden');
+  const completed = data.succeeded !== undefined ? data.succeeded : (data.completed || 0);
+  const progressEl = document.getElementById('tg-batch-progress');
+  if (progressEl) progressEl.innerHTML += `<div style="margin-top:8px;font-size:13px;color:#065f46;font-weight:500">✅ Batch complete — ${completed} files processed</div>`;
+  // Store batch_id for download
+  _lastBatchId = _batchJobId;
+}
+
+async function batchDownload() {
+  if (!_lastBatchId) return;
+  window.location.href = `/batch/download/${_lastBatchId}?token=${_authToken || ''}`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// ── Notify Webhook — localStorage persistence ─────────────────────
+// ═══════════════════════════════════════════════════════════════════
+
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('notify_webhook');
+  if (saved) {
+    const tgEl = document.getElementById('tg-webhook');
+    const iaEl = document.getElementById('ia-webhook');
+    if (tgEl) tgEl.value = saved;
+    if (iaEl) iaEl.value = saved;
+  }
+  const _saveWebhook = _debounce(val => localStorage.setItem('notify_webhook', val), 500);
+  ['tg-webhook', 'ia-webhook'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', () => _saveWebhook(el.value));
+  });
+});
+
+// ═══════════════════════════════════════════════════════
+// ENTERPRISE SECTION
+// ═══════════════════════════════════════════════════════
+
+let _entTgFile = null;
+let _entVcFile = null;
+let _entTgJobId = null;
+let _entIaJobId = null;
+let _entVcJobId = null;
+let _entTgPoll = null;
+let _entIaPoll = null;
+let _entVcPoll = null;
+let _entPollCounts = { tg: 0, ia: 0, vc: 0 };
+
+/** Helper: fetch + parse JSON, throw on non-ok response */
+async function _entApiFetch(url, options = {}) {
+  const res = await _apiFetch(url, options);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
+  return data;
+}
+
+// ── Tab switching ──────────────────────────────────────
+
+function entSwitchTab(tab) {
+  document.querySelectorAll('.ent-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.ent-section').forEach(s => s.classList.add('hidden'));
+  document.getElementById(`ent-tab-${tab}`).classList.add('active');
+  document.getElementById(`ent-section-${tab}`).classList.remove('hidden');
+}
+
+// ── Provider status check ──────────────────────────────
+
+async function entCheckProviders() {
+  try {
+    const res = await _entApiFetch('/enterprise/status');
+    const dot = document.querySelector('.ent-provider-dot');
+    const txt = document.getElementById('ent-provider-text');
+    if (res.available) {
+      dot.className = 'ent-provider-dot online';
+      const names = res.providers.map(p => p.charAt(0).toUpperCase() + p.slice(1));
+      txt.textContent = `AI Ready \u00b7 ${names.join(' \u203a ')}`;
+    } else {
+      dot.className = 'ent-provider-dot offline';
+      txt.textContent = 'No AI providers configured';
+    }
+  } catch (e) {
+    const txt = document.getElementById('ent-provider-text');
+    if (txt) txt.textContent = 'Status check failed';
+  }
+}
+
+// ── Test Generation ────────────────────────────────────
+
+function entTgFileSelected(input) {
+  if (input.files && input.files[0]) {
+    _entTgFile = input.files[0];
+    document.getElementById('ent-tg-file-name').textContent = _entTgFile.name;
+    document.getElementById('ent-tg-file-chip').classList.remove('hidden');
+    document.getElementById('ent-tg-drop-zone').classList.add('has-file');
+    document.getElementById('ent-tg-submit').disabled = false;
+  }
+}
+
+function entTgHandleDrop(e) {
+  e.preventDefault();
+  document.getElementById('ent-tg-drop-zone').classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f) {
+    const input = document.getElementById('ent-tg-file');
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    input.files = dt.files;
+    entTgFileSelected(input);
+  }
+}
+
+function entTgClearFile() {
+  _entTgFile = null;
+  document.getElementById('ent-tg-file').value = '';
+  document.getElementById('ent-tg-file-chip').classList.add('hidden');
+  document.getElementById('ent-tg-drop-zone').classList.remove('has-file');
+  document.getElementById('ent-tg-submit').disabled = true;
+}
+
+async function entTgSubmit() {
+  if (!_entTgFile) return;
+  const btn = document.getElementById('ent-tg-submit');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  const fd = new FormData();
+  fd.append('file', _entTgFile);
+  fd.append('oracle_release', document.getElementById('ent-tg-release').value);
+  fd.append('module', document.getElementById('ent-tg-module').value);
+  fd.append('client_name', document.getElementById('ent-tg-client').value);
+
+  try {
+    const res = await _entApiFetch('/enterprise/generate', { method: 'POST', body: fd });
+    _entTgJobId = res.job_id;
+    entShowProgress('tg', 'Generating test cases...');
+    if (_entTgPoll) clearInterval(_entTgPoll);
+    _entPollCounts.tg = 0;
+    _entTgPoll = setInterval(() => entPollJob('tg', _entTgJobId), 2000);
+  } catch (e) {
+    entShowError('tg', e.message || 'Submission failed');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Generate Test Cases';
+  }
+}
+
+// ── Impact Analysis ────────────────────────────────────
+
+function entIaFileSelected(input) {
+  if (input.files && input.files[0]) {
+    input.title = input.files[0].name;
+  }
+}
+
+async function entIaSubmit() {
+  const btn = document.getElementById('ent-ia-submit');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  const fd = new FormData();
+  fd.append('oracle_release', document.getElementById('ent-ia-release').value);
+  fd.append('module', document.getElementById('ent-ia-module').value);
+  fd.append('release_text', document.getElementById('ent-ia-text').value);
+  const fileInput = document.getElementById('ent-ia-file');
+  if (fileInput.files && fileInput.files[0]) {
+    fd.append('file', fileInput.files[0]);
+  }
+
+  try {
+    const res = await _entApiFetch('/enterprise/impact', { method: 'POST', body: fd });
+    _entIaJobId = res.job_id;
+    entShowProgress('ia', 'Analysing release impact...');
+    if (_entIaPoll) clearInterval(_entIaPoll);
+    _entPollCounts.ia = 0;
+    _entIaPoll = setInterval(() => entPollJob('ia', _entIaJobId), 2000);
+  } catch (e) {
+    entShowError('ia', e.message || 'Submission failed');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Analyse Release Impact';
+  }
+}
+
+// ── Video Capture ──────────────────────────────────────
+
+function entVcFileSelected(input) {
+  if (input.files && input.files[0]) {
+    _entVcFile = input.files[0];
+    document.getElementById('ent-vc-file-name').textContent = _entVcFile.name;
+    document.getElementById('ent-vc-file-chip').classList.remove('hidden');
+    document.getElementById('ent-vc-drop-zone').classList.add('has-file');
+    document.getElementById('ent-vc-submit').disabled = false;
+  }
+}
+
+function entVcHandleDrop(e) {
+  e.preventDefault();
+  document.getElementById('ent-vc-drop-zone').classList.remove('drag-over');
+  const f = e.dataTransfer.files[0];
+  if (f) {
+    const input = document.getElementById('ent-vc-file');
+    const dt = new DataTransfer();
+    dt.items.add(f);
+    input.files = dt.files;
+    entVcFileSelected(input);
+  }
+}
+
+function entVcClearFile() {
+  _entVcFile = null;
+  document.getElementById('ent-vc-file').value = '';
+  document.getElementById('ent-vc-file-chip').classList.add('hidden');
+  document.getElementById('ent-vc-drop-zone').classList.remove('has-file');
+  document.getElementById('ent-vc-submit').disabled = true;
+}
+
+async function entVcSubmit() {
+  if (!_entVcFile) return;
+  const btn = document.getElementById('ent-vc-submit');
+  btn.disabled = true;
+  btn.textContent = 'Uploading...';
+
+  const fd = new FormData();
+  fd.append('file', _entVcFile);
+  fd.append('frame_interval', document.getElementById('ent-vc-interval').value);
+  fd.append('max_frames', document.getElementById('ent-vc-maxframes').value);
+
+  try {
+    const res = await _entApiFetch('/enterprise/video', { method: 'POST', body: fd });
+    _entVcJobId = res.job_id;
+    entShowProgress('vc', 'Extracting test steps from video...');
+    if (_entVcPoll) clearInterval(_entVcPoll);
+    _entPollCounts.vc = 0;
+    _entVcPoll = setInterval(() => entPollJob('vc', _entVcJobId), 3000);
+  } catch (e) {
+    entShowError('vc', e.message || 'Submission failed');
+    btn.disabled = false;
+    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Capture Test Steps';
+  }
+}
+
+// ── Polling & Results ──────────────────────────────────
+
+async function entPollJob(section, jobId) {
+  _entPollCounts[section] = (_entPollCounts[section] || 0) + 1;
+  if (_entPollCounts[section] > MAX_POLL_CYCLES) {
+    if (section === 'tg' && _entTgPoll) { clearInterval(_entTgPoll); _entTgPoll = null; }
+    if (section === 'ia' && _entIaPoll) { clearInterval(_entIaPoll); _entIaPoll = null; }
+    if (section === 'vc' && _entVcPoll) { clearInterval(_entVcPoll); _entVcPoll = null; }
+    entShowError(section, 'Job is taking too long and may have stalled. Please try again.');
+    entResetBtn(section);
+    return;
+  }
+  try {
+    const data = await _entApiFetch(`/status/${jobId}`);
+    const isComplete = data.status === 'complete';
+    const isFailed = data.status === 'failed';
+
+    if (!isComplete && !isFailed) {
+      entUpdateProgress(section, data.progress || 0, data.message || 'Working...');
+      return;
+    }
+
+    // Stop polling
+    if (section === 'tg' && _entTgPoll) { clearInterval(_entTgPoll); _entTgPoll = null; }
+    if (section === 'ia' && _entIaPoll) { clearInterval(_entIaPoll); _entIaPoll = null; }
+    if (section === 'vc' && _entVcPoll) { clearInterval(_entVcPoll); _entVcPoll = null; }
+
+    if (isFailed) {
+      const isNoCases = data.error === 'no_cases';
+      entShowError(section, isNoCases
+        ? '0 test cases generated. Try a document with clearer requirements.'
+        : (data.message || 'Job failed'));
+      entResetBtn(section);
+      return;
+    }
+
+    // Success
+    entShowResult(section, data);
+    entResetBtn(section);
+  } catch (e) {
+    // polling error — ignore, will retry
+  }
+}
+
+function entShowProgress(section, msg) {
+  const el = document.getElementById(`ent-${section}-result`);
+  el.innerHTML = `
+    <div class="ent-progress-wrap">
+      <div class="ent-spinner"></div>
+      <div class="ent-progress-msg" id="ent-${section}-prog-msg">${escapeHtml(msg)}</div>
+      <div class="ent-progress-bar-track"><div class="ent-progress-bar" id="ent-${section}-prog-bar" style="width:5%"></div></div>
+      <div class="ent-ai-working">Enterprise AI is working \u2022 Provider auto-selected \u2022 KB-enhanced</div>
+    </div>`;
+}
+
+function entUpdateProgress(section, pct, msg) {
+  const msgEl = document.getElementById(`ent-${section}-prog-msg`);
+  const barEl = document.getElementById(`ent-${section}-prog-bar`);
+  if (msgEl) msgEl.textContent = msg;
+  if (barEl) barEl.style.width = Math.max(5, pct) + '%';
+}
+
+function entShowError(section, msg) {
+  const el = document.getElementById(`ent-${section}-result`);
+  el.innerHTML = `<div class="ent-result-error"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><p>${escapeHtml(msg)}</p></div>`;
+}
+
+function entResetBtn(section) {
+  const labels = {
+    tg: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Generate Test Cases', !!_entTgFile],
+    ia: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Analyse Release Impact', true],
+    vc: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Capture Test Steps', !!_entVcFile],
+  };
+  const [html, enabled] = labels[section] || ['Submit', true];
+  const btn = document.getElementById(`ent-${section}-submit`);
+  if (btn) { btn.innerHTML = html; btn.disabled = !enabled; }
+}
+
+function entShowResult(section, data) {
+  const el = document.getElementById(`ent-${section}-result`);
+  const stats = data.stats || {};
+  const jobId = data.job_id;
+  const providerUsed = (data.params && data.params.enterprise_provider) || stats.enterprise_provider || 'AI';
+  const providerLabel = providerUsed.charAt(0).toUpperCase() + providerUsed.slice(1);
+
+  let statsHtml = '';
+  let downloadsHtml = '';
+
+  if (section === 'tg') {
+    statsHtml = `
+      <div class="ent-stat-grid">
+        <div class="ent-stat"><div class="ent-stat-val">${stats.test_cases_count || 0}</div><div class="ent-stat-lbl">Test Cases</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.scenarios_count || 0}</div><div class="ent-stat-lbl">Scenarios</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
+      </div>`;
+    downloadsHtml = `
+      <div class="ent-downloads">
+        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
+        <a class="ent-dl-btn" href="/download/${jobId}?format=word">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg> Word</a>
+        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
+      </div>`;
+  } else if (section === 'ia') {
+    statsHtml = `
+      <div class="ent-stat-grid">
+        <div class="ent-stat"><div class="ent-stat-val">${stats.total_impacted_modules || 0}</div><div class="ent-stat-lbl">Modules</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.high_severity_count || 0}</div><div class="ent-stat-lbl">High Risk</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
+      </div>`;
+    downloadsHtml = `
+      <div class="ent-downloads">
+        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
+        <a class="ent-dl-btn" href="/download/${jobId}?format=word">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg> Word</a>
+        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
+      </div>`;
+  } else if (section === 'vc') {
+    statsHtml = `
+      <div class="ent-stat-grid">
+        <div class="ent-stat"><div class="ent-stat-val">${stats.steps_count || 0}</div><div class="ent-stat-lbl">Steps</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.frames_analyzed || 0}</div><div class="ent-stat-lbl">Frames</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
+      </div>`;
+    downloadsHtml = `
+      <div class="ent-downloads">
+        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
+        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
+      </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="ent-result-success">
+      <div class="ent-result-check">&#10003; Complete</div>
+      ${statsHtml}
+      ${stats.executive_summary ? `<div class="ent-summary">${escapeHtml(stats.executive_summary)}</div>` : ''}
+      ${downloadsHtml}
+    </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// NEXT GEN ANALYSIS
+// ═══════════════════════════════════════════════════════════════════════
+
+let ngSelectedFile = null;
+let ngImpactJobId = null;
+let ngTestJobId = null;
+let ngImpactPollInterval = null;
+let ngTestPollInterval = null;
+let ngImpactPollCount = 0;
+let ngTestPollCount = 0;
+let ngStartTime = null;
+let ngPhase1Time = null;
+let ngPhase2Time = null;
+let ngTestCaseCount = 0;
+let ngImpactContext = '';  // impact summary passed to phase 2 as context
+
+function ngSetView(view) {
+  document.getElementById('ng-nextgen-view').classList.toggle('hidden', view !== 'nextgen');
+  document.getElementById('ng-compare-view').classList.toggle('hidden', view !== 'compare');
+  document.getElementById('ng-view-btn-nextgen').classList.toggle('active', view === 'nextgen');
+  document.getElementById('ng-view-btn-compare').classList.toggle('active', view === 'compare');
+}
+
+function ngSetStep(step) {
+  for (let i = 1; i <= 4; i++) {
+    const el = document.getElementById(`ng-step-${i}`);
+    if (!el) continue;
+    el.classList.remove('active', 'done');
+    if (i < step) el.classList.add('done');
+    else if (i === step) el.classList.add('active');
+  }
+}
+
+function ngSelectProvider(p) {
+  _applyProviderUI('ng', p);
+  ngUpdateButton();
+}
+
+function ngToggleKey() {
+  const input = document.getElementById('ng-api-key');
+  const btn = document.getElementById('ng-toggle-key-btn');
+  if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+  else { input.type = 'password'; btn.innerHTML = '&#128065;'; }
+}
+
+function ngOnFileSelected(input) {
+  if (input.files[0]) ngHandleFile(input.files[0]);
+}
+
+function ngHandleDrop(e) {
+  e.preventDefault();
+  document.getElementById('ng-drop-zone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) ngHandleFile(file);
+}
+
+function ngHandleFile(file) {
+  const allowed = ['.pdf', '.docx', '.doc', '.xlsx', '.xls'];
+  const ext = '.' + file.name.split('.').pop().toLowerCase();
+  if (!allowed.includes(ext)) { alert(`Unsupported type: ${ext}`); return; }
+  if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) { alert(`File too large (max ${MAX_FILE_SIZE_MB} MB).`); return; }
+  ngSelectedFile = file;
+  const icon = document.getElementById('ng-drop-icon');
+  const text = document.getElementById('ng-drop-text');
+  const sub  = document.getElementById('ng-drop-sub');
+  const zone = document.getElementById('ng-drop-zone');
+  if (icon) icon.innerHTML = _ICON_OK;
+  if (text) text.textContent = escapeHtml(file.name);
+  if (sub)  sub.textContent  = formatFileSize(file.size) + ' · click to change';
+  if (zone) zone.classList.add('has-file');
+  const clearRow = document.getElementById('ng-file-clear');
+  if (clearRow) clearRow.classList.remove('hidden');
+  ngUpdateButton();
+}
+
+function ngClearFile() {
+  ngSelectedFile = null;
+  const icon = document.getElementById('ng-drop-icon');
+  const text = document.getElementById('ng-drop-text');
+  const sub  = document.getElementById('ng-drop-sub');
+  const zone = document.getElementById('ng-drop-zone');
+  if (icon) icon.innerHTML = _ICON_UPLOAD;
+  if (text) { text.innerHTML = 'Drop your FDD / TDD or <span class="drop-link">browse</span>'; }
+  if (sub)  sub.innerHTML = 'PDF &middot; DOCX &middot; XLSX &mdash; up to 50 MB &mdash; or leave blank';
+  if (zone) zone.classList.remove('has-file');
+  const inp = document.getElementById('ng-file-input');
+  if (inp) inp.value = '';
+  const clearRow = document.getElementById('ng-file-clear');
+  if (clearRow) clearRow.classList.add('hidden');
+  ngUpdateButton();
+}
+
+function ngUpdateButton() {
+  const btn = document.getElementById('ng-run-btn');
+  if (!btn) return;
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const hasKey = isEnterprise || _hasSavedKey('ng');
+  const isRunning = !!ngImpactPollInterval || !!ngTestPollInterval;
+  // File is now optional — only API key is required (in lite mode)
+  btn.disabled = !hasKey || isRunning;
+  const note = document.getElementById('ng-run-note');
+  if (note) {
+    if (!hasKey) note.textContent = 'Enter your API key to begin';
+    else if (isRunning) note.textContent = 'Analysis in progress…';
+    else if (!ngSelectedFile) note.textContent = 'Ready — will use AI knowledge for selected release & module';
+    else note.textContent = 'Ready — document + AI knowledge will be used';
+  }
+}
+
+function ngShowResultsArea() {
+  document.getElementById('ng-state-idle').classList.add('hidden');
+}
+
+async function ngRunAnalysis() {
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('ng');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+
+  // Reset state
+  ngImpactJobId = null;
+  ngTestJobId = null;
+  ngTestCaseCount = 0;
+  ngStartTime = Date.now();
+  ngPhase1Time = Date.now();
+
+  // Reset UI
+  ['ng-impact-result-card','ng-tests-result-card','ng-metrics-bar','ng-error-card'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+
+  document.getElementById('ng-state-idle').classList.add('hidden');
+  document.getElementById('ng-progress-card').classList.remove('hidden');
+
+  // Phase indicators
+  _ngSetPhaseStatus(1, 'running', 'Running…');
+  _ngSetPhaseStatus(2, 'waiting', 'Waiting…');
+
+  document.getElementById('ng-progress-label').textContent = 'Analyzing release impact…';
+  document.getElementById('ng-progress-sub').textContent = 'Phase 1 of 2';
+
+  ngSetStep(2);
+
+  const provider = document.getElementById('ng-provider').value;
+  const formData = new FormData();
+  if (!isEnterprise) {
+    formData.append('api_key', apiKey);
+    formData.append('provider', provider);
+    formData.append('model', document.getElementById('ng-model').value.trim());
+  }
+  formData.append('oracle_release', document.getElementById('ng-release').value);
+  formData.append('module', document.getElementById('ng-module').value);
+  formData.append('release_text', '');
+
+  document.getElementById('ng-run-btn').disabled = true;
+  document.getElementById('ng-run-note').textContent = 'Phase 1 of 2: Analyzing impact…';
+
+  const impactUrl = isEnterprise ? '/enterprise/impact' : '/impact/analyze';
+  try {
+    const res = await _apiFetch(impactUrl, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
+    ngImpactJobId = data.job_id;
+    ngImpactPollCount = 0;
+    ngImpactPollInterval = setInterval(() => ngPollImpact(isEnterprise, apiKey), 2500);
+  } catch (err) {
+    ngShowError(err.message);
+  }
+}
+
+function _ngSetPhaseStatus(phase, state, text) {
+  const dot   = document.getElementById(`ng-phase-${phase}-dot`);
+  const label = document.getElementById(`ng-phase-${phase}-status`);
+  if (dot) {
+    dot.classList.remove('ng-phase-active', 'ng-phase-done', 'ng-phase-waiting');
+    if (state === 'running') dot.classList.add('ng-phase-active');
+    else if (state === 'done') dot.classList.add('ng-phase-done');
+    else dot.classList.add('ng-phase-waiting');
+  }
+  if (label) label.textContent = text;
+}
+
+async function ngPollImpact(isEnterprise, apiKey) {
+  if (!ngImpactJobId) return;
+  if (++ngImpactPollCount > MAX_POLL_CYCLES) {
+    clearInterval(ngImpactPollInterval); ngImpactPollInterval = null;
+    ngShowError('Phase 1 (Impact Analysis) timed out. The job may have stalled. Please try again.');
+    return;
+  }
+  try {
+    const res = await _apiFetch(`/status/${ngImpactJobId}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.status === 'complete') {
+      clearInterval(ngImpactPollInterval); ngImpactPollInterval = null;
+      _ngSetPhaseStatus(1, 'done', `Done (${Math.round((Date.now()-ngPhase1Time)/1000)}s)`);
+      ngShowImpactResult(data);
+      ngSetStep(3);
+      ngPhase2Time = Date.now();
+      document.getElementById('ng-progress-label').textContent = 'Generating targeted test cases…';
+      document.getElementById('ng-progress-sub').textContent = 'Phase 2 of 2';
+      document.getElementById('ng-run-note').textContent = 'Phase 2 of 2: Generating test cases…';
+      _ngSetPhaseStatus(2, 'running', 'Running…');
+      await ngPhase2TestGen(isEnterprise, apiKey);
+    } else if (data.status === 'failed') {
+      clearInterval(ngImpactPollInterval); ngImpactPollInterval = null;
+      ngShowError(data.error_message || 'Impact analysis failed.');
+    }
+  } catch (_) {}
+}
+
+function ngShowImpactResult(data) {
+  const card = document.getElementById('ng-impact-result-card');
+  if (card) card.classList.remove('hidden');
+  const stats = (data.result && data.result.params) ? data.result.params : (data.result || {});
+  const elapsed = Math.round((Date.now() - ngPhase1Time) / 1000);
+  const impactCount = stats.impact_count || stats.total_impacts || '—';
+  const riskLevel = stats.risk_level || stats.overall_risk || '—';
+  const dlLink = data.job_id ? `<a class="ng-dl-inline" href="/download/${data.job_id}?format=excel" target="_blank">&#8659; Download</a>` : '';
+  const statsEl = document.getElementById('ng-impact-stats');
+  if (statsEl) statsEl.innerHTML = `<div class="ng-stat-row"><span class="ng-stat-item"><strong>${impactCount}</strong> impacts</span><span class="ng-stat-dot">·</span><span class="ng-stat-item">Risk: <strong>${riskLevel}</strong></span><span class="ng-stat-dot">·</span><span class="ng-stat-item">${elapsed}s</span>${dlLink ? '<span class="ng-stat-dot">·</span>' + dlLink : ''}</div>`;
+  const bodyEl = document.getElementById('ng-impact-body');
+  const summary = stats.executive_summary || stats.summary || '';
+  // Build impact context string to pass to phase 2 (gives test gen useful context)
+  const release = document.getElementById('ng-release').value;
+  const module = document.getElementById('ng-module').value;
+  ngImpactContext = [
+    `Oracle Release: ${release}`,
+    `Module: ${module}`,
+    summary ? `Impact Summary: ${summary}` : '',
+    data.message ? `Details: ${data.message}` : '',
+  ].filter(Boolean).join('\n');
+  if (bodyEl) {
+    if (summary) bodyEl.innerHTML = `<div class="ng-result-summary">${escapeHtml(summary)}</div>`;
+    else bodyEl.innerHTML = `<p class="ng-result-empty-text">Impact analysis complete.${data.job_id ? ` <a href="/download/${data.job_id}?format=excel" target="_blank" style="color:var(--ib-red)">Download full report</a>.` : ''}</p>`;
+  }
+}
+
+async function ngPhase2TestGen(isEnterprise, apiKey) {
+  const provider = document.getElementById('ng-provider').value;
+  const release = document.getElementById('ng-release').value;
+  const module = document.getElementById('ng-module').value;
+  const formData = new FormData();
+
+  let testUrl;
+  if (ngSelectedFile) {
+    // Document-based path (existing endpoints)
+    formData.append('file', ngSelectedFile);
+    if (!isEnterprise) {
+      formData.append('api_key', apiKey);
+      formData.append('provider', provider);
+      formData.append('model', document.getElementById('ng-model').value.trim());
+    }
+    formData.append('doc_type', 'AUTO');
+    testUrl = isEnterprise ? '/enterprise/generate' : '/upload';
+  } else {
+    // No file — use release-knowledge endpoint
+    if (!isEnterprise) {
+      formData.append('api_key', apiKey);
+      formData.append('provider', provider);
+      formData.append('model', document.getElementById('ng-model').value.trim());
+    }
+    formData.append('oracle_release', release);
+    formData.append('module', module);
+    formData.append('impact_context', ngImpactContext);
+    testUrl = isEnterprise ? '/enterprise/nextgen/generate-from-release' : '/nextgen/generate-from-release';
+  }
+
+  try {
+    const res = await _apiFetch(testUrl, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
+    ngTestJobId = data.job_id;
+    ngTestPollCount = 0;
+    ngTestPollInterval = setInterval(ngPollTestGen, 2500);
+  } catch (err) {
+    _ngSetPhaseStatus(2, 'done', 'Failed');
+    const errEl = document.getElementById('ng-tests-error');
+    if (errEl) { errEl.classList.remove('hidden'); errEl.textContent = `Test generation failed: ${err.message}`; }
+    ngSetStep(4);
+    ngFinalise();
+  }
+}
+
+async function ngPollTestGen() {
+  if (!ngTestJobId) return;
+  if (++ngTestPollCount > MAX_POLL_CYCLES) {
+    clearInterval(ngTestPollInterval); ngTestPollInterval = null;
+    ngShowError('Phase 2 (Test Generation) timed out. The job may have stalled. Please try again.');
+    return;
+  }
+  try {
+    const res = await _apiFetch(`/status/${ngTestJobId}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (data.status === 'complete') {
+      clearInterval(ngTestPollInterval); ngTestPollInterval = null;
+      _ngSetPhaseStatus(2, 'done', `Done (${Math.round((Date.now()-ngPhase2Time)/1000)}s)`);
+      ngShowTestResult(data);
+      ngSetStep(4);
+      ngFinalise();
+    } else if (data.status === 'failed') {
+      clearInterval(ngTestPollInterval); ngTestPollInterval = null;
+      _ngSetPhaseStatus(2, 'done', data.error === 'no_cases' ? '0 cases' : 'Failed');
+      const card = document.getElementById('ng-tests-result-card');
+      if (card) card.classList.remove('hidden');
+      const errEl = document.getElementById('ng-tests-error');
+      if (errEl) { errEl.classList.remove('hidden'); errEl.textContent = data.error === 'no_cases' ? 'No test cases could be generated for this document.' : (data.error_message || 'Test generation failed.'); }
+      ngSetStep(4);
+      ngFinalise();
+    }
+  } catch (_) {}
+}
+
+function ngShowTestResult(data) {
+  const card = document.getElementById('ng-tests-result-card');
+  if (card) card.classList.remove('hidden');
+  const stats = (data.result && data.result.params) ? data.result.params : (data.result || {});
+  const elapsed = Math.round((Date.now() - ngPhase2Time) / 1000);
+  ngTestCaseCount = stats.test_case_count || stats.total_test_cases || 0;
+  const module = stats.module || stats.detected_module || '—';
+  const dlLink = data.job_id ? `<a class="ng-dl-inline" href="/download/${data.job_id}?format=excel" target="_blank">&#8659; Download</a>` : '';
+  const statsEl = document.getElementById('ng-tests-stats');
+  if (statsEl) statsEl.innerHTML = `<div class="ng-stat-row"><span class="ng-stat-item"><strong>${ngTestCaseCount || '—'}</strong> test cases</span><span class="ng-stat-dot">·</span><span class="ng-stat-item">Module: <strong>${module}</strong></span><span class="ng-stat-dot">·</span><span class="ng-stat-item">${elapsed}s</span>${dlLink ? '<span class="ng-stat-dot">·</span>' + dlLink : ''}</div>`;
+  const bodyEl = document.getElementById('ng-tests-body');
+  const summary = stats.executive_summary || stats.summary || '';
+  if (bodyEl) {
+    if (summary) bodyEl.innerHTML = `<div class="ng-result-summary">${escapeHtml(summary)}</div>`;
+    else bodyEl.innerHTML = `<p class="ng-result-empty-text">Test cases generated.${data.job_id ? ` <a href="/download/${data.job_id}?format=excel" target="_blank" style="color:var(--ib-red)">Download test suite</a>.` : ''}</p>`;
+  }
+}
+
+function ngFinalise() {
+  document.getElementById('ng-progress-card').classList.add('hidden');
+  const totalTime = Math.round((Date.now() - ngStartTime) / 1000);
+  const metricsBar = document.getElementById('ng-metrics-bar');
+  if (metricsBar) {
+    metricsBar.classList.remove('hidden');
+    const timeEl = document.getElementById('ng-metric-time');
+    if (timeEl) timeEl.textContent = formatElapsed(totalTime);
+    const tcEl = document.getElementById('ng-metric-tc');
+    if (tcEl) tcEl.textContent = ngTestCaseCount || '—';
+  }
+  document.getElementById('ng-run-btn').disabled = false;
+  document.getElementById('ng-run-note').textContent = 'Complete — run again with a different document';
+}
+
+function ngShowError(message) {
+  document.getElementById('ng-progress-card').classList.add('hidden');
+  const errCard = document.getElementById('ng-error-card');
+  if (errCard) errCard.classList.remove('hidden');
+  const errMsg = document.getElementById('ng-error-message');
+  if (errMsg) errMsg.textContent = message;
+  document.getElementById('ng-run-btn').disabled = false;
+  ngUpdateButton();
+}
+
+function ngReset() {
+  if (ngImpactPollInterval) { clearInterval(ngImpactPollInterval); ngImpactPollInterval = null; }
+  if (ngTestPollInterval) { clearInterval(ngTestPollInterval); ngTestPollInterval = null; }
+  ngImpactJobId = null; ngTestJobId = null; ngImpactContext = '';
+  ngClearFile();
+  ngSetStep(1);
+  ['ng-impact-result-card','ng-tests-result-card','ng-metrics-bar','ng-error-card','ng-progress-card'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+  document.getElementById('ng-state-idle').classList.remove('hidden');
+  document.getElementById('ng-run-btn').innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> Run Next Gen Analysis`;
+  ngUpdateButton();
+}
+
+function ngResetToIdle() {
+  if (!ngImpactPollInterval && !ngTestPollInterval) ngReset();
+}
+
+
+// ══════════════════════════════════════════════════════════════
+//  CONFIG WORKBOOK REVIEW  (cr prefix)
+// ══════════════════════════════════════════════════════════════
+
+let _crFile       = null;
+let _crStartTime  = 0;
+let _crElapsedInt = null;
+let _crResult     = null;
+
+// ── File selection ────────────────────────────────────────────
+
+function crOnFileSelected(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  _crFile = file;
+  const info = document.getElementById('cr-file-info');
+  info.textContent = `${file.name} — ${(file.size / 1024).toFixed(0)} KB`;
+  info.classList.remove('hidden');
+  document.getElementById('cr-drop-text').textContent = file.name;
+  document.getElementById('cr-review-btn').disabled = false;
+  document.getElementById('cr-btn-note').textContent = 'Ready to review';
+}
+
+// Drag-and-drop wiring
+document.addEventListener('DOMContentLoaded', function() {
+  const dz = document.getElementById('cr-drop-zone');
+  if (!dz) return;
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+  dz.addEventListener('drop', e => {
+    e.preventDefault();
+    dz.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) crOnFileSelected({ target: { files: [file] } });
+  });
+});
+
+// ── Start review ──────────────────────────────────────────────
+
+async function crStartReview() {
+  if (!_crFile) return;
+
+  document.getElementById('cr-idle-state').classList.add('hidden');
+  document.getElementById('cr-results-state').classList.add('hidden');
+  document.getElementById('cr-error-state').classList.add('hidden');
+  document.getElementById('cr-progress-state').classList.remove('hidden');
+
+  _crStartTime = Date.now();
+  _crElapsedInt = setInterval(() => {
+    document.getElementById('cr-elapsed').textContent =
+      Math.round((Date.now() - _crStartTime) / 1000) + 's';
+  }, 1000);
+
+  _crSetProgress(20, 'Parsing workbook sheets...');
+  setTimeout(() => _crSetProgress(55, 'Validating completeness...'), 700);
+  setTimeout(() => _crSetProgress(85, 'Generating test cases...'), 1400);
+
+  try {
+    const form = new FormData();
+    form.append('file', _crFile);
+    form.append('module', document.getElementById('cr-module').value);
+    form.append('oracle_release', document.getElementById('cr-oracle-release').value);
+    form.append('release_notes', document.getElementById('cr-release-notes').value);
+    form.append('generate_tests', document.getElementById('cr-gen-tests').checked ? 'true' : 'false');
+
+    const res = await _apiFetch('/api/review-config', { method: 'POST', body: form });
+    const data = await res.json();
+
+    clearInterval(_crElapsedInt);
+    const elapsed = Math.round((Date.now() - _crStartTime) / 1000);
+
+    if (!res.ok || !data.success) {
+      _crShowError(data.detail || data.error || 'Review failed.');
+      return;
+    }
+
+    _crResult = data;
+    _crSetProgress(100, 'Complete');
+    setTimeout(() => _crShowResults(data, elapsed), 300);
+
+  } catch (err) {
+    clearInterval(_crElapsedInt);
+    _crShowError(err.message || 'Unexpected error.');
+  }
+}
+
+function _crSetProgress(pct, msg) {
+  document.getElementById('cr-progress-bar').style.width = pct + '%';
+  document.getElementById('cr-progress-pct').textContent = pct + '%';
+  document.getElementById('cr-progress-msg').textContent = msg;
+  // Activate matching step indicator
+  const steps = [
+    { id: 'cr-step-parse',    threshold: 20 },
+    { id: 'cr-step-validate', threshold: 55 },
+    { id: 'cr-step-tests',    threshold: 85 },
+  ];
+  steps.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (el) el.classList.toggle('active', pct >= s.threshold);
+  });
+}
+
+// ── Show results ──────────────────────────────────────────────
+
+function _crShowResults(data, elapsedSecs) {
+  document.getElementById('cr-progress-state').classList.add('hidden');
+  document.getElementById('cr-results-state').classList.remove('hidden');
+
+  const v     = data.validation || {};
+  const score = v.completeness_score || 0;
+  const status = v.status || 'UNKNOWN';
+  const scoreColor = score >= 80 ? '#15803d' : score >= 60 ? '#b45309' : '#b91c1c';
+  const statusIcon = status === 'PASS' ? '✅' : status === 'WARNING' ? '⚠️' : '❌';
+
+  // Header meta
+  document.getElementById('cr-results-title').textContent = data.filename || 'Config Workbook Report';
+  document.getElementById('cr-results-subtitle').textContent =
+    `Module: ${data.module || 'General'} · Release ${data.oracle_release || '26A'} · ${data.config_items_count || 0} config items · ${(data.sheet_names || []).slice(0,4).join(', ')}`;
+  document.getElementById('cr-results-time').textContent = elapsedSecs + 's';
+
+  // Score badge in page header
+  const badge = document.getElementById('cr-score-badge');
+  if (badge) {
+    badge.innerHTML = `<span style="font-size:20px;font-weight:700;color:${scoreColor}">${score}/100</span><span style="font-size:11px;opacity:.8">${status}</span>`;
+    badge.style.display = 'flex';
+    badge.style.gap = '4px';
+    badge.style.alignItems = 'center';
+    badge.style.padding = '6px 14px';
+    badge.style.borderRadius = '6px';
+    badge.style.background = score >= 80 ? '#dcfce7' : score >= 60 ? '#fef3c7' : '#fee2e2';
+  }
+
+  // Stat tiles
+  document.getElementById('cr-stats-grid').innerHTML = `
+    <div class="stat-card"><div class="stat-value" style="color:${scoreColor}">${score}/100</div><div class="stat-label">Completeness ${statusIcon}</div></div>
+    <div class="stat-card"><div class="stat-value">${v.total_items || 0}</div><div class="stat-label">Config Items</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${(v.tbd_count||0)>0?'#b45309':'#15803d'}">${v.tbd_count || 0}</div><div class="stat-label">TBD / Pending</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:${(v.high_risk_tbd_count||0)>0?'#b91c1c':'#15803d'}">${v.high_risk_tbd_count || 0}</div><div class="stat-label">High-Risk TBD</div></div>
+    <div class="stat-card"><div class="stat-value">${data.test_cases_count || 0}</div><div class="stat-label">Tests Generated</div></div>
+  `;
+
+  // Issues
+  const issues = v.issues || [];
+  const issuesBox = document.getElementById('cr-issues-box');
+  if (issues.length) {
+    document.getElementById('cr-issues-list').innerHTML =
+      issues.map(i => `<li>${escapeHtml(i)}</li>`).join('');
+    issuesBox.classList.remove('hidden');
+  } else {
+    issuesBox.classList.add('hidden');
+  }
+
+  // High-risk TBD items
+  const hrItems = v.high_risk_tbd_items || [];
+  const hrBox = document.getElementById('cr-highrisk-box');
+  if (hrItems.length) {
+    document.getElementById('cr-highrisk-list').innerHTML = hrItems.map(i =>
+      `<li><strong>${escapeHtml(i.parameter)}</strong> <span style="color:var(--ib-text-2);font-size:12px">(Sheet: ${escapeHtml(i.sheet)})</span></li>`
+    ).join('');
+    hrBox.classList.remove('hidden');
+  } else {
+    hrBox.classList.add('hidden');
+  }
+
+  // Release impact — always shown (analysis always runs now)
+  const impact = data.impact;
+  const impactBox = document.getElementById('cr-impact-box');
+  if (impact) {
+    const risk      = impact.overall_risk_level || 'LOW';
+    const riskEmoji = risk === 'HIGH' ? '🔴' : risk === 'MEDIUM' ? '🟡' : '🟢';
+    const riskColor = risk === 'HIGH' ? '#b91c1c' : risk === 'MEDIUM' ? '#b45309' : '#15803d';
+    const rn        = impact.release_notes_provided;
+
+    const releaseTag = impact.oracle_release || data.oracle_release || '26A';
+    let html = `<div style="font-weight:700;font-size:13px;color:${riskColor};margin-bottom:10px">
+      ${riskEmoji} Overall Impact Risk: ${risk} &nbsp;·&nbsp;
+      Release <span style="background:#1e3c78;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px">${escapeHtml(releaseTag)}</span> &nbsp;·&nbsp;
+      ${impact.impacted_items_count||0} config items mapped &nbsp;·&nbsp;
+      ${impact.high_risk_count||0} high-priority areas
+      ${rn ? ' &nbsp;·&nbsp; <span style="color:#0ea5e9">📋 Release notes applied</span>' : ''}
+    </div>`;
+
+    // Impacted areas grouped cards
+    const areas = impact.impacted_areas || [];
+    if (areas.length) {
+      const highAreas = areas.filter(a => a.severity === 'HIGH');
+      const medAreas  = areas.filter(a => a.severity !== 'HIGH');
+
+      if (highAreas.length) {
+        html += `<div style="margin-bottom:8px;font-weight:600;font-size:11px;text-transform:uppercase;color:#b91c1c;letter-spacing:.04em">⚠️ High-Priority Areas to Test (${highAreas.length})</div>`;
+        html += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-bottom:14px">`;
+        highAreas.forEach(a => {
+          html += `<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:6px;padding:8px 10px;min-width:0">
+            <div style="font-weight:600;font-size:11px;color:#991b1b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.area)}</div>
+            <div style="font-size:10px;color:#6b7280;margin-top:3px;line-height:1.4">${escapeHtml(a.test_focus)}</div>
+            ${a.driven_by&&a.driven_by.length ? `<div style="font-size:10px;color:#9ca3af;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Driven by: ${a.driven_by.map(escapeHtml).join(', ')}</div>` : ''}
+          </div>`;
+        });
+        html += `</div>`;
+      }
+
+      if (medAreas.length) {
+        html += `<div style="margin-bottom:8px;font-weight:600;font-size:11px;text-transform:uppercase;color:#b45309;letter-spacing:.04em">📋 Medium-Priority Areas (${medAreas.length})</div>`;
+        html += `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;margin-bottom:14px">`;
+        medAreas.forEach(a => {
+          html += `<div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:6px;padding:8px 10px;min-width:0">
+            <div style="font-weight:600;font-size:11px;color:#92400e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${escapeHtml(a.area)}</div>
+            <div style="font-size:10px;color:#6b7280;margin-top:3px;line-height:1.4">${escapeHtml(a.test_focus)}</div>
+          </div>`;
+        });
+        html += `</div>`;
+      }
+    }
+
+    // TBD risks
+    const tbd = impact.tbd_risks || [];
+    if (tbd.length) {
+      html += `<div style="margin-bottom:6px;font-weight:600;font-size:11px;color:#6b7280">
+        ⏳ TBD Items — Impact Unknown Until Decided (${tbd.length})</div>`;
+      html += `<ul style="margin:0 0 10px 16px;padding:0;font-size:11px;color:#6b7280">` +
+        tbd.slice(0,6).map(t => `<li><b>${escapeHtml(t.parameter)}</b> (${escapeHtml(t.sheet)})</li>`).join('') +
+        `</ul>`;
+    }
+
+    // Recommendations
+    const recs = impact.recommendations || [];
+    if (recs.length) {
+      html += `<div style="margin-bottom:5px;font-weight:600;font-size:11px;text-transform:uppercase;color:#1e3c78;letter-spacing:.04em">
+        ✅ Recommendations</div>`;
+      html += `<ul class="cr-issues-list">` +
+        recs.map(r => `<li>${escapeHtml(r)}</li>`).join('') + `</ul>`;
+    }
+
+    document.getElementById('cr-impact-content').innerHTML = html;
+    impactBox.classList.remove('hidden');
+  } else {
+    impactBox.classList.add('hidden');
+  }
+
+  // Full markdown report
+  document.getElementById('cr-report-text').textContent = data.report || '';
+
+  // Download bar — enable buttons when files are ready
+  const excelBtn  = document.getElementById('cr-download-excel-btn');
+  const wordBtn   = document.getElementById('cr-download-word-btn');
+  const dlStatus  = document.getElementById('cr-download-status');
+  if (data.excel_file) {
+    excelBtn.disabled = false;
+    excelBtn.style.opacity = '1';
+    excelBtn.style.cursor  = 'pointer';
+  }
+  if (data.word_file) {
+    wordBtn.disabled = false;
+    wordBtn.style.opacity = '1';
+    wordBtn.style.cursor  = 'pointer';
+  }
+  if (data.excel_file && data.word_file) {
+    dlStatus.textContent = 'Ready to download';
+    dlStatus.style.color = '#15803d';
+  } else if (data.excel_file || data.word_file) {
+    dlStatus.textContent = 'Partial — one file ready';
+    dlStatus.style.color = '#b45309';
+  } else {
+    const err = data.excel_error || data.word_error || 'unknown error';
+    dlStatus.textContent = 'Generation failed: ' + err;
+    dlStatus.style.color = '#b91c1c';
+    dlStatus.title = [data.excel_error, data.word_error].filter(Boolean).join(' | ');
+  }
+}
+
+// ── Downloads ─────────────────────────────────────────────────
+
+function crDownloadExcel() {
+  if (!_crResult || !_crResult.excel_file) return;
+  const a = document.createElement('a');
+  a.href = `/api/config-download?filename=${encodeURIComponent(_crResult.excel_file)}&token=${_authToken || ''}`;
+  a.download = _crResult.excel_file;
+  a.click();
+}
+
+function crDownloadWord() {
+  if (!_crResult || !_crResult.word_file) return;
+  const a = document.createElement('a');
+  a.href = `/api/config-download?filename=${encodeURIComponent(_crResult.word_file)}&token=${_authToken || ''}`;
+  a.download = _crResult.word_file;
+  a.click();
+}
+
+// ── Error + reset ─────────────────────────────────────────────
+
+function _crShowError(msg) {
+  clearInterval(_crElapsedInt);
+  document.getElementById('cr-progress-state').classList.add('hidden');
+  document.getElementById('cr-error-msg').textContent = msg;
+  document.getElementById('cr-error-state').classList.remove('hidden');
+}
+
+function crReset() {
+  clearInterval(_crElapsedInt);
+  _crFile = null;
+  _crResult = null;
+  const fi = document.getElementById('cr-file-input');
+  if (fi) fi.value = '';
+  document.getElementById('cr-file-info').classList.add('hidden');
+  document.getElementById('cr-drop-text').textContent = 'Drop your Oracle config workbook here';
+  document.getElementById('cr-review-btn').disabled = true;
+  document.getElementById('cr-btn-note').textContent = 'Upload a config workbook to begin';
+  const badge = document.getElementById('cr-score-badge');
+  if (badge) badge.style.display = 'none';
+  document.getElementById('cr-oracle-release').value = '26A';
+  document.getElementById('cr-release-notes').value = '';
+  document.getElementById('cr-gen-tests').checked = true;
+  // Reset download bar
+  ['cr-download-excel-btn','cr-download-word-btn'].forEach(id => {
+    const b = document.getElementById(id);
+    b.disabled = true; b.style.opacity = '.5'; b.style.cursor = 'not-allowed';
+  });
+  const dlStatus = document.getElementById('cr-download-status');
+  if (dlStatus) { dlStatus.textContent = 'Generating files\u2026'; dlStatus.style.color = '#94a3b8'; }
+  ['cr-results-state','cr-error-state','cr-progress-state'].forEach(id =>
+    document.getElementById(id).classList.add('hidden'));
+  document.getElementById('cr-idle-state').classList.remove('hidden');
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── FDD GENERATOR MODULE ─────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── State ────────────────────────────────────────────────────────────────────
+let fddFiles          = [];   // Array of File objects
+let fddJobId          = null;
+let fddPollTimer      = null;
+let fddPollCount      = 0;
+let fddCurrentData    = null;
+let fddElapsedInt     = null;
+let fddStartTime      = null;
+
+const FDD_TEXT_EXT  = new Set(['.pdf','.docx','.doc','.txt','.md','.xlsx','.xls']);
+const FDD_IMAGE_EXT = new Set(['.png','.jpg','.jpeg','.gif','.webp']);
+const FDD_VIDEO_EXT = new Set(['.mp4','.mov','.avi','.webm','.mkv']);
+const FDD_AUDIO_EXT = new Set(['.mp3','.wav','.m4a']);
+const FDD_MAX_MB    = 200;
+
+const FDD_STEPS = [
+  'Uploading files',
+  'Extracting content',
+  'Synthesising FDD elements',
+  'Generating document sections',
+  'Building test cases',
+  'Creating exports',
+  'Complete',
+];
+
+// ── File type helpers ─────────────────────────────────────────────────────────
+
+function _fddFileIcon(ext) {
+  if (FDD_IMAGE_EXT.has(ext)) return '🖼';
+  if (FDD_VIDEO_EXT.has(ext)) return '🎬';
+  if (FDD_AUDIO_EXT.has(ext)) return '🔊';
+  if (ext === '.pdf')         return '📄';
+  if (ext === '.docx' || ext === '.doc') return '📝';
+  if (ext === '.xlsx' || ext === '.xls') return '📊';
+  return '📃';
+}
+
+function _fddFileExt(file) {
+  return '.' + file.name.split('.').pop().toLowerCase();
+}
+
+function _fddAllowed(ext) {
+  return FDD_TEXT_EXT.has(ext) || FDD_IMAGE_EXT.has(ext) || FDD_VIDEO_EXT.has(ext) || FDD_AUDIO_EXT.has(ext);
+}
+
+// ── Drop zone ─────────────────────────────────────────────────────────────────
+
+function fddDragOver(e) {
+  e.preventDefault();
+  document.getElementById('fdd-drop-zone').classList.add('drag-over');
+}
+
+function fddDragLeave(e) {
+  document.getElementById('fdd-drop-zone').classList.remove('drag-over');
+}
+
+function fddDrop(e) {
+  e.preventDefault();
+  document.getElementById('fdd-drop-zone').classList.remove('drag-over');
+  _fddAddFiles(Array.from(e.dataTransfer.files));
+}
+
+function fddFilesSelected(input) {
+  // input may be an HTMLInputElement (onchange="fddFilesSelected(this)") or FileList
+  const files = input instanceof FileList ? input : (input.files || []);
+  _fddAddFiles(Array.from(files));
+  if (input instanceof HTMLInputElement) input.value = '';
+}
+
+function _fddAddFiles(incoming) {
+  const errors = [];
+  incoming.forEach(f => {
+    const ext = _fddFileExt(f);
+    if (!_fddAllowed(ext)) { errors.push(`${f.name}: unsupported type`); return; }
+    if (f.size > FDD_MAX_MB * 1024 * 1024) { errors.push(`${f.name}: exceeds ${FDD_MAX_MB} MB limit`); return; }
+    if (fddFiles.some(x => x.name === f.name && x.size === f.size)) return; // dedupe
+    fddFiles.push(f);
+  });
+  if (errors.length) alert('Some files were skipped:\n' + errors.join('\n'));
+  _fddRenderFileList();
+  fddUpdateButton();
+}
+
+function _fddRenderFileList() {
+  const list = document.getElementById('fdd-file-list');
+  const zone = document.getElementById('fdd-drop-zone');
+  if (!list) return;
+
+  if (fddFiles.length === 0) {
+    list.innerHTML = '';
+    zone.classList.remove('has-file');
+    document.getElementById('fdd-drop-text').textContent = 'Drop files here or click to browse';
+    return;
+  }
+
+  zone.classList.add('has-file');
+  document.getElementById('fdd-drop-text').textContent = `${fddFiles.length} file${fddFiles.length > 1 ? 's' : ''} ready`;
+
+  list.innerHTML = fddFiles.map((f, i) => {
+    const ext = _fddFileExt(f);
+    return `<div class="fdd-file-item">
+      <span class="fdd-file-icon">${_fddFileIcon(ext)}</span>
+      <span class="fdd-file-name" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</span>
+      <span class="fdd-file-size">${formatFileSize(f.size)}</span>
+      <button class="fdd-file-remove" onclick="fddRemoveFile(${i})" title="Remove">&times;</button>
+    </div>`;
+  }).join('');
+}
+
+function fddRemoveFile(idx) {
+  fddFiles.splice(idx, 1);
+  _fddRenderFileList();
+  fddUpdateButton();
+}
+
+// ── Provider ──────────────────────────────────────────────────────────────────
+
+function fddSelectProvider(p) {
+  _applyProviderUI('fdd', p);
+  fddUpdateButton();
+}
+
+function fddToggleKey() {
+  const input = document.getElementById('fdd-api-key');
+  const btn   = document.getElementById('fdd-toggle-key-btn');
+  if (!input) return;
+  if (input.type === 'password') { input.type = 'text'; btn.textContent = '🙈'; }
+  else { input.type = 'password'; btn.innerHTML = '&#128065;'; }
+}
+
+// ── Button state ──────────────────────────────────────────────────────────────
+
+function fddUpdateButton() {
+  const btn = document.getElementById('fdd-generate-btn');
+  if (!btn) return;
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const hasKey  = isEnterprise || _hasSavedKey('fdd');
+  const hasFile = fddFiles.length > 0;
+  const running = !!fddPollTimer;
+  btn.disabled = !hasKey || !hasFile || running;
+
+  const note = document.getElementById('fdd-btn-note');
+  if (note) {
+    if (!hasFile)       note.textContent = 'Add at least one file to begin';
+    else if (!hasKey)   note.textContent = 'Enter your API key to begin';
+    else if (running)   note.textContent = 'Generation in progress…';
+    else                note.textContent = `Ready — ${fddFiles.length} file${fddFiles.length > 1 ? 's' : ''} queued`;
+  }
+}
+
+// ── Step tracker (TG-style horizontal steps) ──────────────────────────────────
+
+const FDD_PSTEPS = ['fdd-pstep-uploading','fdd-pstep-parsing','fdd-pstep-generating','fdd-pstep-exporting'];
+
+function _fddUpdateSteps(status, message) {
+  const msg = (message || '').toLowerCase();
+  let active = 0;
+  if (status === 'queued' || msg.includes('upload'))                                         active = 0;
+  else if (msg.includes('extract') || msg.includes('pars') || status === 'parsing')          active = 1;
+  else if (msg.includes('synth') || msg.includes('section') || status === 'generating')      active = 2;
+  else if (msg.includes('export') || msg.includes('build') || msg.includes('test case'))     active = 3;
+  else if (status === 'analyzing')                                                            active = 1;
+  FDD_PSTEPS.forEach((id, i) => {
+    if (i < active)      _setStep(id, 'done');
+    else if (i === active) _setStep(id, 'active');
+    else                 _setStep(id, null);
+  });
+}
+
+function _fddResetSteps() {
+  FDD_PSTEPS.forEach(id => _setStep(id, null));
+}
+
+// ── Generate ──────────────────────────────────────────────────────────────────
+
+async function fddGenerate() {
+  const isEnterprise = getPortalMode() === 'enterprise';
+  const apiKey = isEnterprise ? null : _getApiKey('fdd');
+  if (!isEnterprise && !apiKey) { alert('Please enter your API key.'); return; }
+  if (fddFiles.length === 0)    { alert('Please add at least one file.'); return; }
+
+  fddJobId       = null;
+  fddCurrentData = null;
+  fddStartTime   = Date.now();
+
+  // Show progress UI
+  document.getElementById('fdd-idle-card')?.classList.add('hidden');
+  document.getElementById('fdd-result-panel')?.classList.add('hidden');
+  document.getElementById('fdd-error-card')?.classList.add('hidden');
+  document.getElementById('fdd-progress-card')?.classList.remove('hidden');
+
+  _fddResetSteps();
+  _fddUpdateSteps('queued', '');
+  _fddSetProgressBar(5);
+  const msgEl = document.getElementById('fdd-progress-msg');
+  if (msgEl) msgEl.textContent = 'Uploading files…';
+  const elEl = document.getElementById('fdd-elapsed');
+  if (elEl) elEl.textContent = '0s';
+
+  fddElapsedInt = setInterval(() => {
+    const el = document.getElementById('fdd-elapsed');
+    if (el) el.textContent = formatElapsed((Date.now() - fddStartTime) / 1000);
+  }, 1000);
+
+  document.getElementById('fdd-generate-btn').disabled = true;
+
+  const formData = new FormData();
+  fddFiles.forEach(f => formData.append('files', f));
+
+  const projectName = (document.getElementById('fdd-project-name')?.value || '').trim();
+  if (projectName) formData.append('project_name', projectName);
+
+  if (!isEnterprise) {
+    formData.append('api_key',  apiKey);
+    formData.append('provider', document.getElementById('fdd-provider').value);
+    const model = (document.getElementById('fdd-model')?.value || '').trim();
+    if (model) formData.append('model', model);
+  }
+
+  const endpoint = isEnterprise ? '/enterprise/fdd/generate' : '/fdd/generate';
+  try {
+    const res  = await _apiFetch(endpoint, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
+    fddJobId = data.job_id;
+    fddPollCount = 0;
+    fddPollTimer = setInterval(fddPoll, POLL_INTERVAL_MS);
+  } catch (err) {
+    _fddShowError(err.message || 'Submission failed');
+  }
+}
+
+// ── Poll ──────────────────────────────────────────────────────────────────────
+
+async function fddPoll() {
+  if (!fddJobId) return;
+  if (++fddPollCount > MAX_POLL_CYCLES) {
+    clearInterval(fddPollTimer); fddPollTimer = null;
+    clearInterval(fddElapsedInt); fddElapsedInt = null;
+    _fddShowError('Job is taking too long and may have stalled. Please try again.');
+    return;
+  }
+  try {
+    const res  = await _apiFetch(`/status/${fddJobId}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Poll failed');
+
+    const status  = data.status;
+    const message = data.message || '';
+    const pct     = data.progress ?? 0;
+
+    _fddUpdateSteps(status, message);
+    _fddSetProgressBar(pct);
+    const lbl = document.getElementById('fdd-progress-msg');
+    if (lbl) lbl.textContent = message || 'Processing…';
+
+    if (status === 'complete') {
+      clearInterval(fddPollTimer);
+      fddPollTimer = null;
+      clearInterval(fddElapsedInt);
+      fddElapsedInt = null;
+      FDD_PSTEPS.forEach(id => _setStep(id, 'done'));
+      _fddSetProgressBar(100);
+      const elapsed = fddStartTime ? (Date.now() - fddStartTime) / 1000 : 0;
+      fddCurrentData = data.result;
+      _fddShowResult(data.result, elapsed);
+    } else if (status === 'failed') {
+      clearInterval(fddPollTimer);
+      fddPollTimer = null;
+      clearInterval(fddElapsedInt);
+      fddElapsedInt = null;
+      _fddShowError(message || 'Generation failed');
+    }
+  } catch (err) {
+    // Transient network error — keep polling
+    console.warn('FDD poll error:', err.message);
+  }
+}
+
+function _fddSetProgressBar(pct) {
+  const v = Math.min(100, Math.max(0, pct));
+  const bar = document.getElementById('fdd-progress-bar');
+  if (bar) bar.style.width = v + '%';
+  const pctEl = document.getElementById('fdd-progress-pct');
+  if (pctEl) pctEl.textContent = Math.round(v) + '%';
+}
+
+// ── Result rendering ──────────────────────────────────────────────────────────
+
+const FDD_SECTION_TITLES = [
+  '', // 0 unused
+  'Executive Summary',
+  'Project Overview & Scope',
+  'Functional Requirements',
+  'Business Process Flows',
+  'Data Requirements & Integration',
+  'System Configuration',
+  'User Roles & Security',
+  'Test Cases & Acceptance Criteria',
+  'Implementation Risks & Mitigations',
+  'Appendix',
+];
+
+function _fddShowResult(result, elapsedSecs) {
+  if (!result) { _fddShowError('No result data received'); return; }
+
+  document.getElementById('fdd-progress-card')?.classList.add('hidden');
+  document.getElementById('fdd-idle-card')?.classList.add('hidden');
+  document.getElementById('fdd-result-panel')?.classList.remove('hidden');
+
+  // Stats
+  const tcCount  = (result.test_cases || []).length;
+  const frCount  = (result.synthesis?.functional_requirements || []).length;
+  const bpCount  = (result.synthesis?.business_processes || []).length;
+  const srcCount = (result.source_files || []).length;
+
+  const banner = document.getElementById('fdd-result-banner');
+  if (banner) {
+    banner.innerHTML = [
+      { val: tcCount,  lbl: 'Test Cases',     color: 'var(--ib-red)' },
+      { val: frCount,  lbl: 'Functional Reqs', color: '#7c3aed' },
+      { val: bpCount,  lbl: 'Processes',       color: '#0891b2' },
+      { val: srcCount, lbl: 'Source Files',    color: '#059669' },
+    ].map(s => `<div class="stat-card" style="--color:${s.color}">
+      <span class="stat-value">${s.val}</span>
+      <div class="stat-label">${s.lbl}</div>
+    </div>`).join('');
+  }
+
+  const subtitle = document.getElementById('fdd-results-subtitle');
+  if (subtitle) subtitle.textContent = `${srcCount} source file${srcCount !== 1 ? 's' : ''} · ${tcCount} test case${tcCount !== 1 ? 's' : ''} generated`;
+
+  if (elapsedSecs !== undefined) {
+    const el = document.getElementById('fdd-result-time');
+    if (el) el.textContent = formatElapsed(elapsedSecs);
+  }
+
+  fddSwitchTab('preview');
+  fddUpdateButton();
+}
+
+function fddSwitchTab(name) {
+  ['preview','testcases','rawjson'].forEach(t => {
+    document.getElementById(`fdd-tab-${t}`)?.classList.toggle('active', t === name);
+    document.getElementById(`fdd-panel-${t}`)?.classList.toggle('hidden', t !== name);
+  });
+
+  if (name === 'preview')   _fddRenderPreview();
+  if (name === 'testcases') _fddRenderTestCases(fddCurrentData?.test_cases || []);
+  if (name === 'rawjson')   _fddRenderRawJson();
+}
+
+function _fddRenderPreview() {
+  const container = document.getElementById('fdd-preview-content') || document.getElementById('fdd-sections-container');
+  if (!container || !fddCurrentData) return;
+
+  const sections = fddCurrentData.sections || {};
+  const html = [];
+
+  for (let i = 1; i <= 10; i++) {
+    const key  = `section_${i}`;
+    const data = sections[key];
+    if (!data) continue;
+    const title = FDD_SECTION_TITLES[i] || `Section ${i}`;
+    html.push(`<div class="fdd-section-card">
+      <div class="fdd-section-header" onclick="_fddToggleSection(this)">
+        <span class="fdd-section-num">§${i}</span>
+        <span class="fdd-section-title">${escapeHtml(title)}</span>
+        <span class="fdd-section-chevron">▾</span>
+      </div>
+      <div class="fdd-section-body">
+        ${_fddRenderSection(i, data)}
+      </div>
+    </div>`);
+  }
+
+  container.innerHTML = html.join('') || '<p class="fdd-empty">No sections generated.</p>';
+}
+
+function _fddToggleSection(header) {
+  const body = header.nextElementSibling;
+  const chev = header.querySelector('.fdd-section-chevron');
+  if (!body) return;
+  const collapsed = body.classList.toggle('collapsed');
+  if (chev) chev.textContent = collapsed ? '▸' : '▾';
+}
+
+function _fddRenderSection(num, data) {
+  if (!data || typeof data !== 'object') return '<p class="fdd-empty">No content.</p>';
+  const parts = [];
+
+  // Render common fields depending on section type
+  const renderParagraph = v => `<p class="fdd-para">${escapeHtml(String(v || ''))}</p>`;
+  const renderList = arr => Array.isArray(arr) && arr.length
+    ? `<ul class="fdd-list">${arr.map(x => `<li>${escapeHtml(String(x))}</li>`).join('')}</ul>`
+    : '';
+  const renderKV = obj => {
+    if (!obj || typeof obj !== 'object') return '';
+    return Object.entries(obj).map(([k, v]) => {
+      const label = k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+      const val   = Array.isArray(v) ? renderList(v) : `<span>${escapeHtml(String(v || ''))}</span>`;
+      return `<div class="fdd-kv"><span class="fdd-kv-key">${escapeHtml(label)}</span>${val}</div>`;
+    }).join('');
+  };
+
+  // Section 8 test cases handled in separate tab — skip preview here
+  if (num === 8) {
+    const tcCount = (fddCurrentData?.test_cases || []).length;
+    return `<p class="fdd-para">This section contains <strong>${tcCount} test case${tcCount !== 1 ? 's' : ''}</strong>. Switch to the <em>Test Cases</em> tab for the full listing.</p>`;
+  }
+
+  // Generic rendering: iterate top-level keys
+  for (const [k, v] of Object.entries(data)) {
+    const label = k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+    if (Array.isArray(v)) {
+      if (v.length === 0) continue;
+      if (typeof v[0] === 'object') {
+        // Array of objects (e.g. requirements, processes)
+        parts.push(`<h4 class="fdd-subhead">${escapeHtml(label)}</h4>`);
+        v.forEach((item, idx) => {
+          parts.push(`<div class="fdd-sub-card">${renderKV(item)}</div>`);
+        });
+      } else {
+        parts.push(`<h4 class="fdd-subhead">${escapeHtml(label)}</h4>${renderList(v)}`);
+      }
+    } else if (v && typeof v === 'object') {
+      parts.push(`<h4 class="fdd-subhead">${escapeHtml(label)}</h4>${renderKV(v)}`);
+    } else if (v !== null && v !== undefined && v !== '') {
+      parts.push(`<div class="fdd-kv"><span class="fdd-kv-key">${escapeHtml(label)}</span><span>${escapeHtml(String(v))}</span></div>`);
+    }
+  }
+
+  return parts.join('') || '<p class="fdd-empty">No content.</p>';
+}
+
+// ── Test Cases tab ────────────────────────────────────────────────────────────
+
+function _fddRenderTestCases(tcs) {
+  const container = document.getElementById('fdd-tc-list') || document.getElementById('fdd-tc-table-container');
+  if (!container) return;
+  if (!tcs || tcs.length === 0) {
+    container.innerHTML = '<p class="fdd-empty">No test cases generated.</p>';
+    return;
+  }
+  _fddRenderTCFiltered(tcs, '');
+}
+
+function fddFilterTC(query) {
+  const tcs = fddCurrentData?.test_cases || [];
+  _fddRenderTCFiltered(tcs, query);
+}
+
+function _fddRenderTCFiltered(tcs, query) {
+  const container = document.getElementById('fdd-tc-list') || document.getElementById('fdd-tc-table-container');
+  if (!container) return;
+  const q = (query || '').toLowerCase();
+  const filtered = q ? tcs.filter(tc =>
+    (tc.tc_id || '').toLowerCase().includes(q) ||
+    (tc.title || '').toLowerCase().includes(q) ||
+    (tc.process_area || '').toLowerCase().includes(q) ||
+    (tc.test_type || '').toLowerCase().includes(q)
+  ) : tcs;
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<p class="fdd-empty">No matching test cases.</p>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(tc => {
+    const steps = (tc.steps || []).map((s, i) =>
+      `<li><strong>${s.step_no || i + 1}.</strong> ${escapeHtml(s.action || '')} <em>→ ${escapeHtml(s.expected_result || '')}</em></li>`
+    ).join('');
+    const preconds = (tc.preconditions || []).map(p => `<li>${escapeHtml(p)}</li>`).join('');
+    return `<div class="fdd-tc-card">
+      <div class="fdd-tc-header">
+        <span class="fdd-tc-id">${escapeHtml(tc.tc_id || '')}</span>
+        <span class="fdd-tc-title">${escapeHtml(tc.title || '')}</span>
+        <span class="fdd-tc-badge fdd-tc-type">${escapeHtml(tc.test_type || '')}</span>
+        <span class="fdd-tc-badge fdd-tc-area">${escapeHtml(tc.process_area || '')}</span>
+      </div>
+      ${preconds ? `<div class="fdd-tc-section"><strong>Preconditions:</strong><ul>${preconds}</ul></div>` : ''}
+      ${steps ? `<div class="fdd-tc-section"><strong>Steps:</strong><ol>${steps}</ol></div>` : ''}
+      ${tc.expected_result ? `<div class="fdd-tc-section"><strong>Expected Result:</strong> <span>${escapeHtml(tc.expected_result)}</span></div>` : ''}
+      ${tc.pass_criteria ? `<div class="fdd-tc-section"><strong>Pass Criteria:</strong> <span>${escapeHtml(tc.pass_criteria)}</span></div>` : ''}
+    </div>`;
+  }).join('');
+}
+
+// ── Raw JSON tab ──────────────────────────────────────────────────────────────
+
+function _fddRenderRawJson() {
+  const el = document.getElementById('fdd-raw-json');
+  if (!el || !fddCurrentData) return;
+  try {
+    el.textContent = JSON.stringify(fddCurrentData.synthesis || fddCurrentData, null, 2);
+  } catch {
+    el.textContent = '(unable to serialise result)';
+  }
+}
+
+// ── Download ──────────────────────────────────────────────────────────────────
+
+async function fddDownload(format) {
+  if (!fddJobId) return;
+  const btn = document.getElementById(`fdd-dl-${format}`);
+  if (btn) { btn.disabled = true; btn.textContent = 'Downloading…'; }
+  try {
+    const res = await _apiFetch(`/download/${fddJobId}?format=${format}`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Download failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    const cd   = res.headers.get('content-disposition') || '';
+    const fnMatch = cd.match(/filename[^;=\n]*=["']?([^"'\n;]+)/i);
+    a.href     = url;
+    a.download = fnMatch ? fnMatch[1] : `FDD_${fddJobId.slice(0,8)}.${format === 'word' ? 'docx' : format === 'pdf' ? 'pdf' : 'xlsx'}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    alert('Download failed: ' + err.message);
+  } finally {
+    const labels = { word: 'Word (.docx)', pdf: 'PDF', excel: 'Excel (.xlsx)' };
+    if (btn) { btn.disabled = false; btn.textContent = labels[format] || format; }
+  }
+}
+
+// ── Error ─────────────────────────────────────────────────────────────────────
+
+function _fddShowError(msg) {
+  clearInterval(fddPollTimer);  fddPollTimer  = null;
+  clearInterval(fddElapsedInt); fddElapsedInt = null;
+
+  document.getElementById('fdd-progress-card')?.classList.add('hidden');
+
+  const errCard = document.getElementById('fdd-error-card');
+  if (errCard) {
+    errCard.classList.remove('hidden');
+    const msgEl = document.getElementById('fdd-error-msg');
+    if (msgEl) msgEl.textContent = msg;
+  } else {
+    alert('FDD Error: ' + msg);
+  }
+
+  fddUpdateButton();
+}
+
+// ── Cancel / Reset ────────────────────────────────────────────────────────────
+
+async function fddCancel() {
+  if (fddJobId) {
+    try { await _apiFetch(`/jobs/${fddJobId}`, { method: 'DELETE' }); } catch {}
+  }
+  fddResetToIdle();
+}
+
+function fddResetToIdle() {
+  clearInterval(fddPollTimer);  fddPollTimer  = null;
+  clearInterval(fddElapsedInt); fddElapsedInt = null;
+  fddJobId       = null;
+  fddCurrentData = null;
+  fddStartTime   = null;
+
+  document.getElementById('fdd-idle-card')?.classList.remove('hidden');
+  document.getElementById('fdd-progress-card')?.classList.add('hidden');
+  document.getElementById('fdd-error-card')?.classList.add('hidden');
+  document.getElementById('fdd-result-panel')?.classList.add('hidden');
+
+  _fddSetProgressBar(0);
+  _fddResetSteps();
+
+  const msgEl = document.getElementById('fdd-progress-msg');
+  if (msgEl) msgEl.textContent = 'Starting…';
+  const elEl = document.getElementById('fdd-elapsed');
+  if (elEl) elEl.textContent = '0s';
+
+  fddUpdateButton();
+}
+
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// EST — TEST ESTIMATION ENGINE
+// ═══════════════════════════════════════════════════════════════════════════════
+
+let _estTaxonomy   = null;
+let _estLastResult = null;
+
+async function estInit() {
+  if (_estTaxonomy) return;
+  try {
+    const res  = await _apiFetch('/api/estimation/taxonomy');
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Failed to load taxonomy');
+    _estTaxonomy = data;
+    estBuildModuleSelector();
+  } catch (err) {
+    const el = document.getElementById('est-module-selector');
+    if (el) el.innerHTML = `<div style="color:#DC2626;font-size:12px;">Could not load taxonomy: ${err.message}</div>`;
+  }
+}
+
+function estBuildModuleSelector() {
+  if (!_estTaxonomy) return;
+  const container = document.getElementById('est-module-selector');
+  if (!container) return;
+  container.innerHTML = '';
+  const standard   = Object.entries(_estTaxonomy).filter(([, v]) =>  v.standard);
+  const specialist = Object.entries(_estTaxonomy).filter(([, v]) => !v.standard);
+  standard.forEach(([name, data]) => container.appendChild(_estBuildL0Card(name, data, true)));
+  const specLabel = document.createElement('div');
+  specLabel.style.cssText = 'font-size:11px;font-weight:600;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.05em;padding:10px 0 4px;';
+  specLabel.textContent = 'SPECIALIST — expand to include';
+  container.appendChild(specLabel);
+  specialist.forEach(([name, data]) => container.appendChild(_estBuildL0Card(name, data, false)));
+}
+
+function _estBuildL0Card(l0Name, l0Data, expanded) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.style.cssText = 'margin-bottom:6px;padding:10px 12px;';
+  const hdr = document.createElement('div');
+  hdr.style.cssText = 'display:flex;align-items:center;gap:8px;cursor:pointer;user-select:none;';
+  const cb = document.createElement('input');
+  cb.type = 'checkbox';
+  cb.id   = `est-l0-${l0Data.code}`;
+  cb.style.cssText = 'width:14px;height:14px;cursor:pointer;accent-color:#EA1B3D;flex-shrink:0;';
+  cb.addEventListener('change', () => _estL0Changed(l0Name, l0Data.code));
+  const lbl = document.createElement('label');
+  lbl.htmlFor = cb.id;
+  lbl.style.cssText = 'font-weight:600;font-size:13px;color:#1F2937;cursor:pointer;flex:1;';
+  lbl.textContent = l0Name;
+  const badge = document.createElement('span');
+  badge.style.cssText = 'font-size:10px;font-weight:600;color:#6B7280;background:#F3F4F6;padding:1px 5px;border-radius:3px;';
+  badge.textContent = l0Data.code;
+  const l3info = document.createElement('span');
+  l3info.style.cssText = 'font-size:10px;color:#9CA3AF;';
+  l3info.textContent = `${l0Data.l3_count} L3s`;
+  const arrow = document.createElement('span');
+  arrow.className = 'est-arrow';
+  arrow.style.cssText = 'font-size:10px;color:#9CA3AF;';
+  arrow.textContent = expanded ? '▲' : '▼';
+  hdr.append(cb, lbl, badge, l3info, arrow);
+  hdr.addEventListener('click', (e) => {
+    if (e.target === cb) return;
+    const body = card.querySelector('[data-l1-body]');
+    if (!body) return;
+    const visible = body.style.display !== 'none';
+    body.style.display = visible ? 'none' : 'block';
+    arrow.textContent  = visible ? '▼' : '▲';
+  });
+  const body = document.createElement('div');
+  body.setAttribute('data-l1-body', '1');
+  body.style.cssText = `display:${expanded ? 'block' : 'none'};margin-top:8px;padding-top:8px;border-top:1px solid #F3F4F6;`;
+  (l0Data.l1s || []).forEach(l1 => {
+    const row = document.createElement('div');
+    row.style.cssText = 'display:flex;align-items:center;gap:6px;padding:3px 0;';
+    const l1cb   = document.createElement('input');
+    const safeId = `est-l1-${l0Data.code}-${l1.name.replace(/[^a-zA-Z0-9]/g, '_')}`;
+    l1cb.type = 'checkbox';
+    l1cb.id   = safeId;
+    l1cb.dataset.l0 = l0Name;
+    l1cb.dataset.l1 = l1.name;
+    l1cb.style.cssText = 'width:13px;height:13px;cursor:pointer;accent-color:#EA1B3D;flex-shrink:0;';
+    l1cb.addEventListener('change', estUpdateEstimateButton);
+    const l1lbl = document.createElement('label');
+    l1lbl.htmlFor = safeId;
+    l1lbl.style.cssText = 'font-size:12px;color:#374151;cursor:pointer;flex:1;';
+    l1lbl.textContent = l1.name;
+    const l3badge = document.createElement('span');
+    l3badge.style.cssText = 'font-size:10px;color:#9CA3AF;white-space:nowrap;';
+    l3badge.textContent = `${l1.l3_count} L3s`;
+    row.append(l1cb, l1lbl, l3badge);
+    body.appendChild(row);
+  });
+  card.append(hdr, body);
+  return card;
+}
+
+function _estL0Changed(l0Name, l0Code) {
+  const l0cb    = document.getElementById(`est-l0-${l0Code}`);
+  const checked = l0cb ? l0cb.checked : false;
+  document.querySelectorAll('#est-module-selector [data-l1]').forEach(cb => {
+    if (cb.dataset.l0 === l0Name) cb.checked = checked;
+  });
+  if (checked) {
+    const card = l0cb?.closest('.card');
+    if (card) {
+      const body  = card.querySelector('[data-l1-body]');
+      const arrow = card.querySelector('.est-arrow');
+      if (body)  body.style.display = 'block';
+      if (arrow) arrow.textContent  = '▲';
+    }
+  }
+  estUpdateEstimateButton();
+}
+
+function _estGetScope() {
+  const scope = {};
+  document.querySelectorAll('#est-module-selector [data-l1]:checked').forEach(cb => {
+    const l0 = cb.dataset.l0;
+    const l1 = cb.dataset.l1;
+    if (!scope[l0]) scope[l0] = [];
+    scope[l0].push(l1);
+  });
+  return scope;
+}
+
+function estUpdateEstimateButton() {
+  const hasScope = Object.keys(_estGetScope()).length > 0;
+  const btn  = document.getElementById('est-calculate-btn');
+  const hint = document.getElementById('est-calc-hint');
+  if (btn)  btn.disabled       = !hasScope;
+  if (hint) hint.style.display = hasScope ? 'none' : 'inline';
+}
+
+function estShowUatFields() {
+  const phase   = document.getElementById('est-phase')?.value || 'full';
+  const showUat = phase === 'uat' || phase === 'full';
+  const fields  = document.getElementById('est-uat-fields');
+  if (fields) fields.style.display = showUat ? 'block' : 'none';
+}
+
+function estToggleManualCount() {
+  const on  = document.getElementById('est-manual-count-toggle')?.checked;
+  const fld = document.getElementById('est-manual-count-field');
+  if (fld) fld.style.display = on ? 'block' : 'none';
+  // grey out coverage when manual — it no longer affects SIT count
+  const cov = document.getElementById('est-coverage');
+  if (cov) cov.disabled = !!on;
+  estUpdateEstimateButton();
+}
+
+async function estCalculate() {
+  const scope = _estGetScope();
+  if (!Object.keys(scope).length) { alert('Please select at least one L1 process.'); return; }
+  const phaseVal    = document.getElementById('est-phase')?.value || 'full';
+  const phases      = phaseVal === 'full' ? ['sit', 'e2e', 'uat'] : [phaseVal];
+  const manualOn    = document.getElementById('est-manual-count-toggle')?.checked;
+  const manualCount = manualOn ? (parseInt(document.getElementById('est-manual-count')?.value) || 0) : 0;
+  const payload  = {
+    selected_scope:      scope,
+    phases,
+    coverage:            document.getElementById('est-coverage')?.value               || 'full',
+    oic_flows:           parseInt(document.getElementById('est-oic')?.value)          || 0,
+    fbdi_objects:        parseInt(document.getElementById('est-fbdi')?.value)         || 0,
+    ai_assisted:         document.getElementById('est-ai-toggle')?.checked            ?? true,
+    team_experience:     document.getElementById('est-experience')?.value             || 'experienced',
+    uat_personas:        parseInt(document.getElementById('est-uat-personas')?.value) || 5,
+    sme_availability:    document.getElementById('est-sme')?.value                    || 'good',
+    uat_cycles:          parseInt(document.getElementById('est-uat-cycles')?.value)   || 1,
+    manual_script_count: manualCount,
+  };
+  _estShowState('progress');
+  try {
+    const res  = await _apiFetch('/api/estimation/calculate', { method: 'POST', body: JSON.stringify(payload) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Calculation failed');
+    _estShowResults(data);
+  } catch (err) {
+    _estShowState('error');
+    const el = document.getElementById('est-error-msg');
+    if (el) el.textContent = err.message;
+  }
+}
+
+function _estShowResults(data) {
+  _estLastResult = data;
+  const c = data.combined;
+  _estSetText('est-metric-scripts', c.total_scripts.toLocaleString());
+  _estSetText('est-metric-days',    c.total_days.toFixed(1) + ' days');
+  _estSetText('est-metric-weeks',   c.calendar_weeks + ' wks');
+  _estSetText('est-metric-team',    c.team_size + ' people');
+  const savingEl = document.getElementById('est-ai-saving');
+  if (savingEl) {
+    savingEl.style.display = c.ai_saving_vs_manual_percent > 0 ? 'block' : 'none';
+    if (c.ai_saving_vs_manual_percent > 0)
+      savingEl.textContent = `\u26a1 ${c.ai_saving_vs_manual_percent}% faster than manual scripting with AI assistance`;
+  }
+  // Show manual override notice if active
+  const modeEl = document.getElementById('est-mode-badge');
+  if (modeEl) {
+    if (c.script_count_mode === 'manual') {
+      modeEl.style.display = 'inline-block';
+      modeEl.textContent   = `\u270F Manual override: ${c.manual_script_count.toLocaleString()} SIT scripts`;
+    } else {
+      modeEl.style.display = 'none';
+    }
+  }
+  _estBuildPhaseTabs(data);
+  _estBuildTeamTable(c.team_composition);
+  _estShowState('results');
+}
+
+function _estBuildPhaseTabs(data) {
+  const tabBar = document.getElementById('est-phase-tabs');
+  const panels = document.getElementById('est-phase-panels');
+  if (!tabBar || !panels) return;
+  tabBar.innerHTML = ''; panels.innerHTML = '';
+  data.combined.phases.forEach((phase, i) => {
+    const phaseData = data[phase];
+    if (!phaseData) return;
+    const btn = document.createElement('button');
+    btn.className   = 'fdd-tab' + (i === 0 ? ' active' : '');
+    btn.textContent = phase.toUpperCase();
+    btn.onclick = () => {
+      tabBar.querySelectorAll('.fdd-tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      panels.querySelectorAll('[data-phase-panel]').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`est-panel-${phase}`)?.classList.remove('hidden');
+    };
+    tabBar.appendChild(btn);
+    const panel = document.createElement('div');
+    panel.id = `est-panel-${phase}`;
+    panel.setAttribute('data-phase-panel', phase);
+    if (i > 0) panel.classList.add('hidden');
+    panel.innerHTML = _estPhaseHTML(phase, phaseData);
+    panels.appendChild(panel);
+  });
+}
+
+function _estPhaseHTML(phase, d) {
+  const td  = 'padding:6px 10px;border:1px solid #E5E7EB;font-size:12px;';
+  const th  = td + 'background:#F9FAFB;font-weight:600;';
+  const tot = td + 'background:#FFF0F2;font-weight:600;';
+  const alt = td + 'background:#F9FAFB;';
+  if (phase === 'sit') {
+    const chainHTML = (d.chains||[]).map(c => `<div style="font-size:12px;padding:2px 0;">\u2022 <strong>${c.name}</strong> &mdash; ${c.minutes===0?'<span style="color:#10B981">Reuse (0 min)</span>':c.minutes+' min setup'}</div>`).join('');
+    return `<table style="width:100%;border-collapse:collapse;">
+      <tr><th style="${th}text-align:left;">Activity</th><th style="${th}text-align:right;width:120px;">Person-Days</th></tr>
+      <tr><td style="${td}">Script Generation (AI)</td><td style="${td}text-align:right;">${d.write_days}</td></tr>
+      <tr><td style="${alt}">Analyst Review (all scripts, avg 8 min)</td><td style="${alt}text-align:right;">${d.review_all_days}</td></tr>
+      <tr><td style="${td}">Lead Review (complex 30%, 6 min)</td><td style="${td}text-align:right;">${d.review_lead_days}</td></tr>
+      <tr><td style="${alt}">Test Execution</td><td style="${alt}text-align:right;">${d.exec_days}</td></tr>
+      <tr><td style="${td}">Data Setup (chain model)</td><td style="${td}text-align:right;">${d.data_days}</td></tr>
+      <tr><td style="${alt}">Defect Buffer (15%)</td><td style="${alt}text-align:right;">${d.buffer_days}</td></tr>
+      <tr><td style="${tot}">TOTAL SIT &mdash; ${d.scripts} scripts</td><td style="${tot}text-align:right;">${d.total_days}</td></tr>
+    </table>${chainHTML?`<div style="margin-top:10px;"><div style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;margin-bottom:4px;">Data Chains</div>${chainHTML}</div>`:''}`;
+  }
+  if (phase === 'e2e') {
+    return `<table style="width:100%;border-collapse:collapse;">
+      <tr><th style="${th}text-align:left;">Activity</th><th style="${th}text-align:left;width:130px;">Owner</th><th style="${th}text-align:right;width:120px;">Person-Days</th></tr>
+      <tr><td style="${td}">Flow Composition (link existing SIT scripts)</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.compose_days}</td></tr>
+      <tr><td style="${alt}">Gap Script Writing (${d.gap_scripts} new bridging scripts)</td><td style="${alt}">Your team</td><td style="${alt}text-align:right;">${d.gap_write_days}</td></tr>
+      <tr><td style="${td}">Scenario Execution (all ${d.scenarios} flows)</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.exec_days}</td></tr>
+      <tr><td style="${alt}">Data Setup (reuse from SIT)</td><td style="${alt}">Your team</td><td style="${alt}text-align:right;">${d.data_days}</td></tr>
+      <tr><td style="${td}">Defect Buffer (25% cross-module)</td><td style="${td}">Shared</td><td style="${td}text-align:right;">${d.buffer_days}</td></tr>
+      <tr><td style="${tot}" colspan="2">TOTAL E2E &mdash; ${d.scenarios} scenarios (${d.gap_scripts} new scripts)</td><td style="${tot}text-align:right;">${d.total_days}</td></tr>
+    </table>`;
+  }
+  if (phase === 'uat') {
+    const facilit_d = Math.round(((d.your_effort_days||0) - (d.signoff_days||0) - (d.adapt_days||0) - (d.write_days||0) - (d.data_id_days||0)) * 10) / 10;
+    return `<table style="width:100%;border-collapse:collapse;">
+      <tr><th style="${th}text-align:left;">Activity</th><th style="${th}text-align:left;width:130px;">Owner</th><th style="${th}text-align:right;width:120px;">Person-Days</th></tr>
+      <tr><td style="${td}">Script Adaptation (reused scripts)</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.adapt_days}</td></tr>
+      <tr><td style="${alt}">Data Identification (all scripts)</td><td style="${alt}">Your team</td><td style="${alt}text-align:right;">${d.data_id_days}</td></tr>
+      <tr><td style="${td}">New Script Writing (${d.new_scripts} scripts)</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.write_days}</td></tr>
+      <tr><td style="${alt}">Test Facilitation</td><td style="${alt}">Your team</td><td style="${alt}text-align:right;">${facilit_d}</td></tr>
+      <tr><td style="${td}">Sign-off per pillar</td><td style="${td}">Your team</td><td style="${td}text-align:right;">${d.signoff_days}</td></tr>
+      <tr><td style="${alt}">UAT Execution (\u00d7${d.uat_cycles} cycle)</td><td style="${alt}"><strong>Client (SMEs)</strong></td><td style="${alt}text-align:right;">${d.exec_days}</td></tr>
+      <tr><td style="${td}">Defect Buffer (20%)</td><td style="${td}">Shared</td><td style="${td}text-align:right;">${d.buffer_days}</td></tr>
+      <tr><td style="${tot}" colspan="2">TOTAL UAT &mdash; ${d.scripts} scripts (${d.sit_reused} SIT + ${d.e2e_reused} E2E reused + ${d.new_scripts} new)</td><td style="${tot}text-align:right;">${d.total_days}</td></tr>
+    </table>`;
+  }
+  return '';
+}
+
+function _estBuildTeamTable(team) {
+  const el = document.getElementById('est-team-table');
+  if (!el || !team?.length) return;
+  const td = 'padding:5px 8px;border:1px solid #E5E7EB;font-size:12px;';
+  const th = td + 'background:#F9FAFB;font-weight:600;';
+  el.innerHTML = `<div style="font-size:11px;font-weight:600;color:#6B7280;text-transform:uppercase;margin-bottom:6px;">Recommended Team</div>
+    <table style="width:100%;border-collapse:collapse;">
+      <tr><th style="${th}">Role</th><th style="${th}text-align:center;width:50px;">#</th><th style="${th}text-align:center;width:110px;">Utilization</th></tr>
+      ${team.map((t,i)=>`<tr style="${i%2?'background:#F9FAFB;':''}"><td style="${td}">${t.role}</td><td style="${td}text-align:center;">${t.count}</td><td style="${td}text-align:center;">${t.utilization}</td></tr>`).join('')}
+    </table>`;
+}
+
+async function estExport() {
+  if (!_estLastResult) return;
+  const btn = document.getElementById('est-export-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Exporting\u2026'; }
+  try {
+    const res = await _apiFetch('/api/estimation/export', { method: 'POST', body: JSON.stringify(_estLastResult) });
+    if (!res.ok) { const e = await res.json(); throw new Error(e.detail || 'Export failed'); }
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url; a.download = `Oracle_Test_Estimation_${new Date().toISOString().slice(0,10)}.xlsx`;
+    a.click(); URL.revokeObjectURL(url);
+  } catch (err) { alert('Export failed: ' + err.message); }
+  finally { if (btn) { btn.disabled = false; btn.textContent = '\u{1F4E5} Download Excel'; } }
+}
+
+function _estShowState(state) {
+  ['idle','progress','results','error'].forEach(s => {
+    const el = document.getElementById(`est-state-${s}`);
+    if (el) el.classList.toggle('hidden', s !== state);
+  });
+}
+
+function estResetToIdle() { _estLastResult = null; _estShowState('idle'); }
+
+function _estSetText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }

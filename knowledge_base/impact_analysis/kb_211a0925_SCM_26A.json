@@ -1,0 +1,377 @@
+{
+  "kb_id": "211a0925-6518-4c5a-83d8-ceef09f114c4",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-26T18:20:38.318663+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "SCM",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "breaking",
+    "financials - general ledger",
+    "financials - payables",
+    "fulfillment",
+    "human capital management - core hr",
+    "inventory",
+    "item master",
+    "lot number",
+    "order management",
+    "platform - security console",
+    "procurement - purchasing",
+    "projects - project management",
+    "scm",
+    "scm - order management",
+    "serial number",
+    "shipping",
+    "subinventory",
+    "supply chain",
+    "supply chain management - inventory",
+    "warehouse"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 6,
+    "breaking_changes": 1,
+    "elapsed_seconds": 12.1
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Supply Chain Management - Inventory",
+      "severity": "High",
+      "severity_justification": "Due to significant changes in inventory management and tracking, which may impact existing workflows and integrations.",
+      "impact_description": "Enhanced inventory tracking and management capabilities, including improved serialization and lot control. The release also introduces new features for inventory optimization and automated replenishment. These changes will simplify inventory management but require reconfiguration of existing settings and potentially impact downstream systems.",
+      "affected_features": [
+        "Inventory Management",
+        "Item Master"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory Management",
+      "key_changes": [
+        "Enhanced serialization",
+        "Automated replenishment"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "The enhanced budgeting and forecasting capabilities, while beneficial, require review and testing to ensure accurate financial reporting and compliance.",
+      "impact_description": "The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This change requires review and testing to ensure accurate financial reporting and compliance with financial regulations.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "Enhanced budgeting and forecasting"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "The changes to the Functional Setup Manager and business rules for person and address attributes require thorough validation to ensure data integrity and compliance.",
+      "impact_description": "The Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and setup workflows. Additionally, business rules are expanding for person name and address attributes, requiring comprehensive validation. This change affects core HR processes and requires thorough testing to ensure compliance and data integrity.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Person and Address Attributes"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "key_changes": [
+        "Direct launch of Redwood setup pages",
+        "Expanded business rules for person and address attributes"
+      ]
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "severity": "Medium",
+      "severity_justification": "The introduction of new procurement analytics and reporting capabilities is beneficial but requires review and testing to ensure they meet business needs and are accurately configured.",
+      "impact_description": "New procurement analytics and reporting capabilities have been introduced, providing more detailed insights into procurement processes. These changes require review and testing to ensure they meet business needs and are accurately configured.",
+      "affected_features": [
+        "Procurement Analytics",
+        "Reporting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "key_changes": [
+        "New procurement analytics and reporting"
+      ]
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "severity": "Low",
+      "severity_justification": "The minor UI updates and enhancements to project management workflows are beneficial but do not significantly impact existing processes or integrations.",
+      "impact_description": "Minor UI updates and enhancements to project management workflows have been introduced, improving the user experience and efficiency of project management processes.",
+      "affected_features": [
+        "Project Management Workflows",
+        "UI Updates"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "key_changes": [
+        "Minor UI updates",
+        "Enhanced project management workflows"
+      ]
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "severity": "High",
+      "severity_justification": "The changes to security roles and access controls require thorough review and testing to ensure they are correctly configured and do not inadvertently restrict necessary access.",
+      "impact_description": "Changes to security roles and access controls have been introduced, enhancing the granularity and flexibility of security configurations. These changes require thorough review and testing to ensure they are correctly configured and do not inadvertently restrict necessary access.",
+      "affected_features": [
+        "Security Roles",
+        "Access Controls"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "key_changes": [
+        "Enhanced security roles and access controls"
+      ]
+    },
+    {
+      "module_name": "SCM - Order Management",
+      "severity": "Medium",
+      "severity_justification": "The enhancements to order management processes, including improved order fulfillment and tracking, require review and testing to ensure they meet business needs and are accurately configured.",
+      "impact_description": "Enhancements to order management processes have been introduced, including improved order fulfillment and tracking capabilities. These changes require review and testing to ensure they meet business needs and are accurately configured.",
+      "affected_features": [
+        "Order Fulfillment",
+        "Order Tracking"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Order Management",
+      "key_changes": [
+        "Improved order fulfillment and tracking"
+      ]
+    },
+    {
+      "module_name": "Financials - Payables",
+      "severity": "High",
+      "severity_justification": "The improvements to invoice imaging and intelligent document recognition, along with new fields and validation rules for supplier bank accounts, require careful review and testing to ensure accurate payment processing and compliance.",
+      "impact_description": "Improvements to invoice imaging and intelligent document recognition have been introduced, potentially requiring reconfiguration of existing services or templates. New fields and validation rules for supplier bank accounts have also been added, impacting supplier master data and payment runs.",
+      "affected_features": [
+        "Invoice Imaging",
+        "Intelligent Document Recognition",
+        "Supplier Bank Account Validation"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Financials > Payables",
+      "key_changes": [
+        "Enhanced invoice imaging and intelligent document recognition",
+        "New supplier bank account validation rules"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "Review and update approval management engine rules to ensure compliance with business policies and align with the 26A release changes.",
+      "action_required": "Review and update existing approval rules to ensure they are compatible with the new features and changes introduced in the 26A release.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Medium",
+      "description": "The changes to reporting capabilities, including new procurement analytics, require review and update of BIP report templates to ensure they accurately reflect business needs and the new data available.",
+      "action_required": "Review and update existing BIP report templates to incorporate new data elements and analytics capabilities introduced in the 26A release.",
+      "module": "Procurement",
+      "navigation_path": "Navigator > Reporting and Analytics > BIP Reports"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "High",
+      "description": "Several profile options have been updated or introduced in the 26A release, affecting various modules including Financials, HCM, and SCM. These changes require thorough review and configuration to ensure they align with business requirements.",
+      "action_required": "Review and update profile options to ensure they are correctly configured for the 26A release, considering the impact on Financials, HCM, and SCM processes.",
+      "module": "Financials",
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options"
+    },
+    {
+      "config_area": "Lookups",
+      "severity": "Medium",
+      "description": "New lookups have been introduced in the 26A release to support enhanced features in modules such as SCM and Projects. These lookups require review and update to ensure they are correctly configured and aligned with business needs.",
+      "action_required": "Review and update existing lookups to incorporate new values and meanings introduced in the 26A release, ensuring they are correctly configured for SCM and Projects.",
+      "module": "Supply Chain Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Breaking",
+      "description": "The Purchase Orders REST API has been updated with new fields and parameters to support enhanced procurement features. This change requires immediate attention to ensure compatibility with existing integrations.",
+      "recommended_action": "Update existing integrations to incorporate the new fields and parameters in the Purchase Orders REST API, ensuring compatibility with the 26A release changes.",
+      "module": "Procurement",
+      "affected_systems": [
+        "Downstream Procurement System",
+        "External Supplier Portal"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/supplierInvoices",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The Supplier Invoices REST API has been enhanced with improved invoice imaging and intelligent document recognition capabilities, requiring review and testing to ensure accurate invoice processing.",
+      "recommended_action": "Review and test the updated Supplier Invoices REST API to ensure it meets business needs and is accurately configured for improved invoice imaging and intelligent document recognition.",
+      "module": "Financials",
+      "affected_systems": [
+        "Accounts Payable System",
+        "Supplier Portal"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/projects",
+      "severity": "Low",
+      "change_type": "New",
+      "description": "A new Projects REST API has been introduced to support enhanced project management features, providing more detailed project information and control.",
+      "recommended_action": "Evaluate the new Projects REST API for potential use in integrating project management processes, ensuring it aligns with business needs and existing system architectures.",
+      "module": "Projects",
+      "affected_systems": [
+        "Project Management Tool",
+        "Resource Allocation System"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The changes to procurement processes, including the introduction of new approval rules and enhanced invoice imaging, necessitate thorough regression testing to ensure accurate PO creation and approval routing.",
+      "test_scope": "Test the creation of standard purchase orders with various scenarios, including different approval rules, invoice imaging, and 3-way match validation, to ensure accurate PO processing and approval.",
+      "test_scenarios": [
+        "Create PO with unit price above tolerance and verify approval routing",
+        "Create PO with missing or incorrect invoice images and verify error handling"
+      ],
+      "estimated_cycles": 3,
+      "module": "Procurement"
+    },
+    {
+      "area": "Financials > General Ledger > Budgeting and Forecasting",
+      "priority": "P2",
+      "rationale": "The enhanced budgeting and forecasting capabilities require review and testing to ensure they meet business needs and are accurately configured.",
+      "test_scope": "Test the new budgeting and forecasting features to ensure they provide accurate and detailed financial planning, and that they are correctly integrated with existing financial processes.",
+      "test_scenarios": [
+        "Create a budget plan and verify budget lines and amounts",
+        "Perform forecasting and verify forecasted amounts and trends"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials"
+    },
+    {
+      "area": "HCM > Core HR > Person and Address Attributes",
+      "priority": "P1",
+      "rationale": "The changes to person and address attributes, including the expansion of business rules, necessitate thorough regression testing to ensure data integrity and compliance.",
+      "test_scope": "Test the creation and update of person and address attributes, including the application of expanded business rules, to ensure data integrity and compliance with regulatory requirements.",
+      "test_scenarios": [
+        "Create a new person record and verify address validation",
+        "Update an existing person record and verify business rule application"
+      ],
+      "estimated_cycles": 3,
+      "module": "Human Capital Management"
+    },
+    {
+      "area": "SCM > Inventory > Item Master",
+      "priority": "P2",
+      "rationale": "The enhancements to inventory management and tracking require review and testing to ensure they meet business needs and are accurately configured.",
+      "test_scope": "Test the new inventory management features, including item master and serialization, to ensure accurate inventory tracking and control.",
+      "test_scenarios": [
+        "Create a new item master record and verify serialization",
+        "Update an existing item master record and verify inventory tracking"
+      ],
+      "estimated_cycles": 2,
+      "module": "Supply Chain Management"
+    },
+    {
+      "area": "Projects > Project Management > Project Planning",
+      "priority": "P3",
+      "rationale": "The minor UI updates and enhancements to project management workflows require review and testing to ensure they meet business needs and are user-friendly.",
+      "test_scope": "Test the new project planning features, including UI updates and workflow enhancements, to ensure they are intuitive and support efficient project planning.",
+      "test_scenarios": [
+        "Create a new project plan and verify UI updates",
+        "Update an existing project plan and verify workflow enhancements"
+      ],
+      "estimated_cycles": 1,
+      "module": "Projects"
+    },
+    {
+      "area": "Financials > Payables > Supplier Invoices",
+      "priority": "P1",
+      "rationale": "The improvements to invoice imaging and intelligent document recognition, along with new supplier bank account validation rules, necessitate thorough regression testing to ensure accurate invoice processing and payment.",
+      "test_scope": "Test the creation and processing of supplier invoices, including invoice imaging and intelligent document recognition, as well as supplier bank account validation, to ensure accurate payment processing and compliance.",
+      "test_scenarios": [
+        "Create a new supplier invoice and verify invoice imaging",
+        "Update an existing supplier invoice and verify intelligent document recognition"
+      ],
+      "estimated_cycles": 3,
+      "module": "Financials"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Approval Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update approval management engine rules to ensure compliance with business policies and align with the 26A release changes.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update BIP Report Templates",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review and update existing BIP report templates to incorporate new data elements and analytics capabilities introduced in the 26A release.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Configure Profile Options",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update profile options to ensure they are correctly configured for the 26A release, considering the impact on Financials, HCM, and SCM processes.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Update Lookups",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review and update existing lookups to incorporate new values and meanings introduced in the 26A release, ensuring they are correctly configured for SCM and Projects.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-003"
+      ]
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Test Procurement REST API",
+      "priority": "Immediate",
+      "category": "Integration",
+      "description": "Update existing integrations to incorporate the new fields and parameters in the Purchase Orders REST API, ensuring compatibility with the 26A release changes.",
+      "owner_role": "Technical Architect",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant enhancements and changes across various modules, necessitating thorough review, testing, and configuration to ensure a smooth transition. The overall risk rating for this release is High, primarily due to the breaking changes and mandatory configurations in modules such as SCM, Financials, and HCM. The top three high-risk areas are the changes to procurement processes, the enhancements to financials and accounting, and the updates to human capital management. Critical immediate actions include reviewing and updating approval rules, configuring profile options, and testing the procurement REST API. The estimated total testing effort is substantial, requiring careful planning and resource allocation. Based on the analysis, a go/no-go recommendation will depend on the successful completion of these critical actions and thorough regression testing."
+}
