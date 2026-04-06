@@ -1,0 +1,536 @@
+{
+  "kb_id": "38b3da54-0bc0-4a30-a82b-66540dabd86c",
+  "entry_type": "test_generation",
+  "created_at": "2026-03-15T18:33:53.099175+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "SCM",
+    "oracle_release": "22C",
+    "doc_type": "TDD",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "a327b864-1c07-4e3f-befd-da36555e043c_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": "Inventory Management"
+  },
+  "keywords": [
+    "22c",
+    "categorize",
+    "classifications",
+    "define",
+    "fulfillment",
+    "inventory",
+    "item master",
+    "items",
+    "lot number",
+    "order management",
+    "receive",
+    "scm",
+    "serial number",
+    "shipping",
+    "subinventory",
+    "supply chain",
+    "tdd",
+    "using",
+    "warehouse"
+  ],
+  "summary": {
+    "scenarios_count": 3,
+    "test_cases_count": 5,
+    "requirements_count": 2,
+    "elapsed_seconds": 24.1,
+    "positive_count": 2,
+    "negative_count": 2,
+    "boundary_count": 1,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Inventory Management",
+    "module": "SCM",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Inbound Materials Management",
+        "description": "The Inventory Inbound Material Management processes involve Receiving Agent, Warehouse Operator, Warehouse Manager and Inventory Manager roles. This process is relevant for all orders having as destination type Inventory.",
+        "roles": [
+          "Receiving Agent",
+          "Warehouse Operator",
+          "Warehouse Manager",
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Active supplier with payment terms",
+          "Item with price list",
+          "Open budget period"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Receiving",
+        "workflow_steps": [
+          "Create Purchase Order",
+          "Receive Load",
+          "Inspect Material",
+          "Put Away Loads"
+        ],
+        "business_rules": [
+          "Material received is of acceptable quantity and quality",
+          "Material is delivered to the appropriate stock location"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Manage Inventory",
+        "description": "Manage inventory to improve inventory visibility, ensure inventory accuracy, reduce inventory levels, and control inventory operations.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Active inventory organization",
+          "Item with inventory levels"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Inventory Management",
+        "workflow_steps": [
+          "Review Inventory Balances",
+          "Define ABC Classifications",
+          "Perform Cycle Counting"
+        ],
+        "business_rules": [
+          "Inventory levels are updated after receipt or shipment",
+          "Cycle counting is performed periodically"
+        ],
+        "complexity": "Low",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-003",
+        "name": "Outbound Materials Management",
+        "description": "Manage outbound logistics quickly and accurately process shipments and satisfy customer demand.",
+        "roles": [
+          "Shipping Agent",
+          "Warehouse Operator"
+        ],
+        "preconditions": [
+          "Active customer with shipping address",
+          "Item with inventory levels"
+        ],
+        "navigation_path": "Navigator > Inventory Management > Shipping",
+        "workflow_steps": [
+          "Reserve Inventory",
+          "Manage and Release Pick Waves",
+          "Pick Loads"
+        ],
+        "business_rules": [
+          "Inventory is reserved for sales orders",
+          "Pick waves are released to warehouse"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "Receive inventory items using one screen and monitor inbound receiving activities.",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Inventory item is received and updated in the system",
+        "validation_rules": [
+          "Item Number: mandatory, max 30 chars",
+          "Quantity: mandatory, numeric, > 0"
+        ],
+        "business_rules": [
+          "Material received is of acceptable quantity and quality"
+        ],
+        "field_definitions": [
+          {
+            "field": "Item Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 30,
+            "valid_values": null,
+            "default_value": null
+          },
+          {
+            "field": "Quantity",
+            "type": "number",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": null,
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid item number: Item number is invalid or does not exist"
+        ],
+        "data_elements": [
+          "Item Number",
+          "Quantity"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative",
+          "Boundary"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "description": "Define ABC Classifications to categorize inventory using ABC classification techniques.",
+        "process_id": "BP-002",
+        "acceptance_criteria": "ABC classification is defined and updated for the item",
+        "validation_rules": [
+          "ABC Classification: mandatory, valid values: A, B, C"
+        ],
+        "business_rules": [
+          "ABC classification is used to identify high-value and critical inventory"
+        ],
+        "field_definitions": [
+          {
+            "field": "ABC Classification",
+            "type": "lookup",
+            "mandatory": true,
+            "max_length": null,
+            "valid_values": [
+              "A",
+              "B",
+              "C"
+            ],
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Invalid ABC classification: ABC classification is invalid or does not exist"
+        ],
+        "data_elements": [
+          "ABC Classification"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "SCM-001",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validate the process of receiving inventory items using one screen and monitoring inbound receiving activities.",
+      "tc_name": "SCM - Inventory Management - Receive Inventory - Positive",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as Receiving Agent role",
+        "Active supplier with payment terms exists",
+        "Item with price list exists"
+      ],
+      "test_data": {
+        "Item Number": "INV-TEST-001",
+        "Quantity": "100"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to the Receive Inventory screen",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receive Inventory",
+          "test_data_value": null,
+          "expected_result": "The Receive Inventory screen is displayed with the item number and quantity fields."
+        },
+        {
+          "step_no": 2,
+          "action": "Enter the item number and quantity",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Item Number and Quantity fields",
+          "test_data_value": "INV-TEST-001, 100",
+          "expected_result": "The item number and quantity are saved successfully."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Save and Close button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "The inventory item is received and updated in the system."
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the inventory balance",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Inventory Balance field",
+          "test_data_value": null,
+          "expected_result": "The inventory balance is updated to reflect the received quantity."
+        }
+      ],
+      "expected_final_outcome": "The inventory item is received and the inventory balance is updated.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create a new supplier and item, and ensure that the payment terms and price list are configured.",
+      "automation_feasibility": "High",
+      "automation_notes": "The test case can be automated using Oracle's automation tools, such as Oracle Test Automation.",
+      "oracle_notes": "The Receive Inventory screen is a standard feature in Oracle SCM, and the test case validates the expected behavior of this feature.",
+      "created_date": "2026-03-16"
+    },
+    {
+      "s_no": 2,
+      "tc_id": "SCM-002",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validate the error message when the item number is invalid.",
+      "tc_name": "SCM - Inventory Management - Receive Inventory - Negative",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Receiving Agent role",
+        "Active supplier with payment terms exists",
+        "Item with price list exists"
+      ],
+      "test_data": {
+        "Item Number": "Invalid-Item",
+        "Quantity": "100"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to the Receive Inventory screen",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receive Inventory",
+          "test_data_value": null,
+          "expected_result": "The Receive Inventory screen is displayed with the item number and quantity fields."
+        },
+        {
+          "step_no": 2,
+          "action": "Enter the item number and quantity",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Item Number and Quantity fields",
+          "test_data_value": "Invalid-Item, 100",
+          "expected_result": "An error message is displayed indicating that the item number is invalid."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Save and Close button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "The error message is displayed, and the inventory item is not received."
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the error message",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Error Message field",
+          "test_data_value": null,
+          "expected_result": "The error message 'Invalid item number: Item number is invalid or does not exist' is displayed."
+        }
+      ],
+      "expected_final_outcome": "The inventory item is not received, and an error message is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Invalid item number: Item number is invalid or does not exist",
+      "test_data_setup": "Create a new supplier and item, and ensure that the payment terms and price list are configured.",
+      "automation_feasibility": "High",
+      "automation_notes": "The test case can be automated using Oracle's automation tools, such as Oracle Test Automation.",
+      "oracle_notes": "The error message is a standard feature in Oracle SCM, and the test case validates the expected behavior of this feature.",
+      "created_date": "2026-03-16"
+    },
+    {
+      "s_no": 3,
+      "tc_id": "SCM-003",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validate the maximum length of the item number field.",
+      "tc_name": "SCM - Inventory Management - Receive Inventory - Boundary",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "Logged in as Receiving Agent role",
+        "Active supplier with payment terms exists",
+        "Item with price list exists"
+      ],
+      "test_data": {
+        "Item Number": "INV-TEST-001-123456789012345678901234567890",
+        "Quantity": "100"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to the Receive Inventory screen",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receive Inventory",
+          "test_data_value": null,
+          "expected_result": "The Receive Inventory screen is displayed with the item number and quantity fields."
+        },
+        {
+          "step_no": 2,
+          "action": "Enter the item number and quantity",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Item Number and Quantity fields",
+          "test_data_value": "INV-TEST-001-123456789012345678901234567890, 100",
+          "expected_result": "An error message is displayed indicating that the item number exceeds the maximum length."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Save and Close button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "The error message is displayed, and the inventory item is not received."
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the error message",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Error Message field",
+          "test_data_value": null,
+          "expected_result": "The error message 'Item number exceeds the maximum length of 30 characters' is displayed."
+        }
+      ],
+      "expected_final_outcome": "The inventory item is not received, and an error message is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Item number exceeds the maximum length of 30 characters",
+      "test_data_setup": "Create a new supplier and item, and ensure that the payment terms and price list are configured.",
+      "automation_feasibility": "High",
+      "automation_notes": "The test case can be automated using Oracle's automation tools, such as Oracle Test Automation.",
+      "oracle_notes": "The error message is a standard feature in Oracle SCM, and the test case validates the expected behavior of this feature.",
+      "created_date": "2026-03-16"
+    },
+    {
+      "s_no": 4,
+      "tc_id": "SCM-004",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validate the process of defining ABC classifications to categorize inventory.",
+      "tc_name": "SCM - Inventory Management - Define ABC Classification - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Inventory Manager role",
+        "Active inventory organization exists",
+        "Item with inventory levels exists"
+      ],
+      "test_data": {
+        "ABC Classification": "A"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to the Define ABC Classification screen",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Define ABC Classification",
+          "test_data_value": null,
+          "expected_result": "The Define ABC Classification screen is displayed with the ABC classification field."
+        },
+        {
+          "step_no": 2,
+          "action": "Enter the ABC classification",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "ABC Classification field",
+          "test_data_value": "A",
+          "expected_result": "The ABC classification is saved successfully."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Save and Close button",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "The ABC classification is updated, and the item is categorized."
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the ABC classification",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "ABC Classification field",
+          "test_data_value": null,
+          "expected_result": "The ABC classification 'A' is displayed, and the item is categorized accordingly."
+        }
+      ],
+      "expected_final_outcome": "The ABC classification is updated, and the item is categorized.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create a new inventory organization and item, and ensure that the inventory levels are configured.",
+      "automation_feasibility": "High",
+      "automation_notes": "The test case can be automated using Oracle's automation tools, such as Oracle Test Automation.",
+      "oracle_notes": "The Define ABC Classification screen is a standard feature in Oracle SCM, and the test case validates the expected behavior of this feature.",
+      "created_date": "2026-03-16"
+    },
+    {
+      "s_no": 5,
+      "tc_id": "SCM-005",
+      "scenario_id": "TS-002",
+      "requirement_id": "FR-002",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validate the error message when the ABC classification is invalid.",
+      "tc_name": "SCM - Inventory Management - Define ABC Classification - Negative",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Inventory Manager role",
+        "Active inventory organization exists",
+        "Item with inventory levels exists"
+      ],
+      "test_data": {
+        "ABC Classification": "Invalid-Classification"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to the Define ABC Classification screen",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Define ABC Classification",
+          "test_data_value": null,
+          "expected_result": "The Define ABC Classification screen is displayed with the ABC classification field."
+        },
+        {
+          "step_no": 2,
+          "action": "Enter the ABC classification",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "ABC Classification field",
+          "test_data_value": "Invalid-Classification",
+          "expected_result": "An error message is displayed indicating that the ABC classification is invalid."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Save and Close button",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "The error message is displayed, and the ABC classification is not updated."
+        },
+        {
+          "step_no": 4,
+          "action": "Verify the error message",
+          "navigation_path": "Navigator > Supply Chain Execution > Inventory Management",
+          "ui_element": "Error Message field",
+          "test_data_value": null,
+          "expected_result": "The error message 'Invalid ABC classification: ABC classification is invalid or does not exist' is displayed."
+        }
+      ],
+      "expected_final_outcome": "The ABC classification is not updated, and an error message is displayed.",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Invalid ABC classification: ABC classification is invalid or does not exist",
+      "test_data_setup": "Create a new inventory organization and item, and ensure that the inventory levels are configured.",
+      "automation_feasibility": "High",
+      "automation_notes": "The test case can be automated using Oracle's automation tools, such as Oracle Test Automation.",
+      "oracle_notes": "The error message is a standard feature in Oracle SCM, and the test case validates the expected behavior of this feature.",
+      "created_date": "2026-03-16"
+    }
+  ]
+}

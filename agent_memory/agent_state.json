@@ -1,0 +1,309 @@
+{
+  "oracle_knowledge": {
+    "facts": [],
+    "best_practices": [
+      {
+        "practice": "Always include Navigator > login step as Step 1 in Oracle Fusion test cases",
+        "area": "test_structure"
+      },
+      {
+        "practice": "Use realistic Oracle Fusion test data: actual item numbers (AS54888), PO formats (PO-YYYY-NNNNN)",
+        "area": "test_data"
+      },
+      {
+        "practice": "Cover 3-way match (PO/Receipt/Invoice) scenarios in P2P test cases",
+        "area": "P2P"
+      },
+      {
+        "practice": "OIC integrations need positive (happy path), negative (fault), and boundary (payload size) tests",
+        "area": "OIC"
+      },
+      {
+        "practice": "Include approval workflow tests: submit, approve, reject, reassign, escalate",
+        "area": "approvals"
+      },
+      {
+        "practice": "Test both UI and scheduled job triggers for OIC integrations",
+        "area": "OIC"
+      },
+      {
+        "practice": "Validate SoD (Segregation of Duties) in security test cases",
+        "area": "Security"
+      },
+      {
+        "practice": "Period-end close tests must verify all sub-ledgers are transferred to GL",
+        "area": "Finance"
+      },
+      {
+        "practice": "Always test Oracle Fusion with Business Unit context set correctly",
+        "area": "general"
+      },
+      {
+        "practice": "OIC error handling: verify fault mapping and re-submission of failed instances",
+        "area": "OIC"
+      }
+    ],
+    "module_info": {},
+    "oic_patterns": [
+      "App-Driven Orchestration (synchronous, real-time)",
+      "Scheduled Orchestration (batch, time-based)",
+      "File-based integration via FTP/SFTP + FBDI",
+      "Business Event subscription from Fusion ERP",
+      "REST Trigger with JWT authentication",
+      "SOAP Trigger with WS-Security",
+      "Parallel actions for performance optimization",
+      "Fault handling with retry and dead-letter queue",
+      "Process automation (BPEL-like) for long-running workflows",
+      "Bulk/Batch processing with chunking"
+    ],
+    "fusion_modules": {
+      "P2P": {
+        "description": "Procure-to-Pay: Requisitions \u2192 PO \u2192 Receiving \u2192 Invoice \u2192 Payment",
+        "nav_paths": [
+          "Procurement > Purchase Orders > Manage Orders",
+          "Procurement > Purchasing > Create Requisition",
+          "Payables > Invoices > Create Invoice",
+          "Payables > Payments > Create Payment"
+        ],
+        "ui_elements": [
+          "Order Number",
+          "Supplier",
+          "Line Amount",
+          "Approval Status",
+          "Payment Terms"
+        ],
+        "common_issues": [
+          "Approval hierarchy mismatch",
+          "Duplicate invoice",
+          "3-way match failure"
+        ],
+        "test_data_templates": {
+          "supplier": "ACME Corp (SUPP-001)",
+          "po_number": "PO-2024-10001",
+          "invoice_number": "INV-2024-5001",
+          "amount": "$10,000.00",
+          "payment_terms": "NET 30"
+        }
+      },
+      "O2C": {
+        "description": "Order-to-Cash: Customer Order \u2192 Shipment \u2192 Invoice \u2192 Cash Receipt",
+        "nav_paths": [
+          "Order Management > Customer Orders > Manage Orders",
+          "Shipping > Outbound Shipments > Create Shipment",
+          "Receivables > Transactions > Create Transaction",
+          "Receivables > Receipts > Create Receipt"
+        ],
+        "ui_elements": [
+          "Order Number",
+          "Customer",
+          "Ship-to Address",
+          "Payment Method",
+          "Line Status"
+        ],
+        "common_issues": [
+          "Credit hold block",
+          "Pick release failure",
+          "Revenue recognition timing"
+        ],
+        "test_data_templates": {
+          "customer": "Global Corp (CUST-001)",
+          "order_number": "SO-2024-10001",
+          "ship_to": "123 Main St, New York, NY 10001",
+          "payment_method": "Wire Transfer"
+        }
+      },
+      "HCM": {
+        "description": "Human Capital Management: Hire-to-Retire workforce lifecycle",
+        "nav_paths": [
+          "My Workforce > New Person > Create",
+          "My Workforce > Employment > Manage Employment",
+          "Payroll > Payroll Calculation > Calculate Payroll",
+          "Benefits > Enrollment > Open Enrollment"
+        ],
+        "ui_elements": [
+          "Person Number",
+          "Assignment Number",
+          "Grade",
+          "Department",
+          "Payroll"
+        ],
+        "common_issues": [
+          "Payroll run errors",
+          "Benefits eligibility rules",
+          "Position budget exceeded"
+        ],
+        "test_data_templates": {
+          "employee_id": "EMP-100001",
+          "department": "Finance",
+          "grade": "Grade 5",
+          "location": "US Business Unit"
+        }
+      },
+      "SCM": {
+        "description": "Supply Chain Management: Inventory, Warehouse, Manufacturing",
+        "nav_paths": [
+          "Inventory > Manage Items",
+          "Warehouse Management > Inbound Shipments",
+          "Manufacturing > Work Orders > Create Work Order",
+          "Product Management > Items > Manage Items"
+        ],
+        "ui_elements": [
+          "Item Number",
+          "Subinventory",
+          "Lot Number",
+          "Serial Number",
+          "On-Hand Qty"
+        ],
+        "common_issues": [
+          "Negative inventory",
+          "Serial number conflict",
+          "BOM component shortage"
+        ],
+        "test_data_templates": {
+          "item_number": "AS54888",
+          "subinventory": "V1-STORES",
+          "lot_number": "LOT-2024-001",
+          "quantity": "100 EA"
+        }
+      },
+      "OIC": {
+        "description": "Oracle Integration Cloud: REST/SOAP/DB integrations and process automation",
+        "nav_paths": [
+          "OIC Console > Integrations > Create",
+          "OIC Console > Processes > Create",
+          "OIC Console > Connections > Create Connection",
+          "OIC Console > Monitoring > Dashboard"
+        ],
+        "ui_elements": [
+          "Integration Name",
+          "Connection",
+          "Trigger",
+          "Invoke",
+          "Mapping",
+          "Tracking Fields"
+        ],
+        "common_issues": [
+          "Connection authentication failure",
+          "Payload mapping errors",
+          "Business fault vs system fault",
+          "Async vs sync integration mismatch",
+          "Process timeout"
+        ],
+        "test_data_templates": {
+          "integration_name": "FUSION_TO_ERP_V1.0",
+          "connection_type": "REST API",
+          "payload": "{\"orderId\": \"SO-2024-10001\", \"status\": \"SUBMITTED\"}",
+          "tracking_field": "ORDER_ID"
+        },
+        "oic_patterns": [
+          "ERP Cloud Adapter for Fusion",
+          "REST Adapter for custom services",
+          "FTP Adapter for file-based integration",
+          "ATP Adapter for Oracle Autonomous DB",
+          "Scheduled Orchestration for batch",
+          "Event-driven via Business Events"
+        ]
+      },
+      "Finance": {
+        "description": "Oracle Fusion Financials: GL, AP, AR, FA, Cash Management",
+        "nav_paths": [
+          "General Ledger > Journals > Create Journal",
+          "General Ledger > Accounting > Manage Accounting",
+          "Fixed Assets > Assets > Add Asset",
+          "Cash Management > Bank Statements > Import"
+        ],
+        "ui_elements": [
+          "Journal Name",
+          "Ledger",
+          "Period",
+          "Account",
+          "Debit",
+          "Credit"
+        ],
+        "common_issues": [
+          "Period not open",
+          "Intercompany balancing",
+          "Budget exceeded"
+        ],
+        "test_data_templates": {
+          "ledger": "US Primary Ledger",
+          "period": "Jan-2024",
+          "account": "01.000.1110.0000.000",
+          "amount": "5,000.00 USD"
+        }
+      },
+      "Security": {
+        "description": "Oracle Identity Governance and Fusion Security",
+        "nav_paths": [
+          "Security Console > Users > Create User",
+          "Security Console > Roles > Manage Roles",
+          "Navigator > Tools > Security Console"
+        ],
+        "ui_elements": [
+          "User Name",
+          "Role Name",
+          "Data Security Policy",
+          "Privilege"
+        ],
+        "common_issues": [
+          "Role provisioning delay",
+          "SoD conflict",
+          "Data access restriction"
+        ],
+        "test_data_templates": {
+          "username": "test.user@company.com",
+          "role": "Accounts Payable Specialist",
+          "business_unit": "US1 Business Unit"
+        }
+      }
+    }
+  },
+  "quality_scores": {},
+  "improvement_history": [
+    {
+      "timestamp": "2026-03-25T19:51:22Z",
+      "trigger": "agent_tool_call",
+      "action": "add_to_knowledge_base via tool loop",
+      "result": "{'content': {'test_scenarios': ['Hire-to-Retire', 'Employee Data']}, 'entry_type': 'test_generation', 'module': 'HCM', '"
+    },
+    {
+      "timestamp": "2026-03-26T14:12:29Z",
+      "trigger": "agent_tool_call",
+      "action": "add_to_knowledge_base via tool loop",
+      "result": "{'content': {'test_scenarios': ['Hire-to-Retire flow']}, 'entry_type': 'test_generation', 'module': 'HCM', 'reason': 'lo"
+    },
+    {
+      "timestamp": "2026-03-26T18:46:50Z",
+      "trigger": "agent_tool_call",
+      "action": "add_to_knowledge_base via tool loop",
+      "result": "{'content': {'test_scenarios': ['Hire-to-Retire']}, 'entry_type': 'test_generation', 'module': 'HCM', 'reason': 'low qua"
+    },
+    {
+      "timestamp": "2026-03-26T18:46:50Z",
+      "trigger": "agent_tool_call",
+      "action": "add_to_knowledge_base via tool loop",
+      "result": "{'content': {'risk_areas': ['inventory management']}, 'entry_type': 'impact_analysis', 'module': 'SCM', 'reason': 'low q"
+    },
+    {
+      "timestamp": "2026-03-27T04:50:54Z",
+      "trigger": "agent_tool_call",
+      "action": "add_to_knowledge_base via tool loop",
+      "result": "{'content': {'test_scenarios': [{'id': 1, 'name': 'Hire-to-Retire', 'steps': [{'action': 'Create Job Offer', 'expected_r"
+    },
+    {
+      "timestamp": "2026-03-27T04:50:54Z",
+      "trigger": "agent_tool_call",
+      "action": "add_to_knowledge_base via tool loop",
+      "result": "{'content': {'recommended_actions': 'Conduct regular audits to ensure compliance', 'regression_areas': 'Payroll processi"
+    }
+  ],
+  "agent_stats": {
+    "runs_total": 43,
+    "jobs_analysed": 160,
+    "kb_entries_added": 0,
+    "urls_ingested": 4,
+    "improvements_triggered": 6,
+    "last_run_at": "2026-03-27T04:51:01Z",
+    "started_at": "2026-03-16T13:39:06Z"
+  }
+}

@@ -1,0 +1,415 @@
+{
+  "kb_id": "b2516dc5-f4f4-4f06-8458-b57031fde1ab",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-22T09:34:29.274523+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "Finance",
+    "oracle_release": "26A",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "ap",
+    "ar",
+    "cash management",
+    "finance",
+    "financial",
+    "financials - expenses",
+    "financials - general ledger",
+    "financials - payables",
+    "financials - receivables",
+    "fixed assets",
+    "general ledger",
+    "gl",
+    "human capital management - core hr",
+    "journal",
+    "payables",
+    "period close",
+    "platform - security console",
+    "procurement - purchasing",
+    "receivables",
+    "reconciliation",
+    "scm - inventory management",
+    "subledger"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 5,
+    "breaking_changes": 0,
+    "elapsed_seconds": 34.7
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "Changes to Journal Entry capabilities and reporting could impact existing processes and require user training, but are not breaking.",
+      "impact_description": "Enhanced capabilities for Journal Entry creation, review, and posting are introduced, streamlining the financial close process. New options for ledger sets and reporting currencies will affect period close activities and financial statement generation. Redwood experience for Journal processing may be optionally enabled, changing user interaction.",
+      "affected_features": [
+        "Create Journal Entry",
+        "Manage Journals",
+        "Run Journal Import",
+        "Financial Reports"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > General Ledger > Journals",
+      "key_changes": [
+        "New Redwood pages for Journal Entry (optional enablement)",
+        "Improved journal approval workflows",
+        "Enhanced reporting on ledger sets and reporting currencies"
+      ]
+    },
+    {
+      "module_name": "Financials - Payables",
+      "severity": "High",
+      "severity_justification": "Mandatory configuration changes for invoice imaging and new fields for supplier banking are introduced, which could disrupt current invoice processing if not addressed.",
+      "impact_description": "Improvements to invoice imaging and intelligent document recognition, potentially requiring reconfiguration of existing services or templates. New fields related to supplier bank account validation and payment processing are introduced, impacting supplier master data and payment runs. The Invoice Workbench receives minor UI updates.",
+      "affected_features": [
+        "Create Invoice",
+        "Manage Invoices",
+        "Invoice Imaging",
+        "Manage Suppliers (Banking tab)",
+        "Payables Payment Process Request"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Payables > Invoices",
+      "key_changes": [
+        "Enhanced intelligent document recognition for invoices",
+        "New validation rules for supplier bank accounts (mandatory setup)",
+        "Redwood UI updates for Invoice Workbench"
+      ]
+    },
+    {
+      "module_name": "Financials - Receivables",
+      "severity": "Medium",
+      "severity_justification": "New features for customer payment management and revenue recognition require review, but do not introduce breaking changes to core processes.",
+      "impact_description": "New features for streamlined customer payment processing, including enhanced auto-reconciliation capabilities for receipts. Revenue recognition rules and reporting are updated to provide more granular control and visibility, especially for contract-based revenues. Redwood experience for Customer Accounts may be optionally enabled.",
+      "affected_features": [
+        "Create Receipt",
+        "Manage Receipts",
+        "Revenue Management Workbench",
+        "Manage Customer Accounts"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Receivables > Billing",
+      "key_changes": [
+        "Improvements in receipt application and reconciliation",
+        "Enhanced contract revenue recognition options",
+        "Optional Redwood pages for Customer Accounts"
+      ]
+    },
+    {
+      "module_name": "Financials - Expenses",
+      "severity": "Medium",
+      "severity_justification": "Redwood expense reports, while optional, significantly change the user experience and can impact integration points for expense submission.",
+      "impact_description": "The Redwood experience for expense reports is now generally available (optional enablement), providing a modern, intuitive interface for employees. This impacts the entire expense submission, approval, and audit process. New capabilities for corporate card reconciliation and policy enforcement are introduced.",
+      "affected_features": [
+        "Create Expense Report (Redwood)",
+        "Manage Expense Reports (Redwood)",
+        "Corporate Card Transactions",
+        "Expense Policies"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Expenses > Create Expense Report",
+      "key_changes": [
+        "General availability of Redwood Expense Reports (optional)",
+        "Improved corporate card program integration",
+        "Enhanced expense policy rule configuration"
+      ]
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "severity": "High",
+      "severity_justification": "Supplier registration and profile changes now use mandatory Redwood setup, which fundamentally alters supplier management workflows and approval configurations.",
+      "impact_description": "The Supplier Registration and Profile Change Request processes are now entirely driven by Redwood pages and configuration, replacing the legacy setup. This includes centralized admin control over required sections, attachments, business relationships, and approval requirements. Existing approval rules for supplier profile changes will need re-evaluation and potential migration to new attributes.",
+      "affected_features": [
+        "Supplier Registration",
+        "Supplier Profile Change Requests",
+        "Configure Supplier Profile Change Request (new setup task)",
+        "Manage Approvals for Supplier Profiles"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Suppliers",
+      "key_changes": [
+        "New Redwood setup page for supplier profile sections: required/enabled/hidden configuration (mandatory)",
+        "Required attachments configurable by section",
+        "New approval-rule attributes for supplier changes (e.g., Business Classifications Changed)"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "Functional Setup Manager now directly launches Redwood pages for critical HR setup tasks, fundamentally changing implementation and maintenance workflows. Expanded business rules require comprehensive revalidation.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly for Document Types and Workforce Structures, altering implementation team navigation and setup workflows. Setup data export/import behavior changes when Redwood is enabled for workforce structures. Business rules are expanding for person name/address attributes, Eligible Jobs, and legal employer filtering on Redwood employment pages, requiring comprehensive validation of field visibility and defaulting logic.",
+      "affected_features": [
+        "Document Types Setup",
+        "Workforce Structures Setup",
+        "Manage Person",
+        "Manage Employment"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > My Client Groups > Workforce Structures",
+      "key_changes": [
+        "FSM launches Redwood pages directly for Document Types and Workforce Structures",
+        "Setup data export/import behavior changes when Redwood enabled for workforce structures",
+        "Expanded business rules for person name/address attributes and Eligible Jobs"
+      ]
+    },
+    {
+      "module_name": "SCM - Inventory Management",
+      "severity": "Medium",
+      "severity_justification": "New capabilities for inventory transactions and material handling improve efficiency but may require process adjustments and training.",
+      "impact_description": "Enhancements to inventory transaction processing, including improved mobile device support for material movements and cycle counting. New features for lot and serial control enforcement provide greater traceability and compliance. Performance improvements for large-scale inventory adjustments.",
+      "affected_features": [
+        "Miscellaneous Transactions",
+        "Cycle Counting",
+        "Item Lot/Serial Management",
+        "Mobile Inventory Transactions"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Inventory Management > Inventory Counts",
+      "key_changes": [
+        "Improved mobile inventory user experience",
+        "Enhanced lot and serial control features",
+        "Performance optimization for inventory adjustments"
+      ]
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "severity": "Medium",
+      "severity_justification": "New security privileges and data access changes are introduced, requiring review to maintain segregation of duties and data security.",
+      "impact_description": "Several new security privileges and roles are introduced, particularly for Redwood-enabled features across modules (e.g., Redwood Expenses, Supplier Management). Existing custom roles may need updates to grant access to new functionalities. Data access security is refined for certain business objects, requiring validation of custom data roles.",
+      "affected_features": [
+        "Security Console > Roles",
+        "Security Console > Privileges",
+        "Data Access for Users"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Tools > Security Console",
+      "key_changes": [
+        "New privileges for Redwood UI access",
+        "Refined data security for specific business objects",
+        "Impact on custom roles accessing new features"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Invoice Imaging and Intelligent Document Recognition",
+      "severity": "High",
+      "description": "The configuration for intelligent document recognition (IDR) for Payables invoices is enhanced, potentially requiring review and adjustment of existing templates, field mappings, and rule sets. Mandatory setup of new validation rules for supplier bank account information is introduced.",
+      "action_required": "Review and update Invoice Imaging configuration in Setup and Maintenance. Reconfigure IDR templates if custom fields or rules are in use. Implement mandatory supplier bank account validation rules via 'Manage Financial Options' and 'Manage Common Options for Payables and Procurement'.",
+      "module": "Financials - Payables",
+      "navigation_path": "Navigator > Setup and Maintenance > Financials > Payables > Invoice Imaging"
+    },
+    {
+      "config_area": "Approval Management Engine (AME) Rules for Supplier Profile Changes",
+      "severity": "High",
+      "description": "New Redwood-driven setup for Supplier Profile Change Requests introduces new approval-rule attributes (e.g., Business Classifications Changed, Contact Changed, Payment Methods Changed). Existing AME rules for supplier changes will likely not map directly and require re-creation or significant modification to leverage the new attributes.",
+      "action_required": "Access the new setup task 'Configure Supplier Profile Change Request' to define required sections and default approval flow. Review existing AME rules for supplier profile changes and update them using the newly available attributes for more granular control. Test approval flows thoroughly.",
+      "module": "Procurement - Supplier Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Procurement > Suppliers > Configure Supplier Profile Change Request"
+    },
+    {
+      "config_area": "Profile Options for Redwood Experiences",
+      "severity": "Medium",
+      "description": "New profile options are introduced to enable/disable the Redwood user experience for modules like General Ledger Journals, Receivables Customer Accounts, and Expenses. These need to be configured based on the organization's rollout strategy.",
+      "action_required": "Review system profile options related to 'Redwood Experience' (e.g., 'FUSION_APPS_GL_JOURNAL_REDWOOD_ENABLED', 'FUSION_APPS_EXM_REDWOOD_ENABLED'). Decide which Redwood experiences to enable and set the profile options accordingly at the appropriate level (Site/User). Communicate changes to users and provide training.",
+      "module": "Platform / Cross-Pillar",
+      "navigation_path": "Navigator > Setup and Maintenance > Search > Manage Profile Options"
+    },
+    {
+      "config_area": "Fast Formulas for HCM",
+      "severity": "Medium",
+      "description": "New attributes are available for use in Fast Formulas, particularly in Core HR for person and assignment data, reflecting the expanded business rules on Redwood pages. Existing Fast Formulas may not break, but could be enhanced.",
+      "action_required": "Review existing Fast Formulas, especially those related to benefits, payroll eligibility, or absence calculations that rely on person or assignment attributes. Assess if new attributes can improve formula logic or if any existing attributes have changed underlying data types or behavior. Test all affected Fast Formulas.",
+      "module": "Human Capital Management - Fast Formulas",
+      "navigation_path": "Navigator > My Client Groups > Payroll > Fast Formulas"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/supplierProfiles/{SupplierId}",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "New fields related to supplier bank account validation and additional business classifications are introduced. Existing API calls should continue to work, but new fields provide extended functionality for managing supplier profiles via REST.",
+      "recommended_action": "Review the REST API documentation for the Supplier Profiles endpoint. Assess if new fields can be leveraged to improve supplier master data management from integrated systems. Update any custom integrations that manage supplier profiles to optionally use these new fields.",
+      "module": "Procurement - Supplier Management",
+      "affected_systems": [
+        "External Supplier Portal",
+        "Legacy Supplier MDM"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/invoices",
+      "severity": "Low",
+      "change_type": "Enhanced",
+      "description": "Minor enhancements to invoice creation via REST API, potentially including new read-only attributes reflecting improved intelligent document recognition processing status. No breaking changes.",
+      "recommended_action": "Review API documentation for any new fields that could be useful for monitoring invoice processing status. Existing integrations for invoice creation/update should not require changes but should be validated.",
+      "module": "Financials - Payables",
+      "affected_systems": [
+        "Custom Invoice Upload Solution",
+        "Legacy ERP Invoice Transfer"
+      ]
+    },
+    {
+      "integration_name": "/hcmRestApi/resources/11.13.18.05/emps",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The 'emps' REST API now supports additional attributes related to person names, addresses, and employment details, reflecting the expanded business rules on Redwood HCM pages. Existing integrations may need to be updated to consume or provide these new attributes for full data consistency, especially if Redwood Core HR is enabled.",
+      "recommended_action": "Review the 'emps' and related HCM REST API documentation. Identify new attributes that are now supported. Update integrations that create or update employee records to ensure data integrity with new Redwood field validations and attributes. Thoroughly test existing integrations.",
+      "module": "Human Capital Management - Core HR",
+      "affected_systems": [
+        "External HRIS",
+        "Recruiting Systems",
+        "Time & Attendance Systems"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Financials > General Ledger > Journal Entry & Posting (Redwood)",
+      "priority": "P1",
+      "rationale": "If Redwood Journals are enabled, the entire user experience changes, impacting journal creation, attachment handling, approval routing, and posting. Existing custom flexfields and validations must function correctly.",
+      "test_scope": "Create manual journals (various types: actual, accrual, intercompany, recurring), upload journals via FBDI, verify journal approval routing, post journals, review trial balance, drill down from GL to subledgers.",
+      "test_scenarios": [
+        "Create complex manual journal with multiple lines and attachments in Redwood UI, verify submission and approval.",
+        "Upload a high volume of journals via FBDI and verify posting and balances.",
+        "Verify custom journal flexfields are visible and editable in Redwood UI.",
+        "Test cross-currency journals and period-end accruals."
+      ],
+      "estimated_cycles": 3,
+      "module": "Financials - General Ledger"
+    },
+    {
+      "area": "Financials > Payables > Invoice Creation (Imaging & Manual)",
+      "priority": "P1",
+      "rationale": "Changes to invoice imaging, IDR, and mandatory supplier bank account validation could disrupt invoice processing and payment generation.",
+      "test_scope": "Create invoices via Imaging, manual entry, and API. Test 2-way and 3-way matching. Verify invoice approvals and payment processing. Specifically test new supplier bank account validations.",
+      "test_scenarios": [
+        "Process invoices via existing imaging solution and verify all fields are correctly populated and matched.",
+        "Manually create an invoice with a new supplier, ensure bank account validation works as expected (valid/invalid scenarios).",
+        "Test 3-way match for PO-backed invoices with various tolerances.",
+        "Submit Payment Process Request and verify correct payment generation and distribution."
+      ],
+      "estimated_cycles": 3,
+      "module": "Financials - Payables"
+    },
+    {
+      "area": "Financials > Expenses > Expense Report Submission & Approval (Redwood)",
+      "priority": "P1",
+      "rationale": "Enabling Redwood Expenses completely overhauls the user interface and underlying logic for expense report creation, receipt attachment, policy checks, and approvals.",
+      "test_scope": "Create various expense report types (travel, non-travel), attach receipts, apply cash and corporate card expenses, test policy violations, verify approval routing and payment processing.",
+      "test_scenarios": [
+        "Create a travel expense report with multiple lines, cash and corporate card expenses in Redwood UI, attach receipts.",
+        "Submit an expense report that violates a policy (e.g., exceeding daily meal limit) and verify policy warning/error and approval routing.",
+        "Verify corporate card transactions are correctly imported, reconciled, and paid.",
+        "Test delegation of expense entry and approval."
+      ],
+      "estimated_cycles": 3,
+      "module": "Financials - Expenses"
+    },
+    {
+      "area": "Procurement > Supplier Registration & Profile Changes (Redwood & Approvals)",
+      "priority": "P1",
+      "rationale": "Mandatory Redwood setup for supplier registration and profile changes, coupled with new AME attributes, represents a high-risk breaking change to supplier onboarding and master data management.",
+      "test_scope": "Initiate new supplier registration, submit various supplier profile change requests (contact, address, banking, business classification), verify approval routing based on new AME rules.",
+      "test_scenarios": [
+        "Complete a full new supplier registration via the Redwood portal and verify data integrity in Fusion.",
+        "Submit a change request for a supplier's banking details and verify the appropriate approval rule triggers.",
+        "Submit a change request for a supplier's business classification and verify approval.",
+        "Test different user roles (supplier user, internal requester, approver) throughout the process."
+      ],
+      "estimated_cycles": 3,
+      "module": "Procurement - Supplier Management"
+    },
+    {
+      "area": "Human Capital Management > Core HR > Worker Creation & Updates (Redwood pages)",
+      "priority": "P1",
+      "rationale": "Direct FSM launch of Redwood pages for Workforce Structures and the expansion of business rules for person data affect fundamental HR setup and transactional processes. Data migration tools also have changed behavior.",
+      "test_scope": "Create new workers, update worker assignments, change person names/addresses, test eligible jobs filtering, verify legal employer assignments, test mass data updates.",
+      "test_scenarios": [
+        "Create a new hire using the Redwood 'Add Person' flow, ensuring all required fields and defaulting rules work.",
+        "Update an employee's assignment details (e.g., job, location) using Redwood pages and verify business rule enforcement.",
+        "Test the migration of workforce structure data (e.g., jobs, positions) using FSM export/import when Redwood is enabled.",
+        "Verify data integrity and system behavior when changing person name/address attributes, especially with custom validations."
+      ],
+      "estimated_cycles": 3,
+      "module": "Human Capital Management - Core HR"
+    },
+    {
+      "area": "Platform > Security & Custom Roles",
+      "priority": "P2",
+      "rationale": "New security privileges for Redwood features and refined data access security require validation to ensure custom roles still grant appropriate access and no unintended permissions are introduced.",
+      "test_scope": "Verify custom roles have access to newly enabled Redwood pages/features. Test data access for specific sensitive business objects. Ensure segregation of duties remains intact.",
+      "test_scenarios": [
+        "Log in with key custom roles (e.g., AP Manager, HR Specialist) and verify access to respective Redwood UIs (Expenses, Journals, Supplier Profiles).",
+        "Verify that users with custom roles can perform critical transactions and view sensitive data as expected, and are restricted where necessary.",
+        "Test a scenario where a user has conflicting roles to ensure proper behavior.",
+        "Review and validate any custom data security policies."
+      ],
+      "estimated_cycles": 2,
+      "module": "Platform - Security Console"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Evaluate and Enable Redwood UIs",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Evaluate the new Redwood experiences for General Ledger Journals, Receivables Customer Accounts, and Expenses. Plan a phased rollout strategy based on user readiness and system impact. Enable relevant profile options (e.g., 'FUSION_APPS_GL_JOURNAL_REDWOOD_ENABLED', 'FUSION_APPS_EXM_REDWOOD_ENABLED') at the appropriate levels (Site/User) post-thorough testing. Provide comprehensive user training.",
+      "owner_role": "Oracle Functional Consultant / Business Lead",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Configure Supplier Profile Change Requests",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Access the new 'Configure Supplier Profile Change Request' task in Setup and Maintenance. Define required sections, attachments, and approval entity controls. Review and update existing Approval Management Engine (AME) rules for supplier profile changes to utilize new approval attributes. Thoroughly test all supplier profile modification workflows.",
+      "owner_role": "Procurement Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Validate Core HR Redwood Setup & Rules",
+      "priority": "Immediate",
+      "category": "Configuration / Testing",
+      "description": "Thoroughly test all setup and transactional processes for Document Types and Workforce Structures, as these now launch Redwood pages from FSM. Validate expanded business rules for person name/address attributes and Eligible Jobs. Perform comprehensive regression testing for worker creation, updates, and data integrity.",
+      "owner_role": "HCM Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Review Payables Invoice Imaging & Banking Validations",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and adjust Invoice Imaging configurations, especially if custom IDR templates are used. Implement and test mandatory new validation rules for supplier bank accounts via 'Manage Financial Options' and 'Manage Common Options for Payables and Procurement'. Ensure no disruption to existing invoice processing flows.",
+      "owner_role": "Payables Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Update Custom Roles for New Privileges",
+      "priority": "Immediate",
+      "category": "Security",
+      "description": "Identify and review new security privileges introduced for 26A, particularly for Redwood-enabled features. Update all custom roles that require access to these new functionalities. Perform security regression testing to ensure proper access and segregation of duties are maintained.",
+      "owner_role": "Security Administrator / Technical Architect",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": []
+    }
+  ],
+  "executive_summary": "Oracle Fusion Cloud Release 26A introduces significant functional and user experience changes, particularly through the continued rollout of Redwood pages across Financials, Procurement, and HCM. The overall risk for this upgrade is assessed as High due to mandatory configuration changes in Supplier Management and Core HR, and the optional but impactful changes to core Financials processes (Journals, Expenses) via Redwood UIs. The top three concerns are the complete overhaul of Supplier Profile Change Request configuration and approvals, the direct launch of Redwood setup pages from FSM for critical HCM configurations, and the potential disruption to financial close processes if Redwood Journals and enhanced Payables features are not thoroughly tested. Total estimated testing effort is high, requiring approximately 3-4 full cycles of comprehensive regression testing. A go-no-go decision should be made only after all high-priority configurations are implemented and validated, and critical business processes have passed regression testing without significant defects."
+}

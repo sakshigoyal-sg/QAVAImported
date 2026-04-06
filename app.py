@@ -876,10 +876,28 @@ async def run_enterprise_fdd_job(
 # ─── Periodic Cleanup ─────────────────────────────────────────────────────────
 
 async def cleanup_old_jobs():
-    """Remove jobs and output files older than JOB_EXPIRY_SECONDS."""
+    """Remove jobs and output files older than JOB_EXPIRY_SECONDS.
+    Also auto-fails jobs stuck in processing state beyond the stall threshold —
+    prevents users from polling indefinitely when a background task silently dies.
+    """
+    JOB_STALL_SECONDS = 600  # 10 minutes — any processing job older than this is stalled
     while True:
         await asyncio.sleep(settings.cleanup_interval_seconds)
         now = time.time()
+
+        # Auto-fail stalled jobs (processing but never completed within stall window)
+        stalled = [
+            jid for jid, job in list(JOB_STORE.items())
+            if job.status == "processing" and now - job.created_at > JOB_STALL_SECONDS
+        ]
+        for jid in stalled:
+            job = JOB_STORE.get(jid)
+            if job:
+                job.status  = "failed"
+                job.error   = "Job exceeded maximum processing time and was automatically cancelled."
+                job.message = "Timed out"
+                logger.warning(f"[cleanup] Auto-failed stalled job {jid[:8]} (>{JOB_STALL_SECONDS}s in processing)")
+
         expired = [
             jid for jid, job in list(JOB_STORE.items())
             if now - job.created_at > JOB_EXPIRY_SECONDS

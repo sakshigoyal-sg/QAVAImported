@@ -1,0 +1,362 @@
+{
+  "kb_id": "f90f3ce3-b474-40a7-b4b7-700330327200",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-15T18:26:47.544519+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "breaking",
+    "financials - cash management",
+    "financials - general ledger",
+    "human capital management - core hr",
+    "human capital management - workforce management",
+    "platform - security console",
+    "procurement - purchasing",
+    "projects - project management",
+    "supply chain management - inventory"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 5,
+    "breaking_changes": 1,
+    "elapsed_seconds": 8.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "Due to the introduction of Redwood setup pages for Document Types and Workforce Structures, which changes implementation team navigation and workflows.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation. Setup data export/import behavior changes materially when Redwood is enabled for workforce structures.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Document Types",
+        "Workforce Structures"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "key_changes": [
+        "FSM launches Redwood pages directly",
+        "Setup data export/import behavior changes when Redwood enabled"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "Due to the introduction of new accounting rules and improved support for multiple ledgers.",
+      "impact_description": "New accounting rules and improved support for multiple ledgers provide enhanced financial reporting and compliance capabilities. However, existing accounting setups and reports may require updates to take advantage of these changes.",
+      "affected_features": [
+        "General Ledger",
+        "Accounting Rules"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "New accounting rules",
+        "Improved support for multiple ledgers"
+      ]
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "severity": "High",
+      "severity_justification": "Due to the introduction of centralized admin control over supplier registration and profile change requests.",
+      "impact_description": "Supplier Registration and Profile Change Request setup has materially expanded in Redwood, introducing centralized admin control over required sections, attachments, and approval requirements. New approval-rule attributes include Business Classifications Changed, Contact Changed, and Payment Methods Changed.",
+      "affected_features": [
+        "Supplier Registration",
+        "Profile Change Request"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "key_changes": [
+        "New Redwood setup page for supplier profile sections",
+        "Required attachments configurable by section"
+      ]
+    },
+    {
+      "module_name": "Supply Chain Management - Inventory",
+      "severity": "Medium",
+      "severity_justification": "Due to the introduction of improved inventory management and tracking capabilities.",
+      "impact_description": "New inventory management and tracking capabilities provide enhanced visibility and control over inventory levels and movements. However, existing inventory setups and processes may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Inventory Management",
+        "Inventory Tracking"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory",
+      "key_changes": [
+        "Improved inventory management and tracking capabilities"
+      ]
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "severity": "Low",
+      "severity_justification": "Due to the introduction of minor enhancements to project planning and execution capabilities.",
+      "impact_description": "Minor enhancements to project planning and execution capabilities provide improved usability and flexibility. However, these changes do not significantly impact existing project management processes.",
+      "affected_features": [
+        "Project Planning",
+        "Project Execution"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "key_changes": [
+        "Minor enhancements to project planning and execution capabilities"
+      ]
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "severity": "High",
+      "severity_justification": "Due to the introduction of new security features and improved compliance capabilities.",
+      "impact_description": "New security features and improved compliance capabilities provide enhanced protection and control over sensitive data and processes. However, existing security setups and processes may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Security Console",
+        "Compliance"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "key_changes": [
+        "New security features",
+        "Improved compliance capabilities"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Workforce Management",
+      "severity": "High",
+      "severity_justification": "Due to the introduction of new business rule support for Redwood employment processes.",
+      "impact_description": "New business rule support for Redwood employment processes provides enhanced flexibility and control over employment data and processes. However, existing employment setups and processes may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Workforce Management",
+        "Redwood Employment Processes"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Workforce Management",
+      "key_changes": [
+        "New business rule support for Redwood employment processes"
+      ]
+    },
+    {
+      "module_name": "Financials - Cash Management",
+      "severity": "Medium",
+      "severity_justification": "Due to the introduction of improved cash management and forecasting capabilities.",
+      "impact_description": "New cash management and forecasting capabilities provide enhanced visibility and control over cash flows and financial performance. However, existing cash management setups and processes may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Cash Management",
+        "Cash Forecasting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > Cash Management",
+      "key_changes": [
+        "Improved cash management and forecasting capabilities"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "New approval-rule attributes include Business Classifications Changed, Contact Changed, and Payment Methods Changed, requiring updates to existing approval rules.",
+      "action_required": "Review and update approval rules to take advantage of new attributes and ensure compliance with organizational policies.",
+      "module": "Procurement - Purchasing",
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management Engine Rules"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "Medium",
+      "description": "New profile options include ORA_HCM_VBCS_PWA_ENABLED and ORA_PER_EMPL_CLE_DASHBOARD_REDWOOD_ENABLED, requiring updates to existing profile option settings.",
+      "action_required": "Review and update profile option settings to take advantage of new features and ensure compliance with organizational policies.",
+      "module": "Human Capital Management - Core HR",
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Low",
+      "description": "Minor enhancements to BIP report templates provide improved usability and flexibility.",
+      "action_required": "Review and update BIP report templates to take advantage of minor enhancements and ensure compliance with organizational reporting requirements.",
+      "module": "Financials - General Ledger",
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Report Templates"
+    },
+    {
+      "config_area": "Lookups",
+      "severity": "Medium",
+      "description": "New lookup types include Business Classifications and Payment Methods, requiring updates to existing lookup settings.",
+      "action_required": "Review and update lookup settings to take advantage of new lookup types and ensure compliance with organizational policies.",
+      "module": "Procurement - Purchasing",
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Breaking",
+      "description": "New fields include Business Classifications and Payment Methods, requiring updates to existing integration configurations.",
+      "recommended_action": "Review and update integration configurations to take advantage of new fields and ensure compliance with organizational policies.",
+      "module": "Procurement - Purchasing",
+      "affected_systems": [
+        "Procurement System",
+        "ERP System"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/suppliers",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "Improved support for supplier registration and profile change requests, requiring updates to existing integration configurations.",
+      "recommended_action": "Review and update integration configurations to take advantage of improved support and ensure compliance with organizational policies.",
+      "module": "Procurement - Purchasing",
+      "affected_systems": [
+        "Procurement System",
+        "Supplier Portal"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "Due to the introduction of new approval-rule attributes and improved support for supplier registration and profile change requests.",
+      "test_scope": "Verify that PO creation and 3-way match validation work correctly with new approval rules and supplier registration/profile change requests.",
+      "test_scenarios": [
+        "Create PO with unit price above tolerance and verify approval routing",
+        "Create PO with supplier registration/profile change request and verify approval routing"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing"
+    },
+    {
+      "area": "Human Capital Management > Core HR > Document Types",
+      "priority": "P1",
+      "rationale": "Due to the introduction of Redwood setup pages for Document Types and Workforce Structures.",
+      "test_scope": "Verify that Document Types and Workforce Structures are correctly configured and function as expected in Redwood.",
+      "test_scenarios": [
+        "Create new Document Type and verify that it is correctly configured",
+        "Create new Workforce Structure and verify that it is correctly configured"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR"
+    },
+    {
+      "area": "Financials > General Ledger > Accounting Rules",
+      "priority": "P2",
+      "rationale": "Due to the introduction of new accounting rules and improved support for multiple ledgers.",
+      "test_scope": "Verify that accounting rules are correctly configured and function as expected.",
+      "test_scenarios": [
+        "Create new accounting rule and verify that it is correctly configured",
+        "Create new ledger and verify that it is correctly configured"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials - General Ledger"
+    },
+    {
+      "area": "Supply Chain Management > Inventory > Inventory Management",
+      "priority": "P2",
+      "rationale": "Due to the introduction of improved inventory management and tracking capabilities.",
+      "test_scope": "Verify that inventory management and tracking capabilities are correctly configured and function as expected.",
+      "test_scenarios": [
+        "Create new inventory item and verify that it is correctly configured",
+        "Create new inventory transaction and verify that it is correctly configured"
+      ],
+      "estimated_cycles": 1,
+      "module": "Supply Chain Management - Inventory"
+    },
+    {
+      "area": "Projects > Project Management > Project Planning",
+      "priority": "P3",
+      "rationale": "Due to the introduction of minor enhancements to project planning and execution capabilities.",
+      "test_scope": "Verify that project planning and execution capabilities are correctly configured and function as expected.",
+      "test_scenarios": [
+        "Create new project and verify that it is correctly configured",
+        "Create new project plan and verify that it is correctly configured"
+      ],
+      "estimated_cycles": 1,
+      "module": "Projects - Project Management"
+    },
+    {
+      "area": "Platform > Security Console > Security Features",
+      "priority": "P1",
+      "rationale": "Due to the introduction of new security features and improved compliance capabilities.",
+      "test_scope": "Verify that security features are correctly configured and function as expected.",
+      "test_scenarios": [
+        "Create new security feature and verify that it is correctly configured",
+        "Create new compliance rule and verify that it is correctly configured"
+      ],
+      "estimated_cycles": 2,
+      "module": "Platform - Security Console"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Redwood Enablement",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update profile options for Redwood enablement, ensuring correct setup and navigation for implementation teams.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update Approval Rules",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review and update approval rules to take advantage of new attributes and ensure compliance with organizational policies.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Test Integration Configurations",
+      "priority": "Short-Term",
+      "category": "Integration",
+      "description": "Review and update integration configurations to take advantage of new fields and ensure compliance with organizational policies.",
+      "owner_role": "Technical Architect",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Update Security Features",
+      "priority": "Short-Term",
+      "category": "Security",
+      "description": "Review and update security features to take advantage of new features and ensure compliance with organizational policies.",
+      "owner_role": "Security Administrator",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Conduct Regression Testing",
+      "priority": "Long-Term",
+      "category": "Testing",
+      "description": "Conduct regression testing to ensure that all impacted areas are correctly configured and function as expected.",
+      "owner_role": "Quality Assurance Engineer",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001",
+        "RA-002",
+        "RA-003",
+        "RA-004"
+      ]
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant enhancements across all pillars, with a high overall risk rating due to the introduction of new features and changes to existing processes. The top 3 highest-risk areas are Human Capital Management, Financials, and Procurement. Immediate actions are required to review and update profile options, approval rules, and integration configurations. Regression testing and training are also critical to ensure a smooth upgrade. Estimated total testing effort is high, and a go-live recommendation is conditional on successful completion of all recommended actions."
+}

@@ -1,0 +1,188 @@
+{
+  "_meta": {
+    "description": "Oracle Fusion Cloud module context — nav paths, roles, test data, and notes per pillar.",
+    "last_updated": "2026-03",
+    "release": "26A"
+  },
+  "Procurement": {
+    "nav_base": "Navigator > Procurement",
+    "roles": ["Buyer", "Procurement Manager", "Requester", "Approver", "Receiving Agent"],
+    "key_processes": ["Create Purchase Order", "Manage Requisitions", "Supplier Management", "Receiving", "Agreements"],
+    "oracle_notes": "Uses Approval Management Engine (AME). Key flows: Requisition→PO→Receipt→Invoice. PO statuses: Incomplete, Pending Approval, Open, Closed, Cancelled.",
+    "nav_paths": {
+      "Create PO":    "Navigator > Procurement > Purchase Orders > Tasks panel > Create Order",
+      "Manage PO":    "Navigator > Procurement > Purchase Orders > Manage Orders",
+      "Requisitions": "Navigator > Procurement > Requisitions > Manage Requisitions",
+      "Suppliers":    "Navigator > Procurement > Suppliers > Manage Suppliers",
+      "Receiving":    "Navigator > Procurement > Receiving > Receive Items"
+    },
+    "ui_buttons": ["Create", "Save", "Save and Close", "Submit", "Approve", "Reject", "Cancel Order", "Add Row", "Search"],
+    "test_data_examples": {
+      "Supplier Name":        "ACME Supplies Corp",
+      "Supplier Site":        "ACME-MAIN",
+      "Item Description":     "Office Laptop 16GB RAM",
+      "Item Number":          "IT-LAPTOP-001",
+      "Quantity":             "5",
+      "Unit Price":           "1,200.00",
+      "Currency":             "USD",
+      "PO Number":            "PO-2026-00123",
+      "Requester":            "John Smith",
+      "Deliver-to Location":  "Main Office - Floor 2",
+      "Charge Account":       "01-110-7410-0000-000",
+      "Buyer":                "Sarah Johnson",
+      "Payment Terms":        "Net 30"
+    }
+  },
+  "Finance": {
+    "nav_base": "Navigator > Financials",
+    "roles": ["General Accountant", "Financial Analyst", "AP Specialist", "AR Specialist", "Controller", "Payables Manager"],
+    "key_processes": ["Journal Entry", "Account Reconciliation", "Period Close", "AP Invoice", "AR Invoice", "Payments"],
+    "oracle_notes": "Uses Subledger Accounting (SLA). Period-end close sequence is critical. Invoice statuses: Incomplete, Needs Revalidation, Validated, Approved, Paid, Cancelled.",
+    "nav_paths": {
+      "Create Invoice":          "Navigator > Payables > Invoices > Tasks panel > Create Invoice",
+      "Manage Invoices":         "Navigator > Payables > Invoices > Manage Invoices",
+      "Journal Entry":           "Navigator > General Ledger > Journals > Create Journal",
+      "Account Reconciliation":  "Navigator > General Ledger > Period Close > Reconcile Accounts",
+      "Customer Invoice":        "Navigator > Receivables > Billing > Create Transaction"
+    },
+    "ui_buttons": ["Create", "Save", "Save and Close", "Validate", "Post", "Approve", "Cancel", "Add Row", "Actions"],
+    "test_data_examples": {
+      "Invoice Number":     "INV-2026-00456",
+      "Supplier Name":      "Tech Solutions Ltd",
+      "Invoice Date":       "01/15/2026",
+      "Invoice Amount":     "USD 25,000.00",
+      "Payment Terms":      "Net 30",
+      "Due Date":           "02/14/2026",
+      "Description":        "IT Consulting Services Q1 2026",
+      "Account":            "01-110-7410-0000-000",
+      "Cost Center":        "110",
+      "Journal Batch Name": "MANUAL-JE-2026-001",
+      "Customer Name":      "Global Enterprises Inc",
+      "Transaction Number": "TRX-2026-00789",
+      "Currency":           "USD"
+    }
+  },
+  "HCM": {
+    "nav_base": "Navigator > My Workforce",
+    "roles": ["HR Specialist", "Line Manager", "Employee", "Payroll Administrator", "Benefits Administrator", "Recruiter"],
+    "key_processes": ["Hire Employee", "Manage Compensation", "Performance Management", "Absence Management", "Payroll Processing"],
+    "oracle_notes": "Person model is central. Test person data privacy (GDPR) and role-based data access. Employment statuses: Active, Inactive, Terminated.",
+    "nav_paths": {
+      "Hire Employee":  "Navigator > My Workforce > New Person > Hire an Employee",
+      "Manage Person":  "Navigator > My Workforce > Person Management > Manage Person",
+      "Absence":        "Navigator > My Workforce > Absences > Absence Records",
+      "Performance":    "Navigator > My Workforce > Performance > Manage Performance",
+      "Payroll":        "Navigator > Payroll > Submit a Flow"
+    },
+    "ui_buttons": ["Save", "Save and Close", "Submit", "Next", "Hire", "Terminate", "Add", "Add Assignment"],
+    "test_data_examples": {
+      "First Name":     "Michael",
+      "Last Name":      "Thompson",
+      "Date of Birth":  "03/15/1990",
+      "National ID":    "SSN-XXX-XX-1234",
+      "Hire Date":      "01/06/2026",
+      "Legal Employer": "US1 Legal Entity",
+      "Business Unit":  "Vision Corporation BU",
+      "Department":     "Information Technology",
+      "Job":            "Software Engineer",
+      "Grade":          "IC3",
+      "Location":       "San Francisco Office",
+      "Manager":        "Jennifer Williams",
+      "Work Email":     "michael.thompson@company.com",
+      "Salary Basis":   "Annual Salary",
+      "Annual Salary":  "USD 95,000.00"
+    }
+  },
+  "SCM": {
+    "nav_base": "Navigator > Supply Chain Execution",
+    "roles": ["Warehouse Manager", "Inventory Analyst", "Shipping Clerk", "Receiving Clerk", "Supply Chain Manager"],
+    "key_processes": ["Inventory Management", "Order Fulfillment", "Shipping", "Returns", "Cycle Count"],
+    "oracle_notes": "Test lot/serial number tracking, subinventory transfers, and cycle count processes. Item statuses: Active, Inactive, Obsolete.",
+    "nav_paths": {
+      "Inventory":      "Navigator > Inventory Management > Inventory > Manage Item Quantities",
+      "Shipping":       "Navigator > Shipping > Ship Confirm > Confirm Shipments",
+      "Receiving":      "Navigator > Receiving > Receipts > Create Receipt",
+      "Transfer Order": "Navigator > Inventory Management > Transfers > Manage Transfer Orders"
+    },
+    "ui_buttons": ["Create", "Save", "Save and Close", "Ship Confirm", "Transfer", "Receive", "Submit"],
+    "test_data_examples": {
+      "Item Number":           "MFG-WIDGET-001",
+      "Item Description":      "Widget Assembly Part A",
+      "Organization":          "M1 Seattle Manufacturing",
+      "Subinventory":          "FGI-FINISHED-GOODS",
+      "Quantity":              "100",
+      "Unit of Measure":       "EA",
+      "Lot Number":            "LOT-2026-001",
+      "Serial Number":         "SN-2026-00001",
+      "Source Organization":   "M1 Seattle Manufacturing",
+      "Destination Organization": "V1 Vision Operations"
+    }
+  },
+  "Projects": {
+    "nav_base": "Navigator > Projects",
+    "roles": ["Project Manager", "Project Accountant", "Team Member", "Resource Manager", "Project Executive"],
+    "key_processes": ["Create Project", "Task Management", "Time and Labor", "Project Billing", "Cost Management"],
+    "oracle_notes": "Test project template usage, budget vs actuals, and cross-charge scenarios. Project statuses: Approved, Active, Closed.",
+    "nav_paths": {
+      "Create Project": "Navigator > Projects > Project Management > Create Project",
+      "Manage Project": "Navigator > Projects > Project Management > Manage Projects",
+      "Time Entry":     "Navigator > Projects > Time and Labor > Report Time",
+      "Billing":        "Navigator > Projects > Billing > Generate Invoices"
+    },
+    "ui_buttons": ["Create", "Save", "Save and Close", "Activate", "Submit", "Approve", "Add Task", "Add Resource"],
+    "test_data_examples": {
+      "Project Name":     "Oracle Cloud Implementation Phase 2",
+      "Project Number":   "PROJ-2026-0042",
+      "Project Type":     "Time and Material",
+      "Project Manager":  "Robert Chen",
+      "Start Date":       "01/01/2026",
+      "Finish Date":      "12/31/2026",
+      "Project Currency": "USD",
+      "Task Name":        "Requirements Gathering",
+      "Task Number":      "TASK-001",
+      "Planned Hours":    "40",
+      "Bill Rate":        "USD 200.00/hr"
+    }
+  },
+  "Manufacturing": {
+    "nav_base": "Navigator > Manufacturing",
+    "roles": ["Production Supervisor", "Shop Floor Worker", "Quality Inspector", "Manufacturing Engineer"],
+    "key_processes": ["Work Order", "Production Scheduling", "Quality Inspection", "BOM Management", "Dispatch"],
+    "oracle_notes": "Test discrete and process manufacturing flows. WIP transactions are key. Work order statuses: Unreleased, Released, On Hold, Completed, Closed.",
+    "nav_paths": {
+      "Work Order":        "Navigator > Manufacturing > Work Orders > Manage Work Orders",
+      "Create Work Order": "Navigator > Manufacturing > Work Orders > Create Work Order",
+      "Dispatch":          "Navigator > Manufacturing > Work Centers > Manage Work Centers",
+      "Quality":           "Navigator > Quality Management > Inspections > Create Inspection"
+    },
+    "ui_buttons": ["Create", "Save", "Save and Close", "Release", "Complete", "Close", "Add Operation", "Submit"],
+    "test_data_examples": {
+      "Work Order Number":          "WO-2026-00789",
+      "Item Number":                "FG-ASSEMBLY-001",
+      "Item Description":           "Finished Assembly Unit",
+      "Organization":               "M1 Seattle Manufacturing",
+      "Quantity":                   "50",
+      "Scheduled Start Date":       "01/10/2026",
+      "Scheduled Completion Date":  "01/20/2026",
+      "Work Center":                "ASSEMBLY-LINE-A",
+      "Operation":                  "Final Assembly",
+      "BOM":                        "BOM-FG-001"
+    }
+  },
+  "Other": {
+    "nav_base": "Navigator > Oracle Fusion Cloud",
+    "roles": ["End User", "System Administrator", "Functional Consultant"],
+    "key_processes": ["Core Business Process"],
+    "oracle_notes": "Apply standard Oracle Fusion Cloud testing practices.",
+    "nav_paths": {},
+    "ui_buttons": ["Create", "Save", "Save and Close", "Submit", "Cancel"],
+    "test_data_examples": {}
+  },
+  "oracle_release_notes": {
+    "26A": "Oracle Fusion Cloud 26A (released January 2026). Key features: Enhanced AI suggestions, updated approval workflows, refreshed UI components.",
+    "25D": "Oracle Fusion Cloud 25D (released October 2025). Key features: Expanded analytics, process automation improvements.",
+    "25C": "Oracle Fusion Cloud 25C (released July 2025). Key features: Mobile enhancements, new REST API endpoints.",
+    "25B": "Oracle Fusion Cloud 25B (released April 2025). Key features: Performance improvements, new configuration options.",
+    "25A": "Oracle Fusion Cloud 25A (released January 2025). Key features: AI-assisted configuration, updated security framework."
+  }
+}

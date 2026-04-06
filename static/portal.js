@@ -81,6 +81,15 @@ function _setToken(token) {
 }
 
 /** Wrapper around fetch() that auto-attaches Bearer token and handles 401. */
+// ── Fetch timeout constants ────────────────────────────────────────────────────
+const FETCH_TIMEOUT_UPLOAD = 120_000;  // 2 min — file uploads can be large
+const FETCH_TIMEOUT_POLL   =  30_000;  // 30 s  — status polls should be instant
+const FETCH_TIMEOUT_DEFAULT=  60_000;  // 1 min — general API calls
+
+// ── Max poll cycles before auto-failing (prevents infinite polling) ────────────
+// Each module polls every 2–3 s; 150 cycles ≈ 5 minutes maximum wait
+const MAX_POLL_CYCLES = 150;
+
 async function _apiFetch(url, options = {}) {
   const headers = { ...(options.headers || {}) };
   if (_authToken) headers['Authorization'] = `Bearer ${_authToken}`;
@@ -88,13 +97,26 @@ async function _apiFetch(url, options = {}) {
   if (options.body && !(options.body instanceof FormData) && !headers['Content-Type']) {
     headers['Content-Type'] = 'application/json';
   }
-  const res = await fetch(url, { ...options, headers });
-  if (res.status === 401) {
-    _setToken(null);
-    _showAuthOverlay();
-    throw new Error('Session expired. Please sign in again.');
+  // Abort if the request hangs — prevents UI getting stuck on unresponsive server
+  const isUpload = /\/(upload|batch)/.test(url);
+  const isPoll   = /\/status\//.test(url);
+  const timeoutMs = isUpload ? FETCH_TIMEOUT_UPLOAD : isPoll ? FETCH_TIMEOUT_POLL : FETCH_TIMEOUT_DEFAULT;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { ...options, headers, signal: controller.signal });
+    if (res.status === 401) {
+      _setToken(null);
+      _showAuthOverlay();
+      throw new Error('Session expired. Please sign in again.');
+    }
+    return res;
+  } catch (err) {
+    if (err.name === 'AbortError') throw new Error('Request timed out — server took too long to respond. Please try again.');
+    throw err;
+  } finally {
+    clearTimeout(timer);
   }
-  return res;
 }
 
 /** Open full-screen login overlay, hide the app. */
@@ -496,6 +518,7 @@ function _setStep(id, state) {
 
 let tgJobId = null;
 let tgPollInterval = null;
+let tgPollCount = 0;  // guard: auto-fail after MAX_POLL_CYCLES
 let tgElapsedInterval = null;
 let tgElapsedSecs = 0;
 let tgSelectedFiles = [];   // multi-file queue
@@ -772,11 +795,17 @@ function tgStartProgress(current, total, filename) {
     if (el) el.textContent = formatElapsed(tgElapsedSecs);
   }, 1000);
 
+  tgPollCount = 0;
   tgPollInterval = setInterval(tgPoll, 2000);
 }
 
 async function tgPoll() {
   if (!tgJobId) return;
+  if (++tgPollCount > MAX_POLL_CYCLES) {
+    tgStopAll(); _showCards('tg', 'error');
+    document.getElementById('tg-error-message').textContent = 'Job is taking too long and may have stalled. Please try again.';
+    return;
+  }
   try {
     const res = await _apiFetch(`/status/${tgJobId}`);
     if (!res.ok) {
@@ -1189,6 +1218,7 @@ async function tgSubmitScenario() {
 
 let iaJobId = null;
 let iaPollInterval = null;
+let iaPollCount = 0;
 let iaElapsedInterval = null;
 let iaElapsedSecs = 0;
 let iaSelectedFiles = [];
@@ -1363,11 +1393,17 @@ function iaStartProgress() {
     if (el) el.textContent = formatElapsed(iaElapsedSecs);
   }, 1000);
 
+  iaPollCount = 0;
   iaPollInterval = setInterval(iaPoll, 2000);
 }
 
 async function iaPoll() {
   if (!iaJobId) return;
+  if (++iaPollCount > MAX_POLL_CYCLES) {
+    iaStopAll(); _showCards('ia', 'error');
+    document.getElementById('ia-error-message').textContent = 'Job is taking too long and may have stalled. Please try again.';
+    return;
+  }
   try {
     const res = await _apiFetch(`/status/${iaJobId}`);
     if (!res.ok) {
@@ -1705,6 +1741,7 @@ async function loadHistory() {
 
 let vcJobId = null;
 let vcPollInterval = null;
+let vcPollCount = 0;
 let vcElapsedInterval = null;
 let vcElapsedSecs = 0;
 let vcSelectedFile = null;
@@ -1853,11 +1890,17 @@ function vcStartProgress() {
     const el = document.getElementById('vc-elapsed');
     if (el) el.textContent = formatElapsed(vcElapsedSecs);
   }, 1000);
+  vcPollCount = 0;
   vcPollInterval = setInterval(vcPoll, 2000);
 }
 
 async function vcPoll() {
   if (!vcJobId) return;
+  if (++vcPollCount > MAX_POLL_CYCLES) {
+    vcStopAll(); _showCards('vc', 'error');
+    document.getElementById('vc-error-message').textContent = 'Job is taking too long and may have stalled. Please try again.';
+    return;
+  }
   try {
     const res = await _apiFetch(`/status/${vcJobId}`);
     if (!res.ok) {
@@ -2449,6 +2492,7 @@ async function jiraSubmit() {
 
 let _batchJobId = null;
 let _batchPollTimer = null;
+let _batchPollCount = 0;
 
 function batchHandleFile(event) {
   const file = event.target.files[0];
@@ -2488,6 +2532,7 @@ async function batchStartUpload() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Batch upload failed');
     _batchJobId = data.batch_id;
+    _batchPollCount = 0;
     batchRenderProgress({ status: 'running', completed: 0, total: data.total_files || '?', failed: 0, results: [] });
     _batchPollTimer = setInterval(batchPoll, 3000);
   } catch (e) {
@@ -2501,6 +2546,12 @@ async function batchStartUpload() {
 
 async function batchPoll() {
   if (!_batchJobId) return;
+  if (++_batchPollCount > MAX_POLL_CYCLES) {
+    clearInterval(_batchPollTimer); _batchPollTimer = null;
+    const progressEl = document.getElementById('tg-batch-progress');
+    if (progressEl) progressEl.innerHTML = '<div class="error-msg">❌ Batch job is taking too long and may have stalled. Please try again.</div>';
+    return;
+  }
   try {
     const res = await _apiFetch(`/batch/status/${_batchJobId}`);
     const data = await res.json();
@@ -2578,6 +2629,7 @@ let _entVcJobId = null;
 let _entTgPoll = null;
 let _entIaPoll = null;
 let _entVcPoll = null;
+let _entPollCounts = { tg: 0, ia: 0, vc: 0 };
 
 /** Helper: fetch + parse JSON, throw on non-ok response */
 async function _entApiFetch(url, options = {}) {
@@ -2667,6 +2719,7 @@ async function entTgSubmit() {
     _entTgJobId = res.job_id;
     entShowProgress('tg', 'Generating test cases...');
     if (_entTgPoll) clearInterval(_entTgPoll);
+    _entPollCounts.tg = 0;
     _entTgPoll = setInterval(() => entPollJob('tg', _entTgJobId), 2000);
   } catch (e) {
     entShowError('tg', e.message || 'Submission failed');
@@ -2702,6 +2755,7 @@ async function entIaSubmit() {
     _entIaJobId = res.job_id;
     entShowProgress('ia', 'Analysing release impact...');
     if (_entIaPoll) clearInterval(_entIaPoll);
+    _entPollCounts.ia = 0;
     _entIaPoll = setInterval(() => entPollJob('ia', _entIaJobId), 2000);
   } catch (e) {
     entShowError('ia', e.message || 'Submission failed');
@@ -2759,6 +2813,7 @@ async function entVcSubmit() {
     _entVcJobId = res.job_id;
     entShowProgress('vc', 'Extracting test steps from video...');
     if (_entVcPoll) clearInterval(_entVcPoll);
+    _entPollCounts.vc = 0;
     _entVcPoll = setInterval(() => entPollJob('vc', _entVcJobId), 3000);
   } catch (e) {
     entShowError('vc', e.message || 'Submission failed');
@@ -2770,6 +2825,15 @@ async function entVcSubmit() {
 // ── Polling & Results ──────────────────────────────────
 
 async function entPollJob(section, jobId) {
+  _entPollCounts[section] = (_entPollCounts[section] || 0) + 1;
+  if (_entPollCounts[section] > MAX_POLL_CYCLES) {
+    if (section === 'tg' && _entTgPoll) { clearInterval(_entTgPoll); _entTgPoll = null; }
+    if (section === 'ia' && _entIaPoll) { clearInterval(_entIaPoll); _entIaPoll = null; }
+    if (section === 'vc' && _entVcPoll) { clearInterval(_entVcPoll); _entVcPoll = null; }
+    entShowError(section, 'Job is taking too long and may have stalled. Please try again.');
+    entResetBtn(section);
+    return;
+  }
   try {
     const data = await _entApiFetch(`/status/${jobId}`);
     const isComplete = data.status === 'complete';
@@ -2907,6 +2971,8 @@ let ngImpactJobId = null;
 let ngTestJobId = null;
 let ngImpactPollInterval = null;
 let ngTestPollInterval = null;
+let ngImpactPollCount = 0;
+let ngTestPollCount = 0;
 let ngStartTime = null;
 let ngPhase1Time = null;
 let ngPhase2Time = null;
@@ -3060,6 +3126,7 @@ async function ngRunAnalysis() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
     ngImpactJobId = data.job_id;
+    ngImpactPollCount = 0;
     ngImpactPollInterval = setInterval(() => ngPollImpact(isEnterprise, apiKey), 2500);
   } catch (err) {
     ngShowError(err.message);
@@ -3080,6 +3147,11 @@ function _ngSetPhaseStatus(phase, state, text) {
 
 async function ngPollImpact(isEnterprise, apiKey) {
   if (!ngImpactJobId) return;
+  if (++ngImpactPollCount > MAX_POLL_CYCLES) {
+    clearInterval(ngImpactPollInterval); ngImpactPollInterval = null;
+    ngShowError('Phase 1 (Impact Analysis) timed out. The job may have stalled. Please try again.');
+    return;
+  }
   try {
     const res = await _apiFetch(`/status/${ngImpactJobId}`);
     if (!res.ok) return;
@@ -3164,6 +3236,7 @@ async function ngPhase2TestGen(isEnterprise, apiKey) {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
     ngTestJobId = data.job_id;
+    ngTestPollCount = 0;
     ngTestPollInterval = setInterval(ngPollTestGen, 2500);
   } catch (err) {
     _ngSetPhaseStatus(2, 'done', 'Failed');
@@ -3176,6 +3249,11 @@ async function ngPhase2TestGen(isEnterprise, apiKey) {
 
 async function ngPollTestGen() {
   if (!ngTestJobId) return;
+  if (++ngTestPollCount > MAX_POLL_CYCLES) {
+    clearInterval(ngTestPollInterval); ngTestPollInterval = null;
+    ngShowError('Phase 2 (Test Generation) timed out. The job may have stalled. Please try again.');
+    return;
+  }
   try {
     const res = await _apiFetch(`/status/${ngTestJobId}`);
     if (!res.ok) return;
@@ -3594,6 +3672,7 @@ function crReset() {
 let fddFiles          = [];   // Array of File objects
 let fddJobId          = null;
 let fddPollTimer      = null;
+let fddPollCount      = 0;
 let fddCurrentData    = null;
 let fddElapsedInt     = null;
 let fddStartTime      = null;
@@ -3814,6 +3893,7 @@ async function fddGenerate() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || `Submit failed (${res.status})`);
     fddJobId = data.job_id;
+    fddPollCount = 0;
     fddPollTimer = setInterval(fddPoll, POLL_INTERVAL_MS);
   } catch (err) {
     _fddShowError(err.message || 'Submission failed');
@@ -3824,6 +3904,12 @@ async function fddGenerate() {
 
 async function fddPoll() {
   if (!fddJobId) return;
+  if (++fddPollCount > MAX_POLL_CYCLES) {
+    clearInterval(fddPollTimer); fddPollTimer = null;
+    clearInterval(fddElapsedInt); fddElapsedInt = null;
+    _fddShowError('Job is taking too long and may have stalled. Please try again.');
+    return;
+  }
   try {
     const res  = await _apiFetch(`/status/${fddJobId}`);
     const data = await res.json();

@@ -1,0 +1,147 @@
+{
+  "kb_id": "e4075a5b-003e-457e-b43a-b62ef20586df",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-15T18:29:06.878186+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "absence",
+    "benefits",
+    "compensation",
+    "employee",
+    "financials - general ledger",
+    "hcm",
+    "human capital",
+    "human capital management - core hr",
+    "learning",
+    "payroll",
+    "performance",
+    "procurement - purchasing",
+    "recruiting",
+    "succession",
+    "talent",
+    "workforce"
+  ],
+  "summary": {
+    "total_impacted_modules": 3,
+    "high_severity_count": 2,
+    "breaking_changes": 0,
+    "elapsed_seconds": 3.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "Due to changes in Functional Setup Manager navigation and business rules expansion for person name/address attributes and Eligible Jobs filtering.",
+      "impact_description": "The Functional Setup Manager now opens Redwood setup pages directly, altering implementation team navigation and setup workflows. Additionally, business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation. This change affects core HR processes and requires thorough testing to ensure compliance and data integrity.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Redwood Setup Pages"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "key_changes": [
+        "Direct launch of Redwood setup pages from FSM",
+        "Expanded business rules for person name/address attributes"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "Due to enhancements in budgeting and forecasting capabilities requiring review and testing for accurate financial reporting.",
+      "impact_description": "The budgeting and forecasting capabilities have been enhanced, allowing for more detailed and accurate financial planning. This change requires review and testing to ensure accurate financial reporting and compliance with financial regulations.",
+      "affected_features": [
+        "Budgeting",
+        "Forecasting"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "Enhanced budgeting and forecasting capabilities"
+      ]
+    },
+    {
+      "module_name": "Procurement - Purchasing",
+      "severity": "Low",
+      "severity_justification": "Due to minor UI changes in the Manage Purchase Orders screen.",
+      "impact_description": "The Manage Purchase Orders screen has undergone minor UI changes to improve user experience. While this change is cosmetic, it requires verification to ensure that procurement workflows remain unaffected.",
+      "affected_features": [
+        "Manage Purchase Orders"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Purchasing",
+      "key_changes": [
+        "UI updates in Manage Purchase Orders screen"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "The 26A release introduces changes to approval management, requiring a review of approval rules to ensure compliance with business policies.",
+      "action_required": "Review and update approval management engine rules to align with current business policies and the new release changes.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Manage Approval Management Engine Rules"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "Medium",
+      "description": "Certain profile options related to Redwood enablement need to be reviewed and updated to ensure correct setup and navigation.",
+      "action_required": "Review and update profile options for Redwood enablement as per the new release guidelines.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Manage Profile Options"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "description": "The REST API for purchase orders has been enhanced with additional fields for better procurement management.",
+      "recommended_action": "Update the integration to include the new fields and test the integration for compatibility and data integrity.",
+      "module": "Procurement",
+      "affected_systems": [
+        "External Procurement System",
+        "Internal ERP System"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The changes in approval management and procurement workflows necessitate thorough testing of 3-way match validation to ensure accuracy and compliance.",
+      "test_scope": "Create PO with unit price above tolerance and verify approval routing, validate 3-way match against invoice and receipt.",
+      "test_scenarios": [
+        "Create PO with unit price above tolerance and verify approval routing",
+        "Validate 3-way match against invoice and receipt"
+      ],
+      "estimated_cycles": 3,
+      "module": "Procurement"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Approval Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update approval management engine rules to ensure compliance with business policies and align with the 26A release changes.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ]
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26A release presents a high overall risk due to significant changes in HCM, Financials, and Procurement modules. The top three high-risk areas are the changes in Functional Setup Manager navigation, the expansion of business rules for person name/address attributes, and the enhancements in budgeting and forecasting capabilities. Immediate actions include reviewing approval management engine rules and updating profile options for Redwood enablement. The estimated total testing effort is high, and a thorough regression testing plan is recommended to ensure compliance and data integrity. Based on the analysis, a go recommendation is contingent upon successful completion of the recommended actions and thorough testing."
+}

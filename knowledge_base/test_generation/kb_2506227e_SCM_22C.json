@@ -1,0 +1,735 @@
+{
+  "kb_id": "2506227e-dc98-4782-8a20-9d0419fe659b",
+  "entry_type": "test_generation",
+  "created_at": "2026-03-16T02:07:55.264267+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "SCM",
+    "oracle_release": "22C",
+    "doc_type": "TDD",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "36dc0c77-a5d3-4bd0-bd1d-1390bc9509e7_SE Inventory Management Foundation Design V3.2.pdf",
+    "process_name": "Inventory Management"
+  },
+  "keywords": [
+    "22c",
+    "automatically",
+    "capture",
+    "create",
+    "fulfillment",
+    "inventory",
+    "item master",
+    "lot number",
+    "must",
+    "order management",
+    "scm",
+    "serial",
+    "serial number",
+    "shipping",
+    "subinventory",
+    "supply chain",
+    "system",
+    "tdd",
+    "warehouse"
+  ],
+  "summary": {
+    "scenarios_count": 2,
+    "test_cases_count": 6,
+    "requirements_count": 2,
+    "elapsed_seconds": 104.7,
+    "positive_count": 2,
+    "negative_count": 2,
+    "boundary_count": 2,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Inventory Management",
+    "module": "SCM",
+    "business_processes": [
+      {
+        "id": "BP-001",
+        "name": "Inbound Materials Management",
+        "description": "The Inventory Inbound Material Management processes involve Receiving Agent, Warehouse Operator, Warehouse Manager and Inventory Manager roles. Inbound Logistics Management involves creation of Purchase Order & Transfer Order Receipts, Inspect, Put-Away, Correction and Returns.",
+        "roles": [
+          "Inventory Manager",
+          "Receiving Agent",
+          "Warehouse Operator",
+          "Warehouse Manager"
+        ],
+        "preconditions": [
+          "Active supplier",
+          "Open purchase order"
+        ],
+        "navigation_path": "Navigator > SCM > Inventory > Receiving",
+        "workflow_steps": [
+          "Create Purchase Order",
+          "Create Advance Shipment Notice",
+          "Receive and inspect material",
+          "Put away material to inventory"
+        ],
+        "business_rules": [
+          "Receipts of Return Material Authorization must capture serial numbers"
+        ],
+        "complexity": "Medium",
+        "priority": "P1"
+      },
+      {
+        "id": "BP-002",
+        "name": "Manage Inventory",
+        "description": "Manage inventory to improve inventory visibility, ensure inventory accuracy, reduce inventory levels, and control inventory operations.",
+        "roles": [
+          "Inventory Manager"
+        ],
+        "preconditions": [
+          "Inventory items set up",
+          "Subinventories defined"
+        ],
+        "navigation_path": "Navigator > SCM > Inventory > Manage Inventory",
+        "workflow_steps": [
+          "Define inventory ABC classifications",
+          "Perform cycle counting",
+          "Perform physical inventory count"
+        ],
+        "business_rules": [
+          "Inventory levels must be within minimum and maximum thresholds"
+        ],
+        "complexity": "Low",
+        "priority": "P2"
+      },
+      {
+        "id": "BP-003",
+        "name": "Outbound Materials Management",
+        "description": "Manage outbound logistics quickly and accurately process shipments and satisfy customer demand.",
+        "roles": [
+          "Inventory Manager",
+          "Shipping Operator"
+        ],
+        "preconditions": [
+          "Sales order created",
+          "Inventory available"
+        ],
+        "navigation_path": "Navigator > SCM > Inventory > Shipping",
+        "workflow_steps": [
+          "Create sales order",
+          "Reserve inventory",
+          "Pick and pack material"
+        ],
+        "business_rules": [
+          "Sales orders must be shipped within 24 hours of order creation"
+        ],
+        "complexity": "High",
+        "priority": "P1"
+      }
+    ],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "description": "The system must capture serial numbers for Return Material Authorization receipts",
+        "process_id": "BP-001",
+        "acceptance_criteria": "Serial numbers are captured and stored in the system",
+        "validation_rules": [
+          "Serial number: mandatory, max 20 chars, must be unique"
+        ],
+        "business_rules": [
+          "Return Material Authorization receipts must capture serial numbers"
+        ],
+        "field_definitions": [
+          {
+            "field": "Serial Number",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": null,
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Serial number not provided: Please provide a valid serial number"
+        ],
+        "data_elements": [
+          "Serial Number"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      },
+      {
+        "id": "FR-002",
+        "description": "The system must automatically create a transform work order when an alternative item is selected",
+        "process_id": "BP-003",
+        "acceptance_criteria": "Transform work order is created and linked to the sales order",
+        "validation_rules": [
+          "Item code: mandatory, max 20 chars, must be valid"
+        ],
+        "business_rules": [
+          "Alternative items must be selected based on availability"
+        ],
+        "field_definitions": [
+          {
+            "field": "Item Code",
+            "type": "text",
+            "mandatory": true,
+            "max_length": 20,
+            "valid_values": null,
+            "default_value": null
+          }
+        ],
+        "error_conditions": [
+          "Item code not provided: Please provide a valid item code"
+        ],
+        "data_elements": [
+          "Item Code"
+        ],
+        "test_types_needed": [
+          "Positive",
+          "Negative"
+        ]
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "SCM-001",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validates that the system captures serial numbers for Return Material Authorization receipts",
+      "tc_name": "SCM - Inventory Management - Capture Serial Number - Positive",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as Inventory Manager role",
+        "Item MFG-WIDGET-001 exists with status Active",
+        "Return Material Authorization receipt exists"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Serial Number": "SN-2026-00001",
+        "Receipt Number": "RCPT-2026-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receiving' in the Supply Chain Execution menu",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Receipt' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Create Receipt form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter item number and serial number",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Item Number and Serial Number fields",
+          "test_data_value": "MFG-WIDGET-001, SN-2026-00001",
+          "expected_result": "Item number and serial number are saved successfully"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Receipt is created and saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Serial number is captured and saved successfully for the Return Material Authorization receipt",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create a Return Material Authorization receipt and item MFG-WIDGET-001",
+      "automation_feasibility": "High",
+      "automation_notes": "Automation is feasible using Oracle APIs",
+      "oracle_notes": "This test case validates the functional requirement of capturing serial numbers for Return Material Authorization receipts",
+      "created_date": "2026-03-16"
+    },
+    {
+      "s_no": 2,
+      "tc_id": "SCM-002",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validates that the system displays an error message when serial number is not provided for a Return Material Authorization receipt",
+      "tc_name": "SCM - Inventory Management - Capture Serial Number - Negative",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Inventory Manager role",
+        "Item MFG-WIDGET-001 exists with status Active",
+        "Return Material Authorization receipt exists"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Serial Number": "",
+        "Receipt Number": "RCPT-2026-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receiving' in the Supply Chain Execution menu",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Receipt' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Create Receipt form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter item number without serial number",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Item Number field",
+          "test_data_value": "MFG-WIDGET-001",
+          "expected_result": "Error message is displayed indicating that serial number is required"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message is displayed, and receipt is not saved"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed indicating that serial number is required for the Return Material Authorization receipt",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Please provide a valid serial number",
+      "test_data_setup": "Create a Return Material Authorization receipt and item MFG-WIDGET-001",
+      "automation_feasibility": "High",
+      "automation_notes": "Automation is feasible using Oracle APIs",
+      "oracle_notes": "This test case validates the negative scenario of not providing a serial number for a Return Material Authorization receipt",
+      "created_date": "2026-03-16"
+    },
+    {
+      "s_no": 3,
+      "tc_id": "SCM-003",
+      "scenario_id": "TS-001",
+      "requirement_id": "FR-001",
+      "pillar": "Functional",
+      "module": "SCM",
+      "sub_module": "Inventory Management",
+      "summary": "Validates that the system displays an error message when serial number exceeds the maximum length of 20 characters for a Return Material Authorization receipt",
+      "tc_name": "SCM - Inventory Management - Capture Serial Number - Boundary",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Inventory Manager role",
+        "Item MFG-WIDGET-001 exists with status Active",
+        "Return Material Authorization receipt exists"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Serial Number": "SN-2026-0000111111111111",
+        "Receipt Number": "RCPT-2026-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receiving' in the Supply Chain Execution menu",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Receipt' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Create Receipt form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter item number with serial number exceeding 20 characters",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Item Number and Serial Number fields",
+          "test_data_value": "MFG-WIDGET-001, SN-2026-0000111111111111",
+          "expected_result": "Error message is displayed indicating that serial number exceeds the maximum length of 20 characters"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message is displayed, and receipt is not saved"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed indicating that serial number exceeds the maximum length of 20 characters for the Return Material Authorization receipt",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Serial number cannot exceed 20 characters",
+      "test_data_setup": "Create a Return Material Authorization receipt and item MFG-WIDGET-001",
+      "automation_feasibility": "High",
+      "automation_notes": "Automation is feasible using Oracle APIs",
+      "oracle_notes": "This test case validates the boundary scenario of exceeding the maximum length of 20 characters for a serial number",
+      "created_date": "2026-03-16"
+    },
+    {
+      "s_no": 4,
+      "tc_id": "SCM-004",
+      "scenario_id": "TS-002",
+      "requirement_id": "BP-001",
+      "pillar": "Integration",
+      "module": "SCM",
+      "sub_module": "Inbound Materials Management",
+      "summary": "Validates the business process of inbound materials management, including receiving and inspecting material",
+      "tc_name": "SCM - Inbound Materials Management - Receiving and Inspecting Material - Positive",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "Logged in as Warehouse Manager role",
+        "Item MFG-WIDGET-001 exists with status Active",
+        "Purchase order exists with status Open"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Purchase Order Number": "PO-2026-001",
+        "Receipt Number": "RCPT-2026-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receiving' in the Supply Chain Execution menu",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Receipt' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Create Receipt form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter purchase order number and item number",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Purchase Order Number and Item Number fields",
+          "test_data_value": "PO-2026-001, MFG-WIDGET-001",
+          "expected_result": "Purchase order and item details are retrieved successfully"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Receipt is created and saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Receipt is created and saved successfully for the inbound material",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": null,
+      "test_data_setup": "Create a purchase order and item MFG-WIDGET-001",
+      "automation_feasibility": "High",
+      "automation_notes": "Automation is feasible using Oracle APIs",
+      "oracle_notes": "This test case validates the business process of inbound materials management",
+      "created_date": "2026-03-16"
+    },
+    {
+      "s_no": 5,
+      "tc_id": "SCM-005",
+      "scenario_id": "TS-002",
+      "requirement_id": "BP-001",
+      "pillar": "Integration",
+      "module": "SCM",
+      "sub_module": "Inbound Materials Management",
+      "summary": "Validates that the system displays an error message when purchase order number is invalid for receiving and inspecting material",
+      "tc_name": "SCM - Inbound Materials Management - Receiving and Inspecting Material - Negative",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Warehouse Manager role",
+        "Item MFG-WIDGET-001 exists with status Active",
+        "Purchase order exists with status Open"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Purchase Order Number": "Invalid-PO",
+        "Receipt Number": "RCPT-2026-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receiving' in the Supply Chain Execution menu",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Receipt' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Create Receipt form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter invalid purchase order number and item number",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Purchase Order Number and Item Number fields",
+          "test_data_value": "Invalid-PO, MFG-WIDGET-001",
+          "expected_result": "Error message is displayed indicating that purchase order number is invalid"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message is displayed, and receipt is not saved"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed indicating that purchase order number is invalid for receiving and inspecting material",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Invalid purchase order number",
+      "test_data_setup": "Create a purchase order and item MFG-WIDGET-001",
+      "automation_feasibility": "High",
+      "automation_notes": "Automation is feasible using Oracle APIs",
+      "oracle_notes": "This test case validates the negative scenario of entering an invalid purchase order number",
+      "created_date": "2026-03-16"
+    },
+    {
+      "s_no": 6,
+      "tc_id": "SCM-006",
+      "scenario_id": "TS-002",
+      "requirement_id": "BP-001",
+      "pillar": "Integration",
+      "module": "SCM",
+      "sub_module": "Inbound Materials Management",
+      "summary": "Validates that the system displays an error message when quantity exceeds the maximum allowed for receiving and inspecting material",
+      "tc_name": "SCM - Inbound Materials Management - Receiving and Inspecting Material - Boundary",
+      "test_type": "Boundary",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Warehouse Manager role",
+        "Item MFG-WIDGET-001 exists with status Active",
+        "Purchase order exists with status Open"
+      ],
+      "test_data": {
+        "Item Number": "MFG-WIDGET-001",
+        "Purchase Order Number": "PO-2026-001",
+        "Quantity": "1000",
+        "Receipt Number": "RCPT-2026-001"
+      },
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data_value": null,
+          "expected_result": "Oracle Fusion homepage loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Click the Navigator menu icon",
+          "navigation_path": "",
+          "ui_element": "Navigator menu icon",
+          "test_data_value": null,
+          "expected_result": "Navigator menu panel slides open"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Supply Chain Execution' in the Navigator menu",
+          "navigation_path": "Navigator > Supply Chain Execution",
+          "ui_element": "Supply Chain Execution",
+          "test_data_value": null,
+          "expected_result": "Supply Chain Execution section expands"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Receiving' in the Supply Chain Execution menu",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Receiving",
+          "test_data_value": null,
+          "expected_result": "Receiving workarea page loads"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Receipt' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Create Receipt button",
+          "test_data_value": null,
+          "expected_result": "Create Receipt form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter purchase order number, item number, and quantity exceeding the maximum allowed",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Purchase Order Number, Item Number, and Quantity fields",
+          "test_data_value": "PO-2026-001, MFG-WIDGET-001, 1000",
+          "expected_result": "Error message is displayed indicating that quantity exceeds the maximum allowed"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Save and Close' button",
+          "navigation_path": "Navigator > Supply Chain Execution > Receiving",
+          "ui_element": "Save and Close button",
+          "test_data_value": null,
+          "expected_result": "Error message is displayed, and receipt is not saved"
+        }
+      ],
+      "expected_final_outcome": "Error message is displayed indicating that quantity exceeds the maximum allowed for receiving and inspecting material",
+      "actual_result": "",
+      "status": "Not Executed",
+      "expected_error_message": "Quantity exceeds the maximum allowed",
+      "test_data_setup": "Create a purchase order and item MFG-WIDGET-001",
+      "automation_feasibility": "High",
+      "automation_notes": "Automation is feasible using Oracle APIs",
+      "oracle_notes": "This test case validates the boundary scenario of exceeding the maximum allowed quantity",
+      "created_date": "2026-03-16"
+    }
+  ]
+}

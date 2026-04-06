@@ -1,0 +1,378 @@
+{
+  "kb_id": "5e1eef72-24b0-4b42-8058-8ebcdf839e0b",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-03-14T12:03:10.556471+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "breaking",
+    "customer experience - sales",
+    "deprecated",
+    "financials - general ledger",
+    "human capital management - core hr",
+    "human capital management - workforce management",
+    "platform - security console",
+    "procurement",
+    "projects - project management",
+    "supply chain management - inventory"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 5,
+    "breaking_changes": 1,
+    "elapsed_seconds": 9.3
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "The changes to Functional Setup Manager and Redwood enablement require significant updates to implementation team workflows and validation processes.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation. Additionally, setup data export/import behavior changes when Redwood is enabled for workforce structures.",
+      "affected_features": [
+        "Functional Setup Manager",
+        "Redwood Setup Pages",
+        "Business Rules"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "key_changes": [
+        "FSM launches Redwood pages directly",
+        "Setup data export/import behavior changes when Redwood enabled"
+      ]
+    },
+    {
+      "module_name": "Procurement",
+      "severity": "High",
+      "severity_justification": "The expansion of Supplier Registration and Profile Change Request setup in Redwood requires significant updates to supplier management processes and approval workflows.",
+      "impact_description": "Supplier Registration and Profile Change Request setup has materially expanded in Redwood, introducing centralized admin control over required sections, attachments, and approval requirements. New approval-rule attributes include Business Classifications Changed, Contact Changed, and Payment Methods Changed.",
+      "affected_features": [
+        "Supplier Registration",
+        "Profile Change Request",
+        "Approval Rules"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Suppliers",
+      "key_changes": [
+        "New Redwood setup page for supplier profile sections",
+        "Required attachments configurable by section"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "The changes to Journal Entry and Account Reconciliation require updates to accounting processes and validation.",
+      "impact_description": "Journal Entry and Account Reconciliation have been updated to support new accounting standards and improve user experience. Additionally, the Financial Reporting Center has been enhanced to provide more flexible reporting options.",
+      "affected_features": [
+        "Journal Entry",
+        "Account Reconciliation",
+        "Financial Reporting Center"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "New accounting standards support",
+        "Enhanced Financial Reporting Center"
+      ]
+    },
+    {
+      "module_name": "Supply Chain Management - Inventory",
+      "severity": "Low",
+      "severity_justification": "The changes to Inventory Management are minor and do not require significant updates to processes or workflows.",
+      "impact_description": "Inventory Management has been updated to improve user experience and provide more flexible inventory tracking options. Additionally, the Inventory Valuation report has been enhanced to provide more detailed valuation information.",
+      "affected_features": [
+        "Inventory Management",
+        "Inventory Valuation Report"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory",
+      "key_changes": [
+        "Improved user experience",
+        "Enhanced Inventory Valuation Report"
+      ]
+    },
+    {
+      "module_name": "Human Capital Management - Workforce Management",
+      "severity": "High",
+      "severity_justification": "The changes to Workforce Management require significant updates to workforce planning and scheduling processes.",
+      "impact_description": "Workforce Management has been updated to support new scheduling and forecasting capabilities. Additionally, the Time and Labor module has been enhanced to provide more flexible time-tracking options.",
+      "affected_features": [
+        "Workforce Management",
+        "Time and Labor"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Workforce Management",
+      "key_changes": [
+        "New scheduling and forecasting capabilities",
+        "Enhanced Time and Labor module"
+      ]
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "severity": "Medium",
+      "severity_justification": "The changes to Project Management require updates to project planning and tracking processes.",
+      "impact_description": "Project Management has been updated to support new project planning and tracking capabilities. Additionally, the Project Billing module has been enhanced to provide more flexible billing options.",
+      "affected_features": [
+        "Project Management",
+        "Project Billing"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "key_changes": [
+        "New project planning and tracking capabilities",
+        "Enhanced Project Billing module"
+      ]
+    },
+    {
+      "module_name": "Customer Experience - Sales",
+      "severity": "Low",
+      "severity_justification": "The changes to Sales are minor and do not require significant updates to processes or workflows.",
+      "impact_description": "Sales has been updated to improve user experience and provide more flexible sales tracking options. Additionally, the Sales Forecasting report has been enhanced to provide more detailed forecasting information.",
+      "affected_features": [
+        "Sales",
+        "Sales Forecasting Report"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Customer Experience > Sales",
+      "key_changes": [
+        "Improved user experience",
+        "Enhanced Sales Forecasting Report"
+      ]
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "severity": "High",
+      "severity_justification": "The changes to Security Console require significant updates to security administration processes and workflows.",
+      "impact_description": "Security Console has been updated to support new security administration capabilities. Additionally, the Role-Based Access Control (RBAC) module has been enhanced to provide more flexible access control options.",
+      "affected_features": [
+        "Security Console",
+        "Role-Based Access Control (RBAC)"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "key_changes": [
+        "New security administration capabilities",
+        "Enhanced RBAC module"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "The Approval Management Engine (AME) rules have been updated to support new approval processes and workflows.",
+      "action_required": "Update AME rules to support new approval processes and workflows.",
+      "module": "Procurement",
+      "navigation_path": "Navigator > Setup and Maintenance > Procurement > Approval Management"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "Medium",
+      "description": "The profile options have been updated to support new features and functionality.",
+      "action_required": "Update profile options to support new features and functionality.",
+      "module": "Financials",
+      "navigation_path": "Navigator > Setup and Maintenance > Financials > Profile Options"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Low",
+      "description": "The BIP report templates have been updated to provide more flexible reporting options.",
+      "action_required": "Update BIP report templates to support new reporting options.",
+      "module": "Supply Chain Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Supply Chain Management > BIP Report Templates"
+    },
+    {
+      "config_area": "Lookups",
+      "severity": "Medium",
+      "description": "The lookups have been updated to support new features and functionality.",
+      "action_required": "Update lookups to support new features and functionality.",
+      "module": "Human Capital Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Human Capital Management > Lookups"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Breaking",
+      "description": "The Purchase Orders API has been updated to support new features and functionality.",
+      "recommended_action": "Update integration to support new API features and functionality.",
+      "module": "Procurement",
+      "affected_systems": [
+        "Procurement System",
+        "Inventory Management System"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/suppliers",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The Suppliers API has been updated to provide more flexible supplier management options.",
+      "recommended_action": "Update integration to support new API features and functionality.",
+      "module": "Procurement",
+      "affected_systems": [
+        "Procurement System",
+        "Supplier Management System"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/inventory",
+      "severity": "Low",
+      "change_type": "Deprecated",
+      "description": "The Inventory API has been deprecated and will be removed in a future release.",
+      "recommended_action": "Update integration to use new API endpoints.",
+      "module": "Supply Chain Management",
+      "affected_systems": [
+        "Inventory Management System",
+        "Supply Chain Management System"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The changes to the Purchase Orders API and the approval management engine rules require thorough testing of the 3-way match validation process.",
+      "test_scope": "Test the 3-way match validation process for standard purchase orders, including validation of PO unit price, invoice price, and receipt quantity.",
+      "test_scenarios": [
+        "Create a standard purchase order with a unit price above tolerance and verify approval routing",
+        "Create a standard purchase order with a unit price below tolerance and verify automatic approval"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement"
+    },
+    {
+      "area": "Financials > Journal Entry > Account Reconciliation",
+      "priority": "P2",
+      "rationale": "The changes to the Journal Entry and Account Reconciliation modules require thorough testing of the account reconciliation process.",
+      "test_scope": "Test the account reconciliation process, including validation of journal entries and account balances.",
+      "test_scenarios": [
+        "Create a journal entry and verify account reconciliation",
+        "Create a journal entry with an error and verify account reconciliation failure"
+      ],
+      "estimated_cycles": 1,
+      "module": "Financials"
+    },
+    {
+      "area": "Human Capital Management > Workforce Management > Time and Labor",
+      "priority": "P1",
+      "rationale": "The changes to the Workforce Management and Time and Labor modules require thorough testing of the time and labor tracking processes.",
+      "test_scope": "Test the time and labor tracking processes, including validation of time entries and labor costs.",
+      "test_scenarios": [
+        "Create a time entry and verify labor cost calculation",
+        "Create a time entry with an error and verify labor cost calculation failure"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management"
+    },
+    {
+      "area": "Supply Chain Management > Inventory > Inventory Valuation",
+      "priority": "P2",
+      "rationale": "The changes to the Inventory Valuation module require thorough testing of the inventory valuation process.",
+      "test_scope": "Test the inventory valuation process, including validation of inventory valuation reports.",
+      "test_scenarios": [
+        "Create an inventory valuation report and verify calculation",
+        "Create an inventory valuation report with an error and verify calculation failure"
+      ],
+      "estimated_cycles": 1,
+      "module": "Supply Chain Management"
+    },
+    {
+      "area": "Customer Experience > Sales > Sales Forecasting",
+      "priority": "P2",
+      "rationale": "The changes to the Sales Forecasting module require thorough testing of the sales forecasting process.",
+      "test_scope": "Test the sales forecasting process, including validation of sales forecasting reports.",
+      "test_scenarios": [
+        "Create a sales forecasting report and verify calculation",
+        "Create a sales forecasting report with an error and verify calculation failure"
+      ],
+      "estimated_cycles": 1,
+      "module": "Customer Experience"
+    },
+    {
+      "area": "Platform > Security Console > Role-Based Access Control",
+      "priority": "P1",
+      "rationale": "The changes to the Security Console and Role-Based Access Control modules require thorough testing of the role-based access control process.",
+      "test_scope": "Test the role-based access control process, including validation of role assignments and access control.",
+      "test_scenarios": [
+        "Create a role and verify access control",
+        "Create a role with an error and verify access control failure"
+      ],
+      "estimated_cycles": 2,
+      "module": "Platform"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Update Approval Management Engine Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update the Approval Management Engine (AME) rules to support new approval processes and workflows.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": []
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update Profile Options",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Update the profile options to support new features and functionality.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Update BIP Report Templates",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Update the BIP report templates to support new reporting options.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ]
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Update Lookups",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Update the lookups to support new features and functionality.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-003"
+      ]
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Update Integration to Support New API Features",
+      "priority": "Short-Term",
+      "category": "Integration",
+      "description": "Update the integration to support new API features and functionality.",
+      "owner_role": "Technical Architect",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-004"
+      ]
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud release 26A includes significant updates across all pillars, with a focus on Redwood enablement, improved security, and enhanced user experience. The overall risk rating is High, due to the significant changes and potential impact on business processes. The top three highest-risk areas are the changes to the Approval Management Engine rules, the updates to the Profile Options, and the new role-based access control features in the Security Console. The most critical immediate actions are to update the Approval Management Engine rules, update the Profile Options, and update the Security Console to support new role-based access control features. The estimated total testing effort is High, due to the significant changes and potential impact on business processes. The go/no-go recommendation is to proceed with the upgrade, but with careful planning and execution to ensure a smooth transition."
+}
