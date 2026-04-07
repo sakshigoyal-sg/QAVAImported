@@ -4803,16 +4803,19 @@ async function copilotSend() {
 
     _cpRemoveTyping(typingId);
     _cpAppendAssistantMsg(resp.answer, resp.sources || [], resp.message_id, {
-      intent: resp.intent,
-      module: resp.module,
+      intent:     resp.intent,
+      module:     resp.module,
+      rag_active: resp.rag_active,
     });
 
     // Refresh session list + mark active
     await copilotLoadSessions();
     _cpMarkSessionActive(_cpSessionId);
 
-    _cpSet('cp-status-hint',
-      `${resp.chunks_used ?? 0} sources · ${resp.latency_ms ?? 0}ms — Enter to send`);
+    const ragNote = resp.rag_active === false
+      ? '⚠ LLM-only mode (add OPENAI_API_KEY for knowledge-base search) · '
+      : `${resp.chunks_used ?? 0} sources · `;
+    _cpSet('cp-status-hint', `${ragNote}${resp.latency_ms ?? 0}ms — Enter to send`);
 
   } catch (e) {
     _cpRemoveTyping(typingId);
@@ -4850,11 +4853,14 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta) {
   div.className = 'cp-msg assistant';
   div.id = msgId;
 
-  // Intent / module badges
+  // Intent / module / mode badges
   const intentBadge = meta.intent
     ? `<span class="cp-intent-badge">${_cpEsc(meta.intent)}</span>` : '';
   const moduleBadge = (meta.module && meta.module !== 'GENERAL')
     ? `<span class="cp-intent-badge mod">${_cpEsc(meta.module)}</span>` : '';
+  const llmOnlyBadge = meta.rag_active === false
+    ? `<span class="cp-intent-badge" style="background:var(--amber-soft);border-color:#fde68a;color:var(--amber)" title="No OPENAI_API_KEY set — answering from model training knowledge only">LLM-only mode</span>`
+    : '';
 
   // Sources
   const srcCount = sources?.length || 0;
@@ -4882,7 +4888,7 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta) {
       <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
       ${srcPanel}
       <div class="cp-msg-meta">
-        ${intentBadge}${moduleBadge}${srcLink}
+        ${intentBadge}${moduleBadge}${llmOnlyBadge}${srcLink}
         <div class="cp-feedback-btns">
           <button id="${fbId}-up"   onclick="_cpFeedback(${messageId},'up','${fbId}')"   title="Helpful">&#128077;</button>
           <button id="${fbId}-down" onclick="_cpFeedback(${messageId},'down','${fbId}')" title="Not helpful">&#128078;</button>

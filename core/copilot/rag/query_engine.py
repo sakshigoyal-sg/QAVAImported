@@ -30,6 +30,44 @@ MAX_CONTEXT_CHUNKS   = 8      # Max chunks to send to LLM
 MIN_CHUNKS_WARNING   = 2      # Log warning if fewer than this are retrieved
 
 
+def _resolve_provider(requested_provider: str, requested_model: str) -> tuple[str, str]:
+    """
+    Pick a provider that actually has an API key configured.
+    Falls back in order: requested → anthropic → openai.
+    Returns (provider, model).
+    """
+    def _has_key(p: str) -> bool:
+        key_map = {
+            "openai":    "OPENAI_API_KEY",
+            "anthropic": "ANTHROPIC_API_KEY",
+            "oci":       "OCI_USER",  # OCI uses config file, not a single key
+        }
+        env_key = key_map.get(p, "")
+        return bool(os.environ.get(env_key, "").strip())
+
+    model_defaults = {
+        "anthropic": "claude-sonnet-4-5",
+        "openai":    "gpt-4o",
+        "oci":       "cohere.command-r-plus",
+    }
+
+    # Try requested first
+    if _has_key(requested_provider):
+        return requested_provider, requested_model or model_defaults.get(requested_provider, "")
+
+    # Auto-fallback order
+    for fallback in ["anthropic", "openai"]:
+        if fallback != requested_provider and _has_key(fallback):
+            logger.info(
+                "Provider '%s' has no API key — falling back to '%s'",
+                requested_provider, fallback,
+            )
+            return fallback, model_defaults[fallback]
+
+    # Nothing configured — return requested and let the LLM call fail with a clear error
+    return requested_provider, requested_model or model_defaults.get(requested_provider, "")
+
+
 # ── LLM caller helpers ────────────────────────────────────────────────────────
 
 def _call_openai(system: str, user: str, model: str) -> str:
@@ -172,9 +210,8 @@ def answer_query(
     }
     Raises RuntimeError on unrecoverable errors (no API key etc.).
     """
-    from core.copilot.embeddings import embed_single
-    from core.copilot.vector_store import search_multi, COLLECTION_CLIENT
-    from core.copilot.rag.intent_classifier import classify_intent, intent_to_content_type_filter
+    from core.copilot.embeddings import embed_single, embeddings_available
+    from core.copilot.rag.intent_classifier import classify_intent
     from core.copilot.rag.role_prompts import (
         build_system_prompt, build_user_prompt, format_chunks_as_context
     )
@@ -182,58 +219,79 @@ def answer_query(
 
     t_start = time.time()
 
+    # Auto-resolve provider: fall back to a provider that has a key configured
+    provider, model = _resolve_provider(provider, model)
+
     # 1. Detect module + UI preference
     module  = module_hint or _detect_module(question)
     ui_type = _detect_ui_preference(question)
 
-    # 2. Classify intent
-    intent_result = classify_intent(question, use_llm_fallback=True, model_provider=provider)
+    # 2. Classify intent (fast rule-based only when no LLM key for it)
+    intent_result = classify_intent(question, use_llm_fallback=False)
     intent        = intent_result["intent"]
 
-    # 3. Build query embedding
-    query_embedding = embed_single(question)
+    # 3 & 4. Retrieve chunks from vector store (only if embeddings are available)
+    chunks     = []
+    rag_active = False
+    rag_note   = ""
 
-    # 4. Retrieve chunks
-    content_type_filter = intent_to_content_type_filter(intent)
-    filters             = None
-    if content_type_filter:
-        filters = {"content_type": content_type_filter}
-
-    # Search global knowledge (oracle + redwood)
-    chunks = search_multi(
-        query_embedding=query_embedding,
-        n_results=n_chunks,
-        module_filter=module if module != "GENERAL" else None,
-        prefer_redwood=(ui_type == "redwood"),
-    )
-
-    # If project-specific collection exists, search it too and merge
-    if project_id:
-        client_col = COLLECTION_CLIENT.format(project_id=project_id)
+    if embeddings_available():
         try:
-            from core.copilot.vector_store import search
-            client_chunks = search(client_col, query_embedding, n_results=4, filters=filters)
-            for c in client_chunks:
-                c["_source_collection"] = f"client_{project_id}"
-                c["distance"] *= 0.6   # Strong boost: client-specific docs are most relevant
-            chunks.extend(client_chunks)
-            # Re-sort
-            chunks.sort(key=lambda x: x["distance"])
-            chunks = chunks[:n_chunks]
-        except Exception:
-            pass  # Client collection may not exist yet
+            from core.copilot.vector_store import search_multi, COLLECTION_CLIENT
+            from core.copilot.rag.intent_classifier import intent_to_content_type_filter
 
-    if len(chunks) < MIN_CHUNKS_WARNING:
-        logger.warning(
-            "Low chunk count (%d) for question: '%s...' (intent=%s, module=%s)",
-            len(chunks), question[:60], intent, module
-        )
+            query_embedding     = embed_single(question)
+            content_type_filter = intent_to_content_type_filter(intent)
+            filters             = {"content_type": content_type_filter} if content_type_filter else None
 
-    # 5. Build navigation prefix (for navigation-intent queries)
-    nav_prefix = build_navigation_prefix(chunks, question)
+            chunks = search_multi(
+                query_embedding=query_embedding,
+                n_results=n_chunks,
+                module_filter=module if module != "GENERAL" else None,
+                prefer_redwood=(ui_type == "redwood"),
+            )
+
+            # Merge project-specific client docs if available
+            if project_id:
+                client_col = COLLECTION_CLIENT.format(project_id=project_id)
+                try:
+                    from core.copilot.vector_store import search
+                    client_chunks = search(client_col, query_embedding, n_results=4, filters=filters)
+                    for c in client_chunks:
+                        c["_source_collection"] = f"client_{project_id}"
+                        c["distance"] *= 0.6
+                    chunks.extend(client_chunks)
+                    chunks.sort(key=lambda x: x["distance"])
+                    chunks = chunks[:n_chunks]
+                except Exception:
+                    pass
+
+            rag_active = True
+            if len(chunks) < MIN_CHUNKS_WARNING:
+                logger.warning(
+                    "Low chunk count (%d) for question: '%s...' (intent=%s, module=%s)",
+                    len(chunks), question[:60], intent, module,
+                )
+        except Exception as emb_err:
+            logger.warning("Embedding/vector search failed, using LLM-only mode: %s", emb_err)
+            rag_note = "_llm_only"
+    else:
+        # No OPENAI_API_KEY — run in LLM-only mode using the model's training knowledge
+        logger.info("Embeddings unavailable (no OPENAI_API_KEY) — LLM-only mode for copilot")
+        rag_note = "_llm_only"
+
+    # 5. Build navigation prefix (only meaningful when RAG found Redwood chunks)
+    nav_prefix = build_navigation_prefix(chunks, question) if rag_active else ""
 
     # 6. Format context
-    context = format_chunks_as_context(chunks)
+    if rag_active and chunks:
+        context = format_chunks_as_context(chunks)
+    else:
+        # LLM-only mode: tell the model to use its training knowledge
+        context = (
+            "No knowledge base context available. "
+            "Please answer based on your training knowledge of Oracle Fusion Cloud."
+        )
 
     # 7. Build prompts
     system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type)
@@ -277,6 +335,7 @@ def answer_query(
         "model":       model,
         "latency_ms":  latency,
         "role":        role,
+        "rag_active":  rag_active,   # False = LLM-only mode (no OPENAI_API_KEY)
     }
 
 

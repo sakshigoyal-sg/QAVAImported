@@ -19,13 +19,21 @@ _RETRY_DELAY     = 2.0
 _openai_client = None
 
 
+def embeddings_available() -> bool:
+    """Return True if an OpenAI API key is configured for embeddings."""
+    return bool(os.environ.get("OPENAI_API_KEY", "").strip())
+
+
 def _get_client():
     global _openai_client
     if _openai_client is None:
         from openai import OpenAI
         api_key = os.environ.get("OPENAI_API_KEY", "").strip()
         if not api_key:
-            raise RuntimeError("OPENAI_API_KEY not set — required for embeddings")
+            raise RuntimeError(
+                "OPENAI_API_KEY not set — required for embeddings. "
+                "Add it to .env to enable knowledge-base search."
+            )
         _openai_client = OpenAI(api_key=api_key)
     return _openai_client
 
