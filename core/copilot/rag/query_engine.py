@@ -1,0 +1,370 @@
+"""
+RAG query engine for the Oracle Fusion Implementation Copilot.
+
+Main entry point: answer_query()
+
+Pipeline:
+  1. Embed the user question
+  2. Classify intent (navigation / configuration / concept / best_practice / troubleshooting)
+  3. Detect module from question text
+  4. Retrieve relevant chunks from ChromaDB (multi-collection, intent-filtered)
+  5. Optionally prepend structured Redwood navigation steps
+  6. Build role-specific system prompt
+  7. Call LLM (provider chosen per request or env default)
+  8. Return structured response with sources
+
+Supports: openai (gpt-4o), anthropic (claude-3-5-sonnet), oci (cohere / llama)
+"""
+
+import logging
+import os
+import time
+from typing import Optional
+
+logger = logging.getLogger(__name__)
+
+# ── LLM provider defaults ─────────────────────────────────────────────────────
+DEFAULT_LLM_PROVIDER = os.environ.get("COPILOT_LLM_PROVIDER", "openai")
+DEFAULT_LLM_MODEL    = os.environ.get("COPILOT_LLM_MODEL",    "gpt-4o")
+MAX_CONTEXT_CHUNKS   = 8      # Max chunks to send to LLM
+MIN_CHUNKS_WARNING   = 2      # Log warning if fewer than this are retrieved
+
+
+# ── LLM caller helpers ────────────────────────────────────────────────────────
+
+def _call_openai(system: str, user: str, model: str) -> str:
+    from openai import OpenAI
+    client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""))
+    resp = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system",  "content": system},
+            {"role": "user",    "content": user},
+        ],
+        temperature=0.3,
+        max_tokens=1500,
+    )
+    return resp.choices[0].message.content.strip()
+
+
+def _call_anthropic(system: str, user: str, model: str) -> str:
+    import anthropic
+    client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", ""))
+    resp = client.messages.create(
+        model=model or "claude-sonnet-4-5",
+        max_tokens=1500,
+        system=system,
+        messages=[{"role": "user", "content": user}],
+        temperature=0.3,
+    )
+    return resp.content[0].text.strip()
+
+
+def _call_oci(system: str, user: str, model: str) -> str:
+    """OCI Generative AI (Cohere / Llama via OCI SDK)."""
+    try:
+        import oci
+        from oci.generative_ai_inference import GenerativeAiInferenceClient
+        from oci.generative_ai_inference.models import (
+            ChatDetails, UserMessage, SystemMessage,
+            GenericChatRequest, OnDemandServingMode,
+        )
+        config     = oci.config.from_file()
+        client_oci = GenerativeAiInferenceClient(config)
+        request    = ChatDetails(
+            compartment_id=os.environ.get("OCI_COMPARTMENT_ID", ""),
+            serving_mode=OnDemandServingMode(model_id=model or "cohere.command-r-plus"),
+            chat_request=GenericChatRequest(
+                api_format=GenericChatRequest.API_FORMAT_GENERIC,
+                messages=[
+                    SystemMessage(role="SYSTEM", content=[{"type": "TEXT", "text": system}]),
+                    UserMessage(role="USER",   content=[{"type": "TEXT", "text": user}]),
+                ],
+                max_tokens=1500,
+                temperature=0.3,
+            )
+        )
+        resp = client_oci.chat(request)
+        return resp.data.chat_response.choices[0].message.content[0].text.strip()
+    except Exception as e:
+        raise RuntimeError(f"OCI LLM call failed: {e}") from e
+
+
+def _call_llm(system: str, user: str, provider: str, model: str) -> str:
+    """Dispatch LLM call to the right provider."""
+    if provider == "openai":
+        return _call_openai(system, user, model or DEFAULT_LLM_MODEL)
+    if provider == "anthropic":
+        return _call_anthropic(system, user, model)
+    if provider == "oci":
+        return _call_oci(system, user, model)
+    raise ValueError(f"Unknown LLM provider: {provider}")
+
+
+# ── Module detection (reuse youtube ingester logic) ───────────────────────────
+
+def _detect_module(text: str) -> str:
+    """Detect Oracle module from question text."""
+    try:
+        from core.copilot.ingestion.youtube_ingester import detect_module
+        return detect_module(text)
+    except Exception:
+        return "GENERAL"
+
+
+def _detect_ui_preference(text: str) -> str:
+    """Detect if user is asking about Redwood or Classic UI."""
+    text_lower = text.lower()
+    if any(kw in text_lower for kw in ["redwood", "new ui", "new interface"]):
+        return "redwood"
+    if any(kw in text_lower for kw in ["classic", "old ui", "old interface", "adf"]):
+        return "classic"
+    return "redwood"  # Default: prefer Redwood answers
+
+
+# ── Source deduplication and formatting ───────────────────────────────────────
+
+def _build_sources(chunks: list[dict]) -> list[dict]:
+    """Extract unique sources from retrieved chunks for citation."""
+    seen  = set()
+    srcs  = []
+    for chunk in chunks:
+        meta = chunk.get("metadata", {})
+        url  = meta.get("url", "")
+        if url and url not in seen:
+            seen.add(url)
+            srcs.append({
+                "url":      url,
+                "title":    meta.get("title", url[:60]),
+                "module":   meta.get("module", ""),
+                "ui_type":  meta.get("ui_type", ""),
+                "src_type": meta.get("source_type", ""),
+            })
+    return srcs[:5]  # Cap at 5 sources in response
+
+
+# ── Main answer_query function ────────────────────────────────────────────────
+
+def answer_query(
+    question:       str,
+    role:           str   = "functional_consultant",
+    project_id:     Optional[int]  = None,
+    module_hint:    Optional[str]  = None,
+    provider:       str   = DEFAULT_LLM_PROVIDER,
+    model:          str   = DEFAULT_LLM_MODEL,
+    n_chunks:       int   = MAX_CONTEXT_CHUNKS,
+    session_context: Optional[list[dict]] = None,   # prior messages for multi-turn
+) -> dict:
+    """
+    Full RAG pipeline. Returns:
+    {
+        "answer":        str,          # LLM-generated answer
+        "intent":        str,          # classified intent
+        "module":        str,          # detected Oracle module
+        "ui_type":       str,          # "redwood" or "classic"
+        "sources":       list[dict],   # cited sources
+        "chunks_used":   int,          # how many chunks were retrieved
+        "nav_prefix":    str,          # structured nav steps (if found)
+        "provider":      str,          # which LLM was used
+        "model":         str,
+        "latency_ms":    int,
+        "role":          str,
+    }
+    Raises RuntimeError on unrecoverable errors (no API key etc.).
+    """
+    from core.copilot.embeddings import embed_single
+    from core.copilot.vector_store import search_multi, COLLECTION_CLIENT
+    from core.copilot.rag.intent_classifier import classify_intent, intent_to_content_type_filter
+    from core.copilot.rag.role_prompts import (
+        build_system_prompt, build_user_prompt, format_chunks_as_context
+    )
+    from core.copilot.rag.navigation_extractor import build_navigation_prefix
+
+    t_start = time.time()
+
+    # 1. Detect module + UI preference
+    module  = module_hint or _detect_module(question)
+    ui_type = _detect_ui_preference(question)
+
+    # 2. Classify intent
+    intent_result = classify_intent(question, use_llm_fallback=True, model_provider=provider)
+    intent        = intent_result["intent"]
+
+    # 3. Build query embedding
+    query_embedding = embed_single(question)
+
+    # 4. Retrieve chunks
+    content_type_filter = intent_to_content_type_filter(intent)
+    filters             = None
+    if content_type_filter:
+        filters = {"content_type": content_type_filter}
+
+    # Search global knowledge (oracle + redwood)
+    chunks = search_multi(
+        query_embedding=query_embedding,
+        n_results=n_chunks,
+        module_filter=module if module != "GENERAL" else None,
+        prefer_redwood=(ui_type == "redwood"),
+    )
+
+    # If project-specific collection exists, search it too and merge
+    if project_id:
+        client_col = COLLECTION_CLIENT.format(project_id=project_id)
+        try:
+            from core.copilot.vector_store import search
+            client_chunks = search(client_col, query_embedding, n_results=4, filters=filters)
+            for c in client_chunks:
+                c["_source_collection"] = f"client_{project_id}"
+                c["distance"] *= 0.6   # Strong boost: client-specific docs are most relevant
+            chunks.extend(client_chunks)
+            # Re-sort
+            chunks.sort(key=lambda x: x["distance"])
+            chunks = chunks[:n_chunks]
+        except Exception:
+            pass  # Client collection may not exist yet
+
+    if len(chunks) < MIN_CHUNKS_WARNING:
+        logger.warning(
+            "Low chunk count (%d) for question: '%s...' (intent=%s, module=%s)",
+            len(chunks), question[:60], intent, module
+        )
+
+    # 5. Build navigation prefix (for navigation-intent queries)
+    nav_prefix = build_navigation_prefix(chunks, question)
+
+    # 6. Format context
+    context = format_chunks_as_context(chunks)
+
+    # 7. Build prompts
+    system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type)
+    user_prompt   = build_user_prompt(context=context, question=question)
+
+    # If session_context exists, incorporate prior turns into user message
+    if session_context:
+        history_text = "\n".join(
+            f"{m['role'].upper()}: {m['content']}" for m in session_context[-4:]
+        )
+        user_prompt = f"Previous conversation:\n{history_text}\n\n{user_prompt}"
+
+    # 8. LLM call
+    try:
+        raw_answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model)
+    except Exception as e:
+        logger.error("LLM call failed (provider=%s, model=%s): %s", provider, model, e)
+        raise RuntimeError(f"LLM call failed: {e}") from e
+
+    # Prepend structured navigation if found
+    answer = (nav_prefix + raw_answer).strip()
+
+    # 9. Build sources list
+    sources = _build_sources(chunks)
+
+    latency = int((time.time() - t_start) * 1000)
+    logger.info(
+        "answer_query: intent=%s module=%s ui=%s chunks=%d latency=%dms provider=%s",
+        intent, module, ui_type, len(chunks), latency, provider,
+    )
+
+    return {
+        "answer":      answer,
+        "intent":      intent,
+        "module":      module,
+        "ui_type":     ui_type,
+        "sources":     sources,
+        "chunks_used": len(chunks),
+        "nav_prefix":  nav_prefix,
+        "provider":    provider,
+        "model":       model,
+        "latency_ms":  latency,
+        "role":        role,
+    }
+
+
+# ── Streaming variant ─────────────────────────────────────────────────────────
+
+def answer_query_stream(
+    question:    str,
+    role:        str = "functional_consultant",
+    project_id:  Optional[int] = None,
+    module_hint: Optional[str] = None,
+    provider:    str = DEFAULT_LLM_PROVIDER,
+    model:       str = DEFAULT_LLM_MODEL,
+    session_context: Optional[list[dict]] = None,
+):
+    """
+    Generator that yields answer tokens as they stream from the LLM.
+    First yields a JSON metadata dict (intent, module, sources), then text tokens.
+    Supports OpenAI streaming; falls back to non-streaming for other providers.
+    """
+    import json as _json
+
+    from core.copilot.embeddings import embed_single
+    from core.copilot.vector_store import search_multi
+    from core.copilot.rag.intent_classifier import classify_intent
+    from core.copilot.rag.role_prompts import (
+        build_system_prompt, build_user_prompt, format_chunks_as_context
+    )
+    from core.copilot.rag.navigation_extractor import build_navigation_prefix
+
+    module        = module_hint or _detect_module(question)
+    ui_type       = _detect_ui_preference(question)
+    intent_result = classify_intent(question, use_llm_fallback=False)  # fast for streaming
+    intent        = intent_result["intent"]
+    query_emb     = embed_single(question)
+
+    chunks = search_multi(
+        query_embedding=query_emb,
+        n_results=MAX_CONTEXT_CHUNKS,
+        module_filter=module if module != "GENERAL" else None,
+        prefer_redwood=(ui_type == "redwood"),
+    )
+
+    nav_prefix    = build_navigation_prefix(chunks, question)
+    context       = format_chunks_as_context(chunks)
+    system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type)
+    user_prompt   = build_user_prompt(context=context, question=question)
+
+    if session_context:
+        history_text = "\n".join(
+            f"{m['role'].upper()}: {m['content']}" for m in session_context[-4:]
+        )
+        user_prompt = f"Previous conversation:\n{history_text}\n\n{user_prompt}"
+
+    sources = _build_sources(chunks)
+
+    # Yield metadata block first
+    meta = {
+        "__meta__": True,
+        "intent":   intent,
+        "module":   module,
+        "ui_type":  ui_type,
+        "sources":  sources,
+    }
+    yield _json.dumps(meta) + "\n"
+
+    # Yield nav prefix if present
+    if nav_prefix:
+        yield nav_prefix
+
+    # Stream from LLM
+    if provider == "openai":
+        from openai import OpenAI
+        client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""))
+        stream = client.chat.completions.create(
+            model=model or DEFAULT_LLM_MODEL,
+            messages=[
+                {"role": "system", "content": system_prompt},
+                {"role": "user",   "content": user_prompt},
+            ],
+            temperature=0.3,
+            max_tokens=1500,
+            stream=True,
+        )
+        for chunk in stream:
+            delta = chunk.choices[0].delta.content
+            if delta:
+                yield delta
+    else:
+        # Non-streaming fallback for Anthropic / OCI
+        answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model)
+        yield answer

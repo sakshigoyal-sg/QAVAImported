@@ -979,7 +979,20 @@ async def lifespan(app: FastAPI):
     asyncio.create_task(_daily_retrain_loop())
     logger.info("Oracle Fusion AI Portal started.")
     kb.ensure_dirs()
+    # Start copilot ingestion scheduler (auto-runs YouTube + Oracle docs on cron)
+    try:
+        from core.copilot.ingestion.scheduler import start_scheduler as _start_copilot_scheduler
+        _start_copilot_scheduler()
+        logger.info("Copilot ingestion scheduler started.")
+    except Exception as _sched_err:
+        logger.warning("Copilot scheduler failed to start (non-fatal): %s", _sched_err)
     yield
+    # Shutdown copilot scheduler on app stop
+    try:
+        from core.copilot.ingestion.scheduler import stop_scheduler as _stop_copilot_scheduler
+        _stop_copilot_scheduler()
+    except Exception:
+        pass
 
 
 app = FastAPI(
@@ -3014,6 +3027,412 @@ async def estimation_export(
     except Exception as exc:
         logger.error("[Estimation] Excel export error: %s", exc)
         raise HTTPException(500, f"Export failed: {exc}")
+
+
+# ─── Oracle Fusion Implementation Copilot ─────────────────────────────────────
+# Endpoints: projects, chat sessions, messages, RAG query, admin dashboard,
+#            knowledge ingestion triggers, client document upload.
+
+# ── Pydantic models ───────────────────────────────────────────────────────────
+
+class CopilotProjectCreate(BaseModel):
+    name:          str  = Field(..., min_length=1, max_length=200)
+    client_name:   str  = Field(..., min_length=1, max_length=200)
+    modules_scope: list[str] = Field(default_factory=list)
+    go_live_date:  Optional[str] = Field(None, max_length=20)
+
+
+class CopilotChatRequest(BaseModel):
+    message:    str = Field(..., min_length=1, max_length=10_000)
+    role:       str = Field(default="functional_consultant", max_length=50)
+    project_id: Optional[int] = None
+    session_id: Optional[int] = None   # if None, creates a new session
+    provider:   str = Field(default="openai", max_length=30)
+    model:      str = Field(default="gpt-4o",  max_length=80)
+
+
+class CopilotSessionCreate(BaseModel):
+    project_id: Optional[int] = None
+    title:      str = Field(default="New Conversation", max_length=200)
+
+
+class MessageFeedback(BaseModel):
+    feedback: str = Field(..., pattern="^(up|down)$")
+
+
+# ── Helper: verify session belongs to user ────────────────────────────────────
+
+async def _get_session_or_404(session_id: int, user_id: int) -> dict:
+    """Return session dict or raise 404 if not found / not owned by user."""
+    sessions = await _db.get_chat_sessions(user_id, limit=500)
+    for s in sessions:
+        if s["id"] == session_id:
+            return s
+    raise HTTPException(404, "Session not found")
+
+
+# ── Project endpoints ─────────────────────────────────────────────────────────
+
+@app.get("/api/copilot/projects")
+async def copilot_list_projects(current_user: dict = Depends(get_current_user)):
+    """List all copilot projects for the authenticated user."""
+    return await _db.get_projects(current_user["id"])
+
+
+@app.post("/api/copilot/projects", status_code=201)
+async def copilot_create_project(
+    body: CopilotProjectCreate,
+    current_user: dict = Depends(get_current_user),
+):
+    """Create a new copilot implementation project."""
+    project = await _db.create_project(
+        user_id=current_user["id"],
+        name=body.name,
+        client_name=body.client_name,
+        modules_scope=body.modules_scope,
+        go_live_date=body.go_live_date,
+    )
+    return project
+
+
+@app.get("/api/copilot/projects/{project_id}")
+async def copilot_get_project(
+    project_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Get a specific project's details."""
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+    return project
+
+
+# ── Chat session endpoints ────────────────────────────────────────────────────
+
+@app.get("/api/copilot/sessions")
+async def copilot_list_sessions(current_user: dict = Depends(get_current_user)):
+    """List recent chat sessions for the authenticated user."""
+    return await _db.get_chat_sessions(current_user["id"])
+
+
+@app.post("/api/copilot/sessions", status_code=201)
+async def copilot_create_session(
+    body: CopilotSessionCreate,
+    current_user: dict = Depends(get_current_user),
+):
+    """Create a new chat session (optionally linked to a project)."""
+    session = await _db.create_chat_session(
+        user_id=current_user["id"],
+        project_id=body.project_id,
+        title=body.title,
+    )
+    return session
+
+
+@app.get("/api/copilot/sessions/{session_id}/messages")
+async def copilot_get_messages(
+    session_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Fetch all messages in a session (user must own it)."""
+    await _get_session_or_404(session_id, current_user["id"])
+    return await _db.get_chat_messages(session_id)
+
+
+@app.delete("/api/copilot/sessions/{session_id}")
+async def copilot_delete_session(
+    session_id: int,
+    current_user: dict = Depends(get_current_user),
+):
+    """Delete a chat session and its messages."""
+    await _get_session_or_404(session_id, current_user["id"])
+    async with __import__("aiosqlite").connect(str(_db.DB_PATH)) as conn:
+        await conn.execute("DELETE FROM copilot_chat_messages WHERE session_id=?", (session_id,))
+        await conn.execute("DELETE FROM copilot_chat_sessions WHERE id=?", (session_id,))
+        await conn.commit()
+    return {"deleted": True}
+
+
+# ── Chat (RAG query) endpoint ─────────────────────────────────────────────────
+
+@app.post("/api/copilot/chat")
+async def copilot_chat(
+    body: CopilotChatRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Main copilot chat endpoint. Runs the full RAG pipeline:
+      embed → search ChromaDB → role prompt → LLM → return answer + sources.
+    Creates a new session automatically if session_id is not provided.
+    """
+    from core.copilot.rag.query_engine import answer_query
+
+    # Resolve / create session
+    session_id = body.session_id
+    if not session_id:
+        session = await _db.create_chat_session(
+            user_id=current_user["id"],
+            project_id=body.project_id,
+            title=body.message[:60],
+        )
+        session_id = session["id"]
+    else:
+        await _get_session_or_404(session_id, current_user["id"])
+
+    # Validate role
+    from core.copilot.rag.role_prompts import ROLES, DEFAULT_ROLE
+    role = body.role if body.role in ROLES else DEFAULT_ROLE
+
+    # Fetch recent session context (last 4 exchanges) for multi-turn awareness
+    prior_messages = await _db.get_chat_messages(session_id, limit=8)
+    session_context = [
+        {"role": m["role"], "content": m["content"]}
+        for m in prior_messages[-8:]
+    ]
+
+    # Save the user's message
+    await _db.save_chat_message(
+        session_id=session_id,
+        role="user",
+        content=body.message,
+        user_role=role,
+    )
+
+    # Run RAG pipeline in a thread (sync LLM calls)
+    try:
+        result = await asyncio.to_thread(
+            answer_query,
+            question=body.message,
+            role=role,
+            project_id=body.project_id,
+            provider=body.provider,
+            model=body.model,
+            session_context=session_context,
+        )
+    except RuntimeError as exc:
+        logger.error("[Copilot] RAG pipeline error: %s", exc)
+        raise HTTPException(500, f"Copilot error: {exc}")
+
+    # Save assistant's response
+    saved_msg = await _db.save_chat_message(
+        session_id=session_id,
+        role="assistant",
+        content=result["answer"],
+        sources=result.get("sources", []),
+        nav_steps=result.get("nav_prefix") or None,
+        user_role=role,
+    )
+
+    return {
+        "session_id":  session_id,
+        "message_id":  saved_msg["id"],
+        "answer":      result["answer"],
+        "intent":      result["intent"],
+        "module":      result["module"],
+        "ui_type":     result["ui_type"],
+        "sources":     result.get("sources", []),
+        "chunks_used": result.get("chunks_used", 0),
+        "latency_ms":  result.get("latency_ms", 0),
+        "role":        role,
+    }
+
+
+@app.post("/api/copilot/messages/{message_id}/feedback")
+async def copilot_message_feedback(
+    message_id: int,
+    body: MessageFeedback,
+    current_user: dict = Depends(get_current_user),
+):
+    """Submit thumbs-up / thumbs-down feedback on a copilot message."""
+    await _db.update_message_feedback(message_id, body.feedback)
+    return {"ok": True}
+
+
+# ── Roles list ────────────────────────────────────────────────────────────────
+
+@app.get("/api/copilot/roles")
+async def copilot_list_roles():
+    """Return available copilot roles with their display labels."""
+    from core.copilot.rag.role_prompts import ROLE_LABELS
+    return [{"id": k, "label": v} for k, v in ROLE_LABELS.items()]
+
+
+# ── Client document upload ────────────────────────────────────────────────────
+
+@app.post("/api/copilot/projects/{project_id}/upload")
+async def copilot_upload_client_doc(
+    project_id: int,
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Upload a client-specific document (FDD, config workbook, etc.).
+    The file is parsed, chunked, embedded and upserted into the
+    project-specific ChromaDB collection.
+    """
+    project = await _db.get_project(project_id, current_user["id"])
+    if not project:
+        raise HTTPException(404, "Project not found")
+
+    # Validate extension
+    allowed = {".pdf", ".docx", ".xlsx", ".txt"}
+    suffix  = Path(file.filename or "").suffix.lower()
+    if suffix not in allowed:
+        raise HTTPException(400, f"File type {suffix} not supported. Use: {allowed}")
+
+    # Save to upload dir
+    safe_name = f"cp_{project_id}_{uuid.uuid4().hex[:8]}{suffix}"
+    save_path = UPLOAD_DIR / safe_name
+    content   = await file.read()
+    if len(content) > 20 * 1024 * 1024:   # 20 MB hard cap
+        raise HTTPException(413, "File too large (max 20 MB)")
+    async with aiofiles.open(save_path, "wb") as fh:
+        await fh.write(content)
+
+    # Kick off background ingestion
+    background_tasks.add_task(
+        _ingest_client_doc_bg,
+        str(save_path),
+        project_id,
+        file.filename or safe_name,
+        current_user["id"],
+    )
+    return {"status": "queued", "filename": file.filename, "project_id": project_id}
+
+
+def _ingest_client_doc_bg(file_path: str, project_id: int, original_name: str, user_id: int):
+    """Background task: parse → chunk → embed → upsert to client collection."""
+    import asyncio
+    from core.document_parser import parse_document
+    from core.copilot.embeddings import chunk_text, embed_texts
+    from core.copilot.vector_store import upsert_chunks, COLLECTION_CLIENT, url_hash as make_hash
+    import time
+
+    col_name = COLLECTION_CLIENT.format(project_id=project_id)
+    try:
+        parsed   = parse_document(file_path)
+        raw_text = parsed.get("full_text", "") or "\n".join(
+            str(r) for r in parsed.get("requirements", [])
+        )
+        if not raw_text.strip():
+            logger.warning("[Copilot] Client doc parse returned empty: %s", original_name)
+            return
+
+        chunks     = chunk_text(raw_text)
+        embeddings = embed_texts(chunks)
+        file_hash  = make_hash(file_path + original_name)
+
+        docs = []
+        for i, (chunk, emb) in enumerate(zip(chunks, embeddings)):
+            docs.append({
+                "id":        f"{file_hash}_{i}",
+                "embedding": emb,
+                "text":      chunk,
+                "metadata":  {
+                    "url":          file_path,
+                    "url_hash":     file_hash,
+                    "title":        original_name[:200],
+                    "source_type":  "client_doc",
+                    "project_id":   str(project_id),
+                    "chunk_index":  str(i),
+                    "ingested_at":  str(int(time.time())),
+                }
+            })
+        upsert_chunks(col_name, docs)
+        logger.info(
+            "[Copilot] Ingested client doc '%s' → %d chunks into project %d",
+            original_name, len(docs), project_id,
+        )
+    except Exception as e:
+        logger.error("[Copilot] Client doc ingestion error (%s): %s", original_name, e)
+    finally:
+        _cleanup_file(file_path)
+
+
+# ── Admin: ingestion control + knowledge base stats ───────────────────────────
+
+@app.get("/api/copilot/admin/stats")
+async def copilot_admin_stats(current_user: dict = Depends(get_current_user)):
+    """Return copilot knowledge base + ingestion statistics."""
+    db_stats = await _db.get_copilot_stats()
+    # Add vector store chunk counts
+    try:
+        from core.copilot.vector_store import get_collection_stats
+        db_stats["vector_store"] = get_collection_stats()
+    except Exception:
+        db_stats["vector_store"] = {}
+    # Scheduler status
+    try:
+        from core.copilot.ingestion.scheduler import is_running
+        db_stats["ingestion_running"] = is_running()
+    except Exception:
+        db_stats["ingestion_running"] = False
+    return db_stats
+
+
+@app.post("/api/copilot/admin/ingest/trigger")
+async def copilot_admin_trigger_ingestion(
+    run_type: str = "full",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Manually trigger YouTube + Oracle docs ingestion.
+    run_type: 'full' or 'incremental'.
+    Requires admin or super_admin role.
+    """
+    user_role = current_user.get("role", "user")
+    if user_role not in ("admin", "super_admin"):
+        raise HTTPException(403, "Admin access required to trigger ingestion")
+    if run_type not in ("full", "incremental"):
+        raise HTTPException(400, "run_type must be 'full' or 'incremental'")
+    try:
+        from core.copilot.ingestion.scheduler import trigger_manual, is_running
+        if is_running():
+            return {"status": "already_running", "message": "Ingestion is already in progress"}
+        started = trigger_manual(run_type)
+        if started:
+            return {"status": "started", "run_type": run_type}
+        return {"status": "already_running", "message": "Ingestion is already in progress"}
+    except Exception as e:
+        logger.error("[Copilot] Ingestion trigger error: %s", e)
+        raise HTTPException(500, f"Failed to trigger ingestion: {e}")
+
+
+@app.get("/api/copilot/admin/ingest/status")
+async def copilot_admin_ingest_status(current_user: dict = Depends(get_current_user)):
+    """Return whether an ingestion run is currently active."""
+    try:
+        from core.copilot.ingestion.scheduler import is_running
+        return {"ingestion_running": is_running()}
+    except Exception:
+        return {"ingestion_running": False}
+
+
+@app.get("/api/copilot/admin/ingest/logs")
+async def copilot_admin_ingest_logs(
+    limit: int = 20,
+    current_user: dict = Depends(get_current_user),
+):
+    """Return recent ingestion run logs."""
+    user_role = current_user.get("role", "user")
+    if user_role not in ("admin", "super_admin"):
+        raise HTTPException(403, "Admin access required")
+    return await _db.get_ingestion_logs(limit=min(limit, 100))
+
+
+@app.get("/api/copilot/admin/sources")
+async def copilot_admin_sources(
+    limit: int = 100,
+    module: Optional[str] = None,
+    status: Optional[str] = None,
+    current_user: dict = Depends(get_current_user),
+):
+    """List ingested knowledge sources with optional filters."""
+    user_role = current_user.get("role", "user")
+    if user_role not in ("admin", "super_admin"):
+        raise HTTPException(403, "Admin access required")
+    return await _db.get_knowledge_sources(limit=min(limit, 500), module=module, status=status)
 
 
 # ─── Static Frontend ──────────────────────────────────────────────────────────

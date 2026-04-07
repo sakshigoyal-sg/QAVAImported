@@ -92,8 +92,109 @@ async def init_db() -> None:
 
             CREATE INDEX IF NOT EXISTS idx_jh_user ON job_history(user_id, created_at DESC);
             CREATE INDEX IF NOT EXISTS idx_ak_user ON api_keys(user_id);
+
+            -- ── Copilot: projects ─────────────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_projects (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id         INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                name            TEXT    NOT NULL,
+                client_name     TEXT    NOT NULL DEFAULT '',
+                modules_scope   TEXT    NOT NULL DEFAULT '[]',
+                go_live_date    TEXT,
+                status          TEXT    NOT NULL DEFAULT 'active',
+                created_at      REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_cp_user ON copilot_projects(user_id);
+
+            -- ── Copilot: chat sessions ────────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_chat_sessions (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                project_id  INTEGER REFERENCES copilot_projects(id) ON DELETE SET NULL,
+                title       TEXT    NOT NULL DEFAULT 'New Conversation',
+                created_at  REAL    NOT NULL,
+                updated_at  REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_cs_user ON copilot_chat_sessions(user_id, updated_at DESC);
+
+            -- ── Copilot: chat messages ────────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_chat_messages (
+                id               INTEGER PRIMARY KEY AUTOINCREMENT,
+                session_id       INTEGER NOT NULL REFERENCES copilot_chat_sessions(id) ON DELETE CASCADE,
+                role             TEXT    NOT NULL,
+                content          TEXT    NOT NULL,
+                sources_json     TEXT    NOT NULL DEFAULT '[]',
+                nav_steps_json   TEXT    NOT NULL DEFAULT 'null',
+                feedback         TEXT,
+                user_role        TEXT    NOT NULL DEFAULT 'user',
+                created_at       REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_cm_session ON copilot_chat_messages(session_id, created_at ASC);
+
+            -- ── Copilot: knowledge sources (ingestion tracking) ───────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_knowledge_sources (
+                id              INTEGER PRIMARY KEY AUTOINCREMENT,
+                source_type     TEXT    NOT NULL,
+                url             TEXT    NOT NULL UNIQUE,
+                url_hash        TEXT    NOT NULL UNIQUE,
+                title           TEXT    NOT NULL DEFAULT '',
+                channel         TEXT    NOT NULL DEFAULT '',
+                module_tag      TEXT    NOT NULL DEFAULT '',
+                ui_type         TEXT    NOT NULL DEFAULT 'classic',
+                content_type    TEXT    NOT NULL DEFAULT 'general',
+                oracle_release  TEXT    NOT NULL DEFAULT '',
+                chunk_count     INTEGER NOT NULL DEFAULT 0,
+                status          TEXT    NOT NULL DEFAULT 'pending',
+                error_msg       TEXT,
+                ingested_at     REAL,
+                created_at      REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_ks_module ON copilot_knowledge_sources(module_tag);
+            CREATE INDEX IF NOT EXISTS idx_ks_status ON copilot_knowledge_sources(status);
+
+            -- ── Copilot: ingestion run logs ───────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_ingestion_logs (
+                id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+                run_type            TEXT    NOT NULL,
+                sources_found       INTEGER NOT NULL DEFAULT 0,
+                sources_ingested    INTEGER NOT NULL DEFAULT 0,
+                chunks_created      INTEGER NOT NULL DEFAULT 0,
+                redwood_items       INTEGER NOT NULL DEFAULT 0,
+                errors              INTEGER NOT NULL DEFAULT 0,
+                duration_seconds    REAL    NOT NULL DEFAULT 0,
+                summary_json        TEXT    NOT NULL DEFAULT '{}',
+                started_at          REAL    NOT NULL,
+                completed_at        REAL
+            );
+
+            -- ── Copilot: client documents (per project) ───────────────────────────────
+            CREATE TABLE IF NOT EXISTS copilot_client_documents (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                name        TEXT    NOT NULL,
+                doc_type    TEXT    NOT NULL DEFAULT 'general',
+                file_path   TEXT    NOT NULL,
+                chunk_count INTEGER NOT NULL DEFAULT 0,
+                uploaded_at REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_cd_project ON copilot_client_documents(project_id);
         """)
         await conn.commit()
+
+        # Safe migration: add role column to users if not present
+        try:
+            await conn.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'")
+            await conn.commit()
+        except Exception:
+            pass  # Column already exists
+
+        # Ensure first registered user is super_admin
+        await conn.execute("""
+            UPDATE users SET role = 'super_admin' WHERE id = (SELECT MIN(id) FROM users) AND role = 'user'
+        """)
+        await conn.commit()
+
         await asyncio.to_thread(init_kb_index)
     logger.info("Database initialised at %s", DB_PATH)
 
@@ -545,3 +646,245 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
         })
     return result
+
+
+# ── Copilot: project operations ───────────────────────────────────────────────
+
+async def create_project(user_id: int, name: str, client_name: str, modules_scope: list, go_live_date: str = None) -> dict:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO copilot_projects (user_id, name, client_name, modules_scope, go_live_date, created_at) VALUES (?,?,?,?,?,?)",
+            (user_id, name, client_name, json.dumps(modules_scope), go_live_date, now)
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "name": name, "client_name": client_name, "modules_scope": modules_scope}
+
+
+async def get_projects(user_id: int) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM copilot_projects WHERE user_id=? ORDER BY created_at DESC", (user_id,)
+        ) as cur:
+            rows = await cur.fetchall()
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
+                result.append(d)
+            return result
+
+
+async def get_project(project_id: int, user_id: int) -> Optional[dict]:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM copilot_projects WHERE id=? AND user_id=?", (project_id, user_id)
+        ) as cur:
+            row = await cur.fetchone()
+            if not row:
+                return None
+            d = dict(row)
+            d["modules_scope"] = json.loads(d.get("modules_scope") or "[]")
+            return d
+
+
+# ── Copilot: chat operations ──────────────────────────────────────────────────
+
+async def create_chat_session(user_id: int, project_id: Optional[int], title: str = "New Conversation") -> dict:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            "INSERT INTO copilot_chat_sessions (user_id, project_id, title, created_at, updated_at) VALUES (?,?,?,?,?)",
+            (user_id, project_id, title, now, now)
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "title": title, "created_at": now}
+
+
+async def get_chat_sessions(user_id: int, limit: int = 50) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM copilot_chat_sessions WHERE user_id=? ORDER BY updated_at DESC LIMIT ?",
+            (user_id, limit)
+        ) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def get_chat_messages(session_id: int, limit: int = 100) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM copilot_chat_messages WHERE session_id=? ORDER BY created_at ASC LIMIT ?",
+            (session_id, limit)
+        ) as cur:
+            rows = await cur.fetchall()
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["sources"] = json.loads(d.get("sources_json") or "[]")
+                d["navigation_steps"] = json.loads(d.get("nav_steps_json") or "null")
+                result.append(d)
+            return result
+
+
+async def save_chat_message(session_id: int, role: str, content: str,
+                             sources: list = None, nav_steps=None, user_role: str = "user") -> dict:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        cur = await conn.execute(
+            """INSERT INTO copilot_chat_messages
+               (session_id, role, content, sources_json, nav_steps_json, user_role, created_at)
+               VALUES (?,?,?,?,?,?,?)""",
+            (session_id, role, content,
+             json.dumps(sources or []), json.dumps(nav_steps), user_role, now)
+        )
+        await conn.execute(
+            "UPDATE copilot_chat_sessions SET updated_at=?, title=CASE WHEN title='New Conversation' THEN ? ELSE title END WHERE id=?",
+            (now, content[:60] + ("\u2026" if len(content) > 60 else ""), session_id)
+        )
+        await conn.commit()
+        return {"id": cur.lastrowid, "role": role, "content": content, "created_at": now}
+
+
+async def update_message_feedback(message_id: int, feedback: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("UPDATE copilot_chat_messages SET feedback=? WHERE id=?", (feedback, message_id))
+        await conn.commit()
+
+
+# ── Copilot: knowledge source tracking ───────────────────────────────────────
+
+async def upsert_knowledge_source(url: str, url_hash: str, source_type: str, title: str,
+                                   channel: str, module_tag: str, ui_type: str,
+                                   content_type: str, oracle_release: str) -> int:
+    """Insert or ignore a knowledge source. Returns the row id."""
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        await conn.execute("""
+            INSERT OR IGNORE INTO copilot_knowledge_sources
+            (url, url_hash, source_type, title, channel, module_tag, ui_type,
+             content_type, oracle_release, status, created_at)
+            VALUES (?,?,?,?,?,?,?,?,?,'pending',?)
+        """, (url, url_hash, source_type, title, channel, module_tag, ui_type,
+              content_type, oracle_release, now))
+        await conn.commit()
+        async with conn.execute("SELECT id FROM copilot_knowledge_sources WHERE url_hash=?", (url_hash,)) as cur:
+            row = await cur.fetchone()
+            return row["id"] if row else 0
+
+
+async def mark_source_ingested(source_id: int, chunk_count: int) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "UPDATE copilot_knowledge_sources SET status='ingested', chunk_count=?, ingested_at=? WHERE id=?",
+            (chunk_count, time.time(), source_id)
+        )
+        await conn.commit()
+
+
+async def mark_source_failed(source_id: int, error_msg: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute(
+            "UPDATE copilot_knowledge_sources SET status='failed', error_msg=? WHERE id=?",
+            (error_msg[:500], source_id)
+        )
+        await conn.commit()
+
+
+async def get_ingested_url_hashes() -> set:
+    """Return set of all already-ingested URL hashes for deduplication."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        async with conn.execute(
+            "SELECT url_hash FROM copilot_knowledge_sources WHERE status='ingested'"
+        ) as cur:
+            return {r[0] for r in await cur.fetchall()}
+
+
+async def log_ingestion_run(run_type: str, sources_found: int, sources_ingested: int,
+                             chunks_created: int, redwood_items: int, errors: int,
+                             duration_seconds: float, summary: dict) -> None:
+    now = time.time()
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("""
+            INSERT INTO copilot_ingestion_logs
+            (run_type, sources_found, sources_ingested, chunks_created, redwood_items,
+             errors, duration_seconds, summary_json, started_at, completed_at)
+            VALUES (?,?,?,?,?,?,?,?,?,?)
+        """, (run_type, sources_found, sources_ingested, chunks_created, redwood_items,
+              errors, duration_seconds, json.dumps(summary), now - duration_seconds, now))
+        await conn.commit()
+
+
+async def get_ingestion_logs(limit: int = 20) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT * FROM copilot_ingestion_logs ORDER BY started_at DESC LIMIT ?", (limit,)
+        ) as cur:
+            rows = await cur.fetchall()
+            result = []
+            for r in rows:
+                d = dict(r)
+                d["summary"] = json.loads(d.get("summary_json") or "{}")
+                result.append(d)
+            return result
+
+
+async def get_knowledge_sources(limit: int = 200, module: str = None, status: str = None) -> list:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        q = "SELECT * FROM copilot_knowledge_sources WHERE 1=1"
+        params = []
+        if module:
+            q += " AND module_tag=?"; params.append(module)
+        if status:
+            q += " AND status=?"; params.append(status)
+        q += " ORDER BY created_at DESC LIMIT ?"
+        params.append(limit)
+        async with conn.execute(q, params) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def get_all_users() -> list:
+    """Admin: return all registered users with role info."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute(
+            "SELECT id, email, username, role, created_at, last_login FROM users ORDER BY created_at ASC"
+        ) as cur:
+            return [dict(r) for r in await cur.fetchall()]
+
+
+async def update_user_role(user_id: int, role: str) -> None:
+    async with aiosqlite.connect(DB_PATH) as conn:
+        await conn.execute("UPDATE users SET role=? WHERE id=?", (role, user_id))
+        await conn.commit()
+
+
+async def get_copilot_stats() -> dict:
+    """Admin stats for the copilot dashboard."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        stats = {}
+        async with conn.execute("SELECT COUNT(*) FROM copilot_knowledge_sources WHERE status='ingested'") as c:
+            stats["sources_ingested"] = (await c.fetchone())[0]
+        async with conn.execute("SELECT SUM(chunk_count) FROM copilot_knowledge_sources WHERE status='ingested'") as c:
+            stats["total_chunks"] = (await c.fetchone())[0] or 0
+        async with conn.execute("SELECT COUNT(*) FROM copilot_chat_sessions") as c:
+            stats["total_sessions"] = (await c.fetchone())[0]
+        async with conn.execute("SELECT COUNT(*) FROM copilot_chat_messages WHERE role='user'") as c:
+            stats["total_messages"] = (await c.fetchone())[0]
+        async with conn.execute("SELECT COUNT(*) FROM copilot_ingestion_logs") as c:
+            stats["ingestion_runs"] = (await c.fetchone())[0]
+        async with conn.execute(
+            "SELECT started_at FROM copilot_ingestion_logs ORDER BY started_at DESC LIMIT 1"
+        ) as c:
+            row = await c.fetchone()
+            stats["last_ingestion"] = row[0] if row else None
+        return stats
