@@ -4602,14 +4602,17 @@ function _cpSet(id, val) {
   if (el) el.textContent = val ?? '—';
 }
 
+/** Fetch + parse JSON, throw a readable error on non-ok responses. */
+async function _cpFetch(url, options = {}) {
+  const res  = await _apiFetch(url, options);
+  const data = await res.json();
+  if (!res.ok) throw new Error(data?.detail || `Request failed (${res.status})`);
+  return data;
+}
+
 /** Show a non-blocking status message. Falls back to console if no toast. */
 function _cpAlert(msg, type) {
-  // Re-use the portal's existing toast if available, else console
-  if (typeof showStatusToast === 'function') {
-    showStatusToast(msg, type);
-  } else {
-    console.warn('[Copilot]', msg);
-  }
+  console.warn('[Copilot]', msg);
 }
 
 // ── State ─────────────────────────────────────────────────────────────────────
@@ -4636,7 +4639,7 @@ async function copilotAdminInit() {
 
 async function copilotLoadSessions() {
   try {
-    const sessions = await _apiFetch('/api/copilot/sessions');
+    const sessions = await _cpFetch('/api/copilot/sessions');
     _cpRenderSessionsList(sessions || []);
   } catch (e) {
     console.warn('[Copilot] Failed to load sessions:', e);
@@ -4692,7 +4695,7 @@ async function copilotLoadSession(sessionId) {
   _cpSessionId = sessionId;
   _cpMsgIdx    = 0;
   try {
-    const msgs = await _apiFetch(`/api/copilot/sessions/${sessionId}/messages`);
+    const msgs = await _cpFetch(`/api/copilot/sessions/${sessionId}/messages`);
     const container = document.getElementById('cp-messages');
     if (container) container.innerHTML = '';
     (msgs || []).forEach(m => {
@@ -4713,7 +4716,7 @@ async function copilotLoadSession(sessionId) {
 async function copilotDeleteSession(sessionId) {
   if (!confirm('Delete this conversation? This cannot be undone.')) return;
   try {
-    await _apiFetch(`/api/copilot/sessions/${sessionId}`, { method: 'DELETE' });
+    await _cpFetch(`/api/copilot/sessions/${sessionId}`, { method: 'DELETE' });
     if (_cpSessionId === sessionId) copilotNewSession();
     await copilotLoadSessions();
   } catch (e) {
@@ -4782,7 +4785,7 @@ async function copilotSend() {
   _cpSet('cp-status-hint', 'Thinking…');
 
   try {
-    const resp = await _apiFetch('/api/copilot/chat', {
+    const resp = await _cpFetch('/api/copilot/chat', {
       method: 'POST',
       body: JSON.stringify({
         message,
@@ -4929,7 +4932,7 @@ function _cpRemoveTyping(id) {
 async function _cpFeedback(messageId, type, fbId) {
   if (!messageId) return;
   try {
-    await _apiFetch(`/api/copilot/messages/${messageId}/feedback`, {
+    await _cpFetch(`/api/copilot/messages/${messageId}/feedback`, {
       method: 'POST',
       body: JSON.stringify({ feedback: type }),
     });
@@ -4980,7 +4983,7 @@ function _cpRenderMarkdown(text) {
 
 async function copilotAdminRefreshStats() {
   try {
-    const stats = await _apiFetch('/api/copilot/admin/stats');
+    const stats = await _cpFetch('/api/copilot/admin/stats');
     _cpSet('cp-stat-sources',  stats.sources_ingested ?? '—');
     _cpSet('cp-stat-chunks',   stats.total_chunks     ?? '—');
     _cpSet('cp-stat-sessions', stats.total_sessions   ?? '—');
@@ -5001,7 +5004,7 @@ async function copilotAdminLoadLogs() {
   const el = document.getElementById('cp-ingest-logs');
   if (!el) return;
   try {
-    const logs = await _apiFetch('/api/copilot/admin/ingest/logs?limit=15');
+    const logs = await _cpFetch('/api/copilot/admin/ingest/logs?limit=15');
     if (!logs || !logs.length) {
       el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;padding:8px 0">No ingestion runs yet.</p>';
       return;
@@ -5032,7 +5035,7 @@ async function copilotAdminLoadSources() {
   const el = document.getElementById('cp-sources-table');
   if (!el) return;
   try {
-    const sources = await _apiFetch('/api/copilot/admin/sources?limit=100');
+    const sources = await _cpFetch('/api/copilot/admin/sources?limit=100');
     if (!sources || !sources.length) {
       el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;padding:8px 0">No sources ingested yet. Run a full ingestion to populate the knowledge base.</p>';
       return;
@@ -5067,7 +5070,7 @@ async function copilotAdminTrigger(runType) {
   const msgEl = document.getElementById('cp-ingest-status-msg');
   if (msgEl) msgEl.textContent = 'Triggering ingestion run…';
   try {
-    const result = await _apiFetch(`/api/copilot/admin/ingest/trigger?run_type=${runType}`, { method: 'POST' });
+    const result = await _cpFetch(`/api/copilot/admin/ingest/trigger?run_type=${runType}`, { method: 'POST' });
     if (msgEl) {
       msgEl.textContent = result.status === 'already_running'
         ? '⚠️ Ingestion already in progress — check back later.'

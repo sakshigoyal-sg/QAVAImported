@@ -3125,8 +3125,9 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 /* ── Two-panel layout (fills main-content width, fixed height) ── */
 .copilot-layout {
   display: flex;
-  height: calc(100vh - 220px);
-  min-height: 500px;
+  /* 72px top+bottom padding of main-content, ~160px for page-header + eyebrow */
+  height: calc(100vh - 72px - 160px);
+  min-height: 460px;
   gap: 0;
   border: 1px solid var(--border);
   border-radius: var(--radius);
