@@ -4578,27 +4578,58 @@ function estResetToIdle() { _estLastResult = null; _estShowState('idle'); }
 function _estSetText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
 
 
+
 /* ═══════════════════════════════════════════════════════════════════════════
    ORACLE FUSION IMPLEMENTATION COPILOT
    ═══════════════════════════════════════════════════════════════════════════ */
 
-// ── State ────────────────────────────────────────────────────────────────────
-let _cpSessionId   = null;   // active session id
-let _cpSending     = false;  // guard against double-sends
-let _cpMsgCount    = 0;      // total messages displayed this session
+// ── Helpers ───────────────────────────────────────────────────────────────────
 
-const MAX_CP_POLL  = 60;     // unused (chat is synchronous), kept for consistency
+/** HTML-escape a string (used throughout copilot rendering). */
+function _cpEsc(s) {
+  if (!s) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
 
-// ── Init ─────────────────────────────────────────────────────────────────────
+/** Set textContent of an element by id (safe no-op if missing). */
+function _cpSet(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val ?? '—';
+}
+
+/** Show a non-blocking status message. Falls back to console if no toast. */
+function _cpAlert(msg, type) {
+  // Re-use the portal's existing toast if available, else console
+  if (typeof showStatusToast === 'function') {
+    showStatusToast(msg, type);
+  } else {
+    console.warn('[Copilot]', msg);
+  }
+}
+
+// ── State ─────────────────────────────────────────────────────────────────────
+let _cpSessionId = null;   // active session id (null = no session yet)
+let _cpSending   = false;  // prevent double-sends
+let _cpMsgIdx    = 0;      // unique message counter for DOM ids
+
+// ── Initialisation ────────────────────────────────────────────────────────────
 
 async function copilotInit() {
+  _cpMsgIdx = 0;
   await copilotLoadSessions();
 }
 
 async function copilotAdminInit() {
-  await copilotAdminRefreshStats();
-  await copilotAdminLoadLogs();
-  await copilotAdminLoadSources();
+  await Promise.all([
+    copilotAdminRefreshStats(),
+    copilotAdminLoadLogs(),
+    copilotAdminLoadSources(),
+  ]);
 }
 
 // ── Session management ────────────────────────────────────────────────────────
@@ -4606,16 +4637,16 @@ async function copilotAdminInit() {
 async function copilotLoadSessions() {
   try {
     const sessions = await _apiFetch('/api/copilot/sessions');
-    _cpRenderSessionsList(sessions);
+    _cpRenderSessionsList(sessions || []);
   } catch (e) {
-    console.warn('Failed to load sessions:', e);
+    console.warn('[Copilot] Failed to load sessions:', e);
   }
 }
 
 function _cpRenderSessionsList(sessions) {
   const el = document.getElementById('cp-sessions-list');
   if (!el) return;
-  if (!sessions || sessions.length === 0) {
+  if (!sessions.length) {
     el.innerHTML = '<div class="copilot-empty-hint">No conversations yet.</div>';
     return;
   }
@@ -4623,24 +4654,31 @@ function _cpRenderSessionsList(sessions) {
     <div class="copilot-session-item ${s.id === _cpSessionId ? 'active' : ''}"
          onclick="copilotLoadSession(${s.id})"
          data-sid="${s.id}">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
-      <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1" title="${_esc(s.title)}">${_esc(s.title)}</span>
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span class="session-title" title="${_cpEsc(s.title)}">${_cpEsc(s.title)}</span>
       <span class="session-del" onclick="event.stopPropagation();copilotDeleteSession(${s.id})" title="Delete">&#10005;</span>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
 async function copilotNewSession() {
-  // Just clear the UI — a session is created on first message
   _cpSessionId = null;
-  _cpMsgCount  = 0;
-  document.getElementById('cp-messages').innerHTML = `
+  _cpMsgIdx    = 0;
+  _cpSetAllSessionsInactive();
+  _cpSet('cp-session-badge', '');
+  _cpSet('cp-status-hint', 'Ready — press Enter to send, Shift+Enter for new line');
+  _cpShowWelcome();
+}
+
+function _cpShowWelcome() {
+  const el = document.getElementById('cp-messages');
+  if (!el) return;
+  el.innerHTML = `
     <div class="copilot-welcome">
       <div class="copilot-welcome-icon">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
       </div>
       <div class="copilot-welcome-title">Oracle Fusion AI Copilot</div>
-      <div class="copilot-welcome-sub">Ask anything about Oracle Fusion — navigation, setup, configuration, best practices, or troubleshooting.</div>
+      <p class="copilot-welcome-sub">Ask anything about Oracle Fusion — navigation, setup, configuration, best practices, or troubleshooting.</p>
       <div class="copilot-starter-prompts">
         <button class="copilot-starter" onclick="copilotSendStarter('How do I navigate to Payables in Redwood UI?')">How do I navigate to Payables in Redwood UI?</button>
         <button class="copilot-starter" onclick="copilotSendStarter('What are the steps to close a GL period?')">What are the steps to close a GL period?</button>
@@ -4648,52 +4686,55 @@ async function copilotNewSession() {
         <button class="copilot-starter" onclick="copilotSendStarter('How to configure payment terms in AP?')">How to configure payment terms in AP?</button>
       </div>
     </div>`;
-  document.getElementById('cp-session-badge').textContent = '';
-  document.getElementById('cp-status-hint').textContent   = 'Ready';
-  _cpSetAllSessionsInactive();
 }
 
 async function copilotLoadSession(sessionId) {
   _cpSessionId = sessionId;
+  _cpMsgIdx    = 0;
   try {
-    const messages = await _apiFetch(`/api/copilot/sessions/${sessionId}/messages`);
-    _cpRenderFullSession(messages);
+    const msgs = await _apiFetch(`/api/copilot/sessions/${sessionId}/messages`);
+    const container = document.getElementById('cp-messages');
+    if (container) container.innerHTML = '';
+    (msgs || []).forEach(m => {
+      if (m.role === 'user') {
+        _cpAppendUserMsg(m.content);
+      } else if (m.role === 'assistant') {
+        _cpAppendAssistantMsg(m.content, m.sources || [], m.id, {});
+      }
+    });
+    if (container) container.scrollTop = container.scrollHeight;
     _cpMarkSessionActive(sessionId);
-    document.getElementById('cp-session-badge').textContent = `Session #${sessionId}`;
+    _cpSet('cp-session-badge', `Session #${sessionId}`);
   } catch (e) {
-    _showToast('Failed to load session messages.', 'error');
+    _cpAlert('Failed to load session messages.', 'error');
   }
-}
-
-function _cpRenderFullSession(messages) {
-  const container = document.getElementById('cp-messages');
-  container.innerHTML = '';
-  _cpMsgCount = 0;
-  for (const m of messages) {
-    if (m.role === 'user') {
-      _cpAppendUserMsg(m.content);
-    } else if (m.role === 'assistant') {
-      _cpAppendAssistantMsg(m.content, m.sources || [], m.id, {});
-    }
-  }
-  container.scrollTop = container.scrollHeight;
 }
 
 async function copilotDeleteSession(sessionId) {
-  if (!confirm('Delete this conversation?')) return;
+  if (!confirm('Delete this conversation? This cannot be undone.')) return;
   try {
     await _apiFetch(`/api/copilot/sessions/${sessionId}`, { method: 'DELETE' });
     if (_cpSessionId === sessionId) copilotNewSession();
     await copilotLoadSessions();
   } catch (e) {
-    _showToast('Failed to delete session.', 'error');
+    _cpAlert('Failed to delete session.', 'error');
   }
+}
+
+function _cpSetAllSessionsInactive() {
+  document.querySelectorAll('.copilot-session-item').forEach(el => el.classList.remove('active'));
+}
+function _cpMarkSessionActive(sessionId) {
+  _cpSetAllSessionsInactive();
+  const el = document.querySelector(`.copilot-session-item[data-sid="${sessionId}"]`);
+  if (el) el.classList.add('active');
 }
 
 // ── Sending messages ──────────────────────────────────────────────────────────
 
 function copilotSendStarter(text) {
-  document.getElementById('cp-input').value = text;
+  const inp = document.getElementById('cp-input');
+  if (inp) inp.value = text;
   copilotSend();
 }
 
@@ -4706,13 +4747,14 @@ function copilotHandleKey(e) {
 
 function copilotAutoResize(el) {
   el.style.height = 'auto';
-  el.style.height = Math.min(el.scrollHeight, 180) + 'px';
+  el.style.height = Math.min(el.scrollHeight, 160) + 'px';
 }
 
 async function copilotSend() {
   if (_cpSending) return;
+
   const input   = document.getElementById('cp-input');
-  const message = (input.value || '').trim();
+  const message = (input?.value || '').trim();
   if (!message) return;
 
   const role     = document.getElementById('cp-role-select')?.value    || 'functional_consultant';
@@ -4720,15 +4762,13 @@ async function copilotSend() {
   const modelMap = { openai: 'gpt-4o', anthropic: 'claude-sonnet-4-5', oci: 'cohere.command-r-plus' };
   const model    = modelMap[provider] || 'gpt-4o';
 
+  // Clear welcome screen on first message
+  const msgEl = document.getElementById('cp-messages');
+  if (msgEl?.querySelector('.copilot-welcome')) msgEl.innerHTML = '';
+
   // Clear input
   input.value = '';
   input.style.height = 'auto';
-
-  // Clear welcome screen if first message
-  const messagesEl = document.getElementById('cp-messages');
-  if (messagesEl.querySelector('.copilot-welcome')) {
-    messagesEl.innerHTML = '';
-  }
 
   // Append user bubble
   _cpAppendUserMsg(message);
@@ -4737,50 +4777,48 @@ async function copilotSend() {
   const typingId = _cpShowTyping();
 
   _cpSending = true;
-  document.getElementById('cp-send-btn').disabled = true;
-  document.getElementById('cp-status-hint').textContent = 'Thinking…';
+  const sendBtn = document.getElementById('cp-send-btn');
+  if (sendBtn) sendBtn.disabled = true;
+  _cpSet('cp-status-hint', 'Thinking…');
 
   try {
-    const payload = {
-      message,
-      role,
-      provider,
-      model,
-      session_id: _cpSessionId || null,
-    };
     const resp = await _apiFetch('/api/copilot/chat', {
       method: 'POST',
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        message,
+        role,
+        provider,
+        model,
+        session_id: _cpSessionId || null,
+      }),
     });
 
-    // Update session id from response (handles first-message session creation)
     if (resp.session_id) {
       _cpSessionId = resp.session_id;
-      document.getElementById('cp-session-badge').textContent = `Session #${_cpSessionId}`;
+      _cpSet('cp-session-badge', `Session #${_cpSessionId}`);
     }
 
     _cpRemoveTyping(typingId);
     _cpAppendAssistantMsg(resp.answer, resp.sources || [], resp.message_id, {
-      intent:  resp.intent,
-      module:  resp.module,
-      latency: resp.latency_ms,
+      intent: resp.intent,
+      module: resp.module,
     });
 
-    // Refresh sidebar session list
+    // Refresh session list + mark active
     await copilotLoadSessions();
     _cpMarkSessionActive(_cpSessionId);
 
-    document.getElementById('cp-status-hint').textContent =
-      `${resp.chunks_used} sources · ${resp.latency_ms}ms`;
+    _cpSet('cp-status-hint',
+      `${resp.chunks_used ?? 0} sources · ${resp.latency_ms ?? 0}ms — Enter to send`);
 
   } catch (e) {
     _cpRemoveTyping(typingId);
-    _cpAppendErrorMsg(e.message || 'Request failed. Please try again.');
-    document.getElementById('cp-status-hint').textContent = 'Error';
+    _cpAppendErrorMsg(e?.message || 'Request failed. Please try again.');
+    _cpSet('cp-status-hint', 'Error — please try again');
   } finally {
     _cpSending = false;
-    document.getElementById('cp-send-btn').disabled = false;
-    input.focus();
+    if (sendBtn) sendBtn.disabled = false;
+    input?.focus();
   }
 }
 
@@ -4788,13 +4826,12 @@ async function copilotSend() {
 
 function _cpAppendUserMsg(text) {
   const container = document.getElementById('cp-messages');
-  const id = `cp-msg-${++_cpMsgCount}`;
+  if (!container) return;
   const div = document.createElement('div');
   div.className = 'cp-msg user';
-  div.id = id;
   div.innerHTML = `
     <div class="cp-msg-body">
-      <div class="cp-msg-bubble">${_esc(text).replace(/\n/g, '<br>')}</div>
+      <div class="cp-msg-bubble">${_cpEsc(text).replace(/\n/g, '<br>')}</div>
     </div>
     <div class="cp-msg-avatar">U</div>`;
   container.appendChild(div);
@@ -4803,44 +4840,49 @@ function _cpAppendUserMsg(text) {
 
 function _cpAppendAssistantMsg(text, sources, messageId, meta) {
   const container = document.getElementById('cp-messages');
-  const id = `cp-msg-${++_cpMsgCount}`;
-  const div = document.createElement('div');
-  div.className = 'cp-msg assistant';
-  div.id = id;
+  if (!container) return;
 
+  const msgId = `cpmsg-${++_cpMsgIdx}`;
+  const div   = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.id = msgId;
+
+  // Intent / module badges
   const intentBadge = meta.intent
-    ? `<span class="cp-intent-badge">${meta.intent}</span>`
-    : '';
+    ? `<span class="cp-intent-badge">${_cpEsc(meta.intent)}</span>` : '';
   const moduleBadge = (meta.module && meta.module !== 'GENERAL')
-    ? `<span class="cp-intent-badge" style="background:#fef3c7;border-color:#fde68a;color:#92400e">${meta.module}</span>`
+    ? `<span class="cp-intent-badge mod">${_cpEsc(meta.module)}</span>` : '';
+
+  // Sources
+  const srcCount = sources?.length || 0;
+  const srcLink  = srcCount
+    ? `<span class="cp-sources-link" onclick="document.getElementById('${msgId}-src').style.display=document.getElementById('${msgId}-src').style.display==='none'?'block':'none'">${srcCount} source${srcCount > 1 ? 's' : ''}</span>`
     : '';
-  const srcCount   = sources && sources.length;
-  const srcLink    = srcCount
-    ? `<span class="cp-sources-link" onclick="_cpToggleSources('${id}-src')">${srcCount} source${srcCount>1?'s':''}</span>`
-    : '';
-  const srcPanel   = srcCount ? `
-    <div id="${id}-src" class="cp-sources-panel" style="display:none">
+  const srcPanel = srcCount ? `
+    <div id="${msgId}-src" class="cp-sources-panel" style="display:none">
       ${sources.map(s => `
         <div class="src-item">
-          <div style="font-weight:600;color:var(--text-primary)">${_esc(s.title || s.url)}</div>
-          <div><a href="${_esc(s.url)}" target="_blank" rel="noopener">${_esc(s.url)}</a></div>
-          ${s.module ? `<span class="cp-intent-badge" style="margin-top:3px;display:inline-block">${s.module}</span>` : ''}
-          ${s.ui_type === 'redwood' ? `<span class="cp-intent-badge" style="background:#d1fae5;color:#065f46;border-color:#6ee7b7;margin-left:4px">Redwood</span>` : ''}
+          <div style="font-weight:600;color:var(--ib-text);font-size:12px">${_cpEsc(s.title || s.url)}</div>
+          ${s.url ? `<div style="margin-top:2px"><a href="${_cpEsc(s.url)}" target="_blank" rel="noopener">${_cpEsc(s.url)}</a></div>` : ''}
+          <div style="margin-top:4px;display:flex;gap:4px">
+            ${s.module ? `<span class="cp-intent-badge">${_cpEsc(s.module)}</span>` : ''}
+            ${s.ui_type === 'redwood' ? '<span class="cp-intent-badge rw">Redwood UI</span>' : ''}
+          </div>
         </div>`).join('')}
     </div>` : '';
 
-  const fbId = messageId ? `msg-${messageId}` : `local-${_cpMsgCount}`;
+  const fbId = messageId ? `fb-${messageId}` : `fb-local-${_cpMsgIdx}`;
 
   div.innerHTML = `
     <div class="cp-msg-avatar">AI</div>
     <div class="cp-msg-body">
-      <div class="cp-msg-bubble" id="${id}-bubble">${_cpRenderMarkdown(text)}</div>
+      <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
       ${srcPanel}
       <div class="cp-msg-meta">
         ${intentBadge}${moduleBadge}${srcLink}
         <div class="cp-feedback-btns">
-          <button id="${fbId}-up"   onclick="_cpFeedback(${messageId}, 'up',   '${fbId}')"   title="Helpful">👍</button>
-          <button id="${fbId}-down" onclick="_cpFeedback(${messageId}, 'down', '${fbId}')"   title="Not helpful">👎</button>
+          <button id="${fbId}-up"   onclick="_cpFeedback(${messageId},'up','${fbId}')"   title="Helpful">&#128077;</button>
+          <button id="${fbId}-down" onclick="_cpFeedback(${messageId},'down','${fbId}')" title="Not helpful">&#128078;</button>
         </div>
       </div>
     </div>`;
@@ -4851,12 +4893,13 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta) {
 
 function _cpAppendErrorMsg(text) {
   const container = document.getElementById('cp-messages');
+  if (!container) return;
   const div = document.createElement('div');
   div.className = 'cp-msg assistant';
   div.innerHTML = `
-    <div class="cp-msg-avatar" style="background:#fee2e2;color:#b91c1c">!</div>
+    <div class="cp-msg-avatar" style="background:var(--ib-red-bg);color:var(--ib-red)">!</div>
     <div class="cp-msg-body">
-      <div class="cp-msg-bubble" style="border-color:#fca5a5;background:#fff5f5;color:#b91c1c">${_esc(text)}</div>
+      <div class="cp-msg-bubble" style="border-color:var(--ib-red-soft);background:var(--ib-red-bg);color:var(--ib-red)">${_cpEsc(text)}</div>
     </div>`;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -4864,7 +4907,8 @@ function _cpAppendErrorMsg(text) {
 
 function _cpShowTyping() {
   const container = document.getElementById('cp-messages');
-  const id = `typing-${Date.now()}`;
+  if (!container) return null;
+  const id  = `typing-${Date.now()}`;
   const div = document.createElement('div');
   div.className = 'cp-msg assistant';
   div.id = id;
@@ -4877,14 +4921,9 @@ function _cpShowTyping() {
 }
 
 function _cpRemoveTyping(id) {
+  if (!id) return;
   const el = document.getElementById(id);
   if (el) el.remove();
-}
-
-function _cpToggleSources(panelId) {
-  const el = document.getElementById(panelId);
-  if (!el) return;
-  el.style.display = el.style.display === 'none' ? 'block' : 'none';
 }
 
 async function _cpFeedback(messageId, type, fbId) {
@@ -4894,37 +4933,25 @@ async function _cpFeedback(messageId, type, fbId) {
       method: 'POST',
       body: JSON.stringify({ feedback: type }),
     });
-    // Visual confirmation
     const upEl   = document.getElementById(`${fbId}-up`);
     const downEl = document.getElementById(`${fbId}-down`);
-    if (upEl)   upEl.classList.toggle('active',   type === 'up');
-    if (downEl) downEl.classList.toggle('active',  type === 'down');
+    if (upEl)   upEl.classList.toggle('active',  type === 'up');
+    if (downEl) downEl.classList.toggle('active', type === 'down');
   } catch (e) {
-    // Non-critical — don't bother user
+    // Non-critical — silent fail
   }
 }
 
-function _cpSetAllSessionsInactive() {
-  document.querySelectorAll('.copilot-session-item').forEach(el => el.classList.remove('active'));
-}
-
-function _cpMarkSessionActive(sessionId) {
-  _cpSetAllSessionsInactive();
-  const el = document.querySelector(`.copilot-session-item[data-sid="${sessionId}"]`);
-  if (el) el.classList.add('active');
-}
-
-// ── Simple markdown renderer ──────────────────────────────────────────────────
-// Handles **bold**, *italic*, `code`, ```blocks```, # headings, - lists
+// ── Simple Markdown renderer ──────────────────────────────────────────────────
+// Handles **bold**, `code`, ```blocks```, # headings, - lists, numbered lists
 
 function _cpRenderMarkdown(text) {
   if (!text) return '';
-  // Escape HTML first
-  let t = _esc(text);
-  // Code blocks (``` ... ```)
-  t = t.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`);
+  let t = _cpEsc(text);
+  // Fenced code blocks (``` ... ```)
+  t = t.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, c) => `<pre><code>${c.trim()}</code></pre>`);
   // Inline code
-  t = t.replace(/`([^`]+)`/g, '<code>$1</code>');
+  t = t.replace(/`([^`\n]+)`/g, '<code>$1</code>');
   // Headings
   t = t.replace(/^### (.+)$/gm, '<h3>$1</h3>');
   t = t.replace(/^## (.+)$/gm,  '<h2>$1</h2>');
@@ -4933,33 +4960,18 @@ function _cpRenderMarkdown(text) {
   t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   // Italic
   t = t.replace(/\*(.+?)\*/g, '<em>$1</em>');
+  // Bullet lists
+  t = t.replace(/^[-•*]\s+(.+)$/gm, '<li>$1</li>');
+  t = t.replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, '<ul>$1</ul>');
   // Numbered lists
   t = t.replace(/^\d+\.\s+(.+)$/gm, '<li>$1</li>');
-  t = t.replace(/(<li>.*<\/li>)/gs, (m) => {
-    if (m.includes('<li>')) return `<ol>${m}</ol>`;
-    return m;
-  });
-  // Bullet lists
-  t = t.replace(/^[-•]\s+(.+)$/gm, '<li>$1</li>');
-  // Paragraphs (double newline)
+  // Paragraphs and line breaks
   t = t.replace(/\n\n+/g, '</p><p>');
-  // Single newlines
   t = t.replace(/\n/g, '<br>');
-  // Wrap in paragraph if not already block-level
-  if (!t.startsWith('<h') && !t.startsWith('<ul') && !t.startsWith('<ol') && !t.startsWith('<pre')) {
+  if (!['<h','<ul','<ol','<pre','<li'].some(tag => t.startsWith(tag))) {
     t = `<p>${t}</p>`;
   }
   return t;
-}
-
-function _esc(s) {
-  if (!s) return '';
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 // ═══════════════════════════════════════════════════════════════════════════
@@ -4969,112 +4981,100 @@ function _esc(s) {
 async function copilotAdminRefreshStats() {
   try {
     const stats = await _apiFetch('/api/copilot/admin/stats');
-    _setText('cp-stat-sources',  stats.sources_ingested ?? '—');
-    _setText('cp-stat-chunks',   stats.total_chunks ?? '—');
-    _setText('cp-stat-sessions', stats.total_sessions ?? '—');
-    _setText('cp-stat-messages', stats.total_messages ?? '—');
-    _setText('cp-stat-running',  stats.ingestion_running ? '🔄 Running' : '✅ Idle');
+    _cpSet('cp-stat-sources',  stats.sources_ingested ?? '—');
+    _cpSet('cp-stat-chunks',   stats.total_chunks     ?? '—');
+    _cpSet('cp-stat-sessions', stats.total_sessions   ?? '—');
+    _cpSet('cp-stat-messages', stats.total_messages   ?? '—');
+    _cpSet('cp-stat-running',  stats.ingestion_running ? '🔄 Running' : '✅ Idle');
     if (stats.last_ingestion) {
       const d = new Date(stats.last_ingestion * 1000);
-      _setText('cp-stat-last-run', d.toLocaleDateString() + ' ' + d.toLocaleTimeString());
+      _cpSet('cp-stat-last-run', d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
     } else {
-      _setText('cp-stat-last-run', 'Never');
+      _cpSet('cp-stat-last-run', 'Never');
     }
   } catch (e) {
-    console.warn('Admin stats error:', e);
+    console.warn('[Copilot Admin] Stats error:', e);
   }
 }
 
 async function copilotAdminLoadLogs() {
+  const el = document.getElementById('cp-ingest-logs');
+  if (!el) return;
   try {
     const logs = await _apiFetch('/api/copilot/admin/ingest/logs?limit=15');
-    const el   = document.getElementById('cp-ingest-logs');
-    if (!el) return;
-    if (!logs || logs.length === 0) {
-      el.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:8px 0">No ingestion runs yet.</div>';
+    if (!logs || !logs.length) {
+      el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;padding:8px 0">No ingestion runs yet.</p>';
       return;
     }
     el.innerHTML = `<table class="cp-logs-table">
       <thead><tr>
-        <th>Run Type</th><th>Sources Found</th><th>Ingested</th>
+        <th>Run Type</th><th>Found</th><th>Ingested</th>
         <th>Chunks</th><th>Redwood</th><th>Errors</th>
         <th>Duration</th><th>Started</th>
       </tr></thead>
-      <tbody>
-        ${logs.map(r => `<tr>
-          <td><span class="cp-badge-ok">${r.run_type}</span></td>
-          <td>${r.sources_found ?? '—'}</td>
-          <td>${r.sources_ingested ?? '—'}</td>
-          <td>${r.chunks_created ?? '—'}</td>
-          <td>${r.redwood_items ?? '—'}</td>
-          <td>${r.errors > 0 ? `<span class="cp-badge-fail">${r.errors}</span>` : r.errors ?? '—'}</td>
-          <td>${r.duration_seconds ? Math.round(r.duration_seconds) + 's' : '—'}</td>
-          <td>${r.started_at ? new Date(r.started_at * 1000).toLocaleString() : '—'}</td>
-        </tr>`).join('')}
-      </tbody>
+      <tbody>${logs.map(r => `<tr>
+        <td><span class="cp-badge-ok">${_cpEsc(r.run_type)}</span></td>
+        <td>${r.sources_found ?? '—'}</td>
+        <td>${r.sources_ingested ?? '—'}</td>
+        <td>${r.chunks_created ?? '—'}</td>
+        <td>${r.redwood_items ?? '—'}</td>
+        <td>${r.errors > 0 ? `<span class="cp-badge-fail">${r.errors}</span>` : (r.errors ?? '—')}</td>
+        <td>${r.duration_seconds ? Math.round(r.duration_seconds) + 's' : '—'}</td>
+        <td>${r.started_at ? new Date(r.started_at * 1000).toLocaleString() : '—'}</td>
+      </tr>`).join('')}</tbody>
     </table>`;
   } catch (e) {
-    console.warn('Failed to load ingestion logs:', e);
+    el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">Failed to load logs.</p>';
   }
 }
 
 async function copilotAdminLoadSources() {
+  const el = document.getElementById('cp-sources-table');
+  if (!el) return;
   try {
     const sources = await _apiFetch('/api/copilot/admin/sources?limit=100');
-    const el      = document.getElementById('cp-sources-table');
-    if (!el) return;
-    if (!sources || sources.length === 0) {
-      el.innerHTML = '<div style="color:var(--text-muted);font-size:13px;padding:8px 0">No sources ingested yet.</div>';
+    if (!sources || !sources.length) {
+      el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;padding:8px 0">No sources ingested yet. Run a full ingestion to populate the knowledge base.</p>';
       return;
     }
     el.innerHTML = `<table class="cp-logs-table">
       <thead><tr>
-        <th>Title</th><th>Type</th><th>Module</th>
-        <th>UI</th><th>Chunks</th><th>Status</th><th>Ingested</th>
+        <th>Title / URL</th><th>Type</th><th>Module</th>
+        <th>UI</th><th>Chunks</th><th>Status</th><th>Date</th>
       </tr></thead>
-      <tbody>
-        ${sources.map(s => `<tr>
-          <td style="max-width:300px;white-space:normal">
-            ${s.url ? `<a href="${_esc(s.url)}" target="_blank" rel="noopener" style="color:var(--primary)">${_esc(s.title||s.url)}</a>` : _esc(s.title||'—')}
-          </td>
-          <td>${_esc(s.source_type||'—')}</td>
-          <td>${s.module_tag||'—'}</td>
-          <td>${s.ui_type === 'redwood' ? '<span class="cp-badge-ok">Redwood</span>' : (s.ui_type||'—')}</td>
-          <td>${s.chunk_count ?? '—'}</td>
-          <td>${s.status === 'ingested'
-            ? '<span class="cp-badge-ok">Ingested</span>'
-            : `<span class="cp-badge-fail">${s.status||'—'}</span>`}</td>
-          <td>${s.ingested_at ? new Date(s.ingested_at * 1000).toLocaleDateString() : '—'}</td>
-        </tr>`).join('')}
-      </tbody>
+      <tbody>${sources.map(s => `<tr>
+        <td style="max-width:300px;white-space:normal;line-height:1.4">
+          ${s.url
+            ? `<a href="${_cpEsc(s.url)}" target="_blank" rel="noopener" style="color:var(--ib-red)">${_cpEsc(s.title || s.url)}</a>`
+            : _cpEsc(s.title || '—')}
+        </td>
+        <td>${_cpEsc(s.source_type || '—')}</td>
+        <td>${_cpEsc(s.module_tag || '—')}</td>
+        <td>${s.ui_type === 'redwood' ? '<span class="cp-badge-ok">Redwood</span>' : _cpEsc(s.ui_type || '—')}</td>
+        <td>${s.chunk_count ?? '—'}</td>
+        <td>${s.status === 'ingested'
+          ? '<span class="cp-badge-ok">Ingested</span>'
+          : `<span class="cp-badge-fail">${_cpEsc(s.status || '—')}</span>`}</td>
+        <td>${s.ingested_at ? new Date(s.ingested_at * 1000).toLocaleDateString() : '—'}</td>
+      </tr>`).join('')}</tbody>
     </table>`;
   } catch (e) {
-    console.warn('Failed to load sources:', e);
+    el.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">Failed to load sources.</p>';
   }
 }
 
 async function copilotAdminTrigger(runType) {
   const msgEl = document.getElementById('cp-ingest-status-msg');
-  if (msgEl) msgEl.textContent = 'Triggering ingestion…';
+  if (msgEl) msgEl.textContent = 'Triggering ingestion run…';
   try {
-    const result = await _apiFetch(`/api/copilot/admin/ingest/trigger?run_type=${runType}`, {
-      method: 'POST',
-    });
+    const result = await _apiFetch(`/api/copilot/admin/ingest/trigger?run_type=${runType}`, { method: 'POST' });
     if (msgEl) {
-      if (result.status === 'already_running') {
-        msgEl.textContent = '⚠️ Ingestion is already in progress. Check back later.';
-      } else {
-        msgEl.textContent = `✅ ${runType === 'full' ? 'Full' : 'Incremental'} ingestion started in background. This may take several minutes.`;
-      }
+      msgEl.textContent = result.status === 'already_running'
+        ? '⚠️ Ingestion already in progress — check back later.'
+        : `✅ ${runType === 'full' ? 'Full' : 'Incremental'} ingestion started. This may take several minutes.`;
     }
     await copilotAdminRefreshStats();
   } catch (e) {
-    if (msgEl) msgEl.textContent = `❌ Error: ${e.message}`;
+    if (msgEl) msgEl.textContent = `❌ Error: ${e?.message || 'Unknown error'}`;
   }
-}
-
-// Helper (safe version that won't conflict with existing _setText)
-function _setText(id, val) {
-  const el = document.getElementById(id);
-  if (el) el.textContent = val;
 }

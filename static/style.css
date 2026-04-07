@@ -3115,94 +3115,134 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .fdd-tc-section strong { color: var(--ib-text-2); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
 .fdd-tc-section ul, .fdd-tc-section ol { padding-left: 18px; line-height: 1.7; margin: 4px 0; }
 
+
 /* ═══════════════════════════════════════════════════════════════════
    ORACLE FUSION IMPLEMENTATION COPILOT
+   Uses the InfoBeans design system: --ib-red, --ib-text, --white,
+   --gray-bg, --border, --radius (2px). No custom variables.
    ═══════════════════════════════════════════════════════════════════ */
 
-/* ── Page layout ── */
+/* ── Two-panel layout (fills main-content width, fixed height) ── */
 .copilot-layout {
   display: flex;
-  height: calc(100vh - 130px);
+  height: calc(100vh - 220px);
+  min-height: 500px;
   gap: 0;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--radius);
   overflow: hidden;
-  background: var(--surface);
+  background: var(--white);
+  box-shadow: var(--shadow-card);
 }
 
-/* ── Left panel ── */
+/* ── Left sessions sidebar ── */
 .copilot-sidebar {
-  width: 240px;
-  min-width: 200px;
+  width: 230px;
+  min-width: 180px;
+  flex-shrink: 0;
   border-right: 1px solid var(--border);
-  padding: 16px 12px;
+  padding: 14px 12px;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
+  background: var(--gray-bg);
   overflow-y: auto;
 }
 
 .copilot-label {
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: .06em;
-  color: var(--text-muted);
+  letter-spacing: .1em;
+  color: var(--ib-text-2);
+  margin-bottom: 6px;
 }
 
 .copilot-role-select {
   width: 100%;
-  margin-top: 6px;
   padding: 7px 10px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--ib-text);
   font-size: 12px;
+  font-family: inherit;
   cursor: pointer;
 }
+.copilot-role-select:focus { outline: none; border-color: var(--ib-red); }
 
-.copilot-role-wrap { display: flex; flex-direction: column; }
+.copilot-role-wrap { display: flex; flex-direction: column; margin-bottom: 6px; }
+
+/* New chat button reuses .btn-primary — just override width */
+.cp-new-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 0;
+  background: var(--ib-red);
+  color: #fff;
+  border: 2px solid var(--ib-red);
+  border-radius: var(--radius);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-bottom: 14px;
+  transition: opacity .15s;
+}
+.cp-new-btn:hover { opacity: .85; }
 
 .copilot-sessions-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
   flex: 1;
   overflow-y: auto;
 }
 
 .copilot-session-item {
-  padding: 8px 10px;
-  border-radius: 6px;
+  padding: 7px 9px;
+  border-radius: var(--radius);
   cursor: pointer;
   font-size: 12px;
-  color: var(--text-secondary);
+  color: var(--ib-text-2);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: background .15s;
+  transition: background .12s;
   display: flex;
   align-items: center;
   gap: 6px;
 }
-.copilot-session-item:hover { background: var(--surface); }
-.copilot-session-item.active { background: var(--primary-light, #e8f0fe); color: var(--primary); font-weight: 500; }
-
+.copilot-session-item:hover { background: var(--border-soft); }
+.copilot-session-item.active {
+  background: var(--ib-red-bg);
+  color: var(--ib-red);
+  font-weight: 500;
+}
+.copilot-session-item .session-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .copilot-session-item .session-del {
   margin-left: auto;
   opacity: 0;
-  color: var(--text-muted);
-  font-size: 14px;
+  color: var(--ib-text-2);
+  font-size: 12px;
   cursor: pointer;
   flex-shrink: 0;
+  padding: 0 2px;
 }
 .copilot-session-item:hover .session-del { opacity: 1; }
 
 .copilot-empty-hint {
   font-size: 12px;
-  color: var(--text-muted);
-  padding: 8px 0;
+  color: var(--ib-text-2);
+  padding: 10px 0;
   text-align: center;
 }
 
@@ -3212,18 +3252,20 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background: var(--white);
 }
 
+/* ── Messages scroll area ── */
 .copilot-messages {
   flex: 1;
   overflow-y: auto;
   padding: 20px 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
-/* Welcome screen */
+/* ── Welcome / empty state ── */
 .copilot-welcome {
   display: flex;
   flex-direction: column;
@@ -3232,52 +3274,56 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   flex: 1;
   text-align: center;
   padding: 40px 20px;
+  margin: auto;
 }
 .copilot-welcome-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
-  background: var(--primary-light, #e8f0fe);
+  width: 56px;
+  height: 56px;
+  background: var(--ib-red-bg);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 16px;
-  color: var(--primary);
+  color: var(--ib-red);
+  border-radius: var(--radius);
 }
 .copilot-welcome-title {
   font-size: 20px;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-weight: 400;
+  color: var(--ib-text);
   margin-bottom: 8px;
+  letter-spacing: -.01em;
 }
 .copilot-welcome-sub {
   font-size: 13px;
-  color: var(--text-secondary);
-  max-width: 440px;
-  line-height: 1.6;
+  color: var(--ib-text-2);
+  max-width: 420px;
+  line-height: 1.65;
   margin-bottom: 24px;
+  font-weight: 300;
 }
 .copilot-starter-prompts {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   justify-content: center;
-  max-width: 560px;
+  max-width: 540px;
 }
 .copilot-starter {
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  background: var(--surface);
-  color: var(--text-secondary);
+  padding: 7px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--gray-bg);
+  color: var(--ib-text-2);
   font-size: 12px;
+  font-family: inherit;
   cursor: pointer;
-  transition: all .15s;
+  transition: border-color .12s, color .12s;
 }
 .copilot-starter:hover {
-  border-color: var(--primary);
-  color: var(--primary);
-  background: var(--primary-light, #e8f0fe);
+  border-color: var(--ib-red);
+  color: var(--ib-red);
+  background: var(--ib-red-bg);
 }
 
 /* ── Message bubbles ── */
@@ -3285,146 +3331,192 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   display: flex;
   gap: 10px;
   max-width: 100%;
+  align-items: flex-start;
 }
 .cp-msg.user { flex-direction: row-reverse; }
 
 .cp-msg-avatar {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius);
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: .02em;
 }
 .cp-msg.assistant .cp-msg-avatar {
-  background: var(--primary-light, #e8f0fe);
-  color: var(--primary);
+  background: var(--ib-red-bg);
+  color: var(--ib-red);
 }
 .cp-msg.user .cp-msg-avatar {
-  background: var(--primary);
+  background: var(--ib-red);
   color: #fff;
 }
 
-.cp-msg-body { display: flex; flex-direction: column; gap: 4px; max-width: calc(100% - 44px); }
+.cp-msg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: calc(100% - 42px);
+}
 .cp-msg.user .cp-msg-body { align-items: flex-end; }
 
 .cp-msg-bubble {
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   font-size: 13.5px;
   line-height: 1.65;
   word-break: break-word;
 }
 .cp-msg.assistant .cp-msg-bubble {
-  background: var(--surface);
+  background: var(--gray-bg);
   border: 1px solid var(--border);
-  border-bottom-left-radius: 4px;
-  color: var(--text-primary);
+  color: var(--ib-text);
 }
 .cp-msg.user .cp-msg-bubble {
-  background: var(--primary);
+  background: var(--ib-red);
   color: #fff;
-  border-bottom-right-radius: 4px;
 }
 
 /* Markdown inside assistant bubble */
 .cp-msg-bubble h1, .cp-msg-bubble h2, .cp-msg-bubble h3 {
-  font-size: 14px; font-weight: 600; margin: 10px 0 4px; color: var(--text-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 10px 0 4px;
+  color: var(--ib-text);
 }
-.cp-msg-bubble p { margin: 4px 0; }
+.cp-msg-bubble p  { margin: 4px 0; }
 .cp-msg-bubble ul, .cp-msg-bubble ol { padding-left: 18px; margin: 6px 0; }
 .cp-msg-bubble li { margin: 3px 0; line-height: 1.6; }
+.cp-msg-bubble strong { font-weight: 600; }
 .cp-msg-bubble code {
-  background: rgba(0,0,0,.05); padding: 1px 5px; border-radius: 4px;
-  font-family: 'Courier New', monospace; font-size: 12px;
+  background: var(--border-soft);
+  padding: 1px 5px;
+  border-radius: var(--radius);
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  color: var(--ib-text);
 }
 .cp-msg-bubble pre {
-  background: rgba(0,0,0,.05); padding: 10px; border-radius: 6px;
-  overflow-x: auto; margin: 8px 0;
+  background: var(--border-soft);
+  padding: 10px;
+  border-radius: var(--radius);
+  overflow-x: auto;
+  margin: 8px 0;
 }
 .cp-msg-bubble pre code { background: none; padding: 0; }
-.cp-msg-bubble strong { font-weight: 600; }
 
-/* Meta row: intent tag, sources, feedback */
+/* Meta row below assistant message */
 .cp-msg-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 .cp-intent-badge {
   font-size: 10px;
   padding: 2px 7px;
-  border-radius: 10px;
-  background: var(--surface);
+  border-radius: var(--radius);
+  background: var(--border-soft);
   border: 1px solid var(--border);
-  color: var(--text-muted);
+  color: var(--ib-text-2);
   text-transform: capitalize;
+  font-weight: 500;
+}
+.cp-intent-badge.rw {
+  background: #dcfce7;
+  border-color: #86efac;
+  color: #15803d;
+}
+.cp-intent-badge.mod {
+  background: var(--amber-soft);
+  border-color: #fde68a;
+  color: var(--amber);
 }
 .cp-sources-link {
   font-size: 11px;
-  color: var(--primary);
+  color: var(--ib-red);
   cursor: pointer;
   text-decoration: underline;
 }
-.cp-feedback-btns { display: flex; gap: 4px; margin-left: auto; }
+.cp-feedback-btns { display: flex; gap: 3px; margin-left: auto; }
 .cp-feedback-btns button {
-  background: none; border: none; cursor: pointer;
-  color: var(--text-muted); font-size: 14px; padding: 2px 4px;
-  border-radius: 4px; transition: color .15s;
+  background: none;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  color: var(--ib-text-2);
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: var(--radius);
+  transition: border-color .12s, color .12s;
+  font-family: inherit;
 }
-.cp-feedback-btns button:hover { color: var(--text-primary); }
-.cp-feedback-btns button.active { color: var(--primary); }
+.cp-feedback-btns button:hover  { border-color: var(--ib-red); color: var(--ib-red); }
+.cp-feedback-btns button.active { border-color: var(--ib-red); color: var(--ib-red); background: var(--ib-red-bg); }
 
 /* Typing indicator */
 .cp-typing {
-  display: flex; gap: 4px; align-items: center; padding: 10px 14px;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; border-bottom-left-radius: 4px; width: fit-content;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 10px 14px;
+  background: var(--gray-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  width: fit-content;
 }
 .cp-typing span {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--text-muted); animation: cpBounce 1.2s infinite;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ib-text-2);
+  animation: cpBounce 1.2s infinite;
 }
 .cp-typing span:nth-child(2) { animation-delay: .2s; }
 .cp-typing span:nth-child(3) { animation-delay: .4s; }
 @keyframes cpBounce {
   0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-6px); }
+  30% { transform: translateY(-5px); }
 }
 
-/* Sources panel (expandable) */
+/* Sources panel */
 .cp-sources-panel {
-  background: var(--bg);
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 10px 14px;
   font-size: 12px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
-.cp-sources-panel a { color: var(--primary); word-break: break-all; }
-.cp-sources-panel .src-item { padding: 4px 0; border-bottom: 1px solid var(--border); }
+.cp-sources-panel a { color: var(--ib-red); word-break: break-all; }
+.cp-sources-panel .src-item {
+  padding: 5px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
 .cp-sources-panel .src-item:last-child { border-bottom: none; }
 
-/* ── Input area ── */
+/* ── Input bar ── */
 .copilot-input-area {
   border-top: 1px solid var(--border);
-  padding: 12px 16px;
-  background: var(--surface);
+  padding: 10px 16px 12px;
+  background: var(--white);
 }
 .copilot-input-wrap {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  background: var(--gray-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
   padding: 8px 12px;
+  transition: border-color .12s;
 }
+.copilot-input-wrap:focus-within { border-color: var(--ib-red); }
+
 .copilot-textarea {
   flex: 1;
   border: none;
@@ -3432,84 +3524,119 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   outline: none;
   resize: none;
   font-size: 13.5px;
-  color: var(--text-primary);
+  font-family: inherit;
+  color: var(--ib-text);
   line-height: 1.5;
-  max-height: 180px;
+  max-height: 160px;
   overflow-y: auto;
   padding: 2px 0;
 }
-.copilot-textarea::placeholder { color: var(--text-muted); }
+.copilot-textarea::placeholder { color: var(--ib-text-2); }
+
 .copilot-send-btn {
-  background: var(--primary);
-  border: none;
-  border-radius: 7px;
-  width: 34px; height: 34px;
-  display: flex; align-items: center; justify-content: center;
+  background: var(--ib-red);
+  border: 2px solid var(--ib-red);
+  border-radius: var(--radius);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   color: #fff;
   flex-shrink: 0;
-  transition: background .15s;
+  transition: opacity .15s;
 }
-.copilot-send-btn:hover { background: var(--primary-hover, #1a56db); }
-.copilot-send-btn:disabled { background: var(--border); cursor: not-allowed; }
+.copilot-send-btn:hover { opacity: .85; }
+.copilot-send-btn:disabled { opacity: .4; cursor: not-allowed; }
 
 .copilot-input-footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   margin-top: 6px;
+  font-size: 11px;
+  color: var(--ib-text-2);
 }
 
-/* ── Admin page ── */
+/* ══════════════════════════════════════
+   COPILOT ADMIN PAGE
+══════════════════════════════════════ */
 .cp-admin-stats-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 16px;
   margin-bottom: 4px;
 }
 .cp-admin-stat-card {
-  background: var(--surface);
+  background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
+  border-radius: var(--radius);
+  padding: 18px 16px;
   text-align: center;
+  box-shadow: var(--shadow-sm);
 }
 .cp-stat-val {
-  font-size: 26px;
-  font-weight: 700;
-  color: var(--primary);
-  line-height: 1.2;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--ib-red);
+  line-height: 1.1;
 }
 .cp-stat-lbl {
-  font-size: 11px;
-  color: var(--text-muted);
+  font-size: 10px;
+  color: var(--ib-text-2);
   margin-top: 4px;
   text-transform: uppercase;
-  letter-spacing: .05em;
+  letter-spacing: .07em;
+  font-weight: 500;
 }
 
-.cp-logs-table-wrap {
-  overflow-x: auto;
-  font-size: 12px;
-}
+.cp-logs-table-wrap { overflow-x: auto; }
+
 .cp-logs-table {
   width: 100%;
   border-collapse: collapse;
-}
-.cp-logs-table th, .cp-logs-table td {
-  text-align: left;
-  padding: 8px 12px;
-  border-bottom: 1px solid var(--border);
-  white-space: nowrap;
+  font-size: 12px;
 }
 .cp-logs-table th {
-  font-size: 11px;
+  text-align: left;
+  padding: 7px 12px;
+  border-bottom: 1.5px solid var(--border);
+  font-size: 10px;
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--ib-text-2);
   text-transform: uppercase;
-  letter-spacing: .04em;
-  background: var(--bg);
+  letter-spacing: .08em;
+  background: var(--gray-bg);
+  white-space: nowrap;
 }
-.cp-logs-table td { color: var(--text-secondary); }
+.cp-logs-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--ib-text-2);
+  vertical-align: middle;
+}
 .cp-logs-table tr:last-child td { border-bottom: none; }
-.cp-badge-ok   { background: #d1fae5; color: #065f46; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 600; }
-.cp-badge-fail { background: #fee2e2; color: #b91c1c; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 600; }
+.cp-logs-table tr:hover td { background: var(--gray-bg); }
+
+.cp-badge-ok   { background: #dcfce7; color: #15803d; padding: 2px 7px; border-radius: var(--radius); font-size: 10px; font-weight: 600; display: inline-block; }
+.cp-badge-fail { background: var(--ib-red-bg); color: var(--ib-red); padding: 2px 7px; border-radius: var(--radius); font-size: 10px; font-weight: 600; display: inline-block; }
+
+/* Admin card body spacing */
+.cp-admin-card-body {
+  padding-top: 4px;
+}
+.cp-admin-desc {
+  font-size: 13px;
+  color: var(--ib-text-2);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+.cp-ingest-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.cp-ingest-status {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ib-text-2);
+  min-height: 20px;
+}

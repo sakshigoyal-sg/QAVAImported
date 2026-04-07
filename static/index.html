@@ -2029,21 +2029,23 @@
 
 <!-- ═══════════════════ PAGE: IMPLEMENTATION COPILOT ═══════════════════ -->
 <div id="page-copilot" class="page hidden">
+
   <div class="page-header">
     <div>
-      <div class="page-title">Oracle Fusion Implementation Copilot</div>
-      <div class="page-subtitle">AI-powered answers from Oracle Fusion knowledge base — navigation, configuration, best practices, troubleshooting</div>
+      <div class="page-eyebrow">AI Knowledge Assistant</div>
+      <h1 class="page-title">Oracle Fusion Implementation Copilot</h1>
+      <p class="page-subtitle">Ask anything about Oracle Fusion — navigation, configuration, best practices, or troubleshooting. Powered by ingested Oracle documentation and training videos.</p>
     </div>
   </div>
 
-  <!-- Layout: sidebar (sessions + project) + main chat area -->
+  <!-- Two-panel: left = sessions + settings, right = chat -->
   <div class="copilot-layout">
 
-    <!-- ── Left panel: sessions + project selector ── -->
+    <!-- ── Left sidebar: settings + session list ── -->
     <div class="copilot-sidebar">
-      <!-- Role selector -->
+
       <div class="copilot-role-wrap">
-        <label class="copilot-label">Role</label>
+        <div class="copilot-label">Your Role</div>
         <select id="cp-role-select" class="copilot-role-select">
           <option value="functional_consultant">Functional Consultant</option>
           <option value="finance_user">Finance User</option>
@@ -2053,9 +2055,8 @@
         </select>
       </div>
 
-      <!-- LLM selector -->
       <div class="copilot-role-wrap" style="margin-top:8px">
-        <label class="copilot-label">AI Provider</label>
+        <div class="copilot-label">AI Provider</div>
         <select id="cp-provider-select" class="copilot-role-select">
           <option value="openai">OpenAI (GPT-4o)</option>
           <option value="anthropic">Anthropic (Claude)</option>
@@ -2063,28 +2064,26 @@
         </select>
       </div>
 
-      <!-- New chat button -->
-      <button class="btn-primary" style="width:100%;margin-top:14px" onclick="copilotNewSession()">
-        + New Chat
-      </button>
+      <button class="cp-new-btn" onclick="copilotNewSession()">+ New Chat</button>
 
-      <!-- Sessions list -->
-      <div class="copilot-label" style="margin-top:18px;margin-bottom:6px">Recent Chats</div>
+      <div class="copilot-label">Recent Chats</div>
       <div id="cp-sessions-list" class="copilot-sessions-list">
         <div class="copilot-empty-hint">No conversations yet.</div>
       </div>
-    </div>
+
+    </div><!-- /copilot-sidebar -->
 
     <!-- ── Main chat area ── -->
     <div class="copilot-main">
-      <!-- Messages container -->
+
+      <!-- Messages -->
       <div id="cp-messages" class="copilot-messages">
         <div class="copilot-welcome">
           <div class="copilot-welcome-icon">
-            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 16v-4M12 8h.01"/></svg>
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </div>
           <div class="copilot-welcome-title">Oracle Fusion AI Copilot</div>
-          <div class="copilot-welcome-sub">Ask anything about Oracle Fusion — navigation, setup, configuration, best practices, or troubleshooting.</div>
+          <p class="copilot-welcome-sub">Ask anything about Oracle Fusion — navigation, setup, configuration, best practices, or troubleshooting.</p>
           <div class="copilot-starter-prompts">
             <button class="copilot-starter" onclick="copilotSendStarter('How do I navigate to Payables in Redwood UI?')">How do I navigate to Payables in Redwood UI?</button>
             <button class="copilot-starter" onclick="copilotSendStarter('What are the steps to close a GL period?')">What are the steps to close a GL period?</button>
@@ -2105,25 +2104,28 @@
             onkeydown="copilotHandleKey(event)"
             oninput="copilotAutoResize(this)"
           ></textarea>
-          <button id="cp-send-btn" class="copilot-send-btn" onclick="copilotSend()" title="Send">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          <button id="cp-send-btn" class="copilot-send-btn" onclick="copilotSend()" title="Send (Enter)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </button>
         </div>
         <div class="copilot-input-footer">
-          <span id="cp-status-hint" style="font-size:11px;color:var(--text-muted)">Ready</span>
-          <span id="cp-session-badge" style="font-size:11px;color:var(--text-muted)"></span>
+          <span id="cp-status-hint">Ready — press Enter to send, Shift+Enter for new line</span>
+          <span id="cp-session-badge"></span>
         </div>
       </div>
-    </div>
-  </div>
-</div>
+
+    </div><!-- /copilot-main -->
+  </div><!-- /copilot-layout -->
+</div><!-- /page-copilot -->
 
 <!-- ═══════════════════ PAGE: COPILOT ADMIN ═══════════════════ -->
 <div id="page-copilot-admin" class="page hidden">
+
   <div class="page-header">
     <div>
-      <div class="page-title">Copilot Administration</div>
-      <div class="page-subtitle">Knowledge base management, ingestion control, and system stats</div>
+      <div class="page-eyebrow">Administration</div>
+      <h1 class="page-title">Copilot Knowledge Base</h1>
+      <p class="page-subtitle">Monitor ingested sources, trigger new ingestion runs, and view knowledge base statistics.</p>
     </div>
   </div>
 
@@ -2133,55 +2135,42 @@
     <div class="cp-admin-stat-card"><div class="cp-stat-val" id="cp-stat-chunks">—</div><div class="cp-stat-lbl">Total Chunks</div></div>
     <div class="cp-admin-stat-card"><div class="cp-stat-val" id="cp-stat-sessions">—</div><div class="cp-stat-lbl">Chat Sessions</div></div>
     <div class="cp-admin-stat-card"><div class="cp-stat-val" id="cp-stat-messages">—</div><div class="cp-stat-lbl">Questions Asked</div></div>
-    <div class="cp-admin-stat-card"><div class="cp-stat-val" id="cp-stat-last-run">—</div><div class="cp-stat-lbl">Last Ingestion</div></div>
-    <div class="cp-admin-stat-card"><div class="cp-stat-val" id="cp-stat-running">—</div><div class="cp-stat-lbl">Status</div></div>
+    <div class="cp-admin-stat-card"><div class="cp-stat-val" id="cp-stat-running">—</div><div class="cp-stat-lbl">Ingestion Status</div></div>
+    <div class="cp-admin-stat-card"><div class="cp-stat-val" id="cp-stat-last-run" style="font-size:14px;padding-top:4px">—</div><div class="cp-stat-lbl">Last Run</div></div>
   </div>
 
-  <!-- Ingestion controls -->
+  <!-- Ingestion trigger -->
   <div class="card" style="margin-top:20px">
-    <div class="card-header">Knowledge Ingestion</div>
-    <div class="card-body">
-      <p style="color:var(--text-secondary);font-size:13px;margin-bottom:16px">
-        Trigger a manual ingestion run to add new Oracle Fusion YouTube videos and documentation to the knowledge base.
-        Full runs discover new sources from scratch; incremental runs only fetch videos published since last run.
-      </p>
-      <div style="display:flex;gap:12px;flex-wrap:wrap">
-        <button class="btn-primary" onclick="copilotAdminTrigger('full')" id="cp-btn-full-ingest">
-          ▶ Run Full Ingestion
-        </button>
-        <button class="btn-outline" onclick="copilotAdminTrigger('incremental')" id="cp-btn-inc-ingest">
-          ⟳ Incremental (New Only)
-        </button>
-        <button class="btn-outline" onclick="copilotAdminRefreshStats()">
-          ↺ Refresh Stats
-        </button>
-      </div>
-      <div id="cp-ingest-status-msg" style="margin-top:12px;font-size:13px;color:var(--text-secondary)"></div>
+    <div class="card-title">&#9654; Knowledge Ingestion</div>
+    <div class="cp-admin-desc">
+      Trigger a manual ingestion run to pull new Oracle Fusion content into the knowledge base.
+      <strong>Full</strong> re-discovers all sources. <strong>Incremental</strong> fetches only new content since the last run.
     </div>
+    <div class="cp-ingest-btns">
+      <button class="btn-primary" onclick="copilotAdminTrigger('full')" id="cp-btn-full-ingest">&#9654; Full Ingestion</button>
+      <button class="btn-outline" onclick="copilotAdminTrigger('incremental')" id="cp-btn-inc-ingest">&#8635; Incremental</button>
+      <button class="btn-ghost" onclick="copilotAdminRefreshStats(); copilotAdminLoadLogs(); copilotAdminLoadSources();">&#8635; Refresh All</button>
+    </div>
+    <div id="cp-ingest-status-msg" class="cp-ingest-status"></div>
   </div>
 
   <!-- Ingestion logs -->
-  <div class="card" style="margin-top:20px">
-    <div class="card-header">Recent Ingestion Runs</div>
-    <div class="card-body">
-      <div id="cp-ingest-logs" class="cp-logs-table-wrap">
-        <div style="color:var(--text-muted);font-size:13px">Loading logs...</div>
-      </div>
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">&#128200; Recent Ingestion Runs</div>
+    <div id="cp-ingest-logs" class="cp-logs-table-wrap">
+      <div style="color:var(--ib-text-2);font-size:13px;padding:8px 0">Loading...</div>
     </div>
   </div>
 
-  <!-- Knowledge sources table -->
-  <div class="card" style="margin-top:20px">
-    <div class="card-header">Ingested Knowledge Sources
-      <span style="font-size:12px;color:var(--text-muted);margin-left:8px">(most recent 100)</span>
-    </div>
-    <div class="card-body">
-      <div id="cp-sources-table" class="cp-logs-table-wrap">
-        <div style="color:var(--text-muted);font-size:13px">Loading sources...</div>
-      </div>
+  <!-- Sources -->
+  <div class="card" style="margin-top:16px">
+    <div class="card-title">&#128194; Ingested Knowledge Sources <span class="optional-tag">most recent 100</span></div>
+    <div id="cp-sources-table" class="cp-logs-table-wrap">
+      <div style="color:var(--ib-text-2);font-size:13px;padding:8px 0">Loading...</div>
     </div>
   </div>
-</div>
+
+</div><!-- /page-copilot-admin -->
 
 <!-- ─── Training Toast ─── -->
 <div id="training-toast" class="training-toast hidden">
