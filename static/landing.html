@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oracle AI Assistant — InfoBeans Technologies</title>
+  <meta name="description" content="AI-powered Oracle Fusion implementation platform. Generate test cases, analyse releases, review configurations, and get instant implementation guidance — all in one portal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --red:          #ea1b3d;
+      --red-dark:     #c4162f;
+      --red-bg:       #fff0f3;
+      --red-soft:     #ffd0d8;
+      --text:         #373742;
+      --text-2:       #676775;
+      --border:       #e5e7eb;
+      --border-soft:  #f0f0f5;
+      --white:        #ffffff;
+      --gray-bg:      #f8f8fc;
+      --green:        #15803d;
+      --green-soft:   #dcfce7;
+      --amber:        #b45309;
+      --amber-soft:   #fef3c7;
+      --purple:       #7c1fa8;
+      --purple-soft:  #f0e8fa;
+      --charcoal:     #2f2f39;
+      --radius:       2px;
+      --radius-md:    6px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Lexend', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ══════════════════════ NAV ══════════════════════ */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 40px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      letter-spacing: .04em;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-2);
+      transition: color .15s;
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 20px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: opacity .15s;
+      white-space: nowrap;
+      border: 2px solid transparent;
+    }
+    .btn:hover { opacity: .85; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover { border-color: var(--red); color: var(--red); opacity: 1; }
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+
+    /* ══════════════════════ HERO ══════════════════════ */
+    .hero {
+      padding: 96px 40px 80px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--red-bg);
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow span { width: 6px; height: 6px; background: var(--red); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .hero-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -.02em;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .hero-title strong { font-weight: 600; color: var(--red); }
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--text-2);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-actions .btn { padding: 11px 28px; font-size: 14px; }
+    .hero-trust {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .hero-trust-label { font-size: 11px; color: var(--text-2); font-weight: 500; letter-spacing: .05em; text-transform: uppercase; }
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gray-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 4px 10px;
+      font-size: 11.5px;
+      color: var(--text-2);
+      font-weight: 400;
+    }
+    .trust-pill svg { color: var(--green); }
+
+    /* Hero visual — product screenshot mock */
+    .hero-visual {
+      position: relative;
+    }
+    .hero-screen {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
+      overflow: hidden;
+    }
+    .screen-bar {
+      background: var(--charcoal);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .screen-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .screen-dot.r { background: #ff5f57; }
+    .screen-dot.y { background: #febc2e; }
+    .screen-dot.g { background: #28c840; }
+    .screen-url {
+      flex: 1;
+      background: rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 4px 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,.5);
+      margin: 0 10px;
+      font-family: monospace;
+    }
+    .screen-body {
+      display: flex;
+      height: 360px;
+    }
+    .screen-sidebar {
+      width: 180px;
+      background: var(--charcoal);
+      border-right: 1px solid rgba(255,255,255,.05);
+      padding: 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .screen-logo-area {
+      padding: 4px 8px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      margin-bottom: 8px;
+    }
+    .screen-logo-bar {
+      height: 8px;
+      width: 100px;
+      background: var(--red);
+      border-radius: 1px;
+      margin-bottom: 5px;
+    }
+    .screen-logo-sub {
+      height: 5px;
+      width: 60px;
+      background: rgba(255,255,255,.15);
+      border-radius: 1px;
+    }
+    .screen-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border-radius: var(--radius);
+      font-size: 11px;
+    }
+    .screen-nav-item.active {
+      background: var(--red);
+      color: #fff;
+    }
+    .screen-nav-item:not(.active) { color: rgba(255,255,255,.4); }
+    .screen-nav-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .screen-main {
+      flex: 1;
+      padding: 20px;
+      background: var(--gray-bg);
+      overflow: hidden;
+    }
+    .screen-title-row {
+      margin-bottom: 14px;
+    }
+    .screen-eyebrow { font-size: 9px; color: var(--red); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 3px; }
+    .screen-page-title { font-size: 16px; font-weight: 600; color: var(--text); }
+    .screen-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .screen-card-label { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-2); margin-bottom: 8px; }
+    .screen-provider-row { display: flex; gap: 5px; }
+    .screen-provider-chip {
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 9px;
+      color: var(--text-2);
+    }
+    .screen-provider-chip.active { background: var(--red); color: #fff; border-color: var(--red); }
+    .screen-drop {
+      border: 1.5px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      text-align: center;
+      color: var(--text-2);
+      font-size: 10px;
+      margin-top: 6px;
+    }
+    .screen-drop-icon { font-size: 18px; margin-bottom: 4px; }
+    .screen-results { display: flex; flex-direction: column; gap: 6px; }
+    .screen-result-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 10px;
+      font-size: 9px;
+      color: var(--text-2);
+    }
+    .screen-badge {
+      padding: 2px 6px;
+      border-radius: var(--radius);
+      font-size: 8px;
+      font-weight: 600;
+    }
+    .badge-green  { background: var(--green-soft);  color: var(--green); }
+    .badge-amber  { background: var(--amber-soft);  color: var(--amber); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-red    { background: var(--red-bg);      color: var(--red); }
+    .screen-bar-row { flex: 1; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .screen-bar-fill { height: 100%; background: var(--red); border-radius: 2px; }
+
+    /* Floating badges on hero */
+    .hero-float {
+      position: absolute;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(0,0,0,.1);
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .hero-float.f1 { top: -18px; right: 20px; }
+    .hero-float.f2 { bottom: 20px; left: -20px; }
+    .hero-float .fi-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .hero-float .fi-num { font-size: 18px; font-weight: 600; color: var(--red); }
+
+    /* ══════════════════════ LOGOS STRIP ══════════════════════ */
+    .logos-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--gray-bg);
+      padding: 20px 40px;
+      text-align: center;
+    }
+    .logos-strip-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-2);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 16px;
+    }
+    .logos-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .logo-item {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-2);
+      opacity: .7;
+      letter-spacing: .05em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ══════════════════════ SECTION SHARED ══════════════════════ */
+    section { padding: 88px 40px; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(26px, 3vw, 40px);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+    .section-title strong { font-weight: 600; }
+    .section-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-2);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 48px;
+    }
+
+    /* ══════════════════════ FEATURES GRID ══════════════════════ */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--border);
+    }
+    .feature-card {
+      background: var(--white);
+      padding: 32px 28px;
+      transition: background .15s;
+    }
+    .feature-card:hover { background: #fdfcff; }
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--red-bg);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+      color: var(--red);
+    }
+    .feature-icon.green  { background: var(--green-soft);  color: var(--green); }
+    .feature-icon.purple { background: var(--purple-soft); color: var(--purple); }
+    .feature-icon.amber  { background: var(--amber-soft);  color: var(--amber); }
+    .feature-icon.charcoal { background: var(--gray-bg);   color: var(--charcoal); }
+    .feature-title {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: -.01em;
+    }
+    .feature-desc {
+      font-size: 13.5px;
+      color: var(--text-2);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .feature-badge {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: var(--radius);
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+    .fbadge-red    { background: var(--red-bg);      color: var(--red); }
+    .fbadge-green  { background: var(--green-soft);  color: var(--green); }
+    .fbadge-purple { background: var(--purple-soft); color: var(--purple); }
+    .fbadge-amber  { background: var(--amber-soft);  color: var(--amber); }
+    .fbadge-gray   { background: var(--gray-bg); border: 1px solid var(--border); color: var(--text-2); }
+
+    /* ══════════════════════ COPILOT HIGHLIGHT ══════════════════════ */
+    .copilot-section { background: var(--charcoal); color: #fff; }
+    .copilot-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .copilot-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--red-soft);
+      margin-bottom: 14px;
+    }
+    .copilot-title {
+      font-size: clamp(24px, 2.8vw, 38px);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      margin-bottom: 18px;
+    }
+    .copilot-title strong { font-weight: 600; color: var(--red-soft); }
+    .copilot-desc {
+      font-size: 14.5px;
+      font-weight: 300;
+      color: rgba(255,255,255,.65);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+    .copilot-bullets { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .copilot-bullet {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+      font-weight: 300;
+      color: rgba(255,255,255,.8);
+    }
+    .copilot-bullet-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--red);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+    /* Chat mock */
+    .chat-mock {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .chat-mock-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,.5);
+    }
+    .chat-mock-header-dot {
+      width: 8px; height: 8px; background: var(--red); border-radius: 50%;
+    }
+    .chat-messages {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .chat-msg {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .chat-msg.user { flex-direction: row-reverse; }
+    .chat-avatar {
+      width: 26px; height: 26px;
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 600;
+      flex-shrink: 0;
+    }
+    .chat-avatar.ai   { background: var(--red); color: #fff; }
+    .chat-avatar.user { background: rgba(255,255,255,.1); color: rgba(255,255,255,.7); }
+    .chat-bubble {
+      padding: 8px 12px;
+      border-radius: var(--radius);
+      font-size: 12px;
+      line-height: 1.6;
+      max-width: 75%;
+    }
+    .chat-bubble.ai   { background: rgba(255,255,255,.07); color: rgba(255,255,255,.8); }
+    .chat-bubble.user { background: var(--red); color: #fff; }
+    .chat-input-row {
+      padding: 12px 16px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .chat-input-mock {
+      flex: 1;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 7px 12px;
+      font-size: 11px;
+      color: rgba(255,255,255,.3);
+    }
+    .chat-send-btn {
+      background: var(--red);
+      border: none;
+      border-radius: var(--radius);
+      width: 28px; height: 28px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; cursor: pointer; flex-shrink: 0;
+    }
+
+    /* ══════════════════════ HOW IT WORKS ══════════════════════ */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      counter-reset: steps;
+    }
+    .step-card {
+      position: relative;
+      padding: 28px 24px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      counter-increment: steps;
+    }
+    .step-card::before {
+      content: "0" counter(steps);
+      position: absolute;
+      top: -1px;
+      right: 20px;
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+    }
+    .step-icon {
+      width: 40px; height: 40px;
+      background: var(--red-bg);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+      color: var(--red);
+    }
+    .step-title { font-size: 15px; font-weight: 500; margin-bottom: 8px; }
+    .step-desc  { font-size: 13px; color: var(--text-2); line-height: 1.65; font-weight: 300; }
+
+    /* ══════════════════════ PROVIDERS STRIP ══════════════════════ */
+    .providers-section { background: var(--gray-bg); padding: 60px 40px; }
+    .providers-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .providers-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--text-2);
+      margin-bottom: 24px;
+    }
+    .providers-chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .provider-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text);
+    }
+    .pchip-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* ══════════════════════ STATS BAND ══════════════════════ */
+    .stats-band {
+      background: var(--red);
+      padding: 56px 40px;
+      color: #fff;
+    }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.03em;
+      margin-bottom: 8px;
+    }
+    .stat-label { font-size: 13px; font-weight: 300; opacity: .8; }
+
+    /* ══════════════════════ TESTIMONIALS ══════════════════════ */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .testimonial-quote {
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1.75;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testimonial-quote::before { content: '"'; font-size: 40px; color: var(--red); line-height: .5; float: left; margin-right: 8px; font-style: normal; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 36px; height: 36px;
+      border-radius: var(--radius);
+      background: var(--red-bg);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red);
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 13px; font-weight: 500; }
+    .testimonial-role { font-size: 12px; color: var(--text-2); font-weight: 300; }
+
+    /* ══════════════════════ CTA BAND ══════════════════════ */
+    .cta-band {
+      background: var(--gray-bg);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .cta-title {
+      font-size: clamp(24px, 3vw, 40px);
+      font-weight: 400;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .cta-title strong { font-weight: 600; color: var(--red); }
+    .cta-sub {
+      font-size: 15px;
+      font-weight: 300;
+      color: var(--text-2);
+      margin-bottom: 32px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .cta-actions .btn { padding: 12px 32px; font-size: 15px; }
+
+    /* ══════════════════════ FOOTER ══════════════════════ */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,.5);
+      padding: 48px 40px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .footer-brand-desc {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      margin-top: 12px;
+      max-width: 280px;
+    }
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.8);
+      margin-bottom: 14px;
+    }
+    .footer-links { display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a {
+      font-size: 13px;
+      font-weight: 300;
+      color: rgba(255,255,255,.4);
+      transition: color .12s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,.8); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .footer-bottom a:hover { color: rgba(255,255,255,.8); }
+
+    /* ══════════════════════ UTILITIES ══════════════════════ */
+    @media (max-width: 900px) {
+      .hero               { grid-template-columns: 1fr; }
+      .hero-visual        { display: none; }
+      .copilot-inner      { grid-template-columns: 1fr; }
+      .footer-top         { grid-template-columns: 1fr 1fr; }
+      .nav-links          { display: none; }
+      section             { padding: 56px 20px; }
+      .nav                { padding: 0 20px; }
+      .logos-strip, .stats-band, .cta-band, .providers-section { padding: 40px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     NAV
+════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-logo">
+    <!-- InfoBeans wordmark (inline SVG matching sidebar) -->
+    <svg width="100" height="31" viewBox="0 0 150 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g clip-path="url(#lp_clip0)">
+        <path d="M4.00159 2.83105H0.264783C0.118548 2.83105 0 2.94371 0 3.08268V29.2769C0 29.4159 0.118548 29.5285 0.264783 29.5285H4.00159C4.14782 29.5285 4.26637 29.4159 4.26637 29.2769V3.08268C4.26637 2.94371 4.14782 2.83105 4.00159 2.83105Z" fill="#1E3C78"/>
+        <path d="M21.7164 12.7089C21.075 12.1407 20.3116 11.7114 19.4788 11.4507C18.6283 11.1835 17.738 11.0483 16.8421 11.0502C15.4807 11.0251 14.1355 11.3352 12.9375 11.9504C12.1497 12.3512 11.4715 12.9216 10.9572 13.6161V11.7449C10.9572 11.6781 10.9293 11.6141 10.8797 11.567C10.83 11.5198 10.7627 11.4933 10.6925 11.4933H7.18686C7.00094 11.4933 6.92581 11.6272 6.92581 11.7449V29.2809C6.92581 29.3986 7.00094 29.5326 7.18686 29.5326H10.6925C10.8784 29.5326 10.9572 29.3986 10.9572 29.2809V20.2542C10.9378 19.3913 11.0637 18.5311 11.3302 17.706C11.5394 17.0623 11.8917 16.4689 12.3632 15.9659C12.7841 15.5251 13.3096 15.1862 13.896 14.9771C14.9945 14.5847 16.1994 14.5523 17.3195 14.8849C17.7852 15.0298 18.2109 15.272 18.5651 15.5937C18.9519 15.9675 19.2495 16.4159 19.4378 16.9086C19.6741 17.5517 19.7865 18.23 19.7697 18.911V29.2809C19.7697 29.3986 19.8485 29.5326 20.0345 29.5326H23.5363C23.7222 29.5326 23.8011 29.3986 23.8011 29.2809V17.9966C23.8241 16.9359 23.6329 15.8808 23.238 14.8885C22.9035 14.0655 22.3842 13.3217 21.7164 12.7089Z" fill="#1E3C78"/>
+        <path d="M36.8416 22.897C37.0542 22.7836 38.1804 22.0961 39.2694 21.5149C39.7131 21.4169 40.5143 21.7808 40.5143 21.7808C40.7127 22.1705 42.1298 26.2072 42.1298 26.2072C46.7952 26.5403 49.2902 24.2969 49.2902 24.2969L48.0558 23.5881C47.254 23.138 47.2651 22.4257 48.0856 22.0039L54.0899 18.9064C54.9066 18.4847 55.5816 18.8603 55.5816 19.7464V26.1966C55.5816 27.0826 54.9327 27.437 54.1272 26.9904L52.8368 26.2568C50.0659 30.7436 40.9029 31.8813 36.4836 24.7293C36.5097 24.7364 35.5885 23.5669 36.8416 22.897Z" fill="#EA1B3D"/>
+        <path d="M40.0012 19.5726C40.1792 18.3607 40.7894 17.2436 41.73 16.4078C42.6705 15.572 43.8844 15.0683 45.1687 14.9808C46.4531 14.8932 47.7301 15.2272 48.7865 15.9268C49.8429 16.6265 50.6147 17.6495 50.9729 18.8248C51.2265 18.9843 51.3384 18.9808 51.3384 18.9808L54.6948 17.4533C54.829 17.1414 54.829 17.1414 54.829 17.1414C54.008 14.9463 52.3545 13.1213 50.1921 12.0238C48.0297 10.9263 45.5142 10.6352 43.1378 11.2075C40.7615 11.7799 38.6955 13.1744 37.3441 15.1182C35.9928 17.062 35.4535 19.415 35.8318 21.7168C35.9814 21.9068 36.0878 21.9301 36.0878 21.9301L39.8744 19.7676C39.9841 19.6124 40.0012 19.5726 40.0012 19.5726Z" fill="#1E3C78"/>
+      </g>
+      <defs><clipPath id="lp_clip0"><rect width="150" height="29.365" fill="white" transform="translate(0 0.605)"/></clipPath></defs>
+    </svg>
+    <span class="nav-logo-text">Oracle AI Assistant</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#copilot">Copilot</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#providers">Providers</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="/app" class="btn btn-outline">Sign In</a>
+    <a href="/app" class="btn btn-red">Get Started Free</a>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════
+     HERO
+════════════════════════════════ -->
+<section style="padding:0">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-eyebrow">
+        <span></span>
+        Built for Oracle Fusion Implementations
+      </div>
+      <h1 class="hero-title">
+        Your AI team for<br><strong>Oracle Fusion</strong><br>implementation
+      </h1>
+      <p class="hero-sub">
+        Generate test cases, analyse release impacts, review configurations, and get instant implementation guidance — all in one AI-powered portal built for Oracle professionals.
+      </p>
+      <div class="hero-actions">
+        <a href="/app" class="btn btn-red">Start for Free &rarr;</a>
+        <a href="#features" class="btn btn-outline">Explore Features</a>
+      </div>
+      <div class="hero-trust">
+        <span class="hero-trust-label">Works with</span>
+        <span class="trust-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Claude (Anthropic)
+        </span>
+        <span class="trust-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          GPT-4o (OpenAI)
+        </span>
+        <span class="trust-pill">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          Oracle GenAI
+        </span>
+      </div>
+    </div>
+
+    <!-- Product mockup -->
+    <div class="hero-visual">
+      <div class="hero-float f1">
+        <div class="fi-dot"></div>
+        <div>
+          <div style="font-weight:600;font-size:13px">1,077 test scripts</div>
+          <div style="font-size:11px;color:var(--text-2)">generated in 4 min</div>
+        </div>
+      </div>
+      <div class="hero-screen">
+        <div class="screen-bar">
+          <div class="screen-dot r"></div>
+          <div class="screen-dot y"></div>
+          <div class="screen-dot g"></div>
+          <div class="screen-url">localhost:8000 — Oracle AI Assistant</div>
+        </div>
+        <div class="screen-body">
+          <div class="screen-sidebar">
+            <div class="screen-logo-area">
+              <div class="screen-logo-bar"></div>
+              <div class="screen-logo-sub"></div>
+            </div>
+            <div class="screen-nav-item active"><div class="screen-nav-dot"></div>Generate Test Cases</div>
+            <div class="screen-nav-item"><div class="screen-nav-dot"></div>Release Analysis</div>
+            <div class="screen-nav-item"><div class="screen-nav-dot"></div>Config Review</div>
+            <div class="screen-nav-item"><div class="screen-nav-dot"></div>FDD Generator</div>
+            <div class="screen-nav-item"><div class="screen-nav-dot"></div>Test Estimation</div>
+            <div class="screen-nav-item"><div class="screen-nav-dot"></div>Copilot</div>
+          </div>
+          <div class="screen-main">
+            <div class="screen-title-row">
+              <div class="screen-eyebrow">AI-Powered QA Automation</div>
+              <div class="screen-page-title">Generate Test Cases</div>
+            </div>
+            <div class="screen-card">
+              <div class="screen-card-label">AI Provider</div>
+              <div class="screen-provider-row">
+                <div class="screen-provider-chip active">Claude</div>
+                <div class="screen-provider-chip">GPT-4o</div>
+                <div class="screen-provider-chip">Groq</div>
+                <div class="screen-provider-chip">Oracle</div>
+              </div>
+            </div>
+            <div class="screen-card">
+              <div class="screen-drop">
+                <div class="screen-drop-icon">📄</div>
+                Drop your FDD, TDD or BRD here
+              </div>
+            </div>
+            <div class="screen-results">
+              <div class="screen-result-row">
+                <div class="screen-badge badge-green">PASS</div>
+                <span>AP Invoice Entry — 3-way match</span>
+                <div class="screen-bar-row"><div class="screen-bar-fill" style="width:92%"></div></div>
+              </div>
+              <div class="screen-result-row">
+                <div class="screen-badge badge-amber">REVIEW</div>
+                <span>GL Period Close — manual journals</span>
+                <div class="screen-bar-row"><div class="screen-bar-fill" style="width:68%"></div></div>
+              </div>
+              <div class="screen-result-row">
+                <div class="screen-badge badge-purple">NEW</div>
+                <span>HCM Payroll — absence accrual</span>
+                <div class="screen-bar-row"><div class="screen-bar-fill" style="width:55%"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-float f2">
+        <div class="fi-num">8</div>
+        <div>
+          <div style="font-weight:600;font-size:12px">AI Providers</div>
+          <div style="font-size:11px;color:var(--text-2)">Claude · GPT-4o · Groq · more</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     LOGOS
+════════════════════════════════ -->
+<div class="logos-strip">
+  <div class="logos-strip-label">Trusted by Oracle implementation teams at</div>
+  <div class="logos-row">
+    <span class="logo-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-4 0v2"/></svg>
+      Oracle Partners
+    </span>
+    <span class="logo-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg>
+      Global Enterprises
+    </span>
+    <span class="logo-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Public Sector
+    </span>
+    <span class="logo-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Financial Services
+    </span>
+    <span class="logo-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      Healthcare
+    </span>
+    <span class="logo-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/></svg>
+      Manufacturing
+    </span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     FEATURES
+════════════════════════════════ -->
+<section id="features">
+  <div class="section-inner">
+    <div class="section-eyebrow">Product Suite</div>
+    <h2 class="section-title">Everything your Oracle team needs,<br><strong>powered by AI</strong></h2>
+    <p class="section-sub">Seven purpose-built tools covering the full Oracle Fusion implementation lifecycle — from test design to go-live and beyond.</p>
+
+    <div class="features-grid">
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+        </div>
+        <div class="feature-title">AI Test Case Generator</div>
+        <div class="feature-desc">Upload any FDD, TDD, BRD or existing test document. Get complete, Oracle-specific SIT/UAT/E2E test scripts in minutes — covering business rules, edge cases, and negative scenarios.</div>
+        <span class="feature-badge fbadge-red">Core Tool</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <div class="feature-title">Oracle Release Impact Analysis</div>
+        <div class="feature-desc">Paste release notes from any Oracle quarterly update. Get instant impact assessment by module — what changed, what regressed, what to retest, and the overall risk level.</div>
+        <span class="feature-badge fbadge-green">Risk Management</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon amber">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="feature-title">Configuration Review</div>
+        <div class="feature-desc">Submit your Oracle Fusion configuration workbooks. The AI cross-references Oracle best practices, flags gaps, highlights risks, and generates a structured review document.</div>
+        <span class="feature-badge fbadge-amber">Quality Assurance</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon purple">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+        </div>
+        <div class="feature-title">Vision Plus — Video Analysis</div>
+        <div class="feature-desc">Record a screen walkthrough of any Oracle Fusion process. Vision Plus extracts test steps, navigation paths, and configuration details directly from video — no manual documentation needed.</div>
+        <span class="feature-badge fbadge-purple">Innovation</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon charcoal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <div class="feature-title">FDD Generator</div>
+        <div class="feature-desc">Transform raw requirements, screenshots, or process recordings into a professional 10-section Functional Design Document — ready for Oracle UAT sign-off or client review.</div>
+        <span class="feature-badge fbadge-gray">Documentation</span>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="7" y1="8" x2="7" y2="13"/><line x1="12" y1="6" x2="12" y2="13"/><line x1="17" y1="10" x2="17" y2="13"/></svg>
+        </div>
+        <div class="feature-title">Test Estimation Engine</div>
+        <div class="feature-desc">Input your Oracle modules and scope. Get granular effort estimates for SIT, E2E, and UAT phases — broken down by module, complexity, and team role. Exportable to Excel for client proposals.</div>
+        <span class="feature-badge fbadge-red">Project Planning</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     COPILOT HIGHLIGHT
+════════════════════════════════ -->
+<section id="copilot" class="copilot-section">
+  <div class="copilot-inner section-inner">
+    <div>
+      <div class="copilot-eyebrow">New — Implementation Copilot</div>
+      <h2 class="copilot-title">Your always-on<br><strong>Oracle Fusion expert</strong></h2>
+      <p class="copilot-desc">The Copilot is a RAG-powered knowledge assistant trained on Oracle Fusion documentation, release notes, YouTube tutorials, and Redwood UI guides. Ask it anything, get authoritative answers instantly.</p>
+      <div class="copilot-bullets">
+        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>Navigation paths for Redwood and Classic UI — step by step</span></div>
+        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>Configuration setup for AP, AR, GL, HCM, SCM, PO and more</span></div>
+        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>Troubleshoot errors, rejections, and workflow blockages</span></div>
+        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>5 role modes: Finance User, Functional Consultant, Technical, PM, C-Suite</span></div>
+        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>Upload client documents — answers grounded in your project context</span></div>
+      </div>
+      <a href="/app" class="btn btn-red" style="font-size:14px;padding:11px 28px">Try the Copilot &rarr;</a>
+    </div>
+    <div class="chat-mock">
+      <div class="chat-mock-header">
+        <div class="chat-mock-header-dot"></div>
+        Oracle Fusion Implementation Copilot &nbsp;·&nbsp; Functional Consultant mode
+      </div>
+      <div class="chat-messages">
+        <div class="chat-msg user">
+          <div class="chat-avatar user">S</div>
+          <div class="chat-bubble user">How do I navigate to Payables invoices in the Redwood UI?</div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-avatar ai">AI</div>
+          <div class="chat-bubble ai">
+            <strong style="color:rgba(255,255,255,.9)">Redwood Navigation Path:</strong><br>
+            1. Home<br>
+            2. Payables → Invoices → Manage Invoices<br><br>
+            In Redwood, the <em>Invoices</em> work area replaces the classic Payables dashboard. Use the <em>panel drawer</em> icon (top-left) to access your saved searches.
+          </div>
+        </div>
+        <div class="chat-msg user">
+          <div class="chat-avatar user">S</div>
+          <div class="chat-bubble user">What's the best practice for payment terms setup in AP?</div>
+        </div>
+        <div class="chat-msg">
+          <div class="chat-avatar ai">AI</div>
+          <div class="chat-bubble ai">Define payment terms at the <em>Supplier Site</em> level, not the supplier header, to allow different terms per operating unit. Standard Oracle best practice is to align terms with your cash flow policy…</div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <div class="chat-input-mock">Ask anything about Oracle Fusion…</div>
+        <button class="chat-send-btn">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     HOW IT WORKS
+════════════════════════════════ -->
+<section id="how-it-works">
+  <div class="section-inner">
+    <div class="section-eyebrow">Simple by Design</div>
+    <h2 class="section-title">From document to<br><strong>delivery in minutes</strong></h2>
+    <p class="section-sub">No complex setup. No training required. Just upload your Oracle artefacts and let the AI do the heavy lifting.</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="step-title">Upload your artefact</div>
+        <div class="step-desc">Drop in an FDD, TDD, BRD, configuration workbook, release notes, or screen recording. Supports PDF, Word, Excel, and video.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        </div>
+        <div class="step-title">Choose your AI provider</div>
+        <div class="step-desc">Select from Claude, GPT-4o, Groq, Gemini, Oracle GenAI, and more. Use your own API key — your data stays private.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <div class="step-title">AI generates your output</div>
+        <div class="step-desc">The AI analyses your document, applies Oracle domain knowledge, and produces structured, ready-to-use deliverables in seconds.</div>
+      </div>
+      <div class="step-card">
+        <div class="step-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="step-title">Export &amp; share</div>
+        <div class="step-desc">Download results as Excel, Word, or JSON. Export test cases directly to Jira. Share with your team or present to clients.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     PROVIDERS
+════════════════════════════════ -->
+<div class="providers-section" id="providers">
+  <div class="providers-inner">
+    <div class="providers-label">Works with every major AI provider — bring your own key</div>
+    <div class="providers-chips">
+      <div class="provider-chip"><div class="pchip-dot" style="background:#d97706"></div>Claude (Anthropic)</div>
+      <div class="provider-chip"><div class="pchip-dot" style="background:#10a37f"></div>GPT-4o (OpenAI)</div>
+      <div class="provider-chip"><div class="pchip-dot" style="background:#f55036"></div>Groq — Llama 3.3</div>
+      <div class="provider-chip"><div class="pchip-dot" style="background:#7c3aed"></div>OpenRouter</div>
+      <div class="provider-chip"><div class="pchip-dot" style="background:#1a73e8"></div>Gemini (Google)</div>
+      <div class="provider-chip"><div class="pchip-dot" style="background:#00b388"></div>Cerebras</div>
+      <div class="provider-chip"><div class="pchip-dot" style="background:#6366f1"></div>Together AI</div>
+      <div class="provider-chip"><div class="pchip-dot" style="background:#c74634"></div>Oracle GenAI (OCI)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     STATS
+════════════════════════════════ -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div>
+      <div class="stat-num">90%</div>
+      <div class="stat-label">reduction in test script writing time</div>
+    </div>
+    <div>
+      <div class="stat-num">1,077</div>
+      <div class="stat-label">Oracle L3 process areas covered</div>
+    </div>
+    <div>
+      <div class="stat-num">8</div>
+      <div class="stat-label">AI providers supported</div>
+    </div>
+    <div>
+      <div class="stat-num">14</div>
+      <div class="stat-label">Oracle Fusion modules mapped</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════ -->
+<section>
+  <div class="section-inner">
+    <div class="section-eyebrow">From the field</div>
+    <h2 class="section-title">What Oracle teams are saying</h2>
+    <p class="section-sub" style="margin-bottom:40px">Used by functional consultants, QA leads, and project managers on live Oracle Fusion implementations.</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-quote">We cut our SIT script writing from 3 weeks to 2 days. The AI understands Oracle's data model — it generates test cases we'd have missed manually.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AR</div>
+          <div>
+            <div class="testimonial-name">Senior QA Lead</div>
+            <div class="testimonial-role">Oracle HCM Implementation · Global Manufacturer</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">The release impact analysis saved us from a critical regression in our 25B upgrade. It flagged the AR AutoReceipts change that our team had completely overlooked.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MP</div>
+          <div>
+            <div class="testimonial-name">Oracle Programme Manager</div>
+            <div class="testimonial-role">Financials Cloud · Financial Services Firm</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-quote">Estimation used to be a gut-feel exercise. Now I put in the modules, get a breakdown by SIT/E2E/UAT, and my proposals are defensible with actual logic behind the numbers.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">SK</div>
+          <div>
+            <div class="testimonial-name">Functional Consultant</div>
+            <div class="testimonial-role">Procure-to-Pay · Oracle Partner</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════
+     CTA
+════════════════════════════════ -->
+<div class="cta-band">
+  <h2 class="cta-title">Ready to transform your<br><strong>Oracle implementation?</strong></h2>
+  <p class="cta-sub">Join Oracle implementation teams using AI to deliver faster, higher-quality projects with less manual effort.</p>
+  <div class="cta-actions">
+    <a href="/app" class="btn btn-red">Get Started Free &rarr;</a>
+    <a href="#features" class="btn btn-outline">View All Features</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     FOOTER
+════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <svg width="90" height="28" viewBox="0 0 150 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g clip-path="url(#ft_clip0)">
+            <path d="M4.00159 2.83105H0.264783C0.118548 2.83105 0 2.94371 0 3.08268V29.2769C0 29.4159 0.118548 29.5285 0.264783 29.5285H4.00159C4.14782 29.5285 4.26637 29.4159 4.26637 29.2769V3.08268C4.26637 2.94371 4.14782 2.83105 4.00159 2.83105Z" fill="rgba(255,255,255,0.6)"/>
+            <path d="M36.8416 22.897C37.0542 22.7836 38.1804 22.0961 39.2694 21.5149C39.7131 21.4169 40.5143 21.7808 40.5143 21.7808C40.7127 22.1705 42.1298 26.2072 42.1298 26.2072C46.7952 26.5403 49.2902 24.2969 49.2902 24.2969L48.0558 23.5881C47.254 23.138 47.2651 22.4257 48.0856 22.0039L54.0899 18.9064C54.9066 18.4847 55.5816 18.8603 55.5816 19.7464V26.1966C55.5816 27.0826 54.9327 27.437 54.1272 26.9904L52.8368 26.2568C50.0659 30.7436 40.9029 31.8813 36.4836 24.7293C36.5097 24.7364 35.5885 23.5669 36.8416 22.897Z" fill="#ea1b3d"/>
+          </g>
+          <defs><clipPath id="ft_clip0"><rect width="150" height="29.365" fill="white" transform="translate(0 0.605)"/></clipPath></defs>
+        </svg>
+        <div class="footer-brand-desc">AI-powered Oracle Fusion implementation tools built by InfoBeans Technologies. Covering the full lifecycle from test design to go-live support.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <div class="footer-links">
+          <a href="#features">Test Case Generator</a>
+          <a href="#features">Release Analysis</a>
+          <a href="#features">Config Review</a>
+          <a href="#features">FDD Generator</a>
+          <a href="#features">Test Estimation</a>
+          <a href="#copilot">Implementation Copilot</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Platform</div>
+        <div class="footer-links">
+          <a href="#providers">Supported Providers</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="/app">Sign In</a>
+          <a href="/app">Create Account</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="https://infobeans.com" target="_blank" rel="noopener">InfoBeans.com</a>
+          <a href="https://infobeans.com/contact" target="_blank" rel="noopener">Contact Us</a>
+          <a href="https://infobeans.com/oracle" target="_blank" rel="noopener">Oracle Practice</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
+      <span>Oracle AI Assistant v1.0 &nbsp;&middot;&nbsp; Built with Lexend · InfoBeans Design System</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

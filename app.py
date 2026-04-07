@@ -3438,6 +3438,27 @@ async def copilot_admin_sources(
 # ─── Static Frontend ──────────────────────────────────────────────────────────
 
 static_dir = BASE_DIR / "static"
+
+# Explicit routes BEFORE the static mount so they take priority
+@app.get("/", include_in_schema=False)
+async def serve_landing():
+    """Public marketing/landing page — no auth required."""
+    from fastapi.responses import FileResponse
+    landing = static_dir / "landing.html"
+    if landing.exists():
+        return FileResponse(str(landing), media_type="text/html")
+    # Fallback to app if landing not found
+    return FileResponse(str(static_dir / "index.html"), media_type="text/html")
+
+
+@app.get("/app", include_in_schema=False)
+@app.get("/app/{full_path:path}", include_in_schema=False)
+async def serve_app(full_path: str = ""):
+    """Authenticated SPA — serves index.html for all /app/* routes."""
+    from fastapi.responses import FileResponse
+    return FileResponse(str(static_dir / "index.html"), media_type="text/html")
+
+
 if static_dir.exists():
     app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
 
