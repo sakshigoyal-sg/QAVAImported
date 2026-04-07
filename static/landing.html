@@ -78,9 +78,10 @@
       list-style: none;
     }
     .nav-links a {
-      font-size: 13px;
-      font-weight: 400;
-      color: rgba(255,255,255,.6);
+      font-size: 14px;
+      font-weight: 300;
+      color: rgba(255,255,255,.75);
+      letter-spacing: .01em;
       transition: color .15s;
     }
     .nav-links a:hover { color: #fff; }
@@ -94,23 +95,24 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 20px;
-      font-family: inherit;
+      padding: 8px 22px;
+      font-family: 'Lexend', sans-serif;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 400;
+      letter-spacing: .02em;
       border-radius: var(--radius);
       cursor: pointer;
       transition: opacity .15s;
       white-space: nowrap;
-      border: 2px solid transparent;
+      border: 1px solid transparent;
     }
     .btn:hover { opacity: .85; }
     .btn-outline {
       background: transparent;
-      color: rgba(255,255,255,.8);
-      border-color: rgba(255,255,255,.25);
+      color: rgba(255,255,255,.7);
+      border-color: rgba(255,255,255,.2);
     }
-    .btn-outline:hover { border-color: #fff; color: #fff; opacity: 1; }
+    .btn-outline:hover { border-color: rgba(255,255,255,.6); color: #fff; opacity: 1; }
     .btn-red {
       background: var(--red);
       color: #fff;
@@ -877,13 +879,15 @@
 ════════════════════════════════ -->
 <nav class="nav">
   <div class="nav-logo">
-    <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:14px;text-decoration:none;">
-      <img src="https://infobeans.ai/wp-content/themes/infobeans-2023/src/static/assets/images/logo.svg"
-           alt="InfoBeans"
-           height="32"
-           style="display:block;height:32px;width:auto;"
-           onerror="this.src='https://infobeans.ai/wp-content/uploads/infobeans-logo-without-wow_b24709.png';this.style.filter='brightness(0) invert(1)';" />
-      <span style="font-size:11px;font-weight:400;color:rgba(255,255,255,.45);letter-spacing:.03em;border-left:1px solid rgba(255,255,255,.15);padding-left:14px;white-space:nowrap;">Oracle AI Assistant</span>
+    <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;text-decoration:none;">
+      <!-- InfoBeans logo PNG, inverted to white for dark nav — matches infobeans.ai header -->
+      <div style="display:flex;flex-direction:column;gap:1px;">
+        <img src="https://infobeans.ai/wp-content/uploads/infobeans-logo-without-wow_b24709.png"
+             alt="InfoBeans"
+             style="display:block;height:22px;width:auto;filter:brightness(0) invert(1);" />
+        <span style="font-size:9px;font-weight:400;color:rgba(255,255,255,.35);letter-spacing:.18em;text-transform:uppercase;font-family:'Lexend',sans-serif;line-height:1;">Creating WOW!</span>
+      </div>
+      <span style="font-size:11px;font-weight:300;color:rgba(255,255,255,.35);letter-spacing:.04em;border-left:1px solid rgba(255,255,255,.12);padding-left:16px;white-space:nowrap;font-family:'Lexend',sans-serif;">Oracle AI Assistant</span>
     </a>
   </div>
   <ul class="nav-links">
