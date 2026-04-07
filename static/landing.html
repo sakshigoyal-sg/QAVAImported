@@ -50,11 +50,10 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      background: #1a1a2e;
+      border-bottom: 1px solid rgba(255,255,255,.08);
       padding: 0 40px;
-      height: 60px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -69,7 +68,7 @@
     .nav-logo-text {
       font-size: 13px;
       font-weight: 500;
-      color: var(--text-2);
+      color: rgba(255,255,255,.5);
       letter-spacing: .04em;
     }
     .nav-links {
@@ -81,10 +80,10 @@
     .nav-links a {
       font-size: 13px;
       font-weight: 400;
-      color: var(--text-2);
+      color: rgba(255,255,255,.6);
       transition: color .15s;
     }
-    .nav-links a:hover { color: var(--red); }
+    .nav-links a:hover { color: #fff; }
     .nav-cta {
       display: flex;
       align-items: center;
@@ -108,10 +107,10 @@
     .btn:hover { opacity: .85; }
     .btn-outline {
       background: transparent;
-      color: var(--text);
-      border-color: var(--border);
+      color: rgba(255,255,255,.8);
+      border-color: rgba(255,255,255,.25);
     }
-    .btn-outline:hover { border-color: var(--red); color: var(--red); opacity: 1; }
+    .btn-outline:hover { border-color: #fff; color: #fff; opacity: 1; }
     .btn-red {
       background: var(--red);
       color: #fff;
@@ -883,7 +882,7 @@
            alt="InfoBeans"
            height="26"
            style="display:block;height:26px;width:auto;" />
-      <span style="font-size:11px;font-weight:400;color:var(--text-2);letter-spacing:.03em;border-left:1px solid var(--border);padding-left:14px;white-space:nowrap;">Oracle AI Assistant</span>
+      <span style="font-size:11px;font-weight:400;color:rgba(255,255,255,.45);letter-spacing:.03em;border-left:1px solid rgba(255,255,255,.15);padding-left:14px;white-space:nowrap;">Oracle AI Assistant</span>
     </a>
   </div>
   <ul class="nav-links">
