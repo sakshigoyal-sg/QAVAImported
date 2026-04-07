@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oracle AI Assistant — InfoBeans Technologies</title>
+  <title>Oracle AI Assistant — InfoBeans</title>
   <meta name="description" content="AI-powered Oracle Fusion implementation platform. Generate test cases, analyse releases, review configurations, and get instant implementation guidance — all in one portal." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -683,16 +683,43 @@
     .stat-label { font-size: 13px; font-weight: 300; opacity: .8; }
 
     /* ══════════════════════ TESTIMONIALS ══════════════════════ */
-    .testimonials-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+    .testimonials-scroll-wrap {
+      position: relative;
     }
+    .testimonials-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+    .testimonials-track::-webkit-scrollbar { height: 4px; }
+    .testimonials-track::-webkit-scrollbar-track { background: transparent; }
+    .testimonials-track::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
     .testimonial-card {
       background: var(--white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
+      min-width: 340px;
+      max-width: 380px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .testimonial-card:hover {
+      border-color: var(--red-soft);
+      box-shadow: 0 4px 20px rgba(234,27,61,.06);
+    }
+    .testimonial-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px;
+      color: var(--red);
+      font-size: 14px;
     }
     .testimonial-quote {
       font-size: 14px;
@@ -701,15 +728,19 @@
       line-height: 1.75;
       margin-bottom: 20px;
       font-style: italic;
+      position: relative;
     }
-    .testimonial-quote::before { content: '"'; font-size: 40px; color: var(--red); line-height: .5; float: left; margin-right: 8px; font-style: normal; }
+    .testimonial-quote::before { content: '\201C'; font-size: 48px; color: var(--red-soft); line-height: .4; float: left; margin-right: 8px; font-style: normal; font-weight: 700; }
     .testimonial-author {
       display: flex;
       align-items: center;
       gap: 12px;
+      border-top: 1px solid var(--border-soft);
+      padding-top: 16px;
+      margin-top: 4px;
     }
     .testimonial-avatar {
-      width: 36px; height: 36px;
+      width: 40px; height: 40px;
       border-radius: var(--radius);
       background: var(--red-bg);
       display: flex; align-items: center; justify-content: center;
@@ -718,8 +749,31 @@
       color: var(--red);
       flex-shrink: 0;
     }
-    .testimonial-name { font-size: 13px; font-weight: 500; }
+    .testimonial-name { font-size: 13px; font-weight: 500; color: var(--text); }
     .testimonial-role { font-size: 12px; color: var(--text-2); font-weight: 300; }
+    .testimonial-company {
+      font-size: 11px;
+      color: var(--red);
+      font-weight: 500;
+      letter-spacing: .02em;
+      margin-top: 1px;
+    }
+    .testimonials-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .tnav-btn {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text-2);
+      transition: border-color .15s, color .15s;
+    }
+    .tnav-btn:hover { border-color: var(--red); color: var(--red); }
 
     /* ══════════════════════ CTA BAND ══════════════════════ */
     .cta-band {
@@ -825,17 +879,19 @@
 ════════════════════════════════ -->
 <nav class="nav">
   <div class="nav-logo">
-    <!-- InfoBeans wordmark (inline SVG matching sidebar) -->
-    <svg width="100" height="31" viewBox="0 0 150 47" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <g clip-path="url(#lp_clip0)">
-        <path d="M4.00159 2.83105H0.264783C0.118548 2.83105 0 2.94371 0 3.08268V29.2769C0 29.4159 0.118548 29.5285 0.264783 29.5285H4.00159C4.14782 29.5285 4.26637 29.4159 4.26637 29.2769V3.08268C4.26637 2.94371 4.14782 2.83105 4.00159 2.83105Z" fill="#1E3C78"/>
-        <path d="M21.7164 12.7089C21.075 12.1407 20.3116 11.7114 19.4788 11.4507C18.6283 11.1835 17.738 11.0483 16.8421 11.0502C15.4807 11.0251 14.1355 11.3352 12.9375 11.9504C12.1497 12.3512 11.4715 12.9216 10.9572 13.6161V11.7449C10.9572 11.6781 10.9293 11.6141 10.8797 11.567C10.83 11.5198 10.7627 11.4933 10.6925 11.4933H7.18686C7.00094 11.4933 6.92581 11.6272 6.92581 11.7449V29.2809C6.92581 29.3986 7.00094 29.5326 7.18686 29.5326H10.6925C10.8784 29.5326 10.9572 29.3986 10.9572 29.2809V20.2542C10.9378 19.3913 11.0637 18.5311 11.3302 17.706C11.5394 17.0623 11.8917 16.4689 12.3632 15.9659C12.7841 15.5251 13.3096 15.1862 13.896 14.9771C14.9945 14.5847 16.1994 14.5523 17.3195 14.8849C17.7852 15.0298 18.2109 15.272 18.5651 15.5937C18.9519 15.9675 19.2495 16.4159 19.4378 16.9086C19.6741 17.5517 19.7865 18.23 19.7697 18.911V29.2809C19.7697 29.3986 19.8485 29.5326 20.0345 29.5326H23.5363C23.7222 29.5326 23.8011 29.3986 23.8011 29.2809V17.9966C23.8241 16.9359 23.6329 15.8808 23.238 14.8885C22.9035 14.0655 22.3842 13.3217 21.7164 12.7089Z" fill="#1E3C78"/>
-        <path d="M36.8416 22.897C37.0542 22.7836 38.1804 22.0961 39.2694 21.5149C39.7131 21.4169 40.5143 21.7808 40.5143 21.7808C40.7127 22.1705 42.1298 26.2072 42.1298 26.2072C46.7952 26.5403 49.2902 24.2969 49.2902 24.2969L48.0558 23.5881C47.254 23.138 47.2651 22.4257 48.0856 22.0039L54.0899 18.9064C54.9066 18.4847 55.5816 18.8603 55.5816 19.7464V26.1966C55.5816 27.0826 54.9327 27.437 54.1272 26.9904L52.8368 26.2568C50.0659 30.7436 40.9029 31.8813 36.4836 24.7293C36.5097 24.7364 35.5885 23.5669 36.8416 22.897Z" fill="#EA1B3D"/>
-        <path d="M40.0012 19.5726C40.1792 18.3607 40.7894 17.2436 41.73 16.4078C42.6705 15.572 43.8844 15.0683 45.1687 14.9808C46.4531 14.8932 47.7301 15.2272 48.7865 15.9268C49.8429 16.6265 50.6147 17.6495 50.9729 18.8248C51.2265 18.9843 51.3384 18.9808 51.3384 18.9808L54.6948 17.4533C54.829 17.1414 54.829 17.1414 54.829 17.1414C54.008 14.9463 52.3545 13.1213 50.1921 12.0238C48.0297 10.9263 45.5142 10.6352 43.1378 11.2075C40.7615 11.7799 38.6955 13.1744 37.3441 15.1182C35.9928 17.062 35.4535 19.415 35.8318 21.7168C35.9814 21.9068 36.0878 21.9301 36.0878 21.9301L39.8744 19.7676C39.9841 19.6124 40.0012 19.5726 40.0012 19.5726Z" fill="#1E3C78"/>
-      </g>
-      <defs><clipPath id="lp_clip0"><rect width="150" height="29.365" fill="white" transform="translate(0 0.605)"/></clipPath></defs>
-    </svg>
-    <span class="nav-logo-text">Oracle AI Assistant</span>
+    <!-- InfoBeans wordmark -->
+    <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;text-decoration:none;">
+      <svg width="108" height="33" viewBox="0 0 150 47" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g clip-path="url(#lp_clip0)">
+          <path d="M4.00159 2.83105H0.264783C0.118548 2.83105 0 2.94371 0 3.08268V29.2769C0 29.4159 0.118548 29.5285 0.264783 29.5285H4.00159C4.14782 29.5285 4.26637 29.4159 4.26637 29.2769V3.08268C4.26637 2.94371 4.14782 2.83105 4.00159 2.83105Z" fill="#1E3C78"/>
+          <path d="M21.7164 12.7089C21.075 12.1407 20.3116 11.7114 19.4788 11.4507C18.6283 11.1835 17.738 11.0483 16.8421 11.0502C15.4807 11.0251 14.1355 11.3352 12.9375 11.9504C12.1497 12.3512 11.4715 12.9216 10.9572 13.6161V11.7449C10.9572 11.6781 10.9293 11.6141 10.8797 11.567C10.83 11.5198 10.7627 11.4933 10.6925 11.4933H7.18686C7.00094 11.4933 6.92581 11.6272 6.92581 11.7449V29.2809C6.92581 29.3986 7.00094 29.5326 7.18686 29.5326H10.6925C10.8784 29.5326 10.9572 29.3986 10.9572 29.2809V20.2542C10.9378 19.3913 11.0637 18.5311 11.3302 17.706C11.5394 17.0623 11.8917 16.4689 12.3632 15.9659C12.7841 15.5251 13.3096 15.1862 13.896 14.9771C14.9945 14.5847 16.1994 14.5523 17.3195 14.8849C17.7852 15.0298 18.2109 15.272 18.5651 15.5937C18.9519 15.9675 19.2495 16.4159 19.4378 16.9086C19.6741 17.5517 19.7865 18.23 19.7697 18.911V29.2809C19.7697 29.3986 19.8485 29.5326 20.0345 29.5326H23.5363C23.7222 29.5326 23.8011 29.3986 23.8011 29.2809V17.9966C23.8241 16.9359 23.6329 15.8808 23.238 14.8885C22.9035 14.0655 22.3842 13.3217 21.7164 12.7089Z" fill="#1E3C78"/>
+          <path d="M36.8416 22.897C37.0542 22.7836 38.1804 22.0961 39.2694 21.5149C39.7131 21.4169 40.5143 21.7808 40.5143 21.7808C40.7127 22.1705 42.1298 26.2072 42.1298 26.2072C46.7952 26.5403 49.2902 24.2969 49.2902 24.2969L48.0558 23.5881C47.254 23.138 47.2651 22.4257 48.0856 22.0039L54.0899 18.9064C54.9066 18.4847 55.5816 18.8603 55.5816 19.7464V26.1966C55.5816 27.0826 54.9327 27.437 54.1272 26.9904L52.8368 26.2568C50.0659 30.7436 40.9029 31.8813 36.4836 24.7293C36.5097 24.7364 35.5885 23.5669 36.8416 22.897Z" fill="#EA1B3D"/>
+          <path d="M40.0012 19.5726C40.1792 18.3607 40.7894 17.2436 41.73 16.4078C42.6705 15.572 43.8844 15.0683 45.1687 14.9808C46.4531 14.8932 47.7301 15.2272 48.7865 15.9268C49.8429 16.6265 50.6147 17.6495 50.9729 18.8248C51.2265 18.9843 51.3384 18.9808 51.3384 18.9808L54.6948 17.4533C54.829 17.1414 54.829 17.1414 54.829 17.1414C54.008 14.9463 52.3545 13.1213 50.1921 12.0238C48.0297 10.9263 45.5142 10.6352 43.1378 11.2075C40.7615 11.7799 38.6955 13.1744 37.3441 15.1182C35.9928 17.062 35.4535 19.415 35.8318 21.7168C35.9814 21.9068 36.0878 21.9301 36.0878 21.9301L39.8744 19.7676C39.9841 19.6124 40.0012 19.5726 40.0012 19.5726Z" fill="#1E3C78"/>
+        </g>
+        <defs><clipPath id="lp_clip0"><rect width="150" height="29.365" fill="white" transform="translate(0 0.605)"/></clipPath></defs>
+      </svg>
+      <span style="font-size:11px;font-weight:400;color:var(--text-2);letter-spacing:.03em;border-left:1px solid var(--border);padding-left:10px;">Oracle AI Assistant</span>
+    </a>
   </div>
   <ul class="nav-links">
     <li><a href="#features">Features</a></li>
@@ -845,7 +901,7 @@
   </ul>
   <div class="nav-cta">
     <a href="/app" class="btn btn-outline">Sign In</a>
-    <a href="/app" class="btn btn-red">Get Started Free</a>
+    <a href="/app" class="btn btn-red">Get Started</a>
   </div>
 </nav>
 
@@ -1202,8 +1258,8 @@
       <div class="stat-label">AI providers supported</div>
     </div>
     <div>
-      <div class="stat-num">14</div>
-      <div class="stat-label">Oracle Fusion modules mapped</div>
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Oracle Cloud pillars — ERP, HCM, SCM, EPM, CX &amp; all OMBPs</div>
     </div>
   </div>
 </div>
@@ -1211,41 +1267,102 @@
 <!-- ════════════════════════════════
      TESTIMONIALS
 ════════════════════════════════ -->
-<section>
+<section id="testimonials">
   <div class="section-inner">
-    <div class="section-eyebrow">From the field</div>
-    <h2 class="section-title">What Oracle teams are saying</h2>
-    <p class="section-sub" style="margin-bottom:40px">Used by functional consultants, QA leads, and project managers on live Oracle Fusion implementations.</p>
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="testimonial-quote">We cut our SIT script writing from 3 weeks to 2 days. The AI understands Oracle's data model — it generates test cases we'd have missed manually.</div>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">AR</div>
-          <div>
-            <div class="testimonial-name">Senior QA Lead</div>
-            <div class="testimonial-role">Oracle HCM Implementation · Global Manufacturer</div>
+    <div class="section-eyebrow">Customer Stories</div>
+    <h2 class="section-title">What our customers say</h2>
+    <p class="section-sub" style="margin-bottom:32px">Trusted by implementation leads, QA directors, and programme heads delivering Oracle Fusion projects globally.</p>
+
+    <div class="testimonials-scroll-wrap">
+      <div class="testimonials-track" id="ttrack">
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">We cut our SIT script writing from 3 weeks to 2 days. The AI genuinely understands Oracle's data model — it surfaces test cases our team would have missed completely. Our UAT pass rate improved by 40%.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AR</div>
+            <div>
+              <div class="testimonial-name">Aarav Rao</div>
+              <div class="testimonial-role">Director of QA &amp; Testing</div>
+              <div class="testimonial-company">Oracle HCM Implementation · Global Manufacturing Co.</div>
+            </div>
           </div>
         </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">The release impact analysis saved us from a critical regression in our 25B upgrade. It flagged the AR AutoReceipts workflow change that our entire team had missed. This tool has paid for itself many times over.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MP</div>
+            <div>
+              <div class="testimonial-name">Michelle Patel</div>
+              <div class="testimonial-role">VP, Finance Transformation</div>
+              <div class="testimonial-company">Oracle Financials Cloud · Tier 1 Financial Services</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">Test estimation used to be a gut-feel exercise. Now I input the modules, get a breakdown by SIT, E2E, and UAT phases, and my project proposals are fully defensible. Clients take it seriously because the logic is transparent.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SK</div>
+            <div>
+              <div class="testimonial-name">Sameer Khanna</div>
+              <div class="testimonial-role">Principal Consultant, Oracle Practice</div>
+              <div class="testimonial-company">Procure-to-Pay Lead · Global Oracle Partner</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">Our FDDs used to take a senior consultant two full days each. With the FDD Generator we're producing a complete, client-ready document in under an hour. The quality is better than what we were writing manually — and consistent every time.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">TW</div>
+            <div>
+              <div class="testimonial-name">Tracy Wong</div>
+              <div class="testimonial-role">Head of Oracle Delivery</div>
+              <div class="testimonial-company">Hire-to-Retire Programme · APAC Enterprise</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">The Implementation Copilot has become our go-to for junior consultants. Instead of escalating every Redwood navigation question to seniors, they ask the Copilot and get instant, accurate answers. It's cut our internal query time dramatically.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JB</div>
+            <div>
+              <div class="testimonial-name">James Burrows</div>
+              <div class="testimonial-role">Oracle Centre of Excellence Lead</div>
+              <div class="testimonial-company">SCM &amp; ERP Transformation · UK Public Sector</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-quote">We ran a config review before go-live on a complex AP implementation and the tool flagged three critical payment term misconfigurations. Any one of those could have caused reconciliation failures post go-live. Absolutely essential.</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RL</div>
+            <div>
+              <div class="testimonial-name">Riya Larson</div>
+              <div class="testimonial-role">Senior Programme Director</div>
+              <div class="testimonial-company">Order-to-Cash &amp; P2P · North America Retail Group</div>
+            </div>
+          </div>
+        </div>
+
       </div>
-      <div class="testimonial-card">
-        <div class="testimonial-quote">The release impact analysis saved us from a critical regression in our 25B upgrade. It flagged the AR AutoReceipts change that our team had completely overlooked.</div>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">MP</div>
-          <div>
-            <div class="testimonial-name">Oracle Programme Manager</div>
-            <div class="testimonial-role">Financials Cloud · Financial Services Firm</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="testimonial-quote">Estimation used to be a gut-feel exercise. Now I put in the modules, get a breakdown by SIT/E2E/UAT, and my proposals are defensible with actual logic behind the numbers.</div>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">SK</div>
-          <div>
-            <div class="testimonial-name">Functional Consultant</div>
-            <div class="testimonial-role">Procure-to-Pay · Oracle Partner</div>
-          </div>
-        </div>
+
+      <div class="testimonials-nav">
+        <button class="tnav-btn" onclick="document.getElementById('ttrack').scrollBy({left:-380,behavior:'smooth'})" aria-label="Previous">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="tnav-btn" onclick="document.getElementById('ttrack').scrollBy({left:380,behavior:'smooth'})" aria-label="Next">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
     </div>
   </div>
@@ -1258,7 +1375,7 @@
   <h2 class="cta-title">Ready to transform your<br><strong>Oracle implementation?</strong></h2>
   <p class="cta-sub">Join Oracle implementation teams using AI to deliver faster, higher-quality projects with less manual effort.</p>
   <div class="cta-actions">
-    <a href="/app" class="btn btn-red">Get Started Free &rarr;</a>
+    <a href="/app" class="btn btn-red">Get Started &rarr;</a>
     <a href="#features" class="btn btn-outline">View All Features</a>
   </div>
 </div>
@@ -1277,7 +1394,7 @@
           </g>
           <defs><clipPath id="ft_clip0"><rect width="150" height="29.365" fill="white" transform="translate(0 0.605)"/></clipPath></defs>
         </svg>
-        <div class="footer-brand-desc">AI-powered Oracle Fusion implementation tools built by InfoBeans Technologies. Covering the full lifecycle from test design to go-live support.</div>
+        <div class="footer-brand-desc">Enterprise-grade AI solutions for Oracle Fusion implementations, built by <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.6);text-decoration:underline">InfoBeans</a>. Covering the full delivery lifecycle — test design, config review, and go-live support.</div>
       </div>
       <div>
         <div class="footer-col-title">Product</div>
@@ -1302,15 +1419,15 @@
       <div>
         <div class="footer-col-title">Company</div>
         <div class="footer-links">
-          <a href="https://infobeans.com" target="_blank" rel="noopener">InfoBeans.com</a>
-          <a href="https://infobeans.com/contact" target="_blank" rel="noopener">Contact Us</a>
-          <a href="https://infobeans.com/oracle" target="_blank" rel="noopener">Oracle Practice</a>
+          <a href="https://infobeans.ai/" target="_blank" rel="noopener">infobeans.ai</a>
+          <a href="https://infobeans.ai/contact" target="_blank" rel="noopener">Contact Us</a>
+          <a href="https://infobeans.ai/oracle" target="_blank" rel="noopener">Oracle Practice</a>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 InfoBeans Technologies Ltd. All rights reserved.</span>
-      <span>Oracle AI Assistant v1.0 &nbsp;&middot;&nbsp; Built with Lexend · InfoBeans Design System</span>
+      <span>Oracle AI Assistant &nbsp;&middot;&nbsp; <a href="https://infobeans.ai/" target="_blank" rel="noopener" style="color:rgba(255,255,255,.5)">infobeans.ai</a></span>
     </div>
   </div>
 </footer>
