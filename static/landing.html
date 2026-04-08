@@ -14,14 +14,15 @@
     :root {
       --red:          #ea1b3d;
       --red-dark:     #c4162f;
+      --pure-white:   #ffffff;
       --red-bg:       #fff0f3;
       --red-soft:     #ffd0d8;
       --text:         #373742;
       --text-2:       #676775;
       --border:       #e5e7eb;
       --border-soft:  #f0f0f5;
-      --white:        #ffffff;
-      --gray-bg:      #f8f8fc;
+      --white:        #fff9ed;
+      --gray-bg:      #ffefd1;
       --green:        #15803d;
       --green-soft:   #dcfce7;
       --amber:        #b45309;
@@ -193,7 +194,7 @@
       position: relative;
     }
     .hero-screen {
-      background: var(--white);
+      background: var(--pure-white);
       border: 1px solid var(--border);
       border-radius: 8px;
       box-shadow: 0 30px 80px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
@@ -331,7 +332,7 @@
     /* Floating badges on hero */
     .hero-float {
       position: absolute;
-      background: var(--white);
+      background: var(--pure-white);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       box-shadow: 0 8px 24px rgba(0,0,0,.1);
@@ -422,11 +423,11 @@
       background: var(--border);
     }
     .feature-card {
-      background: var(--white);
+      background: var(--pure-white);
       padding: 32px 28px;
       transition: background .15s;
     }
-    .feature-card:hover { background: #fdfcff; }
+    .feature-card:hover { background: var(--white); }
     .feature-icon {
       width: 44px;
       height: 44px;
@@ -605,7 +606,7 @@
     .step-card {
       position: relative;
       padding: 28px 24px;
-      background: var(--white);
+      background: var(--pure-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       counter-increment: steps;
@@ -652,7 +653,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--white);
+      background: var(--pure-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 8px 16px;
@@ -703,7 +704,7 @@
     .testimonials-track::-webkit-scrollbar-track { background: transparent; }
     .testimonials-track::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
     .testimonial-card {
-      background: var(--white);
+      background: var(--pure-white);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 28px;
