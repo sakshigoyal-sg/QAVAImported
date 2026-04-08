@@ -3451,6 +3451,16 @@ async def serve_landing():
     return FileResponse(str(static_dir / "index.html"), media_type="text/html")
 
 
+@app.get("/v2", include_in_schema=False)
+async def serve_landing_v2():
+    """V2 marketing/landing page — beantrail-inspired editorial layout."""
+    from fastapi.responses import FileResponse
+    landing_v2 = static_dir / "landing-v2.html"
+    if landing_v2.exists():
+        return FileResponse(str(landing_v2), media_type="text/html")
+    return FileResponse(str(static_dir / "index.html"), media_type="text/html")
+
+
 @app.get("/app", include_in_schema=False)
 @app.get("/app/{full_path:path}", include_in_schema=False)
 async def serve_app(full_path: str = ""):
