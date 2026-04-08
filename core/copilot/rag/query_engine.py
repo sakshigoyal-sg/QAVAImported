@@ -31,20 +31,29 @@ MIN_CHUNKS_WARNING   = 2      # Log warning if fewer than this are retrieved
 
 
 _MODEL_DEFAULTS = {
-    "anthropic": "claude-sonnet-4-5",
-    "openai":    "gpt-4o",
-    "groq":      "llama-3.3-70b-versatile",
-    "oci":       "cohere.command-r-plus",
+    "anthropic":   "claude-sonnet-4-5",
+    "openai":      "gpt-4o",
+    "groq":        "llama-3.3-70b-versatile",
+    "gemini":      "gemini-1.5-flash",
+    "together":    "meta-llama/Llama-3-70b-chat-hf",
+    "openrouter":  "openai/gpt-4o-mini",
+    "cerebras":    "llama3.1-70b",
+    "oci":         "cohere.command-r-plus",
 }
 
 _KEY_MAP = {
-    "openai":    "OPENAI_API_KEY",
-    "anthropic": "ANTHROPIC_API_KEY",
-    "groq":      "GROQ_API_KEY",
-    "oci":       "OCI_USER",
+    "openai":      "OPENAI_API_KEY",
+    "anthropic":   "ANTHROPIC_API_KEY",
+    "groq":        "GROQ_API_KEY",
+    "gemini":      "GOOGLE_API_KEY",
+    "together":    "TOGETHER_API_KEY",
+    "openrouter":  "OPENROUTER_API_KEY",
+    "cerebras":    "CEREBRAS_API_KEY",
+    "oci":         "OCI_USER",
 }
 
-_FALLBACK_ORDER = ["anthropic", "groq", "openai", "oci"]
+# Priority order for automatic fallback — fastest/cheapest first
+_FALLBACK_ORDER = ["anthropic", "groq", "gemini", "openrouter", "together", "cerebras", "openai", "oci"]
 
 
 def _has_key(provider: str) -> bool:
@@ -154,6 +163,74 @@ def _call_groq(system: str, user: str, model: str) -> str:
     return resp.choices[0].message.content.strip()
 
 
+def _call_gemini(system: str, user: str, model: str) -> str:
+    import google.generativeai as genai
+    genai.configure(api_key=os.environ.get("GOOGLE_API_KEY", ""))
+    m = genai.GenerativeModel(
+        model_name=model or "gemini-1.5-flash",
+        system_instruction=system,
+    )
+    resp = m.generate_content(user)
+    return resp.text.strip()
+
+
+def _call_openrouter(system: str, user: str, model: str) -> str:
+    """OpenRouter uses the OpenAI-compatible API."""
+    from openai import OpenAI
+    client = OpenAI(
+        api_key=os.environ.get("OPENROUTER_API_KEY", ""),
+        base_url="https://openrouter.ai/api/v1",
+    )
+    resp = client.chat.completions.create(
+        model=model or "openai/gpt-4o-mini",
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user",   "content": user},
+        ],
+        temperature=0.3,
+        max_tokens=1500,
+    )
+    return resp.choices[0].message.content.strip()
+
+
+def _call_together(system: str, user: str, model: str) -> str:
+    """Together AI uses the OpenAI-compatible API."""
+    from openai import OpenAI
+    client = OpenAI(
+        api_key=os.environ.get("TOGETHER_API_KEY", ""),
+        base_url="https://api.together.xyz/v1",
+    )
+    resp = client.chat.completions.create(
+        model=model or "meta-llama/Llama-3-70b-chat-hf",
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user",   "content": user},
+        ],
+        temperature=0.3,
+        max_tokens=1500,
+    )
+    return resp.choices[0].message.content.strip()
+
+
+def _call_cerebras(system: str, user: str, model: str) -> str:
+    """Cerebras uses the OpenAI-compatible API."""
+    from openai import OpenAI
+    client = OpenAI(
+        api_key=os.environ.get("CEREBRAS_API_KEY", ""),
+        base_url="https://api.cerebras.ai/v1",
+    )
+    resp = client.chat.completions.create(
+        model=model or "llama3.1-70b",
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user",   "content": user},
+        ],
+        temperature=0.3,
+        max_tokens=1500,
+    )
+    return resp.choices[0].message.content.strip()
+
+
 def _call_llm(system: str, user: str, provider: str, model: str) -> str:
     """Dispatch LLM call to the right provider, with automatic billing-error fallback."""
     def _try(p: str, m: str) -> str:
@@ -163,6 +240,14 @@ def _call_llm(system: str, user: str, provider: str, model: str) -> str:
             return _call_anthropic(system, user, m)
         if p == "groq":
             return _call_groq(system, user, m)
+        if p == "gemini":
+            return _call_gemini(system, user, m)
+        if p == "openrouter":
+            return _call_openrouter(system, user, m)
+        if p == "together":
+            return _call_together(system, user, m)
+        if p == "cerebras":
+            return _call_cerebras(system, user, m)
         if p == "oci":
             return _call_oci(system, user, m)
         raise ValueError(f"Unknown LLM provider: {p}")
