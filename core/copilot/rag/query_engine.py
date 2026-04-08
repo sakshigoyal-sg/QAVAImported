@@ -298,25 +298,84 @@ def _detect_ui_preference(text: str) -> str:
     return "redwood"  # Default: prefer Redwood answers
 
 
+# ── Redwood specificity extraction ───────────────────────────────────────────
+
+def _extract_redwood_specifics(chunks: list[dict]) -> str:
+    """
+    Pull Redwood-specific UI details (panel names, button labels, layout notes)
+    from chunks tagged ui_type=redwood and return a formatted block that is
+    injected into the user prompt so the LLM cites exact UI terms.
+    Returns empty string if no Redwood chunks are found.
+    """
+    redwood_chunks = [
+        c for c in chunks
+        if c.get("metadata", {}).get("ui_type") == "redwood"
+    ]
+    if not redwood_chunks:
+        return ""
+
+    sections = []
+    for c in redwood_chunks[:4]:
+        text  = c.get("text", "").strip()
+        meta  = c.get("metadata", {})
+        title = meta.get("title", "")
+        if not text:
+            continue
+        header = f"[Redwood UI — {title}]" if title else "[Redwood UI]"
+        sections.append(f"{header}\n{text[:600]}")
+
+    if not sections:
+        return ""
+
+    return (
+        "\n\n🔷 REDWOOD UI SPECIFICS — use the exact panel names, button labels, "
+        "and layout terms from these excerpts in your answer:\n\n"
+        + "\n\n".join(sections)
+    )
+
+
 # ── Source deduplication and formatting ───────────────────────────────────────
 
 def _build_sources(chunks: list[dict]) -> list[dict]:
-    """Extract unique sources from retrieved chunks for citation."""
+    """Extract unique sources from retrieved chunks for citation.
+    Includes chunks even when no URL is available (title-only citation).
+    """
     seen  = set()
     srcs  = []
     for chunk in chunks:
-        meta = chunk.get("metadata", {})
-        url  = meta.get("url", "")
-        if url and url not in seen:
-            seen.add(url)
-            srcs.append({
-                "url":      url,
-                "title":    meta.get("title", url[:60]),
-                "module":   meta.get("module", ""),
-                "ui_type":  meta.get("ui_type", ""),
-                "src_type": meta.get("source_type", ""),
-            })
+        meta    = chunk.get("metadata", {})
+        url     = meta.get("url", "")
+        title   = meta.get("title", "")
+        # Deduplicate by URL if present, otherwise by title
+        key = url if url else title
+        if not key:
+            continue
+        if key in seen:
+            continue
+        seen.add(key)
+        srcs.append({
+            "url":      url,
+            "title":    title or (url[:60] if url else "Oracle Fusion Knowledge Base"),
+            "module":   meta.get("module", ""),
+            "ui_type":  meta.get("ui_type", ""),
+            "src_type": meta.get("source_type", ""),
+        })
     return srcs[:5]  # Cap at 5 sources in response
+
+
+def _append_source_citations(answer: str, sources: list[dict]) -> str:
+    """Append 📚 Source citations to the end of the answer text."""
+    if not sources:
+        return answer
+    lines = []
+    for s in sources:
+        title = s.get("title") or "Oracle Fusion Knowledge Base"
+        url   = s.get("url", "")
+        if url:
+            lines.append(f"📚 Source: [{title}]({url})")
+        else:
+            lines.append(f"📚 Source: {title}")
+    return answer.rstrip() + "\n\n---\n" + "\n".join(lines)
 
 
 # ── Main answer_query function ────────────────────────────────────────────────
@@ -431,9 +490,12 @@ def answer_query(
             "Please answer based on your training knowledge of Oracle Fusion Cloud."
         )
 
-    # 7. Build prompts
-    system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)
-    user_prompt   = build_user_prompt(context=context, question=question)
+    # 7. Build prompts (inject Redwood specifics when available)
+    system_prompt    = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)
+    redwood_block    = _extract_redwood_specifics(chunks) if rag_active else ""
+    user_prompt      = build_user_prompt(context=context, question=question)
+    if redwood_block:
+        user_prompt += redwood_block
 
     # If session_context exists, incorporate prior turns into user message
     if session_context:
@@ -452,8 +514,9 @@ def answer_query(
     # Prepend structured navigation if found
     answer = (nav_prefix + raw_answer).strip()
 
-    # 9. Build sources list
+    # 9. Build sources list and append inline citations to answer
     sources = _build_sources(chunks)
+    answer  = _append_source_citations(answer, sources)
 
     latency = int((time.time() - t_start) * 1000)
     logger.info(
@@ -519,7 +582,10 @@ def answer_query_stream(
     nav_prefix    = build_navigation_prefix(chunks, question)
     context       = format_chunks_as_context(chunks)
     system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)
+    redwood_block = _extract_redwood_specifics(chunks)
     user_prompt   = build_user_prompt(context=context, question=question)
+    if redwood_block:
+        user_prompt += redwood_block
 
     if session_context:
         history_text = "\n".join(
@@ -565,3 +631,13 @@ def answer_query_stream(
         # Non-streaming fallback for Anthropic / OCI
         answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model)
         yield answer
+
+    # Append source citations at the end of the stream
+    if sources:
+        citation_block = "\n\n---\n" + "\n".join(
+            f"📚 Source: [{s.get('title', 'Oracle Fusion Knowledge Base')}]({s['url']})"
+            if s.get("url")
+            else f"📚 Source: {s.get('title', 'Oracle Fusion Knowledge Base')}"
+            for s in sources
+        )
+        yield citation_block
