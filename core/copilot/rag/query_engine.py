@@ -30,42 +30,53 @@ MAX_CONTEXT_CHUNKS   = 8      # Max chunks to send to LLM
 MIN_CHUNKS_WARNING   = 2      # Log warning if fewer than this are retrieved
 
 
+_MODEL_DEFAULTS = {
+    "anthropic": "claude-sonnet-4-5",
+    "openai":    "gpt-4o",
+    "groq":      "llama-3.3-70b-versatile",
+    "oci":       "cohere.command-r-plus",
+}
+
+_KEY_MAP = {
+    "openai":    "OPENAI_API_KEY",
+    "anthropic": "ANTHROPIC_API_KEY",
+    "groq":      "GROQ_API_KEY",
+    "oci":       "OCI_USER",
+}
+
+_FALLBACK_ORDER = ["anthropic", "groq", "openai", "oci"]
+
+
+def _has_key(provider: str) -> bool:
+    env_key = _KEY_MAP.get(provider, "")
+    return bool(os.environ.get(env_key, "").strip())
+
+
+def _is_billing_error(exc: Exception) -> bool:
+    """Return True if the exception is a billing / quota / auth error (not a transient failure)."""
+    msg = str(exc).lower()
+    return any(k in msg for k in [
+        "credit balance", "insufficient_quota", "billing", "payment",
+        "too low", "rate limit", "quota", "authentication", "invalid_api_key",
+    ])
+
+
 def _resolve_provider(requested_provider: str, requested_model: str) -> tuple[str, str]:
     """
-    Pick a provider that actually has an API key configured.
-    Falls back in order: requested → anthropic → openai.
-    Returns (provider, model).
+    Pick a provider that has an API key configured.
+    Falls back in order: requested → anthropic → groq → openai → oci.
     """
-    def _has_key(p: str) -> bool:
-        key_map = {
-            "openai":    "OPENAI_API_KEY",
-            "anthropic": "ANTHROPIC_API_KEY",
-            "oci":       "OCI_USER",  # OCI uses config file, not a single key
-        }
-        env_key = key_map.get(p, "")
-        return bool(os.environ.get(env_key, "").strip())
-
-    model_defaults = {
-        "anthropic": "claude-sonnet-4-5",
-        "openai":    "gpt-4o",
-        "oci":       "cohere.command-r-plus",
-    }
-
     # Try requested first
     if _has_key(requested_provider):
-        return requested_provider, requested_model or model_defaults.get(requested_provider, "")
+        return requested_provider, requested_model or _MODEL_DEFAULTS.get(requested_provider, "")
 
-    # Auto-fallback order
-    for fallback in ["anthropic", "openai"]:
+    # Auto-fallback
+    for fallback in _FALLBACK_ORDER:
         if fallback != requested_provider and _has_key(fallback):
-            logger.info(
-                "Provider '%s' has no API key — falling back to '%s'",
-                requested_provider, fallback,
-            )
-            return fallback, model_defaults[fallback]
+            logger.info("Provider '%s' has no API key — falling back to '%s'", requested_provider, fallback)
+            return fallback, _MODEL_DEFAULTS[fallback]
 
-    # Nothing configured — return requested and let the LLM call fail with a clear error
-    return requested_provider, requested_model or model_defaults.get(requested_provider, "")
+    return requested_provider, requested_model or _MODEL_DEFAULTS.get(requested_provider, "")
 
 
 # ── LLM caller helpers ────────────────────────────────────────────────────────
@@ -128,15 +139,57 @@ def _call_oci(system: str, user: str, model: str) -> str:
         raise RuntimeError(f"OCI LLM call failed: {e}") from e
 
 
+def _call_groq(system: str, user: str, model: str) -> str:
+    from groq import Groq
+    client = Groq(api_key=os.environ.get("GROQ_API_KEY", ""))
+    resp = client.chat.completions.create(
+        model=model or "llama-3.3-70b-versatile",
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user",   "content": user},
+        ],
+        temperature=0.3,
+        max_tokens=1500,
+    )
+    return resp.choices[0].message.content.strip()
+
+
 def _call_llm(system: str, user: str, provider: str, model: str) -> str:
-    """Dispatch LLM call to the right provider."""
-    if provider == "openai":
-        return _call_openai(system, user, model or DEFAULT_LLM_MODEL)
-    if provider == "anthropic":
-        return _call_anthropic(system, user, model)
-    if provider == "oci":
-        return _call_oci(system, user, model)
-    raise ValueError(f"Unknown LLM provider: {provider}")
+    """Dispatch LLM call to the right provider, with automatic billing-error fallback."""
+    def _try(p: str, m: str) -> str:
+        if p == "openai":
+            return _call_openai(system, user, m or DEFAULT_LLM_MODEL)
+        if p == "anthropic":
+            return _call_anthropic(system, user, m)
+        if p == "groq":
+            return _call_groq(system, user, m)
+        if p == "oci":
+            return _call_oci(system, user, m)
+        raise ValueError(f"Unknown LLM provider: {p}")
+
+    try:
+        return _try(provider, model)
+    except Exception as first_err:
+        if not _is_billing_error(first_err):
+            raise
+
+        # Billing/quota error — try remaining providers in fallback order
+        logger.warning("Provider '%s' billing/quota error — trying fallbacks. Error: %s", provider, first_err)
+        for fallback in _FALLBACK_ORDER:
+            if fallback == provider or not _has_key(fallback):
+                continue
+            try:
+                logger.info("Copilot: retrying with provider '%s'", fallback)
+                result = _try(fallback, _MODEL_DEFAULTS[fallback])
+                logger.info("Copilot: fallback to '%s' succeeded", fallback)
+                return result
+            except Exception as fallback_err:
+                logger.warning("Fallback provider '%s' also failed: %s", fallback, fallback_err)
+                continue
+
+        raise RuntimeError(
+            f"All providers exhausted. Original error ({provider}): {first_err}"
+        ) from first_err
 
 
 # ── Module detection (reuse youtube ingester logic) ───────────────────────────
