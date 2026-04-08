@@ -196,13 +196,17 @@
     .hero-link {
       font-size: 14px;
       font-weight: 400;
-      color: var(--text-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 24px;
+      border-radius: var(--radius);
+      background: transparent;
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      transition: color .15s;
+      transition: border-color .15s, color .15s;
     }
-    .hero-link:hover { color: var(--text); }
+    .hero-link:hover { border-color: var(--red); color: var(--red); }
     .hero-btn-main {
       padding: 12px 28px;
       font-size: 14px;
