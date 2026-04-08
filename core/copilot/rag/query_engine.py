@@ -432,7 +432,7 @@ def answer_query(
         )
 
     # 7. Build prompts
-    system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type)
+    system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)
     user_prompt   = build_user_prompt(context=context, question=question)
 
     # If session_context exists, incorporate prior turns into user message
@@ -518,7 +518,7 @@ def answer_query_stream(
 
     nav_prefix    = build_navigation_prefix(chunks, question)
     context       = format_chunks_as_context(chunks)
-    system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type)
+    system_prompt = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)
     user_prompt   = build_user_prompt(context=context, question=question)
 
     if session_context:

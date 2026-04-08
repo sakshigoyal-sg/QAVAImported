@@ -4882,10 +4882,19 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta) {
 
   const fbId = messageId ? `fb-${messageId}` : `fb-local-${_cpMsgIdx}`;
 
+  // Inline source chips rendered below the answer bubble
+  const srcChips = (sources?.length)
+    ? `<div class="cp-sources">
+        <span class="cp-source-label">Sources:</span>
+        ${sources.map(s => `<a class="cp-source-chip" href="${_cpEsc(s.url || '#')}" target="_blank" rel="noopener">${_cpEsc(s.title || s.url)}</a>`).join('')}
+      </div>`
+    : '';
+
   div.innerHTML = `
     <div class="cp-msg-avatar">AI</div>
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
+      ${srcChips}
       ${srcPanel}
       <div class="cp-msg-meta">
         ${intentBadge}${moduleBadge}${llmOnlyBadge}${srcLink}

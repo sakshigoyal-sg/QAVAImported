@@ -47,6 +47,8 @@ _NAVIGATION_KEYWORDS = [
     "how do i find", "go to", "open the", "access", "menu", "path",
     "springboard", "work area", "panel", "screen", "page", "link",
     "click", "steps to open", "how to open", "where can i find",
+    "locate", "find the", "menu path", "path to", "redwood", "classic ui",
+    "home >", "dashboard", "steps to", "how to navigate", "how to access",
 ]
 
 _CONFIGURATION_KEYWORDS = [

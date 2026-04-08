@@ -3233,6 +3233,7 @@ async def copilot_chat(
         "sources":     result.get("sources", []),
         "chunks_used": result.get("chunks_used", 0),
         "latency_ms":  result.get("latency_ms", 0),
+        "rag_active":  result.get("rag_active", False),
         "role":        role,
     }
 

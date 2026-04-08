@@ -162,13 +162,27 @@ and provide a best-practice answer based on your training.
 """
 
 
-def build_system_prompt(role: str, module: str = "GENERAL", ui_type: str = "classic") -> str:
+_NAVIGATION_FORMAT_INSTRUCTION = """
+When answering navigation questions (how to find, where is, go to, path, locate, access), ALWAYS format your response as:
+📍 **Navigation Path:** Home > Module > Sub-menu > Page
+📋 **Steps:**
+1. Step one
+2. Step two
+⚠️ **Note:** Any important caveat
+"""
+
+
+def build_system_prompt(role: str, module: str = "GENERAL", ui_type: str = "classic", intent: str = "") -> str:
     """
     Build a system prompt for the given role.
     Falls back to functional_consultant if the role is unknown.
+    Appends navigation format instructions when intent is 'navigation'.
     """
     template = _TEMPLATES.get(role, _TEMPLATES[DEFAULT_ROLE])
-    return template.format(module=module, ui_type=ui_type)
+    prompt = template.format(module=module, ui_type=ui_type)
+    if intent == "navigation":
+        prompt += _NAVIGATION_FORMAT_INSTRUCTION
+    return prompt
 
 
 def build_user_prompt(context: str, question: str) -> str:
