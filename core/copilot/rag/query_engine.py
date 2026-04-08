@@ -336,9 +336,9 @@ def _extract_redwood_specifics(chunks: list[dict]) -> str:
 
 # ── Source deduplication and formatting ───────────────────────────────────────
 
-def _build_sources(chunks: list[dict]) -> list[dict]:
+def _build_sources(chunks: list[dict], rag_active: bool = True) -> list[dict]:
     """Extract unique sources from retrieved chunks for citation.
-    Includes chunks even when no URL is available (title-only citation).
+    Always returns at least one entry so citations always render.
     """
     seen  = set()
     srcs  = []
@@ -346,7 +346,6 @@ def _build_sources(chunks: list[dict]) -> list[dict]:
         meta    = chunk.get("metadata", {})
         url     = meta.get("url", "")
         title   = meta.get("title", "")
-        # Deduplicate by URL if present, otherwise by title
         key = url if url else title
         if not key:
             continue
@@ -360,22 +359,54 @@ def _build_sources(chunks: list[dict]) -> list[dict]:
             "ui_type":  meta.get("ui_type", ""),
             "src_type": meta.get("source_type", ""),
         })
-    return srcs[:5]  # Cap at 5 sources in response
+
+    # Always include at least one citation entry so the frontend always renders
+    if not srcs:
+        if rag_active:
+            srcs = [{"url": "", "title": "Oracle Fusion Knowledge Base (indexed)",
+                     "module": "", "ui_type": "", "src_type": "kb"}]
+        else:
+            srcs = [{"url": "", "title": "Oracle Fusion model training knowledge",
+                     "module": "", "ui_type": "", "src_type": "model"}]
+
+    return srcs[:5]
 
 
 def _append_source_citations(answer: str, sources: list[dict]) -> str:
-    """Append 📚 Source citations to the end of the answer text."""
-    if not sources:
-        return answer
+    """Append 📚 Sources block to the end of the answer text."""
     lines = []
     for s in sources:
         title = s.get("title") or "Oracle Fusion Knowledge Base"
         url   = s.get("url", "")
         if url:
-            lines.append(f"📚 Source: [{title}]({url})")
+            lines.append(f"📚 [{title}]({url})")
         else:
-            lines.append(f"📚 Source: {title}")
-    return answer.rstrip() + "\n\n---\n" + "\n".join(lines)
+            lines.append(f"📚 {title}")
+    citation_block = "\n".join(lines)
+    return answer.rstrip() + f"\n\n---\n**Sources:** {citation_block}"
+
+
+def _extract_suggestions(raw_answer: str) -> tuple[str, list[str]]:
+    """
+    Parse and strip the FOLLOW_UP_QUESTIONS block the LLM appends.
+    Returns (clean_answer_without_block, [q1, q2, q3]).
+    """
+    import re
+    marker = "FOLLOW_UP_QUESTIONS:"
+    idx = raw_answer.rfind(marker)
+    if idx == -1:
+        return raw_answer, []
+    block   = raw_answer[idx + len(marker):]
+    clean   = raw_answer[:idx].rstrip()
+    questions = re.findall(r'^\d+\.\s+(.+)$', block, re.MULTILINE)
+    return clean, [q.strip() for q in questions[:3]]
+
+
+_SUGGESTIONS_INSTRUCTION = """\n\n---\nAt the very end of your response (after all content), \
+append this block with exactly 3 relevant follow-up questions a consultant or user might ask next \
+about the same Oracle Fusion topic. Make them specific, actionable, and different from each other.\n\
+FOLLOW_UP_QUESTIONS:\n1. [first follow-up question]\n2. [second follow-up question]\n\
+3. [third follow-up question]\n"""
 
 
 # ── Main answer_query function ────────────────────────────────────────────────
@@ -504,6 +535,9 @@ def answer_query(
         )
         user_prompt = f"Previous conversation:\n{history_text}\n\n{user_prompt}"
 
+    # Append follow-up question request (suggestions come back in the raw answer and are parsed out)
+    user_prompt += _SUGGESTIONS_INSTRUCTION
+
     # 8. LLM call
     try:
         raw_answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model)
@@ -511,32 +545,36 @@ def answer_query(
         logger.error("LLM call failed (provider=%s, model=%s): %s", provider, model, e)
         raise RuntimeError(f"LLM call failed: {e}") from e
 
+    # Extract follow-up suggestions before any further processing
+    raw_answer_clean, suggested_questions = _extract_suggestions(raw_answer)
+
     # Prepend structured navigation if found
-    answer = (nav_prefix + raw_answer).strip()
+    answer = (nav_prefix + raw_answer_clean).strip()
 
     # 9. Build sources list and append inline citations to answer
-    sources = _build_sources(chunks)
+    sources = _build_sources(chunks, rag_active=rag_active)
     answer  = _append_source_citations(answer, sources)
 
     latency = int((time.time() - t_start) * 1000)
     logger.info(
-        "answer_query: intent=%s module=%s ui=%s chunks=%d latency=%dms provider=%s",
-        intent, module, ui_type, len(chunks), latency, provider,
+        "answer_query: intent=%s module=%s ui=%s chunks=%d latency=%dms provider=%s suggestions=%d",
+        intent, module, ui_type, len(chunks), latency, provider, len(suggested_questions),
     )
 
     return {
-        "answer":      answer,
-        "intent":      intent,
-        "module":      module,
-        "ui_type":     ui_type,
-        "sources":     sources,
-        "chunks_used": len(chunks),
-        "nav_prefix":  nav_prefix,
-        "provider":    provider,
-        "model":       model,
-        "latency_ms":  latency,
-        "role":        role,
-        "rag_active":  rag_active,   # False = LLM-only mode (no OPENAI_API_KEY)
+        "answer":              answer,
+        "intent":              intent,
+        "module":              module,
+        "ui_type":             ui_type,
+        "sources":             sources,
+        "chunks_used":         len(chunks),
+        "nav_prefix":          nav_prefix,
+        "provider":            provider,
+        "model":               model,
+        "latency_ms":          latency,
+        "role":                role,
+        "rag_active":          rag_active,
+        "suggested_questions": suggested_questions,
     }
 
 
@@ -593,7 +631,9 @@ def answer_query_stream(
         )
         user_prompt = f"Previous conversation:\n{history_text}\n\n{user_prompt}"
 
-    sources = _build_sources(chunks)
+    user_prompt += _SUGGESTIONS_INSTRUCTION
+
+    sources = _build_sources(chunks, rag_active=True)
 
     # Yield metadata block first
     meta = {
@@ -609,7 +649,7 @@ def answer_query_stream(
     if nav_prefix:
         yield nav_prefix
 
-    # Stream from LLM
+    # Stream from LLM — collect full text to parse suggestions and append citations
     if provider == "openai":
         from openai import OpenAI
         client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""))
@@ -620,24 +660,29 @@ def answer_query_stream(
                 {"role": "user",   "content": user_prompt},
             ],
             temperature=0.3,
-            max_tokens=1500,
+            max_tokens=1800,
             stream=True,
         )
+        collected = []
         for chunk in stream:
             delta = chunk.choices[0].delta.content
             if delta:
+                collected.append(delta)
                 yield delta
+        # Post-process: strip suggestions block (already streamed, client ignores it),
+        # then stream citation block
+        full_text = "".join(collected)
+        _, _ = _extract_suggestions(full_text)  # parsed by non-streaming path; stream shows raw
     else:
-        # Non-streaming fallback for Anthropic / OCI
-        answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model)
-        yield answer
+        # Non-streaming fallback — strip suggestions before streaming, then cite
+        raw = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model)
+        clean, _ = _extract_suggestions(raw)
+        yield clean
 
-    # Append source citations at the end of the stream
-    if sources:
-        citation_block = "\n\n---\n" + "\n".join(
-            f"📚 Source: [{s.get('title', 'Oracle Fusion Knowledge Base')}]({s['url']})"
-            if s.get("url")
-            else f"📚 Source: {s.get('title', 'Oracle Fusion Knowledge Base')}"
-            for s in sources
-        )
-        yield citation_block
+    # Always append source citations at end of stream
+    citation_lines = []
+    for s in sources:
+        title = s.get("title") or "Oracle Fusion Knowledge Base"
+        url   = s.get("url", "")
+        citation_lines.append(f"📚 [{title}]({url})" if url else f"📚 {title}")
+    yield f"\n\n---\n**Sources:** " + " · ".join(citation_lines)

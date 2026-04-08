@@ -3224,17 +3224,18 @@ async def copilot_chat(
     )
 
     return {
-        "session_id":  session_id,
-        "message_id":  saved_msg["id"],
-        "answer":      result["answer"],
-        "intent":      result["intent"],
-        "module":      result["module"],
-        "ui_type":     result["ui_type"],
-        "sources":     result.get("sources", []),
-        "chunks_used": result.get("chunks_used", 0),
-        "latency_ms":  result.get("latency_ms", 0),
-        "rag_active":  result.get("rag_active", False),
-        "role":        role,
+        "session_id":          session_id,
+        "message_id":          saved_msg["id"],
+        "answer":              result["answer"],
+        "intent":              result["intent"],
+        "module":              result["module"],
+        "ui_type":             result["ui_type"],
+        "sources":             result.get("sources", []),
+        "chunks_used":         result.get("chunks_used", 0),
+        "latency_ms":          result.get("latency_ms", 0),
+        "rag_active":          result.get("rag_active", False),
+        "role":                role,
+        "suggested_questions": result.get("suggested_questions", []),
     }
 
 

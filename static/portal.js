@@ -4702,7 +4702,7 @@ async function copilotLoadSession(sessionId) {
       if (m.role === 'user') {
         _cpAppendUserMsg(m.content);
       } else if (m.role === 'assistant') {
-        _cpAppendAssistantMsg(m.content, m.sources || [], m.id, {});
+        _cpAppendAssistantMsg(m.content, m.sources || [], m.id, {}, []);
       }
     });
     if (container) container.scrollTop = container.scrollHeight;
@@ -4806,7 +4806,7 @@ async function copilotSend() {
       intent:     resp.intent,
       module:     resp.module,
       rag_active: resp.rag_active,
-    });
+    }, resp.suggested_questions || []);
 
     // Refresh session list + mark active
     await copilotLoadSessions();
@@ -4844,7 +4844,7 @@ function _cpAppendUserMsg(text) {
   container.scrollTop = container.scrollHeight;
 }
 
-function _cpAppendAssistantMsg(text, sources, messageId, meta) {
+function _cpAppendAssistantMsg(text, sources, messageId, meta, suggestions) {
   const container = document.getElementById('cp-messages');
   if (!container) return;
 
@@ -4882,11 +4882,24 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta) {
 
   const fbId = messageId ? `fb-${messageId}` : `fb-local-${_cpMsgIdx}`;
 
-  // Inline source chips rendered below the answer bubble
-  const srcChips = (sources?.length)
+  // Inline source chips (always shown — backend guarantees ≥1 entry)
+  const srcChips = srcCount
     ? `<div class="cp-sources">
         <span class="cp-source-label">Sources:</span>
-        ${sources.map(s => `<a class="cp-source-chip" href="${_cpEsc(s.url || '#')}" target="_blank" rel="noopener">${_cpEsc(s.title || s.url)}</a>`).join('')}
+        ${sources.map(s => s.url
+          ? `<a class="cp-source-chip" href="${_cpEsc(s.url)}" target="_blank" rel="noopener">${_cpEsc(s.title || s.url)}</a>`
+          : `<span class="cp-source-chip no-link">${_cpEsc(s.title || 'Oracle Fusion Knowledge Base')}</span>`
+        ).join('')}
+      </div>`
+    : '';
+
+  // Suggested follow-up question pills
+  const pills = (suggestions && suggestions.length)
+    ? `<div class="cp-suggestions">
+        <span class="cp-suggestions-label">Ask next:</span>
+        ${suggestions.map(q =>
+          `<button class="cp-suggestion-pill" onclick="_cpSendSuggestion(${JSON.stringify(_cpEsc(q))})">${_cpEsc(q)}</button>`
+        ).join('')}
       </div>`
     : '';
 
@@ -4895,6 +4908,7 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta) {
     <div class="cp-msg-body">
       <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
       ${srcChips}
+      ${pills}
       ${srcPanel}
       <div class="cp-msg-meta">
         ${intentBadge}${moduleBadge}${llmOnlyBadge}${srcLink}
@@ -4907,6 +4921,19 @@ function _cpAppendAssistantMsg(text, sources, messageId, meta) {
 
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
+}
+
+function _cpSendSuggestion(escapedText) {
+  // Unescape HTML entities injected by _cpEsc, fill input, and send
+  const txt = escapedText
+    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&#039;/g, "'");
+  const input = document.getElementById('cp-input');
+  if (input) {
+    input.value = txt;
+    input.dispatchEvent(new Event('input'));
+  }
+  copilotSend();
 }
 
 function _cpAppendErrorMsg(text) {
