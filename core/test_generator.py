@@ -11,13 +11,28 @@ from typing import Callable
 
 from .document_parser import ParsedDocument, truncate_for_llm, split_by_sections, extract_custom_paragraphs
 
+# P0: AI Output Validation (no-op when ENABLE_AI_VALIDATION=false)
+try:
+    from validation.validator import validate_test_output
+except ImportError:
+    def validate_test_output(result):  # type: ignore[misc]
+        class _R:
+            valid = True; warnings = []
+        return _R()
+
+try:
+    from .debate_engine import get_debate_caller as _get_debate_caller
+    _DEBATE_AVAILABLE = True
+except ImportError:
+    _DEBATE_AVAILABLE = False
+
 logger = logging.getLogger(__name__)
 
-# ─── Oracle Module Context — loaded from config/oracle_modules.json ───────────
+# ─── Oracle Module Context — loaded from data/oracle_modules.json ───────────
 
 def _load_oracle_modules() -> tuple[dict, dict]:
     """Load MODULE_CONTEXT and ORACLE_RELEASE_NOTES from the external JSON config."""
-    config_path = Path(__file__).parent.parent / "config" / "oracle_modules.json"
+    config_path = Path(__file__).parent.parent / "data" / "oracle_modules.json"
     try:
         with open(config_path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
@@ -363,68 +378,51 @@ MODULE CONTEXT: {module}
 ORACLE RELEASE: Auto-detect from document. Use exact Oracle Fusion release terminology.
 MODULE CONTEXT: Auto-detect from document. Apply the correct Oracle module's navigation paths, roles, and terminology."""
 
-    return f"""You are a senior Oracle Fusion Cloud functional consultant and QA architect with 15+ years of hands-on implementation and testing experience across Procurement, Finance, HCM, SCM, Projects, and Manufacturing modules.
+    return f"""You are a senior Oracle Fusion Cloud QA architect (15+ yrs). Generate implementation-grade test cases.
 {module_section}
 
-MANDATORY QUALITY STANDARDS:
+RULES (non-negotiable):
+1. STEPS: Atomic UI actions only. Each step = one click/enter/select.
+   Step 1: Login (URL + role + click Sign In → Home loads)
+   Step 2: Navigate (Click Navigator icon → panel expands)
+   Step 3: Open module (Click [Module] → [Workarea] → page loads)
+   Step 4+: Enter each field individually ("Click '[Field]' → Enter '[value]' → displays '[value]'")
+   Last step: Save and verify ("Click 'Save and Close' → [Oracle message] → record created")
+   Minimum 6 steps per case. Never: "fill in the required fields" or "enter details".
 
-1. GRANULAR UI-LEVEL TEST STEPS (CRITICAL):
-   Every step must be at the level of a single UI interaction. Examples of CORRECT steps:
-   - CORRECT: "Click the Navigator menu icon (hamburger icon) in the top-left corner of the Oracle Fusion homepage"
-   - CORRECT: "Click 'Procurement' in the Navigator menu to expand the Procurement section"
-   - CORRECT: "Click 'Purchase Orders' under the Procurement section"
-   - CORRECT: "Click the 'Tasks' panel on the right side of the Manage Orders page"
-   - CORRECT: "Click 'Create Order' from the Tasks panel dropdown"
-   - CORRECT: "Click the 'Supplier' field and type 'ACME' in the search box"
-   - CORRECT: "Select 'ACME Supplies Corp' from the supplier search results dropdown"
-   - CORRECT: "Click the 'Add Row' button in the Lines section to add a new order line"
-   - CORRECT: "Enter 'IT-LAPTOP-001' in the Item field on Line 1"
-   - CORRECT: "Enter '5' in the Quantity field on Line 1"
-   - CORRECT: "Enter '1200.00' in the Unit Price field on Line 1"
-   - CORRECT: "Click 'Save and Close' button in the top-right action bar"
-   - WRONG (too vague): "Enter purchase order details"
-   - WRONG (too vague): "Fill in the required fields"
-   - WRONG (too vague): "Complete the form and save"
+2. TEST DATA: Every field in steps must have a specific realistic value in test_data.
+   Never: {{}} or {{"field": "valid value"}}. Use module reference values above.
 
-2. TEST DATA — ALL FIELDS MUST BE POPULATED (CRITICAL):
-   The test_data object must contain EVERY field used in the test steps with specific realistic values.
-   - CORRECT: {{"Supplier Name": "ACME Supplies Corp", "Item Number": "IT-LAPTOP-001", "Quantity": "5", "Unit Price": "1200.00", "Deliver-to Location": "Main Office - Floor 2", "Charge Account": "01-110-7410-0000-000"}}
-   - WRONG: {{}} or {{"field": "valid value"}} or {{"field": "test data"}}
-   Use values from the MODULE CONTEXT example test data above as a baseline. Adapt to the specific requirement being tested.
+3. ORACLE TERMINOLOGY: "Save and Close" not "Save", "Navigator" not "Menu",
+   "Tasks panel" not "sidebar", "Manage [X]" / "Create [X]" exact page names.
 
-3. EXACT Oracle UI terminology: "Save and Close" (NOT "Save"), "Navigator" (NOT "Menu"), "Tasks panel" (NOT "sidebar"), "Manage [X]" pages, "Create [X]" tasks
+4. EXPECTED RESULTS: Exact screen name, exact Oracle confirmation/error text, exact status.
 
-4. PRECISE expected results per step: exact screen name that appears, exact Oracle confirmation/error message text, exact field value displayed, exact record status
+5. NEGATIVE: Include exact Oracle validation popup text (e.g. "You must enter a value for Supplier.").
 
-5. ALL preconditions: list every required setup with specifics — exact role name, exact data that must exist, exact configuration setting
+6. BOUNDARY: Exact limit values (241 chars in 240-char field, 0 in required quantity).
 
-6. NEGATIVE tests: include the exact Oracle validation error popup text (e.g. "You must enter a value for Supplier.", "The amount exceeds the tolerance limit of 10%.")
+7. PRECONDITIONS: Exact role name, exact data prerequisite, exact config setting.
 
-7. BOUNDARY tests: use exact limit values — "enter 241 characters in a 240-character Description field", "enter 0 in a required Quantity field", "enter a past date in a future-only date field"
-
-8. STEP COUNT: minimum 6 steps per test case — start with login + navigation, end with verification. Complex workflows need 8-12 steps.
-
-9. FIRST STEP is always the login step: "Log in to Oracle Fusion Cloud as [Specific Role] — e.g. navigate to https://[instance].oraclecloud.com, enter username '[role]@company.com' and password, click Sign In"
-
-10. Return ONLY valid JSON — absolutely no markdown, no explanation, no code fences"""
+8. Return ONLY valid JSON — no markdown, no explanation, no code fences."""
 
 
 # ─── Call 1: Requirements Extraction ─────────────────────────────────────────
 
 REQUIREMENTS_SCHEMA = """{
-  "process_name": "<primary business process name — be specific>",
-  "module": "<auto-detected Oracle module e.g. Procurement, Payables, General Ledger, HCM, SCM>",
-  "release": "<oracle release if mentioned e.g. 26A, else 26A>",
+  "process_name": "<primary business process>",
+  "module": "<Oracle module e.g. Procurement, Payables, HCM, SCM>",
+  "release": "<oracle release e.g. 26A>",
   "business_processes": [
     {
       "id": "BP-001",
-      "name": "<exact process name from document>",
-      "description": "<what this process does and its business purpose — 2-3 sentences>",
-      "roles": ["<Oracle role name e.g. Procurement Manager, AP Specialist>"],
-      "preconditions": ["<system state or data required before starting>"],
+      "name": "<exact process name>",
+      "description": "<purpose, 2-3 sentences>",
+      "roles": ["<Oracle role name>"],
+      "preconditions": ["<required system state or data>"],
       "navigation_path": "Navigator > Module > Workarea > Task",
-      "workflow_steps": ["<step 1: actor does action>", "<step 2>"],
-      "business_rules": ["<rule: e.g. PO amount > 10000 requires VP approval>"],
+      "workflow_steps": ["<step 1>", "<step 2>"],
+      "business_rules": ["<rule>"],
       "complexity": "Low|Medium|High",
       "priority": "P1|P2|P3"
     }
@@ -432,46 +430,30 @@ REQUIREMENTS_SCHEMA = """{
   "functional_requirements": [
     {
       "id": "FR-001",
-      "description": "<exact requirement text from document — do not paraphrase>",
+      "description": "<exact text from document — do not paraphrase>",
       "process_id": "BP-001",
-      "acceptance_criteria": "<specific measurable criterion — what exact outcome proves this works>",
-      "validation_rules": [
-        "<field name>: <rule e.g. mandatory, max 240 chars, must be future date, unique>"
-      ],
-      "business_rules": ["<rule applying to this requirement>"],
+      "acceptance_criteria": "<measurable criterion>",
+      "validation_rules": ["<field>: <rule e.g. mandatory, max 240 chars>"],
+      "business_rules": ["<rule>"],
       "field_definitions": [
-        {
-          "field": "<exact Oracle field label>",
-          "type": "text|number|date|lookup|checkbox|currency",
-          "mandatory": true,
-          "max_length": 240,
-          "valid_values": ["<val1>", "<val2 or null if free text>"],
-          "default_value": "<default or null>"
-        }
+        {"field": "<Oracle field label>", "type": "text|number|date|lookup|checkbox|currency",
+         "mandatory": true, "max_length": 240, "valid_values": [], "default_value": null}
       ],
-      "error_conditions": [
-        "<condition that causes error>: <expected Oracle error message text>"
-      ],
-      "data_elements": ["<field or data element involved>"],
+      "error_conditions": ["<condition>: <Oracle error text>"],
+      "data_elements": ["<field or data element>"],
       "test_types_needed": ["Positive", "Negative", "Boundary", "Security"]
     }
   ],
   "integrations": [
-    {
-      "system": "<external system or Oracle module name>",
-      "direction": "inbound|outbound|bidirectional",
-      "trigger": "<what triggers this integration>",
-      "data_exchanged": "<what data fields are sent/received>"
-    }
+    {"system": "<system name>", "direction": "inbound|outbound|bidirectional",
+     "trigger": "<trigger>", "data_exchanged": "<fields>"}
   ],
-  "data_flows": ["<data flow: e.g. Requisition approved → PO auto-created → Sent to Supplier>"],
-  "test_data_requirements": [
-    "<specific data set needed: e.g. Active supplier with bank account, Item with price list, Budget period open>"
-  ],
+  "data_flows": ["<flow e.g. Requisition → PO → Supplier>"],
+  "test_data_requirements": ["<specific data set needed>"],
   "non_functional_requirements": [
-    {"type": "Performance|Security|Compliance|Usability", "description": "<requirement>"}
+    {"type": "Performance|Security|Compliance|Usability", "description": "<req>"}
   ],
-  "summary": "<3-5 sentence overview: what this document covers, key processes, critical areas, integration points>"
+  "summary": "<3-5 sentence overview>"
 }"""
 
 
@@ -487,7 +469,7 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
 
     system_prompt = build_system_prompt()
     full_text = parsed.raw_text
-    SECTION_SIZE = 40000
+    SECTION_SIZE = 28000  # was 40000 — ~7k tokens per section (saves ~3k tokens/pass)
 
     # ── CHANGE 1: Section-based splitting ──────────────────────────────────
     doc_sections = []
@@ -639,10 +621,10 @@ Return ONLY this exact JSON structure (no other text, no markdown):
 {REQUIREMENTS_SCHEMA}"""
 
     def _call():
-        return call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8000)
+        return call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=4000)
 
     raw = _call_with_retry(_call)
-    return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8000)
+    return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=4000)
 
 
 # ─── Call 2: Test Case Generation ─────────────────────────────────────────────
@@ -651,9 +633,9 @@ TEST_CASES_SCHEMA = """{
   "test_scenarios": [
     {
       "scenario_id": "TS-001",
-      "scenario_name": "<descriptive name including Oracle module and process>",
+      "scenario_name": "<Module - Process - Scenario>",
       "process_id": "BP-001",
-      "description": "<what end-to-end flow this scenario validates>",
+      "description": "<end-to-end flow validated>",
       "test_type": "Smoke|Regression|Integration|UAT|Security",
       "priority": "P1|P2|P3",
       "estimated_duration_mins": 20
@@ -666,36 +648,33 @@ TEST_CASES_SCHEMA = """{
       "scenario_id": "TS-001",
       "requirement_id": "FR-001",
       "pillar": "Functional|Integration|Security|Performance",
-      "module": "<exact Oracle module name e.g. Procurement, Payables, HCM>",
-      "sub_module": "<Oracle sub-module or functional area e.g. Purchase Orders, Supplier Management>",
-      "summary": "<one sentence: what this test validates and why it matters>",
-      "tc_name": "<Module - SubModule - Process - Test Type e.g. Procurement - PO - Create Standard PO - Positive>",
+      "module": "<Oracle module>",
+      "sub_module": "<Oracle sub-module>",
+      "summary": "<one sentence: what this validates>",
+      "tc_name": "<Module - SubModule - Process - Type>",
       "test_type": "Positive|Negative|Boundary|Security",
       "priority": "P1|P2|P3",
       "preconditions": [
-        "<explicit Oracle setup: e.g. Logged in as Procurement Manager role>",
-        "<data prerequisite: e.g. Supplier ACME Corp exists with status Active>",
-        "<configuration: e.g. Approval rules configured for PO amount > 10000>"
+        "<exact role>",
+        "<data prerequisite>",
+        "<config prerequisite>"
       ],
-      "test_data": {
-        "<Oracle field label>": "<specific realistic value>",
-        "<field 2>": "<specific value — not 'test data' or 'valid value'>"
-      },
+      "test_data": {"<Oracle field label>": "<specific realistic value>"},
       "steps": [
         {
           "step_no": 1,
-          "action": "<exact user action in imperative form: Click, Enter, Select, Navigate>",
+          "action": "<imperative: Click/Enter/Select>",
           "navigation_path": "Navigator > Module > Workarea > Task",
-          "ui_element": "<exact Oracle UI button/field/link label>",
-          "test_data_value": "<specific value to enter or select, or null>",
-          "expected_result": "<exact observable outcome: exact screen name, message text, field value, record status>"
+          "ui_element": "<exact Oracle UI label>",
+          "test_data_value": "<value or null>",
+          "expected_result": "<exact screen/message/status>"
         }
       ],
-      "expected_final_outcome": "<what the system state should be after all steps complete>",
+      "expected_final_outcome": "<system state after all steps>",
       "actual_result": "",
       "status": "Not Executed",
-      "expected_error_message": "<for Negative/Boundary tests: exact Oracle validation or error popup text, else null>",
-      "test_data_setup": "<specific data setup steps before test, including Oracle transaction IDs or values>",
+      "expected_error_message": "<exact Oracle error text for Negative/Boundary, else null>",
+      "test_data_setup": "<data setup with specific IDs/values>",
       "automation_feasibility": "High|Medium|Low",
       "automation_notes": "<what makes automation easy or hard for this test case>",
       "oracle_notes": "<any Oracle-specific behavior, known issues, or version-specific notes>"
@@ -726,21 +705,19 @@ def _build_kb_context(kb_examples: list) -> str:
 
         # ── Uploaded test cases ──────────────────────────────────────────────
         if entry_type == "training" and training_type == "test_cases":
-            tcs = ex.get("test_cases", [])[:5]
+            tcs = ex.get("test_cases", [])[:3]   # was 5 — fewer examples, same signal
             if not tcs:
                 continue
-            lines.append(f"\n--- Uploaded Test Cases: {meta.get('module','')} | {meta.get('source_filename','')} ({len(tcs)} shown) ---")
+            lines.append(f"\n--- TC Examples: {meta.get('module','')} | {meta.get('source_filename','')} ---")
             for tc in tcs:
                 lines.append(json.dumps({
-                    "tc_id": tc.get("tc_id", ""),
                     "tc_name": tc.get("tc_name", ""),
                     "test_type": tc.get("test_type", ""),
                     "priority": tc.get("priority", ""),
-                    "preconditions": tc.get("preconditions", ""),
-                    "steps": tc.get("steps", ""),
+                    "steps": tc.get("steps", "")[:3] if isinstance(tc.get("steps"), list) else tc.get("steps", ""),
                     "expected_result": tc.get("expected_result", ""),
                     "test_data_raw": tc.get("test_data_raw", ""),
-                }, indent=2))
+                }, separators=(",", ":"))[:500])
 
         # ── Uploaded business process doc ────────────────────────────────────
         elif entry_type == "training" and training_type == "business_process":
@@ -752,15 +729,14 @@ def _build_kb_context(kb_examples: list) -> str:
 
         # ── Auto-saved test generation results ──────────────────────────────
         else:
-            lines.append(f"\n--- Example {i}: {meta.get('module','')} | {meta.get('oracle_release','')} ---")
+            lines.append(f"\n--- Example: {meta.get('module','')} | {meta.get('oracle_release','')} ---")
             for tc in ex.get("test_cases", [])[:2]:
                 lines.append(json.dumps({
                     "tc_name": tc.get("tc_name", tc.get("test_case_name", "")),
                     "test_type": tc.get("test_type", ""),
-                    "priority": tc.get("priority", ""),
-                    "steps": tc.get("steps", [])[:3],
+                    "steps": tc.get("steps", [])[:2],
                     "expected_final_outcome": tc.get("expected_final_outcome", ""),
-                }, indent=2))
+                }, separators=(",", ":"))[:400])
 
     return "\n".join(lines)
 
@@ -770,7 +746,7 @@ def _build_similar_tc_context(similar_tcs: list) -> str:
     if not similar_tcs:
         return ""
     lines = ["\n\nSIMILAR TEST CASES FROM YOUR LIBRARY (use as reference for step patterns, test data values, and expected results — adapt to the new requirements below):"]
-    for i, tc in enumerate(similar_tcs[:10], 1):
+    for i, tc in enumerate(similar_tcs[:5], 1):  # was 10 — 5 examples still provide strong signal
         tc_name = tc.get("tc_name", "")
         if not tc_name:
             continue
@@ -786,7 +762,7 @@ def _build_similar_tc_context(similar_tcs: list) -> str:
             # steps_text is " | " joined "action → expected_result"
             steps = steps_text.split(" | ")
             lines.append("  Steps:")
-            for j, step in enumerate(steps[:6], 1):
+            for j, step in enumerate(steps[:4], 1):  # was 6
                 lines.append(f"    {j}. {step.strip()[:180]}")
         if tc.get("expected_result"):
             lines.append(f"  Expected: {tc['expected_result'][:200]}")
@@ -814,7 +790,7 @@ def _build_chunk_prompt(
         MODULE_CONTEXT.get(detected_module, MODULE_CONTEXT["Other"]).get("test_data_examples", {}),
         indent=2
     )[:600]
-    req_json = json.dumps(chunk_reqs, indent=2)[:14000]
+    req_json = json.dumps(chunk_reqs, separators=(",", ":"))[:7000]  # compact JSON, was indent=2 [:14000]
 
     section_label = f"SECTION: {section_name}  |  " if section_name else ""
 
@@ -832,7 +808,7 @@ def _build_chunk_prompt(
         fr_breakdown = ""
         for i, fr in enumerate(frs):
             fr_id = fr.get("id", f"FR-{i+1:03d}")
-            fr_desc = fr.get("description", "")[:120]
+            fr_desc = fr.get("description", "")[:80]  # was 120
             tc_start = tc_id_start + (i * types_per_fr)
             fr_breakdown += f"\n  {fr_id}: {fr_desc}\n"
             for j, m in enumerate(test_type_mandate):
@@ -862,7 +838,7 @@ Module reference values: {td_examples}"""
         fr_breakdown = ""
         for i, fr in enumerate(frs):
             fr_id = fr.get("id", f"FR-{i+1:03d}")
-            fr_desc = fr.get("description", "")[:120]
+            fr_desc = fr.get("description", "")[:80]  # was 120
             tc_start = tc_id_start + (i * types_per_fr)
             fr_breakdown += (
                 f"\n  {fr_id}: {fr_desc}\n"
@@ -1123,8 +1099,16 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
 
             logger.info(f"[TestGen] Chunk {idx+1}/{len(chunks)}: {len(chunk['functional_requirements'])} FRs")
 
+            # Debate-aware call: when ENABLE_DEBATE_MODE=true, runs parallel
+            # generation + cross-critique + synthesis across providers.
+            # Falls back to plain call_ai when debate is off or unavailable.
+            _chunk_call_ai = (
+                _get_debate_caller(call_ai, client, provider, model, "test_generation", max_tokens=8192)
+                if _DEBATE_AVAILABLE else call_ai
+            )
+
             def _call(up=user_prompt, sp=system_prompt):
-                return call_ai(client, provider, model, sp, up, max_tokens=8192)
+                return _chunk_call_ai(client, provider, model, sp, up, max_tokens=8192)
 
             try:
                 raw = _call_with_retry(_call)
@@ -1246,12 +1230,20 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         "requirements_covered":  len(set(tc.get("requirement_id", "") for tc in all_test_cases if tc.get("requirement_id"))),
     }
 
-    return {
+    result = {
         "test_scenarios":   all_scenarios,
         "test_cases":       all_test_cases,
         "generation_stats": stats,
         "coverage_report":  coverage_report,
     }
+    # P0: validate before return (no-op when flag off)
+    _vr = validate_test_output(result)
+    if _vr.warnings:
+        logger.info("[TestGenerator] Validation warnings: %s", _vr.warnings)
+    if not _vr.valid:
+        logger.warning("[TestGenerator] Output failed validation: %s", _vr.errors)
+        result["_validation_errors"] = _vr.errors  # surface in result, never crash
+    return result
 
 
 def _generate_custom_tcs(
