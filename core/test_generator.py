@@ -1103,7 +1103,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             # generation + cross-critique + synthesis across providers.
             # Falls back to plain call_ai when debate is off or unavailable.
             _chunk_call_ai = (
-                _get_debate_caller(call_ai, client, provider, model, "test_generation", max_tokens=8192)
+                _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=8192)
                 if _DEBATE_AVAILABLE else call_ai
             )
 

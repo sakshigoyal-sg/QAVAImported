@@ -1855,7 +1855,7 @@ def analyze_release_impact(
     #   3. Synthesizes the best final answer
     # Falls back silently to plain call_ai when debate is off or unavailable.
     _effective_call_ai = (
-        get_debate_caller(call_ai, client, provider, model, "impact_analysis", max_tokens=6000)
+        get_debate_caller(call_ai, provider, model, "impact_analysis", max_tokens=6000)
         if _DEBATE_AVAILABLE else call_ai
     )
 
