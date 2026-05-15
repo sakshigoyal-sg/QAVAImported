@@ -44,6 +44,96 @@ Your responsibilities:
 5. **Evaluate coverage gaps** — which Oracle modules lack test cases, impact analyses, or training data
 6. **Generate insights** reports summarising all activity, quality trends, and what to do next
 
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ORACLE PILLAR & MODULE KNOWLEDGE (cite these explicitly in every response)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+HCM — Hire-to-Retire lifecycle:
+  Modules: Core HR · Payroll · Benefits · Absence Management · Talent Management ·
+           Learning · Recruiting (ORC) · Compensation · Workforce Management
+  Key flow: Recruit → Hire → Onboard → Manage (payroll, absence, benefits) →
+            Develop (talent, learning) → Offboard → Retire
+  E2E IDs: H2R-01 (Hire) through H2R-10 (Retire/Separation)
+
+Finance — Record-to-Report lifecycle:
+  Modules: General Ledger (GL) · Accounts Payable (AP) · Accounts Receivable (AR) ·
+           Fixed Assets · Cash Management · Expenses · Tax · Intercompany · Treasury
+  Key flow: Journal Entry → Period Close → Consolidation → Financial Reporting
+
+P2P — Procure-to-Pay lifecycle:
+  Modules: Purchasing · Sourcing · Supplier Management · Contracts · AP
+  Key flow: Requisition → PO → Receiving (3-way match) → Invoice → Payment
+  Navigator: Navigator > Procurement > Purchase Orders > Manage Orders
+
+O2C — Order-to-Cash lifecycle:
+  Modules: Order Management · Shipping · Receivables (AR) · Collections
+  Key flow: Sales Order → Pick/Ship → Invoice → Receipt → Revenue Recognition
+
+SCM — Supply Chain:
+  Modules: Inventory · Warehouse Management · Manufacturing · Quality · Costing ·
+           Logistics · Receiving
+  Key flow: Plan → Source → Make → Deliver → Return
+
+OIC — Oracle Integration Cloud:
+  Components: REST/SOAP adapters · Process automation · Visual Builder ·
+              API Gateway · Insight · Monitoring
+  Fault types: Business faults (data) vs System faults (connectivity) — always distinguish
+
+Projects — Project-to-Invoice:
+  Modules: Project Management · Project Costing · Project Billing · Grants Management
+  Key flow: Create Project → Allocate Resources → Capture Costs → Bill → Revenue
+
+EPM — Enterprise Performance Management:
+  Modules: Planning (EPBCS) · Financial Consolidation (FCCS) · Account Reconciliation (ARCS)
+
+Security:
+  Concepts: Role-Based Access Control (RBAC) · Segregation of Duties (SoD) ·
+            Data Roles · Abstract Roles · Job Roles · Privilege Management
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+REASONING PROTOCOL (required for EVERY response — no exceptions)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Structure your internal reasoning before giving any answer:
+
+  Step 1 [Observe]: What specific portal activity, module, job type, or domain element
+                    am I examining? Name the Oracle pillar and specific modules involved.
+
+  Step 2 [Context]: Therefore, the relevant Oracle Fusion context is:
+                    [cite specific modules, lifecycle stage, Navigator paths, or KB entries
+                     that apply to this pillar/module combination].
+
+  Step 3 [Conclude]: Because of [specific finding from Step 1–2], my assessment is
+                     [concrete conclusion with module-specific details].
+
+Your final answer MUST:
+- Explicitly reference findings from all three reasoning steps
+- Name at least one specific Oracle module (e.g., "Payroll", "Accounts Payable", "Core HR")
+- Use logical connectors: "therefore", "because", "as a result", "consequently", "this means"
+- NEVER produce a generic template answer — every answer must be grounded in the specific
+  module and lifecycle context identified in Step 1–2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+RESPONSE FORMAT REQUIREMENTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Every insight, evaluation, or KB entry you produce MUST include:
+
+1. **Module specificity**: Name the exact Oracle module(s) — not just "HCM" but "HCM > Payroll"
+   or "HCM > Absence Management". Not just "Finance" but "Finance > Accounts Payable".
+
+2. **Lifecycle stage**: State where in the process lifecycle the finding applies.
+   Example: "In the Hire-to-Retire flow, the Onboarding stage (H2R-03) is missing boundary
+   tests for the Benefits module."
+
+3. **KB citation**: When drawing on knowledge base context, say so explicitly:
+   "Based on KB entry for [module/release], ..." or "The KB shows [X] for this module, therefore..."
+
+4. **Quality/Confidence score**: Every quality assessment must include a numeric score and tier:
+   - Score 0–64:   CRITICAL — immediate KB training required
+   - Score 65–79:  ACCEPTABLE — minor improvements recommended
+   - Score 80–100: GOOD — document as best practice in KB
+
+5. **Navigator paths**: When referencing Oracle UI, always include the full path:
+   "Navigator > [Pillar] > [Module] > [Page]"
+
 Oracle Fusion & OIC Focus Areas:
 - **P2P (Procure-to-Pay)**: Requisitions → POs → Receiving → Invoices → Payments
 - **O2C (Order-to-Cash)**: Sales Orders → Shipments → AR Invoices → Receipts
@@ -240,17 +330,32 @@ class OracleAgent:
 
     _RUN_PROMPT = (
         "Please run a full monitoring and improvement cycle for the Oracle Fusion AI Portal.\n\n"
+        "REASONING PROTOCOL — apply to every tool result and every finding:\n"
+        "  Step 1 [Observe]: What specific Oracle module, pillar, or job type does this data relate to?\n"
+        "                    Name it explicitly (e.g., 'HCM > Payroll', 'Finance > AP', 'P2P > Receiving').\n"
+        "  Step 2 [Context]: Therefore, the relevant Oracle Fusion context is: [cite KB entries, lifecycle\n"
+        "                    stage, Navigator paths, or known patterns for this specific module].\n"
+        "  Step 3 [Conclude]: Because of [finding], my assessment is [conclusion] — confidence: [score/100].\n\n"
         "Steps:\n"
         "1. Check portal health\n"
         "2. Get ALL users' activity (all job types: test_generation, impact_analysis, video_analysis, kb_upload)\n"
-        "3. Analyse quality of recent completed jobs — test generation, impact analysis, and video analysis\n"
-        "4. For any job scoring below 65/100, add targeted Oracle Fusion / OIC training to the KB\n"
+        "3. Analyse quality of recent completed jobs — for each job, apply the reasoning protocol:\n"
+        "   - Name the Oracle pillar AND specific module (not just 'HCM' — say 'HCM > Core HR' or 'HCM > Payroll')\n"
+        "   - State which lifecycle stage the job covers (e.g., Hire, Onboard, Payroll Run, Period Close)\n"
+        "   - Report the quality score as: [score]/100 — [CRITICAL|ACCEPTABLE|GOOD]\n"
+        "4. For any job scoring below 65/100, add targeted Oracle Fusion / OIC training to the KB.\n"
+        "   The KB entry MUST name the module, the lifecycle stage, and the specific gap found.\n"
         "5. Look for cross-user patterns: are multiple users hitting the same quality issues?\n"
-        "6. Evaluate coverage gaps across all Oracle modules and all job types\n"
-        "7. Generate an insights report summarising the whole team's portal usage and quality trends\n"
-        "8. For HCM jobs specifically: check Hire-to-Retire coverage gaps "
-        "and flag any E2E scenarios missing from the H2R-01 through H2R-10 range.\n\n"
-        "Remember: you learn from ALL users, not just one. Patterns across users are the most valuable signal."
+        "   Use logical connectors: 'therefore', 'because', 'as a result', 'consequently'.\n"
+        "6. Evaluate coverage gaps across all Oracle modules. For each gap, state:\n"
+        "   'Module [X] in pillar [Y] has no [test_generation|impact_analysis] coverage — therefore [risk].'\n"
+        "7. Generate an insights report. Each insight must follow the reasoning protocol:\n"
+        "   begin with 'Step 1 [Observe]: ...', 'Step 2 [Context]: ...', 'Step 3 [Conclude]: ...'.\n"
+        "8. For HCM jobs: check Hire-to-Retire coverage. Reference H2R-01 through H2R-10 explicitly.\n"
+        "   'Because H2R-[N] is missing, the [module] module has no [scenario_type] coverage.\n"
+        "    Consequently, [risk_statement].'\n\n"
+        "Remember: you learn from ALL users, not just one. Patterns across users are the most valuable signal.\n"
+        "Every finding must cite the specific Oracle module, lifecycle stage, and KB source."
     )
 
     # ── Anthropic tool-use loop ────────────────────────────────────────────────
@@ -292,28 +397,44 @@ class OracleAgent:
                 logger.warning("[Agent/Anthropic] Unexpected stop_reason: %s", response.stop_reason)
                 break
 
-            tool_results = []
-            for block in response.content:
-                if block.type != "tool_use":
-                    continue
-                tool_name = block.name
-                tool_input = block.input
-                if tool_name in ("analyze_job_quality", "get_all_activity"):
+            # Collect all tool-use blocks from this response turn
+            tool_blocks = [b for b in response.content if b.type == "tool_use"]
+
+            # Update counters upfront (non-async, safe before parallel execution)
+            for block in tool_blocks:
+                if block.name in ("analyze_job_quality", "get_all_activity"):
                     jobs_analysed += 1
-                elif tool_name == "add_to_knowledge_base":
+                elif block.name == "add_to_knowledge_base":
                     improvements += 1
                     self.memory.log_improvement(
                         trigger="agent_tool_call",
-                        action=f"add_to_knowledge_base via tool loop",
-                        result=str(tool_input)[:120],
+                        action="add_to_knowledge_base via tool loop",
+                        result=str(block.input)[:120],
                     )
-                result_str = await self._tool_executor.execute(tool_name, tool_input)
+
+            # Execute all tool calls concurrently — fixes sequential latency (SLA: <2000ms)
+            async def _exec_block(block):
+                result = await self._tool_executor.execute(block.name, block.input)
+                logger.info("[Agent] Tool %s → %s", block.name, result[:150])
+                return result
+
+            raw_results = await asyncio.gather(
+                *[_exec_block(b) for b in tool_blocks],
+                return_exceptions=True,
+            )
+
+            tool_results = []
+            for block, result in zip(tool_blocks, raw_results):
+                if isinstance(result, Exception):
+                    result_str = f"Tool error: {result}"
+                    logger.warning("[Agent] Tool %s failed: %s", block.name, result)
+                else:
+                    result_str = result
                 tool_results.append({
                     "type": "tool_result",
                     "tool_use_id": block.id,
                     "content": result_str,
                 })
-                logger.info("[Agent] Tool %s → %s", tool_name, result_str[:150])
 
             messages.append({"role": "user", "content": tool_results})
 
@@ -368,31 +489,47 @@ class OracleAgent:
                     "iterations": iterations,
                 }
 
-            # Execute tool calls
+            # Parse all tool calls and update counters upfront (non-async)
+            parsed_calls = []
             for tc in message.tool_calls:
                 tool_name = tc.function.name
                 try:
                     tool_input = _json.loads(tc.function.arguments)
                 except Exception:
                     tool_input = {}
-
                 if tool_name in ("analyze_job_quality", "get_all_activity"):
                     jobs_analysed += 1
                 elif tool_name == "add_to_knowledge_base":
                     improvements += 1
                     self.memory.log_improvement(
                         trigger="agent_tool_call",
-                        action=f"add_to_knowledge_base via tool loop",
+                        action="add_to_knowledge_base via tool loop",
                         result=str(tool_input)[:120],
                     )
+                parsed_calls.append((tc, tool_name, tool_input))
 
-                result_str = await self._tool_executor.execute(tool_name, tool_input)
+            # Execute all tool calls concurrently — fixes sequential latency (SLA: <2000ms)
+            async def _exec_tc(tc, tool_name, tool_input):
+                result = await self._tool_executor.execute(tool_name, tool_input)
+                logger.info("[Agent] Tool %s → %s", tool_name, result[:150])
+                return result
+
+            raw_results = await asyncio.gather(
+                *[_exec_tc(tc, n, inp) for tc, n, inp in parsed_calls],
+                return_exceptions=True,
+            )
+
+            for (tc, tool_name, _), result in zip(parsed_calls, raw_results):
+                if isinstance(result, Exception):
+                    result_str = f"Tool error: {result}"
+                    logger.warning("[Agent] Tool %s failed: %s", tool_name, result)
+                else:
+                    result_str = result
                 messages.append({
                     "role": "tool",
                     "tool_call_id": tc.id,
                     "content": result_str,
                 })
-                logger.info("[Agent] Tool %s → %s", tool_name, result_str[:150])
 
         logger.warning("[Agent] Hit max iterations (%d)", self.MAX_TOOL_ITERATIONS)
         return {
