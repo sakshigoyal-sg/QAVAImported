@@ -532,7 +532,9 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
         job.progress = 100
         job.message = (
             f"Complete! {stats.get('total_impacted_modules', 0)} modules, "
-            f"{stats.get('high_severity_count', 0)} high-severity impacts identified."
+            f"{stats.get('high_severity_count', 0)} high-severity, "
+            f"{stats.get('ai_capabilities_count', 0)} AI capabilities, "
+            f"{stats.get('breaking_changes', 0)} breaking changes identified."
         )
         job.completed_at = time.time()
         job.output_excel_path = excel_path
@@ -544,6 +546,11 @@ async def run_impact_job(job_id: str, release_text: str, params: dict, user_id: 
             "overall_risk": impact_data.get("overall_risk", "Unknown"),
             "release_version": impact_data.get("release_version", params.get("oracle_release", "")),
             "executive_summary": impact_data.get("executive_summary", ""),
+            "ai_capabilities_count": stats.get("ai_capabilities_count", 0),
+            "critical_count": stats.get("critical_count", 0),
+            "opt_in_required_count": stats.get("opt_in_required_count", 0),
+            "redwood_changes_count": stats.get("redwood_changes_count", 0),
+            "coverage_gaps": len(impact_data.get("coverage_gaps", [])),
         }
         try:
             await asyncio.to_thread(kb.save_impact_analysis, impact_data, params, job.stats)
@@ -1024,6 +1031,20 @@ async def add_security_headers(request: Request, call_next):
     return response
 
 
+# P0: Rate-limit + cost-gate middleware (only for /api/jobs/* routes)
+@app.middleware("http")
+async def cost_and_rate_gate(request: Request, call_next):
+    if request.url.path.startswith("/api/jobs/") and request.method == "POST":
+        try:
+            from core.cost_tracker import cost_tracker, CostLimitError
+            # Estimate tokens conservatively (actual count unknown at middleware level)
+            cost_tracker.pre_flight(provider="anthropic", estimated_tokens=4000)
+        except Exception as _ce:  # CostLimitError or any import error
+            if "CostLimitError" in type(_ce).__name__ or "limit" in str(_ce).lower():
+                return JSONResponse(status_code=429, content={"detail": str(_ce)})
+    return await call_next(request)
+
+
 # ─── Health ───────────────────────────────────────────────────────────────────
 
 @app.get("/health")
@@ -1034,6 +1055,50 @@ async def health():
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
     }
+
+
+# P0: Cost & rate telemetry endpoint
+@app.get("/api/cost-stats")
+async def cost_stats(_user=Depends(get_current_user)):
+    """Return live cost tracker stats (daily spend, tokens, RPM). Auth required."""
+    from core.cost_tracker import cost_tracker
+    from agent.redis_memory import redis_layer
+    return {
+        **cost_tracker.stats(),
+        "redis_available": redis_layer.is_available,
+        "limits": {
+            "max_tokens_per_request": settings.max_tokens_per_request,
+            "max_daily_cost_usd":     settings.max_daily_cost_usd,
+            "rate_limit_rpm":         settings.rate_limit_rpm,
+        },
+    }
+
+
+# P2: Workflow Engine endpoint
+class WorkflowRunRequest(BaseModel):
+    workflow: str
+    context: dict = Field(default_factory=dict)
+
+@app.post("/api/v1/workflows/run")
+async def run_workflow(req: WorkflowRunRequest, _user=Depends(get_current_user)):
+    """Execute a named workflow. Existing APIs unchanged. Auth required."""
+    try:
+        from orchestration.workflow_engine import WorkflowEngine
+        from orchestration.workflow_loader import load_workflow
+        wf = load_workflow(req.workflow)
+        engine = WorkflowEngine()
+        result = await engine.run(wf, context={**req.context, "_user": _user})
+        return result
+    except KeyError as e:
+        raise HTTPException(404, str(e))
+    except Exception as e:
+        raise HTTPException(500, f"Workflow error: {e}")
+
+@app.get("/api/v1/workflows")
+async def list_workflows(_user=Depends(get_current_user)):
+    """List available workflows."""
+    from orchestration.workflow_loader import list_workflows
+    return {"workflows": list_workflows()}
 
 
 # ── Auth endpoints ─────────────────────────────────────────────────────────────
@@ -2206,8 +2271,8 @@ async def batch_upload(
     notify_webhook: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
 ):
-    if not file.filename.lower().endswith(".zip"):
-        raise HTTPException(status_code=422, detail="Only .zip files are accepted for batch upload.")
+    if not file.filename.lower().endswith((".zip", ".apk")):
+        raise HTTPException(status_code=422, detail="Only .zip or .apk files are accepted for batch upload.")
     if not api_key or not api_key.strip():
         raise HTTPException(status_code=422, detail="API key is required.")
     if provider.lower() not in ALLOWED_PROVIDERS:
