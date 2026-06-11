@@ -1,6 +1,7 @@
 """
 JWT authentication and password hashing for Oracle Fusion AI Portal.
 """
+import hashlib
 import logging, os, secrets
 from datetime import datetime, timedelta, timezone
 from typing import Optional
@@ -35,12 +36,19 @@ EXPIRE_DAYS   = 30
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
+def _pre_hash(plain: str) -> str:
+    # bcrypt silently truncates at 72 bytes and raises ValueError on newer passlib.
+    # Pre-hashing with SHA-256 produces a fixed 64-char hex string that is always
+    # within bcrypt's limit and is more secure for long passwords.
+    return hashlib.sha256(plain.encode("utf-8")).hexdigest()
+
+
 def hash_password(plain: str) -> str:
-    return pwd_context.hash(plain)
+    return pwd_context.hash(_pre_hash(plain))
 
 
 def verify_password(plain: str, hashed: str) -> bool:
-    return pwd_context.verify(plain, hashed)
+    return pwd_context.verify(_pre_hash(plain), hashed)
 
 
 # ── JWT ───────────────────────────────────────────────────────────────────────
