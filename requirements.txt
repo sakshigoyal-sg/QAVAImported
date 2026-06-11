@@ -28,7 +28,7 @@ pandas==2.3.3
 # ── Authentication / encryption ───────────────────────────────────────────────
 python-jose[cryptography]==3.5.0
 passlib[bcrypt]==1.7.4
-bcrypt==3.2.2
+bcrypt==4.0.1
 cryptography==46.0.5
 
 # ── HTTP client ───────────────────────────────────────────────────────────────
