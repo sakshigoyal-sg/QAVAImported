@@ -3937,6 +3937,201 @@ async def kg_entity_types(current_user: dict = Depends(get_current_user)):
     }
 
 
+# ── Phase 2: Oracle Release Intelligence routes ───────────────────────────────
+
+@app.get("/api/intelligence/releases")
+async def intelligence_releases(current_user: dict = Depends(get_current_user)):
+    """Ordered list of Oracle releases found in the Knowledge Graph."""
+    from core.oracle_intelligence import OracleReleaseIntelligence
+    return OracleReleaseIntelligence().get_release_timeline()
+
+
+@app.get("/api/intelligence/compare")
+async def intelligence_compare(
+    from_release: str,
+    to_release: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Diff two Oracle releases.
+    Returns per-module changes, new AI agents, deprecations, breaking changes.
+    """
+    from core.oracle_intelligence import OracleReleaseIntelligence
+    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    return delta.to_dict()
+
+
+@app.get("/api/intelligence/complexity")
+async def intelligence_complexity(
+    from_release: str,
+    to_release: str,
+    modules: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Score upgrade complexity for a set of active modules.
+    modules: comma-separated list (e.g. "General Ledger,Payables,Receivables")
+    """
+    from core.oracle_intelligence import OracleReleaseIntelligence
+    active = [m.strip() for m in modules.split(",") if m.strip()] if modules else []
+    return OracleReleaseIntelligence().score_upgrade_complexity(from_release, to_release, active)
+
+
+# ── Phase 2: Release Readiness Score routes ───────────────────────────────────
+
+@app.get("/api/readiness/{job_id}")
+async def readiness_for_job(
+    job_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Compute release readiness score for a completed impact analysis job."""
+    import json as _json
+    from core.readiness_engine import compute_readiness_score
+
+    # Load job result
+    job = await get_status(job_id, current_user)
+    result_raw = job.get("result") or job.get("output") or {}
+    if isinstance(result_raw, str):
+        try:
+            result_raw = _json.loads(result_raw)
+        except Exception:
+            result_raw = {}
+
+    release = job.get("oracle_release", "")
+    report = compute_readiness_score(result_raw, project_id="", release=release)
+    return report.to_dict()
+
+
+@app.post("/api/readiness/evaluate")
+async def readiness_evaluate(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Compute readiness score from an impact analysis result dict directly.
+    Body: {impact_result: {...}, release: "26B", project_id: ""}
+    """
+    from core.readiness_engine import compute_readiness_score
+    report = compute_readiness_score(
+        body.get("impact_result", {}),
+        project_id=body.get("project_id", ""),
+        release=body.get("release", ""),
+    )
+    return report.to_dict()
+
+
+# ── Phase 2: Regression Predictor routes ─────────────────────────────────────
+
+@app.get("/api/regression/{job_id}")
+async def regression_for_job(
+    job_id: str,
+    top_n: int = 30,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Predict at-risk test cases from a completed impact analysis job.
+    Uses KG traversal + semantic matching. Zero LLM calls.
+    """
+    import json as _json
+    from core.regression_predictor import RegressionPredictor
+
+    job = await get_status(job_id, current_user)
+    result_raw = job.get("result") or job.get("output") or {}
+    if isinstance(result_raw, str):
+        try:
+            result_raw = _json.loads(result_raw)
+        except Exception:
+            result_raw = {}
+
+    return RegressionPredictor().predict(result_raw, top_n=top_n)
+
+
+@app.post("/api/regression/predict")
+async def regression_predict(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Predict at-risk TCs from an impact_result dict.
+    Body: {impact_result: {...}, project_id: "", top_n: 30}
+    """
+    from core.regression_predictor import RegressionPredictor
+    return RegressionPredictor().predict(
+        body.get("impact_result", {}),
+        project_id=body.get("project_id", ""),
+        top_n=body.get("top_n", 30),
+    )
+
+
+# ── Phase 2: E2E Scenario Builder routes ─────────────────────────────────────
+
+@app.get("/api/scenarios/types")
+async def scenario_types(current_user: dict = Depends(get_current_user)):
+    """List available E2E scenario types and their module chains."""
+    from core.scenario_builder import E2E_CHAINS
+    return {
+        k: {
+            "name": v["name"],
+            "modules": v["modules"],
+            "description": v["description"],
+        }
+        for k, v in E2E_CHAINS.items()
+    }
+
+
+@app.post("/api/scenarios/build")
+async def build_scenario(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Build an E2E scenario. KB-sourced steps are always included.
+    AI gap-filling requires provider credentials in the body.
+
+    Body: {
+        scenario_type: "P2P"|"H2R"|"O2C"|"R2R"|"S2P"|"CUSTOM",
+        modules: [...],          # optional override for CUSTOM
+        release: "26B",
+        project_id: "",
+        provider: "anthropic",   # optional — enables AI gap-filling
+        api_key: "sk-...",
+        model: "claude-haiku-4-5-20251001",
+    }
+    """
+    from core.scenario_builder import ScenarioBuilder
+
+    builder = ScenarioBuilder()
+    call_ai = None
+    client  = None
+
+    provider = body.get("provider", "")
+    api_key  = body.get("api_key", "")
+    model    = body.get("model", "")
+
+    if provider and api_key:
+        # Build a minimal call_ai wrapper using existing enterprise_provider pattern
+        try:
+            from core.enterprise_provider import create_client, call_ai as _call_ai
+            client  = create_client(provider, api_key)
+            call_ai = _call_ai
+        except Exception:
+            pass
+
+    scenario = builder.build(
+        scenario_type=body.get("scenario_type", "P2P"),
+        modules=body.get("modules"),
+        release=body.get("release", ""),
+        project_id=body.get("project_id", ""),
+        user_id=current_user.get("id", 0),
+        call_ai=call_ai,
+        client=client,
+        provider=provider,
+        api_key=api_key,
+        model=model,
+    )
+    return scenario.to_dict()
+
+
 static_dir = BASE_DIR / "static"
 
 # Explicit routes BEFORE the static mount so they take priority
