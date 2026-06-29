@@ -998,6 +998,13 @@ async def lifespan(app: FastAPI):
         load_builtin_plugins()
     except Exception as _plug_err:
         logger.warning("Plugin loader failed (non-fatal): %s", _plug_err)
+    # Phase 4: Initialize Agent Mesh
+    try:
+        from agent.mesh.mesh import get_default_mesh
+        get_default_mesh()
+        logger.info("Agent Mesh initialized with built-in agents.")
+    except Exception as _mesh_err:
+        logger.warning("Agent Mesh initialization failed (non-fatal): %s", _mesh_err)
     # Start copilot ingestion scheduler (auto-runs YouTube + Oracle docs on cron)
     try:
         from core.copilot.ingestion.scheduler import start_scheduler as _start_copilot_scheduler
@@ -4393,6 +4400,55 @@ async def batch_status(
     if not status:
         raise HTTPException(status_code=404, detail=f"Batch '{batch_id}' not found")
     return status
+
+
+# ── Phase 4: Agent Mesh routes ────────────────────────────────────────────────
+
+@app.get("/api/agents/mesh")
+async def mesh_status(current_user: dict = Depends(get_current_user)):
+    """List all registered mesh agents and their capabilities."""
+    from agent.mesh.mesh import get_default_mesh
+    mesh = get_default_mesh()
+    return {
+        "agents":       mesh.list_agents(),
+        "capabilities": mesh.list_capabilities(),
+    }
+
+
+@app.post("/api/agents/mesh/dispatch")
+async def mesh_dispatch(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Dispatch a message to the agent mesh.
+    Body: {capability: str, payload: {...}, to_agent: ""}
+
+    Useful for testing inter-agent communication from the portal UI.
+    """
+    from agent.mesh.mesh import get_default_mesh
+    from agent.mesh.protocol import AgentCapability, AgentMessage
+
+    try:
+        cap = AgentCapability(body.get("capability", ""))
+    except ValueError:
+        raise HTTPException(status_code=400, detail=f"Unknown capability '{body.get('capability')}'")
+
+    mesh = get_default_mesh()
+    msg  = AgentMessage(
+        capability=cap,
+        payload=body.get("payload", {}),
+        from_agent=f"user:{current_user.get('id', 0)}",
+        to_agent=body.get("to_agent", ""),
+    )
+    reply = await asyncio.to_thread(mesh.dispatch, msg)
+    return {
+        "message_id":     reply.message_id,
+        "correlation_id": reply.correlation_id,
+        "status":         reply.status,
+        "result":         reply.result,
+        "error":          reply.error,
+    }
 
 
 static_dir = BASE_DIR / "static"
