@@ -1,0 +1,15 @@
+from enum import Enum
+
+
+class Relation(str, Enum):
+    BELONGS_TO    = "belongs_to"    # test_case → module; process → module
+    TESTS         = "tests"         # test_case → process or requirement
+    AFFECTED_BY   = "affected_by"   # test_case → change; module → change
+    REQUIRES      = "requires"      # change → requirement; e2e → test_case
+    TRIGGERS      = "triggers"      # change → regression risk area
+    DEPRECATED_BY = "deprecated_by" # integration → change
+    REPLACED_BY   = "replaced_by"   # feature → new feature
+    PART_OF       = "part_of"       # process → e2e_scenario; test_case → e2e_scenario
+    INTRODUCED_IN = "introduced_in" # change → release; ai_agent → release
+    USES          = "uses"          # process → integration; test_case → ai_agent
+    TRAINED_FROM  = "trained_from"  # kb_entry → test_case (few-shot source)

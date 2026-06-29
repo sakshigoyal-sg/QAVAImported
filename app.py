@@ -986,6 +986,18 @@ async def lifespan(app: FastAPI):
     asyncio.create_task(_daily_retrain_loop())
     logger.info("Oracle Fusion AI Portal started.")
     kb.ensure_dirs()
+    # Seed default prompts into the prompt store (idempotent)
+    try:
+        from core.prompt_store.store import seed_default_prompts
+        await asyncio.to_thread(seed_default_prompts)
+    except Exception as _ps_err:
+        logger.warning("Prompt store seed failed (non-fatal): %s", _ps_err)
+    # Load built-in plugins (Jira, Slack, etc.)
+    try:
+        from plugins.registry import load_builtin_plugins
+        load_builtin_plugins()
+    except Exception as _plug_err:
+        logger.warning("Plugin loader failed (non-fatal): %s", _plug_err)
     # Start copilot ingestion scheduler (auto-runs YouTube + Oracle docs on cron)
     try:
         from core.copilot.ingestion.scheduler import start_scheduler as _start_copilot_scheduler
@@ -1149,7 +1161,9 @@ async def auth_login(req: LoginRequest):
     await _db.update_last_login(user["id"])
     token = create_access_token(user["id"], user["email"])
     saved_keys = await _db.get_api_keys_for_user(user["id"])
-    public_user = {"id": user["id"], "email": user["email"], "username": user["username"]}
+    public_user = {"id": user["id"], "email": user["email"], "username": user["username"], "role": user.get("role", "user")}
+    from core.audit import audit_log, AuditEvent
+    audit_log(AuditEvent.LOGIN, user_id=user["id"], metadata={"email": user["email"]})
     return {
         "access_token": token,
         "token_type": "bearer",
@@ -1166,6 +1180,7 @@ async def auth_me(current_user: dict = Depends(get_current_user)):
         "id":              current_user["id"],
         "email":           current_user["email"],
         "username":        current_user["username"],
+        "role":            current_user.get("role", "user"),
         "saved_keys":      _mask_saved_keys(saved_keys),
         "saved_providers": list(saved_keys.keys()),
     }
@@ -1968,6 +1983,88 @@ async def kb_upload(
         })
 
     raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}' for entry type '{entry_type}'.")
+
+
+@app.post("/api/kb/smart-ingest")
+async def kb_smart_ingest(
+    file: UploadFile = File(...),
+    module: str = Form(default=""),
+    oracle_release: str = Form(default=""),
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    AI-powered document ingestion. Accepts PDF, DOCX, XLSX, CSV, TXT.
+    Uses LLM to extract test cases, best practices, navigator paths, and module context.
+    Stores the result in knowledge_base/training/ as a smart_upload entry.
+    """
+    SUPPORTED_EXT = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".csv", ".txt"}
+    ext = Path(file.filename).suffix.lower()
+    if ext not in SUPPORTED_EXT:
+        raise HTTPException(status_code=422, detail=f"Unsupported file type '{ext}'. Use: {', '.join(sorted(SUPPORTED_EXT))}")
+
+    contents = await file.read()
+    suffix = ext if ext else ".tmp"
+    tmp_path = None
+    try:
+        with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as tmp:
+            tmp.write(contents)
+            tmp_path = tmp.name
+
+        from agent.document_memory_agent import DocumentMemoryAgent
+
+        # Resolve provider + key from settings (same as test_generator)
+        from core.enterprise_provider import get_enterprise_providers
+        providers = get_enterprise_providers()
+        provider = providers[0]["provider"] if providers else "anthropic"
+        api_key = ""
+        if provider == "anthropic":
+            api_key = settings.anthropic_api_key or ""
+        elif provider == "groq":
+            api_key = settings.groq_api_key or ""
+        elif provider == "openai":
+            api_key = settings.openai_api_key or ""
+
+        agent = DocumentMemoryAgent()
+        analysis = await asyncio.to_thread(
+            agent.analyze_document,
+            tmp_path,
+            module_hint=module,
+            provider=provider,
+            api_key=api_key,
+        )
+    except Exception as e:
+        logger.exception("smart-ingest failed for %s", file.filename)
+        raise HTTPException(status_code=500, detail=f"Analysis failed: {e}")
+    finally:
+        if tmp_path:
+            try:
+                os.unlink(tmp_path)
+            except OSError:
+                pass
+
+    if not analysis.get("success"):
+        raise HTTPException(status_code=422, detail=analysis.get("error", "Extraction failed"))
+
+    # Override release if user supplied one
+    if oracle_release:
+        analysis["oracle_release"] = oracle_release
+    analysis["filename"] = file.filename
+
+    kb_id = await asyncio.to_thread(kb.save_smart_upload, analysis)
+
+    tc_count = analysis.get("test_case_count", 0)
+    bp_count = len(analysis.get("best_practices", []))
+    return JSONResponse({
+        "kb_id": kb_id,
+        "message": f"AI extracted {tc_count} test case(s) and {bp_count} best practice(s) from '{file.filename}'.",
+        "module": analysis.get("module"),
+        "oracle_release": analysis.get("oracle_release"),
+        "document_type": analysis.get("document_type"),
+        "test_case_count": tc_count,
+        "best_practices_count": bp_count,
+        "navigator_paths": analysis.get("navigator_paths", [])[:5],
+        "chars_extracted": analysis.get("chars_extracted", 0),
+    })
 
 
 def _parse_excel_test_cases(contents: bytes, ext: str, filename: str) -> tuple:
@@ -3488,6 +3585,58 @@ async def copilot_admin_ingest_logs(
     return await _db.get_ingestion_logs(limit=min(limit, 100))
 
 
+@app.post("/api/release-ingestion/trigger")
+async def release_ingestion_trigger(
+    oracle_release: str = Form(default="26B"),
+    force: bool = Form(default=False),
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Trigger background ingestion of Oracle Cloud Readiness pages for a release.
+    Returns immediately — ingestion runs in a background thread.
+    """
+    try:
+        from core.copilot.ingestion.scheduler import trigger_manual
+        started = trigger_manual(run_type="release", oracle_release=oracle_release.strip().upper())
+        if not started:
+            return JSONResponse({"started": False, "message": "Ingestion already running — try again later"})
+        return JSONResponse({
+            "started": True,
+            "oracle_release": oracle_release.strip().upper(),
+            "message": f"Oracle {oracle_release.upper()} release ingestion started in background. Check /api/release-ingestion/status for progress.",
+        })
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/release-ingestion/status")
+async def release_ingestion_status(current_user: dict = Depends(get_current_user)):
+    """Return ingestion state for all configured releases."""
+    try:
+        from core.copilot.ingestion.release_ingester import get_ingestion_state
+        from core.copilot.ingestion.scheduler import _release_ingestion_running, AUTO_INGEST_RELEASES
+        state = get_ingestion_state()
+        releases = {}
+        for release in AUTO_INGEST_RELEASES:
+            release = release.strip().upper()
+            info = state.get("ingested_releases", {}).get(release)
+            releases[release] = {
+                "ingested": info is not None,
+                "last_ingested_at": info.get("last_ingested_at") if info else None,
+                "pages_fetched": info.get("pages_fetched", 0) if info else 0,
+                "chunks_created": info.get("chunks_created", 0) if info else 0,
+                "kb_entries_saved": info.get("kb_entries_saved", 0) if info else 0,
+                "ai_agents_found": info.get("ai_agents_found", 0) if info else 0,
+            }
+        return {
+            "ingestion_running": _release_ingestion_running,
+            "releases": releases,
+            "auto_ingest_releases": AUTO_INGEST_RELEASES,
+        }
+    except Exception as e:
+        return {"error": str(e)}
+
+
 @app.get("/api/copilot/admin/sources")
 async def copilot_admin_sources(
     limit: int = 100,
@@ -3503,6 +3652,290 @@ async def copilot_admin_sources(
 
 
 # ─── Static Frontend ──────────────────────────────────────────────────────────
+
+# ─── Platform Services API ────────────────────────────────────────────────────
+
+@app.get("/api/platform/roles")
+async def get_rbac_roles(current_user: dict = Depends(get_current_user)):
+    """Return available RBAC roles and their permissions."""
+    from core.rbac import _ROLE_PERMISSIONS, Permission
+    return {
+        "roles": {
+            role: [p.value for p in perms]
+            for role, perms in _ROLE_PERMISSIONS.items()
+            if role != "user"  # hide legacy alias
+        },
+        "your_role": current_user.get("role", "user"),
+    }
+
+
+@app.get("/api/audit")
+async def get_audit_trail(
+    event_type: str = "",
+    limit: int = 100,
+    current_user: dict = Depends(get_current_user),
+):
+    """Query the immutable audit log (org_admin or super_admin only)."""
+    from core.rbac import require_permission, Permission, has_permission
+    from core.audit import get_audit_log
+
+    if not has_permission(current_user, Permission.VIEW_AUDIT):
+        raise HTTPException(status_code=403, detail="Insufficient permissions — VIEW_AUDIT required")
+
+    entries = await get_audit_log(
+        event_type=event_type or None,
+        limit=min(limit, 500),
+    )
+    return {"entries": entries, "count": len(entries)}
+
+
+@app.get("/api/telemetry/dashboard")
+async def get_telemetry_dashboard(
+    days: int = 7,
+    project_id: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """Return structured telemetry: cost, latency, quality, error rate."""
+    from core.telemetry import Telemetry
+    return await Telemetry().get_dashboard(days=min(days, 90), project_id=project_id)
+
+
+@app.get("/api/prompts")
+async def list_prompts(current_user: dict = Depends(get_current_user)):
+    """List all named prompts with active version metadata."""
+    from core.prompt_store import PromptStore
+    return {"prompts": PromptStore().list_prompts()}
+
+
+@app.get("/api/prompts/{name}/versions")
+async def list_prompt_versions(name: str, current_user: dict = Depends(get_current_user)):
+    """List all versions for a named prompt."""
+    from core.prompt_store import PromptStore
+    versions = PromptStore().list_versions(name)
+    if not versions:
+        raise HTTPException(status_code=404, detail=f"No versions found for prompt '{name}'")
+    return {"name": name, "versions": versions}
+
+
+@app.post("/api/prompts/{name}/versions", status_code=201)
+async def create_prompt_version(
+    name: str,
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """Create a new version of a named prompt (does not activate it)."""
+    from core.rbac import has_permission, Permission
+    from core.audit import audit_log, AuditEvent
+    from core.prompt_store import PromptStore
+
+    if not has_permission(current_user, Permission.MANAGE_PLUGINS):
+        raise HTTPException(status_code=403, detail="project_admin or higher required")
+
+    template = body.get("template", "").strip()
+    if not template:
+        raise HTTPException(status_code=400, detail="template is required")
+
+    ps = PromptStore()
+    vid = ps.create_version(name, template, notes=body.get("notes", ""), created_by=current_user["id"])
+    audit_log(AuditEvent.PROMPT_ACTIVATE, user_id=current_user["id"],
+              resource_id=name, metadata={"version_id": vid, "action": "create"})
+    return {"name": name, "version_id": vid, "status": "created"}
+
+
+@app.post("/api/prompts/{name}/activate/{version_id}")
+async def activate_prompt_version(
+    name: str,
+    version_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Activate a specific prompt version."""
+    from core.rbac import has_permission, Permission
+    from core.audit import audit_log, AuditEvent
+    from core.prompt_store import PromptStore
+
+    if not has_permission(current_user, Permission.MANAGE_PLUGINS):
+        raise HTTPException(status_code=403, detail="project_admin or higher required")
+
+    ok = PromptStore().activate(name, version_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Version not found")
+    audit_log(AuditEvent.PROMPT_ACTIVATE, user_id=current_user["id"],
+              resource_id=name, metadata={"version_id": version_id, "action": "activate"})
+    return {"name": name, "version_id": version_id, "status": "activated"}
+
+
+@app.post("/api/prompts/{name}/rollback")
+async def rollback_prompt(name: str, current_user: dict = Depends(get_current_user)):
+    """Rollback a named prompt to its previous active version."""
+    from core.rbac import has_permission, Permission
+    from core.prompt_store import PromptStore
+
+    if not has_permission(current_user, Permission.MANAGE_PLUGINS):
+        raise HTTPException(status_code=403, detail="project_admin or higher required")
+
+    ok = PromptStore().rollback(name)
+    if not ok:
+        raise HTTPException(status_code=400, detail="No previous version to roll back to")
+    return {"name": name, "status": "rolled_back"}
+
+
+@app.get("/api/model-router/recommend")
+async def get_model_recommendations(
+    task_type: str = "test_generation",
+    current_user: dict = Depends(get_current_user),
+):
+    """Return top-3 model recommendations for a task type based on user's saved keys."""
+    from core.model_router import ModelRouter, TaskType
+    from core.database import get_api_keys_for_user, decrypt_api_key
+
+    try:
+        tt = TaskType(task_type)
+    except ValueError:
+        raise HTTPException(status_code=400, detail=f"Unknown task_type '{task_type}'")
+
+    saved_keys = await get_api_keys_for_user(current_user["id"])
+    router = ModelRouter()
+    recs = router.get_recommendations(tt, saved_keys, top_n=5)
+    return {"task_type": task_type, "recommendations": recs}
+
+
+@app.get("/api/model-router/policies")
+async def get_routing_policies(current_user: dict = Depends(get_current_user)):
+    """Return the current routing policies for all task types."""
+    from core.model_router.policy import DEFAULT_POLICIES
+    return {
+        "policies": {
+            k.value: {
+                "preferred_providers": v.preferred_providers,
+                "quality_weight": v.quality_weight,
+                "cost_weight": v.cost_weight,
+                "latency_weight": v.latency_weight,
+                "max_cost_per_call": v.max_cost_per_call,
+            }
+            for k, v in DEFAULT_POLICIES.items()
+        }
+    }
+
+
+@app.get("/api/plugins")
+async def list_plugins(current_user: dict = Depends(get_current_user)):
+    """List all registered plugins and their capabilities."""
+    from plugins.registry import plugin_registry
+    return {"plugins": plugin_registry.list_all()}
+
+
+@app.post("/api/plugins/{plugin_name}/execute")
+async def execute_plugin(
+    plugin_name: str,
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Execute a plugin capability with project-scoped configuration.
+    Body: {capability, config: {...}, payload: {...}}
+    """
+    from plugins.registry import plugin_registry
+    from plugins.base import Capability
+    from core.audit import audit_log, AuditEvent
+
+    plugin = plugin_registry.get(plugin_name)
+    if not plugin:
+        raise HTTPException(status_code=404, detail=f"Plugin '{plugin_name}' not registered")
+
+    try:
+        cap = Capability(body.get("capability", ""))
+    except ValueError:
+        raise HTTPException(status_code=400, detail=f"Unknown capability '{body.get('capability')}'")
+
+    config  = body.get("config", {})
+    payload = body.get("payload", {})
+
+    scoped = plugin_registry.configure_for_project(plugin_name, config)
+    result = await scoped.execute(cap, payload)
+
+    audit_log(AuditEvent.EXPORT, user_id=current_user["id"],
+              resource_id=plugin_name, metadata={"capability": cap.value, "success": result.get("success")})
+    return result
+
+
+# ── Phase 1: Knowledge Graph routes ──────────────────────────────────────────
+
+@app.get("/api/knowledge-graph/stats")
+async def kg_stats(current_user: dict = Depends(get_current_user)):
+    """Graph entity and edge counts by type."""
+    from core.knowledge_graph import KnowledgeGraph
+    return KnowledgeGraph().get_stats()
+
+
+@app.get("/api/knowledge-graph/entities")
+async def kg_entities(
+    entity_type: str,
+    name: str = "",
+    limit: int = 50,
+    current_user: dict = Depends(get_current_user),
+):
+    """Search entities by type and optional name substring."""
+    from core.knowledge_graph import KnowledgeGraph, EntityType
+    try:
+        et = EntityType(entity_type)
+    except ValueError:
+        raise HTTPException(status_code=400, detail=f"Unknown entity_type '{entity_type}'")
+    return KnowledgeGraph().find_entities(et, name_contains=name, limit=limit)
+
+
+@app.get("/api/knowledge-graph/coverage")
+async def kg_coverage(current_user: dict = Depends(get_current_user)):
+    """Module-level test case coverage — powers the coverage heatmap."""
+    from core.knowledge_graph import KnowledgeGraph
+    return KnowledgeGraph().get_module_coverage()
+
+
+@app.get("/api/knowledge-graph/impact")
+async def kg_impact(
+    release: str,
+    module: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Return test cases at risk from changes in a given release and module."""
+    from core.knowledge_graph import KnowledgeGraph
+    return KnowledgeGraph().impact_propagation(release=release, module_name=module)
+
+
+# ── Phase 1: Evaluation Engine routes ─────────────────────────────────────────
+
+@app.post("/api/evaluation/score")
+async def evaluate_output(
+    body: dict,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    On-demand evaluation of any job output.
+    Body: {job_type: "test_generation"|"impact_analysis"|..., output: {...}}
+    """
+    from core.evaluation import EvaluationEngine
+    result = EvaluationEngine().evaluate(
+        job_type=body.get("job_type", ""),
+        output=body.get("output", {}),
+    )
+    return {
+        "overall": result.overall,
+        "dimensions": result.dimensions,
+        "notes": result.notes,
+        "method": result.method,
+        "elapsed_ms": result.elapsed_ms,
+    }
+
+
+@app.get("/api/evaluation/entity-types")
+async def kg_entity_types(current_user: dict = Depends(get_current_user)):
+    """List available KG entity types and relation types."""
+    from core.knowledge_graph.entity_types import EntityType
+    from core.knowledge_graph.relations import Relation
+    return {
+        "entity_types": [e.value for e in EntityType],
+        "relations": [r.value for r in Relation],
+    }
+
 
 static_dir = BASE_DIR / "static"
 

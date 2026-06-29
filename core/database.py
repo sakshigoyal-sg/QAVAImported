@@ -54,6 +54,92 @@ async def init_db() -> None:
             PRAGMA journal_mode=WAL;
             PRAGMA foreign_keys=ON;
 
+            -- ── Platform: RBAC project membership ─────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS project_members (
+                id          INTEGER PRIMARY KEY AUTOINCREMENT,
+                project_id  INTEGER NOT NULL REFERENCES copilot_projects(id) ON DELETE CASCADE,
+                user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                role        TEXT    NOT NULL DEFAULT 'analyst',
+                invited_by  INTEGER REFERENCES users(id) ON DELETE SET NULL,
+                joined_at   REAL    NOT NULL,
+                UNIQUE(project_id, user_id)
+            );
+            CREATE INDEX IF NOT EXISTS idx_pm_project ON project_members(project_id);
+            CREATE INDEX IF NOT EXISTS idx_pm_user    ON project_members(user_id);
+
+            -- ── Platform: immutable audit log ─────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS audit_log (
+                id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                event         TEXT    NOT NULL,
+                user_id       INTEGER NOT NULL DEFAULT 0,
+                project_id    TEXT    NOT NULL DEFAULT '',
+                resource_id   TEXT    NOT NULL DEFAULT '',
+                metadata_json TEXT    NOT NULL DEFAULT '{}',
+                created_at    REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_al_user    ON audit_log(user_id, created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_al_project ON audit_log(project_id, created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_al_event   ON audit_log(event, created_at DESC);
+
+            -- ── Platform: prompt versioning ────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS prompt_versions (
+                id          TEXT    PRIMARY KEY,
+                name        TEXT    NOT NULL,
+                version     TEXT    NOT NULL DEFAULT 'v1',
+                template    TEXT    NOT NULL,
+                is_active   INTEGER NOT NULL DEFAULT 0,
+                created_by  INTEGER NOT NULL DEFAULT 0,
+                created_at  REAL    NOT NULL,
+                eval_score  REAL,
+                notes       TEXT    NOT NULL DEFAULT ''
+            );
+            CREATE INDEX IF NOT EXISTS idx_pv_name ON prompt_versions(name, is_active);
+
+            -- ── Platform: telemetry events ─────────────────────────────────────────────
+            CREATE TABLE IF NOT EXISTS telemetry_events (
+                id            INTEGER PRIMARY KEY AUTOINCREMENT,
+                event_type    TEXT    NOT NULL,
+                job_type      TEXT    NOT NULL DEFAULT '',
+                project_id    TEXT    NOT NULL DEFAULT '',
+                user_id       INTEGER NOT NULL DEFAULT 0,
+                module        TEXT    NOT NULL DEFAULT '',
+                provider      TEXT    NOT NULL DEFAULT '',
+                model         TEXT    NOT NULL DEFAULT '',
+                duration_ms   INTEGER NOT NULL DEFAULT 0,
+                input_tokens  INTEGER NOT NULL DEFAULT 0,
+                output_tokens INTEGER NOT NULL DEFAULT 0,
+                cost_usd      REAL    NOT NULL DEFAULT 0,
+                quality_score REAL,
+                error         TEXT,
+                created_at    REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_te_type    ON telemetry_events(event_type, created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_te_project ON telemetry_events(project_id, created_at DESC);
+            CREATE INDEX IF NOT EXISTS idx_te_user    ON telemetry_events(user_id, created_at DESC);
+
+            -- ── Phase 1 prep: Knowledge Graph tables ───────────────────────────────────
+            CREATE TABLE IF NOT EXISTS kg_entities (
+                id          TEXT    PRIMARY KEY,
+                type        TEXT    NOT NULL,
+                name        TEXT    NOT NULL,
+                props_json  TEXT    NOT NULL DEFAULT '{}',
+                project_id  TEXT    NOT NULL DEFAULT '',
+                created_at  REAL    NOT NULL
+            );
+            CREATE INDEX IF NOT EXISTS idx_kg_type    ON kg_entities(type);
+            CREATE INDEX IF NOT EXISTS idx_kg_project ON kg_entities(project_id);
+
+            CREATE TABLE IF NOT EXISTS kg_edges (
+                from_id    TEXT NOT NULL,
+                to_id      TEXT NOT NULL,
+                relation   TEXT NOT NULL,
+                weight     REAL NOT NULL DEFAULT 1.0,
+                created_at REAL NOT NULL,
+                PRIMARY KEY (from_id, to_id, relation)
+            );
+            CREATE INDEX IF NOT EXISTS idx_kg_edge_from ON kg_edges(from_id, relation);
+            CREATE INDEX IF NOT EXISTS idx_kg_edge_to   ON kg_edges(to_id, relation);
+
             CREATE TABLE IF NOT EXISTS users (
                 id           INTEGER PRIMARY KEY AUTOINCREMENT,
                 email        TEXT    NOT NULL UNIQUE,
@@ -229,7 +315,7 @@ async def get_user_by_id(user_id: int) -> Optional[dict]:
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
-            "SELECT id, email, username, created_at, last_login FROM users WHERE id=?",
+            "SELECT id, email, username, role, created_at, last_login FROM users WHERE id=?",
             (user_id,)
         ) as cur:
             row = await cur.fetchone()

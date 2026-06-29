@@ -6,8 +6,19 @@ Storage: knowledge_base/{test_generation,impact_analysis}/*.json
 import json
 import logging
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
+
+_KB_TTL_DAYS = 90  # P1: default KB entry lifespan
 from pathlib import Path
+
+# P0: AI Output Validation (no-op when ENABLE_AI_VALIDATION=false)
+try:
+    from validation.validator import validate_kb_entry
+except ImportError:
+    def validate_kb_entry(entry):  # type: ignore[misc]
+        class _R:
+            valid = True
+        return _R()
 
 logger = logging.getLogger(__name__)
 
@@ -63,11 +74,19 @@ class KnowledgeBase:
 
         all_tcs = test_data.get("test_cases", [])
 
+        _now_iso = datetime.now(timezone.utc).isoformat()
+        _expires = (datetime.now(timezone.utc) + timedelta(days=_KB_TTL_DAYS)).isoformat()
         entry = {
             "kb_id": kb_id,
             "entry_type": "test_generation",
-            "created_at": datetime.now(timezone.utc).isoformat(),
+            "created_at": _now_iso,
             "source": "auto_save",
+            # P1 metadata fields
+            "oracle_version": release,
+            "confidence": 0.8,
+            "verified_by_human": False,
+            "expires_at": _expires,
+            "usage_count": 0,
             "meta": {
                 "module": module,
                 "oracle_release": release,
@@ -99,7 +118,12 @@ class KnowledgeBase:
 
         safe_module = module.replace(" ", "_")[:20]
         fname = SUBDIR_TG / f"kb_{kb_id[:8]}_{safe_module}_{release}.json"
+        vr = validate_kb_entry(entry)
+        if not vr.valid:
+            logger.warning("[KB] test_generation write BLOCKED by validator: %s", vr.errors)
+            return kb_id  # return id but skip file write
         fname.write_text(json.dumps(entry, indent=2, default=str))
+        self._seed_kg(entry)
         logger.info(f"KB saved test_generation {kb_id[:8]} ({module}/{release})")
         return kb_id
 
@@ -120,11 +144,18 @@ class KnowledgeBase:
                 keywords.add(integ.get("change_type", "").lower())
         keywords.discard("")
 
+        _now_ia = datetime.now(timezone.utc).isoformat()
         entry = {
             "kb_id": kb_id,
             "entry_type": "impact_analysis",
-            "created_at": datetime.now(timezone.utc).isoformat(),
+            "created_at": _now_ia,
             "source": "auto_save",
+            # P1 metadata fields
+            "oracle_version": release,
+            "confidence": 0.85,
+            "verified_by_human": False,
+            "expires_at": (datetime.now(timezone.utc) + timedelta(days=_KB_TTL_DAYS)).isoformat(),
+            "usage_count": 0,
             "meta": {
                 "module": module,
                 "oracle_release": release,
@@ -149,7 +180,12 @@ class KnowledgeBase:
 
         safe_module = module.replace(" ", "_")[:20]
         fname = SUBDIR_IA / f"kb_{kb_id[:8]}_{safe_module}_{release}.json"
+        vr = validate_kb_entry(entry)
+        if not vr.valid:
+            logger.warning("[KB] impact_analysis write BLOCKED by validator: %s", vr.errors)
+            return kb_id
         fname.write_text(json.dumps(entry, indent=2, default=str))
+        self._seed_kg(entry)
         logger.info(f"KB saved impact_analysis {kb_id[:8]} ({module}/{release})")
         return kb_id
 
@@ -369,6 +405,90 @@ class KnowledgeBase:
                 logger.warning(f"KB indexing failed: {_idx_err}")
         logger.info(f"KB saved training/{training_type} {kb_id[:8]} ({module}, {len(test_cases)} TCs)")
         return kb_id
+
+    def save_smart_upload(self, analysis: dict) -> str:
+        """Save the result of DocumentMemoryAgent.analyze_document() to the training KB."""
+        kb_id = str(uuid.uuid4())
+        module = analysis.get("module", "General")
+        safe_module = module.replace(" ", "_")[:20]
+        oracle_release = analysis.get("oracle_release", "unknown")
+        test_cases = analysis.get("test_cases", [])
+        training_type = "test_cases" if test_cases else "business_process"
+        entry = {
+            "kb_id": kb_id,
+            "entry_type": "training",
+            "training_type": training_type,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "source": "smart_upload",
+            "oracle_version": oracle_release,
+            "confidence": 0.85,
+            "verified_by_human": False,
+            "meta": {
+                "module": module,
+                "oracle_release": oracle_release,
+                "source_filename": analysis.get("filename", ""),
+                "document_type": analysis.get("document_type", "mixed"),
+                "training_type": training_type,
+                "test_case_count": len(test_cases),
+                "chars_extracted": analysis.get("chars_extracted", 0),
+            },
+            "keywords": sorted({
+                module.lower(),
+                oracle_release.lower(),
+                analysis.get("document_type", ""),
+                *[p.lower()[:20] for p in analysis.get("key_processes", [])[:5]],
+            } - {""}),
+            "summary": {
+                "test_case_count": len(test_cases),
+                "filename": analysis.get("filename", ""),
+                "document_type": analysis.get("document_type", "mixed"),
+                "module_context": analysis.get("module_context", "")[:300],
+                "best_practices_count": len(analysis.get("best_practices", [])),
+                "navigator_paths": analysis.get("navigator_paths", [])[:5],
+            },
+            "test_cases": test_cases[:50],
+            "process_text": analysis.get("module_context", ""),
+            "best_practices": analysis.get("best_practices", []),
+            "navigator_paths": analysis.get("navigator_paths", []),
+            "key_processes": analysis.get("key_processes", []),
+        }
+        SUBDIR_TR.mkdir(parents=True, exist_ok=True)
+        fname = SUBDIR_TR / f"kb_{kb_id[:8]}_{safe_module}_{training_type}_smart.json"
+        fname.write_text(json.dumps(entry, indent=2, default=str))
+        # Index individual test cases
+        if test_cases:
+            try:
+                import core.database as _db
+                indexed = _db.index_test_cases_sync(kb_id, module, oracle_release, "", test_cases, analysis.get("filename", ""))
+                logger.info(f"KB smart-upload indexed {indexed} TCs for {kb_id[:8]}")
+            except Exception as _idx_err:
+                logger.warning(f"KB smart-upload TC indexing failed: {_idx_err}")
+        logger.info(f"KB saved smart_upload {kb_id[:8]} ({module}, {len(test_cases)} TCs, {len(analysis.get('best_practices', []))} BPs)")
+        return kb_id
+
+    def _seed_kg(self, entry: dict) -> None:
+        """Best-effort graph seeding after every KB save. Never raises."""
+        try:
+            from core.knowledge_graph import KnowledgeGraph, seed_from_kb_entry
+            seed_from_kb_entry(KnowledgeGraph(), entry)
+        except Exception as _e:
+            logger.debug("KG seeding skipped: %s", _e)
+
+    def update_confidence(self, kb_id: str, confidence: float) -> bool:
+        """Update confidence score in the KB JSON file for a given kb_id."""
+        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
+            if not subdir.exists():
+                continue
+            for f in subdir.glob("*.json"):
+                try:
+                    data = json.loads(f.read_text())
+                    if data.get("kb_id") == kb_id:
+                        data["confidence"] = round(min(1.0, max(0.0, confidence)), 3)
+                        f.write_text(json.dumps(data, indent=2, default=str))
+                        return True
+                except Exception:
+                    continue
+        return False
 
     def import_from_json(self, file_bytes: bytes, entry_type: str) -> str:
         data = json.loads(file_bytes.decode("utf-8"))
