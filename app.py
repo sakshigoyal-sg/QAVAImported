@@ -4132,6 +4132,269 @@ async def build_scenario(
     return scenario.to_dict()
 
 
+# ── Phase 3: SME Review Workflow routes ──────────────────────────────────────
+
+@app.get("/api/kb/review-queue")
+async def kb_review_queue(
+    project_id: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    List KB entries pending human review, ordered by confidence ascending.
+    Requires project_admin or above.
+    """
+    from core.rbac import Permission, has_permission
+    from core.knowledge_base import KnowledgeBase
+    if not has_permission(current_user, Permission.APPROVE_KB):
+        raise HTTPException(status_code=403, detail="Insufficient permissions to view review queue")
+    return KnowledgeBase().get_review_queue(project_id=project_id, role=current_user.get("role", ""))
+
+
+@app.post("/api/kb/{kb_id}/approve")
+async def kb_approve(
+    kb_id: str,
+    body: dict = {},
+    current_user: dict = Depends(get_current_user),
+):
+    """Approve a KB entry as human-verified. Requires project_admin+."""
+    from core.rbac import Permission, has_permission
+    from core.knowledge_base import KnowledgeBase
+    if not has_permission(current_user, Permission.APPROVE_KB):
+        raise HTTPException(status_code=403, detail="Insufficient permissions")
+    ok = KnowledgeBase().approve_entry(
+        kb_id, reviewer_id=current_user["id"],
+        notes=body.get("notes", "") if body else "",
+    )
+    if not ok:
+        raise HTTPException(status_code=404, detail=f"KB entry '{kb_id}' not found")
+    return {"success": True, "kb_id": kb_id, "action": "approved"}
+
+
+@app.post("/api/kb/{kb_id}/reject")
+async def kb_reject(
+    kb_id: str,
+    body: dict = {},
+    current_user: dict = Depends(get_current_user),
+):
+    """Reject a KB entry. Requires project_admin+."""
+    from core.rbac import Permission, has_permission
+    from core.knowledge_base import KnowledgeBase
+    if not has_permission(current_user, Permission.APPROVE_KB):
+        raise HTTPException(status_code=403, detail="Insufficient permissions")
+    ok = KnowledgeBase().reject_entry(
+        kb_id, reviewer_id=current_user["id"],
+        reason=body.get("reason", "") if body else "",
+    )
+    if not ok:
+        raise HTTPException(status_code=404, detail=f"KB entry '{kb_id}' not found")
+    return {"success": True, "kb_id": kb_id, "action": "rejected"}
+
+
+# ── Phase 3: Test Execution Feedback Loop ─────────────────────────────────────
+
+@app.post("/api/webhooks/execution")
+async def execution_webhook(body: dict):
+    """
+    Provider-agnostic webhook for test execution results.
+    Accepts payloads from Jira Xray, Zephyr Scale, qTest, or custom runners.
+    Updates KG entity pass/fail counts and KB confidence.
+
+    Body: {
+        provider: "zephyr"|"jira"|"qtest"|"custom",
+        test_case_id: str,
+        kb_entry_id: str,       # optional — used to update KB confidence
+        status: "pass"|"fail"|"blocked",
+        run_id: str,
+        metadata: {...}
+    }
+    """
+    from core.knowledge_graph import KnowledgeGraph, EntityType
+    from core.knowledge_base import KnowledgeBase
+
+    provider       = body.get("provider", "custom")
+    tc_id          = body.get("test_case_id", "")
+    kb_entry_id    = body.get("kb_entry_id", "")
+    status         = body.get("status", "").lower()
+    run_id         = body.get("run_id", "")
+
+    if not tc_id or status not in ("pass", "fail", "blocked"):
+        raise HTTPException(status_code=400, detail="test_case_id and valid status required")
+
+    kg = KnowledgeGraph()
+
+    # Update TC execution metrics in KG props
+    tcs = kg.find_entities(EntityType.TEST_CASE, limit=500)
+    matched = next((tc for tc in tcs if tc.get("props", {}).get("tc_id") == tc_id), None)
+    if matched:
+        props = matched.get("props", {})
+        props["execution_count"] = props.get("execution_count", 0) + 1
+        if status == "pass":
+            props["pass_count"] = props.get("pass_count", 0) + 1
+        elif status == "fail":
+            props["fail_count"] = props.get("fail_count", 0) + 1
+        props["last_execution_status"] = status
+        kg.add_entity(
+            EntityType(matched["type"]),
+            matched["name"],
+            props=props,
+            project_id=matched.get("project_id", ""),
+            entity_id=matched["id"],
+        )
+
+    # Update KB confidence based on pass rate
+    if kb_entry_id:
+        kb = KnowledgeBase()
+        # Find TC execution stats for this KB entry
+        entry_tcs = [tc for tc in tcs if tc.get("props", {}).get("kb_entry_id") == kb_entry_id]
+        if entry_tcs:
+            total_runs = sum(tc.get("props", {}).get("execution_count", 0) for tc in entry_tcs)
+            total_pass = sum(tc.get("props", {}).get("pass_count", 0)      for tc in entry_tcs)
+            if total_runs > 0:
+                pass_rate = total_pass / total_runs
+                # Blend: 70% current confidence + 30% pass_rate signal
+                try:
+                    import json as _json
+                    from pathlib import Path as _Path
+                    kb_dir = _Path(__file__).parent / "knowledge_base"
+                    for sub in ["test_generation", "impact_analysis"]:
+                        for f in (kb_dir / sub).glob("*.json"):
+                            try:
+                                entry = _json.loads(f.read_text())
+                                if entry.get("kb_id") == kb_entry_id:
+                                    old_conf = entry.get("confidence", 0.8)
+                                    new_conf = round(0.7 * old_conf + 0.3 * pass_rate, 3)
+                                    kb.update_confidence(kb_entry_id, new_conf)
+                                    break
+                            except Exception:
+                                pass
+                except Exception:
+                    pass
+
+    return {
+        "success": True,
+        "provider": provider,
+        "test_case_id": tc_id,
+        "status": status,
+        "run_id": run_id,
+        "tc_matched": matched is not None,
+    }
+
+
+# ── Phase 3: Module Coverage Heatmap ─────────────────────────────────────────
+
+@app.get("/api/coverage/heatmap")
+async def coverage_heatmap(
+    project_id: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    51-module coverage heatmap data.
+    Returns tc_count, coverage_level (strong/partial/gap) per module.
+    Merges KG data with the canonical 51-module list.
+    """
+    from core.knowledge_graph import KnowledgeGraph
+
+    kg_coverage = {m["name"]: m for m in KnowledgeGraph().get_module_coverage(project_id)}
+
+    # Load canonical 51-module list
+    canonical: list = []
+    try:
+        import json as _json
+        from pathlib import Path as _Path
+        oracle_modules_path = _Path(__file__).parent / "data" / "oracle_modules.json"
+        if oracle_modules_path.exists():
+            canonical = _json.loads(oracle_modules_path.read_text())
+    except Exception:
+        pass
+
+    result = []
+    if canonical:
+        for mod in canonical:
+            name = mod.get("name", "") if isinstance(mod, dict) else str(mod)
+            kg_data = kg_coverage.get(name, {})
+            tc_count = kg_data.get("tc_count", 0)
+            result.append({
+                "module":         name,
+                "pillar":         mod.get("pillar", "") if isinstance(mod, dict) else "",
+                "tc_count":       tc_count,
+                "coverage_level": "strong" if tc_count >= 10 else "partial" if tc_count >= 3 else "gap",
+                "props":          kg_data.get("props", {}),
+            })
+    else:
+        # Fallback: return only what KG has
+        result = list(kg_coverage.values())
+
+    result.sort(key=lambda m: (-m["tc_count"], m["module"]))
+    return {
+        "modules": result,
+        "summary": {
+            "strong":  sum(1 for m in result if m["coverage_level"] == "strong"),
+            "partial": sum(1 for m in result if m["coverage_level"] == "partial"),
+            "gap":     sum(1 for m in result if m["coverage_level"] == "gap"),
+            "total":   len(result),
+        }
+    }
+
+
+# ── Phase 3: Batch Document Processing ───────────────────────────────────────
+
+@app.post("/api/batch/upload")
+async def batch_upload(
+    request: Request,
+    job_type: str = "test_generation",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Accept multiple documents for batch processing.
+    Files can be sent as multipart form data (up to 20 files).
+    Returns batch_id for status polling.
+    """
+    from core.batch_processor import BatchProcessor
+
+    form   = await request.form()
+    files  = []
+    params = {}
+
+    for key, value in form.items():
+        if hasattr(value, "filename"):          # UploadFile
+            content = await value.read()
+            files.append({"filename": value.filename, "content_bytes": content})
+        else:
+            params[key] = value
+
+    if not files:
+        raise HTTPException(status_code=400, detail="No files provided")
+    if len(files) > 20:
+        raise HTTPException(status_code=400, detail="Maximum 20 files per batch")
+
+    params["user_id"]  = current_user["id"]
+    params["provider"] = params.get("provider", "")
+    params["api_key"]  = params.get("api_key", "")
+
+    processor = BatchProcessor()
+    batch_id  = processor.create_batch(
+        files=files,
+        job_type=job_type,
+        params=params,
+        user_id=current_user["id"],
+        project_id=params.get("project_id", ""),
+    )
+    return {"batch_id": batch_id, "file_count": len(files), "job_type": job_type}
+
+
+@app.get("/api/batch/{batch_id}/status")
+async def batch_status(
+    batch_id: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Poll batch processing status and per-job results."""
+    from core.batch_processor import BatchProcessor
+    status = BatchProcessor.get_status(batch_id)
+    if not status:
+        raise HTTPException(status_code=404, detail=f"Batch '{batch_id}' not found")
+    return status
+
+
 static_dir = BASE_DIR / "static"
 
 # Explicit routes BEFORE the static mount so they take priority

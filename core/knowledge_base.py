@@ -490,6 +490,105 @@ class KnowledgeBase:
                     continue
         return False
 
+    # ── SME Review Workflow ────────────────────────────────────────────────────
+
+    def get_review_queue(self, project_id: str = "", role: str = "") -> list:
+        """
+        Return KB entries pending human review, ordered by confidence asc.
+        Filters by project_id if provided. Role-aware: project_admin+ only.
+        """
+        queue = []
+        for subdir in [SUBDIR_TG, SUBDIR_IA]:
+            if not subdir.exists():
+                continue
+            for f in subdir.glob("*.json"):
+                try:
+                    entry = json.loads(f.read_text())
+                    if entry.get("verified_by_human"):
+                        continue
+                    if project_id and entry.get("project_id") and entry.get("project_id") != project_id:
+                        continue
+                    queue.append({
+                        "kb_id":       entry.get("kb_id", ""),
+                        "entry_type":  entry.get("entry_type", ""),
+                        "module":      entry.get("meta", {}).get("module", ""),
+                        "release":     entry.get("oracle_version", ""),
+                        "confidence":  entry.get("confidence", 0.8),
+                        "created_at":  entry.get("created_at", ""),
+                        "source":      entry.get("source", ""),
+                        "tc_count":    entry.get("summary", {}).get("test_cases_count", 0),
+                    })
+                except Exception:
+                    continue
+        queue.sort(key=lambda e: e["confidence"])
+        return queue
+
+    def approve_entry(self, kb_id: str, reviewer_id: int, notes: str = "") -> bool:
+        """
+        Approve a KB entry: set verified_by_human=True, boost confidence.
+        Writes audit log and updates KG confidence.
+        """
+        try:
+            from core.audit import audit_log, AuditEvent
+        except ImportError:
+            audit_log = None  # type: ignore[assignment]
+
+        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
+            if not subdir.exists():
+                continue
+            for f in subdir.glob("*.json"):
+                try:
+                    data = json.loads(f.read_text())
+                    if data.get("kb_id") != kb_id:
+                        continue
+                    data["verified_by_human"] = True
+                    data["confidence"] = min(1.0, data.get("confidence", 0.8) + 0.1)
+                    data["review_notes"] = notes
+                    data["reviewed_by"]  = reviewer_id
+                    data["reviewed_at"]  = datetime.now(timezone.utc).isoformat()
+                    f.write_text(json.dumps(data, indent=2, default=str))
+                    if audit_log:
+                        audit_log(AuditEvent.KB_APPROVE, user_id=reviewer_id,
+                                  resource_id=kb_id, metadata={"notes": notes[:200]})
+                    logger.info("KB %s approved by reviewer %s", kb_id[:8], reviewer_id)
+                    return True
+                except Exception:
+                    continue
+        return False
+
+    def reject_entry(self, kb_id: str, reviewer_id: int, reason: str = "") -> bool:
+        """
+        Reject a KB entry: lower confidence, mark rejected.
+        Does NOT delete the file — keeps it for audit trail with rejected flag.
+        """
+        try:
+            from core.audit import audit_log, AuditEvent
+        except ImportError:
+            audit_log = None  # type: ignore[assignment]
+
+        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
+            if not subdir.exists():
+                continue
+            for f in subdir.glob("*.json"):
+                try:
+                    data = json.loads(f.read_text())
+                    if data.get("kb_id") != kb_id:
+                        continue
+                    data["review_status"] = "rejected"
+                    data["confidence"]    = max(0.0, data.get("confidence", 0.8) - 0.3)
+                    data["reject_reason"] = reason
+                    data["reviewed_by"]   = reviewer_id
+                    data["reviewed_at"]   = datetime.now(timezone.utc).isoformat()
+                    f.write_text(json.dumps(data, indent=2, default=str))
+                    if audit_log:
+                        audit_log(AuditEvent.KB_REJECT, user_id=reviewer_id,
+                                  resource_id=kb_id, metadata={"reason": reason[:200]})
+                    logger.info("KB %s rejected by reviewer %s", kb_id[:8], reviewer_id)
+                    return True
+                except Exception:
+                    continue
+        return False
+
     def import_from_json(self, file_bytes: bytes, entry_type: str) -> str:
         data = json.loads(file_bytes.decode("utf-8"))
         data["kb_id"] = str(uuid.uuid4())
