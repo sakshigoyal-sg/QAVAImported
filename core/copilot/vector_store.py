@@ -15,6 +15,7 @@ logger = logging.getLogger(__name__)
 COLLECTION_ORACLE    = "global_oracle_knowledge"   # YouTube + Oracle docs
 COLLECTION_REDWOOD   = "global_oracle_redwood"     # Redwood-specific navigation
 COLLECTION_CLIENT    = "client_{project_id}"       # Per-project client docs
+COLLECTION_KG_TC     = "kg_test_cases"             # Semantic index of all KG test cases
 
 # ── Config ────────────────────────────────────────────────────────────────────
 USE_LOCAL    = os.environ.get("USE_LOCAL_VECTOR_DB", "true").lower() != "false"
@@ -104,21 +105,23 @@ def search_multi(query_embedding: list, n_results: int = 6,
     """
     Search both oracle and redwood collections, merge and rank results.
     Redwood results are boosted (lower distance penalty).
-    """
-    filters = {"module": module_filter} if module_filter else None
 
+    Note: module_filter is NOT applied to COLLECTION_ORACLE because oracle_docs
+    metadata uses full module names ("General Ledger") while the query engine
+    detects abbreviated codes ("GL"). Semantic similarity handles relevance.
+    """
     results = []
 
     # Always search Redwood collection — these get priority boost
-    redwood = search(COLLECTION_REDWOOD, query_embedding, n_results=4, filters=filters)
+    redwood = search(COLLECTION_REDWOOD, query_embedding, n_results=4)
     for r in redwood:
         r["_boosted"] = True
         r["_source_collection"] = "redwood"
         r["distance"] *= 0.7  # boost: 30% closer
     results.extend(redwood)
 
-    # General oracle knowledge
-    oracle = search(COLLECTION_ORACLE, query_embedding, n_results=n_results, filters=filters)
+    # General oracle knowledge — no module filter; semantic search handles relevance
+    oracle = search(COLLECTION_ORACLE, query_embedding, n_results=n_results)
     for r in oracle:
         r["_boosted"] = False
         r["_source_collection"] = "oracle"

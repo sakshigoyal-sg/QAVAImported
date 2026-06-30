@@ -1,88 +1,106 @@
 """
 Embedding generation for the Oracle Fusion Copilot.
-Uses OpenAI text-embedding-3-small (cost-effective, high quality).
-Depends on: openai package (already in requirements), OPENAI_API_KEY env var.
+Primary: local sentence-transformers (all-MiniLM-L6-v2, 384-dim, no API key needed).
+Fallback: OpenAI text-embedding-3-small when OPENAI_API_KEY is set.
 """
 import logging
 import os
 import time
-from typing import Optional
 
 logger = logging.getLogger(__name__)
 
-EMBEDDING_MODEL  = os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small")
-EMBEDDING_DIM    = 1536
-_MAX_BATCH       = 100   # OpenAI batch limit
-_RETRY_ATTEMPTS  = 3
-_RETRY_DELAY     = 2.0
+# Use OpenAI if key available, otherwise local model
+_USE_OPENAI       = bool(os.environ.get("OPENAI_API_KEY", "").strip())
+LOCAL_MODEL_NAME  = os.environ.get("LOCAL_EMBEDDING_MODEL", "all-MiniLM-L6-v2")
+OPENAI_MODEL      = os.environ.get("EMBEDDING_MODEL", "text-embedding-3-small")
+EMBEDDING_DIM     = 1536 if _USE_OPENAI else 384
+_MAX_BATCH        = 64
+_RETRY_ATTEMPTS   = 2
+_RETRY_DELAY      = 1.0
 
 _openai_client = None
+_local_model   = None
 
 
 def embeddings_available() -> bool:
-    """Return True if an OpenAI API key is configured for embeddings."""
-    return bool(os.environ.get("OPENAI_API_KEY", "").strip())
+    """Always true — local model is always available as fallback."""
+    return True
 
 
-def _get_client():
+def _get_local_model():
+    global _local_model
+    if _local_model is None:
+        from sentence_transformers import SentenceTransformer
+        _local_model = SentenceTransformer(LOCAL_MODEL_NAME)
+        logger.info("Loaded local embedding model: %s (dim=%d)", LOCAL_MODEL_NAME, _local_model.get_sentence_embedding_dimension())
+    return _local_model
+
+
+def _get_openai_client():
     global _openai_client
     if _openai_client is None:
         from openai import OpenAI
-        api_key = os.environ.get("OPENAI_API_KEY", "").strip()
-        if not api_key:
-            raise RuntimeError(
-                "OPENAI_API_KEY not set — required for embeddings. "
-                "Add it to .env to enable knowledge-base search."
-            )
-        _openai_client = OpenAI(api_key=api_key)
+        _openai_client = OpenAI(api_key=os.environ["OPENAI_API_KEY"])
     return _openai_client
 
 
-def embed_texts(texts: list[str]) -> list[list[float]]:
+def embed_texts(texts: list) -> list:
     """
     Embed a list of texts. Returns list of float vectors.
-    Automatically batches large inputs. Retries on rate limit.
+    Uses local sentence-transformers by default (no API key needed).
     """
     if not texts:
         return []
-    client   = _get_client()
-    results  = []
-    for i in range(0, len(texts), _MAX_BATCH):
-        batch = texts[i:i + _MAX_BATCH]
-        for attempt in range(_RETRY_ATTEMPTS):
+
+    if _USE_OPENAI:
+        client  = _get_openai_client()
+        results = []
+        for i in range(0, len(texts), _MAX_BATCH):
+            batch = texts[i:i + _MAX_BATCH]
+            for attempt in range(_RETRY_ATTEMPTS):
+                try:
+                    response = client.embeddings.create(model=OPENAI_MODEL, input=batch)
+                    results.extend([item.embedding for item in response.data])
+                    break
+                except Exception as e:
+                    if attempt < _RETRY_ATTEMPTS - 1:
+                        time.sleep(_RETRY_DELAY * (2 ** attempt))
+                    else:
+                        logger.warning("OpenAI embedding failed, falling back to local: %s", e)
+                        local = _get_local_model()
+                        vecs = local.encode(batch, show_progress_bar=False)
+                        # Pad to 1536 dims if needed
+                        padded = [list(v) + [0.0] * (1536 - len(v)) for v in vecs]
+                        results.extend(padded)
+        return results
+    else:
+        model = _get_local_model()
+        all_vecs = []
+        for i in range(0, len(texts), _MAX_BATCH):
+            batch = texts[i:i + _MAX_BATCH]
             try:
-                response = client.embeddings.create(model=EMBEDDING_MODEL, input=batch)
-                results.extend([item.embedding for item in response.data])
-                break
+                vecs = model.encode(batch, show_progress_bar=False)
+                # Convert numpy float32 → plain Python floats for ChromaDB compatibility
+                all_vecs.extend([[float(x) for x in v] for v in vecs])
             except Exception as e:
-                if attempt < _RETRY_ATTEMPTS - 1:
-                    wait = _RETRY_DELAY * (2 ** attempt)
-                    logger.warning("Embedding attempt %d failed: %s. Retrying in %.1fs", attempt + 1, e, wait)
-                    time.sleep(wait)
-                else:
-                    logger.error("Embedding failed after %d attempts: %s", _RETRY_ATTEMPTS, e)
-                    # Return zero vectors as fallback — prevents pipeline crash
-                    results.extend([[0.0] * EMBEDDING_DIM for _ in batch])
-    return results
+                logger.error("Local embedding failed: %s", e)
+                all_vecs.extend([[0.0] * EMBEDDING_DIM for _ in batch])
+        return all_vecs
 
 
-def embed_single(text: str) -> list[float]:
-    """Embed a single query string. Used at query time."""
-    results = embed_texts([text[:8000]])  # Clip to avoid token limit
+def embed_single(text: str) -> list:
+    """Embed a single query string."""
+    results = embed_texts([text[:4000]])
     return results[0] if results else [0.0] * EMBEDDING_DIM
 
 
-def chunk_text(text: str, chunk_size: int = 600, overlap: int = 100) -> list[str]:
-    """
-    Split text into overlapping token-approximate chunks.
-    Uses word-level splitting (1 word ≈ 1.3 tokens).
-    """
-    words      = text.split()  # noqa: F841 — kept for future token-count extension
-    char_size  = int(chunk_size * 4.5)   # rough chars per chunk
-    char_over  = int(overlap * 4.5)
-    chunks     = []
-    start      = 0
-    text_len   = len(text)
+def chunk_text(text: str, chunk_size: int = 600, overlap: int = 100) -> list:
+    """Split text into overlapping chunks."""
+    char_size = int(chunk_size * 4.5)
+    char_over = int(overlap * 4.5)
+    chunks    = []
+    start     = 0
+    text_len  = len(text)
     while start < text_len:
         end   = min(start + char_size, text_len)
         chunk = text[start:end].strip()

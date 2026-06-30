@@ -5623,18 +5623,18 @@ async function platformDashRefresh() {
         const total   = entries.reduce((s, [, c]) => s + c, 0) || 1;
         if (entries.length) {
           if (noteEl) noteEl.style.display = '';
+          const maxCount = entries[0]?.[1] || 1;
           breakdown.innerHTML = `<div class="kg-breakdown-list">${
             entries.map(([type, count]) => {
-              const pct   = Math.round((count / total) * 100);
-              const color = _ENTITY_COLORS[type] || '#6b7280';
+              const barPct = Math.round((count / maxCount) * 100);
+              const color  = _ENTITY_COLORS[type] || '#6b7280';
               return `<div class="kg-breakdown-row">
                 <span class="kg-breakdown-dot" style="background:${color}"></span>
                 <span class="kg-breakdown-label">${_esc(_entityLabel(type))}</span>
                 <div class="kg-breakdown-bar-track">
-                  <div class="kg-breakdown-bar" style="width:${pct}%;background:${color}"></div>
+                  <div class="kg-breakdown-bar" style="width:${barPct}%;background:${color}"></div>
                 </div>
-                <span class="kg-breakdown-count">${count}</span>
-                <span class="kg-breakdown-pct">${pct}%</span>
+                <span class="kg-breakdown-count">${count.toLocaleString()}</span>
               </div>`;
             }).join('')
           }</div>`;
@@ -5668,63 +5668,159 @@ async function platformKgInit() {
   await platformKgRefresh();
 }
 
+function _renderKgComposition(stats) {
+  const el = document.getElementById('kg-composition');
+  if (!el) return;
+  const types = stats.by_type || {};
+  const cov   = stats.coverage_summary || {};
+  const covPct = cov.coverage_pct || 0;
+
+  // Node types with descriptions
+  const nodes = [
+    { type: 'module',       icon: '⬡', color: '#2563eb', label: 'Oracle Modules',    count: types.module||0,       desc: '107 canonical Oracle Cloud modules across 8 pillars' },
+    { type: 'test_case',    icon: '✓',  color: '#ea1b3d', label: 'Test Cases',         count: types.test_case||0,    desc: 'AI-generated + seeded from KB readiness data' },
+    { type: 'kb_entry',     icon: '◈',  color: '#7c3aed', label: 'KB Entries',         count: types.kb_entry||0,     desc: 'Knowledge base: test gen, impact analysis, docs' },
+    { type: 'e2e_scenario', icon: '↻',  color: '#0891b2', label: 'E2E Scenarios',      count: types.e2e_scenario||0, desc: 'End-to-end business process chains (P2P, H2R, O2C…)' },
+    { type: 'release',      icon: '◎',  color: '#0d9488', label: 'Oracle Releases',    count: types.release||0,      desc: 'Release versions with impacted module links' },
+    { type: 'pillar',       icon: '▣',  color: '#6b7280', label: 'Product Pillars',    count: types.pillar||0,       desc: 'Finance, HCM, SCM, Procurement, Projects, CX…' },
+  ];
+
+  // Edge relations
+  const edges = [
+    { rel: 'TESTS',            color: '#ea1b3d', label: 'TESTS',             desc: 'Test Case → Module' },
+    { rel: 'INCLUDES_CHANGES', color: '#0d9488', label: 'INCLUDES_CHANGES',  desc: 'Release → Module' },
+    { rel: 'INTRODUCED_IN',    color: '#7c3aed', label: 'INTRODUCED_IN',     desc: 'Test Case → Release' },
+    { rel: 'SPANS',            color: '#0891b2', label: 'SPANS',             desc: 'E2E Scenario → Module' },
+    { rel: 'BELONGS_TO',       color: '#2563eb', label: 'BELONGS_TO',        desc: 'Module → Pillar' },
+  ];
+
+  el.innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Nodes (Entities)</div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          ${nodes.map(n => `
+            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;
+                border:1px solid ${n.color}22;border-radius:4px;background:${n.color}06;cursor:pointer"
+              onclick="kgTabSelect(document.querySelector('#kg-type-tabs .platform-type-tab[data-type=\\'${n.type}\\']'))">
+              <span style="color:${n.color};font-size:14px;width:16px;text-align:center">${n.icon}</span>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:center;gap:6px">
+                  <span style="font-size:12px;font-weight:600;color:${n.color}">${_esc(n.label)}</span>
+                  <span style="font-size:12px;font-weight:700;color:var(--ib-text);margin-left:auto">${n.count.toLocaleString()}</span>
+                </div>
+                <div style="font-size:10px;color:#9ca3af;margin-top:1px">${_esc(n.desc)}</div>
+              </div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px">Graph Edges (Relationships)</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
+          ${edges.map(e => `
+            <div style="display:flex;align-items:center;gap:8px;padding:7px 10px;
+                border:1px solid ${e.color}22;border-radius:4px;background:${e.color}06">
+              <span style="font-size:10px;font-weight:700;color:${e.color};font-family:monospace;
+                  background:${e.color}18;padding:2px 6px;border-radius:3px;white-space:nowrap">${_esc(e.rel)}</span>
+              <span style="font-size:11px;color:#6b7280">${_esc(e.desc)}</span>
+            </div>`).join('')}
+        </div>
+        <div style="padding:10px;border:2px solid ${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}33;
+            border-radius:4px;background:${covPct>=80?'#f0fdf4':covPct>=50?'#fffbeb':'#fef2f2'}">
+          <div style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Coverage Summary</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
+            <span style="font-size:28px;font-weight:800;color:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'}">${covPct}%</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ib-text)">${cov.covered_modules||0} of ${cov.total_modules||0} modules have test cases</div>
+              <div style="font-size:11px;color:#9ca3af">${cov.gap_modules||0} modules still need coverage</div>
+            </div>
+          </div>
+          <div style="height:6px;background:#e5e7eb;border-radius:3px">
+            <div style="height:6px;background:${covPct>=80?'#16a34a':covPct>=50?'#d97706':'#dc2626'};border-radius:3px;width:${covPct}%;transition:width 0.5s"></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
 async function platformKgRefresh() {
   _kgPageLoaded = true;
+  // Store full stats for use in module rendering
+  window._kgStats = null;
+  window._kgHeatmap = null;
   try {
     const [statsRes, heatmapRes] = await Promise.all([
       _apiFetch('/api/knowledge-graph/stats'),
       _apiFetch('/api/coverage/heatmap'),
     ]);
 
-    // Stats bar
     if (statsRes.ok) {
       const stats = await statsRes.json();
-      const totalEntities = stats.entities ?? Object.values(stats.by_type || stats.entities_by_type || {}).reduce((a, b) => a + b, 0);
-      const totalEdges    = stats.edges    ?? Object.values(stats.edges_by_relation || {}).reduce((a, b) => a + b, 0);
-      const types = stats.by_type || stats.entities_by_type || {};
+      window._kgStats = stats;
+      const types = stats.by_type || {};
+      const cov   = stats.coverage_summary || {};
+      const covPct = cov.coverage_pct || 0;
+      const covColor = covPct >= 80 ? '#16a34a' : covPct >= 50 ? '#d97706' : '#dc2626';
+
+      // ── Top stats bar ──
+      const ai = stats.ai_intelligence || {};
       const bar = document.getElementById('kg-stats-bar');
       if (bar) {
-        const modsByPillar = stats.modules_by_pillar || {};
-        const pillarEntries = Object.entries(modsByPillar).sort((a,b)=>b[1]-a[1]);
         bar.innerHTML = [
-          { val: totalEntities, lbl: 'Total Entities', color: '' },
-          { val: totalEdges,    lbl: 'Total Edges',    color: '' },
-          { val: types.module || 0, lbl: 'Modules',   color: '#2563eb' },
-          { val: types.test_case || 0, lbl: 'Test Cases', color: '#ea1b3d' },
-          { val: types.kb_entry || 0, lbl: 'KB Entries',  color: '#7c3aed' },
-          { val: types.release || 0,  lbl: 'Releases',    color: '#0891b2' },
-        ].map(s => `
-          <div class="stat-card">
-            <div class="stat-value" style="${s.color ? `color:${s.color}` : ''}">${s.val.toLocaleString()}</div>
-            <div class="stat-label">${_esc(s.lbl)}</div>
-          </div>`).join('');
+          { val: (types.test_case || 0).toLocaleString(), lbl: 'Test Cases',     color: '#ea1b3d' },
+          { val: (types.module    || 0).toLocaleString(), lbl: 'Modules',         color: '#2563eb' },
+          { val: (ai.ai_based_test_cases || 0).toLocaleString(), lbl: `AI-Based TCs${ai.ai_tc_pct ? ' ('+ai.ai_tc_pct+'%)' : ''}`, color: '#9333ea', ai: true },
+          { val: (ai.ai_agents_registered || 0).toLocaleString(), lbl: 'AI Agents', color: '#c026d3', ai: true },
+          { val: (types.e2e_scenario || 0).toLocaleString(), lbl: 'E2E Scenarios', color: '#0891b2' },
+          { val: `${covPct}%`,                             lbl: 'Module Coverage', color: covColor  },
+        ].map(s => `<div class="stat-card"${s.ai ? ' style="cursor:pointer" onclick="kgShowAITestCases()" title="Click to view AI-based test cases"' : ''}>
+          <div class="stat-value" style="color:${s.color}">${s.ai ? '✨ ' : ''}${s.val}</div>
+          <div class="stat-label">${_esc(s.lbl)}</div>
+        </div>`).join('');
       }
-      // Module pillar summary strip
+
+      // ── Pillar coverage strip ──
       const pillarStrip = document.getElementById('kg-pillar-strip');
       if (pillarStrip) {
         const modsByPillar = stats.modules_by_pillar || {};
-        const pillarOrder = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform'];
+        const covByPillar  = stats.coverage_by_pillar || {};
+        const pillarOrder  = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform'];
         pillarStrip.innerHTML = pillarOrder.filter(p => modsByPillar[p]).map(p => {
           const color = _PILLAR_COLORS[p] || '#6b7280';
-          return `<div style="display:flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid ${color}33;border-radius:4px;cursor:pointer"
+          const c     = covByPillar[p] || {};
+          const pct   = c.modules ? Math.round(c.covered / c.modules * 100) : 0;
+          const tcs   = c.tcs || 0;
+          return `<div style="display:flex;flex-direction:column;gap:2px;padding:6px 10px;
+              border:1px solid ${color}44;border-radius:4px;cursor:pointer;min-width:100px;
+              background:${color}08;transition:background 0.15s"
+            onmouseover="this.style.background='${color}18'"
+            onmouseout="this.style.background='${color}08'"
             onclick="kgFilterByPillar(this,'${p}')">
-            <span style="width:8px;height:8px;border-radius:50%;background:${color}"></span>
-            <span style="font-size:11px;font-weight:600;color:${color}">${_esc(p)}</span>
-            <span style="font-size:11px;color:#9ca3af">${modsByPillar[p]}</span>
+            <div style="display:flex;align-items:center;gap:5px">
+              <span style="width:8px;height:8px;border-radius:2px;background:${color};flex-shrink:0"></span>
+              <span style="font-size:11px;font-weight:700;color:${color}">${_esc(p)}</span>
+            </div>
+            <div style="font-size:10px;color:#6b7280">${c.covered||0}/${modsByPillar[p]} covered</div>
+            <div style="font-size:10px;color:#9ca3af">${tcs.toLocaleString()} TCs</div>
+            <div style="height:3px;background:#e5e7eb;border-radius:2px;margin-top:2px">
+              <div style="height:3px;background:${color};border-radius:2px;width:${pct}%"></div>
+            </div>
           </div>`;
         }).join('');
       }
+
+      // ── KG Composition panel ──
+      _renderKgComposition(stats);
     }
 
-    // Heatmap
     if (heatmapRes.ok) {
       const hdata = await heatmapRes.json();
+      window._kgHeatmap = hdata.modules || [];
       _renderHeatmap(document.getElementById('kg-heatmap'), hdata.modules || []);
     }
 
-    // Load the currently active tab type
     kgSearch();
-
+    _loadCoverageModuleFilter();
   } catch (e) {
     console.error('[platform-kg]', e);
   }
@@ -5746,6 +5842,101 @@ function kgFilterByPillar(btn, pillar) {
   // Store pillar filter and re-search
   window._kgPillarFilter = pillar;
   kgSearch();
+}
+
+async function kgShowAITestCases() {
+  // Switch to Test Cases tab and load only AI-based test cases
+  const tcTab = document.querySelector('#kg-type-tabs .platform-type-tab[data-type="test_case"]');
+  if (tcTab) {
+    document.querySelectorAll('#kg-type-tabs .platform-type-tab').forEach(t => t.classList.remove('active'));
+    tcTab.classList.add('active');
+  }
+  const inp = document.getElementById('kg-search-input');
+  if (inp) inp.value = '';
+  window._kgPillarFilter = '';
+  window._kgAiOnly = true;
+  const el = document.getElementById('kg-entity-results');
+  const countEl = document.getElementById('kg-result-count');
+  if (el) el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">Loading AI-based test cases…</div>';
+  try {
+    const res = await _apiFetch('/api/knowledge-graph/entities?entity_type=test_case&ai_only=true&limit=500');
+    if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2)">No AI test cases found.</div>'; return; }
+    const entities = await res.json();
+    if (countEl) countEl.innerHTML = `<span style="color:#9333ea;font-weight:600">✨ ${entities.length} AI-based test cases</span>`;
+    el.innerHTML = `
+      <div style="margin-bottom:10px;font-size:12px;color:var(--ib-text-2)">
+        Showing test cases that exercise Oracle Fusion AI agents and AI capabilities.
+        <button class="btn-secondary" style="font-size:11px;padding:3px 10px;margin-left:8px" onclick="window._kgAiOnly=false;kgSearch()">← Show all</button>
+      </div>
+      <table style="width:100%;border-collapse:collapse;font-size:12px">
+        <thead><tr style="background:var(--ib-charcoal);color:#fff">
+          <th style="padding:7px;text-align:left">Test Case</th>
+          <th style="padding:7px;text-align:left;width:120px">Module</th>
+          <th style="padding:7px;text-align:left;width:70px">Release</th>
+        </tr></thead>
+        <tbody>${entities.map(e => {
+          const rel = (e.props && (e.props.release || e.props.oracle_release)) || (e.name.match(/\[(\d{2}[A-D])\]/)?.[1] || '');
+          const mod = (e.props && e.props.module) || '';
+          return `<tr style="border-bottom:1px solid #eee">
+            <td style="padding:7px">${_esc(e.name)}</td>
+            <td style="padding:7px;color:var(--ib-text-2)">${_esc(mod)}</td>
+            <td style="padding:7px"><span style="background:#f3e8ff;color:#7c3aed;border-radius:3px;padding:1px 6px;font-size:10px">${_esc(rel)}</span></td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>`;
+  } catch (e) {
+    el.innerHTML = '<div style="color:#dc2626">Failed to load AI test cases.</div>';
+  }
+}
+
+async function kgDownloadModuleTCs(moduleName, tcCount) {
+  const btn = event.target;
+  const origText = btn.textContent;
+  btn.textContent = '…';
+  btn.disabled = true;
+  try {
+    const url = `/api/knowledge-graph/modules/${encodeURIComponent(moduleName)}/test-cases/download?fmt=xlsx`;
+    const res = await _apiFetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const bytes = await res.arrayBuffer();
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${moduleName.replace(/\s+/g, '_')}_test_cases_26B.xlsx`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  } catch (err) {
+    alert(`Download failed: ${err.message}`);
+  } finally {
+    btn.textContent = origText;
+    btn.disabled = false;
+  }
+}
+
+async function kgDownloadE2EFlow(scenarioType) {
+  const btn = event.target;
+  const orig = btn.textContent;
+  btn.textContent = '…';
+  btn.disabled = true;
+  try {
+    const res = await _apiFetch(`/api/scenarios/${scenarioType}/download?fmt=xlsx`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const bytes = await res.arrayBuffer();
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Oracle_26B_${scenarioType}_E2E_Flow.xlsx`;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  } catch (err) {
+    alert(`Download failed: ${err.message}`);
+  } finally {
+    btn.textContent = orig;
+    btn.disabled = false;
+  }
 }
 
 const _PILLAR_COLORS = {
@@ -5786,31 +5977,118 @@ async function kgSearch() {
       return;
     }
 
-    // Modules: render grouped by pillar
+    // Modules: render grouped by pillar with TC coverage bars
     if (type === 'module') {
+      // Build TC count lookup from heatmap data
+      const tcLookup = {};
+      (window._kgHeatmap || []).forEach(m => { tcLookup[m.module || m.name] = m.tc_count || 0; });
+
       const byPillar = {};
       entities.forEach(e => {
         const pillar = (e.props || {}).pillar || 'Other';
         (byPillar[pillar] = byPillar[pillar] || []).push(e);
       });
       const pillarOrder = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform','Other'];
+      const maxTcs = Math.max(1, ...Object.values(tcLookup));
+
       el.innerHTML = pillarOrder.filter(p => byPillar[p]).map(pillar => {
-        const mods = byPillar[pillar];
+        const mods  = byPillar[pillar];
         const color = _PILLAR_COLORS[pillar] || '#6b7280';
-        return `<div style="margin-bottom:18px">
-          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid ${color}22">
+        const covByPillar = (window._kgStats || {}).coverage_by_pillar || {};
+        const pc = covByPillar[pillar] || {};
+        const pct = pc.modules ? Math.round(pc.covered / pc.modules * 100) : 0;
+        return `<div style="margin-bottom:20px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid ${color}33">
             <span style="width:10px;height:10px;border-radius:2px;background:${color};display:inline-block"></span>
             <span style="font-weight:700;font-size:13px;color:${color}">${_esc(pillar)}</span>
             <span style="font-size:11px;color:#9ca3af">${mods.length} modules</span>
+            <span style="margin-left:auto;font-size:11px;font-weight:600;color:${pct>=80?'#16a34a':pct>=50?'#d97706':'#dc2626'}">${pct}% covered</span>
+            <span style="font-size:11px;color:#9ca3af">${(pc.tcs||0).toLocaleString()} TCs</span>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px">
-            ${mods.map(e => `<div style="display:flex;align-items:center;gap:6px;padding:4px 0">
-              <span style="width:6px;height:6px;border-radius:50%;background:${color};flex-shrink:0"></span>
-              <span style="font-size:12px;color:var(--ib-text)">${_esc(e.name)}</span>
-            </div>`).join('')}
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:6px">
+            ${mods.map(e => {
+              const tc = tcLookup[e.name] || 0;
+              const level = tc >= 10 ? 'strong' : tc >= 3 ? 'partial' : 'gap';
+              const lvlColor = level==='strong' ? '#16a34a' : level==='partial' ? '#d97706' : '#dc2626';
+              const lvlBg   = level==='strong' ? '#f0fdf4'  : level==='partial' ? '#fffbeb'  : '#fef2f2';
+              return `<div style="display:flex;align-items:center;gap:6px;padding:6px 8px;
+                  border:1px solid ${lvlColor}33;border-radius:3px;background:${lvlBg}">
+                <span style="width:7px;height:7px;border-radius:50%;background:${lvlColor};flex-shrink:0"></span>
+                <span style="font-size:12px;color:var(--ib-text);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+                      title="${_esc(e.name)}">${_esc(e.name)}</span>
+                <span style="font-size:11px;font-weight:600;color:${lvlColor};flex-shrink:0;margin-right:4px">${tc} TCs</span>
+                ${tc > 0 ? `<button title="Download ${tc} test cases as CSV"
+                    style="flex-shrink:0;color:#6b7280;font-size:13px;
+                           padding:1px 6px;border:1px solid #d1d5db;border-radius:3px;
+                           background:#fff;line-height:1.4;cursor:pointer"
+                    onclick="event.stopPropagation();kgDownloadModuleTCs('${_esc(e.name).replace(/'/g,"\\'")}',${tc})">↓</button>` : ''}
+              </div>`;
+            }).join('')}
           </div>
         </div>`;
       }).join('');
+      return;
+    }
+
+    // E2E Scenarios: rich flow cards
+    if (type === 'e2e_scenario') {
+      // Known scenario types — try to load flow data for each
+      const knownTypes = ['P2P','H2R','O2C','R2R','S2P'];
+      el.innerHTML = '<div style="color:var(--ib-text-2);font-size:12px;padding:8px 0">Loading E2E flows…</div>';
+      const flows = await Promise.all(knownTypes.map(async st => {
+        try {
+          const r = await _apiFetch(`/api/scenarios/${st}/flow`);
+          return r.ok ? await r.json() : null;
+        } catch { return null; }
+      }));
+      el.innerHTML = flows.filter(Boolean).map(f => `
+        <div style="border:1px solid #e5e7eb;border-radius:4px;margin-bottom:16px;overflow:hidden">
+          <div style="background:var(--ib-charcoal);padding:12px 16px;display:flex;align-items:center;gap:12px">
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:700;color:#fff">${_esc(f.name)}</div>
+              <div style="font-size:11px;color:#9ca3af;margin-top:2px">${_esc(f.description)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0">
+              <span style="background:#ea1b3d22;color:#ea1b3d;border:1px solid #ea1b3d44;border-radius:3px;font-size:10px;font-weight:700;padding:2px 8px">${f.scenario_type}</span>
+              <span style="background:#065f4622;color:#065f46;border:1px solid #065f4644;border-radius:3px;font-size:10px;padding:2px 8px">${f.total_steps} steps</span>
+              <span style="background:#1e3a8a22;color:#1e3a8a;border:1px solid #1e3a8a44;border-radius:3px;font-size:10px;padding:2px 8px">${f.phases.length} phases</span>
+            </div>
+            <button onclick="kgDownloadE2EFlow('${f.scenario_type}')"
+              style="background:#ea1b3d;color:#fff;border:none;border-radius:3px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;flex-shrink:0">
+              ↓ Download Excel
+            </button>
+          </div>
+          <div style="padding:12px 16px">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+              ${f.modules.map((m,i) => `
+                <span style="display:inline-flex;align-items:center;gap:4px;font-size:11px;background:#f3f4f6;border:1px solid #e5e7eb;border-radius:3px;padding:2px 8px;color:#374151">
+                  ${i > 0 ? '<span style="color:#9ca3af;font-size:10px">→</span>' : ''}${_esc(m)}
+                </span>`).join('')}
+            </div>
+            <div style="display:grid;gap:6px">
+              ${f.phases.map(p => `
+                <div style="display:flex;gap:0;border:1px solid #e5e7eb;border-radius:3px;overflow:hidden">
+                  <div style="background:#2f2f39;color:#fff;font-size:10px;font-weight:700;padding:6px 10px;min-width:72px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center">
+                    <div>Phase ${p.phase_no}</div>
+                    <div style="font-size:9px;color:#9ca3af;margin-top:2px">${p.steps.length} steps</div>
+                  </div>
+                  <div style="padding:6px 12px;flex:1;background:#fafafa">
+                    <div style="font-size:12px;font-weight:600;color:#111827">${_esc(p.phase_name)}</div>
+                    <div style="font-size:10px;color:#6b7280;margin-top:2px">${_esc(p.module)} · ${_esc(p.business_purpose)}</div>
+                    <div style="margin-top:6px;display:grid;gap:3px">
+                      ${p.steps.slice(0,3).map(s => `
+                        <div style="font-size:10px;color:#374151;display:flex;gap:6px">
+                          <span style="background:#ea1b3d;color:#fff;border-radius:2px;padding:0 4px;font-size:9px;font-weight:700;flex-shrink:0">S${s.step_no}</span>
+                          <span>${_esc(s.action.substring(0,100))}${s.action.length>100?'…':''}</span>
+                        </div>`).join('')}
+                      ${p.steps.length > 3 ? `<div style="font-size:10px;color:#9ca3af">+ ${p.steps.length-3} more steps…</div>` : ''}
+                    </div>
+                    <div style="margin-top:6px;font-size:10px;color:#065f46;background:#d1fae5;border-radius:2px;padding:2px 6px;display:inline-block">✓ ${_esc(p.expected_outcome.substring(0,90))}</div>
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>`).join('') || '<div style="color:var(--ib-text-2);padding:16px">No E2E flows found.</div>';
       return;
     }
 
@@ -5845,6 +6123,152 @@ async function kgSearch() {
     el.innerHTML = '<div style="color:#dc2626;font-size:13px;padding:12px 0">Failed to load entities.</div>';
   }
 }
+
+// ── SCENARIO COVERAGE ANALYSIS ───────────────────────────────────────────────
+
+async function _loadCoverageModuleFilter() {
+  const sel = document.getElementById('cov-module-filter');
+  if (!sel || sel.options.length > 1) return;
+  try {
+    const r = await _apiFetch('/api/knowledge-graph/entities?entity_type=module&limit=200');
+    if (!r.ok) return;
+    const mods = await r.json();
+    mods.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+    mods.forEach(m => {
+      const o = document.createElement('option');
+      o.value = m.name; o.textContent = m.name;
+      sel.appendChild(o);
+    });
+  } catch {}
+}
+
+async function runCoverageAnalysis() {
+  const textarea = document.getElementById('cov-scenarios-input');
+  const raw = textarea?.value?.trim();
+  if (!raw) { alert('Please enter at least one scenario.'); return; }
+
+  // Parse scenarios: newlines or semicolons
+  const scenarios = raw.split(/[\n;]+/)
+    .map(s => s.replace(/^[\d.\-\)]+\s*/, '').trim())
+    .filter(s => s.length > 5);
+  if (!scenarios.length) { alert('No valid scenarios found. Each line should be at least 6 characters.'); return; }
+
+  const module_filter = document.getElementById('cov-module-filter')?.value || '';
+  const threshold = parseInt(document.getElementById('cov-threshold')?.value || '3', 10);
+  const resEl = document.getElementById('cov-results');
+  const dlBtn = document.getElementById('cov-download-btn');
+
+  resEl.innerHTML = `<div style="color:var(--ib-text-2);font-size:13px;padding:20px 0;text-align:center">
+    <div class="spinner" style="display:inline-block;width:20px;height:20px;border:2px solid #eee;border-top-color:var(--ib-red);border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-right:8px"></div>
+    Analyzing ${scenarios.length} scenarios against KG (${module_filter || 'all modules'})…</div>`;
+  if (dlBtn) dlBtn.style.display = 'none';
+
+  try {
+    const r = await _apiFetch('/api/scenarios/coverage-analysis', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ scenarios, module_filter, threshold }),
+    });
+    if (!r.ok) { const e = await r.json(); resEl.innerHTML = `<div style="color:#dc2626">${e.detail || 'Analysis failed'}</div>`; return; }
+    const data = await r.json();
+    window._lastCoverageData = { scenarios, module_filter, threshold };
+    _renderCoverageResults(data, resEl);
+    if (dlBtn) dlBtn.style.display = '';
+  } catch (e) {
+    resEl.innerHTML = `<div style="color:#dc2626;font-size:13px">Error: ${e.message}</div>`;
+  }
+}
+
+function _renderCoverageResults(data, el) {
+  const s = data.summary;
+  const results = data.results || [];
+  const STATUS_COLOR = { covered: '#D1FAE5', partial: '#FEF3C7', not_covered: '#FEE2E2', skipped: '#F3F4F6' };
+  const STATUS_LABEL = { covered: '✅ Covered', partial: '⚠️ Partial', not_covered: '❌ Not Covered', skipped: '— Skipped' };
+
+  const pct = s.coverage_pct;
+  const barColor = pct >= 70 ? '#10b981' : pct >= 40 ? '#f59e0b' : '#ef4444';
+
+  let html = `
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:18px">
+    <div class="stat-card"><div class="stat-value">${s.total_scenarios}</div><div class="stat-label">Scenarios</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:#10b981">${s.covered}</div><div class="stat-label">Covered</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:#f59e0b">${s.partial}</div><div class="stat-label">Partial</div></div>
+    <div class="stat-card"><div class="stat-value" style="color:#ef4444">${s.not_covered}</div><div class="stat-label">Not Covered</div></div>
+    <div class="stat-card"><div class="stat-value">${s.total_tcs_in_kg.toLocaleString()}</div><div class="stat-label">TCs in KG</div></div>
+  </div>
+  <div style="margin-bottom:18px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <span style="font-weight:600;font-size:13px;color:var(--ib-charcoal)">Overall Coverage</span>
+      <span style="font-weight:700;font-size:18px;color:${barColor}">${pct}%</span>
+    </div>
+    <div style="height:10px;background:#eee;border-radius:5px;overflow:hidden">
+      <div style="width:${pct}%;height:100%;background:${barColor};transition:width 0.6s ease"></div>
+    </div>
+    <div style="font-size:11px;color:var(--ib-text-2);margin-top:4px">
+      Threshold: ${s.threshold} TCs per scenario | Filter: ${s.module_filter}
+      | Match: <span style="color:${s.match_method === 'semantic_vector' ? '#9333ea' : '#6b7280'};font-weight:600">${s.match_method === 'semantic_vector' ? '🧠 Semantic (vector)' : 'Keyword'}</span>
+      ${s.ai_based_matches ? ` | <span style="color:#9333ea">✨ ${s.ai_based_matches} AI-based TC matches</span>` : ''}
+    </div>
+  </div>
+  <div style="overflow-x:auto">
+  <table style="width:100%;border-collapse:collapse;font-size:12px">
+    <thead>
+      <tr style="background:var(--ib-charcoal);color:#fff">
+        <th style="padding:8px;text-align:left;width:40px">#</th>
+        <th style="padding:8px;text-align:left">Scenario</th>
+        <th style="padding:8px;text-align:center;width:110px">Status</th>
+        <th style="padding:8px;text-align:center;width:70px">TCs Found</th>
+        <th style="padding:8px;text-align:left">Top Matching Test Cases</th>
+      </tr>
+    </thead>
+    <tbody>`;
+
+  results.forEach((r, i) => {
+    const bg = STATUS_COLOR[r.status] || '#fff';
+    const topTCs = (r.matched_tcs || []).slice(0,3).map(t =>
+      `<span style="display:inline-block;background:#e0e7ff;color:#3730a3;border-radius:3px;padding:1px 5px;font-size:10px;margin:1px">${t.tc_name.length > 50 ? t.tc_name.slice(0,47)+'…' : t.tc_name}</span>`
+    ).join(' ');
+    html += `
+    <tr style="border-bottom:1px solid #e5e7eb">
+      <td style="padding:8px;color:var(--ib-text-2)">${i+1}</td>
+      <td style="padding:8px;font-weight:500;color:var(--ib-charcoal)">${r.scenario}</td>
+      <td style="padding:8px;text-align:center">
+        <span style="display:inline-block;background:${bg};border-radius:4px;padding:3px 8px;font-size:11px;font-weight:600;white-space:nowrap">
+          ${STATUS_LABEL[r.status] || r.status}
+        </span>
+      </td>
+      <td style="padding:8px;text-align:center;font-weight:700;color:${r.tc_count > 0 ? '#2f2f39' : '#ef4444'}">${r.tc_count}</td>
+      <td style="padding:8px">${topTCs || '<span style="color:var(--ib-text-2);font-size:11px">No matches found</span>'}</td>
+    </tr>`;
+  });
+
+  html += `</tbody></table></div>`;
+  el.innerHTML = html;
+}
+
+async function downloadCoverageReport() {
+  const d = window._lastCoverageData;
+  if (!d) return;
+  const btn = document.getElementById('cov-download-btn');
+  if (btn) { btn.textContent = '…Generating'; btn.disabled = true; }
+  try {
+    const r = await _apiFetch('/api/scenarios/coverage-analysis?fmt=xlsx', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify(d),
+    });
+    if (!r.ok) { alert('Export failed'); return; }
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url;
+    a.download = 'Oracle_Scenario_Coverage_Analysis.xlsx';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  } finally {
+    if (btn) { btn.textContent = '↓ Export Excel'; btn.disabled = false; }
+  }
+}
+
 
 // ════════════════════════════════════════════════════════════════════════════
 // ── RELEASE INTELLIGENCE PAGE ────────────────────────────────────────────────
@@ -5942,24 +6366,64 @@ function _renderIntelModuleList(sevFilter) {
   }
 
   const sevOrd = {critical:0, high:1, medium:2, low:3};
+  const sevColor = {critical:'#dc2626', high:'#ea580c', medium:'#d97706', low:'#16a34a'};
+  const sevBg    = {critical:'#fef2f2', high:'#fff7ed', medium:'#fffbeb', low:'#f0fdf4'};
+
   moduleList.innerHTML = [...filtered]
     .sort((a,b) => (sevOrd[(a.severity||'').toLowerCase()]??4) - (sevOrd[(b.severity||'').toLowerCase()]??4))
     .map(m => {
-      const changes = [...(m.changes||[]), ...(m.new_features||[])];
-      const topChange = changes[0] || '—';
-      const moreCount = changes.length > 1 ? changes.length - 1 : 0;
-      const hasBreak  = changes.some(c => /breaking/i.test(c));
-      const deprs     = (m.deprecations||[]).length ? ` <span class="intel-depr-tag">${m.deprecations.length} deprecated</span>` : '';
-      return `<div class="intel-module-row" data-sev="${(m.severity||'low').toLowerCase()}">
-        <div style="flex:1;min-width:0">
-          <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
-            <strong class="intel-module-name">${_esc(m.module)}</strong>
-            ${hasBreak ? '<span class="intel-depr-tag" style="background:#fee2e2;color:#dc2626">Breaking</span>' : ''}
-            ${deprs}
-          </div>
-          <div class="intel-module-detail">${_esc(topChange)}${moreCount ? ` <span style="color:var(--ib-text-2)">+${moreCount} more</span>` : ''}</div>
+      const sev       = (m.severity || 'Low').toLowerCase();
+      const sc        = sevColor[sev] || '#6b7280';
+      const sb        = sevBg[sev]   || '#f9fafb';
+      const allChanges  = m.changes || [];
+      const newFeatures = m.new_features || [];
+      const deprs       = m.deprecations || [];
+      const hasBreak    = allChanges.some(c => /breaking/i.test(c));
+      const impactText  = m.impact_description || m.impact || m.description || '';
+      const testingNote = m.testing_recommendation || m.testing_notes || '';
+      const optIn       = m.opt_in_required || false;
+
+      const changeItems = allChanges.map(c =>
+        `<li style="margin-bottom:3px;color:${/breaking/i.test(c)?'#dc2626':'#374151'}">${_esc(c)}${/breaking/i.test(c)?' <span style="background:#fee2e2;color:#dc2626;border-radius:2px;font-size:9px;padding:0 4px;font-weight:700">BREAKING</span>':''}</li>`
+      ).join('');
+
+      const featureItems = newFeatures.map(f =>
+        `<li style="margin-bottom:3px;color:#1d4ed8">${_esc(f)}</li>`
+      ).join('');
+
+      const deprItems = deprs.map(d =>
+        `<li style="margin-bottom:3px;color:#9ca3af;text-decoration:line-through">${_esc(d)}</li>`
+      ).join('');
+
+      return `<div style="border:1px solid ${sc}44;border-radius:4px;margin-bottom:10px;overflow:hidden;background:#fff">
+        <div style="background:${sb};border-bottom:1px solid ${sc}22;padding:10px 14px;display:flex;align-items:center;gap:8px">
+          <span style="width:10px;height:10px;border-radius:50%;background:${sc};flex-shrink:0"></span>
+          <strong style="font-size:13px;color:#111827;flex:1">${_esc(m.module)}</strong>
+          ${hasBreak ? '<span style="background:#fee2e2;color:#dc2626;border:1px solid #fca5a5;border-radius:3px;font-size:9px;font-weight:700;padding:1px 6px">BREAKING</span>' : ''}
+          ${optIn ? '<span style="background:#fff3cd;color:#856404;border:1px solid #ffc107;border-radius:3px;font-size:9px;font-weight:600;padding:1px 6px">OPT-IN</span>' : ''}
+          ${deprs.length ? `<span style="background:#f3f4f6;color:#6b7280;border-radius:3px;font-size:9px;padding:1px 6px">${deprs.length} deprecated</span>` : ''}
+          <span style="background:${sc}22;color:${sc};border:1px solid ${sc}44;border-radius:3px;font-size:10px;font-weight:700;padding:2px 8px;flex-shrink:0">${_esc(m.severity || 'Low')}</span>
         </div>
-        <span class="intel-sev-badge ${_sevClass(m.severity)}">${_esc(m.severity || 'Low')}</span>
+        <div style="padding:10px 14px">
+          ${impactText ? `<div style="font-size:12px;color:#374151;margin-bottom:8px;line-height:1.5">${_esc(impactText)}</div>` : ''}
+          ${allChanges.length ? `
+            <div style="margin-bottom:8px">
+              <div style="font-size:10px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Changes (${allChanges.length})</div>
+              <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6">${changeItems}</ul>
+            </div>` : ''}
+          ${newFeatures.length ? `
+            <div style="margin-bottom:8px">
+              <div style="font-size:10px;font-weight:700;color:#1d4ed8;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">New Features (${newFeatures.length})</div>
+              <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6;color:#1d4ed8">${featureItems}</ul>
+            </div>` : ''}
+          ${deprs.length ? `
+            <div style="margin-bottom:8px">
+              <div style="font-size:10px;font-weight:700;color:#9ca3af;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px">Deprecations (${deprs.length})</div>
+              <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.6">${deprItems}</ul>
+            </div>` : ''}
+          ${testingNote ? `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:3px;padding:6px 10px;font-size:11px;color:#0c4a6e;margin-top:4px">
+            <strong>Testing Recommendation:</strong> ${_esc(testingNote)}</div>` : ''}
+        </div>
       </div>`;
     }).join('');
 }
@@ -6052,6 +6516,35 @@ function _renderIntelResults(fromR, toR, delta) {
   // Show/hide right-column empty state
   const rightEmpty = document.getElementById('intel-right-empty');
   if (rightEmpty) rightEmpty.style.display = (highSev.length || aiAgents.length) ? 'none' : '';
+
+  // Show download button
+  const dlBtn = document.getElementById('intel-download-btn');
+  if (dlBtn) {
+    dlBtn.style.display = '';
+    dlBtn.onclick = () => intelDownload(fromR, toR);
+  }
+}
+
+async function intelDownload(fromR, toR) {
+  const btn = document.getElementById('intel-download-btn');
+  const orig = btn?.textContent;
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    const res = await _apiFetch(`/api/intelligence/download?from_release=${encodeURIComponent(fromR)}&to_release=${encodeURIComponent(toR)}&fmt=xlsx`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const bytes = await res.arrayBuffer();
+    const blob = new Blob([bytes], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `Oracle_Release_Intelligence_${fromR}_to_${toR}.xlsx`;
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(a.href);
+  } catch (err) {
+    alert(`Download failed: ${err.message}`);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = orig; }
+  }
 }
 
 // ════════════════════════════════════════════════════════════════════════════

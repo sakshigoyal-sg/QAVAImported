@@ -239,9 +239,13 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
                       "ui_element": "", "test_data": "", "expected_result": ""}]
 
         fill = white_fill if tc_idx % 2 == 0 else pink_fill
-        preconditions = "; ".join(tc.get("preconditions", []))
+        _pre = tc.get("preconditions", [])
+        preconditions = _pre if isinstance(_pre, str) else "; ".join(_pre)
 
         for step_idx, step in enumerate(steps):
+            # Normalize: KB-sourced steps may be plain strings
+            if isinstance(step, str):
+                step = {"step_no": step_idx + 1, "action": step, "expected_result": ""}
             row_data = [
                 tc.get("tc_id", "") if step_idx == 0 else "",
                 tc.get("scenario_id", "") if step_idx == 0 else "",
@@ -578,7 +582,9 @@ def build_word(requirements: dict, test_data: dict, params: dict, job_id: str, o
             tbl2 = doc.add_table(rows=0, cols=4)
             tbl2.style = "Table Grid"
             _table_row(tbl2, ["Step", "Action", "Test Data", "Expected Result"], header=True)
-            for step in steps:
+            for step_i, step in enumerate(steps):
+                if isinstance(step, str):
+                    step = {"step_no": step_i + 1, "action": step, "expected_result": ""}
                 _table_row(tbl2, [
                     str(step.get("step_no", "")),
                     step.get("action", "")[:300],

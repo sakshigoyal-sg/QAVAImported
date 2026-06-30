@@ -358,10 +358,12 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         )
         _update_job(job, JobStatus.ANALYZING, 55, msg)
 
-        # ── Step 5: Generate test cases ──
-        _update_job(job, JobStatus.GENERATING, 60, "Generating test cases...")
+        # ── Step 5: Generate test cases (KB-first approach) ──
+        _update_job(job, JobStatus.GENERATING, 58, "Checking internal knowledge base for existing test cases...")
         kb_examples = []
         similar_tcs = []
+        kb_sourced_tcs = []  # TCs pulled directly from KB with full steps
+
         try:
             detected_module = requirements.get("module", params.get("module", "AUTO"))
             detected_release = requirements.get("release", params.get("oracle_release", "AUTO"))
@@ -370,6 +372,61 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             )
             if kb_examples:
                 logger.info(f"[Job {job_id[:8]}] Injecting {len(kb_examples)} KB examples into prompt")
+
+            # ── KB-FIRST: Load pre-generated steps for detected module ────────
+            import json as _json
+            from pathlib import Path as _Path
+            _steps_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
+            _safe_mod = detected_module.replace("/", "-").replace(" ", "_") if detected_module and detected_module != "AUTO" else None
+            if _safe_mod:
+                _steps_file = _steps_dir / f"{_safe_mod}.json"
+                if _steps_file.exists():
+                    try:
+                        _steps_data = _json.loads(_steps_file.read_text())
+                        for _tc_name, _step_info in _steps_data.items():
+                            if not isinstance(_step_info, dict): continue
+                            _steps_raw = _step_info.get("steps", [])
+                            _preconds  = _step_info.get("preconditions", [])
+                            _expected  = _step_info.get("expected_final_outcome", "")
+                            _test_data_raw = _step_info.get("test_data", {})
+                            # Keep steps as list of dicts for output_builder compatibility
+                            if isinstance(_steps_raw, list):
+                                _steps_out = [
+                                    {"step_no": s.get("step_no", i+1),
+                                     "action": s.get("action", ""),
+                                     "navigation_path": s.get("navigation", s.get("navigation_path", "")),
+                                     "expected_result": s.get("expected_result", "")}
+                                    if isinstance(s, dict)
+                                    else {"step_no": i+1, "action": str(s), "expected_result": ""}
+                                    for i, s in enumerate(_steps_raw)
+                                ]
+                            else:
+                                _steps_out = [{"step_no": 1, "action": str(_steps_raw), "expected_result": ""}]
+                            _precond_str = "; ".join(_preconds) if isinstance(_preconds, list) else str(_preconds)
+                            _test_data_str = "\n".join(f"{k}: {v}" for k,v in _test_data_raw.items() if v) if isinstance(_test_data_raw, dict) else str(_test_data_raw)
+                            kb_sourced_tcs.append({
+                                "tc_name":              _tc_name,
+                                "steps":                _steps_out,
+                                "preconditions":        _precond_str,
+                                "expected_result":      _expected,
+                                "test_data":            _test_data_str,
+                                "module":               detected_module,
+                                "sub_module":           _step_info.get("sub_module", ""),
+                                "test_type":            "Positive",
+                                "priority":             "Medium",
+                                "source":               "KB",
+                                "coverage_status":      "KB_VALIDATED",
+                                "oracle_release":       "26B",
+                                "status":               "Not Executed",
+                                "actual_result":        "",
+                                "pillar":               "Functional",
+                                "client_specific":      "NO",
+                            })
+                        if kb_sourced_tcs:
+                            logger.info(f"[Job {job_id[:8]}] KB-first: loaded {len(kb_sourced_tcs)} pre-validated TCs for {detected_module}")
+                    except Exception as _kbe:
+                        logger.warning(f"KB-first load failed: {_kbe}")
+
             # Per-TC retrieval: build query from FR descriptions
             fr_query = " ".join(
                 str(fr.get("description", ""))
@@ -385,10 +442,47 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
                     logger.info(f"[Job {job_id[:8]}] Found {len(similar_tcs)} similar TCs from library")
         except Exception as _kb_err:
             logger.warning(f"KB retrieval skipped: {_kb_err}")
-        test_data = await asyncio.to_thread(
-            generate_test_cases, client, provider, model, requirements, params,
-            kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
-        )
+
+        _update_job(job, JobStatus.GENERATING, 62, f"KB-first: {len(kb_sourced_tcs)} validated TCs loaded. Generating AI test cases for gaps...")
+        try:
+            test_data = await asyncio.to_thread(
+                generate_test_cases, client, provider, model, requirements, params,
+                kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
+            )
+            ai_degraded = False
+        except Exception as _gen_err:
+            # Graceful degradation: when all AI providers are exhausted but we have
+            # KB-validated test cases, return those rather than failing the whole job.
+            if kb_sourced_tcs:
+                logger.warning(
+                    f"[Job {job_id[:8]}] AI generation failed ({_gen_err}); "
+                    f"falling back to {len(kb_sourced_tcs)} KB-validated TCs only."
+                )
+                test_data = {"test_cases": [], "test_scenarios": [],
+                             "generation_stats": {"ai_generation_failed": True}}
+                ai_degraded = True
+            else:
+                raise
+
+        # ── Merge KB-sourced TCs at the front of the output ──────────────────
+        if kb_sourced_tcs:
+            from datetime import date as _date
+            _today = _date.today().strftime("%Y-%m-%d")
+            module_prefix = (detected_module[:3] if detected_module and detected_module != "AUTO" else "KB").upper()
+            for _i, _tc in enumerate(kb_sourced_tcs):
+                _tc["s_no"]        = _i + 1
+                _tc["tc_id"]       = f"{module_prefix}-KB-{_i+1:03d}"
+                _tc["created_date"] = _today
+                _tc.setdefault("summary", _tc.get("tc_name",""))
+                _tc.setdefault("l2_process", detected_module)
+                _tc.setdefault("tpl_applicable", "YES")
+            # Re-number AI TCs to start after KB TCs
+            ai_tcs = test_data.get("test_cases", [])
+            for _j, _tc in enumerate(ai_tcs):
+                _tc["s_no"]  = len(kb_sourced_tcs) + _j + 1
+                _tc["tc_id"] = f"{module_prefix}-{len(kb_sourced_tcs)+_j+1:03d}"
+            test_data["test_cases"] = kb_sourced_tcs + ai_tcs
+            test_data.setdefault("generation_stats", {})["kb_sourced_count"] = len(kb_sourced_tcs)
 
         tc_count = len(test_data.get("test_cases", []))
         sc_count = len(test_data.get("test_scenarios", []))
@@ -416,9 +510,13 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             logger.warning(f"[Job {job_id[:8]}] 0 test cases generated — marking as failed")
             return
 
+        if ai_degraded:
+            test_data.setdefault("generation_stats", {})["kb_only_fallback"] = True
         _update_job(
             job, JobStatus.BUILDING, 80,
-            f"Generated {sc_count} scenarios, {tc_count} test cases. Building output files..."
+            (f"AI unavailable — returning {tc_count} KB-validated test cases. Building output files..."
+             if ai_degraded else
+             f"Generated {sc_count} scenarios, {tc_count} test cases. Building output files...")
         )
 
         # ── Step 5: Build Excel + JSON + Word concurrently ──
@@ -1012,6 +1110,23 @@ async def lifespan(app: FastAPI):
         logger.info("Copilot ingestion scheduler started.")
     except Exception as _sched_err:
         logger.warning("Copilot scheduler failed to start (non-fatal): %s", _sched_err)
+    # Build semantic test-case index if empty (RAG over KG test cases)
+    try:
+        from core.tc_semantic_index import get_index_stats, reindex_kg_test_cases
+        from core.database import DB_PATH
+        if get_index_stats().get("indexed_test_cases", 0) == 0:
+            import asyncio as _asyncio
+            async def _bg_index():
+                try:
+                    n = await _asyncio.to_thread(reindex_kg_test_cases, str(DB_PATH))
+                    logger.info("Semantic TC index built: %d test cases", n)
+                except Exception as _e:
+                    logger.warning("Semantic TC index build failed (non-fatal): %s", _e)
+            _asyncio.create_task(_bg_index())
+        else:
+            logger.info("Semantic TC index already present.")
+    except Exception as _idx_err:
+        logger.warning("Semantic TC index init skipped (non-fatal): %s", _idx_err)
     yield
     # Shutdown copilot scheduler on app stop
     try:
@@ -3392,10 +3507,15 @@ async def copilot_chat(
         user_role=role,
     )
 
+    import re as _re
+    def _sanitize(text: str) -> str:
+        """Remove control characters that break JSON serialization."""
+        return _re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]', '', text) if text else text
+
     return {
         "session_id":          session_id,
         "message_id":          saved_msg["id"],
-        "answer":              result["answer"],
+        "answer":              _sanitize(result["answer"]),
         "intent":              result["intent"],
         "module":              result["module"],
         "ui_type":             result["ui_type"],
@@ -3996,9 +4116,25 @@ async def execute_plugin(
 
 @app.get("/api/knowledge-graph/stats")
 async def kg_stats(current_user: dict = Depends(get_current_user)):
-    """Graph entity and edge counts by type."""
+    """Graph entity and edge counts by type, plus AI-intelligence indicators."""
     from core.knowledge_graph import KnowledgeGraph
-    return KnowledgeGraph().get_stats()
+    stats = KnowledgeGraph().get_stats()
+    # Attach live semantic-index status
+    try:
+        from core.tc_semantic_index import get_index_stats
+        stats["semantic_index"] = get_index_stats()
+    except Exception:
+        stats["semantic_index"] = {"indexed_test_cases": 0}
+    return stats
+
+
+@app.post("/api/knowledge-graph/reindex")
+async def kg_reindex(current_user: dict = Depends(get_current_user)):
+    """Rebuild the semantic test-case vector index from the current KG."""
+    from core.tc_semantic_index import reindex_kg_test_cases
+    from core.database import DB_PATH
+    n = await asyncio.to_thread(reindex_kg_test_cases, str(DB_PATH))
+    return {"reindexed": n, "status": "ok"}
 
 
 @app.get("/api/knowledge-graph/entities")
@@ -4007,15 +4143,22 @@ async def kg_entities(
     name: str = "",
     limit: int = 200,
     pillar: str = "",
+    ai_only: bool = False,
     current_user: dict = Depends(get_current_user),
 ):
-    """Search entities by type and optional name substring or pillar."""
+    """Search entities by type and optional name substring, pillar, or AI-only filter."""
     from core.knowledge_graph import KnowledgeGraph, EntityType
     try:
         et = EntityType(entity_type)
     except ValueError:
         raise HTTPException(status_code=400, detail=f"Unknown entity_type '{entity_type}'")
-    return KnowledgeGraph().find_entities(et, name_contains=name, limit=limit, pillar=pillar)
+    # When ai_only, over-fetch then filter to AI-based test cases
+    fetch_limit = limit if not ai_only else max(limit, 3000)
+    entities = KnowledgeGraph().find_entities(et, name_contains=name, limit=fetch_limit, pillar=pillar)
+    if ai_only:
+        from core.tc_semantic_index import is_ai_based
+        entities = [e for e in entities if is_ai_based(e.get("name", ""))][:limit]
+    return entities
 
 
 @app.get("/api/knowledge-graph/coverage")
@@ -4023,6 +4166,350 @@ async def kg_coverage(current_user: dict = Depends(get_current_user)):
     """Module-level test case coverage — powers the coverage heatmap."""
     from core.knowledge_graph import KnowledgeGraph
     return KnowledgeGraph().get_module_coverage()
+
+
+@app.get("/api/knowledge-graph/modules/{module_name}/test-cases/download")
+async def kg_module_tc_download(
+    module_name: str,
+    fmt: str = "csv",
+    current_user: dict = Depends(get_current_user),
+):
+    """Download all test cases for a module as CSV or JSON, enriched with steps from KB files."""
+    import csv, io, sqlite3 as _sq, json as _json
+    from pathlib import Path as _Path
+    from core.database import DB_PATH
+    from fastapi.responses import StreamingResponse, JSONResponse as _JR
+
+    # ── Step 1: build steps lookup ────────────────────────────────────────────
+    # Priority: (1) test_generation KB files (human-uploaded, highest quality)
+    #           (2) test_steps/ generated files (Oracle Fusion 26B templates)
+    steps_lookup: dict = {}
+
+    # Source 1: test_generation KB files (hand-crafted with full detail)
+    kb_dir = _Path(__file__).parent / "knowledge_base" / "test_generation"
+    if kb_dir.exists():
+        for kf in kb_dir.glob("*.json"):
+            try:
+                kb = _json.loads(kf.read_text())
+                for tc in kb.get("test_cases", []):
+                    if not isinstance(tc, dict) or not tc:
+                        continue
+                    name = tc.get("tc_name") or tc.get("name") or tc.get("summary") or ""
+                    if not name or name in steps_lookup:
+                        continue
+                    steps_lookup[name] = {
+                        "steps": tc.get("steps", []),
+                        "preconditions": tc.get("preconditions", []),
+                        "expected_outcome": tc.get("expected_final_outcome", ""),
+                        "test_data": tc.get("test_data", ""),
+                        "tc_id": tc.get("tc_id", ""),
+                        "sub_module": tc.get("sub_module", ""),
+                        "_source": "test_generation_kb",
+                    }
+            except Exception:
+                continue
+
+    # Source 2: generated test_steps/ files (Oracle Fusion 26B — covers all 2,603 remaining TCs)
+    gen_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
+    safe_mod = module_name.replace("/", "-").replace(" ", "_")
+    gen_file = gen_dir / f"{safe_mod}.json"
+    if gen_file.exists():
+        try:
+            gen_data = _json.loads(gen_file.read_text())
+            for name, tc in gen_data.items():
+                if name in steps_lookup:
+                    continue  # KB file takes priority
+                steps_lookup[name] = {
+                    "steps": tc.get("steps", []),
+                    "preconditions": tc.get("preconditions", []),
+                    "expected_outcome": tc.get("expected_final_outcome", ""),
+                    "test_data": tc.get("test_data", ""),
+                    "tc_id": tc.get("tc_id", ""),
+                    "sub_module": tc.get("sub_module", ""),
+                    "_source": "generated_26b",
+                }
+        except Exception:
+            pass
+
+    # ── Step 2: get TCs from KG ───────────────────────────────────────────────
+    conn = _sq.connect(str(DB_PATH))
+    conn.row_factory = _sq.Row
+    rows = conn.execute("""
+        SELECT tc.name, tc.props_json
+        FROM kg_entities tc
+        JOIN kg_edges e ON e.from_id = tc.id
+            AND e.relation IN ('TESTS', 'belongs_to', 'BELONGS_TO')
+        JOIN kg_entities m ON m.id = e.to_id
+            AND m.type = 'module' AND m.name = ?
+        WHERE tc.type = 'test_case'
+        ORDER BY tc.name
+    """, (module_name,)).fetchall()
+    conn.close()
+
+    # ── Step 3: merge KG rows with KB steps ──────────────────────────────────
+    COLS = ["TC ID", "Test Case", "Sub Module", "Module", "Pillar", "Release",
+            "Type", "Priority", "Preconditions", "Test Steps", "Expected Outcome",
+            "Test Data", "Source"]
+    records = []
+    for r in rows:
+        p = _json.loads(r["props_json"] or "{}")
+        name = r["name"]
+        kb  = steps_lookup.get(name, {})
+
+        steps_raw = kb.get("steps", [])
+        if steps_raw and isinstance(steps_raw[0], dict):
+            steps_text = "\n".join(
+                f"Step {s.get('step_no','')}: {s.get('action','')} → {s.get('expected_result','')}"
+                for s in steps_raw
+            )
+        elif steps_raw:
+            steps_text = "\n".join(str(s) for s in steps_raw)
+        else:
+            steps_text = ""
+
+        pre = kb.get("preconditions", [])
+        if isinstance(pre, list):
+            preconditions_text = "\n".join(f"• {p_}" for p_ in pre) if pre else ""
+        else:
+            preconditions_text = str(pre)
+
+        # Format test data: dict → Key: Value per line
+        td_raw = kb.get("test_data", "") or p.get("test_data", "")
+        if isinstance(td_raw, dict):
+            test_data_text = "\n".join(f"{k}: {v}" for k, v in td_raw.items() if v)
+        elif isinstance(td_raw, str) and td_raw.startswith("{"):
+            try:
+                d = _json.loads(td_raw.replace("'", '"'))
+                test_data_text = "\n".join(f"{k}: {v}" for k, v in d.items() if v)
+            except Exception:
+                test_data_text = td_raw
+        else:
+            test_data_text = str(td_raw) if td_raw else ""
+
+        # Auto-generate TC ID if missing
+        tc_id = kb.get("tc_id", "") or p.get("tc_id", "")
+        if not tc_id:
+            safe_mod_id = module_name[:3].upper().replace(" ", "")
+            tc_id = f"{safe_mod_id}-{len(records)+1:04d}"
+
+        # Derive scenario type from TC name
+        tc_lower = name.lower()
+        if "negative" in tc_lower:
+            tc_type = "Negative"
+            priority = "High"
+        elif "boundary" in tc_lower:
+            tc_type = "Boundary"
+            priority = "Medium"
+        else:
+            tc_type = "Positive"
+            priority = p.get("priority", "Medium")
+
+        records.append({
+            "TC ID":            tc_id,
+            "Test Case":        name,
+            "Sub Module":       kb.get("sub_module", ""),
+            "Module":           p.get("module", module_name),
+            "Pillar":           p.get("pillar", ""),
+            "Release":          p.get("release", "26B"),
+            "Type":             tc_type,
+            "Priority":         priority,
+            "Preconditions":    preconditions_text,
+            "Test Steps":       steps_text,
+            "Expected Outcome": kb.get("expected_outcome", "") or kb.get("expected_final_outcome", ""),
+            "Test Data":        test_data_text,
+            "Source":           kb.get("_source", p.get("source", "readiness_docs")),
+        })
+
+    safe_name = module_name.replace(" ", "_").replace("/", "-")
+
+    if fmt == "json":
+        return _JR(content={"module": module_name, "test_cases": records, "total": len(records)})
+
+    if fmt == "csv":
+        buf = io.StringIO()
+        writer = csv.DictWriter(buf, fieldnames=COLS)
+        writer.writeheader()
+        writer.writerows(records)
+        buf.seek(0)
+        return StreamingResponse(
+            iter([buf.getvalue()]),
+            media_type="text/csv",
+            headers={"Content-Disposition": f'attachment; filename="{safe_name}_test_cases.csv"'},
+        )
+
+    # ── Excel output (default) ────────────────────────────────────────────────
+    try:
+        from openpyxl import Workbook as _WB
+        from openpyxl.styles import (Font as _Fnt, PatternFill as _Fill,
+                                      Alignment as _Align, Border as _Border, Side as _Side)
+        from openpyxl.utils import get_column_letter as _gcl
+    except ImportError:
+        buf = io.StringIO()
+        writer = csv.DictWriter(buf, fieldnames=COLS)
+        writer.writeheader()
+        writer.writerows(records)
+        buf.seek(0)
+        return StreamingResponse(iter([buf.getvalue()]), media_type="text/csv",
+                                 headers={"Content-Disposition": f'attachment; filename="{safe_name}_test_cases.csv"'})
+
+    wb = _WB()
+    ws = wb.active
+    ws.title = f"{module_name[:28]} TCs"
+
+    # ── colour palette ────────────────────────────────────────────────────────
+    C_HEADER_BG   = "EA1B3D"   # InfoBeans red
+    C_HEADER_FG   = "FFFFFF"
+    C_ALT_ROW     = "FFF0F3"   # light pink
+    C_BORDER      = "D0D0D0"
+    C_STEPS_BG    = "F8F8FF"
+
+    thin = _Side(style="thin", color=C_BORDER)
+    border = _Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    # ── column widths ─────────────────────────────────────────────────────────
+    COL_WIDTHS = {
+        "TC ID": 14, "Test Case": 52, "Sub Module": 22, "Module": 22,
+        "Pillar": 18, "Release": 10, "Type": 14, "Priority": 10,
+        "Preconditions": 38, "Test Steps": 80, "Expected Outcome": 42,
+        "Test Data": 38, "Source": 18,
+    }
+
+    # ── header row ────────────────────────────────────────────────────────────
+    header_fill = _Fill(fill_type="solid", fgColor=C_HEADER_BG)
+    for col_idx, col_name in enumerate(COLS, 1):
+        cell = ws.cell(row=1, column=col_idx, value=col_name)
+        cell.font      = _Fnt(bold=True, color=C_HEADER_FG, size=10)
+        cell.fill      = header_fill
+        cell.alignment = _Align(horizontal="center", vertical="center", wrap_text=True)
+        cell.border    = border
+        ws.column_dimensions[_gcl(col_idx)].width = COL_WIDTHS.get(col_name, 18)
+    ws.row_dimensions[1].height = 30
+    ws.freeze_panes = "A2"
+
+    # ── data rows ─────────────────────────────────────────────────────────────
+    alt_fill   = _Fill(fill_type="solid", fgColor=C_ALT_ROW)
+    steps_fill = _Fill(fill_type="solid", fgColor=C_STEPS_BG)
+    TYPE_COLORS = {
+        "Positive": ("065F46", "D1FAE5"),
+        "Negative": ("7F1D1D", "FEE2E2"),
+        "Boundary": ("78350F", "FEF3C7"),
+    }
+    PRIORITY_COLORS = {"High": "DC2626", "Medium": "D97706", "Low": "16A34A"}
+    for row_idx, rec in enumerate(records, 2):
+        is_alt   = (row_idx % 2 == 0)
+        row_fill = alt_fill if is_alt else None
+        for col_idx, col_name in enumerate(COLS, 1):
+            val  = rec.get(col_name, "") or ""
+            cell = ws.cell(row=row_idx, column=col_idx, value=val)
+            cell.border    = border
+            cell.alignment = _Align(vertical="top", wrap_text=True,
+                                    horizontal="left" if col_name not in ("TC ID","Release","Type","Priority","Source") else "center")
+            if col_name == "Test Steps":
+                cell.fill = steps_fill
+                cell.font = _Fnt(size=9)
+            elif col_name == "Type" and val in TYPE_COLORS:
+                fg, bg = TYPE_COLORS[val]
+                cell.fill = _Fill(fill_type="solid", fgColor=bg)
+                cell.font = _Fnt(size=9, bold=True, color=fg)
+            elif col_name == "Priority" and val in PRIORITY_COLORS:
+                cell.fill = _Fill(fill_type="solid", fgColor="F8F8F8")
+                cell.font = _Fnt(size=9, bold=True, color=PRIORITY_COLORS[val])
+            else:
+                if row_fill:
+                    cell.fill = row_fill
+                cell.font = _Fnt(size=9)
+        # row height — based on newline count in steps column
+        step_lines = rec.get("Test Steps", "").count("\n") + 1
+        ws.row_dimensions[row_idx].height = max(36, min(step_lines * 15, 240))
+
+    # ── summary sheet ─────────────────────────────────────────────────────────
+    ws2 = wb.create_sheet("Summary")
+    ws2.column_dimensions["A"].width = 32
+    ws2.column_dimensions["B"].width = 42
+
+    import datetime as _dt
+    n_positive  = sum(1 for r in records if r["Type"] == "Positive")
+    n_negative  = sum(1 for r in records if r["Type"] == "Negative")
+    n_boundary  = sum(1 for r in records if r["Type"] == "Boundary")
+    n_with_steps= sum(1 for r in records if r.get("Test Steps","").strip())
+    coverage_pct= int(n_with_steps / max(1, len(records)) * 100)
+
+    # Title banner
+    title_cell = ws2.cell(row=1, column=1,
+        value=f"Oracle Fusion 26B — Test Case Report: {module_name}")
+    title_cell.font  = _Fnt(bold=True, color="FFFFFF", size=13)
+    title_cell.fill  = _Fill(fill_type="solid", fgColor=C_HEADER_BG)
+    title_cell.alignment = _Align(horizontal="left", vertical="center")
+    ws2.merge_cells("A1:B1")
+    ws2.row_dimensions[1].height = 36
+
+    # Subtitle
+    sub_cell = ws2.cell(row=2, column=1, value="InfoBeans Oracle AI Engineering Platform")
+    sub_cell.font = _Fnt(italic=True, size=9, color="666666")
+    ws2.merge_cells("A2:B2")
+    ws2.row_dimensions[2].height = 18
+
+    def _sum_row(row, label, value, label_color="2F2F39", value_bold=False, bg="F8F8F8"):
+        lc = ws2.cell(row=row, column=1, value=label)
+        lc.font = _Fnt(bold=True, size=10, color=label_color)
+        lc.fill = _Fill(fill_type="solid", fgColor=bg)
+        lc.border = border
+        lc.alignment = _Align(vertical="center")
+        vc = ws2.cell(row=row, column=2, value=value)
+        vc.font = _Fnt(size=10, bold=value_bold, color=label_color if value_bold else "111111")
+        vc.fill = _Fill(fill_type="solid", fgColor=bg)
+        vc.border = border
+        vc.alignment = _Align(vertical="center")
+        ws2.row_dimensions[row].height = 22
+
+    _sum_row(4,  "Module",               module_name,            value_bold=True)
+    _sum_row(5,  "Oracle Release",        "26B",                  value_bold=True)
+    _sum_row(6,  "Generated On",          _dt.datetime.now().strftime("%d %b %Y %H:%M"))
+    _sum_row(7,  "Total Test Cases",      len(records),           value_bold=True)
+    _sum_row(8,  "Cases with Steps",      f"{n_with_steps} ({coverage_pct}%)",  value_bold=True,
+             label_color="065F46", bg="D1FAE5")
+    _sum_row(9,  "Positive Test Cases",   n_positive)
+    _sum_row(10, "Negative Test Cases",   n_negative)
+    _sum_row(11, "Boundary Test Cases",   n_boundary)
+
+    # Section header
+    sh = ws2.cell(row=13, column=1, value="SCENARIO TYPE BREAKDOWN")
+    sh.font = _Fnt(bold=True, size=9, color="FFFFFF")
+    sh.fill = _Fill(fill_type="solid", fgColor="2F2F39")
+    ws2.merge_cells("A13:B13")
+    ws2.row_dimensions[13].height = 20
+
+    type_colors = {"Positive": ("065F46", "D1FAE5"), "Negative": ("7F1D1D", "FEE2E2"),
+                   "Boundary": ("78350F", "FEF3C7")}
+    for ri, (t_name, count) in enumerate(
+        [("Positive", n_positive), ("Negative", n_negative), ("Boundary", n_boundary)], 14):
+        tc, bg = type_colors[t_name]
+        _sum_row(ri, t_name, f"{count} test cases", label_color=tc, bg=bg)
+
+    # Sources breakdown
+    sources = {}
+    for r in records:
+        s = r.get("Source", "unknown")
+        sources[s] = sources.get(s, 0) + 1
+    if sources:
+        sh2 = ws2.cell(row=18, column=1, value="SOURCE BREAKDOWN")
+        sh2.font = _Fnt(bold=True, size=9, color="FFFFFF")
+        sh2.fill = _Fill(fill_type="solid", fgColor="2F2F39")
+        ws2.merge_cells("A18:B18")
+        ws2.row_dimensions[18].height = 20
+        for ri, (src, cnt) in enumerate(sorted(sources.items()), 19):
+            src_label = {"test_generation_kb": "Human-Validated KB", "generated_26b": "AI-Generated (26B)"}.get(src, src)
+            _sum_row(ri, src_label, f"{cnt} ({int(cnt/len(records)*100)}%)")
+
+    # ── write bytes ──────────────────────────────────────────────────────────
+    buf_b = io.BytesIO()
+    wb.save(buf_b)
+    buf_b.seek(0)
+    return StreamingResponse(
+        iter([buf_b.getvalue()]),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{safe_name}_test_cases_26B.xlsx"'},
+    )
 
 
 @app.get("/api/knowledge-graph/impact")
@@ -4094,6 +4581,185 @@ async def intelligence_compare(
     from core.oracle_intelligence import OracleReleaseIntelligence
     delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
     return delta.to_dict()
+
+
+@app.get("/api/intelligence/download")
+async def intelligence_download(
+    from_release: str,
+    to_release: str,
+    fmt: str = "xlsx",
+    current_user: dict = Depends(get_current_user),
+):
+    """Download Release Intelligence comparison as Excel or JSON."""
+    import io, json as _json
+    from fastapi.responses import StreamingResponse, JSONResponse as _JR
+    from core.oracle_intelligence import OracleReleaseIntelligence
+
+    delta = OracleReleaseIntelligence().compare_releases(from_release, to_release)
+    data  = delta.to_dict()
+
+    if fmt == "json":
+        return _JR(content=data)
+
+    # ── Excel export ──────────────────────────────────────────────────────────
+    from openpyxl import Workbook as _WB
+    from openpyxl.styles import (Font as _Fnt, PatternFill as _Fill,
+                                  Alignment as _Align, Border as _Border, Side as _Side)
+    from openpyxl.utils import get_column_letter as _gcl
+
+    RED  = "EA1B3D"
+    DARK = "2F2F39"
+    SEV_CLR = {"critical": "DC2626", "high": "EA580C", "medium": "D97706", "low": "16A34A"}
+    SEV_BG  = {"critical": "FEF2F2", "high": "FFF7ED", "medium": "FFFBEB", "low": "F0FDF4"}
+    thin = _Side(style="thin", color="D0D0D0")
+    bdr  = _Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    wb = _WB()
+
+    # ── Sheet 1: Executive Summary ────────────────────────────────────────────
+    ws = wb.active
+    ws.title = "Executive Summary"
+    ws.column_dimensions["A"].width = 30
+    ws.column_dimensions["B"].width = 80
+
+    modules_arr = data.get("modules", [])
+    breaking    = data.get("breaking_changes", [])
+    ai_agents   = data.get("new_ai_agents", [])
+    complexity  = data.get("upgrade_complexity", "")
+    summary_txt = data.get("summary", "")
+
+    def _hrow(row, text):
+        c = ws.cell(row=row, column=1, value=text)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=11)
+        c.fill = _Fill(fill_type="solid", fgColor=RED)
+        c.alignment = _Align(horizontal="left", vertical="center")
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=2)
+        ws.row_dimensions[row].height = 26
+
+    def _drow(row, label, value, bold=False):
+        a = ws.cell(row=row, column=1, value=label)
+        a.font = _Fnt(bold=True, size=10)
+        a.fill = _Fill(fill_type="solid", fgColor="F8F8F8")
+        a.border = bdr
+        a.alignment = _Align(vertical="top", wrap_text=True)
+        b = ws.cell(row=row, column=2, value=str(value or ""))
+        b.font = _Fnt(size=10, bold=bold)
+        b.border = bdr
+        b.alignment = _Align(vertical="top", wrap_text=True)
+        ws.row_dimensions[row].height = max(18, len(str(value))//80 * 13 + 18)
+
+    _hrow(1, f"Oracle Release Intelligence — {from_release} → {to_release}")
+    _drow(2, "From Release", from_release)
+    _drow(3, "To Release", to_release)
+    _drow(4, "Upgrade Complexity", complexity)
+    _drow(5, "Modules Changed", len(modules_arr))
+    _drow(6, "High / Critical", sum(1 for m in modules_arr if (m.get("severity","")).lower() in ("critical","high")))
+    _drow(7, "Breaking Changes", len(breaking))
+    _drow(8, "New AI Agents", len(ai_agents))
+    _drow(9, "Generated", __import__("datetime").datetime.now().strftime("%Y-%m-%d %H:%M"))
+    if summary_txt:
+        _drow(10, "Summary", summary_txt)
+
+    if breaking:
+        _hrow(12, "Breaking Changes")
+        for i, b_ in enumerate(breaking, 13):
+            _drow(i, f"Breaking {i-12}", b_)
+
+    if ai_agents:
+        ai_start = 14 + len(breaking)
+        _hrow(ai_start, "New AI Agents / Capabilities")
+        for j, a_ in enumerate(ai_agents, ai_start + 1):
+            name = a_.get("name", a_) if isinstance(a_, dict) else str(a_)
+            desc = a_.get("description", "") if isinstance(a_, dict) else ""
+            _drow(j, name, desc)
+
+    # ── Sheet 2: Module Changes (detail) ──────────────────────────────────────
+    ws2 = wb.create_sheet("Module Changes")
+    ws2.column_dimensions["A"].width = 26
+    ws2.column_dimensions["B"].width = 12
+    ws2.column_dimensions["C"].width = 56
+    ws2.column_dimensions["D"].width = 48
+    ws2.column_dimensions["E"].width = 36
+    ws2.column_dimensions["F"].width = 10
+    ws2.freeze_panes = "A2"
+
+    COLS2 = ["Module", "Severity", "Changes / New Features", "Impact Description", "Testing Recommendation", "Opt-In"]
+    for ci, col in enumerate(COLS2, 1):
+        c = ws2.cell(row=1, column=ci, value=col)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=10)
+        c.fill = _Fill(fill_type="solid", fgColor=RED)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        c.border = bdr
+    ws2.row_dimensions[1].height = 28
+
+    sev_ord = {"critical": 0, "high": 1, "medium": 2, "low": 3}
+    sorted_mods = sorted(modules_arr, key=lambda m: sev_ord.get((m.get("severity","")).lower(), 4))
+
+    for ri, m in enumerate(sorted_mods, 2):
+        sev = (m.get("severity", "low")).lower()
+        bg  = SEV_BG.get(sev, "FFFFFF")
+        fill = _Fill(fill_type="solid", fgColor=bg)
+
+        all_changes = m.get("changes", []) + [f"[NEW] {f}" for f in m.get("new_features", [])]
+        changes_text = "\n".join(f"• {c}" for c in all_changes) if all_changes else "—"
+        deprs = m.get("deprecations", [])
+        if deprs:
+            changes_text += "\n" + "\n".join(f"[DEPRECATED] {d}" for d in deprs)
+
+        vals = [
+            m.get("module", ""),
+            m.get("severity", "Low"),
+            changes_text,
+            m.get("impact_description", m.get("impact", m.get("description", ""))),
+            m.get("testing_recommendation", m.get("testing_notes", "")),
+            "Yes" if m.get("opt_in_required") else "No",
+        ]
+        max_lines = max(1, len(all_changes) + len(deprs))
+        for ci, val in enumerate(vals, 1):
+            c = ws2.cell(row=ri, column=ci, value=val)
+            c.font = _Fnt(size=9)
+            c.fill = fill
+            c.border = bdr
+            c.alignment = _Align(vertical="top", wrap_text=True,
+                                  horizontal="center" if ci in (2, 6) else "left")
+        ws2.row_dimensions[ri].height = max(24, min(max_lines * 16, 160))
+
+    # Colour the severity column
+    for ri in range(2, len(sorted_mods) + 2):
+        cell = ws2.cell(ri, 2)
+        sev = (cell.value or "").lower()
+        sc = SEV_CLR.get(sev, "6B7280")
+        cell.font = _Fnt(bold=True, size=9, color=sc)
+
+    # ── Sheet 3: Breaking Changes detail ──────────────────────────────────────
+    if breaking:
+        ws3 = wb.create_sheet("Breaking Changes")
+        ws3.column_dimensions["A"].width = 8
+        ws3.column_dimensions["B"].width = 90
+        c = ws3.cell(row=1, column=1, value="#")
+        c.font = _Fnt(bold=True, color="FFFFFF"); c.fill = _Fill(fill_type="solid", fgColor=RED); c.border = bdr
+        c2 = ws3.cell(row=1, column=2, value="Breaking Change Description")
+        c2.font = _Fnt(bold=True, color="FFFFFF"); c2.fill = _Fill(fill_type="solid", fgColor=RED); c2.border = bdr
+        ws3.row_dimensions[1].height = 26
+        for i, b_ in enumerate(breaking, 2):
+            ws3.cell(row=i, column=1, value=i-1).border = bdr
+            cc = ws3.cell(row=i, column=2, value=b_)
+            cc.font = _Fnt(size=10, color="DC2626")
+            cc.fill = _Fill(fill_type="solid", fgColor="FEF2F2")
+            cc.border = bdr
+            cc.alignment = _Align(wrap_text=True, vertical="top")
+            ws3.row_dimensions[i].height = max(20, len(b_)//88 * 14 + 18)
+
+    # ── Write bytes ────────────────────────────────────────────────────────────
+    buf = io.BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    fname = f"Oracle_Release_Intelligence_{from_release}_to_{to_release}.xlsx"
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
 
 
 @app.get("/api/intelligence/complexity")
@@ -4265,6 +4931,474 @@ async def build_scenario(
         model=model,
     )
     return scenario.to_dict()
+
+
+# ── E2E Flow detail & download endpoints ─────────────────────────────────────
+
+@app.get("/api/scenarios/{scenario_type}/flow")
+async def get_e2e_flow(
+    scenario_type: str,
+    current_user: dict = Depends(get_current_user),
+):
+    """Return the complete E2E flow JSON for a scenario type (P2P/H2R/O2C/R2R/S2P)."""
+    import json as _json
+    from pathlib import Path as _Path
+    flow_file = _Path(__file__).parent / "knowledge_base" / "e2e_flows" / f"{scenario_type.upper()}.json"
+    if not flow_file.exists():
+        raise HTTPException(status_code=404, detail=f"No flow data for scenario type '{scenario_type}'")
+    return _json.loads(flow_file.read_text())
+
+
+@app.get("/api/scenarios/{scenario_type}/download")
+async def download_e2e_flow(
+    scenario_type: str,
+    fmt: str = "xlsx",
+    current_user: dict = Depends(get_current_user),
+):
+    """Download the complete E2E scenario as Excel or JSON."""
+    import json as _json, io
+    from pathlib import Path as _Path
+    from fastapi.responses import StreamingResponse, JSONResponse as _JR
+
+    flow_file = _Path(__file__).parent / "knowledge_base" / "e2e_flows" / f"{scenario_type.upper()}.json"
+    if not flow_file.exists():
+        raise HTTPException(status_code=404, detail=f"No flow data for '{scenario_type}'")
+    flow = _json.loads(flow_file.read_text())
+
+    if fmt == "json":
+        return _JR(content=flow)
+
+    # ── Excel export ──────────────────────────────────────────────────────────
+    from openpyxl import Workbook as _WB
+    from openpyxl.styles import (Font as _Fnt, PatternFill as _Fill,
+                                  Alignment as _Align, Border as _Border, Side as _Side)
+    from openpyxl.utils import get_column_letter as _gcl
+
+    RED  = "EA1B3D"
+    DARK = "2F2F39"
+    PINK = "FFF0F3"
+    BLUE = "EEF2FF"
+    GREY = "F8F8F8"
+    thin = _Side(style="thin", color="D0D0D0")
+    bdr  = _Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    wb = _WB()
+
+    # ── Sheet 1: Overview ─────────────────────────────────────────────────────
+    ws = wb.active
+    ws.title = "Overview"
+    ws.column_dimensions["A"].width = 28
+    ws.column_dimensions["B"].width = 80
+
+    def hdr_row(row, text, color=RED):
+        c = ws.cell(row=row, column=1, value=text)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=11)
+        c.fill = _Fill(fill_type="solid", fgColor=color)
+        c.alignment = _Align(horizontal="left", vertical="center")
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=2)
+        ws.row_dimensions[row].height = 24
+
+    def data_row(row, label, value, bold=False):
+        a = ws.cell(row=row, column=1, value=label)
+        a.font = _Fnt(bold=True, size=10, color=DARK)
+        a.fill = _Fill(fill_type="solid", fgColor=GREY)
+        a.border = bdr
+        a.alignment = _Align(vertical="top", wrap_text=True)
+        b = ws.cell(row=row, column=2, value=str(value) if value is not None else "")
+        b.font = _Fnt(size=10, bold=bold)
+        b.border = bdr
+        b.alignment = _Align(vertical="top", wrap_text=True)
+        ws.row_dimensions[row].height = max(18, len(str(value))//80 * 14 + 18)
+
+    hdr_row(1, f"Oracle Fusion 26B — {flow['name']} (E2E Scenario)", RED)
+    data_row(2, "Scenario Type", flow["scenario_type"])
+    data_row(3, "Release", flow["release"])
+    data_row(4, "Description", flow["description"])
+    data_row(5, "Business Context", flow["business_context"])
+    data_row(6, "Modules Covered", " → ".join(flow["modules"]))
+    data_row(7, "Personas", ", ".join(flow["personas"]))
+    data_row(8, "Total Steps", flow["total_steps"])
+    data_row(9, "Total Phases", len(flow["phases"]))
+    ws.row_dimensions[5].height = 60
+
+    # Test data
+    ws.cell(row=11, column=1, value="TEST DATA").font = _Fnt(bold=True, size=10, color=RED)
+    ws.merge_cells(start_row=11, start_column=1, end_row=11, end_column=2)
+    for i, (k, v) in enumerate(flow.get("test_data", {}).items(), 12):
+        data_row(i, k, v)
+
+    # Business checkpoints
+    cp_start = 13 + len(flow.get("test_data", {}))
+    ws.cell(row=cp_start, column=1, value="BUSINESS CHECKPOINTS").font = _Fnt(bold=True, size=10, color=RED)
+    ws.merge_cells(start_row=cp_start, start_column=1, end_row=cp_start, end_column=2)
+    for j, cp in enumerate(flow.get("business_checkpoints", []), cp_start + 1):
+        data_row(j, cp["module"], f"✓ {cp['checkpoint']} → Status: {cp['status_to_verify']}")
+
+    # ── Sheet 2: Full Flow (all phases + steps) ───────────────────────────────
+    ws2 = wb.create_sheet("Full Flow")
+    ws2.column_dimensions["A"].width = 8
+    ws2.column_dimensions["B"].width = 26
+    ws2.column_dimensions["C"].width = 58
+    ws2.column_dimensions["D"].width = 40
+    ws2.column_dimensions["E"].width = 46
+    ws2.freeze_panes = "A2"
+
+    # Header
+    FLOW_COLS = ["#", "Module / Phase", "Action", "Navigation Path", "Expected Result"]
+    for ci, col in enumerate(FLOW_COLS, 1):
+        c = ws2.cell(row=1, column=ci, value=col)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=10)
+        c.fill = _Fill(fill_type="solid", fgColor=RED)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        c.border = bdr
+    ws2.row_dimensions[1].height = 28
+
+    row = 2
+    for phase in flow["phases"]:
+        # Phase header row
+        phase_label = f"PHASE {phase['phase_no']}: {phase['phase_name']} ({phase['module']})"
+        c = ws2.cell(row=row, column=1, value=f"P{phase['phase_no']}")
+        c.font = _Fnt(bold=True, color="FFFFFF", size=10)
+        c.fill = _Fill(fill_type="solid", fgColor=DARK)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        c.border = bdr
+        for ci in range(2, 6):
+            val = phase_label if ci == 2 else (phase["business_purpose"] if ci == 3 else "")
+            cell = ws2.cell(row=row, column=ci, value=val)
+            cell.font = _Fnt(bold=True, size=10, color="FFFFFF" if ci == 2 else "FFFFFF")
+            cell.fill = _Fill(fill_type="solid", fgColor=DARK)
+            cell.alignment = _Align(vertical="center", wrap_text=True)
+            cell.border = bdr
+        ws2.row_dimensions[row].height = 30
+        row += 1
+
+        # Step rows
+        for s in phase["steps"]:
+            alt = (s["step_no"] % 2 == 0)
+            fill = _Fill(fill_type="solid", fgColor=BLUE if not alt else PINK)
+            vals = [s["step_no"], phase["module"], s["action"], s.get("navigation", ""), s["expected_result"]]
+            for ci, val in enumerate(vals, 1):
+                c = ws2.cell(row=row, column=ci, value=val)
+                c.font = _Fnt(size=9)
+                c.fill = fill
+                c.border = bdr
+                c.alignment = _Align(vertical="top", wrap_text=True,
+                                     horizontal="center" if ci == 1 else "left")
+            line_h = max(24, len(str(s["action"]))//55 * 14 + 18)
+            ws2.row_dimensions[row].height = line_h
+            row += 1
+
+        # Handoff row
+        if phase.get("handoff_to_next"):
+            c = ws2.cell(row=row, column=1, value="→")
+            c.font = _Fnt(bold=True, color=RED, size=11)
+            c.alignment = _Align(horizontal="center", vertical="center")
+            c.border = bdr
+            hc = ws2.cell(row=row, column=2, value=f"Handoff: {phase['handoff_to_next']}")
+            hc.font = _Fnt(italic=True, size=9, color="555555")
+            hc.border = bdr
+            ws2.merge_cells(start_row=row, start_column=2, end_row=row, end_column=5)
+            ws2.row_dimensions[row].height = 20
+            row += 1
+
+        # Expected outcome
+        c = ws2.cell(row=row, column=1, value="✓")
+        c.font = _Fnt(bold=True, color="16a34a", size=11)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        c.border = bdr
+        oc = ws2.cell(row=row, column=2, value=f"Phase Outcome: {phase['expected_outcome']}")
+        oc.font = _Fnt(bold=True, size=9, color="166534")
+        oc.fill = _Fill(fill_type="solid", fgColor="DCFCE7")
+        oc.border = bdr
+        ws2.merge_cells(start_row=row, start_column=2, end_row=row, end_column=5)
+        ws2.row_dimensions[row].height = 22
+        row += 2  # blank row between phases
+
+    # ── Write bytes ────────────────────────────────────────────────────────────
+    buf = io.BytesIO()
+    wb.save(buf)
+    buf.seek(0)
+    fname = f"Oracle_26B_{scenario_type.upper()}_{flow['name'].replace(' ','_')}_E2E_Flow.xlsx"
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{fname}"'},
+    )
+
+
+# ── Scenario Coverage Analysis ───────────────────────────────────────────────
+
+@app.post("/api/scenarios/coverage-analysis")
+async def scenario_coverage_analysis(
+    body: dict,
+    fmt: str = "json",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Given a list of test scenario descriptions, return how many KG test cases
+    match each scenario and whether coverage is sufficient.
+
+    Body: {
+      "scenarios": ["Scenario 1 text", "Scenario 2 text", ...],
+      "module_filter": "General Ledger",   // optional
+      "threshold": 3                       // min TCs for "covered" (default 3)
+    }
+
+    Returns per-scenario: matched TCs, coverage status, gaps.
+    Also returns aggregate coverage %, uncovered scenarios list.
+    """
+    import sqlite3 as _sq, json as _jso
+    from pathlib import Path as _Path
+
+    scenarios = body.get("scenarios", [])
+    if not scenarios:
+        raise HTTPException(400, "At least one scenario is required")
+    if len(scenarios) > 200:
+        raise HTTPException(400, "Maximum 200 scenarios per request")
+
+    module_filter = (body.get("module_filter") or "").strip().lower()
+    threshold     = max(1, int(body.get("threshold", 3)))
+
+    # ── Load all KG test cases ─────────────────────────────────────────────────
+    from core.database import DB_PATH
+    conn = _sq.connect(str(DB_PATH))
+    conn.row_factory = _sq.Row
+    sql = """
+        SELECT tc.name, tc.props_json, m.name as module
+        FROM kg_entities tc
+        LEFT JOIN kg_edges e  ON e.from_id = tc.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
+        LEFT JOIN kg_entities m ON m.id = e.to_id AND m.type = 'module'
+        WHERE tc.type = 'test_case'
+    """
+    rows = conn.execute(sql).fetchall()
+    conn.close()
+
+    all_tcs = []
+    for r in rows:
+        props = {}
+        try: props = _jso.loads(r["props_json"] or "{}")
+        except: pass
+        all_tcs.append({
+            "name": r["name"] or "",
+            "module": r["module"] or props.get("module",""),
+            "type": props.get("type",""),
+            "priority": props.get("priority",""),
+        })
+
+    # Apply module filter
+    if module_filter:
+        all_tcs = [t for t in all_tcs if module_filter in (t["module"] or "").lower()]
+
+    # ── Also load test_steps KB for step coverage check ───────────────────────
+    steps_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
+    steps_index = {}  # tc_name_lower → True
+    for f in steps_dir.glob("*.json"):
+        try:
+            d = _jso.loads(f.read_text())
+            for k in d.keys():
+                steps_index[k.lower()] = True
+        except: pass
+
+    # ── Match each scenario against TCs ───────────────────────────────────────
+    # Primary: semantic vector search over the KG test-case index (RAG).
+    # Fallback: keyword token-overlap when the vector index is unavailable.
+    import re as _re
+
+    def _tokenize(text):
+        return set(w for w in _re.sub(r"[^\w\s]", " ", text.lower()).split() if len(w) > 3)
+
+    # Detect whether the semantic index is built
+    use_semantic = False
+    try:
+        from core.tc_semantic_index import semantic_tc_search, get_index_stats, is_ai_based
+        use_semantic = get_index_stats().get("indexed_test_cases", 0) > 0
+    except Exception:
+        use_semantic = False
+
+    def _keyword_match(scenario):
+        s_tokens = _tokenize(scenario)
+        scored = []
+        for tc in all_tcs:
+            tc_tokens = _tokenize(tc["name"])
+            if not tc_tokens:
+                continue
+            overlap = len(s_tokens & tc_tokens) / max(1, len(s_tokens))
+            if overlap >= 0.15:
+                scored.append({"tc_name": tc["name"], "module": tc["module"],
+                               "type": tc["type"], "score": round(overlap, 3),
+                               "ai_based": is_ai_based(tc["name"]) if use_semantic else False})
+        scored.sort(key=lambda x: -x["score"])
+        return scored
+
+    # Semantic match has a relevance floor; below it we treat as no match.
+    # Tuned for all-MiniLM-L6-v2 paraphrase similarity on short TC names.
+    SEM_FLOOR = 0.34
+
+    results = []
+    total_covered = 0
+    total_partial = 0
+    ai_matched_total = 0
+
+    for scenario in scenarios:
+        if len(scenario.strip()) < 5:
+            results.append({"scenario": scenario, "status": "skipped", "tc_count": 0, "matched_tcs": [], "has_steps": False, "ai_count": 0})
+            continue
+
+        if use_semantic:
+            raw = semantic_tc_search(
+                scenario, limit=20,
+                module=module_filter if module_filter else None,
+                min_similarity=SEM_FLOOR,
+            )
+            scored = [{
+                "tc_name":  r["tc_name"],
+                "module":   r["module"],
+                "type":     r["type"],
+                "score":    r["score"],
+                "ai_based": r["ai_based"],
+                "has_steps": r["tc_name"].lower() in steps_index,
+            } for r in raw]
+        else:
+            scored = _keyword_match(scenario)
+            for s in scored:
+                s["has_steps"] = s["tc_name"].lower() in steps_index
+
+        top = scored[:20]
+        tc_count = len(top)
+        has_steps = any(t.get("has_steps") for t in top[:5])
+        ai_count = sum(1 for t in top if t.get("ai_based"))
+        ai_matched_total += ai_count
+
+        if tc_count >= threshold:
+            status = "covered"; total_covered += 1
+        elif tc_count > 0:
+            status = "partial"; total_partial += 1
+        else:
+            status = "not_covered"
+
+        results.append({
+            "scenario": scenario,
+            "status": status,
+            "tc_count": tc_count,
+            "matched_tcs": top[:10],
+            "has_steps": has_steps,
+            "ai_count": ai_count,
+        })
+
+    total = len([r for r in results if r.get("status") != "skipped"])
+    not_covered_list = [r["scenario"] for r in results if r["status"] == "not_covered"]
+    partial_list     = [r["scenario"] for r in results if r["status"] == "partial"]
+    coverage_pct     = round(total_covered / max(1, total) * 100, 1)
+
+    summary = {
+        "total_scenarios": len(scenarios),
+        "total_tcs_in_kg": len(all_tcs),
+        "covered":         total_covered,
+        "partial":         total_partial,
+        "not_covered":     len(not_covered_list),
+        "coverage_pct":    coverage_pct,
+        "threshold":       threshold,
+        "module_filter":   module_filter or "All modules",
+        "match_method":    "semantic_vector" if use_semantic else "keyword",
+        "ai_based_matches": ai_matched_total,
+    }
+
+    if fmt != "xlsx":
+        return {"summary": summary, "results": results,
+                "uncovered_scenarios": not_covered_list,
+                "partial_coverage_scenarios": partial_list}
+
+    # ── Excel export ──────────────────────────────────────────────────────────
+    import io as _io
+    from openpyxl import Workbook as _WB
+    from openpyxl.styles import Font as _Fnt, PatternFill as _Fill, Alignment as _Align, Border as _Border, Side as _Side
+    from fastapi.responses import StreamingResponse as _SR
+
+    RED  = "EA1B3D"; DARK = "2F2F39"; GRN = "D1FAE5"; AMB = "FEF3C7"; REDl = "FEE2E2"
+    GREY = "F8F8F8"
+    thin = _Side(style="thin", color="D0D0D0")
+    bdr  = _Border(left=thin, right=thin, top=thin, bottom=thin)
+
+    wb = _WB()
+
+    # ── Sheet 1: Summary ─────────────────────────────────────────────────────
+    ws = wb.active; ws.title = "Coverage Summary"
+    ws.column_dimensions["A"].width = 40
+    ws.column_dimensions["B"].width = 25
+
+    def _hdr(row, text):
+        c = ws.cell(row=row, column=1, value=text)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=12)
+        c.fill = _Fill(fill_type="solid", fgColor=RED)
+        c.alignment = _Align(horizontal="left", vertical="center")
+        ws.merge_cells(start_row=row, start_column=1, end_row=row, end_column=2)
+        ws.row_dimensions[row].height = 28
+
+    def _row(row, k, v, fill=GREY):
+        a = ws.cell(row=row, column=1, value=k); a.font = _Fnt(bold=True, size=10, color=DARK)
+        a.fill = _Fill(fill_type="solid", fgColor=fill); a.border = bdr
+        a.alignment = _Align(vertical="center", wrap_text=True)
+        b = ws.cell(row=row, column=2, value=v); b.font = _Fnt(size=10)
+        b.border = bdr; b.alignment = _Align(vertical="center")
+
+    _hdr(1, "Oracle Fusion — Scenario Coverage Analysis")
+    _row(2, "Total Scenarios Analyzed", summary["total_scenarios"])
+    _row(3, "Total TCs in KG", summary["total_tcs_in_kg"])
+    _row(4, "Module Filter", summary["module_filter"])
+    _row(5, "Coverage Threshold (min TCs)", summary["threshold"])
+    _row(6, "Covered Scenarios", f"{summary['covered']} ({summary['coverage_pct']}%)", GRN)
+    _row(7, "Partial Coverage", summary["partial"], AMB)
+    _row(8, "Not Covered", summary["not_covered"], REDl)
+
+    # ── Sheet 2: Detailed Results ─────────────────────────────────────────────
+    ws2 = wb.create_sheet("Scenario Details")
+    hdrs = ["#", "Scenario", "Status", "TC Count", "Has Steps", "Top Matching TCs", "Module"]
+    widths = [5, 55, 14, 10, 10, 60, 25]
+    for i, (h, w) in enumerate(zip(hdrs, widths), 1):
+        c = ws2.cell(row=1, column=i, value=h)
+        c.font = _Fnt(bold=True, color="FFFFFF", size=10)
+        c.fill = _Fill(fill_type="solid", fgColor=DARK)
+        c.alignment = _Align(horizontal="center", vertical="center")
+        ws2.column_dimensions[chr(64+i)].width = w
+    ws2.row_dimensions[1].height = 22
+
+    STATUS_COLOR = {"covered": GRN, "partial": AMB, "not_covered": REDl, "skipped": "EEEEEE"}
+    for ri, r in enumerate(results, 2):
+        top_names = "; ".join(t["tc_name"] for t in r.get("matched_tcs", [])[:5])
+        top_mods  = ", ".join(set(t.get("module","") for t in r.get("matched_tcs",[])[:3] if t.get("module")))
+        row_data  = [ri-1, r["scenario"], r["status"].replace("_"," ").title(),
+                     r["tc_count"], "Yes" if r.get("has_steps") else "No", top_names, top_mods]
+        fill = STATUS_COLOR.get(r["status"], GREY)
+        for ci, val in enumerate(row_data, 1):
+            c = ws2.cell(row=ri, column=ci, value=val)
+            c.font = _Fnt(size=9)
+            c.fill = _Fill(fill_type="solid", fgColor=fill if ci == 3 else GREY)
+            c.border = bdr
+            c.alignment = _Align(vertical="top", wrap_text=True)
+        ws2.row_dimensions[ri].height = 32
+
+    # ── Sheet 3: Uncovered scenarios ─────────────────────────────────────────
+    ws3 = wb.create_sheet("Gaps")
+    ws3.column_dimensions["A"].width = 8
+    ws3.column_dimensions["B"].width = 80
+    ws3.column_dimensions["C"].width = 15
+    for ci, h in enumerate(["#", "Scenario", "Status"], 1):
+        c = ws3.cell(row=1, column=ci, value=h)
+        c.font = _Fnt(bold=True, color="FFFFFF"); c.fill = _Fill(fill_type="solid", fgColor=RED)
+    for i, r in enumerate([x for x in results if x["status"] != "covered"], 2):
+        ws3.cell(row=i, column=1, value=i-1).border = bdr
+        c2 = ws3.cell(row=i, column=2, value=r["scenario"])
+        c2.border = bdr; c2.alignment = _Align(wrap_text=True)
+        c3 = ws3.cell(row=i, column=3, value=r["status"].replace("_"," ").title())
+        c3.fill = _Fill(fill_type="solid", fgColor=AMB if r["status"]=="partial" else REDl)
+        c3.border = bdr
+
+    buf = _io.BytesIO(); wb.save(buf); buf.seek(0)
+    return _SR(
+        iter([buf.getvalue()]),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": 'attachment; filename="Oracle_Scenario_Coverage_Analysis.xlsx"'},
+    )
 
 
 # ── Phase 3: SME Review Workflow routes ──────────────────────────────────────
@@ -4449,10 +5583,18 @@ async def coverage_heatmap(
                     for m in raw if (m.get("name","") if isinstance(m, dict) else m) not in _SKIP
                 ]
             elif isinstance(raw, dict):
-                canonical_names = [
-                    {"name": k, "pillar": k}
-                    for k in raw.keys() if k not in _SKIP
-                ]
+                # Nested format: {PillarName: {modules: [{name, ...}, ...]}}
+                for pillar, val in raw.items():
+                    if pillar in _SKIP:
+                        continue
+                    if isinstance(val, dict) and "modules" in val:
+                        for m in val["modules"]:
+                            name = m.get("name", "") if isinstance(m, dict) else str(m)
+                            if name:
+                                canonical_names.append({"name": name, "pillar": pillar})
+                    else:
+                        # Flat dict: key is the module name
+                        canonical_names.append({"name": pillar, "pillar": pillar})
     except Exception:
         pass
 

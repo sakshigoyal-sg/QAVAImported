@@ -287,8 +287,33 @@ class KnowledgeBase:
         return self._retrieve("impact_analysis", module, release, extra, max_results)
 
     def retrieve_relevant_test_cases(self, query_text: str, module: str = "", limit: int = 10) -> list:
-        """Search the per-TC index for test cases most relevant to query_text.
+        """Search for test cases most relevant to query_text.
+
+        Primary: semantic vector search over the KG test-case index (RAG).
+        Fallback: keyword scoring over the per-TC SQLite index.
         Returns list of individual TC dicts (not KB entry dicts)."""
+        # ── Semantic (vector) retrieval first ──────────────────────────────────
+        try:
+            from core.tc_semantic_index import semantic_tc_search, get_index_stats
+            if get_index_stats().get("indexed_test_cases", 0) > 0:
+                hits = semantic_tc_search(
+                    query_text, limit=limit,
+                    module=module if module not in ("AUTO", "All", "Other", "") else None,
+                    min_similarity=0.35,
+                )
+                if hits:
+                    return [{
+                        "tc_name":      h["tc_name"],
+                        "module":       h["module"],
+                        "test_type":    h["type"],
+                        "ai_based":     h["ai_based"],
+                        "relevance":    h["score"],
+                        "process_name": h["module"],
+                    } for h in hits]
+        except Exception as e:
+            logger.debug(f"Semantic TC retrieval unavailable, using keyword: {e}")
+
+        # ── Keyword fallback ───────────────────────────────────────────────────
         try:
             import core.database as _db
             return _db.search_test_cases_sync(query_text, module, limit)

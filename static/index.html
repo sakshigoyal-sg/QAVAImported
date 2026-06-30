@@ -2152,10 +2152,8 @@
     <div class="stat-card"><div class="stat-value" id="dash-stat-modules-gap">—</div><div class="stat-label">Modules Need Coverage</div></div>
   </div>
 
-  <!-- 2-column: composition (left) | heatmap (right) -->
-  <div class="platform-2col" style="margin-top:16px">
-
-    <!-- Left: Entity composition breakdown -->
+  <!-- Full-width: entity composition -->
+  <div style="margin-top:16px">
     <div class="card">
       <div class="card-title" style="margin-bottom:16px">Knowledge Graph Composition</div>
       <div id="dash-entity-breakdown">
@@ -2165,26 +2163,9 @@
         The Knowledge Graph is built from impact analysis and test generation jobs you run. Run more jobs to expand coverage.
       </div>
     </div>
-
-    <!-- Right: Module Coverage Heatmap -->
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-        <div class="card-title" style="margin:0">Module Coverage</div>
-        <div class="platform-heatmap-legend">
-          <span class="platform-legend-dot strong"></span>10+ TCs
-          <span class="platform-legend-dot partial"></span>3–9
-          <span class="platform-legend-dot gap"></span>&lt;3
-        </div>
-      </div>
-      <div id="dash-heatmap" class="platform-heatmap-grid">
-        <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
-      </div>
-      <div style="margin-top:12px;font-size:11px;color:var(--ib-text-2)">
-        Coverage is measured by test cases in the Knowledge Graph per Oracle module. Add more impact analysis jobs to improve coverage.
-      </div>
-    </div>
-
   </div>
+  <!-- Hidden heatmap container kept for JS compatibility -->
+  <div id="dash-heatmap" style="display:none"></div>
 </div><!-- /page-platform-dash -->
 
 
@@ -2204,13 +2185,18 @@
     <div class="stat-card"><div class="stat-value">—</div><div class="stat-label">Entities</div></div>
   </div>
 
-  <!-- Pillar module strip -->
-  <div id="kg-pillar-strip" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;margin-bottom:4px"></div>
+  <!-- KG Composition: what's in the graph -->
+  <div id="kg-composition" class="card" style="margin-top:14px">
+    <div style="color:var(--ib-text-2);font-size:13px;padding:8px">Loading graph composition…</div>
+  </div>
 
-  <!-- 2-column: entity browser (wide left) | coverage heatmap (narrow right) -->
-  <div class="platform-2col kg-2col" style="margin-top:16px">
+  <!-- Pillar filter strip -->
+  <div id="kg-pillar-strip" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"></div>
 
-    <!-- Left: Entity browser (primary, full-featured) -->
+  <!-- 2-column: entity browser (wide) | coverage heatmap (narrow) -->
+  <div class="platform-2col kg-2col" style="margin-top:14px">
+
+    <!-- Left: Entity browser -->
     <div class="card">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
         <div class="card-title" style="margin:0">Entity Browser</div>
@@ -2219,12 +2205,12 @@
 
       <!-- Type tab bar -->
       <div class="platform-type-tabs" id="kg-type-tabs">
-        <button class="platform-type-tab active" data-type="test_case"    onclick="kgTabSelect(this)">Test Cases</button>
-        <button class="platform-type-tab"         data-type="kb_entry"    onclick="kgTabSelect(this)">KB Entries</button>
-        <button class="platform-type-tab"         data-type="module"      onclick="kgTabSelect(this)">Modules</button>
-        <button class="platform-type-tab"         data-type="release"     onclick="kgTabSelect(this)">Releases</button>
+        <button class="platform-type-tab active" data-type="test_case"     onclick="kgTabSelect(this)">Test Cases</button>
+        <button class="platform-type-tab"         data-type="module"       onclick="kgTabSelect(this)">Modules</button>
+        <button class="platform-type-tab"         data-type="kb_entry"     onclick="kgTabSelect(this)">KB Entries</button>
         <button class="platform-type-tab"         data-type="e2e_scenario" onclick="kgTabSelect(this)">E2E Scenarios</button>
-        <button class="platform-type-tab"         data-type="change"      onclick="kgTabSelect(this)">Changes</button>
+        <button class="platform-type-tab"         data-type="release"      onclick="kgTabSelect(this)">Releases</button>
+        <button class="platform-type-tab"         data-type="change"       onclick="kgTabSelect(this)">Changes</button>
       </div>
 
       <!-- Search -->
@@ -2232,7 +2218,7 @@
         <input type="text" id="kg-search-input" class="field-input" placeholder="Filter by name…" style="max-width:320px" oninput="kgSearch()" />
       </div>
 
-      <!-- Results table -->
+      <!-- Results -->
       <div id="kg-entity-results">
         <div style="color:var(--ib-text-2);font-size:13px">Loading entities…</div>
       </div>
@@ -2241,10 +2227,10 @@
     <!-- Right: Module coverage heatmap -->
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-        <div class="card-title" style="margin:0">Module Coverage</div>
+        <div class="card-title" style="margin:0">Coverage Heatmap</div>
       </div>
       <div class="platform-heatmap-legend" style="margin-bottom:12px">
-        <span class="platform-legend-dot strong"></span>Strong (10+)&nbsp;&nbsp;
+        <span class="platform-legend-dot strong"></span>Strong (10+ TCs)&nbsp;&nbsp;
         <span class="platform-legend-dot partial"></span>Partial (3–9)&nbsp;&nbsp;
         <span class="platform-legend-dot gap"></span>Gap (&lt;3)
       </div>
@@ -2254,6 +2240,29 @@
     </div>
 
   </div>
+
+  <!-- Scenario Coverage Analysis Panel -->
+  <div class="card" style="margin-top:18px" id="scenario-coverage-panel">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:8px">
+      <div class="card-title" style="margin:0">Scenario Coverage Analysis</div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <select id="cov-module-filter" class="field-input" style="max-width:200px;font-size:12px">
+          <option value="">All Modules</option>
+        </select>
+        <input type="number" id="cov-threshold" class="field-input" style="max-width:80px;font-size:12px" value="3" min="1" max="20" title="Min TCs to consider 'covered'">
+        <button class="btn-primary" style="font-size:12px;padding:6px 14px" onclick="runCoverageAnalysis()">Analyze</button>
+        <button class="btn-secondary" id="cov-download-btn" style="font-size:12px;padding:6px 14px;display:none" onclick="downloadCoverageReport()">↓ Export Excel</button>
+      </div>
+    </div>
+    <p style="font-size:12px;color:var(--ib-text-2);margin-bottom:12px">
+      Paste your test scenarios below (one per line or comma-separated). The system checks your internal Knowledge Graph for matching test cases and shows coverage status.
+    </p>
+    <textarea id="cov-scenarios-input" class="field-input" rows="6"
+      placeholder="Enter test scenarios, one per line. Examples:&#10;Verify journal entry creation with valid data&#10;Test general ledger period close process&#10;Validate purchase order approval workflow&#10;Test invoice matching and payment processing"
+      style="width:100%;resize:vertical;font-size:12px;font-family:inherit"></textarea>
+    <div id="cov-results" style="margin-top:16px"></div>
+  </div>
+
 </div><!-- /page-platform-kg -->
 
 
@@ -2294,8 +2303,13 @@
 
   <!-- Delta results -->
   <div id="intel-results" class="hidden">
-    <!-- Summary stats bar -->
-    <div class="stats-row" id="intel-summary-stats" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:16px"></div>
+    <!-- Summary stats bar + download -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:12px;flex-wrap:wrap">
+      <div class="stats-row" id="intel-summary-stats" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));flex:1"></div>
+      <button id="intel-download-btn" style="display:none;background:#ea1b3d;color:#fff;border:none;border-radius:3px;padding:8px 16px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;white-space:nowrap">
+        ↓ Download Report
+      </button>
+    </div>
 
     <!-- 2-column results layout -->
     <div class="platform-2col intel-2col" style="margin-top:16px;align-items:start">

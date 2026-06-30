@@ -270,7 +270,7 @@ class KnowledgeGraph:
                 SELECT m.id, m.name, m.props_json,
                        COUNT(DISTINCT e.from_id) as tc_count
                 FROM kg_entities m
-                LEFT JOIN kg_edges e ON e.to_id=m.id AND e.relation='belongs_to'
+                LEFT JOIN kg_edges e ON e.to_id=m.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
                 WHERE m.type='module' {filter_clause}
                 GROUP BY m.id
@@ -299,21 +299,80 @@ class KnowledgeGraph:
                     "SELECT type, COUNT(*) as cnt FROM kg_entities GROUP BY type"
                 ).fetchall()
             }
-            # Module breakdown by pillar
+            # Module breakdown by pillar with TC counts
             modules_by_pillar: dict = {}
-            for r in conn.execute(
-                "SELECT props_json FROM kg_entities WHERE type='module'"
-            ).fetchall():
+            coverage_by_pillar: dict = {}
+            for r in conn.execute("""
+                SELECT m.props_json,
+                       COUNT(DISTINCT e.from_id) as tc_count
+                FROM kg_entities m
+                LEFT JOIN kg_edges e ON e.to_id=m.id
+                    AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
+                LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
+                WHERE m.type='module'
+                GROUP BY m.id
+            """).fetchall():
                 try:
                     p = json.loads(r["props_json"] or "{}").get("pillar", "Other")
                     modules_by_pillar[p] = modules_by_pillar.get(p, 0) + 1
+                    tc_count = r["tc_count"] or 0
+                    if p not in coverage_by_pillar:
+                        coverage_by_pillar[p] = {"modules": 0, "covered": 0, "tcs": 0}
+                    coverage_by_pillar[p]["modules"] += 1
+                    coverage_by_pillar[p]["tcs"] += tc_count
+                    if tc_count > 0:
+                        coverage_by_pillar[p]["covered"] += 1
                 except Exception:
                     pass
+
+            total_modules = by_type.get("module", 0)
+            covered_modules = conn.execute("""
+                SELECT COUNT(DISTINCT m.id) FROM kg_entities m
+                JOIN kg_edges e ON e.to_id=m.id
+                    AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
+                JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
+                WHERE m.type='module'
+            """).fetchone()[0]
+
+            # ── AI-based test case count (TCs referencing AI agents / capabilities) ──
+            ai_based_tcs = 0
+            try:
+                from core.tc_semantic_index import is_ai_based
+                for r in conn.execute(
+                    "SELECT name FROM kg_entities WHERE type='test_case'"
+                ).fetchall():
+                    if is_ai_based(r["name"] or ""):
+                        ai_based_tcs += 1
+            except Exception:
+                pass
+
+            # ── Registered AI agents (authoritative release registry) ──────────────
+            ai_agents_registered = 0
+            try:
+                from core.impact_analyzer import KNOWN_AI_AGENTS_BY_RELEASE
+                ai_agents_registered = sum(len(v) for v in KNOWN_AI_AGENTS_BY_RELEASE.values())
+            except Exception:
+                pass
+
+            total_tcs = by_type.get("test_case", 0)
+
             return {
                 "entities": total_entities,
                 "edges": total_edges,
                 "by_type": by_type,
                 "modules_by_pillar": modules_by_pillar,
+                "coverage_by_pillar": coverage_by_pillar,
+                "ai_intelligence": {
+                    "ai_based_test_cases": ai_based_tcs,
+                    "ai_agents_registered": ai_agents_registered,
+                    "ai_tc_pct": round(ai_based_tcs / total_tcs * 100, 1) if total_tcs else 0,
+                },
+                "coverage_summary": {
+                    "total_modules": total_modules,
+                    "covered_modules": covered_modules,
+                    "gap_modules": total_modules - covered_modules,
+                    "coverage_pct": round(covered_modules / total_modules * 100) if total_modules else 0,
+                },
             }
         finally:
             conn.close()
