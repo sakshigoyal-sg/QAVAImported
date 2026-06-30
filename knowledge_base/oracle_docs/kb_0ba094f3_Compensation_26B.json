@@ -1,0 +1,34 @@
+{
+  "kb_id": "0ba094f3-70b2-4493-9947-e7228729c2d7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:28.473854+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:28.473854+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "facmc",
+    "guide_title": "Using Compensation",
+    "chapter_title": "Edit Salaries in the Integrated Workbook",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/edit-salaries-in-the-integrated-workbook.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "facmc",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Using Compensation. Chapter: Edit Salaries in the Integrated Workbook. Sections: . You can edit salary data using an integrated Microsoft Excel workbook. You can edit salaries, but you can't change the associated salary bases. If you configured differentials, the workbook calculates salary ranges by considering the corresponding differential profiles. Download salaries. In the tasks panel tab, click Download Salaries . Select the relevant download parameters. Be sure to include the latest salary start date and local currency if you plan to upload your changes. The currency shown comes from the input value of the payroll element associated with the salary basis. To view the data that matches your download parameters, click Preview Download . To generate the workbook and populate it with the data that matches your download parameters, click Prepare in Workbook . Edit salary data. You can change values in cells with a white background. The workbook adds a symbol in the Changed field to mark the rows where you changed values in one of the white cells. If you enter a new base salary, you also need to enter a new salary start date. Make sure that the new base salary and current base salary are different. Otherwise, you get errors when you upload your changes. The workbook contains five columns to hold data for up to five active salary components of a salary basis. When you've less than five active salary components, only the column cells for those components have values. If you've more than five active salary components, the workbook includes columns and values for only the first five components. When you finish, click Upload . The upload process loads only those rows marked as Changed. It ignores any changes in cells without a white background. Caution: Don't select the Upload and then immediately download option when prompted during an upload. The data that you uploaded then immediately download back into the workbook, hiding any errors that occurred during the upload. Validate changes. Open the Manage Salaries page, then search for and select a person whose salary you updated. Resolve errors. The upload process automatically updates the Status field in each workbook row. If there are errors that require review, the process takes these actions: Rolls back the change in the application. Sets the workbook row status to Update failed. Continues to the next workbook row. To view and resolve an error: In the Status field, double-click Update failed . Fix any data issues in the workbook. Upload the latest changes.",
+  "chapter_title": "Edit Salaries in the Integrated Workbook",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/facmc/edit-salaries-in-the-integrated-workbook.html",
+  "guide_title": "Using Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

@@ -1,0 +1,37 @@
+{
+  "kb_id": "b49cd17c-300c-4ebb-9577-4d4e8fd55b7c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:35.359252+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:35.359252+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Budgetary Control",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faibs",
+    "guide_title": "Implementing Budgetary Control and Encumbrance Accounting",
+    "chapter_title": "Oracle Financials 26B",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faibs/books.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "budgetary control",
+    "chapter",
+    "faibs",
+    "financials",
+    "get started",
+    "learn what's new in your update",
+    "oracle_docs",
+    "understand your solution"
+  ],
+  "content": "Oracle Financials \u2014 Budgetary Control: Implementing Budgetary Control and Encumbrance Accounting. Chapter: Oracle Financials 26B. Sections: Get Started, Learn What's New in Your Update, Understand Your Solution, Join Communities, Start Your Subscription. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood Fusion AI AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26B Oracle Financials 26B Get Started Oracle Financials delivers a comprehensive solution designed to automate and streamline your organization's financial management processes end-to-end. Select your update: Oracle Financials 26B Oracle Financials 26A Oracle Financials 25D Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation Watch how-to videos See Oracle Architecture Center Join Communities Join Oracle Cloud Customer Connect Submit a product review of your Oracle experiences Start Your Subscription Activate your order Manage and monitor services",
+  "chapter_title": "Oracle Financials 26B",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faibs/books.html",
+  "guide_title": "Implementing Budgetary Control and Encumbrance Accounting",
+  "product": "Budgetary Control",
+  "pillar": "Financials"
+}

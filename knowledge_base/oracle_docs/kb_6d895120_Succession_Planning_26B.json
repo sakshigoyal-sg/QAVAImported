@@ -1,0 +1,34 @@
+{
+  "kb_id": "6d895120-9399-4b8d-8688-16476dac8193",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:47:49.897868+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:47:49.897868+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatrs",
+    "guide_title": "Implementing Talent Review and Succession Management",
+    "chapter_title": "How can I diagnose any issues with Talent Review data?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/how-can-i-diagnose-any-issues-with-talent-review-data.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatrs",
+    "hcm",
+    "oracle_docs",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Implementing Talent Review and Succession Management. Chapter: How can I diagnose any issues with Talent Review data?. Sections: . Run the Talent Review Integrity Validations test if you've access to the Diagnostic Dashboard. From the Settings and Actions menu, select Run Diagnostic Tests. The test generates a report identifying invalid rows, which you can repair or remove. You can validate these from the test results: Business groups are valid and exist. Foreign key attributes aren't null. Row counts on setup tables are greater\nthan zero.",
+  "chapter_title": "How can I diagnose any issues with Talent Review data?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatrs/how-can-i-diagnose-any-issues-with-talent-review-data.html",
+  "guide_title": "Implementing Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

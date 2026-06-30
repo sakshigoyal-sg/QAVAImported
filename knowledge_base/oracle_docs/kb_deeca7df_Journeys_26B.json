@@ -1,0 +1,35 @@
+{
+  "kb_id": "deeca7df-9729-48dd-b82d-131e20701015",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:05.945243+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:05.945243+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Journeys",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faijh",
+    "guide_title": "Implementing and Using Journeys",
+    "chapter_title": "How You Configure Events in Journeys",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/how-you-configure-events-in-journeys.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faijh",
+    "hcm",
+    "how to configure person events",
+    "journeys",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Journeys: Implementing and Using Journeys. Chapter: How You Configure Events in Journeys. Sections: How to Configure Person Events. Events track legislative or personal attribute changes in a worker's person record. For example, workers' updates to their last name, contact information, ethnicity or disability. You can configure events on the Actions and Events tab during journey setup. Here are some points to consider: You can configure events in journeys of any category, other than Enterprise Onboarding Step and Enterprise Onboarding. You need to configure the Processing Mode as Alerts based processing in the Message tab. How to Configure Person Events Define one or more person related events to include in your journey by selecting a predefined attribute and specifying the existing value and new value. All events names that start with Person are considered as person events in the context of journey templates. When a worker makes updates that match the ones that you have defined, it causes the event to start the journey. These are the attribute values you can specify when defining an event in a journey. By default, the configuration is active. Event Attribute Values What it Means Any value Noneditable, considers the existing value in the\nperson record. No value Noneditable, indicates that a value isn't present\nin the person record. Specific value Indicates a specific value for the event. For example,\nMarital Status = Married",
+  "chapter_title": "How You Configure Events in Journeys",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faijh/how-you-configure-events-in-journeys.html",
+  "guide_title": "Implementing and Using Journeys",
+  "product": "Journeys",
+  "pillar": "HCM"
+}

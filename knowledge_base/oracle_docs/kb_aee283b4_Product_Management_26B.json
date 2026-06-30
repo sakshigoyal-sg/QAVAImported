@@ -1,0 +1,34 @@
+{
+  "kb_id": "aee283b4-3631-4e61-a60e-d99873a6424b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:10.694681+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:10.694681+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "Manage Worklist from the Product Information Management Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/manage-worklist-from-the-product-information-management-work.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: Manage Worklist from the Product Information Management Work Area. Sections: . Use the Manage Worklist task in the Product Information Management work area to access the BPM Worklist page. The BPM Worklist page opens in a new tab within the Product Information Management work area. Alternatively, you can also open the BPM Worklist page by clicking the Notifications button. Here are the statuses that you can apply to your\ntasks from the Worklist tab: Status Description Approve Once a task is sent for approval, the approver can\nuse the approve action to continue the task. Reject Task assignee can reject the task to prevent further\napproval. Request More Information If the task assignee wants more clarification from\nthe requester, the task can again be sent to the requester. Users\ncan also specify who requested the information. At this stage, the\ntask is not rejected. Once the required information is provided, the\napproval flow begins again. Reassign The task assignee can send the task to another user\nfor approval. The new user's hierarchy is used for approval. For example,\nif a user thinks that the task is relevant to another department,\nhe can reassign it. Delegate A user can delegate the task to another user. After\napproval by the delegate, the initial user's hierarchy is used for\napproval. The delegate can still act on the task after task expiry. Withdraw The task initiator can withdraw the task after the\napproval has been initiated. Escalate A user can escalate the task from the current assignee\nto the supervisor. Claim A task that is assigned to a group or multiple users\nmust first be claimed. Claim is the only action available in the task\naction list for group or multi-user assignments. After the task is\nclaimed, all applicable actions are listed. Claim is available only\nif auto claim is disabled and the response required from is set to\nOne. Dismiss Used for a task that requires the person (acting\non the task) to acknowledge the receipt. This is similar to an FYI\nnotification, which does not involve any action. Resume A task that was halted by a Suspend action can be\nworked on again. Release Releasing a claimed task makes it available to other\nassignees. A task assigned to a group or multiple users can then be\nclaimed by the other assignees. Suspend The expiration date remains suspended until the task\nis resumed. After suspension, options to update a task are disabled. Note: The Suspend and Resume tasks are only available for application implementation management users.",
+  "chapter_title": "Manage Worklist from the Product Information Management Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/manage-worklist-from-the-product-information-management-work.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

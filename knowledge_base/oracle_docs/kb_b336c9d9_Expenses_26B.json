@@ -1,0 +1,36 @@
+{
+  "kb_id": "b336c9d9-e624-434b-826d-dba23e902eb4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:18.266801+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:18.266801+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Expenses",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fawde",
+    "guide_title": "Using Expenses",
+    "chapter_title": "Options for Entering Cash Expense Items",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/options-for-entering-cash-expense-items.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "expenses",
+    "fawde",
+    "financials",
+    "oracle_docs",
+    "using a spreadsheet for expense entry offline",
+    "using the expenses work area for expense entry\nonline"
+  ],
+  "content": "Oracle Financials \u2014 Expenses: Using Expenses. Chapter: Options for Entering Cash Expense Items. Sections: Using the Expenses Work Area for Expense Entry\nOnline, Using a Spreadsheet for Expense Entry Offline. You can enter cash expenses online using Expenses work area or offline using spreadsheet, or using both the methods. Using the Expenses Work Area for Expense Entry\nOnline You can use the Expenses work area to enter\ncash or corporate card transactions as expense items. After entry,\nyou can: Save the expense items temporarily\nin the Expense Items section on the Overview page for inclusion in\na future report. Add the expense items to a new expense\nreport. Add the expense items to an existing\nexpense report. Using a Spreadsheet for Expense Entry Offline You can use an Excel spreadsheet offline to\nenter cash transactions as expense items for subsequent upload to\nthe application. Entering cash expense items on an Excel spreadsheet\nwhile disconnected from the application enables you to: Track cash expenses offline. Upload cash expenses to any of the\nfollowing locations: Expenses work area as a group of\npending expense items New expense report Existing expense report Upload cash expenses to the application\nto receive immediate online validation or correction of expense entry.",
+  "chapter_title": "Options for Entering Cash Expense Items",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fawde/options-for-entering-cash-expense-items.html",
+  "guide_title": "Using Expenses",
+  "product": "Expenses",
+  "pillar": "Financials"
+}

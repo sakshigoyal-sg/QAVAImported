@@ -1,0 +1,37 @@
+{
+  "kb_id": "725fb3b8-3b1f-41f5-8db1-69b62113e885",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:37.202445+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:37.202445+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "How You Enable Access to HCM Data Loader",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/how-you-enable-access-to-hcm-data-loader.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "access to import and load data files",
+    "access to the delete stage table data task",
+    "access to the view business objects task",
+    "chapter",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: How You Enable Access to HCM Data Loader. Sections: Access to Import and Load Data Files, Access to the View Business Objects Task, Access to the Delete Stage Table Data Task, Access to the Configure HCM Data Loader Task, Access to Bulk-Load Security Related Data. This topic explains how to give other roles access to these tasks. You must have the IT Security Manager job role or privileges. Access to Import and Load Data Files A single duty role provides access to: The Data Exchange work area The View Business Objects task The Recent File Loads task The Import and Load Data task The Delete Stage Table Data task and process. The HCM Data Loader processes for transferring, importing and loading data. To enable this access, edit your custom role to add the following duty role: Name Code HCM Data Load ORA_HRC_HCM_DATA_LOAD_DUTY You must also grant access to the Oracle WebCenter Content server folders that HDL uses for staging files to upload and generating template and error files. Grant your custom role these role hierarchies: Role Hierarchy Code Upload data for Human Capital Management file based import HCM_DATALOADER_IMPORT_RWD Download data from Human Capital Management file based Export HCM_DATALOADER_EXPORT_RWD Access to the View Business Objects Task On the View Business Objects task, you can review the supported business objects, their hierarchical shape and details of their supported attributes. If you\u2019re not using the HCM Data Load duty role, to enable this access, you edit the custom roles to add the following Function Security Privileges: Function Security Privilege Name Function Security Privilege Code Review HCM Data Loader Business Objects HRC_REVIEW_HDL_BUSINESS_OBJECTS Generate HCM Data Loader Templates HRC_GENERATE_HDL_TEMPLATES In addition, if the Manage Data Exchange Work Area\n( HRC_MANAGE_DATA_EXCHANGE_PRIV ) function\nsecurity privilege isn't already granted to the role, then you must\ngrant it. Access to the Delete Stage Table Data Task On the Delete Stage Table task, you initiate the deletion of data sets that are no longer required and create schedules for the regular maintenance of the staging tables. If you\u2019re not using the HCM Data Load duty role, to enable this access, you edit the custom roles to add the following Function Security Privilege: Function Security Privilege Name Function Security Privilege Code Delete HCM Data Loader Stage Data HRC_DELETE_HDL_STAGE_DATA In addition, if the Manage Data Exchange Work Area\n( HRC_MANAGE_DATA_EXCHANGE_PRIV ) function\nsecurity privilege isn't already granted to the role, then you must\ngrant it. Note: This privilege also gives access to the Recent File\nLoads task. If you want to delete protected data sets before\nthey expire, or maintain schedules to regularly purge protected data\nsets, you also need the following Function Security Privilege: Function Security Privilege Name Function Security Privilege Code Delete HCM Data Loader Protected Data-Sets HRC_HDL_DEL_PROTECTED_DS Access to the Configure HCM Data Loader Task On the Configure HCM Data Loader task, you configure the parameters that control HCM Data Loader and HCM Spreadsheet Data Loader import and load processes. This task is only available in Setup and Maintenance . To enable access to",
+  "chapter_title": "How You Enable Access to HCM Data Loader",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/how-you-enable-access-to-hcm-data-loader.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "844cff34-3263-4a89-bc6e-f21b553d63ec",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:13.477794+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:13.477794+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faiku",
+    "guide_title": "Implementing Knowledge Advanced",
+    "chapter_title": "Access Knowledge Advanced in the Service Console",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Accessing-Knowledge-Advanced-in-the-Service-Console-ab1022480.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "faiku",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Implementing Knowledge Advanced. Chapter: Access Knowledge Advanced in the Service Console. Sections: . Most Knowledge Advanced features are located under Configuration in the B2C Service console. However, there are some configuration settings that you need to specify or verify in places other than the Knowledge Advanced screens. Log in as the site administrator. Select Configuration in the lower-left portion of the Navigation pane. Note: The Configuration item may appear as a menu item or button. The Navigation pane displays the Configuration items. Select Service from the Configuration menu, then select Knowledge Base , then Authoring . The console displays the Authoring tab. You can now access the Knowledge Advanced configuration settings.",
+  "chapter_title": "Access Knowledge Advanced in the Service Console",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/faika/c-Accessing-Knowledge-Advanced-in-the-Service-Console-ab1022480.html",
+  "guide_title": "Implementing Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

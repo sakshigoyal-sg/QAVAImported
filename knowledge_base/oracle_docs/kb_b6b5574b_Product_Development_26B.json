@@ -1,0 +1,37 @@
+{
+  "kb_id": "b6b5574b-6670-4b99-a7e1-e1d3efe409f7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:53.471271+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:53.471271+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Development",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faupd",
+    "guide_title": "Using Product Development",
+    "chapter_title": "Search for Workflows, Approvals, and History",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-for-workflows-approvals-and-history.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupd",
+    "oracle_docs",
+    "product development",
+    "scm",
+    "search for workflow",
+    "search for workflow approvals",
+    "search for workflow history"
+  ],
+  "content": "Oracle SCM \u2014 Product Development: Using Product Development. Chapter: Search for Workflows, Approvals, and History. Sections: Search for Workflow, Search for Workflow Approvals, Search for Workflow History, Tips for Search. You can use the Product Management Search interface to configure and run a search for workflows, workflow approvals and workflow history. To navigate to the search page, in the Product Management work area, click the Search tab at the bottom. On the Product Management Search page, you can select one of the following: Workflow Workflow Approvals Workflow History Search for Workflow Workflow search can be used to configure and run a search for change orders, change requests, problem reports, and corrective actions. You can combine multiple keyword searches along with applied filters to complete the search. For example, you can search for: all changes created within a date range. all high priority changes in open status assigned to you. all changes based on Customer, Supplier, Manufacturer, and Source information. data presence indicators for tasks, attachments, and relationships. all changes of type New Product Introduction (NPI), and change extensible flexfields of product lines. Note: To manage product lines with extensible flexfields, create a new extensible flexfield. Search for Workflow Approvals You can search for workflow approvals that need your attention by searching for both users and roles with participant types of Approver, Optional Approver, or Reviewer. This is supported for change orders, change requests, problem reports, and corrective actions in open, interim approval and approval workflow status types. When you've a role as a participant and Response Required From is One , use this combination of filter chips to aid your search: If the approval task hasn't been claimed by any member of the role: Participants Participant Role Activity Type Role Name Role Name Approval If the approval task has been claimed by one member of the role: Participants Participant Role Activity Type User (person who has claimed it) Role Name Approval Here are the example use cases for Workflow Approvals search by user role: Change and Quality Analyst: Workflows pending approvals from a user or roles High priority workflows pending approval Overdue pending approvals Approver or Reviewer: My pending approvals Workflows that need my review Manager: Workflows pending approvals from my group High priority workflows pending approval from my group Overdue pending approvals from my group Participant Elapsed Time in Workflow Approval Search Results The Participant Elapsed Time attribute in workflow approval search results represents the number of days a workflow has been awaiting approval from participants. The elapsed time is measured in days for each participant and reflects the smaller value of the following two durations: The time since the change most recently entered the workflow status. The time since the user was last added as a participant in that workflow status. The elapsed timer starts when a participant becomes an approver\u2014either when the change first enters the signoff status or when the participant is added as an approver to the signoff status. The t",
+  "chapter_title": "Search for Workflows, Approvals, and History",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupd/search-for-workflows-approvals-and-history.html",
+  "guide_title": "Using Product Development",
+  "product": "Product Development",
+  "pillar": "SCM"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "176a4e9d-3fcc-43e8-9e4e-90831321dfc4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:05.070642+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:05.070642+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "Enable External Data Collection for the Oracle Fusion Source System",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/enable-external-data-collection-for-the-oracle-fusion-source.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "enable external data collection",
+    "faivc",
+    "oracle_docs",
+    "scm",
+    "supply chain planning"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: Enable External Data Collection for the Oracle Fusion Source System. Sections: Enable External Data Collection. Enable external data collection if you want\nto load transactional data from external systems. Typically, you do\nthis if some of your supply chain processes are managed in external\napplications. You load the transactional data from these applications\nusing file-based data imports (FBDI). You can use external data sources for these functional\nareas: Inventory and Materials Management, Procurement, Order Management,\nand Manufacturing. When you enable external data collection for a\nfunctional area, be aware of these restrictions: You can't use configure-to-order,\ndrop shipment, and back-to-back fulfillment. The entities associated with the\nfunctional area are no longer available for Oracle Fusion source collection.\nFor example, if you enable Order Management, the Sales Orders entity\nwon't be available on the Collect Planning Data page for you to select\nfor Oracle Fusion source collection. This table lists the entities for each functional\narea. Functional Area Entities Inventory and Materials Management On-hand Quantity and Transfer Orders Procurement Purchase Orders and Requisitions Order Management Sales Orders and Reservations Manufacturing Work Order Supplies, Resource Availability, Resources,\nWork Definitions, and Item Structures Enable External Data Collection Use these steps to enable external data collection: Select the Manage Planning Source Systems task in the Tasks panel\nfrom any Supply Planning work area page. Or use this task in the Setup\nand Maintenance work area: Offering: Supply Chain Planning Functional Area: Supply Chain Planning\nConfiguration Task: Manage Planning Source Systems In the list of source systems,\nselect the row that has Oracle Fusion in the Version column. In the Actions menu, click Select Data Sources . Select the Enable External Data check box, and then select the functional\nareas that you want to source transactional entities for. Note: Every time you enable or disable external data collection, you must run a targeted data collection to ensure complete refresh of data in the data repository. Only the data for the organizations included in the FBDI template is refreshed.",
+  "chapter_title": "Enable External Data Collection for the Oracle Fusion Source System",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/enable-external-data-collection-for-the-oracle-fusion-source.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

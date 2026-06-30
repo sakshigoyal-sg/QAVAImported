@@ -1,0 +1,37 @@
+{
+  "kb_id": "14f39a93-f53d-4dbf-8c08-b72a4d10f320",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:36:20.787326+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:36:20.787326+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "Journal Entry Components",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/journal-entry-components.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "batch",
+    "chapter",
+    "faugl",
+    "financials",
+    "general ledger",
+    "journals",
+    "lines",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Journal Entry Components. Sections: Batch, Journals, Lines. Journal entries post accounting balances to\nthe ledger for reporting and analysis. Journal entries consist of three components: a batch, journals, and lines. You can organize journals with common attributes into batches. The journal information identifies common details for a single journal entry. The lines specify the accounting information for the journal entry. Batches can multiple journals and journals can have multiple lines. The following figure shows the three journal components and the data required for each component. Batch A batch can contain multiple journals, each of which\ncan belong to a different ledger. All of the ledgers within a batch\nmust have the same accounting calendar and chart of accounts. Batches\nrequire a name, source, and accounting period. All journal entries\nin a batch must share the same period. You can create a journal batch\nby entering a user-defined name in an open or future enterable accounting\nperiod. You must post batches in open accounting periods. If you don't\nwant to enter the batch information, start by entering data in the\nJournals section on the Create Journal page. The batch name is created\nautomatically using the following components: Journal source name of manual A unique batch System date Journals A journal requires the following data: Ledger name Journal name Accounting date Source Category Currency Note: The description and control total are optional. To select the ledger from the choice list, your data\naccess set must provide one of the following Read and write access to the ledger Read and write access to one or\nmore balancing or management segment values If you use reporting currencies or secondary ledgers\nwith a journal or subledger conversion level, select a reporting currencies\nor secondary ledger for your journal. Creating manual journals is\nan exception for the secondary and reporting ledgers because their\njournals propagate directly from their primary ledger. Lines The lines require accounts and amounts. Total debits\nmust equal total credits for all journal entries except for statistical\njournal entries.",
+  "chapter_title": "Journal Entry Components",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/journal-entry-components.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

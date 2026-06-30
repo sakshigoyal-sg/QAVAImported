@@ -1,0 +1,35 @@
+{
+  "kb_id": "ffdf5eef-6fad-4e7a-a5af-f35fd290a2c2",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:40.406541+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:40.406541+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "Overview of Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/overview-of-implementing-manufacturing-and-supply-chain.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faims",
+    "manufacturing",
+    "manufacturing and supply chain materials management\ncloud offering",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: Overview of Implementing Manufacturing and Supply Chain Materials Management. Sections: Manufacturing and Supply Chain Materials Management\nCloud Offering. To start an implementation of Manufacturing and Supply Chain Materials Management, you must opt into the offerings applicable to your business requirements. Refer to the Oracle Fusion Cloud Applications: Using Functional Setup Manager guide to manage the opt-in and setup of your offerings. Manufacturing and Supply Chain Materials Management\nCloud Offering Use this offering to configure the processes that support manufacturing, maintenance, inventory, shipping, receiving, supply chain managerial accounting, supply chain financial orchestration, supply chain orchestration, supply chain collaboration, and service logistics. The offering also includes steps to set up some common objects, such as organizations and schedules. For more information about performing those common setups, refer to Oracle Fusion Cloud SCM: Implementing Common Features for SCM. For the full list of functional areas and features\nin this offering, use the Associated Features report that you review\nwhen you plan the implementation of your offering. Functional Area Description Inventory Management Enables your warehouse to process inventory transactions,\nmanage inventory balances, and perform cycle and physical inventory\naccounting. Receiving Enables your warehouse to process receipts, including\nthe receipt inspection, put away, and return of material. Shipping Enables your warehouse to release pick waves, process\nand confirm outbound shipments, and capture shipping costs. Receipt Accounting Configure the receipt accounting structures, options,\nand rules for purchase receipt accounting and analysis. Cost Accounting Configure the cost accounting structures, options,\nand rules for supply chain transaction cost accounting as well as\nproduct cost and profitability analysis. Landed Cost Management Configure the landed costing structures, options,\nand rules for capture of actual and estimated landed cost. Intrastat Reporting A system for collecting, recording, and reporting\ntrade statistics related to the movement of material across international\nborders within the European Union. Manufacturing Enables creation, management, and execution of manufacturing\nproduction orders. Supply Chain Collaboration Enables enterprises to collaborate with trading partners\non their supply forecasts, receive contract manufacturing production\nupdates, and implement vendor-managed inventory processes. Supply Chain Orchestration Enables tracking and change management of supply\ncreation, and provides a 360 degree view of supply creation and fulfillment. Maintenance Management Configure maintenance management to enable creation,\nmanagement of maintainable assets, define maintenance requirements,\nand perform planning and execution of maintenance work orders. Supply Chain Financial Flows Configure and manage the financial flows between\ninternal parties of the supply chain business process. Service Logistics Manage the sourcing, ordering, and field service\nbilling of parts for service logistics.",
+  "chapter_title": "Overview of Implementing Manufacturing and Supply Chain Materials Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/overview-of-implementing-manufacturing-and-supply-chain.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "85d6c5b5-65f5-4b34-b274-a6fc92ed5403",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:37.584119+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:37.584119+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "How External Commitment Transactions are Imported",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-external-commitment-transactions-are-imported.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "how external\ncommitment transactions are imported",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects",
+    "settings that affect import of external commitment transactions"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: How External Commitment Transactions are Imported. Sections: Settings That Affect Import of External Commitment Transactions, How External\nCommitment Transactions Are Imported. The Project Unprocessed Commitment Transaction service validates external commitment transactions. Upon successful validation, it derives the list of transaction sources and projects from the validated transactions, imports the new set of external commitment transactions, and reports their status. Settings That Affect Import of External Commitment Transactions Settings at the following levels affect the import\nof external commitment transactions: Transaction source Document Document entry Project type Expenditure type Project and task Transaction controls How External\nCommitment Transactions Are Imported When you import external commitment transactions using\nthe Project Unprocessed Commitment Transaction service, it performs\na series of processing steps. The following tasks listed in the table\nare performed in these steps. External Commitment Transaction Importing Tasks Description Validate external commitment transactions using the\nProject Unprocessed Commitment Transaction service As an initial step of importing external commitment\ntransactions into Project Costing Cloud, data entry, business rule,\nand transaction control validations are performed when you import\nexternal commitment transactions using the Project Unprocessed Commitment\nTransaction service. Derive transaction sources and projects list from\nthe successfully validated external commitment transactions After successful validation of all external commitment\ntransactions, the application derives the transaction sources and\nlist of projects to be checked for and identifies any existing commitment\ntransactions to be deleted. Delete or retain existing external commitment transactions\nfor the derived transaction sources and list of projects You can either delete the existing commitment transactions\nand insert new commitment transactions or add the new commitment transactions\nto the existing commitment transactions without purging them. Display the status of imported external commitment\ntransactions Displays the status of imported external commitment\ntransactions, for example, successfully imported or resulted in error.",
+  "chapter_title": "How External Commitment Transactions are Imported",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/how-external-commitment-transactions-are-imported.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

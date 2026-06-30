@@ -1,0 +1,34 @@
+{
+  "kb_id": "891ac642-6908-4361-ab6c-8a556ca18754",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:59.062188+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:59.062188+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "farhd",
+    "guide_title": "Implementing Help Desk",
+    "chapter_title": "How do I enable the Help Desk offering and its features?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/enable-the-help-desk-offering.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "farhd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Implementing Help Desk. Chapter: How do I enable the Help Desk offering and its features?. Sections: . The Help Desk offering and features must be enabled in order to see them in Setup and Maintenance. Here's how: Sign in to Setup and Maintenance as an Application Implementation Consultant. From the Actions drop-down list, select Go to Offerings . Click the Help Desk offering. Click Opt In Features . In the Help Desk row, select the\nEnable check-box. In the Help Desk row, click the Edit icon in the Features column. In the Edit Features: Help Desk\nwindow, click the Edit icon in\nthe Enable column. In the Help Desk Usage, click the Edit icon in the Enable column. Select the usage that you want to use for your implementation. Options are Internal Service Requests and HR Service Requests . Click Save and Close . Click Done . In the Opt In: Help Desk page,\nyou can select to enable any other features you're using. Click Done . Note: Some setup tasks will only appear in the table of\ncontents after you enable the associated feature. For example, some\nof the email setup tasks don't appear in the task list unless the\nEmail Communication Channel feature is enabled.",
+  "chapter_title": "How do I enable the Help Desk offering and its features?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/enable-the-help-desk-offering.html",
+  "guide_title": "Implementing Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

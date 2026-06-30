@@ -1,0 +1,37 @@
+{
+  "kb_id": "2a0fadc8-5bde-4ca4-b911-c68ab60882cc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:01.307914+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:01.307914+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Overview of Oracle Project Portfolio Management Cloud Services",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/overview-of-oracle-project-portfolio-management-cloud-services.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "applications in the project execution management\noffering",
+    "applications in the project financial management\noffering",
+    "chapter",
+    "fapfm",
+    "oracle_docs",
+    "project management",
+    "project portfolio management implementation documentation",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Overview of Oracle Project Portfolio Management Cloud Services. Sections: Applications in the Project Financial Management\nOffering, Applications in the Project Execution Management\nOffering, Project Portfolio Management Implementation Documentation. Oracle Project Portfolio Management Cloud is a complete and integrated solution which dramatically improves the way project-driven organizations work, enabling efficient and effective project management while ensuring smarter business decisions based on a single source of project truth. Oracle Project Portfolio Management Cloud Services include the following applications. Project Financial Management Offering Oracle Fusion Project Control Cloud\nService Oracle Fusion Project Costing Cloud\nService Oracle Fusion Project Billing Cloud\nService Oracle Fusion Project Contracts\nCloud Service Oracle Fusion Project Performance\nReporting Cloud Service Project Execution Management Offering Oracle Fusion Project Management\nCloud Service Oracle Fusion Task Management Cloud\nService Oracle Fusion Project Resource\nManagement Cloud Service Applications in the Project Financial Management\nOffering Project Financial Management applications\nin the Oracle Project Portfolio Management Cloud Service enable you\nto plan, organize, and manage activities, resources, cost, billing,\nand revenue to bring about the successful completion of specific project\ngoals and objectives. This table lists the Project Financial Management\napplications available on cloud. Application Description Project Foundation Includes common components that are shared across\nOracle Fusion Project Portfolio Management. Includes the basic project plan structure and components\nsuch as resource breakdown structures, rate schedules, pricing, burdening,\nand cross-charge processing. Project Control Provides full-function project planning, progress\nmanagement, as well as budgeting and forecasting. Project Costing Captures and processes commitments and costs from\nOracle Fusion Applications and third-party applications. Project Billing Accelerates invoice processing while reducing billing\nerrors through a functionally rich work area offering visibility into\nformatted invoices with estimated taxes. Embedded analytics for contract\nrevenue, invoice, profitability and margin give insight into potential\ncontract and payment problems. Project Performance Reporting Helps project-driven organizations keep pace through\nproject performance insight. It allows project stakeholders to receive\nanswers to critical business questions and take action in real time,\nutilizing a multidimensional model to deliver the right information\nat the right time. Enhance contract management and reporting capabilities\nby subscribing to the following services: Oracle Fusion Enterprise Contracts\nManagement Base Cloud Service Oracle Fusion Transactional Business\nIntelligence for Projects Cloud Service Applications in the Project Execution Management\nOffering Project Execution Management applications\nin the Oracle Project Portfolio Management Cloud Service enable you\nto work together to plan and deliver projects, collaborate on project\nand non-project tasks all in one place, and find best-fit project\nresources to staff projects. This table lists t",
+  "chapter_title": "Overview of Oracle Project Portfolio Management Cloud Services",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/overview-of-oracle-project-portfolio-management-cloud-services.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "7dd54d45-bc60-446d-b060-e8b55647ad42",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:03.729442+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:03.729442+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "Simple Configuration to Operate Receivables",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/simple-configuration-to-operate-receivables.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fairp",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "receivables configuration tasks"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Simple Configuration to Operate Receivables. Sections: Receivables Configuration Tasks. You can create an operational Receivables\nenvironment with seven configurations. The remaining configurations\nare either optional or have predefined values. If applicable, your Receivables configuration must\ninclude a plan to migrate your customer information from your legacy\nsystem. Receivables Configuration Tasks There are seven configuration tasks necessary to create\nan operational Receivables environment. Before you perform these tasks,\nyou must ensure that you have completed all of the required implementation\ntasks for Oracle Financials. Perform these seven tasks in the order indicated: Set Receivables System Options Set Receivables system options to define your Receivables\nenvironment. During Receivables setup, you specify your accounts,\ncustomer and invoice parameters, and how the AutoInvoice and Automatic\nReceipts programs operate. Define Receivables Activities Define receivables activities to create default accounting\nfor all activities other than transactions and receipts, including,\nfor example, miscellaneous cash, discounts, late charges, adjustments,\nand write-offs. Define AutoAccounting Rules Defining AutoAccounting is a required configuration task\nfor processing customer billing. Define AutoAccounting to specify how you want Receivables\nto determine the default general ledger accounts for transactions.\nReceivables creates default accounts for revenue, receivable, freight,\ntax, unearned revenue, unbilled receivables, late charges, and AutoInvoice\nclearing (suspense) accounts using your AutoAccounting setup. Define Receipt Classes and Methods Defining receipt classes and receipt methods is a\nrequired configuration task for processing customer payments. Receipt classes determine the required processing\nsteps for receipts to which you assign receipt methods with this class.\nThese steps include confirmation, remittance, and clearance. Receipt\nmethods specify accounting for receipt entries and applications, determine\ncustomer remittance bank account information, and configure automatic\nreceipt processing and fund transfer error handling. Define Remit-to Addresses Define remit-to addresses to let your customers know\nwhere to send payment for open receivables. Receivables uses the addresses\nto provide default remit-to information when you enter transactions. You must provide a remit-to address to complete a\ntransaction. If you use AutoInvoice, but you haven't defined a\nremit-to address for a particular customer site, AutoInvoice rejects\nall transactions for which it couldn't determine a remit-to address. Define Approval Limits Define approval limits to determine whether a Receivables\nuser can approve adjustments or credit memo requests. You define approval\nlimits by document type, amount, and currency. Define Statement Cycles Define statement cycles to control when you create customer\nstatements. You assign statement cycles to customer profiles.",
+  "chapter_title": "Simple Configuration to Operate Receivables",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/simple-configuration-to-operate-receivables.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

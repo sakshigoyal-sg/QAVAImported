@@ -1,0 +1,34 @@
+{
+  "kb_id": "ee6bc8a0-9727-445a-a62f-a898bb3fcdbe",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:51.814998+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:51.814998+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "BIP_ONLINE_DISCLOSE_HISTORY_HCM_COMPENSATION Profile Options",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/bip-online-disclose-history-hcm-compensation-profile-options.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "faiwc",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: BIP_ONLINE_DISCLOSE_HISTORY_HCM_COMPENSATION Profile Options. Sections: . To have the approval notification Approvers section include a Show Details link instead of listing submission and approval details, create and enable these options. You reduce the initial notification content while still letting people see the details when appropriate. BIP_ONLINE_DISCLOSE_HISTORY_HCM_COMPENSATION_CHANGESALARYAPPROVALTASK applies to notifications for the Change Salary and Administer Salary tasks. BIP_ONLINE_DISCLOSE_HISTORY_HCM_COMPENSATION_VARIABLEALLOCATIONTASK applies to notifications for the Manage Personal Contributions, Individual Compensation, and Administer Individual Compensation tasks. For the preceding profiles to work after you enable them, you also need to create and enable these profile options: BIP_ONLINE_DISCLOSE_HISTORY_HCM BIP_ONLINE_DISCLOSE_HISTORY_HCM_COMPENSATION When you enable or disable these profile options, you affect all notifications generated after that change.",
+  "chapter_title": "BIP_ONLINE_DISCLOSE_HISTORY_HCM_COMPENSATION Profile Options",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/bip-online-disclose-history-hcm-compensation-profile-options.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

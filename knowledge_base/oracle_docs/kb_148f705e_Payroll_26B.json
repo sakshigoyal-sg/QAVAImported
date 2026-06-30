@@ -1,0 +1,35 @@
+{
+  "kb_id": "148f705e-0345-49d8-8f9d-832de279b06e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:19.456786+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:19.456786+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "oapay",
+    "guide_title": "Using Global Payroll for Employees",
+    "chapter_title": "How Do I Add Payment Methods for China",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/how-do-i-add-payment-methods-for-china.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "hcm",
+    "how to add payment methods",
+    "oapay",
+    "oracle_docs",
+    "payroll"
+  ],
+  "content": "Oracle HCM \u2014 Payroll: Using Global Payroll for Employees. Chapter: How Do I Add Payment Methods for China. Sections: How to Add Payment Methods. This topic demonstrates how you can add payment\nmethods. How to Add Payment Methods China supports only the payments types of cash and\ndirect deposit. Let's look at the steps to add a payment method: On your home page, click the Me tab, and then click Pay . On the Payroll page, click Payment Methods . On the My Payment Methods page,\nin the My Payment Methods section, click Add and complete these fields: In the What do you want to call this payment method? field,\nenter the name for the payment method. In the Account Number field, enter the account number. In the Account Holder field, enter the name of the account holder\nas mentioned in the bank account details. From the Bank list, select a bank. From the Bank Branch list, select a branch of the bank. From the Payment Type list, select one of these options: Direct Deposit: Select this option\nif you want to receive your pay directly into your bank account. Cash: Select this option if you\nwant to receive your pay in cash. Click Save .",
+  "chapter_title": "How Do I Add Payment Methods for China",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/oapay/how-do-i-add-payment-methods-for-china.html",
+  "guide_title": "Using Global Payroll for Employees",
+  "product": "Payroll",
+  "pillar": "HCM"
+}

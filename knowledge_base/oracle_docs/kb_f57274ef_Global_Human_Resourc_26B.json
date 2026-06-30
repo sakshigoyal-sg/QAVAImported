@@ -1,0 +1,37 @@
+{
+  "kb_id": "f57274ef-2836-440a-837c-f5cb4908abe4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:09.813039+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:09.813039+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fawhr",
+    "guide_title": "Using Global Human Resources",
+    "chapter_title": "How You Manage an Incomplete Request for an HCM User Account",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/how-you-manage-an-incomplete-request-for-an-hcm-user-account.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fawhr",
+    "global human resources",
+    "hcm",
+    "oracle_docs",
+    "role provisioning",
+    "the process user account request action",
+    "the send pending ldap requests process"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Using Global Human Resources. Chapter: How You Manage an Incomplete Request for an HCM User Account. Sections: The Process User Account Request Action, Role Provisioning, The Send Pending LDAP Requests Process. This topic describes the Process User Account Request action, which\nmay appear on the Manage User Account page for users who have no user\naccount. The Process User Account Request Action The Process User Account\nRequest action is available when the status of the worker's\nuser account is either Requested or Failed . These values indicate\nthat the account request hasn't completed. Selecting this action submits the request again.\nOnce the request completes successfully, the account becomes available\nto the user. Depending on your enterprise setup, the user may receive\nan email containing the user name and password. Role Provisioning Any roles that the user will have appear in the Roles\nsection of the Manage User Account page. You can add or remove roles\nbefore selecting the Process User Account\nRequest action. If you make changes to roles, then you\nmust click Save . The Send Pending LDAP Requests Process The Process User Account Request action has the same effect as the Send Pending LDAP Requests process. If Send Pending LDAP Requests runs automatically at intervals, then you can wait for that process to run if you prefer. Using the Process User Account Request action, you can submit user account requests immediately for individual workers.",
+  "chapter_title": "How You Manage an Incomplete Request for an HCM User Account",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fawhr/how-you-manage-an-incomplete-request-for-an-hcm-user-account.html",
+  "guide_title": "Using Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "b5cbf094-dc9d-4b31-b5fc-742cbcb081d7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:39.993373+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:39.993373+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fafcf",
+    "guide_title": "Implementing Common Features for Financials",
+    "chapter_title": "Overview of Application Taxonomy",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/overview-of-application-taxonomy.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fafcf",
+    "financials",
+    "financials common",
+    "hierarchy",
+    "oracle_docs",
+    "usage"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Implementing Common Features for Financials. Chapter: Overview of Application Taxonomy. Sections: Hierarchy, Usage. Oracle application components and functions\nare organized in a hierarchy, ranging from product lines to logical\nbusiness areas. The hierarchy represents a breakdown of products into\nunits based on how applications are installed and supported. In the Application Extensions functional area within\nyour offering, search for the Manage Taxonomy Hierarchy task and view\nthe hierarchy on the Manage Taxonomy Hierarchy page. Hierarchy The application taxonomy hierarchy contains\nvarious levels and types of nodes, or modules. Usage Use application taxonomy to understand\nrelationships among applications and between an application and its\nfiles. This information is helpful in managing various phases of the\nproduct life cycle.",
+  "chapter_title": "Overview of Application Taxonomy",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fafcf/overview-of-application-taxonomy.html",
+  "guide_title": "Implementing Common Features for Financials",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

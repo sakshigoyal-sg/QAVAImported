@@ -1,0 +1,37 @@
+{
+  "kb_id": "9e8c0c69-1a92-458b-93f7-664ebc691cad",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:20.316451+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:20.316451+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faigl",
+    "guide_title": "Implementing Enterprise Structures and General Ledger",
+    "chapter_title": "Guidelines for Configuring Global Enterprises",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/guidelines-for-configuring-global-enterprises.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "business unit management",
+    "chapter",
+    "enterprise configuration",
+    "faigl",
+    "financials",
+    "general ledger",
+    "oracle_docs",
+    "security structure"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Implementing Enterprise Structures and General Ledger. Chapter: Guidelines for Configuring Global Enterprises. Sections: Enterprise Configuration, Business Unit Management, Security Structure, Compliance Requirements. Start your global enterprise structure configuration by discussing what your organization's reporting needs are and how to represent those needs in the Oracle Fusion Cloud Applications. The following are some questions and points to consider as you design your global enterprise structure in Oracle Fusion Applications. Enterprise Configuration Business Unit Management Security Structure Compliance Requirements Enterprise Configuration What is the level of configuration\nneeded to achieve the reporting and accounting requirements? What components of your enterprise\ndo you need to report on separately? Which components can be represented\nby building a hierarchy of values to provide reporting at both detail\nand summary levels? Where are you on the spectrum of\ncentralization versus decentralization? Business Unit Management What reporting do I need by business\nunit? How can you set up your departments\nor business unit accounts to achieve departmental hierarchies that\nreport accurately on your lines of business? What reporting do you need to support\nthe managers of your business units, and the executives who measure\nthem? How often are business unit results\naggregated? What level of reporting detail\nis required across business units? Security Structure What level of security and access\nis allowed? Are business unit managers and\nthe people that report to them secured to transactions within their\nown business unit? Are the transactions for their\nbusiness unit largely performed by a corporate department or shared\nservice center? Compliance Requirements How do you comply with your corporate\nexternal reporting requirements and local statutory reporting requirements? Do you tend to prefer a corporate\nfirst or an autonomous local approach? Where are you on a spectrum of\ncentralization, very centralized or decentralized?",
+  "chapter_title": "Guidelines for Configuring Global Enterprises",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faigl/guidelines-for-configuring-global-enterprises.html",
+  "guide_title": "Implementing Enterprise Structures and General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

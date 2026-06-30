@@ -1,0 +1,37 @@
+{
+  "kb_id": "8a021e5f-37dd-4ad5-bc9f-1da1f771b852",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:37:57.601360+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:37:57.601360+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faalm",
+    "guide_title": "Using Assets",
+    "chapter_title": "Review Journal Entries for Addition Transactions",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/review-journal-entries-for-addition-transactions.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "current period addition transaction details",
+    "faalm",
+    "financials",
+    "fixed assets",
+    "journal entries for additions",
+    "oracle_docs",
+    "scenario"
+  ],
+  "content": "Oracle Financials \u2014 Fixed Assets: Using Assets. Chapter: Review Journal Entries for Addition Transactions. Sections: Scenario, Current Period Addition Transaction Details, Journal Entries for Additions. This example illustrates how a company can\nrecord a journal entry that can be used for asset additions. Scenario Acme Company is growing fast and needs a more powerful\nserver to handle its applications. It's estimated that this new server\nwill satisfy the company demands for the following four years. However,\nthis server has very strict requirements in terms of temperature and\nhumidity to work properly. As a result, Acme decided to build a new\nroom to meet those conditions. Acme Company purchases the new server\ncomputer and assigns it to the Information Technology department.\nThe server will eventually be physically located in the new room that\nthe company is building. It's currently in the old server room where\nthose conditions are barely met. Current Period Addition Transaction Details The new server computer was purchased and placed in service in year 1, quarter 1. The asset is added into Oracle Assets in the period it was acquired. The recoverable cost is 4,000 and the depreciation method is straight-line. The asset life is four years. The asset cost increases by 4,000. Debit 4,000 to\nthe Asset Cost account and credit 4,000 to the Asset Clearing account.\nThe contra account is the clearing account that balances with the\npayables clearing account. The calculated depreciation for the period\nis 250. Debit the depreciation expense account and credit the Accumulated\nDepreciation (reserve) account for that amount. The calculated depreciation for the period is 250.\nThe depreciation expense account is debited and the Accumulated Depreciation\n(reserve) account is credited for that amount. Journal Entries for Additions The following journal entry is created from your payables\napplication: Account Debit Credit Asset Clearing 4,000 USD None Accounts Payable Liability None 4,000 USD The following journal entry is created from Assets: Account Debit Credit Asset Cost 4,000 USD None Depreciation Expense 250 USD None Asset Clearing None 4,000 USD Accumulated Depreciation None 250 USD In an alternate scenario, the new server computer\nwas purchased and placed in service in year 1, quarter 1. However,\nthe asset is entered into Assets in year 2, quarter 2. The following journal entry is created from your payables\napplication: Account Debit Credit Asset Clearing 4,000 USD None Accounts Payable Liability None 4,000 USD The following journal entry is created from Assets: Account Debit Credit Asset Cost 4,000 USD None Depreciation Expense 250 USD None Depreciation Expense (Adjustment) 1,250 USD None Asset Clearing None 4,000 USD Accumulated Depreciation None 1,500 USD",
+  "chapter_title": "Review Journal Entries for Addition Transactions",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/review-journal-entries-for-addition-transactions.html",
+  "guide_title": "Using Assets",
+  "product": "Fixed Assets",
+  "pillar": "Financials"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "0a5ad1e8-f250-4f23-9121-b9842ed34f63",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:10.872069+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:10.872069+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faalm",
+    "guide_title": "Using Assets",
+    "chapter_title": "How Payables Source Lines Are Imported",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/how-payables-source-lines-are-imported.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faalm",
+    "financials",
+    "fixed assets",
+    "how invoice\nline distributions are imported",
+    "oracle_docs",
+    "settings that affect the import process"
+  ],
+  "content": "Oracle Financials \u2014 Fixed Assets: Using Assets. Chapter: How Payables Source Lines Are Imported. Sections: Settings That Affect the Import Process, How Invoice\nLine Distributions Are Imported. Use the Create Mass Additions process to send valid invoice line distributions and associated discounts from Oracle Payables to an interface table in Oracle Assets. You then review the lines in Assets and decide whether to create assets from the lines. Settings That Affect the Import Process For the Create Mass Additions process to import an\ninvoice line distribution to Assets, the following specific conditions\nmust be met: The invoice line must be charged\nto an asset account or to an expense account if it's an expensed asset. The asset account must be set up\nfor an existing asset category as either the asset clearing account\nor the CIP clearing account. The line amount can be either positive\nor negative. The invoice line description will be the mass addition\nor source line description. Discount line distributions imported\nto Assets automatically have a description of Discount. Track as Asset must be enabled for\nthe invoice line charged to an expense account. If you have multiple corporate books\nin Assets, Payables must be tied to the same ledger as the corporate\nbook in which you want to create mass additions. The invoice must be approved. The invoice line distribution must be posted to Oracle General Ledger from Payables. The general ledger date on the invoice\nline distribution must be on or before the date you specify for the\nCreate Mass Additions process. If you use the multiple organization feature, your Payables business unit must be tied to the same ledger as the corporate book for which you want to create mass additions. Note: Enabling the Accrue at Receipt option while creating purchase orders is optional. To default the asset category when creating mass\nadditions: Define a default asset category for items in Oracle Purchasing or Oracle Inventory. Create purchase orders for those\nitems. Receive the items in Purchasing\nor Inventory. Enter invoices in Payables, match\nthem to the outstanding purchase orders, and approve the invoices. Post the invoices to General Ledger. After you run the Create Mass Additions process, the mass addition line appears with the asset category you specified for the item. To transfer an asset purchase to Assets, the natural account in the PO charge account must be set up as an Asset Clearing or CIP Clearing account for the corresponding asset category. How Invoice\nLine Distributions Are Imported The Create Mass Additions process in Payables: Sends potential asset invoice line\ndistributions and any associated discount lines to Assets. Doesn't import the same line twice.\nPayables ensures a line is imported only once even if you run the\nprocess multiple times during a period. Note: If you have multiple corporate books: Always provide the asset book for\nall invoices created in Payables to ensure that invoices are interfaced\nto the correct corporate book. Verify that you're creating mass\nadditions for the correct corporate book in Assets, because you can't\nundo the process and resend them to a different book. The Acco",
+  "chapter_title": "How Payables Source Lines Are Imported",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/how-payables-source-lines-are-imported.html",
+  "guide_title": "Using Assets",
+  "product": "Fixed Assets",
+  "pillar": "Financials"
+}

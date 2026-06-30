@@ -1,0 +1,35 @@
+{
+  "kb_id": "9ff254e7-742f-4bea-9309-e9a920536034",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:37:26.345566+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:37:26.345566+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "Automated Intercompany Cross Charge of Payables Invoices",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/automated-intercompany-cross-charge-of-payables-invoices.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fappp",
+    "financials",
+    "oracle_docs",
+    "payables",
+    "view intercompany cross charge references from payables"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: Automated Intercompany Cross Charge of Payables Invoices. Sections: View Intercompany Cross Charge References from Payables. Intercompany cross charges include the allocation of costs or revenues between different entities within the same corporate group. In a global company, expenses incurred by subsidiaries, like subscription charges, marketing campaign expenses, and so on, are charged and settled through the parent company. The parent company charges these expenses to the beneficiaries using intercompany transactions. The provider or the entity responsible for paying the supplier, while creating a supplier invoice, should earmark the invoice as a cross charge invoice. You can do this by selecting the Intercompany Cross Charge checkbox in the Invoice Header section on the Create Invoice or Edit Invoice pages. After the invoice is accounted, the invoice data gets transferred to the Intercompany module for Intercompany processing. This lets you create intercompany transactions directly from Payables invoices for expenses that are recorded and paid by a payee entity for the other entities (beneficiaries) within the company. Intercompany module then automatically generates receivables for the payee and payables for the beneficiary. You can cross-reference between the invoices and intercompany transactions. You can also mark a supplier invoice created using FBDI, ADFDI or Web Services, as an intercompany cross charge invoice during invoice import. View Intercompany Cross Charge References from Payables You can call View Intercompany Cross Charge References task flow from the Invoice Actions menu. After you select the new task View Intercompany Cross Charge References in the Invoice Actions menu, a dialog box appears with Intercompany Multitier references against each of the invoice distributions transferred to FUN. Any Payables user who has the required privileges to access the Create or Edit or View Invoices pages, can view and call the View Intercompany Cross Charge References task flow, if the invoice is already qualified as an intercompany cross charge invoice.",
+  "chapter_title": "Automated Intercompany Cross Charge of Payables Invoices",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/automated-intercompany-cross-charge-of-payables-invoices.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "804a1f1a-92db-439f-8d0a-c4c7fc2a36aa",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:47.636526+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:47.636526+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "Total Compensation Statements Setup and Maintenance Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/total-compensation-statements-setup-and-maintenance-tasks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "faiwc",
+    "hcm",
+    "oracle_docs",
+    "security reference"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: Total Compensation Statements Setup and Maintenance Tasks. Sections: Security Reference. Complete these setup tasks to enable people to define and generate a total compensation statement. Total Compensation Statements Setup and Maintenance Tasks Task List Task Name Description Recommended Help Define Total Compensation Statements Configure the design, content, and delivery of a compensation statement that includes nontraditional forms of pay. For example, you can include fringe benefits, cost of benefits, and paid time off, as well as base pay and variable compensation. Overview of Creating a Total Compensation Statement Compensation Items Create the lowest level of detail displayed in total compensation statements originating from sources such as payroll balances or element entries. Compensation Items and Sources Compensation Categories Create and configure categories to display similar types of compensation information in tabular format in compensation statements. Compensation Category Types Compensation Categories and Subcategories Statement Definitions Create and configure statement definitions that determine the structure and period of the statement, the compensation displayed, and the graphs and information text that appear on the statement. Guidelines to Create Total Compensation Statement Definitions Best Practices for Planning Statement Definitions Configure Global Settings Configure options, such as stock price and watchlist availability, that apply to all generated statements. Overview of Creating a Total Compensation Statement Manage External Compensation Data Lookups Manage lookup type used to identify and categorize data from a third-party application that you import for use in a compensation business process. External Compensation Data Record Type Lookups for External Compensation Data Configure Compensation Batch Parameters Configure processing parameters, such as the maximum number of errors allowed, for each batch process. Overview of Creating a Total Compensation Statement Manage Payroll Objects Create and configure payroll elements, such as earnings and deductions, as well as payroll balances and formulas used to manage compensation. Compensation Items and Sources Balance Definitions Review the predefined balance definitions and create ones as needed, including specifying assigned dimensions and feeds. Define Elements, Balances, and Formulas Fast Formulas Review predefined formulas and create new ones to validate or calculate data for benefits, human resources, absences, or payroll. Define Elements, Balances, and Formulas Security Reference The tasks that people can do and the data that they can see depend on their roles, duties, and privileges. For information about these factors, see these two guides: Securing HCM Security Reference for HCM",
+  "chapter_title": "Total Compensation Statements Setup and Maintenance Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/total-compensation-statements-setup-and-maintenance-tasks.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

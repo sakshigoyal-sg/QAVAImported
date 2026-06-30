@@ -1,0 +1,36 @@
+{
+  "kb_id": "3d3b42a8-9f8e-4505-994f-fc2c96197c04",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:36:21.852069+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:36:21.852069+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "General Ledger",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faugl",
+    "guide_title": "Using General Ledger",
+    "chapter_title": "Single or Multiple Journal Batches",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/single-or-multiple-journal-batches.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugl",
+    "financials",
+    "general ledger",
+    "oracle_docs",
+    "using a single batch",
+    "using multiple batches"
+  ],
+  "content": "Oracle Financials \u2014 General Ledger: Using General Ledger. Chapter: Single or Multiple Journal Batches. Sections: Using a Single Batch, Using Multiple Batches. Entering journal batches is optional. The application creates a unique batch ID automatically; using the journal entry name combined with the system date and time. All journal entries in a batch must share the same accounting period. Enter journals only in a current or future enterable accounting period. Batches can contain one or an unlimited number of journal entries. When you post one journal entry, the entire batch posts. Posting is always done at the batch level. Using a Single Batch You can record a set of journal entries in a single\nbatch. For example, all of your statistical entries or monthly accruals\ncan be entered in one batch for easy reference, querying, and posting. Using Multiple Batches Use multiple batches when it's important for each journal\nentry to be reversed separately or to document a specific transaction\nor adjustment.",
+  "chapter_title": "Single or Multiple Journal Batches",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faugl/single-or-multiple-journal-batches.html",
+  "guide_title": "Using General Ledger",
+  "product": "General Ledger",
+  "pillar": "Financials"
+}

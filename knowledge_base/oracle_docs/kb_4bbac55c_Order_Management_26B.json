@@ -1,0 +1,37 @@
+{
+  "kb_id": "4bbac55c-a891-4509-8ad0-c84a65752a03",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:13.355521+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:13.355521+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faiom",
+    "guide_title": "Implementing Order Management",
+    "chapter_title": "Set Up Business-to-Business Messaging in Order Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/set-up-business-to-business-messaging-in-order-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create a relationship between trading partner\nand customer",
+    "faiom",
+    "identify the trading partner and messages to send\nand receive",
+    "oracle_docs",
+    "order management",
+    "scm",
+    "simulate collaboration messaging"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Implementing Order Management. Chapter: Set Up Business-to-Business Messaging in Order Management. Sections: Identify the Trading Partner and Messages to Send\nand Receive, Create a Relationship Between Trading Partner\nand Customer, Simulate Collaboration Messaging, Import Source Orders, Process the Sales Order in Shipping. Use the Collaboration Messaging work area\nto set up the business-to-business flow in Order Management. Assume you must create a relationship between your Computer Service and Rentals customer, who resides in Oracle Applications, and your Computer Associates trading partner: Allow Computer Service and Rentals\nto receive sales\norders, updates, and cancellations from Computer Associates Allow Computer Service and Rentals\nto send acknowledgments and shipments to Computer Associates Summary of the Steps Identify the trading partner and\nmessages to send and receive. Create a relationship between trading\npartner and customer. Simulate collaboration messaging. Import source orders. Process the sales order in shipping. Examine the results. This topic uses example values. You might need different values, depending on your business requirements. Identify the Trading Partner and Messages to Send\nand Receive Get the privileges that are in the B2B Messaging Administration Duty role, then sign into Oracle Applications. These predefined job roles have the privileges: Order Entry Specialist Order Manager Order Administrator Warehouse Manager This topic uses predefined job roles. You must create your own job roles, depending on your security requirements. For details, see Get the Privileges That You Need to Implement Order Management . Go to the Collaboration Messaging work area. Click Tasks > Manage Trading Partners . On the Manage Trading Partners\npage, click Actions > Create . Use Manage Trading Partners to communicate with a\ntrading partner directly or through a service provider. For example,\ncommunicate through a service provider to set up a solution where\nthe trading partner must use EDI (Electronic Data Interchange), a\nmodified XML format, a proprietary format, and so on. In this example, you set up the configuration to\ncommunicate directly with the trading partner. In the Create Trading Partner dialog,\nset the values, then click Save and Close : Attribute Value Service Provider None Computer Service and Rentals will communicate directly\nwith Computer Associates instead of going through a service provider,\nso set this attribute to None. Trading Partner ID ComputerAssociates Partner ID Type Generic Specify how to send messages to\nthe trading partner. In the Delivery Methods\ntab, click Actions > Add Row ,\nset the values, then click Save and Close : Attribute Value Name CMKDelivery00 Delivery Method Web Service Service Name CollaborationMessage.Process Not applicable This integration uses the Process method of the CollaborationMessage\nweb service. Make sure the trading partner already deployed this web\nservice on their server. Security Policy None Endpoint Enter the URL that locates the server and port that\nthe trading partner uses at their location as the end point for their\nweb services. For example: http://ComputerAssociates.com:7012 User Name Enter the user name that the trading partner server\nrequires to access the endpoint. Password Enter the password th",
+  "chapter_title": "Set Up Business-to-Business Messaging in Order Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/set-up-business-to-business-messaging-in-order-management.html",
+  "guide_title": "Implementing Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

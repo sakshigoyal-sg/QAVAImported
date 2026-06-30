@@ -1,0 +1,34 @@
+{
+  "kb_id": "6a13d276-0f29-4615-9cef-e220ef9ec9f7",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:21.723710+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:21.723710+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Create Nonlabor Resources",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/create-nonlabor-resources.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Create Nonlabor Resources. Sections: . Create nonlabor resources to represent assets\nor pools of assets that project managers can use on projects. As illustrated in the following figure, a nonlabor\nresource may be an equipment or resource with capacity that is consumed,\nsuch as a training room, or equipment with physical output that is\nconsumed, such as a copier. To create a nonlabor resource: Click Navigator > Setup\nand Maintenance , and search for the Manage Nonlabor Resources task. Click the Manage Nonlabor Resources link. Use\nthe Manage Nonlabor Resources page to create, review, edit, or delete\nnonlabor resources. Click the Add Row icon to create a nonlabor resource. Enter a unique name, and optionally,\na description for the nonlabor resource. Select an Expenditure Type to determine the rates used to calculate\ncost and revenue for the nonlabor resource. Note: You can only select an expenditure type of Usage expenditure\ntype class. If you are creating a resource, such\nas a training room, whose capacity is consumed, then select the Equipment Resource Class check box. To indicate that the resource is equipment, the expenditure\ntype you selected must use a UOM in Hours. Enter a From\nDate to indicate the date from which the nonlabor resource\nis available for use. Optionally, specify a To Date . Specify the organizations to which\na nonlabor resource is assigned. Click the Add Row icon in the Nonlabor Resource Organizations section. You can assign nonlabor resources to any organization\nfrom the organization hierarchy, regardless of whether the organization\nhas the Project Expenditure Organization classification, and regardless\nof the start and end dates for the organization. In the Name field, select an organization. Enter a From\nDate to indicate the date from which the nonlabor resource\nis assigned to the organization. Optionally, specify a To Date . Repeat the process for each organization\nto which the nonlabor resource is assigned. You\ncan't assign a nonlabor resource to an organization multiple times,\neven for different date ranges. Click Save .",
+  "chapter_title": "Create Nonlabor Resources",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/create-nonlabor-resources.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

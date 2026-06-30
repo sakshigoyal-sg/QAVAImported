@@ -1,0 +1,37 @@
+{
+  "kb_id": "1b7deb31-fc2d-45f8-837d-3992d984454c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:28.532687+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:28.532687+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Costing",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjc",
+    "guide_title": "Using Project Costing",
+    "chapter_title": "Project Costs Capture",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/project-costs-capture.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "foreign keys to important pjc_expenditure_items_all\ntable fields",
+    "how costs are captured",
+    "oapjc",
+    "oracle_docs",
+    "project costing",
+    "projects",
+    "transaction sources"
+  ],
+  "content": "Oracle Projects \u2014 Project Costing: Using Project Costing. Chapter: Project Costs Capture. Sections: Transaction Sources, How Costs are Captured, Foreign Keys to Important PJC_EXPENDITURE_ITEMS_ALL\nTable Fields, Capturing Additional Transaction Attributes. You can capture project-related costs from\nboth Oracle Cloud and third-party applications, and then transfer\nthem to Oracle Projects. You can also capture costs manually by creating\nuncosted, costed, and accounted transactions for third-party application\nsources in Projects. Transaction Sources Here's a table that lists the cost types and the corresponding\nsource applications. Source Name Transaction Type Oracle Payables Supplier invoice Self-Assessed Tax Create self-assessed tax transactions from Payables\nas payable commitments in Projects. Oracle Purchasing Self-Assessed Tax Create self-assessed tax transactions from Purchasing as PO commitments\nin Projects. Purchase Orders Purchase Requisitions Purchase orders and purchase requisitions are available\nas committed costs for reporting in Projects. Oracle Cost Management Expense-Based Receipts Inventory Miscellaneous Transactions Inventory Movement Requests Oracle Projects Costs in Unreleased Expenditure\nBatches Adjustment Transactions Unprocessed Transactions Third-Party Applications External costs imported using Desktop-Excel Integration,\nweb services, or the Oracle Cloud interface. How Costs are Captured Here's a figure that illustrates how you can capture different types of costs from internal and external applications, and then transfer them to Projects. Here's a table that shows how you can export transactions from various sources to Oracle Projects. Source of Cost Transactions Description Other Oracle Cloud applications Enter and process project-related transactions, and then submit the Import Costs process. For example, you enter invoices with project-related distributions in Oracle Payables. You can then validate, account, and import them to Oracle Projects. Third-party applications Import costs using one of the following: Desktop-Excel integration Web services Load data to the interface table in Oracle Cloud You can load data to interface tables using predefined templates and the Load Interface File for Import scheduled process, which are both part of the External Data Integration Services for Oracle Cloud feature. For more information, see the File Based Data Import guide for your cloud services. Individual third-party transactions created in Oracle Projects You can create individual transactions with a third-party application source directly from the Manage Unprocessed Costs page in the Costs work area. Let's say you're approaching period close and have to create a few third-party transactions. Rather than wait to receive the transactions from the third-party application, you can create them directly using this method. Foreign Keys to Important PJC_EXPENDITURE_ITEMS_ALL\nTable Fields Here is a table that lists the foreign keys\nof the ORIGINAL_HEADER_ID, ORIGINAL_DIST_ID, and ORIGINAL_LINE_NUMBER\nfields in the PJC_EXPENDITURE_ITEMS_ALL table in some of the most\ncommonly-used transaction sources and documents. Source / Document ORIGINAL_HEADER_ID ORIGINAL_DIST_ID ORIGINAL_LINE_NUMBER Colu",
+  "chapter_title": "Project Costs Capture",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjc/project-costs-capture.html",
+  "guide_title": "Using Project Costing",
+  "product": "Project Costing",
+  "pillar": "Projects"
+}

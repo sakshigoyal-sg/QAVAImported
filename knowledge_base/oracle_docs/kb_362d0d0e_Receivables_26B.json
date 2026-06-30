@@ -1,0 +1,35 @@
+{
+  "kb_id": "362d0d0e-23f2-41ee-82f8-1936fb0407df",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:37:44.531456+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:37:44.531456+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Notes Mapping for Receivables",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/notes-mapping-for-receivables.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "notes mapping configuration tasks",
+    "oracle_docs",
+    "receivables"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Notes Mapping for Receivables. Sections: Notes Mapping Configuration Tasks. The Notes common component portlet is available\non all Receivables transaction pages. You can create, view, update,\nand delete notes on transactions throughout the entire transaction\ncycle: incomplete, complete, posted. There are two types of Notes: Internal and Private.\nInternal notes are available to all users. Private notes are available\nto authors only. There are three configuration tasks to perform to\nuse the Notes portlet on Receivables transactions. Notes Mapping Configuration Tasks There are three configuration tasks for Notes mapping\nto Receivables. Perform these tasks in the order indicated: Manage Receivables Note Type Define the lookups you need for the Note Type. Manage Receivables Note Type Mapping Use the CRM component to map the Note Type to the\nReceivables Transaction object (AR_TRANSACTIONS). This table displays the predefined note type mapping\nfor Receivables: OBJECT_CODE MAPPING_TYPE_CODE MAPPED_LOOKUP_CODE Meaning Description AR_TRANSACTION ZMM_NOTE_TYPE MAINTAIN (default) Maintain Maintain Receivables transactions AR_TRANSACTION ZMM_NOTE_TYPE AR_APPROVAL Receivables Credit Memo Request Approval Receivables credit memo request approval note type Manage Receivables Note Descriptive\nFlexfields You can optionally define descriptive\nflexfields for Notes. You can use Notes descriptive flexfields on\nReceivables transactions to capture additional information for your\nbusiness requirements.",
+  "chapter_title": "Notes Mapping for Receivables",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/notes-mapping-for-receivables.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

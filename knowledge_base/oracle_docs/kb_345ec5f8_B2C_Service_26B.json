@@ -1,0 +1,37 @@
+{
+  "kb_id": "345ec5f8-e0b3-418e-9435-3dab1f054a15",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:51.377234+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:51.377234+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "B2C Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "fauka",
+    "guide_title": "Using Knowledge Advanced",
+    "chapter_title": "Enter Data into Article Fields",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Filling-in-Article-Fields-ag1134556.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "b2c service",
+    "chapter",
+    "cx",
+    "enter answer content",
+    "enter attachment answer content",
+    "enter faq content",
+    "fauka",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 B2C Service: Using Knowledge Advanced. Chapter: Enter Data into Article Fields. Sections: Enter Answer Content, Enter Attachment Answer Content, Enter FAQ Content, Enter URL Answer Content. The required and optional content that you need to enter to create an article varies, depending on the content type that you create. The content type definition also controls what type of content you can enter in each part of the article, and the amount of control you have over formatting that content. Knowledge Advanced provides predefined content types, and administrators can also define content types to meet your organization's requirements. If your organization has migrated a B2C Service Knowledge Foundation knowledge base, administrators can define content types in Knowledge Advanced to support the migration. Enter Answer Content You create an Answer\nby filling in the required and optional fields: Enter a title. Every content type requires a title. The application\nuses the title as the master identifier for the article. Type the Answer in the text field provided. Enter Attachment Answer Content You create an Attachment Answer by filling in the required fields Enter a title. Every content type requires a title. The application\nuses the title as the master identifier for the article. Enter a brief description of this answer in the Summary field. Click Attachment and navigate to the file that you want to attach. Enter FAQ Content You create an FAQ by filling\nin the required and optional fields: Enter a title. Every content type requires a title. The application\nuses the title as the master identifier for the article. Type the Answer in the text field provided. Enter URL Answer Content You create a URL Answer by filling in the required fields: Enter a title. Every content type requires a title. The application\nuses the title as the master identifier for the article. Enter a brief description of this answer in the Summary field. Enter the URL to the answer in the URL field.",
+  "chapter_title": "Enter Data into Article Fields",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/b2c-service/fauka/c-Filling-in-Article-Fields-ag1134556.html",
+  "guide_title": "Using Knowledge Advanced",
+  "product": "B2C Service",
+  "pillar": "CX"
+}

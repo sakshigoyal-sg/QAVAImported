@@ -1,0 +1,37 @@
+{
+  "kb_id": "c1835eb8-1175-4aba-9ccd-14cd719d591a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:52.524571+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:52.524571+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "The METADATA Instruction",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/the-metadata-instruction.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "instruction format",
+    "oracle_docs",
+    "restrictions",
+    "validation"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: The METADATA Instruction. Sections: Instruction Format, Restrictions, Validation. The METADATA instruction in an HCM Data Loader\ndata file identifies a business-object component and its attributes.\nThe attributes are those for which you're including values in the\ndata file. Instruction Format The METADATA line has this format: METADATA|<DISCRIMINATOR>|<ATTRIBUTE 1>|<ATTRIBUTE 2>|<ATTRIBUTE n> For example: METADATA|Job|SetCode|JobCode|JobFamilyName|JobName|EffectiveStartDate|EffectiveEndDate Restrictions These restrictions apply to the METADATA instruction: The METADATA line must appear before\nthe MERGE or DELETE data line to which it relates. You can include multiple METADATA\nlines in a single data file. However, each line must be for a different\nbusiness-object component. For example, in a Job.dat file, you can\ninclude METADATA lines for the Job and Job Valid Grade components.\nHowever, you can't include two Job METADATA lines. Validation Each METADATA line must: Include a valid discriminator for\nthe object that's identified in the data file name. For example, in\na Job.dat file, the METADATA line must include one of these discriminators:\nJob, JobGrade, JobEvaluation, JobExtrainfo, and JobLegislative. Be unique in the file. That is,\nyou can't provide multiple METADATA lines for the same discriminator\nin a single data file. For example, having two\nMETADATA lines for the JobGrade discriminator in the same data file\nis invalid. Include only valid attributes for\nthe discriminator. Attribute names are case-sensitive, but they can\nappear in any order. Include the attributes for at least\none of the supported key types. For example, if you're using source\nkeys to identify a record uniquely, then you must include SourceSystemOwner\nand SourceSystemId attributes in the METADATA line. HCM Data Loader business-object templates include\nMETADATA lines with all available attributes for each component of\na business object.",
+  "chapter_title": "The METADATA Instruction",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/the-metadata-instruction.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

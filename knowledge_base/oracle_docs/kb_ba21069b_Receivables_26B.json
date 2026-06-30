@@ -1,0 +1,37 @@
+{
+  "kb_id": "ba21069b-2414-4cbf-95ac-aa03c574ea40",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:05.209095+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:05.209095+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "Predefined Receivables Data in Subledger Accounting",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/predefined-receivables-data-in-subledger-accounting.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "event classes and event class options",
+    "fairp",
+    "financials",
+    "journal line rules",
+    "oracle_docs",
+    "receivables",
+    "sources, source assignments, and accounting attribute\nassignments"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Predefined Receivables Data in Subledger Accounting. Sections: Event Classes and Event Class Options, Sources, Source Assignments, and Accounting Attribute\nAssignments, Journal Line Rules, Account Rules, Journal Entry Rule Sets. Oracle Receivables provides predefined data\nfor Oracle Subledger Accounting that you can use to integrate the\ntwo applications. When you run Create Receivables Accounting, the program\naccepts the default accounting information from AutoAccounting without\nchange and uses the predefined data to create accounting in the subledger.\nSubledger Accounting transfers the final accounting to General Ledger. Note: You can optionally define your own subledger accounting\nrules to overwrite the default accounts from the accounting events. Receivables predefines one application in Subledger\nAccounting named Receivables .\nMost of the data that Receivables predefines for Subledger Accounting\nis associated with the Receivables application. This table shows the attribute values that Receivables\npredefines for the Receivables application: Field Value Application Name Receivables Drill-down Procedure AR_DRILLDOWN_PUB_PKG.DRILLDOWN Use Security Yes Policy Function XLA_SECURITY_POLICY_PKG.MO_POLICY Journal Source Receivables Third Party Control Account Type Customer Subject to Validation No Calculate Reporting Currency Amounts Yes This table lists the setup information that Receivables\npredefines for the event entities: Application Entity Name Description Gapless Event Processing Receivables Adjustments Adjustments No Receivables Receipts Receipts No Receivables Transactions Transactions No Receivables predefines process categories for the Receivables application. These process categories\nare: Adjustments Miscellaneous Receipts Standard Receipts Third Party Merge Transactions Additional considerations for Receivables predefined\ndata for subledger accounting include: Event Classes and Event Class Options Sources, Source Assignments, and\nAccounting Attribute Assignments Journal Line Rules Account Rules Journal Entry Rule Set Accounting Method Event Classes and Event Class Options Receivables predefines event classes for each event\nentity that belongs to the Receivables application. This table lists the event classes that Receivables\npredefines for the Receivables application: Entity Event Class Name Adjustments Adjustment Receipts Miscellaneous Receipt Receipts Receipt Transactions Chargeback Transactions Credit Memo Transactions Debit Memo Transactions Invoice Accounting event class options define attributes of\nan event class. Receivables defines the accounting event class options\nfor each predefined event class. This table lists the accounting event class options\nthat Receivables predefines for the Receivables application: Event Class Process Category Default Journal Category Transaction View Balance Types Adjustment Adjustments Adjustment AR_ADJ_INF_V Actual Bills Receivable Bills Receivable Bills Receivable AR_TRX_INF_V Actual Miscellaneous Receipt Miscellaneous Receipts Misc Receipts AR_CR_INF_V Actual Receipt Standard Receipts Receipts AR_CR_INF_V Actual Chargeback Transactions Chargebacks AR_TRX_INF_V Actual Credit Memo Transactions Credit Memos AR_TRX_INF_V Actua",
+  "chapter_title": "Predefined Receivables Data in Subledger Accounting",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/predefined-receivables-data-in-subledger-accounting.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

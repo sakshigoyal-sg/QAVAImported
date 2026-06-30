@@ -1,0 +1,37 @@
+{
+  "kb_id": "cee19ef0-379d-47e5-8b7b-d8c8a41eef38",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:39.054597+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:39.054597+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "How You Create an Asset",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-create-an-asset.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create a new asset from scratch",
+    "creating a new asset by copying from an existing\nasset",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm",
+    "split an asset"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: How You Create an Asset. Sections: Create a New Asset from Scratch, Creating a New Asset by Copying from an Existing\nAsset, Split an Asset. Click Create on the Manage Assets page to open the Create Asset page. The Create Asset page enables you to create an asset manually by one of these two methods: Create new asset Copy existing asset Create a New Asset from Scratch The Create Asset page has the following fields when you select the Create new option: Attribute Description Asset Number An asset number that uniquely identifies the new asset. This value can be alphanumeric and must be unique for each asset. If you don't enter any value, the asset number is automatically generated. Note: Assets are created with an asset ID that\u2019s automatically derived by the application using a database sequence. This value doesn\u2019t support a prefix, nor can a customer control it. The asset number is set to the same value as the asset ID during creation if a user-defined asset number is not provided. The asset number can be updated after the asset is created. Description Brief information describing the new asset. If you leave the asset description blank when you create an asset, then the description defaults from the description of the asset's associated item. Operating Organization This field is visible and enabled based on user privilege and the types of assets that you manage. If you manage enterprise assets using a Full Life Cycle tracked item, the operating organization is required because it's the organization where the asset operates and is typically maintained. The list of available organizations is limited to only those organizations that're associated to a selected inventory item. Enterprise assets don't have any customer reference, as they're internally owned. If you're managing customer assets using a Customer Asset tracked item, the operating organization won't be displayed because all the customer assets are created and managed in a single Item Validation Organization. Therefore, you don't see or search-and-select an operating organization. You have a customer in context as the operator of the asset. If you are managing customer assets using a Full Life Cycle tracked item, the asset can be maintained using work orders through Service Logistics or Depot Repair functionality. Therefore, you select an operating organization where the asset is managed and maintained, and also has a customer reference. In this case, the Item Validation Organization isn't considered because you select a maintenance-enabled organization as the operating organization. You can create organizational relationships for manual creation of work orders across maintenance organizations. Once you a create an asset, the asset displays the maintenance organizations attribute and dialog box. The dialog box lists the possible maintenance organizations based on the asset's item. However, the actual organizations where an asset work order can be created are determined by the organizational relationships that are defined. Item required Selected by default. This makes an item reference as required to create an asset. Item The item",
+  "chapter_title": "How You Create an Asset",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-create-an-asset.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

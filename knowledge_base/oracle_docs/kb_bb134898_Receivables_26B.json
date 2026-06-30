@@ -1,0 +1,36 @@
+{
+  "kb_id": "bb134898-7eab-4044-85f1-6ffcfc10a088",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:21.273145+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:21.273145+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "Example of Using an AutoCash Rule Set",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/example-of-using-an-autocash-rule-set.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create the autocash rule set",
+    "fairp",
+    "financials",
+    "oracle_docs",
+    "process a payment using the autocash rule set",
+    "receivables"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Example of Using an AutoCash Rule Set. Sections: Create the AutoCash Rule Set, Process a Payment Using the AutoCash Rule Set. This example demonstrates how to create and use an AutoCash rule set. You create an AutoCash rule set to manage the payments received from Global Freight Carriers. You have an earned discount arrangement with this company but with no payment or discount grace days, and you don't add late charges for payments received beyond the due date. Create the AutoCash Rule Set Create the AutoCash Rule set using these values: Field Value Open Balance Calculation:\nDiscounts Earned Only Open Balance Calculation:\nLate Charges No Open Balance Calculation:\nItems in Dispute No Automatic Matching Rules:\nApply Partial Receipts Yes Automatic Matching Rules:\nRemaining Remittance Amount On Account AutoCash Rule 1. Match Payment with Invoice AutoCash Rule 2. Clear The Account AutoCash Rule 3. Apply To The Oldest Invoice First Process a Payment Using the AutoCash Rule Set Global Freight Carriers has\nthe following outstanding invoices, none of which are in dispute: Number Amount Remaining Due Date Discount Date Discount Amount 123 $200 11-DEC-02 01-DEC-02 $20 124 $300 08-DEC-02 30-NOV-02 $30 125 $150 13-DEC-02 28-NOV-02 $15 A payment was entered for Global Freight\nCarriers for $600 with a deposit date of 10-DEC-02. Using the AutoCash rule set that you created, Receivables processes\nthe payment in this way: AutoCash rule 1, Match Payment with Invoice, fails\nbecause none of the customer open items have a remaining amount due\nthat is equal to the amount of the receipt ($600). Receivables looks at AutoCash rule 2. AutoCash rule 2, Clear the Account, fails because\nthe customer calculated account balance ($650) isn't the same as the\namount of the receipt. Receivables looks at AutoCash rule 3. Receivables uses AutoCash rule 3, Apply to the Oldest\nInvoice First. Receivables first applies the receipt\nto the oldest invoice, Invoice 124 for $300, and performs these calculations: Since the discount date of 30-NOV-02\nhas passed and the Discount field\nis set to Earned Only, the $30 discount is no longer available. The\namount due remaining for this invoice is now equal to either $0 or\nthe amount of any late charges previously assessed for this item. Because the Late Charges option is set to No, late charges aren't\nincluded in the customer open balance calculation. The remaining receipt\namount is now $300.00. Receivables now applies $200 to the\nnext oldest invoice, Invoice 123, and performs these calculations: As with Invoice 124, the discount\ndate for Invoice 123 has passed and the $20 discount is no longer\navailable. The amount due remaining for this invoice is now equal\nto either $0 or the amount of any late charges previously assessed\nfor this item. Because the Late Charges option is set to No, late charges aren't\nincluded in the customer open balance calculation. The remaining receipt\namount is now $100. Receivables applies the remaining\n$100 to Invoice 125 ($150) as a partial receipt because the Apply partial receipts option is set to Yes. Note: If the Apply partial receipts option",
+  "chapter_title": "Example of Using an AutoCash Rule Set",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/example-of-using-an-autocash-rule-set.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

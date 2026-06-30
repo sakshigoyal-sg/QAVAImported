@@ -1,0 +1,35 @@
+{
+  "kb_id": "b80f98e5-81ac-486b-abea-f70badc8397e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:16.177233+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:16.177233+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "fapfm",
+    "guide_title": "Getting Started with Your Project Management Implementation",
+    "chapter_title": "Create an Organization",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/create-an-organization.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "creating a department",
+    "fapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Getting Started with Your Project Management Implementation. Chapter: Create an Organization. Sections: Creating a Department. A department is an organization to which you assign workers. It is an organization with one or more operational objectives or responsibilities that exist independently of its manager. You track the department's financial performance through one or more cost centers. Examples of departments can be Sales, Human Resources, and Research and Development. You can report and keep track of headcount by creating a department hierarchy. Creating a Department Click Navigator > Setup\nand Maintenance , and search for the Manage Departments task. Click the Manage Departments link. On the Manage Departments page,\nclick Create . On the Create Department Description\npage, enable Create new and enter\nthe department description details. Click Next . On the Create Department: Department\nDetails page, enter the department details as applicable. Click Submit . Confirm whether you want to submit\nthe request. The application generates a request ID when you confirm. Click Done .",
+  "chapter_title": "Create an Organization",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/fapfm/create-an-organization.html",
+  "guide_title": "Getting Started with Your Project Management Implementation",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

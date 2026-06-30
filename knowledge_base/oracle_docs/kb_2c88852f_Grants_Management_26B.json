@@ -1,0 +1,35 @@
+{
+  "kb_id": "2c88852f-dfab-4007-a085-d9b45fdf983a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:59.276018+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:59.276018+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Grants Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "faugr",
+    "guide_title": "Using Grants Management",
+    "chapter_title": "Create Awards Quickly",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/create-awards-quickly.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugr",
+    "grants management",
+    "oracle_docs",
+    "projects",
+    "quick create example"
+  ],
+  "content": "Oracle Projects \u2014 Grants Management: Using Grants Management. Chapter: Create Awards Quickly. Sections: Quick Create Example. Use the Quick Create\nAward task in the panel drawer to quickly create an award. You can use Quick Create only for external funding and only for the initial funding. If the award requires internal funding sources don't use Quick Create. Consider these points when creating an award quickly: When you create an award using\nthe Quick Create Award task in\nthe panel drawer: If a project template is specified\nin the award template, then that project is automatically associated\nwith the award with the award name and number as the project name\nand number. If the project is set to use the Automatic project numbering\nmethod, then the Project Number field isn't displayed. You can create an award that's associated only to a primary sponsor. The default award financial plan\ntype is used to create the award project budget. You can't use the default financial\nplan type if it's enabled for budgetary control, but the project template\nisn't enabled for budgetary control. If the default financial plan type\nisn't enabled for budgetary control, but the project template and\nthe project business unit are enabled for budgetary control, then\nensure that the default financial plan type is an unapproved cost\nbudget type. If the default financial plan type,\nthe project template, and the project business unit are enabled for\nbudgetary control, then ensure that the default financial plan type\nis an approved cost budget type. Funding for resources requires a default award financial plan type for sponsored projects, which is set up in Manage Financial Plan Types. While adding funding to resources, ensure that the total amount assigned to the top resources adds up to the total funding amount. For equipment, only top resources from the project primary planning resource breakdown structure (RBS) appear. Follow these steps: Click Quick Create Award in the panel drawer. In the Create Award page, specify\nthe award details as appropriate. Click Add Project . Create a project or select an existing project and associate it with the award. You can create or select only one project per award using Quick Create. Click Add Funding . Enter the funding details to create the\nbase funding for the award using the first budget period and external\nfunding source. Click Add Funding for Resource . Enter the budget amount for the top resources from the project planning resource breakdown structure (RBS), such as labor, supplies, equipment, and burden expenses. Click Save and Close . The application validates the data and creates the award contract, project, funding, budget, and control budget. The award contract is created with the contract line, bill plan and project details to generate invoices and recognize revenue. The award funding is created and allocated to the project. Note: If the Submit contract for\napproval check box is selected for the award template,\nthen the contract is submitted for approval automatically. If there\nare errors from the contract validations, review and resolve the errors\ni",
+  "chapter_title": "Create Awards Quickly",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/faugr/create-awards-quickly.html",
+  "guide_title": "Using Grants Management",
+  "product": "Grants Management",
+  "pillar": "Projects"
+}

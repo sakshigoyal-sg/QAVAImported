@@ -1,0 +1,35 @@
+{
+  "kb_id": "4da83823-2eb4-4201-8c7b-c34cd20e9a3c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:59.983938+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:59.983938+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "chapter_title": "How You Use Tax Setup Components in Tax Determination Process",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/how-you-use-tax-setup-components-in-tax-determination-process.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautx",
+    "financials",
+    "how tax is calculated using tax setup components",
+    "oracle_docs",
+    "tax"
+  ],
+  "content": "Oracle Financials \u2014 Tax: Using Tax. Chapter: How You Use Tax Setup Components in Tax Determination Process. Sections: How Tax Is Calculated Using Tax Setup Components. The tax determination process uses your tax\nconfiguration setup and the details on the transactions to determine\nwhich taxes apply to the transaction and how to calculate the tax\namount. How Tax Is Calculated Using Tax Setup Components You must complete a certain number of setup tasks\nfor each step of the tax determination and tax calculation process.\nThe number and complexity of your setups depends upon the requirements\nof the tax authorities where you do business. This table describes the order in which Oracle Fusion\nTax calculates taxes on transactions. You can use this table to: Review the details of each process. Identify the setups that you need\nto complete in each step of tax determination and calculate process. Order Process Name Activities Components Used and Rule Type (if Applicable) 1 Determine Applicable Tax Regimes and Candidate Taxes\n(preliminary step) Determine the first party of the\ntransaction. Identify location types to derive\ncandidate tax regimes. Identify tax regimes. Identify taxes using subscriber configuration\noption. Party tax profile Regime determination set Configuration options 2 Determine Place of Supply and Tax Jurisdiction Identify location type. Identify tax jurisdiction. Tax rule: Determine Place of Supply,\nor the default value for Place of Supply for the tax. Tax jurisdictions 3 Determine Tax Applicability Consider candidate taxes from the\nprevious process. Eliminate taxes based on tax applicability\nrule for each tax. Tax rule: Determine Tax Applicability and the default\nvalue for applicability for the tax. 4 Determine Tax Registration Determine the party type to use to derive the tax\nregistration for each applicable tax. Tax rule: Determine Tax Registration,\nor the default value for the tax. Party tax profile Tax registration 5 Determine Tax Status Consider tax statuses of applicable\ntaxes. Consider tax status rules or use\ndefault tax status. Tax rule: Determine Tax Status, or the default value\ndefined for the tax. 6 Determine Tax Rate Consider tax rates of each applicable\ntax status of each applicable tax. Determine the tax rate code to use\nfor the tax status, for each applicable tax. Determine the tax rate percentage\nor per-unit tax amount for a quantity based tax. If a tax exception applies, update\nthe tax rate for each applicable tax. If a tax exemption applies, update\nthe tax rate. Tax rule: Determine Tax Rate, or\nthe default value defined for the tax status derived in the previous\nprocess. Tax rates Product tax exceptions Customer tax exemptions 7 Determine Taxable Basis Identify the taxable basis formula\nfor each applicable tax. Determine the taxable basis and compounding\ndetails based on the taxable basis formula. Consider the tax inclusive settings\nof the applicable taxes. Tax rule: Determine Taxable Basis,\nor the default value for the tax. Taxable basis formula Tax inclusive settings at the tax\nrate level 8 Calculate Taxes Identify the tax calculation formula. Calculate taxes using the tax calculation\n",
+  "chapter_title": "How You Use Tax Setup Components in Tax Determination Process",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/how-you-use-tax-setup-components-in-tax-determination-process.html",
+  "guide_title": "Using Tax",
+  "product": "Tax",
+  "pillar": "Financials"
+}

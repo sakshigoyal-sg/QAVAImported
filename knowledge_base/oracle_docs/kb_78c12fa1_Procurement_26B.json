@@ -1,0 +1,33 @@
+{
+  "kb_id": "78c12fa1-3887-44c9-8a09-73a595c78502",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:31.403978+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:31.403978+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Source to Settle Infolets",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/source-to-settle-infolets.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Source to Settle Infolets. Sections: . You can configure the infolets you want to display on the Source to Settle infolet page from this list. You can\u2019t create or add new infolets in the Source to Settle infolet page. Requisition Lines. View the counts of unprocessed requisitions by the number of days they are not processed. Open Orders. View the count of open orders that are assigned to the buyer. This information can assist you with allocating work across your department. Overdue Schedules. View the total number of overdue schedules. The expanded view shows the breakdown by supplier. Open Receipts. View the total number of expected receiving lines that are open. The expanded view shows the aging of these lines according to the expected receipt date. You can navigate from here to manage incoming shipments. Invoices on Hold. Keep track of held invoices. You can see counts of invoices on hold and drill down to the Invoice work area to take action, if needed. Payments. View the total amount of upcoming payments due to suppliers within one week. Supply Base. Monitor the percentage distribution of your suppliers across several dimensions, including supplier type, business relationship, and business classification. Agreements. Monitor how many agreements are over-released or under-released according to consumption exceptions you set on each agreement. Inactive Agreements. View agreements that have had no activity for the prior six months. Sourcing Programs. View the top five sourcing programs across your procurement business units and drill down to program details. Keep track of your sourcing activity across your procurement business units with a count of negotiations by status and expand to see ongoing negotiations by category manager. Deliverables Overdue . View the count of overdue deliverables from your sourcing negotiations and purchasing agreements. You can drill down to the respective work areas to take action. Negotiated Savings and Award. Monitor total awards by year and month as well as your sourcing performance in achieving negotiated savings. Qualified Suppliers. Track progress as you qualify your supply base. This infolet provides the percentage of suppliers that have been through the qualification process for the top five qualification areas. You can expand this infolet to show the results for the top ten qualification areas.",
+  "chapter_title": "Source to Settle Infolets",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/source-to-settle-infolets.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

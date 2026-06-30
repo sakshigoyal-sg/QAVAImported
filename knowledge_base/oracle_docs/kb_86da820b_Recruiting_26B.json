@@ -1,0 +1,37 @@
+{
+  "kb_id": "86da820b-e5c8-416d-8640-29088648ef89",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:40.496081+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:40.496081+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Recruiting Setup and Maintenance Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/recruiting-setup-and-maintenance-tasks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "candidate experience",
+    "chapter",
+    "faimh",
+    "hcm",
+    "job requisitions",
+    "oracle_docs",
+    "recruiting",
+    "recruiting and candidate experience management"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Recruiting Setup and Maintenance Tasks. Sections: Recruiting and Candidate Experience Management, Job Requisitions, Candidate Experience, Candidate Job Applications, Job Offers. Complete these setup tasks to align the configuration with your Hiring business process. You must have the Recruiting Administrator role (ORA_PER_RECRUITING_ADMINISTRATOR_JOB) to access the Recruiting and Candidate Experience functional areas from the Navigator menu (Home page > Navigator > My Enterprise > Set Up and Maintenance). Note: To access the Recruiting and Candidate Experience functional areas from the Settings and Actions menu on the top right corner, you also need the privilege Manage Recruiting Administration (IRC_MANAGE_RECRUITING_ADMINISTRATION). Functional areas specific to Recruiting and Candidate Experience are: Recruiting and Candidate Experience\nManagement Job Requisitions Candidate Experience Candidate Job Applications Job Offers Source Candidates Each functional area contains a list of tasks that you can configure to align the configuration with your Hiring business process. To view all tasks associated to a functional area, select All Tasks in the Show menu. Recruiting and Candidate Experience Management Task Name Description Recommended Help Enterprise Recruiting and Candidate Experience Information Task to enable and configure features in different areas. Recruiting Management Requisition Number Generation Method: Job requisition numbers can be generated manually or automatically. When you select the manual method, the user can use any format for the requisition number, you can't enforce a given prefix, suffix, or pattern. When you select the automatic method, the job requisition numbers start according to the value entered in the Requisition Number Starting Value field. Requisition Number Starting Value: A value is required only if you select the automatic job requisition number generation method. Maximum Number of Unverified Job Applications: Number of job applications that can be made by a candidate before the candidate verifies its identity. Recruiting Organization Tree Name and Tree Version: Select a recruiting organization tree name from the list of values. You can select an existing active tree or define a new tree for Recruiting. Organization trees are defined using the Manage Organization Trees task. Allow Withdrawn Candidate to Reapply: You can allow external and internal candidates to reapply to job requisitions when they've a withdrawn job application on a requisition. Contingent Worker is External Candidate: When you enable this setting, contingent workers are processed as external candidates. Prefill Legislative Information in Candidate Applications: You can enable a setting so that legislative information is automatically saved while creating applications on behalf of a candidate and is prefilled for returning external candidates applying for a job. Prefill Prescreening Questions in External Candidate Applications: When you enable this setting, if a returning external candidate applies for a new job, responses to prescreening questions are prefilled if the candidate answered the questions in previous job app",
+  "chapter_title": "Recruiting Setup and Maintenance Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/recruiting-setup-and-maintenance-tasks.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

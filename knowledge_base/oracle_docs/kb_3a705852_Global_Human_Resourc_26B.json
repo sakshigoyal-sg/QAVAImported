@@ -1,0 +1,37 @@
+{
+  "kb_id": "3a705852-ca5f-4f6a-a582-e590fa305fd4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:47.536085+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:47.536085+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faigh",
+    "guide_title": "Implementing Global Human Resources",
+    "chapter_title": "Create Legal Entities, Registrations, and Reporting Units",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/create-legal-entities-registrations-and-reporting-units.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faigh",
+    "global human resources",
+    "hcm",
+    "legal entity",
+    "legal entity registrations",
+    "legal reporting unit",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Global Human Resources: Implementing Global Human Resources. Chapter: Create Legal Entities, Registrations, and Reporting Units. Sections: Legal Entity, Legal Entity Registrations, Legal Reporting Unit. Define a legal entity for each registered\ncompany or other entity recognized in law for which you want to record\nassets, liabilities, and income, pay transaction taxes, or perform\nintercompany trading. Legal Entity Create a legal entity by following these steps: In the Setup and Maintenance work\narea, go to the Manage Legal Entity task. Accept the default Country , United States. Enter Name , InFusion USA West. Enter Legal\nEntity Identifier , US0033. Optionally enter Start Date . When the start date is blank\nthe legal entity is effective from the creation date. Optionally enter an End Date . Optionally, if your legal entity\nshould be registered to report payroll tax and social insurance, select\nthe Payroll statutory unit check\nbox. Optionally, if your legal entity\nhas employees, select the Legal employer check box. Optionally, if this legal entity\nisn't a payroll statutory unit, select an existing payroll statutory\nunit to report payroll tax and social instance on behalf of this legal\nentity. Enter the Registration Information Accept the default Identifying Jurisdiction , United States Income\nTax. Search for and select a Legal Address , 500 Oracle Parkway, Redwood\nShores, CA 94065. The legal address must have\nbeen entered previously using the Manage Legal\nAddress task. OK . Optionally enter a Place of Registration . Enter the EIN or TIN . Enter the Legal Reporting Unit Registration Number . Save and\nClose . In the Setup and Maintenance work\narea, go to the Manage Legal Entity page and Select to set scope. Select the Manage Legal Entity . In the *Legal Entity list, select Select\nand Add . Click Apply and Go to Task . Select your legal entity. Save and\nClose . This sets the scope for your\ntask list to the selected legal entity. Save and Close. Legal Entity Registrations A legal entity registration with the same name\nas that of the legal entity is created by default. To verify this,\nlocate the Manage Legal Entity Registrations task and then select Go to Task . To create another registration for the legal entity follow these\nsteps: In the Setup and Maintenance work\narea, go to the Manage Legal Entity Registrations task. Verify that the Legal Entity scope value is set correctly. Go to\nTask . Select Create . Enter Jurisdiction . Enter Registered\nAddress . Enter Registered\nName . Optionally enter Alternate Name , Registration\nNumber , Place of Registration , Issuing Legal Authority , and Issuing Legal Authority Address , Start Date , and End\nDate . Save and\nClose . Legal Reporting Unit When a legal entity is created, a legal reporting unit with\nthe same name as that of the entity is also automatically created.\nTo create more legal reporting units or modify the settings follow\nthese steps: In the Setup and Maintenance work\narea, go to the Manage Legal Reporting Unit task. Verify that the Legal Entity scope value is set correctly. Go to\nTask Select Create . Enter Territory , United States. Enter Name . Optionally enter a Start Date . Enter Registration\nIn",
+  "chapter_title": "Create Legal Entities, Registrations, and Reporting Units",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faigh/create-legal-entities-registrations-and-reporting-units.html",
+  "guide_title": "Implementing Global Human Resources",
+  "product": "Global Human Resources",
+  "pillar": "HCM"
+}

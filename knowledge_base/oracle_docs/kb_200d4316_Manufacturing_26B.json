@@ -1,0 +1,34 @@
+{
+  "kb_id": "200d4316-6738-48bc-aa5c-9f3d5c3be9d3",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:56.198540+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:56.198540+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "How You Configure Manufacturing to Support Back-to-Back Fulfillment",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-you-configure-manufacturing-to-support-back-to-back.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faims",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: How You Configure Manufacturing to Support Back-to-Back Fulfillment. Sections: . This topic provides supporting documentation for a step in the Setting Up Back-to-Back Fulfillment roadmap. Depending on your business needs, you might need to configure Oracle Fusion Cloud Manufacturing for back-to-back fulfillment. Oracle Manufacturing doesn't require setup that's specific to back-to-back manufacturing of standard or configured items. However, for Oracle Global Order Promising to recommend a back-to-back make supply source, work definitions must be defined in Manufacturing and collected by Oracle Planning. Therefore, for any item that's designated as a candidate for a back-to-back make flow, you must create work definitions and setup operations that constitute the work definition. The work definition also provides automatic creation of the work order. You configure these settings using the Work Definition task list in the Manufacturing application. Make sure to select the Used in Planning check box in the Work Definitions Names task when creating new work definitions names for back-to-back items. This enables Oracle Planning Central to plan back-to-back item components and resources. Note: Back-to-back flow is currently supported for only\ndiscrete manufacturing. You only need to create new work definition\nnames if no applicable names have been defined. For information about\ncreating new work definitions, see the Implementing Manufacturing\nchapter in this guide.",
+  "chapter_title": "How You Configure Manufacturing to Support Back-to-Back Fulfillment",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/how-you-configure-manufacturing-to-support-back-to-back.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

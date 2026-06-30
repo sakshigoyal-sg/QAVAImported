@@ -1,0 +1,34 @@
+{
+  "kb_id": "2e593801-4978-4849-94b3-ad5fe1390349",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:45:07.601288+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:45:07.601288+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Create Anytime Performance Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/create-anytime-performance-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Create Anytime Performance Documents. Sections: . HR specialists, managers, and workers can create anytime performance documents only for people to whom they have data security access. Before you start To create anytime performance documents using smart navigation actions or quick actions, you must have the ORA_HRA_CREATE_ANYTIME_PERFORMANCE_DOCUMENT privilege. Here's what to do Depending on your role, access the page where you create anytime documents: Who How Employee Go to Me > Career and Performance > Performance . Select the review period for which an anytime performance document template exists. Scroll to the Anytime Documents section, and click Add . Manager Go to the Goals and Performance Overview page under My Team . Click the Actions menu (shown by three dots) next to an employee, and select Add Anytime Document . Note: You can also go to My Team > My Team and do these steps. HR Specialist Go to My Client Groups > Performance > Performance Documents . Click Create Document . Search for the employees for whom you want to create the documents by specifying the review period, anytime performance document name, and manager, department, or employee name. Select the employees and click Continue . All of the above roles can create anytime documents using quick actions too. Enter or review these details in the anytime document: Review period : Select the review period to filter the list of anytime performance documents. Performance document name : Select the anytime performance document. (Optional) Description : When you enter a description, the application appends the description to the anytime document name. This helps differentiate between multiple anytime documents with the same name. For example, if you create an anytime document called Monthly Review every month, you can specify the name of the month in the description to differentiate between the document names. (Optional) From Date and To Date : You can change the dates but they must be within the default dates shown, as these dates are defined in the performance template. (Optional) Performance Document Manager : Workers, managers, and HR specialists can enter the name of the manager of the performance document. The manager must have access to worker data to manage the performance document. (Optional) Reason : This appears only for HR specialists. They can select from a list of reasons for creating anytime documents.",
+  "chapter_title": "Create Anytime Performance Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/create-anytime-performance-documents.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

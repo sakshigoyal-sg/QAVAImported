@@ -1,0 +1,34 @@
+{
+  "kb_id": "5245015d-1046-4056-ad95-f91f0729f914",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:46:32.997679+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:46:32.997679+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fatul",
+    "guide_title": "Using Learning",
+    "chapter_title": "Course Offerings Definition for Oracle Learning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/course-offerings-definition-for-oracle-learning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fatul",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Learning: Using Learning. Chapter: Course Offerings Definition for Oracle Learning. Sections: . Course offerings represent the delivery method for the learning activities that learners complete to achieve the course objectives. They can include instructor-led training in person (ILT) or online (VILT), self-paced training, or a combination of these delivery methods. For example, your company offers a Microsoft Word Basics course with blended Introduction to Microsoft Word Features offerings. To make the course more accessible to its global workforce, your company includes multiday VILT and ILT offerings from locations on multiple continents. The course also includes self-paced offerings. Both the ILT and self-paced content is available in offerings with different languages, such as English, French, German, and Spanish. Depending on how offering setup, learners might see only the offerings in their language. Learners enroll in the course offering that works best for them. When they complete the learning activities for that single offering, they complete the learning objectives for the course. ILT and VILT offerings have a primary instructor from inside your company or from a training supplier outside your company. They can also have a primary physical or virtual classroom location. This information helps learners decide which offering to enroll in.",
+  "chapter_title": "Course Offerings Definition for Oracle Learning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fatul/course-offerings-definition-for-oracle-learning.html",
+  "guide_title": "Using Learning",
+  "product": "Learning",
+  "pillar": "HCM"
+}

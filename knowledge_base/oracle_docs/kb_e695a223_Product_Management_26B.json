@@ -1,0 +1,34 @@
+{
+  "kb_id": "e695a223-4839-4748-b32b-feda76852133",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:13.433511+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:13.433511+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "Create Items",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/create-item.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: Create Items. Sections: . Creating an item initially involves specifying a wide range of attributes that define the item's identity, behavior, and usage across various business functions. When creating an item, you can specify whether it\u2019s an engineered item. Based on this, the attachments, structure, lifecycle phases, and so on will be validated. When you create an item, first you must select the organization and then specify the item class. Based on the item class, templates are available. Template is a defined set of attribute values. They're available for each item class and are specific to an organization. Also, the templates are inherited down the item class hierarchy. When you apply a template to an item, you overlay or default-in the set of attribute values to the item definition. For example, every time users in a particular organization create items, the attributes (as defined and approved by the organization) appear in the appropriate fields. The implementation user can define both operational attributes and user defined attributes for each template. If more than one item template is selected, they will be applied sequentially. It means that if the same attribute is defined in more than one template, the value of the attribute as set in a subsequent template in the sequence will override the previously set value for that attribute. For example, if template 1 sets the Order Enabled attribute to Yes and template 2 set the same attribute to No , then attribute value will be set to No . Next, required attributes must be provided. If required attributes were defined in the item class, then they must be provided. Use the data level attributes to enter or view different aspects of the item, such as the base standard and operational attributes. If you create an item using an import service, a SOAP web service, or a REST API, with the Engineering Item attribute set to Y (yes), that item is also considered an engineering item. To create an item: Do one of the following: On the Product Management landing page, in the Actions panel, click View all actions and then click New Item . On the Product Management Search page, click the Add icon, and then click Create Item . The Create Item drawer is displayed. You can create an engineering item or a commercial item. Select the Organization , Item Class , and one or more Templates . Based on the item class, templates are available. You can select multiple templates and the template values will be applied in the order of selection. Specify the Primary Attributes and Mandatory Attributes and then click Create . The item is created and displays on a separate tab, where you can specify the operational attributes. All the predefined operational attributes grouped under various attribute groups are displayed on a single page. On this page, you can: Search for attributes, attribute values, and attribute groups. The data is filtered based on the search criteria and attributes are highlighted. Use the suggested filters to further refine th",
+  "chapter_title": "Create Items",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/create-item.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

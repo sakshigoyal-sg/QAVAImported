@@ -1,0 +1,36 @@
+{
+  "kb_id": "947d3689-da99-4496-aa86-3a9168931faa",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:07.587767+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:07.587767+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cash Management",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "occar",
+    "guide_title": "Using Cash Management",
+    "chapter_title": "Overview of Transactional Business Intelligence",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/overview-of-transactional-business-intelligence.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "architecture",
+    "bi objects and tools",
+    "cash management",
+    "chapter",
+    "financials",
+    "occar",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Cash Management: Using Cash Management. Chapter: Overview of Transactional Business Intelligence. Sections: Architecture, BI Objects and Tools. You use Oracle Transactional Business Intelligence (OTBI) to analyze your business and take action with embedded and ad hoc analysis of your transactional data. Key metrics and attributes of your business and organization are organized into subject areas of data you use as building blocks to answer your business questions. Use embedded analyses and reports to gain insights and report on key business metrics. Build ad hoc analyses, reports, and dashboards. Create catalog folders and define who has access to what in the catalog. Organize your analytics in dashboards\nand embed them in your work areas. Architecture OTBI integrates with Application Development Framework (ADF) to run your real-time analysis of your business subject areas. The BI Server creates physical queries based on metadata mappings between the subject areas you work with in your analysis and ADF view objects and their underlying database tables. The Presentation Server compiles and formats the results in the client or as embedded analytics. Here's the OTBI architecture. BI Objects and Tools Here are some of the components and the objects they support. Catalog Object Description Component or Tool Analysis Analyses are a selection of data displayed in one or more views, such as a table or chart, to provide answers to business questions. Analytics Answers Dashboard Dashboards organize analytical content and catalog objects, and present them in a meaningful way. Dashboard Builder Dashboard Prompt Dashboard prompts allow users to filter dashboard content by selecting from provided values. Analytics Answers and Dashboard Builder Filter Filters limit the results that are displayed when an analysis is run. Analytics Publisher Agent Agents deliver scheduled analytics and other content and notifications. Delivers Report Reports present data in pixel-perfect printable format for distribution. Analytics Publisher Data Model Data models define the data source for reports. Analytics Publisher Subtemplate Subtemplates are reusable formatting definitions for reports. RTF or XSL editor Note: You can't change privileges for the components, for example by changing which roles are assigned to access Dashboards or Analytics Publisher. Any changes made to privileges in the Administration Manage Privileges page aren't preserved during any upgrade. The catalog stores the objects in a folder structure of individual files, organized hierarchically by product family. Shared folders (parent) Product family, for example, Financials Product, for example, Payables Report groups, for example, Invoices Dashboard reports Data models Report components Analytics Publisher reports Prompts Some Oracle Transactional Business Intelligence components aren't available in Oracle Applications Cloud: BI Server: Processes user requests and queries in underlying data sources. Catalog Manager: Manages catalog and objects. Administration Tool: Manages metadata repository that defines the logical structure and physical data sourc",
+  "chapter_title": "Overview of Transactional Business Intelligence",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/occar/overview-of-transactional-business-intelligence.html",
+  "guide_title": "Using Cash Management",
+  "product": "Cash Management",
+  "pillar": "Financials"
+}

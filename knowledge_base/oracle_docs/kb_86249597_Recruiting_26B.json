@@ -1,0 +1,37 @@
+{
+  "kb_id": "86249597-e377-463c-97be-fa31809923a6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:21.040702+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:21.040702+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faush",
+    "guide_title": "Using Recruiting",
+    "chapter_title": "Create a Job Requisition",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/create-a-job-requisition.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "enter details about the job requisition",
+    "faush",
+    "hcm",
+    "initiate the creation of the job requisition",
+    "oracle_docs",
+    "recruiting",
+    "submit the job requisition for approval"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Using Recruiting. Chapter: Create a Job Requisition. Sections: Initiate the Creation of the Job Requisition, Enter Details About the Job Requisition, Submit the Job Requisition for Approval, Enter Job Formatting Information. You create a job requisition to specify the requirements of a job for which candidates are hired. Here's what to do Initiate the Creation of the Job Requisition Enter Details About the Job Requisition Submit the Job Requisition for Approval Enter Job Formatting Information During the job requisition creation process, you can view the progress of the job requisition in the Progress tab. You can see the date when the job requisition was created, its phase and state, the start date of the phase, and the time spent on the phase. Initiate the Creation of the Job Requisition You initiate the creation of a job requisition by selecting how you want to start off the creation process. You can initiate the creation process from the Hiring work area, or using the Create Job Requisition quick action, or using the Create Requisition action from within a workforce model. Note: If you initiate the creation of the job requisition using a workforce model, when the workforce model is ready, you can implement the model to create or update job requisitions within Hiring. The model is implemented if there are no conflicts between the model and the existing job requisitions. On the Job Requisitions page, click Add . On the Create Job Requisition page, provide details on how you want to create the job requisition. In the Requisition Type field, select Standard . In the Use field, select how you want to start off the creation process. Blank Requisition: You create the requisition using a blank form. Existing Requisition: You create the requisition by duplicating an existing job requisition. Fields (except the Requisition Number) in the new requisition are prepopulated with field values from the source job requisition. If a job requisition template was used to create the source job requisition, it's displayed in the Requisition Template field in the new job requisition. The new job requisition considers only the values of the source job requisition fields and not the content of the template. Template: You create the requisition using a job requisition template. You'll find many of the requisition fields prepopulated based on the selected template. The templates you can select match the recruiting type and primary location of the requisition. Your access to the templates displayed by the selector depends upon the organization selected on the templates and the organization security profile of your data roles. Position: You create the requisition by selecting a position to base it upon. Job: You create the requisition by selecting a job to base it upon. Click Continue . Enter Details About the Job Requisition You enter details about the job requisition by navigating to each section of the job requisition. Submit the Job Requisition for Approval When you're done entering all the details of the job requisition, use the Submit action to submit the job requisition for approval. By default, the job requisition is set to Job Formatting - In Progress, and an approval isn't required",
+  "chapter_title": "Create a Job Requisition",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faush/create-a-job-requisition.html",
+  "guide_title": "Using Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

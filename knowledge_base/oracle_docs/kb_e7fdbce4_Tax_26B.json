@@ -1,0 +1,36 @@
+{
+  "kb_id": "e7fdbce4-ffcc-46f5-9eab-4fdf8fb0317a",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-06-30T05:39:16.822938+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:16.822938+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Tax",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fautx",
+    "guide_title": "Using Tax",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "fautx",
+    "financials",
+    "oracle_docs",
+    "tax"
+  ],
+  "summary": {
+    "guide_title": "Using Tax",
+    "product": "Tax",
+    "pillar": "Financials",
+    "chapters_ingested": 15,
+    "topics_covered": "Determine Applicable Tax Regimes and Taxes; Tax Status and Rate; Tax Calculation; Tax Recovery; Tax Determination Process Steps; How Tax Is Calculated Using Tax Setup Components; Settings That Affect the Application of Tax Data on Transactions; How Tax Data Is Determined",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fautx/index.html"
+  }
+}

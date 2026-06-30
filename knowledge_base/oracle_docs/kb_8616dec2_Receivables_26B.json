@@ -1,0 +1,35 @@
+{
+  "kb_id": "8616dec2-1ec5-4163-9c0b-7d0ce021a4a0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:37:50.143769+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:37:50.143769+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faofc",
+    "guide_title": "Using Receivables Credit to Cash",
+    "chapter_title": "Invoices Posted to Suspense Report",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/invoices-posted-to-suspense-report.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faofc",
+    "financials",
+    "oracle_docs",
+    "receivables",
+    "report output"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Using Receivables Credit to Cash. Chapter: Invoices Posted to Suspense Report. Sections: Report Output. Use the Invoices Posted to Suspense Report\nto review a list of all transactions that have revenue amounts posted\nto suspense accounts. Receivables posts revenue amounts to a suspense account\nwhen you import transactions using AutoInvoice and both of the following\nare true: The amount specified on a transaction\nline doesn\u2019t match the value of (Price * Quantity). The Create\nClearing option on the transaction source is enabled. The report groups and prints revenue amounts by the\ncompany or balancing segment of the accounting flexfield, postable\nstatus, and currency. Run this report after importing transactions using\nAutoInvoice, or during your account reconciliation activities. Report Output This table describes important column headings in\nthe Invoices Posted to Suspense Report. Column Heading Description Class The transaction class of the transaction. Transaction Type The transaction type assigned to the transaction. Transaction Number The number assigned to the transaction. Customer Name The customer name on the transaction. Customer Account Number The customer account number on the transaction. Transaction Date The date the transaction was created. Accounting Date The date the transaction posts to general ledger. Entered Amount The transaction amount in the entered currency. Accounted Amount The transaction amount in the ledger currency. This table describes important row headings in the\nInvoices Posted to Suspense Report. Row Heading Description Company The company or balancing segment of the accounting\nflexfield for this group of transactions. Postable The post to general ledger status for this group\nof transactions. Currency The currency for this group of transactions. The\nreport prints a new page for each currency. Total for Class The total amount for transactions belonging to a\ntransaction class. Total for Currency The total amount for transactions in the designated\nentered currency. Total for Postable The total accounted amount for all transactions that\nposted to the general ledger. Total for Company The total accounted amount for all transactions belonging\nto the designated company. Report Summary The total accounted amount for all transactions.",
+  "chapter_title": "Invoices Posted to Suspense Report",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faofc/invoices-posted-to-suspense-report.html",
+  "guide_title": "Using Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

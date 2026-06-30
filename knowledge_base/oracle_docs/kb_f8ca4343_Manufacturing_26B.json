@@ -1,0 +1,34 @@
+{
+  "kb_id": "f8ca4343-e4ed-45d9-ba9d-b1957ef49f24",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:34.856928+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:34.856928+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumf",
+    "guide_title": "Using Manufacturing",
+    "chapter_title": "Create a Resource",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/create-a-resource.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumf",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Using Manufacturing. Chapter: Create a Resource. Sections: . To create a resource: On the Manage Resources page, click the Add icon. On the Create Resource page, add\nthese resource details: A unique name A unique code A description Select these resource attributes: Type of the resource The type determines whether the resource is a labor\nor equipment Class of the resource The lookup code for this resource class is defined in\nthe Setup and Maintenance work area Usage UOM, which is the unit of\nmeasure for the planned and actual usage of the resource If you require to define cost rates\nfor the resource, select the Costing enabled check box. (Optional) If your organization\nis enabled for tracking by project, and you want to cost this resource,\nselect these attributes: Costing enabled check box The default expenditure type of\nthe resource The specified expenditure type is\nused while transferring the resource transactions to Costing Click Save and Close . You can schedule a resource in a work definition\nand work order if the usage UOM belongs to the UOM class as defined\nin the profile SCM Common: Default Service Duration Class (RCS_DEFAULT_UOM_CLASS_CODE_FOR_SVC_DURATION).\nFor any scheduled resource, it's recommended that this profile be\nset to a UOM class that represents units of measure for Time.",
+  "chapter_title": "Create a Resource",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumf/create-a-resource.html",
+  "guide_title": "Using Manufacturing",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

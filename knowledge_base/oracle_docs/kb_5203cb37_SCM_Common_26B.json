@@ -1,0 +1,37 @@
+{
+  "kb_id": "5203cb37-7028-44fe-a4db-3733bff90a9b",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:54.971074+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:54.971074+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Manage Data Access for Users",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/manage-data-access-for-users.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "enabling data access",
+    "enabling data access for a cost organization",
+    "enabling data access for manufacturing plant",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Manage Data Access for Users. Sections: Enabling Data Access, Enabling Data Access for Manufacturing Plant, Enabling Data Access for a Cost Organization, Enabling Data Access for an Inventory Organization. The Manage Data Access for Users setup task enables data security that is implemented in the Oracle Fusion Manufacturing, Oracle Fusion Inventory and Oracle Fusion Costing products within SCM. This task ensures that users have access to the data within these products. You can grant access by user name or role. For more information, see the SCM Cloud: Implementing\nCommon Features for Oracle SCM Cloud guide. Note: This task or feature is not applicable in an upgraded\nenvironment. It appears only if the MSCMM implementation is a new\ninstallation. Enabling Data Access To enable data access for users in a new installation, use the Manage Inventory Organization Data Access for Users task: From the Setup and Maintenance work area, select the Facilities functional area. Select the Manage Inventory Organization Data Access for Users task. Enabling Data Access for Manufacturing Plant From the Setup and Maintenance work area, select the Manage Data Access for Users task: Offering: Manufacturing and Supply Chain Materials Management Functional Area: Users and Security Task: Manage Data Access for Users Click Create in the Actions menu in the Search Results region. Add a new row for your user name. Select the following: User Name: Production Supervisor Role: Production Supervisor Security Context: Manufacturing\nPlant Security Context Value: The new\norganization you created using Quick Setup Repeat the previous steps for users\nwith the following roles: Production Operator Manufacturing Engineer Click Save and Close . Define data security for the following\nsecurity contexts in a discrete manufacturing setting: Cost Organization (Role: Cost Accountant) Inventory Organization (Role: Inventory\nManager) Note: You can copy rows. Click Done when you are finished. Enabling Data Access for a Cost Organization The steps to enable data access for a cost organization\nare: From the Setup and Maintenance work area, select the Manage Data Access for Users task: Offering: Manufacturing and Supply Chain Materials Management Functional Area: Users and Security Task: Manage Data Access for Users Click Create on the Actions menu in the Search Results region. Add a new row and enter the following\ndetails: User name: Cost Accountant Role: Cost Accountant Security Context: Cost Organization Security Context Value: The new\norganization you created using Quick Setup Click Save and Close . Click Done when you are finished. Note: You can copy rows. Enabling Data Access for an Inventory Organization The steps to enable data access for an inventory organization are: From the Setup and Maintenance work area, select the Manage Data Access for Users task: Offering: Manufacturing and Supply Chain Materials Management Functional Area: Users and Security Task: Manage Data Access for Users Click Create in the Actions menu in the Search Results region. Add a new row and enter the following\ndetails: User name: Inventory Manager Role: Inventory Manager Security Context: Inventory organization Secur",
+  "chapter_title": "Manage Data Access for Users",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/manage-data-access-for-users.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

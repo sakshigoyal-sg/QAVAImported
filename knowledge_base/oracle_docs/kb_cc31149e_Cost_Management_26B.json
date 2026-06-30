@@ -1,0 +1,34 @@
+{
+  "kb_id": "cc31149e-93ed-44c3-beae-b37bcac210e9",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:27.768217+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:27.768217+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Web Services You Can Use to Integrate Cost Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/web-services-you-can-use-to-integrate-cost-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management",
+    "fapma",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Web Services You Can Use to Integrate Cost Management. Sections: . Oracle Fusion Cloud SCM provides REST web services you can use to access data stored in Oracle Cloud SCM and to construct integrations to other systems. The following table describes some of the REST web services provided for Cost Management integration tasks. Task Description REST Service Name Retrieve receipt transaction costs Retrieve item cost details of purchase order and\ninternal receipt transactions, by calling a REST web service. The\nretrieved receipt transaction cost details can be used in conjunction\nwith cloud or third-party applications to create analytical reports,\nor as inputs for other REST web services, such as the Cost Adjustments\nREST web service. Receipt Costs Manage cost accounting overhead rules Create, update, or delete Cost Accounting overhead\nrules by calling a REST web service. You can create a new overhead\nrule, or update an existing overhead rule, by specifying rule details\nsuch as rule name, transaction type, item category, effectivity date,\nand overhead rate. Overhead Rules for Cost Accounting Create receipt and layer cost adjustments Create receipt cost adjustments and cost layer adjustments\nusing a REST web service. This capability is useful when you need\nto create cost adjustments for a large number of previously received\nitems. You can, for example, adjust the receipt cost of items to factor\nin the rebated amounts of supplier rebates. Using this REST service\nyou can adjust receipt costs, receipts with zero cost, and receipt\nlayer costs. It can be used in conjunction with other services, such\nas the Receipt Costs REST service. Cost Adjustments Manage landed cost trade operations Create, update, or delete landed cost trade operations\nand associated charges using a REST web service. Automatically create\ntrade operations when integrating with an external system or when\ndealing with a high volume of trade operations or a high volume of\ncharges. Landed Cost Trade Operations For the full list of REST web services available for Cost Management, see the guide REST API for Oracle Fusion Cloud SCM.",
+  "chapter_title": "Web Services You Can Use to Integrate Cost Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/web-services-you-can-use-to-integrate-cost-management.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

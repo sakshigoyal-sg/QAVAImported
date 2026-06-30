@@ -1,0 +1,34 @@
+{
+  "kb_id": "f4e5d4a3-05ae-484b-a68f-5d10706d46f5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:54.793091+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:54.793091+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financials Common",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "facsf",
+    "guide_title": "Getting Started with Your Financials Implementation",
+    "chapter_title": "Overview of Implementing Financials Security",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-implementing-financials-security.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "facsf",
+    "financials",
+    "financials common",
+    "oracle_docs"
+  ],
+  "content": "Oracle Financials \u2014 Financials Common: Getting Started with Your Financials Implementation. Chapter: Overview of Implementing Financials Security. Sections: . Oracle Financials provides common job roles such as Accounts Payable Manager and General Accounting Manager. You can use these roles, modify them, or create job roles as needed. Note: Since you can assign multiple roles to a user, don't define a role that includes all the accesses needed for every user. To review the predefined job roles in Oracle Financials, see the Oracle Fusion Cloud Financials Security Reference guides in the Oracle Help Center (http://docs.oracle.com). To find more information on securing your applications, see the Oracle Fusion Cloud ERP Securing ERP guide in the Oracle Help Center (http://docs.oracle.com).",
+  "chapter_title": "Overview of Implementing Financials Security",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/facsf/overview-of-implementing-financials-security.html",
+  "guide_title": "Getting Started with Your Financials Implementation",
+  "product": "Financials Common",
+  "pillar": "Financials"
+}

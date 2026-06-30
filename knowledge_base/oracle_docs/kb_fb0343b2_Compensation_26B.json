@@ -1,0 +1,35 @@
+{
+  "kb_id": "fb0343b2-b3a7-45c0-9b51-31f6152d59cb",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:46.246196+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:46.246196+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "Workforce Compensation Setup and Maintenance Tasks",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/workforce-compensation-setup-and-maintenance-tasks.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "compensation",
+    "faiwc",
+    "hcm",
+    "oracle_docs",
+    "security reference"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: Workforce Compensation Setup and Maintenance Tasks. Sections: Security Reference. Complete these setup tasks to enable managers to award compensation within the regular compensation cycle. Workforce Compensation Setup and Maintenance Tasks Task Name Description Recommended Help Manage Workforce Compensation Lookups Review and maintain lookup values for budget audit history, such as initial budget and budget distributed by manager. Reason Lookups Nonmonetary Unit of Measure Lookups User-Defined Column Lookups Workforce Compensation Plans Create and maintain compensation plans and associated budget details. Overview of Workforce Compensation Plan Configuration Configure Compensation History Specify the payroll elements and input values that make up a worker's compensation history. Compensation History Categories How You Set Up the Other Compensation and Recurring Payments Summary Data for Compensation History Configure Global Compensation Settings Configure properties, such as stock price and watchlist availability, that apply to all group compensation plans. General and Watchlist Global Settings for Workforce Compensation Plans Global Setting Options for Workforce Compensation Plan Notifications Configure Compensation Batch Processes Configure processing parameters, such as the maximum number of errors allowed, for each batch process. Start Workforce Compensation Cycle and Synchronize Hierarchy Processes Refresh Workforce Compensation Data Process Transfer Workforce Compensation Data to HR Process Back Out and Purge Workforce Compensation Data Processes Process Workforce Compensation Change Statements Process Elements Review predefined earnings and deduction elements and create new ones, using a questionnaire that automatically generates the related balances, formulas, and other components. Define Elements, Balances, and Formulas Fast Formulas Review predefined formulas and create new ones to validate or calculate data for benefits, human resources, absences, or payroll. Define Elements, Balances, and Formulas Overview of Using Formulas Derived Factors Create and update application-calculated eligibility criteria that can change over time, such as participant age or length of service. Derived Factors Manage Action Reasons Review predefined action reasons that track changes to data, and create new ones. Action Framework Profile Rating Models Create and update models for rating the performance, potential, and proficiency level of workers. Rating Models Security Reference The tasks that people can do and the data that they can see depend on their roles, duties, and privileges. For information about these factors, see these two guides: Securing HCM Security Reference for HCM",
+  "chapter_title": "Workforce Compensation Setup and Maintenance Tasks",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/workforce-compensation-setup-and-maintenance-tasks.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

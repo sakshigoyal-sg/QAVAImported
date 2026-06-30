@@ -1,0 +1,37 @@
+{
+  "kb_id": "ae4cc888-f7f0-480f-ad7d-448b600a1214",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:58.935079+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:58.935079+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faupm",
+    "guide_title": "Using Performance Management",
+    "chapter_title": "Overview of Performance Documents",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/overview-of-performance-documents.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "administration actions",
+    "chapter",
+    "faupm",
+    "hcm",
+    "oracle_docs",
+    "performance management",
+    "performance templates",
+    "prerequisites for creating performance documents"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Using Performance Management. Chapter: Overview of Performance Documents. Sections: Performance Templates, Prerequisites for Creating Performance Documents, Administration Actions. Using performance documents, managers, workers, and participants can evaluate other workers and themselves on goals and competencies by means of ratings and comments. Note: Performance documents can be created for any type of worker including employees, contingent workers, and non-workers, depending on business needs. These roles create two types of performance documents, standard and anytime, depending on their requirement: HR specialists create standard performance documents for the entire organization. For example, for the purpose of an annual performance evaluation. HR specialists, managers, or workers create anytime performance documents when they want to evaluate projects or performance improvement plans, or for any occasion that needs a formal evaluation. In addition, as part of the evaluation, managers and workers perform these tasks: Set performance and development goals and competencies in a performance document to evaluate and rate workers. Share ratings and comments with workers, who in turn acknowledge them. Conduct and track review meetings, and process approvals. Add and remove competencies directly in the employee performance document. HR specialists and managers can perform administrative actions to maintain worker performance documents, maximize efficiency, and prevent bottlenecks. Performance Templates Performance documents are based on performance templates. When creating a template, you specify whether it\u2019s used for creating standard performance documents or anytime performance documents. In a template that\u2019s meant for creating standard performance documents, you need to specify the performance document name, review period, and sequence of tasks that might need to be completed within specific due dates. In a template that\u2019s meant for creating anytime performance documents, you can specify the same details, but can\u2019t specify the due dates for tasks. While you create one standard performance document for each worker assignment, you can create multiple anytime documents for the same worker assignment. Prerequisites for Creating Performance Documents Before you can create standard or anytime performance documents for workers, please ensure these prerequisites are met: If the performance document has an eligibility profile associated with it, ensure the worker meets the eligibility criteria and ensure the eligibility batch process is run. Workers need to have an assignment start date that's before the performance document end date. Workers need to have a manager in their assignment. If a worker doesn't have a manager, for example, they're the head of the company, then you can create a dummy manager for them. If the performance template includes a Performance Goals section that doesn\u2019t use synchronized goals, you can create performance documents only for workers who have a goal plan that matches the configuration of the Performance Goals section. Administration Actions HR specialists use administration actions to keep the performan",
+  "chapter_title": "Overview of Performance Documents",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faupm/overview-of-performance-documents.html",
+  "guide_title": "Using Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "1b466d36-b5f6-44bd-a3f9-90e9255b86d4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:05.421705+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:05.421705+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faibf",
+    "guide_title": "Implementing Benefits",
+    "chapter_title": "Display Additional Columns in Benefits Service Center and Self-Service Benefits ",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/display-additional-columns-in-benefits-service-center-and-self-service-benefits.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "benefits",
+    "chapter",
+    "faibf",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Benefits: Implementing Benefits. Chapter: Display Additional Columns in Benefits Service Center and Self-Service Benefits . Sections: . You can display these additional columns in Benefits Service Center and Self-Service Benefits to improve audit capabilities: Created By Creation Date Last Updated Date Last Updated By These pages have the additional columns: Benefits Relationships Court Orders Enrollment Results - Beneficiaries Enrollment Results - Dependents Person Info (Benefits Service Center, Self-Service Benefits, and Core HR) Benefits Balance Benefit Groups Here\u2019s how you display the additional columns in Benefits Service Center and Self-Service Benefits: Create a sandbox with Structure and Page Composer as tools and launch it. On the Home page, click My Client Groups , HCM Experience Design Studio . Select Benefits Service Center from the Action list and click Add . Add the basic details. In the Available Attributes section of the Edit Rule page, select Benefits Relationships as the Data Source and set these attributes to Visible : Created By Creation Date Last Update Date Last Updated By Repeat step 5 by selecting these data sources: Court Orders Enrollment Results - Beneficiaries Enrollment Results - Dependents Person Info Benefits Balance Benefit Groups Click Save and Close . Select Before You Enroll from the Action list and click Add . On the Available Attributes section of the Edit Rule page, set these attributes to Visible : Created By Creation Date Last Update Date Last Updated By Click Save and Close . Select Family and Emergency Contacts from the Action list and click Add . On the Available Attributes section of the Edit Rule page, select Additional Info on Edit Page as the Data Source and set these attributes to Visible : Created By Creation Date Last Update Date Last Updated By Click Save and Close .",
+  "chapter_title": "Display Additional Columns in Benefits Service Center and Self-Service Benefits ",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faibf/display-additional-columns-in-benefits-service-center-and-self-service-benefits.html",
+  "guide_title": "Implementing Benefits",
+  "product": "Benefits",
+  "pillar": "HCM"
+}

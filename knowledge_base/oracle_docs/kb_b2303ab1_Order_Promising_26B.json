@@ -1,0 +1,36 @@
+{
+  "kb_id": "b2303ab1-078b-4072-bfce-1bed8c23063d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:26.156258+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:26.156258+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Manage Supply After the Promising Horizon Expires",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/manage-supply-after-the-promising-horizon-expires.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "assume supply is infinitely available",
+    "chapter",
+    "fascp",
+    "oracle_docs",
+    "order promising",
+    "scenarios",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Manage Supply After the Promising Horizon Expires. Sections: Assume Supply is Infinitely Available, Scenarios. Buy, make, or transfer supply even after the promising horizon expires. Try it. Go to the Order Promising work area. Click Tasks > Order Promising Options , then set the Supply at End of Horizon attribute to one of these values: Value Description Assume Supply is Infinitely Available Use this value when: You don't have enough supply to meet demand. The requested date on the order line happens after the promising horizon. You can no longer find a way to buy, make, or transfer more supply. If Promising can\u2019t find supply for your item, then it will continue to schedule order lines even after the horizon expires. Assume no Supply is Available If Promising can\u2019t find supply before the horizon expires, then it assumes no supply is available and returns an error. If you have set up a substitution for your item, and if the requested date happens after the horizon expires, then Promising will use that substitute item when: \u00b7 You haven't set up an infinite time fence that expires before the horizon expires. \u00b7 Promising can't schedule the order. Assume Supply is Infinitely Available If you set the Supply at End of Horizon attribute to Assume Supply is Infinitely Available, then: Promising will apply this behavior globally for all items. Promising will apply your ATP time fence for sales orders that it can fulfill before the horizon expires. If the requested date happens after your infinite time fence expires, and if no supply is available, then Promising will set the scheduled date to the requested date. It will do this whether you set the Request Type to Ship or to Arrive On. If you haven't set up a sourcing rule for the item, then Promising won't consume any of the existing ATP supply and will instead assume that ATP supply is infinitely available and schedule the order. If you don't split the order line when supply meets a threshold, then Promising won't consume the supply that's available. Instead, Promising will provide a buy, make, or transfer recommendation for the entire demand. Assume the requested date happens before the infinite time fence expires. If the requested date happens: Before the ATP time fence expires. Promising will use the available-to-promise supply first, and then capable-to-promise supply. After the ATP time fence expires. Promising will use capable-to-promise supply first, and then available-to-promise supply. Assume the requested date happens after the infinite time fence expires. Promising will use the available-to-promise supply according to the ATP time fence and your sourcing rule. It will also assume: Value Description Source Promising Assumes Buy from supplier The supplier has infinite capacity. Make at organization The organization has infinite resources and manufacturing components. Transfer from upstream organization The upstream organization has infinite supply. Promising won't actually consume any supply. It will only provide supply recommendations. For details: Split Order Lines When Supply Meets a Threshold . Time F",
+  "chapter_title": "Manage Supply After the Promising Horizon Expires",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/manage-supply-after-the-promising-horizon-expires.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

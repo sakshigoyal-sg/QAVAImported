@@ -1,0 +1,37 @@
+{
+  "kb_id": "4c9bc34d-5f68-4d92-a911-38781eeb8834",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:01.148680+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:01.148680+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahex",
+    "guide_title": "HCM Extracts",
+    "chapter_title": "Best Practices for Viewing User Entity Details",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/best-practices-for-viewing-user-entity-details.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fahex",
+    "hcm",
+    "hcm integration",
+    "oracle_docs",
+    "review the sql query",
+    "review the user entity details",
+    "view the user entity details"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Extracts. Chapter: Best Practices for Viewing User Entity Details. Sections: View the User Entity Details, Review the User Entity Details, Review the SQL query, Review the User Entity Contexts, Verify Extracts Using the User Entity. When creating an extract definition, you need user entity details to create data groups. You can search and view the user entity details by navigating to the search page of the View User Entity Details task from the Data Exchange work area. You can also access the User Entity Details UI when you create a data group in the Design tab of the Extract Definitions task. View the User Entity Details To search and view the user entity details on the User Entity Details page: Click Navigator > My Client Groups > Data Exchange . In the Data Exchange work area, click View User Entity Details . On the User Entity Details page, enter a keyword or user entity name and its associated attributes. Click Search . In the Search Results section, click the user entity link to view the user entity details. Using the User Entity Details page, you can: Review the type of user entity, for example, single row, multiple rows, historic, or effective dated. View the database items available in a user entity. Validate user entities for use with root data groups. Review the contexts used and set by the user entity. Review the SQL query the user entity uses. Calculate the number of rows in a data set. Verify the extracts that are using the user entity. The following sections detail the information that you can derive on the User Entity Details page. Review the User Entity Details In the User Entity Information tab: If the value of Valid for Root Data Group is Yes, then the user entity can be used as a root data group. You can also decide if a user entity is valid for use as a root data group, if the value of Multiple Rows is Yes and Context Required is No. For example, the PER_EXT_SEC_PERSON_UE user entity can be used as a root data group, as the value of Multiple Rows is Yes and Context Required is No. If a user entity isn't a multiple row user entity, you must not use it as the root data group. If a multiple row user entity sets the contexts required for a single row user entity, the database item groups from the single row user entity are generally included as derived database item groups to the multiple row user entity. For example, the PER_PER_PERSON_DETAILS_UE user entity isn't a multiple row user entity. If a user entity is historic, it retrieves data irrespective of the effective date. For example, the PER_EXT_ASSIGNMENT_BASIC_HISTORY_UE user entity retrieves the entire historic details of an assignment. If a user entity isn't historic, it retrieves data as of the effective date. For example, the PER_EXT_PAY_EMPLOYEES_V2_UE user entity retrieves Person, Assignment, and Payroll details as of the effective date. Review the SQL query The User Entity Query tab lists the SQL query that the user entity uses to extract data. You can review the table structure and aliases which is useful for creating advanced filter criteria. If the user entity is valid as a root data group, you can calculate the rows that the SQL query will return. However, the number of rows returned is an e",
+  "chapter_title": "Best Practices for Viewing User Entity Details",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahex/best-practices-for-viewing-user-entity-details.html",
+  "guide_title": "HCM Extracts",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

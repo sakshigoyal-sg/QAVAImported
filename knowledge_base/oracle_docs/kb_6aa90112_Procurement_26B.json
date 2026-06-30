@@ -1,0 +1,33 @@
+{
+  "kb_id": "6aa90112-5d2b-4e78-ad91-ba1385ba5dba",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:45.343424+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:45.343424+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Edit Registration Request",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/edit-registration-request.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Edit Registration Request. Sections: . During the review process, approvers can edit some of the provided information in the registration request. The link to access the edit registration page is available on the approval notification when approver has Edit Supplier Registration Request & Access Suppliers Work area Overview privileges. Clicking this link opens the edit page in suppliers work area for approvers to make changes. After saving the changes, approvers can take the approval action from this page itself.",
+  "chapter_title": "Edit Registration Request",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/edit-registration-request.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

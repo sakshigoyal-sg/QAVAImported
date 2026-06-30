@@ -1,0 +1,37 @@
+{
+  "kb_id": "bd381365-b68e-4589-ac17-55a151c0b805",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:42:46.272549+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:42:46.272549+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Time and Labor",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faitl",
+    "guide_title": "Implementing Time and Labor",
+    "chapter_title": "Best Practices for Creating Time Entry Objects",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/best-practices-for-creating-time-entry-objects.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "custom time attributes",
+    "faitl",
+    "hcm",
+    "oracle_docs",
+    "time and labor",
+    "time categories and time attestation sets",
+    "time entry layout components, time categories,\nand layout sets"
+  ],
+  "content": "Oracle HCM \u2014 Time and Labor: Implementing Time and Labor. Chapter: Best Practices for Creating Time Entry Objects. Sections: Custom Time Attributes, Time Entry Layout Components, Time Categories,\nand Layout Sets, Time Categories and Time Attestation Sets, Time Card Access Settings on Time Entry Profiles, Schedule, Worker Attestation, and Cost Override\nOptions on Time Entry Profiles. You need to create separate time entry profiles for each unique combination of time entry objects, as shown in these diagrams. The more objects you create, the greater the ongoing maintenance effort. You want to find a balance between optimizing the time entry experience for your time reporters and the effort required to maintain that experience. Here's how the time entry components and time categories of layout sets work together. And how the layout and time attestation sets of the time entry profile work together. The following sections provide some combination of guidelines, considerations, questions, and examples to help you decide how many time entry objects to create. Custom Time Attributes Create as many custom time attributes as you need for people to record company-specific time information outside of payroll, absences, and project costing. For example, you want people to record the type of break they take, such as Breakfast or Tea. Time Entry Layout Components, Time Categories,\nand Layout Sets You've many considerations to factor when deciding how many time entry layout components, time categories, and layout sets to create. For example, when you create layout components, you set a default field or button name. You can elect to let people override those names when they configure layouts. This approach minimizes the number of layout components you need to create because you can reuse them in different layouts. You create as many layouts as you need to provide meaningful time entry, review, and approval pages for the people using them. Another topic has questions, examples, and comments to help you assess how many of these objects you need. Time Categories and Time Attestation Sets Create as many time attestations sets as you need for the different groups of policy and regulations you need groups of people to attest to. Also create as many time categories as you need to identify the web clock events and time entries that cause the attestation questionnaires to appear. Time Card Access Settings on Time Entry Profiles Create one profile for each group of people\nwhen the different groups have these conditions: Different settings configurations for time card access The same settings configurations for time card access for different date ranges If individuals and their managers have the same settings\nconfiguration for time card access, with the same date ranges, create\none profile per layout set. If subsets of managers have different\nconfigurations or use different date ranges, then create one profile\nfor each subset of managers and their people. Schedule, Worker Attestation, and Cost Override\nOptions on Time Entry Profiles Create one profile for each group of people with the same schedule, worker attestation, and cost override options. HCM Groups You link one or more HCM groups with each\nprofile. Define separate groups wherever the characteristics are unique\nacross profiles or groups of profiles. For example, you group people\ninto separate gr",
+  "chapter_title": "Best Practices for Creating Time Entry Objects",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faitl/best-practices-for-creating-time-entry-objects.html",
+  "guide_title": "Implementing Time and Labor",
+  "product": "Time and Labor",
+  "pillar": "HCM"
+}

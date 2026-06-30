@@ -1,0 +1,36 @@
+{
+  "kb_id": "93ec07a5-ddb7-40b6-9206-9381c9453dde",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:45:22.251453+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:45:22.251453+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Performance Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faipm",
+    "guide_title": "Implementing Performance Management",
+    "chapter_title": "Overview of Implementing Performance Management",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/overview-of-implementing-performance-management.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipm",
+    "hcm",
+    "oracle_docs",
+    "performance management",
+    "prerequisites",
+    "workforce development offering"
+  ],
+  "content": "Oracle HCM \u2014 Performance Management: Implementing Performance Management. Chapter: Overview of Implementing Performance Management. Sections: Prerequisites, Workforce Development Offering. This guide describes the setup and implementation\ntasks for Performance Management work area in the Workforce Development\noffering. Using these tasks you can implement and maintain Oracle\nFusion Performance Management to set up performance documents to review\nworkers as part of a performance evaluation. Oracle Fusion Performance Management Cloud Service\nis part of the Workforce Development offering of Oracle Human Capital\nManagement Cloud. To start an implementation of Oracle Human Capital\nManagement Cloud, a user with the Application Implementation Consultant\nrole (ORA_ASM_APPLICATION_IMPLEMENTATION_CONSULTANT_JOB) must opt\ninto the offerings applicable to your business requirements. Refer\nto the Oracle Applications Cloud Using Functional Setup Manager guide\nto manage the opt-in and setup of your offerings. This topic: Lists where to find information\nabout prerequisite tasks and pertinent information about implementing\nOracle Fusion Performance Management Describes the Worker Performance\nfunctional area of the Workforce Development offering Prerequisites Before setting up Performance Management\nyou must implement either: HCM Base Talent Management Base You are also required to configure other applications\nand elements. The table lists sources of information, including guides\nand help topics, and a description of what they contain, to help you\nset up the configuration that fits your business needs and processes. Source Contents Oracle HCM Cloud Getting Started with Oracle Talent\nManagement Cloud Provides an overview of Talent Management Cloud options,\npurchasing and activation options, basic information for implementing\nTalent Management applications, and describes work areas. Oracle Talent Management Cloud Implementing Talent\nManagement Base Describes user and role synchronization, implementation\nuser setup, enterprise and workforce structures, workforce profiles,\napprovals, help configuration, and more. Oracle Global Human Resources Cloud Implementing\nGlobal Human Resources Describes user and role synchronization, implementation\nuser setup, enterprise and workforce structures, workforce profiles,\napprovals, help configuration, and more. Human Capital Management Cloud Integrating with Oracle\nHCM Cloud Describes integration types, how to use file-based\nand spreadsheet loaders, integrations with Oracle Taleo Recruiting\nCloud Service, web services, and coexistence. Human Capital Management Cloud Securing Oracle HCM\nCloud Describes Oracle Human Management Cloud security,\ntypes of roles and how to create them, managing user accounts, types\nof security profiles and managing them and Oracle Fusion Transactional\nBusiness Intelligence and Business Intelligence Publisher security. Workforce Development Offering Use this offering to configure and define\nthe worker performance. The functional area in the offering and primary\nfeatures are available in the following table. Functional Area Description Worker Performance Use this functional area to configure wo",
+  "chapter_title": "Overview of Implementing Performance Management",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faipm/overview-of-implementing-performance-management.html",
+  "guide_title": "Implementing Performance Management",
+  "product": "Performance Management",
+  "pillar": "HCM"
+}

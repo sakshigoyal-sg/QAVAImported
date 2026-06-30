@@ -1,0 +1,37 @@
+{
+  "kb_id": "d349ec33-761f-4941-af86-600fb109ea00",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:43.487093+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:43.487093+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Reporting",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapjs",
+    "guide_title": "Using Project Performance Reporting",
+    "chapter_title": "KPI Components",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/kpi-components.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapjs",
+    "oracle_docs",
+    "performance measure",
+    "performance status indicator",
+    "project reporting",
+    "projects",
+    "threshold level"
+  ],
+  "content": "Oracle Projects \u2014 Project Reporting: Using Project Performance Reporting. Chapter: KPI Components. Sections: Performance Measure, Performance Status Indicator, Threshold Level, Performance Trend Indicator, Tolerance Percentage. A key performance indicator (KPI) lets you define thresholds of possible values for a performance measure for any project in a project unit. During KPI definition, you associate a performance status indicator with each threshold level. When you generate KPI values, the value is compared with the thresholds defined for the KPI. If the value falls within any of the defined threshold levels, then the status indicator of that threshold is associated with the performance measure. The key components of a KPI are: Performance Measure Performance Status Indicator Threshold Level Performance Trend Indicator Tolerance Percentage Performance Measure Performance measures are predefined criteria for performance\nor schedule that are used to determine if a project is on track. You\ncan create your own performance measures based on existing custom\nperformance measures to effectively determine the overall health of\nyour projects. Use any of the available performance measure to create\na KPI. Performance measures are defined for budgets and forecasts,\nbilling and revenue, costs, effort, margin, capitalization, and so\non. Following are examples of predefined performance measures: EAC Budget Cost (the estimate at completion\nburdened cost from the current baseline approved budget) ITD Forecast Revenue Variance (the\ninception-to-date current baseline budget revenue - inception-to-date\ncurrent approved forecast revenue) Prior Period Margin Percentage Variance\n(the prior period current baseline budget margin percentage - prior\nperiod actual margin percentage) You can rename these performance measures to make\nthe measure names more relevant for your business needs. For example,\nrename EAC Budget Cost to Budget at Completion. A performance measure is associated with one of the\nfollowing time dimensions: Estimate-at-completion (EAC) Inception-to-date (ITD) Prior Period Period-to-date (PTD) Quarter-to-date (QTD) Year-to-date (YTD) A performance measure set, such as Budget Cost, can\nhave as many as six performance measures; one for each time dimension. A performance measure can be expressed as a currency\namount, as a percentage, or in time units such as hours when effort\nis measured. If a KPI is used on projects that use different currencies,\nyou can enter different thresholds levels for each currency you need. Performance Status Indicator Performance status indicators indicate the status of\na project, such as critical, at risk, and on track. Each icon indicates\nthe status and severity of performance. During KPI definition, you first associate status\nindicators with performance statuses: Critical Severe At risk On track Ahead You then associate these statuses with threshold levels.\nWhen KPI values are generated for a project, each value is compared\nto the defined thresholds and the corresponding status indicator for\nthe KPI appears in the project performance reports. A status can identify negative performance so that\nyou can take the appropriate actions to prevent or quickly r",
+  "chapter_title": "KPI Components",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapjs/kpi-components.html",
+  "guide_title": "Using Project Performance Reporting",
+  "product": "Project Reporting",
+  "pillar": "Projects"
+}

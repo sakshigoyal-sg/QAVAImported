@@ -1,0 +1,37 @@
+{
+  "kb_id": "8fa022ff-f21a-4b07-af1c-e3c887707367",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:39.178560+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:39.178560+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiwc",
+    "guide_title": "Implementing Compensation",
+    "chapter_title": "How Eligibility Works With Other Objects",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/how-eligibility-works-with-other-objects.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "associating the profile with objects",
+    "chapter",
+    "compensation",
+    "eligibility criteria",
+    "eligibility profile",
+    "faiwc",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Compensation: Implementing Compensation. Chapter: How Eligibility Works With Other Objects. Sections: Eligibility Criteria, Eligibility Profile, Associating the Profile with Objects. You add eligibility criteria to an eligibility profile, and then associate the profile with an object that restricts eligibility. The following figure shows the\nrelationships between eligibility components. Eligibility Criteria You can add different types of eligibility criteria\nto an eligibility profile. For many common criteria, such as gender\nor employment status, you can select from a list of predefined criteria\nvalues. However, you must create user-defined criteria and derived factors before\nyou can add them to an eligibility profile. Eligibility Profile When you add an eligibility criterion to a profile,\nyou define how to use it to determine eligibility. For example, when\nyou add gender as a criterion, you must specify a gender value (male\nor female) and whether to include or exclude persons who match that\nvalue. Associating the Profile with Objects This table describes associating eligibility profiles\nwith different kinds of objects and whether you can attach more than\none profile. Object that Uses an Eligibility Profile Purpose Whether You Can Attach More Than One Profile? Variable rate or variable coverage profile Establish the criteria required to qualify for that\nrate or coverage No Checklist task Control whether that task appears in an allocated\nchecklist No Total compensation statement Apply additional eligibility criteria after statement\ngeneration population parameters No Benefits object Establish the eligibility criteria for specific programs,\nplans, and options Yes Compensation object Establish the eligibility for specific plans and\noptions Yes Performance documents Establish the eligibility for performance documents Yes Check-in templates Establish the eligibility to use check-in templates for creating check-in documents Yes Goal plans or goal mass assignments Establish eligibility for the goal Yes Absence plan Determine the workers who are eligible to record\nan absence that belongs to that plan Yes",
+  "chapter_title": "How Eligibility Works With Other Objects",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/faiwc/how-eligibility-works-with-other-objects.html",
+  "guide_title": "Implementing Compensation",
+  "product": "Compensation",
+  "pillar": "HCM"
+}

@@ -1,0 +1,35 @@
+{
+  "kb_id": "2de51586-f992-4a7a-a855-fc8575bb20cc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:31.988007+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:31.988007+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "How You Manage Maintenance Resources",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-maintenance-resources.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create, edit, and delete resources",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: How You Manage Maintenance Resources. Sections: Create, Edit, and Delete Resources. The resources are the labors, equipment, and tools allocated to a work center. Resources can be categorized into two types: Labor or Equipment. The Manage Resources page serves as a starting point\nto create, edit, and delete the resources. To access the Manage Resources\npage, based on your security privilege, you can do either of the following: In the Maintenance Management work\narea, in the Tasks pane, click the Manage Maintenance Resources link\nin the Maintenance Setup category. In the Setup and Maintenance work\narea, use the following: Offering: Manufacturing and Supply\nChain Materials Management Functional Area: Maintenance Management Task: Manage Maintenance Resources Create, Edit, and Delete Resources You must create a resource with unique name and code.\nAdditionally, you must define the resource type and usage UOM of the\nresource at the time of creation. If your organization is project-tracked,\nyou can use the Default Expenditure Type field to specify the expenditure\ntype that's defaulted onto the resource transactions when interfaced\nto costing. You can't change the usage UOM of a resource once the\nresource is associated with a work center. However, you can edit all\nother resource attributes at any time. Note: The usage UOM field indicates the unit of measure\nfor the planned and actual usage of a resource. You can use the resource\nin a work definition and work order if the usage UOM belongs to the\nUOM class as defined in the profile SCM Common: Default Service Duration\nClass (RCS_DEFAULT_UOM_CLASS_CODE_FOR_SVC_DURATION). For any scheduled\nresource, it's recommended that this profile be set to a UOM class\nthat represents units of measure for Time. A resource is deactivated or reactivated by updating\nthe Inactive On field. When a resource is deactivated, the resource\nisn't available for further use until it's reactivated. You can delete\na resource only if the resource isn't assigned to any work center\nand the resource isn't associated with any active resource instance.",
+  "chapter_title": "How You Manage Maintenance Resources",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-maintenance-resources.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

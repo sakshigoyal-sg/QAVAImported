@@ -1,0 +1,36 @@
+{
+  "kb_id": "46f3df44-0f0f-49ec-9d6d-b11956cda486",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:03.247424+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:03.247424+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Fixed Assets",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faalm",
+    "guide_title": "Using Assets",
+    "chapter_title": "How Mass Additions Queues Are Set",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/how-mass-additions-queues-are-set.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faalm",
+    "financials",
+    "fixed assets",
+    "how mass additions\nqueues are set",
+    "oracle_docs",
+    "settings that affect asset status"
+  ],
+  "content": "Oracle Financials \u2014 Fixed Assets: Using Assets. Chapter: How Mass Additions Queues Are Set. Sections: Settings That Affect Asset Status, How Mass Additions\nQueues Are Set. Mass additions queues indicate the status of\nmass additions throughout the asset additions process. Settings That Affect Asset Status Queues are set by Oracle Assets or you according to the current status of an asset addition. How Mass Additions\nQueues Are Set Use the predefined queues or define your own mass additions\nqueues. Each mass addition belongs to a\nqueue that describes its status. The queue name changes according\nto the transactions that you perform on the mass addition. The following table describes each Assets mass addition\nqueue name and how it's set: Queue Name Definition Set by New New mass addition line created but not yet reviewed. Set by Assets after a line is brought over from an\nexternal source. On Hold or user-defined hold queue Mass addition line updated or put on hold by you. Set by you. Also set by Assets when merging another\nline into this line or when a new single unit line is created when\nsplitting a mass addition. Split Mass addition line already split into multiple lines. Set by Assets when splitting a multiple-unit mass addition\nline. Merged Mass addition line already merged into another line. Set by Assets when merging a line into another line. Cost Adjustment Mass addition line to be added to an existing asset;\nready for posting. Set by Assets after completion of an Add to Asset transaction. Post Mass addition line ready to become an asset. Set by you or the application when the Default status to Post for Payables invoice lines option is enabled for the asset book or category within the book. Posted Mass addition line already posted. Set by the Post Mass Additions process. Delete Mass addition line to be deleted. Set by you.",
+  "chapter_title": "How Mass Additions Queues Are Set",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faalm/how-mass-additions-queues-are-set.html",
+  "guide_title": "Using Assets",
+  "product": "Fixed Assets",
+  "pillar": "Financials"
+}

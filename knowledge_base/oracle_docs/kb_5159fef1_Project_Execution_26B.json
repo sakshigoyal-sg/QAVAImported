@@ -1,0 +1,34 @@
+{
+  "kb_id": "5159fef1-cb4d-49b8-a067-4f7bad22bea4",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:44.611244+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:44.611244+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapex",
+    "guide_title": "Implementing Project Execution Management",
+    "chapter_title": "Assign a Resource as a Project Manager from the Manage Project User Provisioning Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/assign-a-resource-as-a-project-manager-from-the-manage-project.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapex",
+    "oracle_docs",
+    "project execution",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Implementing Project Execution Management. Chapter: Assign a Resource as a Project Manager from the Manage Project User Provisioning Page. Sections: . Suppose a project manager is on an unexpected leave and there's no other project manager on a project. In such cases, project application administrators can assign a project resource as the project manager for that project. To assign a project resource as a project manager: Go to the Manage Project User Provisioning page. Select the project resource who\nmust be assigned the project manager role. Click Actions > Assign Resource as\nProject Manager . After you add the resource as a project manager,\nthe application ensures that the project resource has the Project\nExecution role. If the resource doesn't have the Project Execution\nrole, the application provisions the Project Execution role.",
+  "chapter_title": "Assign a Resource as a Project Manager from the Manage Project User Provisioning Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/assign-a-resource-as-a-project-manager-from-the-manage-project.html",
+  "guide_title": "Implementing Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

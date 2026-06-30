@@ -1,0 +1,36 @@
+{
+  "kb_id": "98c735db-3b31-4be9-9afc-d171d2b9475a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:45:56.661356+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:45:56.661356+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Goal Management",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faugm",
+    "guide_title": "Using Goal Management",
+    "chapter_title": "How You Provide Feedback for Performance Goals",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/how-you-provide-feedback-for-performance-goals.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faugm",
+    "goal management",
+    "hcm",
+    "oracle_docs",
+    "provide feedback",
+    "revise feedback"
+  ],
+  "content": "Oracle HCM \u2014 Goal Management: Using Goal Management. Chapter: How You Provide Feedback for Performance Goals. Sections: Provide Feedback, Revise Feedback. Feedback is an important part of the performance\ngoals workflow. It helps employees improve their individual performance\nand achieve organizational objectives. Employees and their managers can request feedback\nfor the employee's performance goals. You get a notification when\nanyone in your organization requests your feedback. The notification\nlists the goals for which you need to provide feedback and the due\ndate. Provide Feedback You can provide feedback in these ways: Use the notification that you receive. Check feedback requests on your\nFeedback page. To provide feedback using the notification that you\nreceive: Open the notification that lists\nthe goals for which you need to provide feedback. Click Provide Feedback . You see the feedback requests in\nthe Feedback Requests About Others section of your Feedback page with\nthese details: Due date for the feedback Who requested the feedback and\nwhen Goal name Click the feedback link. On the Performance Goal Feedback\npage, provide your feedback and click Submit . To provide feedback by checking the feedback requests\non your Feedback page: Go to Me > Career and Performance > Feedback . Expand the Feedback Requests About\nOthers section. You can identify the new requests\nby their New status. Click the\nfeedback link. On the Performance Goal Feedback\npage, provide your feedback and click Submit . Revise Feedback You may sometimes get requests to revise\nthe feedback you provided for a performance goal. The administrator\nor HR specialist of an employee may want more details regarding the\nemployee's performance. You can revise feedback in these ways: Use the notification that you receive. Check feedback that you have given\non your Feedback page. To revise feedback provided for performance goals\nusing the notification that you receive: Open the notification about the\nfeedback revision request. View the request details. Click Revise Feedback . Update the feedback given and click Submit . To revise feedback that you have given from your\nFeedback page: Go to Me > Career and Performance > Feedback . Expand the Feedback Requests About\nOthers section. The status of the completed feedback\nrequests that you have been asked to revise is now In Progress . Click the feedback link. On the Performance Goal Feedback\npage, revise your feedback and click Submit .",
+  "chapter_title": "How You Provide Feedback for Performance Goals",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faugm/how-you-provide-feedback-for-performance-goals.html",
+  "guide_title": "Using Goal Management",
+  "product": "Goal Management",
+  "pillar": "HCM"
+}

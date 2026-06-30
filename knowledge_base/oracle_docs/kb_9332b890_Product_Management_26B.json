@@ -1,0 +1,34 @@
+{
+  "kb_id": "9332b890-87ae-4028-8ac6-e32769ad33c3",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:01.046561+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:01.046561+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapim",
+    "guide_title": "Using Product Master Data Management",
+    "chapter_title": "Product Lifecycle Management Navigator",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/product-lifecycle-management-navigator.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fapim",
+    "oracle_docs",
+    "product management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Product Management: Using Product Master Data Management. Chapter: Product Lifecycle Management Navigator. Sections: . You can use the Product Lifecycle Management Navigator to access your saved searches across Product Lifecycle Management objects, add, pin, and copy items, manufacturers, or workflows to and from your clipboard, and directly access and view scheduled processes. With the saved searches for each object, you can quickly navigate to the records you want without entering the search criteria again. Also, you can refine your search further or create a new saved search. Tagging lets you organize saved searches and clipboard items for a specific purpose. By assigning tags to relevant objects, you can effortlessly recall these collections when conducting searches, streamlining access to valuable information. You can search for tagged objects using the Tag filter and select a tag group. You can also navigate to a specific detail tab from the clipboard. With the scheduled processes tab, you can view details of process and take many more actions which only you as the user can perform. To access the Navigator, on the News Feed page, click the Product Management icon or click Product Management Overview in Quick Actions . The Product Management landing page is displayed. Click the Navigator tab at the bottom to view the Navigator. You can pin the Navigator so that it persists in the left-hand panel. When you unpin, it automatically closes. Click the Navigator tab to access it again. Access Saved Searches With the Navigator's Saved Searches tab, you can: Easily find and select personal saved searches across objects using the Filters option. Filters limit searching saved search based on: Pinned items Object type Tag used for an object Run saved searches by clicking the link for the object. Use the search to search for saved searches by name Use the Tag icon and tag the saved search into one of the existing tag groups. You can also create a new tag. When you click the Tag icon, a blank field appears. Type the tag name and press Enter to create the tag. When you hover or click the Tag icon for an object, the associated tag name is displayed. Note: When you use a saved search in the Navigator, the saved search persists the view with the saved search. If you use the Saved Searches icon to select a saved search, the view isn't persisted with the saved search. If the current view doesn't contain attributes for the filters in the saved search, the filters won't be displayed or applied, and can result in different search results. Access Clipboard With the Navigator's Clipboard tab, you can: Add items, manufacturers, or workflows you want to save and access later. You can select the item, manufacturer, or workflow and launch the detail page. Items added to the clipboard will be available in the clipboard in the Product Development and Product Hub work areas. Pin clipboard items so that they appear at the top (beginning) of the clipboard for quicker access. Use the filters to limit searching clipboard items by: Pinned or not pinned objects Object Pinned items are always di",
+  "chapter_title": "Product Lifecycle Management Navigator",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapim/product-lifecycle-management-navigator.html",
+  "guide_title": "Using Product Master Data Management",
+  "product": "Product Management",
+  "pillar": "SCM"
+}

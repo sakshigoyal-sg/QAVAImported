@@ -1,0 +1,36 @@
+{
+  "kb_id": "1ec13e44-582d-4eff-b61f-0f27fba55795",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:51.729606+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:51.729606+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "faipp",
+    "guide_title": "Implementing Payables Invoice to Pay",
+    "chapter_title": "Automatic Offsets",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/automatic-offsets.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faipp",
+    "financials",
+    "invoice accounting entries",
+    "oracle_docs",
+    "payables",
+    "payment accounting entries"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Implementing Payables Invoice to Pay. Chapter: Automatic Offsets. Sections: Invoice Accounting Entries, Payment Accounting Entries. If you enter invoices for expenses or asset purchases with more than one primary balancing segment value, you might want to use automatic offsets. Automatic offsets balance accounting entries for Oracle Fusion Payables transactions. If you don't use automatic offsets, an invoice transaction has a single liability accounting entry and a payment transaction has a single cash accounting entry. On the Manage Common Options for Payables and Procurement\npage, you can select the method for creating the offsetting accounting\nentry. You can offset by primary balancing segment, or you can offset\nby all segments, except natural account. Invoice Accounting Entries Amounts are automatically allocated for the\nfollowing invoice accounting entries: Conversion rate variance gain or\nloss Liability Nonrecoverable tax for invoices matched\nto purchase orders Nonrecoverable tax for invoices not\nmatched to purchase orders, where no tax expense account has been\ndefined for the tax rate Withholding tax, if the withheld\namount is applied at invoice validation time Payment Accounting Entries Amounts are automatically allocated for the\nfollowing payment accounting entries: Cash, if you use a pooled bank account Cash clearing, if you use a pooled\nbank account and if you account for payments at clearing time Discount Realized gain or loss Bills payable Withholding tax, if amounts are withheld\nat payment time",
+  "chapter_title": "Automatic Offsets",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/faipp/automatic-offsets.html",
+  "guide_title": "Implementing Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

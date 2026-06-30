@@ -1,0 +1,37 @@
+{
+  "kb_id": "65ac21b0-f18c-4dc9-877b-bcde2c5ab17e",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:57.978089+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:57.978089+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Supply Chain Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faivc",
+    "guide_title": "Implementing Supply Chain Planning",
+    "chapter_title": "Data Collection Types for Supply Chain Planning",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/data-collection-types-for-supply-chain-planning.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "automatic selection",
+    "chapter",
+    "faivc",
+    "net change",
+    "oracle_docs",
+    "scm",
+    "supply chain planning",
+    "targeted"
+  ],
+  "content": "Oracle SCM \u2014 Supply Chain Planning: Implementing Supply Chain Planning. Chapter: Data Collection Types for Supply Chain Planning. Sections: Targeted, Net change, Automatic selection. When you collect planning data, one of the parameters you specify for the Collect Planning Data task is the Collection Type parameter. You can select this task from any of your Supply Chain Planning work areas. For the Collection Type parameter, you can select one of the following values: Targeted : Choose the Targeted collection type when you want to collect a\nsignificant volume of source system data. Typically, you use the Targeted\ncollection type in scenarios such as bulk upload of transaction data,\ninstance upgrade, and change in collection filters. Net change : Choose the Net change collection type when you want to collect\nchanged data and new records since the last successful collection\ncycle. Automatic selection : Choose the Automatic collection type when you want the planning\nprocess to decide and automatically select an appropriate collection\ntype for each of the entities. Targeted You use the Targeted collection type when you want\nto perform a complete refresh of the data in the data repository.\nIn this mode, the planning process deletes the existing data for the\nselected entities from the data repository. Next, if subsequently\ncollected from the source, the data for the selected entities replaces\nthe deleted data. Note: For the following data collection entities, you can\nuse only the Targeted collection type: Item Costs, Resource Availability,\nFiscal Calendars, and all Shipment and Booking History data. Net change When you use the Net Change collection type, you\ncollect data incrementally. The Net Change collection type collects\nonly changed or new data. Collecting data using the Net Change collection\ntype is usually faster than using the Targeted collection type. You\ntypically use the Net Change collection type when you have previously\nperformed a Targeted collection, and now you want to keep your planning\ndata current with your execution system data. You cannot select the\ndemand planning data when the collection type is Net Change. Automatic selection You use the Automatic collection type when you are\nnot sure which collection type to select and you want the planning\nprocess to decide the collection type for each entity. The planning\nprocess evaluates each entity on multiple factors, such as the last\ncollected date for an entity, and decides whether to perform a Targeted\nor a Net Change collection for the entity. You can manually select\nthe entities that you want to collect or you can use one of the predefined\ntemplates to select your entities. If you select one of the predefined\ntemplates, you can't make any changes in the Reference Data, Demand\nPlanning Data, and Supply Planning Data tabs.",
+  "chapter_title": "Data Collection Types for Supply Chain Planning",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faivc/data-collection-types-for-supply-chain-planning.html",
+  "guide_title": "Implementing Supply Chain Planning",
+  "product": "Supply Chain Planning",
+  "pillar": "SCM"
+}

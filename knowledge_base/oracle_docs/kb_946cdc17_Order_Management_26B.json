@@ -1,0 +1,35 @@
+{
+  "kb_id": "946cdc17-b0e4-43e5-8b5f-f3eaff557718",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:56.624758+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:56.624758+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Add Projects to Sales Orders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/add-project-details-to-sales-orders.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fauom",
+    "guidelines",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Add Projects to Sales Orders. Sections: Guidelines. Project details include the project number, task number, expenditure organization, and so on. You can add them on each order line to reduce order processing time and improve the accuracy of how you track cost, revenue, and profitability. This topic uses example values. You might need different values, depending on your business requirements. Try it: Create a sales order, then select a value in the Customer attribute and in the Business Unit attribute. The customer, business unit, and item determines the projects that you can select on the order line, depending on how your order administrator sets up Order Management. For details, see Overview of Setting Up Projects in Order Management . Search for an item on the order line, then add it to the order. On the order line, in the Project\nDetails column, click Edit Project Details . In the dialog that displays, set\nvalues. For example: Submit. Guidelines You can: Add project details to an item that isn't configured, to a configured item, a subscription, or coverage. Use the Project attribute and the Task attribute when you search for a sales order in the Order Management work area. Use project attributes in your Oracle Transaction Business Intelligence (OTBI) reports, such as Project, Task, Expenditure Organization, Expenditure Type, and so on. You can't: Add project details to a child configurable option, but you can add project details to the parent configured item. If you add project details to the parent, then the sales order also adds them to each child. Search on or create a report according to a project attribute. Add project details to a return order, even if the original order line contains project details. If you submit the sales order, and then revise it: You Can You Can't Modify attributes that don't contain project details on the order line, such as Quantity, Payment Terms, Ship-to Address, Warehouse, and so on. Add a new line with or without project details. Cancel a line that does or doesn't contain project details. Modify attributes that contain project details on the order line, such as Project Number, Contract Number, Expenditure Organization, and so on. Change the project on the order line. Instead, delete the line, then create a new line.",
+  "chapter_title": "Add Projects to Sales Orders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/add-project-details-to-sales-orders.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

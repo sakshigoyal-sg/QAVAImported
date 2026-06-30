@@ -1,0 +1,33 @@
+{
+  "kb_id": "fd9b02b6-01cf-4811-8037-7194f4924f2a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:32.779554+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:32.779554+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Procurement Favorites",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/procurement-favorites.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oaprc",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Procurement Favorites. Sections: . You can designate favorite purchase orders, purchase agreements, suppliers, and recently used negotiations. The list of your favorites appears whenever you click the Favorites icon on the global header of a page. You can view the list of your favorites at any time regardless of the current page you're on. If you click a link in your list of favorites, you can directly see and edit the purchasing document, supplier definition, or negotiation. This lets you easily locate the object without searching for it.",
+  "chapter_title": "Procurement Favorites",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/procurement-favorites.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

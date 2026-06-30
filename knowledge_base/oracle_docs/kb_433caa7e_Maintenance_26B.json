@@ -1,0 +1,34 @@
+{
+  "kb_id": "433caa7e-2dbe-4703-a4f9-40be55fc4bbc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:40.535156+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:40.535156+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "How an Asset is Created Automatically",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-an-asset-is-created-automatically.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: How an Asset is Created Automatically. Sections: . When an asset tracked item is transacted in other integrated application, an asset is created automatically using the transactions details. For example, when an asset purchased is received in the inventory, an asset is created with the Inventory location type. An asset is either created immediately after the transaction or deferred depends on the profile ORA_CSE_IB_INTERFACE_DEFERRED setup. Yes \u2013 Asset is created in deferred mode No \u2013 Asset is created immediately If the asset is set for DEFERRED CREATION, then you must invoke the Process Pending and in-Error Genealogy and Installed Base Transactions ESS job for creating assets. Here\u2019s the list of other transactions that creates an asset automatically. Miscellaneous receipts to inventory Purchase receipts to inventory destination For items received to inventory, only lot and serial controlled items are considered for asset creation. Serial control and lot control policy of the item impacts the automatic asset creation. For example, if the serial control policy of an item is set to entry at inventory pick , here are the following behaviors during miscellaneous receipt: If an item is lot controlled then an asset is created with the following behavior Yes Serial number isn\u2019t captured during the transaction. However, an asset is created with the lot number reference. No Serial number isn\u2019t captured during the transaction. Hence for a non-lot and non-serial item, asset isn't created. Manufacturing work order completion to inventory For a manufacturing work order completion, an asset is created for standard, non-standard, and transform work orders. The completed products are moved to inventory. Hence, only lot and serial controlled items are considered for asset creation as in case with any inbound transactions with inventory destination. Purchase receipts to work order destination For purchase receipts to work order destination, during the put away transaction, an asset is created automatically. Purchase receipts to expense destination For purchase receipts to expense destination, during the put away transaction, an asset is created automatically. Sales order fulfillment For an asset to get created automatically during sales order fulfillment: The asset tracking value of the item must be Full Lifecycle Tracked or Customer Asset . The Orchestration Process must be set appropriately. The process must have the step to create an Installed Base Asset . For more details about setting up the orchestration process, refer the SCM Cloud Implementing Order Management guide. You require the following details in the orchestration step within the orchestration process for creating an Installed Base Asset . Step type Service Task type DOO_AssetManagement Task DOO_AssetManagement Service Request Asset Creation Logical assets are created during Pick to Order or KIT components item BOM explosion. Mostly, model items are meant to be nontangible components, hence system creates logical asset for those and any child compon",
+  "chapter_title": "How an Asset is Created Automatically",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-an-asset-is-created-automatically.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}

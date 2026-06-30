@@ -1,0 +1,34 @@
+{
+  "kb_id": "1bba46a1-65a1-4fb6-94c2-873e8eda5fae",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:43.502065+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:43.502065+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Help Desk",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faurd",
+    "guide_title": "Using Help Desk",
+    "chapter_title": "Create Help Desk Request",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/create-help-desk-request.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faurd",
+    "help desk",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Help Desk: Using Help Desk. Chapter: Create Help Desk Request. Sections: . If you want to create a help desk request,\nstart at the My Help page. To create the request, click the Create Request button. Note: If your organization is using both internal requests\nand HR requests, the button will show as a drop down in which case\nyou select the appropriate type of request. The following figure shows\nthe drop down. Enter the necessary information on the New Help Desk\nRequest page and click Save . Once you've saved the request, it shows up on the\nMy Help page at the top of list of your requests. The following table shows you how each field is used. Field Details Subject Enter a clear and concise subject for your request.\nThis field is required. Severity Choose the severity level of the request. These are\nusually Low, Medium, or High. The default is set by your administrator,\nbut you can change it. Category If you created this request from the Create Request\nbutton on a Knowledge Article, this will already be populated with\nthe same category that was on that article. Otherwise, choose a category that related to your\nrequest. In this example, the request is about an expense reimbursement,\nso we've chosen the Expense Reports category. Product Group Choose a product group for your request. This is\nanother attribute used to determine the type of request. Primary Point of Contact This defaults to the person that entered the request. You can change this by entering a different name. Installed Base Asset If your company is using Service Logistics Maintenance,\nyou can choose which asset this request relates to. Detailed Description Enter the details about your request. Drag and Drop and URL You can attach relevant files to the request using\ndrag and drop, add files (using the plus icon), or add a URL.",
+  "chapter_title": "Create Help Desk Request",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/fusion-service/faurd/create-help-desk-request.html",
+  "guide_title": "Using Help Desk",
+  "product": "Help Desk",
+  "pillar": "CX"
+}

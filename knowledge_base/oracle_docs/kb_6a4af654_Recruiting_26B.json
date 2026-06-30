@@ -1,0 +1,34 @@
+{
+  "kb_id": "6a4af654-fa31-4d96-ae1e-4d9af61c1e7a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:55.861877+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:55.861877+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Recruiting",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faimh",
+    "guide_title": "Implementing Recruiting",
+    "chapter_title": "Create a Career Site Search Results Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/create-a-career-site-search-results-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "faimh",
+    "hcm",
+    "oracle_docs",
+    "recruiting"
+  ],
+  "content": "Oracle HCM \u2014 Recruiting: Implementing Recruiting. Chapter: Create a Career Site Search Results Page. Sections: . You create a search results page so candidates can search for jobs and see the list of current jobs. Open the career site you're creating. Click the Pages tab. Click the Add Page icon. Provide a title for the page. Click Search Results Page . Click Create Page . You can use the default search results page as a starting point and personalize it. When you\u2019re done configuring the page, click Publish in the Settings menu. Results: The page becomes available on the Pages tab and it's active. You can use it in your external career sites.",
+  "chapter_title": "Create a Career Site Search Results Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faimh/create-a-career-site-search-results-page.html",
+  "guide_title": "Implementing Recruiting",
+  "product": "Recruiting",
+  "pillar": "HCM"
+}

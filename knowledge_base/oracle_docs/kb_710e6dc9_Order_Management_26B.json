@@ -1,0 +1,36 @@
+{
+  "kb_id": "710e6dc9-af50-4755-9d09-19d90dd47dd6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:51.057756+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:51.057756+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fauom",
+    "guide_title": "Using Order Management",
+    "chapter_title": "Approve Sales Orders",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/approve-sales-orders.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "examine approval\n            details",
+    "fauom",
+    "i don't see my notifications",
+    "oracle_docs",
+    "order management",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Management: Using Order Management. Chapter: Approve Sales Orders. Sections: I Don't See My Notifications, Examine Approval\n            Details. Approve or reject a sales order. Assume you're an Order Manager and you must approve\nany sales order that exceeds a total of $10,000. You receive a request\nto approve sales order 258093, but it exceeds $10,000. Your company\npolicy states to split each sales order that exceeds this amount into\nmore than one order so no order exceeds this amount: On the banner, click Notifications (the bell icon). Examine the Pending Notifications\nlist, then click the link that's\nrequesting approval. For example, click Action Required: Approval Request for Order 258093 . Use the Approval Request page to\nget details: Note Click View Order Details to view the sales order. Examine the History area. More\ncomplex approvals might include several approval levels. The history\nillustrates who, what, and when for the approval. Such as who requested\nit, and who has approved it so far. Add a comment. Split order into two orders so total is less than $10,000. The comment stays with the sales order regardless\nof the action you take. If you reject the approval, then approval\nsends the sales order and your comment back to the requester. Click Reject . Approval sets the sales order\nstatus to Draft, then sends it back to the requester with your comment. You can take these actions: Action What Approval Does Approve Change the Order Status from Pending to Processing,\nthen send the sales order to order fulfillment. Reject Change the Order Status from Pending to Draft, and\nsend the sales order back to the requester. Request Information Add a comment to the request, then send the request\nto the requester or someone else who can provide the details you seek. Assume the sales order exceeds $10,000 but you recall that your purchasing organization set up a special agreement some time during the fiscal year with your Computer Service and Rentals customer that approves sales orders up to $20,000. You use Request Information to specify the purchasing agent, and add a comment: Please verify we have an agreement\nthat approves sales order up to $20,000 for Computer Service and Rentals.\nPlease reply with the agreement number. You can send the request to an individual, group,\nor role. You can specify whether approval sends the reply\nonly to you, or also sends it to others in the approval flow so they\ncan examine the request with the new details and redo their action,\nas necessary. Reassign Assign or delegate the approval request to someone\nelse, a group, or a role. Create Subtask Add other approvers. Add another person, a group\nof people, or a chain of approvers. A subtask is an approval within the existing approval.\nSet the priority to specify which subtask takes precedence in the\nparent approval, with priority 1 taking the highest precedence. Assume you create subtask x with priority 1 and subtask\ny with priority 2. If the folks on approval flow x approve the request,\nand the folks on approval flow y reject the request, then approval\nconsiders the request approved, sets the status to Processing, a",
+  "chapter_title": "Approve Sales Orders",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/approve-sales-orders.html",
+  "guide_title": "Using Order Management",
+  "product": "Order Management",
+  "pillar": "SCM"
+}

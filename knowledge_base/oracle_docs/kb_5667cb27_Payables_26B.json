@@ -1,0 +1,36 @@
+{
+  "kb_id": "5667cb27-0855-4f52-9a44-f44c6fed62fc",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:37:21.939840+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:37:21.939840+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "How Payables Payment Request Import Data is Processed",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/how-payables-payment-request-import-data-is-processed.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fappp",
+    "financials",
+    "how import payment requests is processed",
+    "oracle_docs",
+    "payables",
+    "settings that affect the import payment requests"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: How Payables Payment Request Import Data is Processed. Sections: Settings That Affect the Import Payment Requests, How Import Payment Requests is Processed. Use the Import Payables Payment Requests\nprocess to create payment requests from data in the Payment Request\ninterface table. After the import is complete, you can search for\nthe payment requests in Payables to pay the invoices. Note: You can load data to the payment requests interface\ntables using predefined templates and the Load Interface File for\nImport scheduled process. Both are part of the External Data Integration\nServices for Oracle Cloud. For more information about file-based data\nimport, see the File Based Data Import guide for your cloud services. Create the payment requests by completing the following\nsteps: Prepare the data using the predefined\nXLSM template. Generate the CSV file. Transfer the data. Load and import the data. Reload the corrected data as necessary. Settings That Affect the Import Payment Requests This table describes the parameters for submitting\nthe Payables Payment Requests Import process. Parameter *Required Description *Ledger Yes Enter the name of a ledger. Business Unit Optional Enter the name of the business unit for the payment\nrequest. *Source Yes Note: The Source used for importing payment requests must\nbe created in the Payables Lookups and in the Trading Community Architecture.\nConfiguring the source for Payables can be found in the FSM task:\nManage Payables Lookup with the lookup type as: SOURCE. Configuring\nthe Source for TCA can be found in the FSM task Manage Trading Community\nSource Systems. Enter the source of payment request. Note: The Party Original System Reference is a unique identifier\nfor the party in the source application. It should be unique for each\nparty. If the same value is used for multiple transactions, the application\ncreates just one party and uses the name from the first row. If an\nexisting Party Original System Reference is used in a subsequent batch,\nthen a transaction is created for the existing party and the party\nname is updated. Import Set Optional Enter the name of an import set to limit the import\nto payment request with a particular import set in the Payment Request\nInterface table. You can import data for the same source by specifying\na unique import set for each request. This reduces the processing\ntime of your import. The Import Payables Payment Request process imports\ndata with the source and group combination that you specify. Invoice Group Optional Enter the name of an invoice group. Accounting Date Optional Enter an accounting date. If you don't enter a date,\nthe Accounting Date is assigned based on the Accounting Date Basis\noption. Summarize Report Optional Enter whether to summarize the audit portion of the\nPayables Payment Request Interface Import Report. If you don't summarize,\nand you're importing a large number of payment requests records, the\nreport could be very long. Purge Optional Enter Yes, for Payables to delete records that match\nthe Source and Group ID of this import. Enter No, to keep all the records except the rejected\nrecords How Import Payment Req",
+  "chapter_title": "How Payables Payment Request Import Data is Processed",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/how-payables-payment-request-import-data-is-processed.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

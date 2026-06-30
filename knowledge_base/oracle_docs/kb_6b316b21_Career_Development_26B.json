@@ -1,0 +1,36 @@
+{
+  "kb_id": "6b316b21-6e30-4751-a3d0-5cd55c6105aa",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:48:11.368004+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:48:11.368004+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Career Development",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faucd",
+    "guide_title": "Using Career Development",
+    "chapter_title": "Examples of Best-Fit Analysis",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/examples-of-best-fit-analysis.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "best-fit job profile",
+    "best-fit person profile",
+    "career development",
+    "chapter",
+    "faucd",
+    "hcm",
+    "oracle_docs"
+  ],
+  "content": "Oracle HCM \u2014 Career Development: Using Career Development. Chapter: Examples of Best-Fit Analysis. Sections: Best-Fit Person Profile, Best-Fit Job Profile. Use the best-fit analysis to find the profiles that most closely match a selected profile. You select a person or job profile (job or position) as a source profile and use the Best-Fit feature to find profiles that best match the source profile. The best-fit analysis results are based on how well the content items of a target profile match content items of the source profile. Best-Fit Person Profile As an HR specialist, you want to find the best-fit person profile for John. John's person profile has the following content: Competencies as shown in the following\ntable. Competencies (Content Item) Proficiency Numeric Value of Rating Action Oriented Expert 5 Adapt Productively Advanced 4 Communication Expert 5 Degrees: Bachelor of Engineering Master of Business Administration Language with details as shown\nin the following table. Languages (Content Item) Reading (Rating Value) Writing (Rating Value) Speaking (Rating Value) English Moderate (2) Low (1) High (3) Work Requirements: Travel Domestically: No Travel Internationally: No You set the priority for the John's profile content\non the best-fit person UI as illustrated in the following table and\nperform the Find Best Fit Person action on John's person profile. Content Priority (Numeric Value of the priority) Competencies Medium (2) Honors and Awards Medium (2) Work Requirements Medium (2) Languages Medium (2) Degrees Medium (2) Licenses and Certifications Medium (2) In the results section, for an overall fit greater\nthan 50%, the application displays the target person profile Alex. Alex's person profile has the following content details: Competencies as shown in the following\ntable. Competencies (Content Item) Proficiency Numeric Value of Rating Communication Advanced 4 Problem Solving Skilled 3 Degrees: Bachelor of Engineering Diploma Languages as shown in the following\ntable. Languages (Content Item) Reading (Rating Value) Writing (Rating Value) Speaking (Rating Value) English High (3) Moderate (2) Low (1) French Low (1) Low (1) Low (1) Work Requirements: Travel Domestically: No Travel Internationally: No For the best-fit calculation, the application considers\nthe individual\nscore of the following four content items of Alex's person\nprofile that match with the content items of John's person profile: Competencies: Communication Degrees: Bachelor of Engineering Languages: English Work Requirements: Travel Domestically\nand Travel Internationally The following table illustrates the overall score calculation of Alex's\nperson profile. Content Source Priority Source\nRating Target\nRating Relative Weight Individual Score Competencies (Communication) 2 5 4 0.1428571 11.428568 Degrees (Bachelor of Engineering) 2 Not applicable Not applicable 0.1428571 14.28571 Languages (English) 2 2 3 0.1428571 14.28571 Work Requirements 2 Not applicable Not applicable 0.1428571 14.28571 Total Score 54.285698 Overall Score 54 The overall score is calculated as follows: The source profile John has in\nall seven content items ",
+  "chapter_title": "Examples of Best-Fit Analysis",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faucd/examples-of-best-fit-analysis.html",
+  "guide_title": "Using Career Development",
+  "product": "Career Development",
+  "pillar": "HCM"
+}

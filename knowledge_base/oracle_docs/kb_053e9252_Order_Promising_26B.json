@@ -1,0 +1,35 @@
+{
+  "kb_id": "053e9252-3591-4443-a828-e071e0fbbb2a",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:16.179836+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:16.179836+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Set Up Calendars for Carriers",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/guidelines-for-allocating-your-rules.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "detailed example",
+    "fascp",
+    "oracle_docs",
+    "order promising",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Set Up Calendars for Carriers. Sections: Detailed Example. Set up a calendar for your carrier so that the lead time for a planned order considers the carrier's work days and nonwork days. Consider a scenario: You create a calendar for your Federal Express carrier that's open only on Wednesday, you set the requested date to Friday on the order line, resulting in a promise date that happens after the requested date. You have a faster method named Overnight Delivery. The carrier schedule for Overnight Delivery is Monday through Friday, so Promising sets the method to Overnight Delivery, but you expected the order line to default to 2 Day Air. If you don't provide the shipping method on the order line, then Promising promises the order within the requested date or with the minimum delay. The request type on the line affects promising: If Request Type Is Then Promising Promises According to The Requested Ship On Ship Date Promising uses the default shipping method because the shipping method doesn't affect on time delivery. Arrive On Arrival Date If the default shipping method can't deliver on time or with minimal delay, then Promising uses the fastest shipping method. If you're importing the order, then the PromisingType attribute specifies the type, and it contains Ship or Arrival. If you prefer to use 2 Day Air by default, then you must revise 2 Day Air's calendar so it can ship on more days than only Wednesday. Detailed Example Assume you set up Promising so it considers the lead time that it needs to process a supply request for a transfer item. It includes weekends as work days. You transfer supply through your Federal Express carrier, but Federal Express doesn't work on weekends. You can assign a calendar that doesn't have weekends, and promising won't include weekends when it calculates the lead time. Go to the Setup and Maintenance work area, then go to the Manage Transportation Schedules task. Click Actions > Create , then set the values. For example: Trading Partner Type Carrier Trading Partner Federal Express Schedule Usage Carrier Schedule Name My Schedule Carrier Fedex For details, see Transportation Schedules .",
+  "chapter_title": "Set Up Calendars for Carriers",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/guidelines-for-allocating-your-rules.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

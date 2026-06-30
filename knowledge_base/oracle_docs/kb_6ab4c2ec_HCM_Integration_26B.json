@@ -1,0 +1,37 @@
+{
+  "kb_id": "6ab4c2ec-bde9-4321-b3cf-e5dbe9dd57b5",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:33.011750+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:33.011750+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "HCM Integration",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fahdl",
+    "guide_title": "HCM Data Loader",
+    "chapter_title": "Overview of HCM Data Loader",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/overview-of-hcm-data-loader.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "business-object support",
+    "chapter",
+    "ease of use",
+    "fahdl",
+    "hcm",
+    "hcm integration",
+    "oracle_docs",
+    "performance"
+  ],
+  "content": "Oracle HCM \u2014 HCM Integration: HCM Data Loader. Chapter: Overview of HCM Data Loader. Sections: Business-Object Support, Ease of Use, Performance, Supported Key Types, Business-Object Features. HCM Data Loader is a powerful tool for bulk-loading and maintaining data. It supports file-based upload of business objects, components, and component attributes using a flexible, delimited file. You can use HCM Data Loader for data migration, ongoing maintenance of HCM data, and coexistence scenarios, where core HR data is uploaded regularly. This topic introduces the main features and advantages of HCM Data Loader. Tip: You can access Oracle By Example tutorials for HCM\nData Loader in the Oracle Learning Library. Search for HCM Data Loader\nto find HCM Data Loader content. Business-Object Support You can load business objects for most Oracle\nFusion Human Capital Management (HCM) products. These products include\nOracle Fusion Absence Management, Compensation, Global Human Resources,\nGlobal Payroll, Performance Management, Profile Management, Talent\nReview and Succession Management, and Workforce Management. You can\nalso update business objects using HCM Data Loader, regardless of\nhow they were created. You can review the complete list of supported business objects using the View Business Objects task, available in the Data Exchange work area. Ease of Use HCM Data Loader has a comprehensive user\ninterface for loading data, monitoring progress, and reviewing any\nerrors. It provides real-time information for all stages of its processing.\nHCM Data Loader's user interface also includes detailed information\nabout the component hierarchies and attributes of supported business\nobjects. You can load data from either delimited data (.dat)\nfiles or spreadsheets. You can load most supported business objects\nusing either method. You can generate business-object templates to\nuse as the basis of your own .dat files. For a selected business-object\ncomponent, the template includes every attribute, including those\nfor configured flexfields. When using spreadsheets, you define spreadsheet templates to suit\nbusiness needs and generate spreadsheets from those templates. Performance HCM Data Loader supports multithreaded processing,\nwhich enables you to upload complete data extracts without severe\nperformance impacts. References among objects that are processed on\nseparate threads are managed automatically. You can set HCM Data Loader\nconfiguration parameters to optimize processing for your environment. You can also perform partial or incremental loads\nto update existing objects, thereby minimizing the related processing. Supported Key Types HCM Data Loader supports all of the following\nkey types for most business objects: Oracle Fusion GUID Oracle Fusion surrogate ID Source key User key As user keys and source keys are supported, knowledge\nof Oracle Fusion internal IDs isn't required. Business-Object Features HCM Data Loader supports most business-object\nfeatures and requirements. For example, you can upload: Current and historical records\nfor date-effective\nobjects. You determine the amount of history to load. End-dated, terminated, or inactive\nrecords. Translated a",
+  "chapter_title": "Overview of HCM Data Loader",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/human-resources/fahdl/overview-of-hcm-data-loader.html",
+  "guide_title": "HCM Data Loader",
+  "product": "HCM Integration",
+  "pillar": "HCM"
+}

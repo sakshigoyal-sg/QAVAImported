@@ -1,0 +1,34 @@
+{
+  "kb_id": "a5fe0cda-fbf4-48c3-96e1-2b2dec34e9fa",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:45:01.047851+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:45:01.047851+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "SCM Common",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fammi",
+    "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+    "chapter_title": "Set Up the Facilities Functional Area Using Quick Setup",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/set-up-the-facilities-functional-area-using-quick-setup.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fammi",
+    "oracle_docs",
+    "scm",
+    "scm common"
+  ],
+  "content": "Oracle SCM \u2014 SCM Common: Getting Started with Manufacturing and Supply Chain Implementation. Chapter: Set Up the Facilities Functional Area Using Quick Setup. Sections: . To complete some of the steps in this guide, you can use the Quick Setup or simplified setup functionality. Click the Quick Setup icon (gear icon) that appears in the functional area. The steps to select Quick Setup to set up the facilities functional area are: On the Setup and Maintenance work area, select the Manufacturing and Supply Chain Materials Management offering, if it isn't already selected. Click Setup . On the Setup: Manufacturing and\nSupply Chain Materials Management page, click the Quick Setup icon in the Facilities functional\narea. The following figure shows the Quick Setup (gear)\nicon in the Facilities functional area. Using Quick Setup, you can define\nthe following: Calendar Units of Measure Inventory Organization In the Set Up SCM Common Components:\nCalendar page, select an existing calendar, or create a new one. Click Next . In the Set Up SCM Common Components:\nUnits of Measure page, select Unit of Measures classes, and click Next . In the Set Up SCM Common Components:\nInventory Organizations page, enter the required details In the Create Inventory Organizations\nregion. Select Manufacturing from the Additional Usage drop-down list, if the organization is\nalso a manufacturing plant. Note: You can repeat this task to define additional organizations\nat any time.",
+  "chapter_title": "Set Up the Facilities Functional Area Using Quick Setup",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fammi/set-up-the-facilities-functional-area-using-quick-setup.html",
+  "guide_title": "Getting Started with Manufacturing and Supply Chain Implementation",
+  "product": "SCM Common",
+  "pillar": "SCM"
+}

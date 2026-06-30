@@ -1,0 +1,37 @@
+{
+  "kb_id": "1e5daac6-31db-4a25-b84f-c428cb2ec411",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:45.919792+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:45.919792+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Manufacturing",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faims",
+    "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+    "chapter_title": "Back-to-Back Supply Creation Flows",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/back-to-back-supply-creation-flows.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "back-to-back supply creation buy flow",
+    "back-to-back supply creation make flow",
+    "back-to-back supply creation transfer flow",
+    "chapter",
+    "faims",
+    "manufacturing",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Manufacturing: Implementing Manufacturing and Supply Chain Materials Management. Chapter: Back-to-Back Supply Creation Flows. Sections: Back-to-Back Supply Creation Buy Flow, Back-to-Back Supply Creation Make Flow, Back-to-Back Supply Creation Transfer Flow, Back-to-Back Supply Creation On-Hand Flow. You can set up Oracle Fusion Cloud applications that support back-to-back fulfillment to trigger supply creations flows (buy, make, transfer, and on hand) after a sales order is entered and scheduled. Each variant of the back-to-back flow differs in the supply document that's created and the supply execution application in which the document is created. Depending on the source of the item, supply is provided from manufacturing, procurement, or inventory. Then, after the supply is received into the fulfillment warehouse, the back-to-back order is ready for shipment to your customer. The following table describes the supply creation\nflows and associated supply document supported for each flow when\nusing back-to-back fulfillment. Supply Creation Flow Supply Document Description Buy Purchase Order Procurement from an external supplier. Make Work Order Production or assembly at an internal manufacturing\nlocation. Transfer Transfer Order Transfer from another warehouse. On-hand Available Request Reservation Only Reservation of on-hand supply (in cases where on\nhand available in the fulfillment warehouse). Back-to-Back Supply Creation Buy Flow The supply document for a back-to-back buy flow is a purchase order. Based on supply recommendations from Oracle Global Order Promising, a purchase order is created and reserved against the sales order. When the purchase order is received by the supplier, on hand is created to ship out the back-to-back sales order. The following figure shows the\nback-to-back supply creation buy flow. Back-to-Back Supply Creation Make Flow The supply document for a back-to-back make flow is a work order. As soon as the work order is created in Oracle Fusion Cloud Manufacturing, it's tied to the back-to-back sales order in the form of a reservation in inventory. The work order goes through the regular production process and the work order completion transaction issues finished goods to inventory. Note: Back-to-back flow is currently supported for only\ndiscrete manufacturing. The following figure shows the\nback-to-back supply creation make flow. Back-to-Back Supply Creation Transfer Flow The supply document for a back-to-back transfer flow\nis a transfer order. The transfer order is created in inventory and\nreserved against the back-to-back sales order. When the transfer order\nis ready to be fulfilled, an interorganization shipment moves goods\nfrom the source organization to the destination organization. An interorganization\nreceipt in the destination organization (which is also the fulfillment\nwarehouse on the back-to-back sales order) creates on hand to fulfill\nthe sales order. The following figure shows the\nback-to-back supply creation transfer flow. Back-to-Back Supply Creation On-Hand Flow The back-to-back on-hand available (ATP) flow is the simplest in terms of the number of steps that constitute the flow. This flow occurs where on hand supply is available in the fulfillment warehouse for the ordered back-to-back item at the tim",
+  "chapter_title": "Back-to-Back Supply Creation Flows",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faims/back-to-back-supply-creation-flows.html",
+  "guide_title": "Implementing Manufacturing and Supply Chain Materials Management",
+  "product": "Manufacturing",
+  "pillar": "SCM"
+}

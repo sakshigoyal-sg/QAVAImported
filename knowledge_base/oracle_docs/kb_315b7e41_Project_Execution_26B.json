@@ -1,0 +1,36 @@
+{
+  "kb_id": "315b7e41-4094-4668-88a1-486cdabb605d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:37.534030+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:37.534030+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Execution",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapex",
+    "guide_title": "Implementing Project Execution Management",
+    "chapter_title": "About This Guide",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/about-this-guide.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "audience and scope",
+    "chapter",
+    "oapex",
+    "oracle_docs",
+    "project execution",
+    "projects",
+    "related guides"
+  ],
+  "content": "Oracle Projects \u2014 Project Execution: Implementing Project Execution Management. Chapter: About This Guide. Sections: Audience and Scope, Related Guides. Welcome to the Implementing Project Execution Management guide. Audience and Scope If you're reading this guide, you're likely a project application administrator or setup user looking for concepts and procedures around: Implementation functionality not\ncovered in the Getting Started with Your PPM Implementation guide\nsuch as setting up advanced features. Configuration of the Project Management\nand Resource Management applications. Administrative components such\nas running scheduled processes and enabling public events. Keep in mind that this guide doesn't contain information\nabout: The initial tasks to set up the\napplications. See the Getting Started with Your PPM Implementation\nguide for this information. The tasks performed by project\nmanagers. See the Using Project Execution Management guide for this\ninformation. Configuration tasks such as adding\nfields and changing field labels. See the Configuring and Extending\nApplications guide for this information. Related Guides You might need additional information to\nimplement and configure Project Execution Management applications.\nHere's a list of guides that you might want to consult: Guide Description Securing ERP Describes how to enable user access to Oracle ERP\nCloud functions and data. Using Functional Setup Manager Describes how to use Functional Setup Manager to\nmanage implementation projects, execute task lists, and migrate data\nbetween application instances. Using Common Features Provides help for end user features that are common\nacross Oracle Applications Cloud. Implementing Common Features for Financials and Project\nPortfolio Management Describes tasks to configure and set up features\nthat are common across Oracle Applications Cloud. Configuring and Extending Applications Describes how to use runtime tools such as Page Composer\nor flexfields to configure and extend Oracle Applications Cloud.",
+  "chapter_title": "About This Guide",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapex/about-this-guide.html",
+  "guide_title": "Implementing Project Execution Management",
+  "product": "Project Execution",
+  "pillar": "Projects"
+}

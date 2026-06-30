@@ -1,0 +1,37 @@
+{
+  "kb_id": "f768b6e6-81ad-4e9a-abb3-248c3286a0ae",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:23.370066+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:23.370066+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Use Cutoff Times to Control Your Shipments",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/use-cut-off-times-to-control-your-shipments-0.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "example",
+    "fascp",
+    "oracle_docs",
+    "order promising",
+    "priority",
+    "scm",
+    "time zone"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Use Cutoff Times to Control Your Shipments. Sections: Time Zone, Priority, Example, Setup. Use a cutoff time to change the scheduled ship date for sales orders that Promising has already scheduled but that you can't ship today for some reason. For example, if the ship date and time happens after the time that your carrier can pick up the item, then Promising will move the ship date to the next day that's available according to the shipment calendar in your shipping organization, the carrier, and your customer\u2019s location. Here are some examples where this feature is particularly useful: You submit sales orders 24 hours a day, seven days a week. You promise same day shipping. Assume you submit a sales order at 6 PM on Monday, but your carrier's last pick up for the day happens at 5 PM. You can use the cutoff to tell Promising to move the shipment date to Tuesday. Here's what Promising does: Applies the cutoff for various scheduling flows, including the first time it schedules an order, when you check availability, when you manually reschedule a sales order, during automatic scheduling, and so on. Considers a variety of setups to determine whether to apply the cutoff, such as lead time offsets, calendars, and so on. Applies the cutoff only during the final step in fulfillment, such as when shipping an item to your customer. It doesn't apply the cutoff when it transfers supply between internal organizations unless you set up the receiving organization as a customer. Compares the cutoff time to the time when Promising received the sales order. Promising uses this approach only if it uses the system date to determine the ship date. If the Scheduled Ship Date happens now or in the past, then Promising applies your cutoff, but if it happens in the future, then Promising doesn't apply any cutoffs. Note To set a cutoff, Go to the Plan Inputs work area, click Tasks > Maintain Supply Network Model , search for your item, click Interlocation Shipping Networks, then set the Order Shipment Cutoff Time attribute. To set it for a carrier, click Carrier instead of Interlocation Shipping Networks. You can use the cutoff with a shipment date or a shipment set. You can also use it when you set the Request Type to Ship On or to Arrive On. You can't use a cutoff with a drop shipment. You can use the Cutoff Time attribute in file-based data import to import a cutoff date. The import will replace any current cutoffs that you have created: File Worksheet ScpOrganizationImportTemplate.xlsm Organization ScpCarrierImportTemplate.xlsm Carrier ScpInterLocationShipMethodsImportTemplate.xlsm InterLocationShipMethods For details, go to File-Based Data Import (FBDI) for Oracle SCM . Locate the Supply Chain Planning chapter, then click these links: Supply Chain Planning Carriers Supply Chain Planning Interlocation Shipping Methods Supply Chain Planning Organizations Time Zone Promising applies the cutoff according to the local time zone where your shipping organization resides. It uses this time when it promises the sales order. For example, if you set the cutoff to 5 PM",
+  "chapter_title": "Use Cutoff Times to Control Your Shipments",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/use-cut-off-times-to-control-your-shipments-0.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

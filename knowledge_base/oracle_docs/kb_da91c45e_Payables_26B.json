@@ -1,0 +1,34 @@
+{
+  "kb_id": "da91c45e-ae2b-4928-9592-4d0ac4385eb6",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:37:12.026394+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:37:12.026394+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fappp",
+    "guide_title": "Using Payables Invoice to Pay",
+    "chapter_title": "Invoice Types",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/invoice-types.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fappp",
+    "financials",
+    "oracle_docs",
+    "payables"
+  ],
+  "content": "Oracle Financials \u2014 Payables: Using Payables Invoice to Pay. Chapter: Invoice Types. Sections: . The application provides several types of\ninvoices. The following table describes each invoice type. Type Description Standard An invoice from a supplier for goods or services rendered. Prepayment An advance payment to a supplier. The status of a\nPrepayment type invoice after initial validation is Unpaid. Credit memo A document from a supplier that provides a credit\nfor goods or services rendered. Debit memo A document from a supplier that doesn't send you a credit memo document. Withholding tax An automatically-generated invoice to a tax authority\nfor withholding tax. Note: You can create withholding tax invoices manually by enabling the Allow manual withholding option on the Manage Tax Reporting and Withholding Tax Options page. Interest An automatically-generated invoice for interest on\noverdue invoices. Standard invoice request An invoice without a purchase order that's submitted\nthrough Oracle Fusion Supplier Portal and that's pending approval\nfrom the requester. Credit memo invoice request A credit memo without a purchase order that's submitted through Supplier Portal and that's pending approval from the requester. Suppliers can create invoices matched to negative purchase order lines from supplier portal as a credit memo that reflects supplier credit. Payment request A request from Oracle Fusion Expenses or Oracle Fusion Receivables to disburse funds to a payee that isn't defined as a supplier in the application.",
+  "chapter_title": "Invoice Types",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fappp/invoice-types.html",
+  "guide_title": "Using Payables Invoice to Pay",
+  "product": "Payables",
+  "pillar": "Financials"
+}

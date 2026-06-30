@@ -1,0 +1,36 @@
+{
+  "kb_id": "afe76339-d610-4eb9-983e-785d1f83451b",
+  "entry_type": "oracle_docs_guide",
+  "created_at": "2026-06-30T05:47:09.125183+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:47:09.125183+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Learning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "faiml",
+    "guide_title": "Implementing Learning",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/index.html",
+    "chapters_ingested": 15,
+    "source_type": "oracle_docs"
+  },
+  "keywords": [
+    "documentation",
+    "faiml",
+    "hcm",
+    "learning",
+    "oracle_docs"
+  ],
+  "summary": {
+    "guide_title": "Implementing Learning",
+    "product": "Learning",
+    "pillar": "HCM",
+    "chapters_ingested": 15,
+    "topics_covered": "Before You Start; Security Reference",
+    "guide_url": "https://docs.oracle.com/en/cloud/saas/talent-management/faiml/index.html"
+  }
+}

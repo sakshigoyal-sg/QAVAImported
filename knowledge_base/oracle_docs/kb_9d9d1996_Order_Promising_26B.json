@@ -1,0 +1,37 @@
+{
+  "kb_id": "9d9d1996-ad96-4f7d-9e55-331e6da0e02c",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:19.001626+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:19.001626+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Promising",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fascp",
+    "guide_title": "Using Order Promising",
+    "chapter_title": "Temporarily Reserve Supply While Shopping or Quoting",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/temporarily-reserve-supply-while-shopping-or-quoting.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fascp",
+    "guidelines",
+    "how it works",
+    "oracle_docs",
+    "order promising",
+    "requirements",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Order Promising: Using Order Promising. Chapter: Temporarily Reserve Supply While Shopping or Quoting. Sections: How it Works, Requirements, Guidelines, Try It, Delete Expired Demand. Integrate your eCommerce application or web store with Oracle Global Order Promising and Oracle Order Management so you can efficiently manage supply. Manage a source order in your shopping cart, such as add items, update quantities, cancel, check out, and so on, and efficiently integrate that source order into a sales order in Oracle Applications. An online shopper or salesperson might need to see whether an item is available, get an approval for credit, set up a service, or arrange delivery before submitting a source order. Your eCommerce application might do these steps in a few minutes, but an online quote might need several days. You can temporarily reserve supply for an item in your eCommerce shopping cart or online quote to make sure it remains available until you can schedule the order. If the shopper abandons their cart or if the quote expires, then you can cancel the reservation and make that supply available for other orders. How it Works Assume you use a shopping cart in an eCommerce application named Vision Systems that isn't part of Oracle Applications to capture your source orders: A user in your eCommerce application shops for an item. You use the Quick Availability Check REST API to call Global Order Promising: Promising gets details about the supply that's currently available for the item in your supply chain. If supply is available, then Promising reserves supply for the item and uses NP-0612-1 as the Demand Source Line Reference. Promising communicates the results to your eCommerce application. You can use the results in your application to show whether the item is available or not. As an option, you can set up allocation rules and Promising will use them when it checks availability. For details, see Allocate Supply Through REST API . The user adds the item to the shopping cart in your eCommerce application. You use the Automatically Schedule REST API to call Global Order Promising. For details, go to REST API for Oracle Supply Chain Management Cloud , expand Order Management > Global Order Promises , then click Automatically Schedule . If the cart expires or if the user removes the item from the cart, then you use the Cancel operation of the REST API to cancel the sales order. If the user changes the item's quantity in the cart or adds another item to the cart, then you use the Automatically Schedule REST API to call Global Order Promising, and Promising processes demand and reserves the supply that it needs to meet the request. The user finishes shopping and checks out: You use the Sales Orders for Order Hub REST API to send a request to Oracle Order Management to create a sales order for source order 12345 in the Vision Systems source system. It has one order line, line 1. You set the Demand Source Line Reference attribute on the source order in your import payload to a value that's meaningful to Vision Systems. For this example, assume you set the attribute to NP-0612-1. Order Management automatically submits the request t",
+  "chapter_title": "Temporarily Reserve Supply While Shopping or Quoting",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fascp/temporarily-reserve-supply-while-shopping-or-quoting.html",
+  "guide_title": "Using Order Promising",
+  "product": "Order Promising",
+  "pillar": "SCM"
+}

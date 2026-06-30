@@ -1,0 +1,36 @@
+{
+  "kb_id": "4f96b459-2346-465a-b47f-58588a07ba52",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:47:23.086468+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:47:23.086468+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Succession Planning",
+    "oracle_release": "26B",
+    "pillar": "HCM",
+    "guide_code": "fautr",
+    "guide_title": "Using Talent Review and Succession Management",
+    "chapter_title": "Access the Best-Fit Feature as an HR Specialist",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/access-the-best-fit-feature-as-an-hr-specialist.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fautr",
+    "finding the best-fit job or person for a job profile",
+    "finding the best-fit job or person for a person",
+    "hcm",
+    "oracle_docs",
+    "succession planning"
+  ],
+  "content": "Oracle HCM \u2014 Succession Planning: Using Talent Review and Succession Management. Chapter: Access the Best-Fit Feature as an HR Specialist. Sections: Finding the Best-fit Job or Person for a Person, Finding the Best-fit Job or Person for a Job Profile. Depending on the privileges associated with the HR specialist role, they can find either the best-fit job or person for a person profile or the best-fit job or person for a job profile. Finding the Best-fit Job or Person for a Person HR specialists can find the best-fit job or person\nfor a person by using one of the following navigation paths: From the Person Profiles page: Select Navigator > My Client\nGroups > Profiles . Click the Person Profiles tab,\nif not already selected, and search for the person profile. Select the profile in the Results\nsection. From the Actions menu, click the\ncorresponding link to find the best-fit job or person for the selected\nprofile. From the Skills and Qualifications\npage: Select Navigator > My Client\nGroups > Profiles . Click the Person Profiles tab,\nif not already selected, and search for the person profile. Click the profile in the Results\nsection to open the Skills and Qualifications page. In the Related Links panel, click\nthe corresponding link to find the best-fit job or person for the\nselected profile. From the person smart navigation\nwindow: Click the More icon for a person\non application pages to open the person smart navigation window. Select Talent Management and click\nthe corresponding link to find the best-fit job or person for your\nreport Finding the Best-fit Job or Person for a Job Profile HR specialists can find the best-fit job or person\nfor a job profile by using the Model Profiles page. This page includes\nall jobs and positions profiles associated with the job profile type. To find the best-fit job or person for a job profile: From the Profiles page: Select My Client Groups > Profiles . Click the Model Profiles tab, search\nfor the job name. Select the profile in the Results\nsection. From the Actions menu, click the\ncorresponding link to find the best-fit job or person for the selected\nprofile. From the Select Candidates page\nwhen creating or editing a succession plan: Select Navigator > My Client\nGroups > Succession Plans . Click the Succession Plans tab,\nif not already selected. Click Create to create a plan, or select an existing plan and\nclick Edit from the tab toolbar. Enter or edit the necessary details\nand click Next to open the Select\nCandidates page for the succession plan. On the page toolbar, click Find Best Fit to find the best fit person\nfor a model profile and add the person as a candidate. From the Select Members page when\ncreating or editing a talent pool: Select Navigator > My Client\nGroups > Succession Plans . Click the Talent Pools tab. Click Create to create a talent pool, or select an existing\npool and click Edit from the\ntab toolbar. Enter or edit the necessary details\nand click Next to open the Select\nMembers page for the succession plan. On the page toolbar, click Find Best Fit to find the best fit person\nfor a job profile and add the person as a member.",
+  "chapter_title": "Access the Best-Fit Feature as an HR Specialist",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/talent-management/fautr/access-the-best-fit-feature-as-an-hr-specialist.html",
+  "guide_title": "Using Talent Review and Succession Management",
+  "product": "Succession Planning",
+  "pillar": "HCM"
+}

@@ -1,0 +1,36 @@
+{
+  "kb_id": "4e6de4b1-22ab-4640-ab6b-457bbce59a54",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:42.565946+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:42.565946+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Replenishment Planning",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faurp",
+    "guide_title": "Using Replenishment Planning",
+    "chapter_title": "Overview of the Replenishment Planning Work Area",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/overview-of-the-replenishment-planning-work-area.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "configurable pane",
+    "faurp",
+    "header",
+    "oracle_docs",
+    "replenishment planning",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Replenishment Planning: Using Replenishment Planning. Chapter: Overview of the Replenishment Planning Work Area. Sections: Header, Configurable Pane. You use the Replenishment Planning work area\nto create, configure, and view your replenishment plans and analyze\nyour real-world business processes. Using the Replenishment Planning work area, you can: Create and configure replenishment\nplans. View replenishment plans and plan\ninputs. Use predefined or user-defined\npage layouts to view plan data that's tailored to your business. To go to the Replenishment Planning work area and\nopen a plan: Open the work area by doing one\nof the following: In the Navigator, go to the Supply\nChain Planning group, and click Replenishment\nPlanning . On the home page, click the Supply\nChain Planning springboard, and click the icon for Replenishment Planning. To open a replenishment plan, use\none of these methods: Method Step Through the Plans drawer Click the Plans panel tab. Expand Plans. Right-click a replenishment plan,\nand select Open . Note: Only those replenishment plans that have been successfully\nrun are shown in the Plans panel tab. Through the Manage Plans page Click the Tasks panel tab. Under Plans, select Manage Plans . The Manage\nPlans page appears. Select a replenishment plan, and\nclick Actions > Open . Your replenishment plan opens by default in the Edit\nPlan page, which consists of a header and configurable pane. Header The header contains the Page Layout list and drop-down buttons such as Open , Actions , and Save . Configurable Pane You can display the contents of your replenishment\nplan in the configurable pane. The number of panes displayed depends\non the page layout that you're using. Using the Change drop-down button in the header, you can configure\nthe number of displayed panes.",
+  "chapter_title": "Overview of the Replenishment Planning Work Area",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faurp/overview-of-the-replenishment-planning-work-area.html",
+  "guide_title": "Using Replenishment Planning",
+  "product": "Replenishment Planning",
+  "pillar": "SCM"
+}

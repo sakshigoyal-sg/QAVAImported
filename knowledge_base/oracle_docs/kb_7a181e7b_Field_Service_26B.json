@@ -1,0 +1,34 @@
+{
+  "kb_id": "7a181e7b-f5f0-4d78-9353-0edf8e22ee49",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:17.713662+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:17.713662+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faaca",
+    "guide_title": "Using Core Application \u2014 Field Service",
+    "chapter_title": "Sign in Using SSO",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/t-log-in-using-sso.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faaca",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Using Core Application \u2014 Field Service. Chapter: Sign in Using SSO. Sections: . You can sign in with the single sign-on authentication method, if your organization has configured the SAML or OpenID authentication types. Important: This information only applies to Oracle Field Service environments. You can verify whether you've Oracle Field Service or Oracle Fusion Field Service, by signing in and checking on the About page. On the Sign In page, click Sign in with SSO . If your company has created several Sign in Policies, type your user name. For example, yourname@yourcompany.com. Click Continue with SSO. Your credentials are redirected to your Identity Provider for authentication. If you've an active session, you're authenticated without entering your credentials. Otherwise, you must enter them.",
+  "chapter_title": "Sign in Using SSO",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faaca/t-log-in-using-sso.html",
+  "guide_title": "Using Core Application \u2014 Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

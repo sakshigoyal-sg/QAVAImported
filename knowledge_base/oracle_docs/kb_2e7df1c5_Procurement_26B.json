@@ -1,0 +1,36 @@
+{
+  "kb_id": "2e7df1c5-a95c-4cd1-8a3f-3cd9b866bf18",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:42.679460+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:42.679460+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oaprc",
+    "guide_title": "Using Procurement",
+    "chapter_title": "Supplier Registration Process",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/supplier-registration-process.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "manage supplier registration requests",
+    "oaprc",
+    "oracle_docs",
+    "procurement",
+    "supplier registration business relationships",
+    "supplier registration flow"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Using Procurement. Chapter: Supplier Registration Process. Sections: Supplier Registration Flow, Supplier Registration Business Relationships, Manage Supplier Registration Requests. Companies and internal users on behalf of companies can use the supplier registration process to submit requests to become suppliers of the buying organization. The supplier registration is extremely easy and intuitive for suppliers. The key highlights of the supplier registration are as follows: Guided process optimized for easy capture of profile details and other requirements Improved extensibility, such as customer-defined validations and default logic, and Geographically responsive data entry Suppliers can potentially enter into a relationship with the buying organization through: Self service or external supplier registrations Internal supplier registrations Internal supplier registration allows employees to request new suppliers through Oracle Sourcing, Suppliers work area, and through Oracle Self Service Procurement. Suppliers can be registered with one of the two business relationships, prospective and spend authorized. Prospective suppliers can only participate in negotiation and qualification activities i.e. that do not involve financials, whereas spend authorized suppliers are used for all the transactions including financials. Regardless of how a supplier is introduced, the buying organization reviews the registration request using a collaborative review process and determines if it wants to consider this company as a new source of supply. Supplier Registration Flow Here's how the supplier registration process works: For the external registration: The buying organization provides a supplier registration URL to the potential suppliers. These URLs comprise of encrypted values of business relationship and the inviting procurement business unit. You can find the registration URL for each business relationship type on the Configure Procurement Business Function page, in the Prospective Supplier Registration and Spend Authorized Supplier Registration URL fields. To access the page, in Setup and Maintenance work area, go to the Configure Procurement Business Function task: Offering: Procurement Functional Area: Procurement Foundation This start page for the external registration can be personalized to communicate information about supplier\u2019s registration and onboarding process. You can also add information or corporate branding to tailor the email notification that sends the one-time access code. As the requester, you can begin by entering your email on the start page of the registration request to receive a one-time access code, which is used to start the supplier registration. This is a security feature and prevents bots from submitting registration requests. This also ensures a valid email is associated with each registration. You can return later to finish the registration by providing the email again to get a new access code, which will retrieve the saved registration. The supplier registration URL is always the same for all users, even for users returning to finish their registration, which simplifies supplier support. After providing",
+  "chapter_title": "Supplier Registration Process",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oaprc/supplier-registration-process.html",
+  "guide_title": "Using Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

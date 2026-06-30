@@ -1,0 +1,34 @@
+{
+  "kb_id": "ca0f3190-4287-4721-b4a3-d9d3127f82be",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:43:20.800584+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:43:20.800584+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cost Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "fapma",
+    "guide_title": "Using Supply Chain Cost Management",
+    "chapter_title": "Time Zone Settings",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/time-zone-settings.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cost management",
+    "fapma",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Cost Management: Using Supply Chain Cost Management. Chapter: Time Zone Settings. Sections: . The application takes into consideration\nthese time zones: Server time zone: The time zone\nconfigured on the application server. In the case of cloud servers,\nthis time zone is set as Coordinated Universal Time (UTC). Legal entity time zone: The time\nzone in which the organization's legal entity exists. This is defined\nas part of the legal address linked to the legal entity. If you want\nthe transactions to be accounted for in this time zone, you must select\nthe legal entity time zone check box in the legal entity definition. User preferred time zone: The time\nzone defined in the user preferences. This is the user's preferred\ntime zone for entering dates on UI and for displaying dates on the\nUI and reports. If not configured, this time zone defaults to the\nserver time zone. Note: The user preferred time zone is only considered for\nentering and displaying dates on the UI and reports. This time zone\nisn't used for determining the various accounting dates. The transaction date of inventory and manufacturing\ntransactions is one of the key inputs in determining the accounting\ndate and the period in which the transactions are recorded. The various\naccounting dates are defined or derived in the application depending\non the time zones enabled and configured. By default, the server time\nzone is used. However, if the legal entity time zone is enabled, then\nthis has an impact on how the dates are recorded and how the various\naccounting dates are determined.",
+  "chapter_title": "Time Zone Settings",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fapma/time-zone-settings.html",
+  "guide_title": "Using Supply Chain Cost Management",
+  "product": "Cost Management",
+  "pillar": "SCM"
+}

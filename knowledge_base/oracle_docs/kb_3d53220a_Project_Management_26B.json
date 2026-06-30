@@ -1,0 +1,34 @@
+{
+  "kb_id": "3d53220a-1b17-44b7-ae36-509af6ad4347",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:33.119664+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:33.119664+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project Management",
+    "oracle_release": "26B",
+    "pillar": "Projects",
+    "guide_code": "oapfm",
+    "guide_title": "Implementing Project Financial Management and Grants Management",
+    "chapter_title": "What happens if I change the organization hierarchy type that's available for Project Financial Management applications?",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/what-happens-if-i-change-the-organization-hierarchy-type-that-s.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "oapfm",
+    "oracle_docs",
+    "project management",
+    "projects"
+  ],
+  "content": "Oracle Projects \u2014 Project Management: Implementing Project Financial Management and Grants Management. Chapter: What happens if I change the organization hierarchy type that's available for Project Financial Management applications?. Sections: . Changing the organization hierarchy type can\nimpact existing transactions that use the hierarchy. All organizations\nin the previous hierarchy must exist in the new hierarchy. If you\nadjusted transactions, the rates and multipliers derived for an organization\ncan be different in the new hierarchy. If you use an organization hierarchy in Project Financial\nManagement applications, you must use the same organization hierarchy\ntype that you set up in Oracle Fusion Global Human Resources.",
+  "chapter_title": "What happens if I change the organization hierarchy type that's available for Project Financial Management applications?",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/project-management/26b/oapfm/what-happens-if-i-change-the-organization-hierarchy-type-that-s.html",
+  "guide_title": "Implementing Project Financial Management and Grants Management",
+  "product": "Project Management",
+  "pillar": "Projects"
+}

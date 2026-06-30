@@ -1,0 +1,36 @@
+{
+  "kb_id": "c3ccdddd-9fe3-46f1-a634-e1898be23cb0",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:39:01.013250+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:39:01.013250+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Procurement",
+    "oracle_release": "26B",
+    "pillar": "Procurement",
+    "guide_code": "oapro",
+    "guide_title": "Implementing Procurement",
+    "chapter_title": "Euro Currency Derivation",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/euro-currency-derivation.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "derivation effective date",
+    "derivation factor",
+    "derivation type",
+    "oapro",
+    "oracle_docs",
+    "procurement"
+  ],
+  "content": "Oracle Procurement \u2014 Procurement: Implementing Procurement. Chapter: Euro Currency Derivation. Sections: Derivation Type, Derivation Factor, Derivation Effective Date. Use the Derivation Type, Derivation Factor, and Derivation Effective Date fields to define the relationship between the official currency (Euro) of the European Monetary Union (EMU) and the national currencies of EMU member states. For each EMU currency, you define its Euro-to-EMU fixed conversion rate and the effective starting date. If you have to use a different currency for Euro, you can disable the predefined currency and create a new one. Derivation Type The Euro currency derivation type is used only for the Euro, and the Euro derived derivation type identifies national\ncurrencies of EMU member states. All other currencies don't have derivation\ntypes. Derivation Factor The derivation factor is the fixed conversion\nrate by which you multiply one Euro to derive the equivalent EMU currency\namount. The Euro currency itself must not have a derivation factor. Derivation Effective Date The derivation effective date is the date\non which the relationship between the EMU currency and the Euro begins.",
+  "chapter_title": "Euro Currency Derivation",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/procurement/26b/oapro/euro-currency-derivation.html",
+  "guide_title": "Implementing Procurement",
+  "product": "Procurement",
+  "pillar": "Procurement"
+}

@@ -1,0 +1,34 @@
+{
+  "kb_id": "9c92d25d-3e44-4570-a449-5d45765cc51d",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:40:10.049485+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:40:10.049485+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Receivables",
+    "oracle_release": "26B",
+    "pillar": "Financials",
+    "guide_code": "fairp",
+    "guide_title": "Implementing Receivables Credit to Cash",
+    "chapter_title": "Translated Display of Transaction Type, Transaction Source, and Receipt Method",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/translated-display-of-transaction-type-transaction-source-and-receipt-method.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "fairp",
+    "financials",
+    "oracle_docs",
+    "receivables"
+  ],
+  "content": "Oracle Financials \u2014 Receivables: Implementing Receivables Credit to Cash. Chapter: Translated Display of Transaction Type, Transaction Source, and Receipt Method. Sections: . You can display the translated names of your transaction types, transaction sources, and receipt methods in your local language on important Receivables pages and windows. In certain countries it is a requirement to display the names of these objects in the local language. Use these three lookup types to create lookup codes with the translation in the local language for each corresponding object: Transaction Type: ORA_AR_TRANSLATED_TRX_TYPE lookup type Transaction Source: ORA_AR_TRANSLATED_TRX_SOURCE lookup type Receipt Method: ORA_AR_TRANSLATED_RCPT_METHOD lookup type Use these values for each lookup code: Lookup Code: Numerical identifier of the object. Reference Data Set: Common Set or any custom set. Meaning: Translated name of the object in the local language. Description: Description of the translated object. Before you enter lookup codes with translated names under one of these lookup types, complete these prerequisites: Collect the numerical identifiers for the transaction types, transaction sources, and receipt methods that you want to display in translation. Create a list of translated names in advance of entering the corresponding lookup codes. Log in under the language that you intend to enter lookup codes for. To find the numerical identifiers for transaction types and transaction sources: Navigate to the Setup and Maintenance work area. Navigate to the Manage Transaction Types page or Manage Transaction Sources page. Click the Search button to display all transaction types or transaction sources. Select View > Columns > Transaction Type Identifier or Transaction Source Identifier to display this column. Make note of the identifiers for the transaction types and transaction sources that you want to translate. To find the numerical identifiers for receipt methods: Navigate to the Setup and Maintenance work area. Navigate to the Manage Receipt Class and Methods page. Click the Search button to display all receipt classes. Open the first receipt class that you want in the Edit Receipt Class and Methods page. Select the first receipt method that you want. Select View > Columns > Receipt Method Identifier to display this column. Make note of the receipt method identifier. Repeat these steps for all receipt methods in all receipt classes that you want. When you have completed translation of the objects you need and collected the corresponding identifiers, use the Manage Receivables Lookups task to enter the lookup codes under each lookup type. In this example, you want to display the transaction type Invoice_1 in French. The translated name of this transaction type is Facture_1. You confirm that the transaction type identifier for Invoice_1 is 001. To create the lookup code for this translated transaction type: Log in under the French language. Navigate to the Setup and Maintenance work area. Search for the setup task Manage Receivables Lookups. In the Manage Receivables Lookups page, search for the ORA_AR_TRANSLATED_TRX_TYPE lookup type. ",
+  "chapter_title": "Translated Display of Transaction Type, Transaction Source, and Receipt Method",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/financials/26b/fairp/translated-display-of-transaction-type-transaction-source-and-receipt-method.html",
+  "guide_title": "Implementing Receivables Credit to Cash",
+  "product": "Receivables",
+  "pillar": "Financials"
+}

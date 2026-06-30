@@ -1,0 +1,34 @@
+{
+  "kb_id": "f566c332-257d-4980-bfaa-7c4595b34088",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:38:26.930649+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:38:26.930649+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Inventory Management",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "famml",
+    "guide_title": "Using Inventory Management",
+    "chapter_title": "Query by Example for Serial Numbers on the Manage Item Quantities Page",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/query-by-example-for-serial-numbers-on-the-manage-item-quantities-page.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "famml",
+    "inventory management",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Inventory Management: Using Inventory Management. Chapter: Query by Example for Serial Numbers on the Manage Item Quantities Page. Sections: . You can quickly search for serial number information on the Manage Item Quantities page by using the Query by Example functionality. From the Inventory Management work area, select the Manage Item Quantities task. Search for an item. Select the Serial Number Details tab. Click the Query by Example icon in the toolbar to enable the Query by Example search framework. A blank filter row appears immediately above the Serial Number column. Use this row to filter your serial numbers. Search for your specific serial number or a group of serial numbers by entering a partial or complete serial number in the filter row and pressing Enter . Serial numbers matching the serial number or partial serial number you entered display. Note: When entering text in the filter row, the text or partial text you enter is case-sensitive. The case must match exactly. To return to the regular view, click the Query by Example icon again.",
+  "chapter_title": "Query by Example for Serial Numbers on the Manage Item Quantities Page",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/famml/query-by-example-for-serial-numbers-on-the-manage-item-quantities-page.html",
+  "guide_title": "Using Inventory Management",
+  "product": "Inventory Management",
+  "pillar": "SCM"
+}

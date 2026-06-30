@@ -1,0 +1,34 @@
+{
+  "kb_id": "3631dff1-d7f1-4bb6-b766-b27ff9865b48",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:41:07.276285+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:41:07.276285+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Field Service",
+    "oracle_release": "26B",
+    "pillar": "CX",
+    "guide_code": "faadu",
+    "guide_title": "Administering Oracle Fusion Field Service",
+    "chapter_title": "Display a Work Zone Layer on a Map",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-displayWorkZoneLayerOnMap.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "cx",
+    "faadu",
+    "field service",
+    "oracle_docs"
+  ],
+  "content": "Oracle CX \u2014 Field Service: Administering Oracle Fusion Field Service. Chapter: Display a Work Zone Layer on a Map. Sections: . You can display a Work Zone layer on the map, only if you have added it to the Business Rules page. Before you display a layer on the map, you must select the shape identifier on the Edit Map Layer dialog box. The shape identifier helps you identify the shape when you are working on a different page. For example, the shape identifier can be the internal serial number. Note: In the list of possible shape identifiers, attribute columns are shown with only unique values (no duplicates). To select the shape identifier: Click Configuration > Business Rules . Go to the Map layers section. Click Modify against the layer\nfor which you want to add the shape identifier. In the Edit Map Layer dialog box, select a value in the Shape Identifier drop-down list. To display the Work Zone layer on the map: Click Configuration > Work Zones . Select or create the work zone for which you want add\nthe shape identifier. Add the value of the shape identifier in the Work Zone Shapes field. Click Update or Add . The work zone shape corresponding to the selected shape\nidentifier is displayed on the map.",
+  "chapter_title": "Display a Work Zone Layer on a Map",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/field-service/faadu/t-displayWorkZoneLayerOnMap.html",
+  "guide_title": "Administering Oracle Fusion Field Service",
+  "product": "Field Service",
+  "pillar": "CX"
+}

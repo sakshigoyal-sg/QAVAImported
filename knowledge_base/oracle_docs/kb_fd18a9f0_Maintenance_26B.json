@@ -1,0 +1,35 @@
+{
+  "kb_id": "fd18a9f0-d62f-420b-b978-c81d1ffef2d1",
+  "entry_type": "oracle_docs_chapter",
+  "created_at": "2026-06-30T05:44:30.652062+00:00",
+  "source": "oracle_product_docs_ingester",
+  "oracle_version": "26B",
+  "confidence": 0.9,
+  "verified_by_human": false,
+  "expires_at": "2027-06-30T05:44:30.652062+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Maintenance",
+    "oracle_release": "26B",
+    "pillar": "SCM",
+    "guide_code": "faumm",
+    "guide_title": "Using Maintenance",
+    "chapter_title": "How You Manage Maintenance Work Areas",
+    "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-maintenance-work-areas.html",
+    "source_type": "oracle_docs_chapter"
+  },
+  "keywords": [
+    "chapter",
+    "create, edit, and delete work areas",
+    "faumm",
+    "maintenance",
+    "oracle_docs",
+    "scm"
+  ],
+  "content": "Oracle SCM \u2014 Maintenance: Using Maintenance. Chapter: How You Manage Maintenance Work Areas. Sections: Create, Edit, and Delete Work Areas. A work area is the specific region in a maintenance\norganization where the maintenance activities are executed. In other\nwords, a work area identifies a physical, geographical, or logical\ngrouping of work centers. At least one work area must be defined for a maintenance\norganization. However, a maintenance organization can have one or\nmore work areas defined within it. A work area consists of one or\nmore work centers within it. Maintenance technicians can report material,\nresource, and operation transactions performed at work centers that\nbelong to a specific work area. The Manage Work Areas page serves as a starting point\nto create, edit, and delete the work areas. To access the Manage Work\nAreas page, based on your security privilege, you can do either of\nthe following: In the Maintenance Management work\narea, in the Tasks pane, click the Manage Maintenance Work Areas link\nin the Maintenance Setup category. In the Setup and Maintenance work\narea, use the following: Offering: Manufacturing and Supply\nChain Materials Management Functional Area: Maintenance Management Task: Manage Maintenance Work Area Create, Edit, and Delete Work Areas You create a work area by providing a unique name\nand code for the work area. A work area is deactivated or reactivated by updating\nthe Inactive On field. When a work area is deactivated, the work area\nisn't available for further use until it's reactivated. You can delete or deactivate a work area if either\nof the following is true: The work area has no associated\nwork center. The work area has no active work\ncenter associated with it.",
+  "chapter_title": "How You Manage Maintenance Work Areas",
+  "chapter_url": "https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faumm/how-you-manage-maintenance-work-areas.html",
+  "guide_title": "Using Maintenance",
+  "product": "Maintenance",
+  "pillar": "SCM"
+}
