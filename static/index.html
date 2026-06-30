@@ -2183,14 +2183,14 @@
     <div>
       <div class="page-eyebrow">Entity Relationship Layer</div>
       <h1 class="page-title">Knowledge Graph</h1>
-      <p class="page-subtitle">Browse entities, relationships, and test case coverage seeded from 69 KB entries — 186 entities, 322 edges</p>
+      <p class="page-subtitle">Browse entities, relationships, and test case coverage across your Oracle AI knowledge base</p>
     </div>
     <button class="btn-outline" style="align-self:flex-start" onclick="platformKgRefresh()">&#8635; Refresh</button>
   </div>
 
-  <!-- Stats -->
-  <div id="kg-stats-bar" class="platform-kg-stats-bar">
-    <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+  <!-- Stats (uses standard stats-row / stat-card pattern) -->
+  <div id="kg-stats-bar" class="stats-row" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">
+    <div class="stat-card"><div class="stat-value">—</div><div class="stat-label">Entities</div></div>
   </div>
 
   <!-- Entity type pills + search -->
@@ -2201,13 +2201,14 @@
     </div>
     <div style="display:flex;gap:8px;margin-bottom:14px">
       <input type="text" id="kg-search-input" class="field-input" placeholder="Search entity name…" style="max-width:280px" oninput="kgSearch()" />
-      <select id="kg-type-select" class="field-input" style="max-width:180px" onchange="kgSearch()">
-        <option value="module">Modules</option>
+      <select id="kg-type-select" class="field-input" style="max-width:200px" onchange="kgSearch()">
         <option value="test_case">Test Cases</option>
+        <option value="kb_entry">KB Entries</option>
+        <option value="module">Modules</option>
         <option value="release">Releases</option>
+        <option value="e2e_scenario">E2E Scenarios</option>
         <option value="change">Changes</option>
         <option value="process">Processes</option>
-        <option value="kb_entry">KB Entries</option>
         <option value="ai_agent">AI Agents</option>
         <option value="integration">Integrations</option>
       </select>
@@ -2220,7 +2221,7 @@
   <!-- Coverage heatmap -->
   <div class="card" style="margin-top:16px">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <div class="card-title" style="margin:0">51-Module Coverage Grid</div>
+      <div class="card-title" style="margin:0">Module Coverage</div>
       <div class="platform-heatmap-legend">
         <span class="platform-legend-dot strong"></span>Strong
         <span class="platform-legend-dot partial"></span>Partial
@@ -2320,7 +2321,7 @@
   <!-- Queue list -->
   <div class="card" id="review-queue-card">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <div class="card-title" style="margin:0">Pending Reviews <span class="review-count-badge" id="review-count-badge">0</span></div>
+      <div class="card-title" style="margin:0">Pending Reviews <span class="review-count-badge" id="review-count-badge">—</span></div>
     </div>
     <div id="review-queue-list">
       <div style="color:var(--ib-text-2);font-size:13px">Loading review queue…</div>
@@ -2355,9 +2356,12 @@
     <button class="btn-outline" style="align-self:flex-start" onclick="platformMeshRefresh()">&#8635; Refresh</button>
   </div>
 
-  <!-- Agents grid -->
-  <div id="mesh-agents-grid" class="platform-mesh-grid">
-    <div style="color:var(--ib-text-2);font-size:13px">Loading…</div>
+  <!-- Agents grid (inside card for consistent layout) -->
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">Active Agents</div>
+    <div id="mesh-agents-grid" class="platform-mesh-grid">
+      <div style="color:var(--ib-text-2);font-size:13px">Loading…</div>
+    </div>
   </div>
 
   <!-- Dispatch panel -->
@@ -2371,8 +2375,8 @@
         </select>
       </div>
       <div class="field-group" style="flex:1;min-width:220px">
-        <label class="field-label">Payload JSON <span class="optional-tag">optional</span></label>
-        <input type="text" id="mesh-dispatch-payload" class="field-input" placeholder='{"key": "value"}' />
+        <label class="field-label">Parameters <span class="optional-tag">optional JSON</span></label>
+        <input type="text" id="mesh-dispatch-payload" class="field-input" placeholder='Leave empty or enter {"key": "value"}' />
       </div>
       <div class="field-group" style="flex:0 0 auto">
         <label class="field-label">&nbsp;</label>

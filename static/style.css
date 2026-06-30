@@ -4086,48 +4086,29 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .platform-entity-pill {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  background: var(--gray-bg);
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 20px;
+  border-radius: 4px;
   font-size: 12px;
   color: var(--ib-text-1);
+  box-shadow: 3px 3px 0 var(--ib-red-soft);
 }
 .platform-entity-pill strong {
   color: var(--ib-red);
   font-weight: 700;
-  font-size: 13px;
-}
-
-/* ── KG stats bar ── */
-.platform-kg-stats-bar {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 4px;
-}
-.platform-kg-stat {
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 10px 16px;
-  min-width: 120px;
-  box-shadow: 4px 4px 0 var(--ib-red-soft);
-}
-.platform-kg-stat .kg-stat-val {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--ib-charcoal);
+  font-size: 18px;
   line-height: 1;
 }
-.platform-kg-stat .kg-stat-lbl {
-  font-size: 11px;
+.platform-entity-pill span {
   color: var(--ib-text-2);
-  margin-top: 3px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
+
+/* KG page stats use standard .stats-row / .stat-card */
 
 /* ── KG entity table ── */
 .platform-entity-table {

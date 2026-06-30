@@ -5505,19 +5505,49 @@ function _esc(s) {
   return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+const _ENTITY_LABELS = {
+  test_case:    'Test Cases',
+  kb_entry:     'KB Entries',
+  module:       'Modules',
+  release:      'Releases',
+  change:       'Changes',
+  e2e_scenario: 'E2E Scenarios',
+  ai_agent:     'AI Agents',
+  integration:  'Integrations',
+  process:      'Processes',
+};
+
+function _titleCase(s) {
+  return s.replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function _entityLabel(type) {
+  return _ENTITY_LABELS[type] || _titleCase(String(type).replace(/_/g, ' '));
+}
+
+function _humanCap(cap) {
+  return _titleCase(String(cap).replace(/_/g, ' '));
+}
+
+function _humanAgentName(name) {
+  return _titleCase(String(name).replace(/_agent$/, '').replace(/_/g, ' '));
+}
+
 function _hmClass(level) {
   if (level === 'strong') return 'hm-strong';
   if (level === 'partial') return 'hm-partial';
   return 'hm-gap';
 }
 
-/** Render a 51-module heatmap into containerEl from coverage API data. */
+const _HM_SKIP = new Set(['_meta', 'oracle_release_notes']);
+
 function _renderHeatmap(containerEl, modules) {
-  if (!modules || !modules.length) {
-    containerEl.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">No coverage data yet. Run impact analysis jobs to populate coverage.</p>';
+  const filtered = (modules || []).filter(m => m.module && !m.module.startsWith('_') && !_HM_SKIP.has(m.module));
+  if (!filtered.length) {
+    containerEl.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">No coverage data yet. Run impact analysis or test generation jobs to populate module coverage.</p>';
     return;
   }
-  containerEl.innerHTML = modules.map(m => `
+  containerEl.innerHTML = filtered.map(m => `
     <div class="platform-heatmap-cell ${_hmClass(m.coverage_level)}" title="${_esc(m.module)}: ${m.tc_count} test cases">
       <div class="hm-name">${_esc(m.module)}</div>
       <div class="hm-count">${m.tc_count} TC${m.tc_count !== 1 ? 's' : ''}</div>
@@ -5576,13 +5606,14 @@ async function platformDashRefresh() {
       const breakdown = document.getElementById('dash-entity-breakdown');
       if (breakdown) {
         const types = stats.by_type || stats.entities_by_type || {};
-        breakdown.innerHTML = Object.entries(types)
-          .sort((a, b) => b[1] - a[1])
-          .map(([type, count]) => `
+        const entries = Object.entries(types).sort((a, b) => b[1] - a[1]);
+        breakdown.innerHTML = entries.length
+          ? entries.map(([type, count]) => `
             <div class="platform-entity-pill">
               <strong>${count}</strong>
-              <span>${type.replace(/_/g, ' ')}</span>
-            </div>`).join('') || '<span style="color:var(--ib-text-2);font-size:13px">No entities yet — run migration script.</span>';
+              <span>${_esc(_entityLabel(type))}</span>
+            </div>`).join('')
+          : '<span style="color:var(--ib-text-2);font-size:13px">No entities yet — run jobs to populate the knowledge graph.</span>';
       }
     }
 
@@ -5629,11 +5660,11 @@ async function platformKgRefresh() {
         bar.innerHTML = [
           { val: totalEntities, lbl: 'Total Entities' },
           { val: totalEdges,    lbl: 'Total Edges' },
-          ...Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,c]) => ({ val: c, lbl: t.replace(/_/g,' ') }))
+          ...Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,c]) => ({ val: c, lbl: _entityLabel(t) }))
         ].map(s => `
-          <div class="platform-kg-stat">
-            <div class="kg-stat-val">${s.val.toLocaleString()}</div>
-            <div class="kg-stat-lbl">${_esc(s.lbl)}</div>
+          <div class="stat-card">
+            <div class="stat-value">${s.val.toLocaleString()}</div>
+            <div class="stat-label">${_esc(s.lbl)}</div>
           </div>`).join('');
       }
     }
@@ -5672,7 +5703,7 @@ async function kgSearch() {
         const propStr = Object.entries(props).slice(0,4).map(([k,v]) => `<span style="color:#6b7280">${k}:</span> ${_esc(String(v).substring(0,60))}`).join(' &nbsp;·&nbsp; ');
         return `<tr>
           <td><strong>${_esc(e.name)}</strong></td>
-          <td><span class="platform-entity-type-tag">${_esc(e.type)}</span></td>
+          <td><span class="platform-entity-type-tag">${_esc(_entityLabel(e.type||''))}</span></td>
           <td style="font-size:11px;color:#6b7280">${propStr || '—'}</td>
         </tr>`;
       }).join('')}</tbody>
@@ -5758,15 +5789,21 @@ function _renderIntelResults(fromR, toR, delta) {
   const summary      = delta.summary || '';
   const highSev      = modulesArr.filter(m => ['critical','high'].includes((m.severity||'').toLowerCase()));
 
-  // Summary stats
+  // Summary stats (numeric only — complexity shown as badge)
   const statsEl = document.getElementById('intel-summary-stats');
   if (statsEl) {
-    statsEl.innerHTML = [
-      { val: complexity || `${fromR}→${toR}`, lbl: 'Upgrade Complexity' },
-      { val: modulesArr.length,               lbl: 'Modules Changed' },
-      { val: highSev.length,                  lbl: 'High/Critical' },
-      { val: breaking.length,                 lbl: 'Breaking Changes' },
-    ].map(s => `<div class="stat-card"><div class="stat-value" style="font-size:${typeof s.val==='string'&&s.val.length>5?'15px':'24px'}">${_esc(String(s.val))}</div><div class="stat-label">${_esc(s.lbl)}</div></div>`).join('');
+    const complexBadge = complexity
+      ? `<div class="stat-card" style="display:flex;flex-direction:column;justify-content:center">
+           <div style="font-size:11px;color:var(--ib-text-2);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:6px">Upgrade Complexity</div>
+           <span class="intel-sev-badge ${_sevClass(complexity)}" style="align-self:flex-start;font-size:13px">${_esc(complexity)}</span>
+         </div>`
+      : '';
+    statsEl.innerHTML = complexBadge + [
+      { val: `${fromR} → ${toR}`, lbl: 'Comparison' },
+      { val: modulesArr.length,   lbl: 'Modules Changed' },
+      { val: highSev.length,      lbl: 'High / Critical' },
+      { val: breaking.length,     lbl: 'Breaking Changes' },
+    ].map(s => `<div class="stat-card"><div class="stat-value" style="font-size:${typeof s.val==='string'?'16px':'28px'}">${_esc(String(s.val))}</div><div class="stat-label">${_esc(s.lbl)}</div></div>`).join('');
   }
 
   // Summary text (if provided)
@@ -5889,14 +5926,13 @@ async function platformReviewRefresh() {
       const confColor = conf >= 80 ? '#16a34a' : conf >= 60 ? '#ca8a04' : '#dc2626';
       const module = e.meta?.module || e.module_name || e.module || '—';
       const release = e.oracle_version || e.oracle_release || '—';
-      const type = (e.entry_type || '').replace(/_/g, ' ');
+      const type = _titleCase((e.entry_type || '').replace(/_/g, ' '));
+      const entryTitle = [type, module].filter(s => s && s !== '—').join(' — ') || e.kb_id;
       return `
         <div class="review-entry" id="review-entry-${_esc(e.kb_id)}">
           <div class="review-entry-info">
-            <div class="review-entry-title" title="${_esc(e.kb_id)}">${_esc(e.kb_id)}</div>
+            <div class="review-entry-title" title="${_esc(e.kb_id)}">${_esc(entryTitle)}</div>
             <div class="review-entry-meta">
-              <span>${_esc(type)}</span>
-              <span>Module: ${_esc(module)}</span>
               <span>Release: ${_esc(release)}</span>
               <span class="review-conf-bar">
                 Confidence:
@@ -6010,11 +6046,11 @@ async function platformMeshRefresh() {
         <div class="mesh-agent-card">
           <div class="mesh-agent-name">
             <span class="mesh-agent-dot"></span>
-            ${_esc(a.name || a)}
+            ${_esc(_humanAgentName(a.name || a))}
           </div>
           <div style="font-size:11px;color:var(--ib-text-2);margin-bottom:6px">Status: <span style="color:#22c55e;font-weight:600">Active</span></div>
           <div class="mesh-cap-list">
-            ${(a.capabilities || []).map(c => `<span class="mesh-cap-tag">${_esc(c)}</span>`).join('')}
+            ${(a.capabilities || []).map(c => `<span class="mesh-cap-tag">${_esc(_humanCap(c))}</span>`).join('')}
           </div>
         </div>`).join('');
     }
@@ -6024,7 +6060,7 @@ async function platformMeshRefresh() {
       const caps = allCaps.length ? allCaps : agents.flatMap(a => a.capabilities || []);
       const unique = [...new Set(caps)].sort();
       capSel.innerHTML = '<option value="">Select capability…</option>' +
-        unique.map(c => `<option value="${_esc(c)}">${_esc(c)}</option>`).join('');
+        unique.map(c => `<option value="${_esc(c)}">${_esc(_humanCap(c))}</option>`).join('');
     }
   } catch (e) {
     gridEl.innerHTML = `<div style="color:#dc2626;font-size:13px">Failed to load agent mesh: ${_esc(e.message)}</div>`;

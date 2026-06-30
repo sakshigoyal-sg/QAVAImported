@@ -4303,26 +4303,42 @@ async def coverage_heatmap(
 
     kg_coverage = {m["name"]: m for m in KnowledgeGraph().get_module_coverage(project_id)}
 
-    # Load canonical 51-module list
-    canonical: list = []
+    # Load canonical module list from oracle_modules.json
+    # The file may be a list [{name, pillar, ...}] or a dict {pillar_name: {...}, ...}
+    canonical_names: list = []
     try:
         import json as _json
         from pathlib import Path as _Path
         oracle_modules_path = _Path(__file__).parent / "data" / "oracle_modules.json"
         if oracle_modules_path.exists():
-            canonical = _json.loads(oracle_modules_path.read_text())
+            raw = _json.loads(oracle_modules_path.read_text())
+            # Metadata keys to skip when the file is a dict
+            _SKIP = {"_meta", "oracle_release_notes"}
+            if isinstance(raw, list):
+                canonical_names = [
+                    {"name": m.get("name",""), "pillar": m.get("pillar","")} if isinstance(m, dict)
+                    else {"name": str(m), "pillar": ""}
+                    for m in raw if (m.get("name","") if isinstance(m, dict) else m) not in _SKIP
+                ]
+            elif isinstance(raw, dict):
+                canonical_names = [
+                    {"name": k, "pillar": k}
+                    for k in raw.keys() if k not in _SKIP
+                ]
     except Exception:
         pass
 
     result = []
-    if canonical:
-        for mod in canonical:
-            name = mod.get("name", "") if isinstance(mod, dict) else str(mod)
+    if canonical_names:
+        for mod in canonical_names:
+            name = mod["name"]
+            if not name:
+                continue
             kg_data = kg_coverage.get(name, {})
             tc_count = kg_data.get("tc_count", 0)
             result.append({
                 "module":         name,
-                "pillar":         mod.get("pillar", "") if isinstance(mod, dict) else "",
+                "pillar":         mod.get("pillar", ""),
                 "tc_count":       tc_count,
                 "coverage_level": "strong" if tc_count >= 10 else "partial" if tc_count >= 3 else "gap",
                 "props":          kg_data.get("props", {}),
