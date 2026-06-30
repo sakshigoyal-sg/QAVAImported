@@ -20,7 +20,7 @@ const JOB_TYPE_LABELS = Object.freeze({
   video_analysis:  'Video Analysis',
 });
 
-const MAX_FILE_SIZE_MB   = 50;
+const MAX_FILE_SIZE_MB   = 150;
 const MAX_VIDEO_SIZE_MB  = 500;
 const POLL_INTERVAL_MS   = 2000;
 const BATCH_POLL_MS      = 3000;
@@ -223,6 +223,10 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   _updateSidebarUser(user);
   _updateSavedKeyBadges();
   _hideAuthOverlay();
+  // Reset platform page caches and refresh review badge for new session
+  setTimeout(() => {
+    if (typeof _platformPostAuth === 'function') _platformPostAuth();
+  }, 200);
 }
 
 function _updateSidebarUser(user) {
@@ -839,18 +843,26 @@ async function tgPoll() {
 function tgUpdateProgress(data) {
   const pct = data.progress || 0;
   const bar = document.getElementById('tg-progress-bar');
-  if (bar) bar.style.width = pct + '%';
+  if (bar) {
+    const current = parseFloat(bar.style.width) || 0;
+    if (pct > current) bar.style.width = pct + '%';
+  }
   const pctEl = document.getElementById('tg-progress-pct');
   if (pctEl) pctEl.textContent = pct + '%';
   const msgEl = document.getElementById('tg-progress-msg');
   if (msgEl) msgEl.textContent = data.message || '';
 
-  const s = data.status;
-  if (s === 'parsing') { _setStep('tg-pstep-parsing', 'active'); }
-  else if (s === 'analyzing') { _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'active'); }
-  else if (s === 'generating') { _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'active'); }
-  else if (s === 'building') { _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'done'); _setStep('tg-pstep-building', 'active'); }
-  else if (s === 'complete') { ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, 'done')); }
+  if (pct >= 100) {
+    ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, 'done'));
+  } else if (pct >= 80) {
+    _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'done'); _setStep('tg-pstep-building', 'active');
+  } else if (pct >= 56) {
+    _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'done'); _setStep('tg-pstep-generating', 'active');
+  } else if (pct >= 21) {
+    _setStep('tg-pstep-parsing', 'done'); _setStep('tg-pstep-analyzing', 'active');
+  } else {
+    _setStep('tg-pstep-parsing', 'active');
+  }
 }
 
 function tgShowResults(data) {
@@ -1424,17 +1436,24 @@ async function iaPoll() {
 function iaUpdateProgress(data) {
   const pct = data.progress || 0;
   const bar = document.getElementById('ia-progress-bar');
-  if (bar) bar.style.width = pct + '%';
+  if (bar) {
+    const current = parseFloat(bar.style.width) || 0;
+    if (pct > current) bar.style.width = pct + '%';
+  }
   const pctEl = document.getElementById('ia-progress-pct');
   if (pctEl) pctEl.textContent = pct + '%';
   const msgEl = document.getElementById('ia-progress-msg');
   if (msgEl) msgEl.textContent = data.message || '';
 
-  const s = data.status;
-  if (s === 'analyzing' || s === 'queued') { _setStep('ia-pstep-analyzing', 'active'); }
-  else if (s === 'generating') { _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'active'); }
-  else if (s === 'building') { _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'done'); _setStep('ia-pstep-building', 'active'); }
-  else if (s === 'complete') { ['ia-pstep-analyzing','ia-pstep-generating','ia-pstep-building'].forEach(id => _setStep(id, 'done')); }
+  if (pct >= 100) {
+    ['ia-pstep-analyzing','ia-pstep-generating','ia-pstep-building'].forEach(id => _setStep(id, 'done'));
+  } else if (pct >= 67) {
+    _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'done'); _setStep('ia-pstep-building', 'active');
+  } else if (pct >= 34) {
+    _setStep('ia-pstep-analyzing', 'done'); _setStep('ia-pstep-generating', 'active');
+  } else {
+    _setStep('ia-pstep-analyzing', 'active');
+  }
 }
 
 async function iaShowResults(data) {
@@ -1454,12 +1473,16 @@ async function iaShowResults(data) {
   }
 
   const statCards = [
-    { value: stats.total_impacted_modules || 0, label: 'Modules Impacted', color: '#ea1b3d' },
-    { value: stats.high_severity_count || 0,    label: 'High Severity',    color: '#b91c1c' },
-    { value: stats.breaking_changes || 0,        label: 'Breaking Changes', color: '#92400e' },
-    { value: stats.total_regression_areas || 0,  label: 'Regression Areas', color: '#15803d' },
-    { value: stats.total_actions || 0,            label: 'Actions Required', color: '#7c1fa8' },
-    { value: stats.deprecated_items || 0,         label: 'Deprecated',      color: '#b45309' },
+    { value: stats.total_impacted_modules  || 0, label: 'Modules Impacted',  color: '#ea1b3d' },
+    { value: stats.critical_count          || 0, label: 'Critical',          color: '#7f1d1d' },
+    { value: stats.high_severity_count     || 0, label: 'High Severity',     color: '#b91c1c' },
+    { value: stats.breaking_changes        || 0, label: 'Breaking Changes',  color: '#92400e' },
+    { value: stats.total_regression_areas  || 0, label: 'Regression Areas',  color: '#15803d' },
+    { value: stats.total_actions           || 0, label: 'Actions Required',  color: '#7c1fa8' },
+    { value: stats.deprecated_items        || 0, label: 'Deprecated',        color: '#b45309' },
+    { value: stats.ai_capabilities_count   || 0, label: 'AI Capabilities',   color: '#6d28d9' },
+    { value: stats.opt_in_required_count   || 0, label: 'Opt-In Required',   color: '#0369a1' },
+    { value: stats.redwood_changes_count   || 0, label: 'Redwood Changes',   color: '#1e40af' },
   ];
   document.getElementById('ia-stats-grid').innerHTML = statCards.map(s =>
     `<div class="stat-card" style="--color:${s.color}"><div class="stat-value">${s.value}</div><div class="stat-label">${s.label}</div></div>`
@@ -1491,19 +1514,48 @@ function iaRenderDetailedView(analysis) {
   const container = document.getElementById('ia-detail-view');
   if (!container) return;
 
-  const SCOLOR = { High: '#b91c1c', Medium: '#b45309', Low: '#15803d' };
+  const SCOLOR = { High: '#b91c1c', Medium: '#b45309', Low: '#15803d', Critical: '#7f1d1d' };
   const PCOLOR = { P1: '#b91c1c', P2: '#b45309', P3: '#15803d' };
-  const CTAG   = { Breaking: '#b91c1c', Removed: '#7f1d1d', Deprecated: '#b45309', Enhanced: '#1d4ed8', New: '#15803d' };
+  const CTAG   = { Breaking: '#b91c1c', Removed: '#7f1d1d', Deprecated: '#b45309',
+                   Enhanced: '#1d4ed8', New: '#15803d', Replaced: '#b45309' };
+  const RLEVEL = { Critical: '#7f1d1d', High: '#b91c1c', Medium: '#b45309', Low: '#15803d' };
 
   const badge = (text, color) =>
-    `<span style="display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${color}20;color:${color};border:1px solid ${color}40;letter-spacing:0.04em;">${escapeHtml(text)}</span>`;
+    `<span style="display:inline-block;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${color}20;color:${color};border:1px solid ${color}40;letter-spacing:0.04em;white-space:nowrap;">${escapeHtml(String(text || ''))}</span>`;
 
-  const section = (title, html) =>
-    `<div class="ia-detail-section"><div class="ia-detail-section-title">${escapeHtml(title)}</div>${html}</div>`;
+  const citation = (url) => url
+    ? `<div class="ia-detail-citation">&#128279; <a href="${url.startsWith('http') ? escapeHtml(url) : '#'}" target="_blank" style="color:var(--ib-text-2);font-size:10px;">${escapeHtml(url)}</a></div>`
+    : '';
+
+  const section = (title, html, icon) =>
+    `<div class="ia-detail-section"><div class="ia-detail-section-title">${icon ? icon + ' ' : ''}${escapeHtml(title)}</div>${html}</div>`;
+
+  const riskScore = (score, level) => score
+    ? `<span style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:2px;font-size:10px;font-weight:700;background:${(RLEVEL[level]||'#374151')}15;color:${RLEVEL[level]||'#374151'};border:1px solid ${(RLEVEL[level]||'#374151')}30;">&#9889; ${score}/5 ${level}</span>`
+    : '';
 
   let html = '';
 
-  // Impacted Modules
+  // ── AI Capabilities (new — shown first as most strategic) ──────────────────
+  const aiCaps = analysis.ai_capabilities || [];
+  if (aiCaps.length) {
+    const rows = aiCaps.map(a => `
+      <div class="ia-detail-row" style="border-left:3px solid #7c3aed">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">&#129302; ${escapeHtml(a.agent_name || '')}</span>
+          ${badge(a.module || 'Platform', '#7c3aed')}
+          ${badge(a.enablement || 'Opt-in', '#0369a1')}
+          ${badge(a.risk_level || 'High', SCOLOR[a.risk_level] || '#374151')}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
+        ${a.config_required ? `<div class="ia-detail-action">&#9881; ${escapeHtml(a.config_required)}</div>` : ''}
+        ${a.automation_conflict ? `<div class="ia-detail-action" style="color:#b45309;">&#9888; ${escapeHtml(a.automation_conflict)}</div>` : ''}
+        ${citation(a.source_citation)}
+      </div>`).join('');
+    html += section(`AI Capabilities Detected (${aiCaps.length})`, rows, '🤖');
+  }
+
+  // ── Impacted Modules ────────────────────────────────────────────────────────
   const modules = analysis.impacted_modules || [];
   if (modules.length) {
     const rows = modules.map(m => `
@@ -1511,16 +1563,27 @@ function iaRenderDetailedView(analysis) {
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(m.module_name)}</span>
           ${badge(m.severity, SCOLOR[m.severity] || '#374151')}
-          ${badge('Effort: ' + m.effort_estimate, '#374151')}
+          ${m.risk_score ? riskScore(m.risk_score, m.risk_level || m.severity) : ''}
+          ${m.ai_impact ? badge('AI Impact', '#7c3aed') : ''}
+          ${m.opt_in_required ? badge('Opt-In', '#0369a1') : ''}
+          ${badge('Effort: ' + (m.effort_estimate || '?'), '#374151')}
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+          ${m.transaction_impact ? badge('Tx: ' + m.transaction_impact, '#374151') : ''}
+          ${m.financial_impact   ? badge('Fin: ' + m.financial_impact, m.financial_impact === 'High' ? '#b91c1c' : '#374151') : ''}
+          ${m.ui_impact          ? badge('UI: ' + m.ui_impact, '#1d4ed8') : ''}
+          ${m.strategic_impact   ? badge('Strategic: ' + m.strategic_impact, m.strategic_impact === 'High' ? '#7c3aed' : '#374151') : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(m.impact_description || '')}</p>
+        ${m.regression_risk ? `<div class="ia-detail-action" style="color:#b91c1c;">&#9888; Regression Risk: ${escapeHtml(m.regression_risk_reason || 'High-risk area')}</div>` : ''}
         ${m.navigation_path ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(m.navigation_path)}</div>` : ''}
         ${m.affected_features?.length ? `<div class="ia-detail-tags">${m.affected_features.map(f => `<span class="ia-tag">${escapeHtml(f)}</span>`).join('')}</div>` : ''}
+        ${citation(m.source_citation)}
       </div>`).join('');
-    html += section(`Impacted Modules (${modules.length})`, rows);
+    html += section(`Impacted Modules (${modules.length})`, rows, '📋');
   }
 
-  // Impacted Configurations
+  // ── Configuration Changes ───────────────────────────────────────────────────
   const configs = analysis.impacted_configurations || [];
   if (configs.length) {
     const rows = configs.map(c => `
@@ -1528,20 +1591,22 @@ function iaRenderDetailedView(analysis) {
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(c.config_area)}</span>
           ${badge(c.severity, SCOLOR[c.severity] || '#374151')}
+          ${c.opt_in_required ? badge('Opt-In', '#0369a1') : ''}
           ${c.module ? badge(c.module, '#374151') : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(c.description || '')}</p>
         ${c.action_required ? `<div class="ia-detail-action">&#10003; ${escapeHtml(c.action_required)}</div>` : ''}
         ${c.navigation_path ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(c.navigation_path)}</div>` : ''}
+        ${citation(c.source_citation)}
       </div>`).join('');
-    html += section(`Configuration Changes (${configs.length})`, rows);
+    html += section(`Configuration Changes (${configs.length})`, rows, '⚙️');
   }
 
-  // Integrations
+  // ── Integration Changes ─────────────────────────────────────────────────────
   const ints = analysis.impacted_integrations || [];
   if (ints.length) {
     const rows = ints.map(i => `
-      <div class="ia-detail-row">
+      <div class="ia-detail-row" ${i.change_type === 'Breaking' || i.change_type === 'Removed' ? 'style="border-left:3px solid #b91c1c"' : ''}>
         <div class="ia-detail-row-header">
           <span class="ia-detail-name mono">${escapeHtml(i.integration_name)}</span>
           ${badge(i.change_type, CTAG[i.change_type] || '#374151')}
@@ -1549,11 +1614,31 @@ function iaRenderDetailedView(analysis) {
         </div>
         <p class="ia-detail-desc">${escapeHtml(i.description || '')}</p>
         ${i.recommended_action ? `<div class="ia-detail-action">&#10003; ${escapeHtml(i.recommended_action)}</div>` : ''}
+        ${i.affected_systems?.length ? `<div class="ia-detail-tags">${i.affected_systems.map(s => `<span class="ia-tag">&#128279; ${escapeHtml(s)}</span>`).join('')}</div>` : ''}
+        ${citation(i.source_citation)}
       </div>`).join('');
-    html += section(`Integration Changes (${ints.length})`, rows);
+    html += section(`Integration & API Changes (${ints.length})`, rows, '🔌');
   }
 
-  // Recommended Actions
+  // ── Deprecated Features ─────────────────────────────────────────────────────
+  const depr = analysis.deprecated_features || [];
+  if (depr.length) {
+    const rows = depr.map(d => `
+      <div class="ia-detail-row" style="border-left:3px solid #b45309">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">${escapeHtml(d.feature_name || '')}</span>
+          ${badge(d.deprecation_type || 'Deprecated', '#b45309')}
+          ${d.module ? badge(d.module, '#374151') : ''}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(d.description || '')}</p>
+        ${d.replacement ? `<div class="ia-detail-action">&#8594; ${escapeHtml(d.replacement)}</div>` : ''}
+        ${d.deadline ? `<div class="ia-detail-meta" style="color:#b45309;">&#8987; ${escapeHtml(d.deadline)}</div>` : ''}
+        ${citation(d.source_citation)}
+      </div>`).join('');
+    html += section(`Deprecated / Removed Features (${depr.length})`, rows, '🚫');
+  }
+
+  // ── Recommended Actions ─────────────────────────────────────────────────────
   const actions = analysis.recommended_actions || [];
   if (actions.length) {
     const rows = actions.map(a => `
@@ -1563,14 +1648,16 @@ function iaRenderDetailedView(analysis) {
           <span class="ia-detail-name">${escapeHtml(a.title)}</span>
           ${badge(a.priority, a.priority === 'Immediate' ? '#b91c1c' : a.priority === 'Short-Term' ? '#b45309' : '#15803d')}
           ${badge(a.category, '#374151')}
+          ${a.linked_finding ? `<span style="font-size:10px;color:var(--ib-text-2)">&#8594; ${escapeHtml(a.linked_finding)}</span>` : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(a.description || '')}</p>
-        <div class="ia-detail-meta">Owner: ${escapeHtml(a.owner_role || '')} &middot; Effort: ${escapeHtml(a.effort || '')} &middot; ${a.due_before_go_live ? '&#9888; Due before go-live' : 'Can defer'}</div>
+        <div class="ia-detail-meta">&#128100; ${escapeHtml(a.owner_role || '')} &middot; Effort: ${escapeHtml(a.effort || '')} &middot; ${a.due_before_go_live ? '<strong style="color:#b91c1c">&#9888; Due before go-live</strong>' : 'Can defer'}</div>
+        ${citation(a.source_citation)}
       </div>`).join('');
-    html += section(`Recommended Actions (${actions.length})`, rows);
+    html += section(`Recommended Actions (${actions.length})`, rows, '✅');
   }
 
-  // Regression Areas
+  // ── Regression Test Areas ───────────────────────────────────────────────────
   const regs = analysis.regression_test_areas || [];
   if (regs.length) {
     const rows = regs.map(r => `
@@ -1578,15 +1665,52 @@ function iaRenderDetailedView(analysis) {
         <div class="ia-detail-row-header">
           <span class="ia-detail-name">${escapeHtml(r.area)}</span>
           ${badge(r.priority, PCOLOR[r.priority] || '#374151')}
-          ${badge(r.module, '#374151')}
+          ${r.module ? badge(r.module, '#374151') : ''}
+          ${r.linked_finding ? `<span style="font-size:10px;color:var(--ib-text-2)">&#8594; ${escapeHtml(r.linked_finding)}</span>` : ''}
         </div>
         <p class="ia-detail-desc">${escapeHtml(r.rationale || '')}</p>
-        ${r.test_scope ? `<div class="ia-detail-action">Scope: ${escapeHtml(r.test_scope)}</div>` : ''}
+        ${r.test_scope ? `<div class="ia-detail-action">&#128203; ${escapeHtml(r.test_scope)}</div>` : ''}
+        ${r.test_scenarios?.length ? `<ul style="margin:4px 0 0 16px;font-size:11px;color:var(--ib-text-2);">${r.test_scenarios.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>` : ''}
+        ${citation(r.source_citation)}
       </div>`).join('');
-    html += section(`Regression Test Areas (${regs.length})`, rows);
+    html += section(`Regression Test Areas (${regs.length})`, rows, '🧪');
   }
 
-  container.innerHTML = html;
+  // ── Coverage Gaps ───────────────────────────────────────────────────────────
+  const gaps = analysis.coverage_gaps || [];
+  const uncovered = gaps.filter(g => g.status === 'Not Analyzed');
+  if (uncovered.length) {
+    const rows = uncovered.map(g => `
+      <div class="ia-detail-row" style="border-left:3px solid #dc2626">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">${escapeHtml(g.pillar || '')}</span>
+          ${badge('Not Analyzed', '#b91c1c')}
+        </div>
+        <p class="ia-detail-desc">${escapeHtml(g.reason || '')}</p>
+        <div class="ia-detail-action">&#10003; ${escapeHtml(g.recommendation || '')}</div>
+      </div>`).join('');
+    html += section(`Coverage Gaps — Pillars Not Analyzed (${uncovered.length})`, rows, '⚠️');
+  }
+
+  // ── Redwood UI Impacts ──────────────────────────────────────────────────────
+  const redwood = analysis.redwood_impacts || [];
+  if (redwood.length) {
+    const rows = redwood.map(r => `
+      <div class="ia-detail-row">
+        <div class="ia-detail-row-header">
+          <span class="ia-detail-name">${escapeHtml(r.feature || '')}</span>
+          ${badge(r.ui_change_type || 'UI Change', '#1d4ed8')}
+          ${badge('Training: ' + (r.training_required || 'Yes'), r.training_required === 'Yes' ? '#b91c1c' : '#15803d')}
+          ${badge('Productivity: ' + (r.productivity_impact || 'Medium'), r.productivity_impact === 'High' ? '#b91c1c' : '#374151')}
+        </div>
+        ${r.navigation_change ? `<div class="ia-detail-nav">&#9657; ${escapeHtml(r.navigation_change)}</div>` : ''}
+        ${r.impacted_roles?.length ? `<div class="ia-detail-tags">${r.impacted_roles.map(role => `<span class="ia-tag">&#128100; ${escapeHtml(role)}</span>`).join('')}</div>` : ''}
+        ${citation(r.source_citation)}
+      </div>`).join('');
+    html += section(`Redwood UI Changes (${redwood.length})`, rows, '🎨');
+  }
+
+  container.innerHTML = html || '<div style="padding:20px;text-align:center;color:var(--ib-text-2)">No detailed analysis available.</div>';
   container.style.display = 'block';
 }
 
@@ -1697,6 +1821,7 @@ async function loadHistory() {
         <div class="history-downloads">
           ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link">&#128229; Excel</a>` : ''}
           ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link">{ } JSON</a>` : ''}
+          ${job.job_type === 'test_generation' ? `<button class="btn-ghost" onclick="tcModalOpen('${job.job_id}', 0)">View Test Cases</button>` : ''}
         </div>` : '';
 
       const cardClass   = isNoCases ? 'history-card-nocases' : isRealFail ? 'history-card-failed' : '';
@@ -1734,6 +1859,188 @@ async function loadHistory() {
   }
 }
 
+
+// ═══════════════════════════════════════════════════════════════════════
+// TEST CASE DETAIL MODAL
+// ═══════════════════════════════════════════════════════════════════════
+let _tcModalData = [];
+let _tcModalIndex = 0;
+let _tcJobId = '';
+let _tcStepStatus = {};  // key: "jobId:tcIdx:stepIdx" → "pass"|"fail"|""
+
+async function tcModalOpen(jobId, tcIndex) {
+  tcIndex = tcIndex || 0;
+  _tcJobId = jobId;
+  const modal = document.getElementById('tc-detail-modal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  // Show loading state
+  const titleEl = document.getElementById('tc-modal-title');
+  if (titleEl) titleEl.textContent = 'Loading\u2026';
+  const tbody = document.getElementById('tc-steps-tbody');
+  if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="tc-loading-cell">Loading test cases\u2026</td></tr>';
+
+  try {
+    const res = await _apiFetch('/download/' + jobId + '?format=json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await (await res.blob()).text();
+    const data = JSON.parse(text);
+    const cases = Array.isArray(data) ? data : (data.test_cases || data.scenarios || []);
+    if (!cases.length) throw new Error('No test cases found in this job output.');
+    _tcModalData = cases;
+    _tcRender(tcIndex);
+  } catch(err) {
+    if (titleEl) titleEl.textContent = 'Error';
+    if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ib-red);padding:24px">' + escapeHtml(err.message) + '</td></tr>';
+  }
+}
+
+function _tcRender(idx) {
+  _tcModalIndex = Math.max(0, Math.min(idx, _tcModalData.length - 1));
+  const tc = _tcModalData[_tcModalIndex];
+  if (!tc) return;
+
+  const tcId   = tc.tc_id || tc.id || ('TC-' + (_tcModalIndex + 1));
+  const tcName = tc.tc_name || tc.name || tc.scenario || tc.test_case_name || 'Test Case';
+  const module = tc.module || tc.oracle_module || '';
+  const release = tc.oracle_release || tc.release || '';
+  const role   = tc.user_role || '';
+  const testType = tc.test_type || tc.type || '';
+  const priority = tc.priority || '';
+  const precondition = tc.precondition || tc.preconditions || '';
+
+  const eyebrow = document.getElementById('tc-modal-eyebrow');
+  if (eyebrow) eyebrow.textContent = tcId + (module ? ' \u00b7 ' + module : '');
+  const titleEl = document.getElementById('tc-modal-title');
+  if (titleEl) titleEl.textContent = tcName;
+  const metaEl = document.getElementById('tc-modal-meta');
+  if (metaEl) metaEl.textContent = [module, release, role].filter(Boolean).join(' \u00b7 ');
+
+  // Badges
+  const typeColors = { Positive:'#15803d', Negative:'#ea1b3d', Boundary:'#b45309', Security:'#7c1fa8', Integration:'#1e40af' };
+  const prioColors = { P1:'#ea1b3d', P2:'#b45309', P3:'#15803d', High:'#ea1b3d', Medium:'#b45309', Low:'#15803d' };
+  let badges = '';
+  if (testType) {
+    const c = typeColors[testType] || 'var(--ib-text)';
+    badges += '<span class="tc-badge" style="background:' + c + '20;color:' + c + ';border-color:' + c + '40">' + escapeHtml(testType) + '</span>';
+  }
+  if (priority) {
+    const c = prioColors[priority] || 'var(--ib-text)';
+    badges += '<span class="tc-badge" style="background:' + c + '20;color:' + c + ';border-color:' + c + '40">' + escapeHtml(priority) + '</span>';
+  }
+  if (precondition) badges += '<span class="tc-badge tc-badge-pre" title="' + escapeHtml(precondition) + '">Pre-condition</span>';
+  const badgesEl = document.getElementById('tc-modal-badges');
+  if (badgesEl) badgesEl.innerHTML = badges;
+
+  // Steps
+  const steps = tc.steps || tc.test_steps || [];
+  const tbody = document.getElementById('tc-steps-tbody');
+  if (tbody) {
+    if (!steps.length) {
+      tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ib-text-2);padding:20px">No steps defined for this test case.</td></tr>';
+    } else {
+      tbody.innerHTML = steps.map(function(step, si) {
+        const key = _tcJobId + ':' + _tcModalIndex + ':' + si;
+        const status = _tcStepStatus[key] || '';
+        const action   = escapeHtml(step.action || step.step || step.description || '');
+        const expected = escapeHtml(step.expected_result || step.expected || step.expected_outcome || '');
+        const actual   = escapeHtml(step._actual_result || '');
+        const stepNum  = step.step_number || step.step_num || (si + 1);
+        const rowClass = status === 'fail' ? ' tc-step-failed' : '';
+        const passClass = status === 'pass' ? ' active' : '';
+        const failClass = status === 'fail' ? ' active' : '';
+        return '<tr class="tc-step-row' + rowClass + '">' +
+          '<td class="tc-col-num">' + stepNum + '</td>' +
+          '<td class="tc-col-action">' + action + '</td>' +
+          '<td class="tc-col-expected">' + expected + '</td>' +
+          '<td class="tc-col-actual"><input type="text" class="tc-actual-input" placeholder="Actual result\u2026" value="' + actual + '" oninput="tcActualInput(this,\'' + key + '\',' + si + ')" /></td>' +
+          '<td class="tc-col-status"><div class="tc-toggle-group">' +
+            '<button class="tc-toggle-btn tc-pass' + passClass + '" onclick="tcToggleStep(\'' + key + '\',\'pass\',this)" title="Pass">&#10003;</button>' +
+            '<button class="tc-toggle-btn tc-fail' + failClass + '" onclick="tcToggleStep(\'' + key + '\',\'fail\',this)" title="Fail">&#10005;</button>' +
+          '</div></td>' +
+        '</tr>';
+      }).join('');
+    }
+  }
+
+  // Test data
+  const td = tc.test_data || tc.data_setup || '';
+  const tdSection = document.getElementById('tc-test-data-section');
+  const tdContent = document.getElementById('tc-test-data-content');
+  if (tdSection && tdContent) {
+    if (td) {
+      tdContent.textContent = typeof td === 'object' ? JSON.stringify(td, null, 2) : String(td);
+      tdSection.classList.remove('hidden');
+    } else {
+      tdSection.classList.add('hidden');
+    }
+  }
+
+  // Expected result summary
+  const erSection = document.getElementById('tc-expected-result-section');
+  const erContent = document.getElementById('tc-expected-result-content');
+  if (erSection && erContent) {
+    const er = tc.expected_result || tc.overall_expected || '';
+    if (er) {
+      erContent.textContent = er;
+      erSection.classList.remove('hidden');
+    } else {
+      erSection.classList.add('hidden');
+    }
+  }
+
+  // Screenshot section - show if any failed step
+  _tcUpdateScreenshotSection();
+
+  // Nav
+  const counter = document.getElementById('tc-modal-counter');
+  if (counter) counter.textContent = (_tcModalIndex + 1) + ' / ' + _tcModalData.length;
+  const prevBtn = document.getElementById('tc-prev-btn');
+  const nextBtn = document.getElementById('tc-next-btn');
+  if (prevBtn) prevBtn.disabled = _tcModalIndex === 0;
+  if (nextBtn) nextBtn.disabled = _tcModalIndex === _tcModalData.length - 1;
+}
+
+function tcModalClose() {
+  const modal = document.getElementById('tc-detail-modal');
+  if (modal) modal.classList.add('hidden');
+  document.body.style.overflow = '';
+  _tcModalData = [];
+  _tcModalIndex = 0;
+  _tcJobId = '';
+}
+
+function tcModalNav(delta) {
+  _tcRender(_tcModalIndex + delta);
+}
+
+function tcToggleStep(key, state, btn) {
+  const current = _tcStepStatus[key] || '';
+  _tcStepStatus[key] = (current === state) ? '' : state;
+  const row = btn.closest('tr');
+  if (row) {
+    row.querySelectorAll('.tc-toggle-btn').forEach(function(b){ b.classList.remove('active'); });
+    if (_tcStepStatus[key]) btn.classList.add('active');
+    row.classList.toggle('tc-step-failed', _tcStepStatus[key] === 'fail');
+  }
+  _tcUpdateScreenshotSection();
+}
+
+function tcActualInput(input, key, stepIdx) {
+  if (_tcModalData[_tcModalIndex]) {
+    const steps = _tcModalData[_tcModalIndex].steps || _tcModalData[_tcModalIndex].test_steps || [];
+    if (steps[stepIdx]) steps[stepIdx]._actual_result = input.value;
+  }
+}
+
+function _tcUpdateScreenshotSection() {
+  const prefix = _tcJobId + ':' + _tcModalIndex + ':';
+  const hasFailed = Object.keys(_tcStepStatus).some(function(k){ return k.startsWith(prefix) && _tcStepStatus[k] === 'fail'; });
+  const section = document.getElementById('tc-screenshot-section');
+  if (section) section.classList.toggle('hidden', !hasFailed);
+}
 
 // ═══════════════════════════════════════════════════════════════════════
 // VIDEO TEST CAPTURE
@@ -1920,18 +2227,26 @@ async function vcPoll() {
 function vcUpdateProgress(data) {
   const pct = data.progress || 0;
   const bar = document.getElementById('vc-progress-bar');
-  if (bar) bar.style.width = pct + '%';
+  if (bar) {
+    const current = parseFloat(bar.style.width) || 0;
+    if (pct > current) bar.style.width = pct + '%';
+  }
   const pctEl = document.getElementById('vc-progress-pct');
   if (pctEl) pctEl.textContent = pct + '%';
   const msgEl = document.getElementById('vc-progress-msg');
   if (msgEl) msgEl.textContent = data.message || '';
 
-  const s = data.status;
-  if (s === 'parsing') { _setStep('vc-pstep-extracting', 'active'); }
-  else if (s === 'analyzing') { _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'active'); }
-  else if (s === 'generating') { _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'active'); }
-  else if (s === 'building') { _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'done'); _setStep('vc-pstep-building', 'active'); }
-  else if (s === 'complete') { ['vc-pstep-extracting','vc-pstep-analyzing','vc-pstep-consolidating','vc-pstep-building'].forEach(id => _setStep(id, 'done')); }
+  if (pct >= 100) {
+    ['vc-pstep-extracting','vc-pstep-analyzing','vc-pstep-consolidating','vc-pstep-building'].forEach(id => _setStep(id, 'done'));
+  } else if (pct >= 80) {
+    _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'done'); _setStep('vc-pstep-building', 'active');
+  } else if (pct >= 56) {
+    _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'done'); _setStep('vc-pstep-consolidating', 'active');
+  } else if (pct >= 21) {
+    _setStep('vc-pstep-extracting', 'done'); _setStep('vc-pstep-analyzing', 'active');
+  } else {
+    _setStep('vc-pstep-extracting', 'active');
+  }
 }
 
 async function vcShowResults(data) {
@@ -2272,6 +2587,7 @@ async function kbDelete(kbId) {
 }
 
 const KB_TYPE_CONFIG = {
+  smart_extract:    { accept: '.pdf,.docx,.doc,.xlsx,.xls,.csv,.txt', hint: 'AI reads any format — extracts test cases, best practices, and navigator paths automatically', label: 'Any Document (PDF / Word / Excel / CSV)', smart: true },
   test_cases:       { accept: '.xlsx,.xls,.csv', hint: 'Excel/CSV columns: TC ID, Test Case Name, Test Type, Priority, Steps, Expected Result, Test Data', label: 'Excel / CSV File' },
   business_process: { accept: '.pdf,.docx,.doc,.txt', hint: 'Upload FDD, TDD, SOP, or any process document (PDF, Word, Text)', label: 'Process Document' },
   test_generation:  { accept: '.json', hint: 'Export from a previous test generation job (JSON format)', label: 'JSON Export File' },
@@ -2307,21 +2623,45 @@ function kbOnFile(event) {
 async function kbUpload() {
   if (!kbUploadFile) return;
   const statusEl = document.getElementById('kb-upload-status');
-  if (statusEl) { statusEl.style.display = ''; statusEl.style.color = '#6b7280'; statusEl.textContent = 'Uploading and processing...'; }
+  const uploadType = document.getElementById('kb-upload-type').value;
+  const module = document.getElementById('kb-upload-module').value;
+  const isSmartExtract = uploadType === 'smart_extract';
+
+  if (statusEl) {
+    statusEl.style.display = '';
+    statusEl.style.color = '#6b7280';
+    statusEl.textContent = isSmartExtract
+      ? 'AI is reading and extracting knowledge from your document… (may take 20–40s)'
+      : 'Uploading and processing...';
+  }
   const btn = document.getElementById('kb-upload-btn');
   if (btn) btn.disabled = true;
 
   const formData = new FormData();
   formData.append('file', kbUploadFile);
-  formData.append('entry_type', document.getElementById('kb-upload-type').value);
-  formData.append('module', document.getElementById('kb-upload-module').value);
+  formData.append('module', module);
 
   try {
-    const res = await _apiFetch('/kb/upload', { method: 'POST', body: formData });
-    const data = await res.json();
+    let res, data;
+    if (isSmartExtract) {
+      res = await _apiFetch('/api/kb/smart-ingest', { method: 'POST', body: formData });
+    } else {
+      formData.append('entry_type', uploadType);
+      res = await _apiFetch('/kb/upload', { method: 'POST', body: formData });
+    }
+    data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Upload failed');
-    const msg = data.test_case_count ? `Imported ${data.test_case_count} test cases — model will use these for future generation.`
-              : data.message || 'Added to Knowledge Base.';
+
+    let msg;
+    if (isSmartExtract) {
+      const tcs = data.test_case_count || 0;
+      const bps = data.best_practices_count || 0;
+      msg = `AI extracted ${tcs} test case(s) and ${bps} best practice(s) from '${kbUploadFile.name}' [${data.module || module}].`;
+    } else {
+      msg = data.test_case_count
+        ? `Imported ${data.test_case_count} test cases — model will use these for future generation.`
+        : data.message || 'Added to Knowledge Base.';
+    }
     if (statusEl) { statusEl.style.color = '#065f46'; statusEl.textContent = msg; }
     kbUploadFile = null;
     const fileInput = document.getElementById('kb-file-input');
@@ -3177,9 +3517,9 @@ async function ngPollImpact(isEnterprise, apiKey) {
 function ngShowImpactResult(data) {
   const card = document.getElementById('ng-impact-result-card');
   if (card) card.classList.remove('hidden');
-  const stats = (data.result && data.result.params) ? data.result.params : (data.result || {});
+  const stats = (data.result && data.result.params) ? data.result.params : (data.stats || data.result || {});
   const elapsed = Math.round((Date.now() - ngPhase1Time) / 1000);
-  const impactCount = stats.impact_count || stats.total_impacts || '—';
+  const impactCount = stats.impact_count || stats.total_impacts || stats.total_impacted_modules || '—';
   const riskLevel = stats.risk_level || stats.overall_risk || '—';
   const dlLink = data.job_id ? `<a class="ng-dl-inline" href="/download/${data.job_id}?format=excel" target="_blank">&#8659; Download</a>` : '';
   const statsEl = document.getElementById('ng-impact-stats');
@@ -3280,9 +3620,9 @@ async function ngPollTestGen() {
 function ngShowTestResult(data) {
   const card = document.getElementById('ng-tests-result-card');
   if (card) card.classList.remove('hidden');
-  const stats = (data.result && data.result.params) ? data.result.params : (data.result || {});
+  const stats = (data.result && data.result.params) ? data.result.params : (data.stats || data.result || {});
   const elapsed = Math.round((Date.now() - ngPhase2Time) / 1000);
-  ngTestCaseCount = stats.test_case_count || stats.total_test_cases || 0;
+  ngTestCaseCount = stats.test_cases_count || stats.test_case_count || stats.total_test_cases || 0;
   const module = stats.module || stats.detected_module || '—';
   const dlLink = data.job_id ? `<a class="ng-dl-inline" href="/download/${data.job_id}?format=excel" target="_blank">&#8659; Download</a>` : '';
   const statsEl = document.getElementById('ng-tests-stats');
@@ -4992,28 +5332,50 @@ async function _cpFeedback(messageId, type, fbId) {
 
 function _cpRenderMarkdown(text) {
   if (!text) return '';
+
+  // Extract and protect fenced code blocks before any escaping
+  const codeBlocks = [];
+  text = text.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, c) => {
+    const idx = codeBlocks.length;
+    codeBlocks.push(`<pre><code>${_cpEsc(c.trim())}</code></pre>`);
+    return `\x00CODE${idx}\x00`;
+  });
+
   let t = _cpEsc(text);
-  // Fenced code blocks (``` ... ```)
-  t = t.replace(/```[\w]*\n?([\s\S]*?)```/g, (_, c) => `<pre><code>${c.trim()}</code></pre>`);
+
+  // Restore code blocks (already escaped inside)
+  t = t.replace(/\x00CODE(\d+)\x00/g, (_, i) => codeBlocks[+i]);
+
   // Inline code
   t = t.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  // Horizontal rule (---, ***, ___)
+  t = t.replace(/^(---|\*\*\*|___)\s*$/gm, '<hr>');
   // Headings
   t = t.replace(/^### (.+)$/gm, '<h3>$1</h3>');
   t = t.replace(/^## (.+)$/gm,  '<h2>$1</h2>');
   t = t.replace(/^# (.+)$/gm,   '<h1>$1</h1>');
+  // Bold + italic combined ***text***
+  t = t.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
   // Bold
   t = t.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   // Italic
-  t = t.replace(/\*(.+?)\*/g, '<em>$1</em>');
-  // Bullet lists
+  t = t.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
+  // Markdown links [text](url)  — rendered after _cpEsc so brackets are literal chars
+  t = t.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,
+    (_, label, url) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
+  // Plain URLs auto-link
+  t = t.replace(/(^|[\s(])((https?:\/\/)[^\s<)"]+)/g,
+    (_, pre, url) => `${pre}<a href="${url}" target="_blank" rel="noopener">${url}</a>`);
+  // Bullet lists (-, •, *)
   t = t.replace(/^[-•*]\s+(.+)$/gm, '<li>$1</li>');
-  t = t.replace(/(<li>[\s\S]*?<\/li>)(?!\s*<li>)/g, '<ul>$1</ul>');
   // Numbered lists
   t = t.replace(/^\d+\.\s+(.+)$/gm, '<li>$1</li>');
+  // Wrap consecutive <li> in <ul>
+  t = t.replace(/(<li>.*?<\/li>(\s*<li>.*?<\/li>)*)/gs, '<ul>$1</ul>');
   // Paragraphs and line breaks
   t = t.replace(/\n\n+/g, '</p><p>');
   t = t.replace(/\n/g, '<br>');
-  if (!['<h','<ul','<ol','<pre','<li'].some(tag => t.startsWith(tag))) {
+  if (!['<h','<ul','<ol','<pre','<li','<hr'].some(tag => t.startsWith(tag))) {
     t = `<p>${t}</p>`;
   }
   return t;
@@ -5123,3 +5485,599 @@ async function copilotAdminTrigger(runType) {
     if (msgEl) msgEl.textContent = `❌ Error: ${e?.message || 'Unknown error'}`;
   }
 }
+
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── PLATFORM PAGES ───────────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+// ── Shared helpers ───────────────────────────────────────────────────────────
+
+function _sevClass(sev) {
+  const s = (sev || '').toLowerCase();
+  if (s === 'critical') return 'sev-critical';
+  if (s === 'high')     return 'sev-high';
+  if (s === 'medium')   return 'sev-medium';
+  return 'sev-low';
+}
+
+function _esc(s) {
+  return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function _hmClass(level) {
+  if (level === 'strong') return 'hm-strong';
+  if (level === 'partial') return 'hm-partial';
+  return 'hm-gap';
+}
+
+/** Render a 51-module heatmap into containerEl from coverage API data. */
+function _renderHeatmap(containerEl, modules) {
+  if (!modules || !modules.length) {
+    containerEl.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">No coverage data yet. Run impact analysis jobs to populate coverage.</p>';
+    return;
+  }
+  containerEl.innerHTML = modules.map(m => `
+    <div class="platform-heatmap-cell ${_hmClass(m.coverage_level)}" title="${_esc(m.module)}: ${m.tc_count} test cases">
+      <div class="hm-name">${_esc(m.module)}</div>
+      <div class="hm-count">${m.tc_count} TC${m.tc_count !== 1 ? 's' : ''}</div>
+    </div>`).join('');
+}
+
+// ── Shared nav badge refresh ──────────────────────────────────────────────────
+
+async function _refreshReviewBadge() {
+  const badge = document.getElementById('sidebar-review-badge');
+  if (!badge || !_authToken) return;
+  try {
+    const res = await _apiFetch('/api/kb/review-queue');
+    if (!res.ok) { badge.classList.add('hidden'); return; }
+    const data = await res.json();
+    const count = Array.isArray(data) ? data.length : 0;
+    badge.textContent = count;
+    badge.classList.toggle('hidden', count === 0);
+  } catch (_) {
+    badge.classList.add('hidden');
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── PLATFORM DASHBOARD ───────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _dashLoaded = false;
+
+async function platformDashInit() {
+  if (_dashLoaded) return;
+  await platformDashRefresh();
+}
+
+async function platformDashRefresh() {
+  _dashLoaded = true;
+  // Load stats + heatmap in parallel
+  try {
+    const [statsRes, heatmapRes] = await Promise.all([
+      _apiFetch('/api/knowledge-graph/stats'),
+      _apiFetch('/api/coverage/heatmap'),
+    ]);
+
+    // KG stats
+    if (statsRes.ok) {
+      const stats = await statsRes.json();
+      // API returns {entities, edges, by_type}
+      const totalEntities = stats.entities ?? Object.values(stats.entities_by_type || stats.by_type || {}).reduce((a, b) => a + b, 0);
+      const totalEdges    = stats.edges    ?? Object.values(stats.edges_by_relation || {}).reduce((a, b) => a + b, 0);
+
+      const el = v => document.getElementById(v);
+      el('dash-stat-entities').textContent = totalEntities.toLocaleString();
+      el('dash-stat-edges').textContent    = totalEdges.toLocaleString();
+
+      // Entity type breakdown pills
+      const breakdown = document.getElementById('dash-entity-breakdown');
+      if (breakdown) {
+        const types = stats.by_type || stats.entities_by_type || {};
+        breakdown.innerHTML = Object.entries(types)
+          .sort((a, b) => b[1] - a[1])
+          .map(([type, count]) => `
+            <div class="platform-entity-pill">
+              <strong>${count}</strong>
+              <span>${type.replace(/_/g, ' ')}</span>
+            </div>`).join('') || '<span style="color:var(--ib-text-2);font-size:13px">No entities yet — run migration script.</span>';
+      }
+    }
+
+    // Heatmap
+    if (heatmapRes.ok) {
+      const hdata = await heatmapRes.json();
+      const sum = hdata.summary || {};
+      document.getElementById('dash-stat-modules-strong').textContent = sum.strong ?? '—';
+      document.getElementById('dash-stat-modules-gap').textContent    = sum.gap ?? '—';
+      _renderHeatmap(document.getElementById('dash-heatmap'), hdata.modules || []);
+    }
+  } catch (e) {
+    console.error('[platform-dash]', e);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── KNOWLEDGE GRAPH PAGE ─────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _kgPageLoaded = false;
+
+async function platformKgInit() {
+  if (_kgPageLoaded) return;
+  await platformKgRefresh();
+}
+
+async function platformKgRefresh() {
+  _kgPageLoaded = true;
+  try {
+    const [statsRes, heatmapRes] = await Promise.all([
+      _apiFetch('/api/knowledge-graph/stats'),
+      _apiFetch('/api/coverage/heatmap'),
+    ]);
+
+    // Stats bar
+    if (statsRes.ok) {
+      const stats = await statsRes.json();
+      const totalEntities = stats.entities ?? Object.values(stats.by_type || stats.entities_by_type || {}).reduce((a, b) => a + b, 0);
+      const totalEdges    = stats.edges    ?? Object.values(stats.edges_by_relation || {}).reduce((a, b) => a + b, 0);
+      const types = stats.by_type || stats.entities_by_type || {};
+      const bar = document.getElementById('kg-stats-bar');
+      if (bar) {
+        bar.innerHTML = [
+          { val: totalEntities, lbl: 'Total Entities' },
+          { val: totalEdges,    lbl: 'Total Edges' },
+          ...Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,c]) => ({ val: c, lbl: t.replace(/_/g,' ') }))
+        ].map(s => `
+          <div class="platform-kg-stat">
+            <div class="kg-stat-val">${s.val.toLocaleString()}</div>
+            <div class="kg-stat-lbl">${_esc(s.lbl)}</div>
+          </div>`).join('');
+      }
+    }
+
+    // Heatmap
+    if (heatmapRes.ok) {
+      const hdata = await heatmapRes.json();
+      _renderHeatmap(document.getElementById('kg-heatmap'), hdata.modules || []);
+    }
+
+    // Load default entity type
+    kgSearch();
+  } catch (e) {
+    console.error('[platform-kg]', e);
+  }
+}
+
+async function kgSearch() {
+  const type  = document.getElementById('kg-type-select')?.value || 'module';
+  const name  = document.getElementById('kg-search-input')?.value || '';
+  const el    = document.getElementById('kg-entity-results');
+  if (!el) return;
+  el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Loading…</div>';
+  try {
+    const res = await _apiFetch(`/api/knowledge-graph/entities?entity_type=${encodeURIComponent(type)}&name=${encodeURIComponent(name)}&limit=60`);
+    if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No results.</div>'; return; }
+    const entities = await res.json();
+    if (!entities.length) {
+      el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No entities found for this type.</div>';
+      return;
+    }
+    el.innerHTML = `<table class="platform-entity-table">
+      <thead><tr><th>Name</th><th>Type</th><th>Properties</th></tr></thead>
+      <tbody>${entities.map(e => {
+        const props = e.props || {};
+        const propStr = Object.entries(props).slice(0,4).map(([k,v]) => `<span style="color:#6b7280">${k}:</span> ${_esc(String(v).substring(0,60))}`).join(' &nbsp;·&nbsp; ');
+        return `<tr>
+          <td><strong>${_esc(e.name)}</strong></td>
+          <td><span class="platform-entity-type-tag">${_esc(e.type)}</span></td>
+          <td style="font-size:11px;color:#6b7280">${propStr || '—'}</td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table>`;
+  } catch (e_) {
+    el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Failed to load entities.</div>';
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── RELEASE INTELLIGENCE PAGE ────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _intelLoaded = false;
+
+async function platformIntelInit() {
+  if (_intelLoaded) return;
+  _intelLoaded = true;
+  await _intelLoadReleases();
+}
+
+async function _intelLoadReleases() {
+  try {
+    const res = await _apiFetch('/api/intelligence/releases');
+    const raw = res.ok ? await res.json() : [];
+
+    // API returns [{release:'26A', entity_id:'...', props:{...}}, ...] or plain strings
+    const fromApi = Array.isArray(raw)
+      ? raw.map(r => (typeof r === 'string' ? r : r.release || r.name || r.id || '')).filter(Boolean)
+      : [];
+
+    // Merge with canonical list so even sparse KGs show all options
+    const knownReleases = ['26A', '25D', '25C', '25B', '25A', '24D', '24C', '24B', '24A', '23D'];
+    const merged = [...new Set([...knownReleases, ...fromApi])].filter(r => !['AUTO'].includes(r));
+
+    ['intel-from-release', 'intel-to-release'].forEach((id, idx) => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      // from defaults to index 1 (25D), to defaults to index 0 (26A)
+      sel.innerHTML = merged.map((r, i) =>
+        `<option value="${_esc(r)}" ${i === (idx === 0 ? 1 : 0) ? 'selected' : ''}>${_esc(r)}</option>`
+      ).join('');
+    });
+  } catch (e) {
+    console.error('[intel-releases]', e);
+  }
+}
+
+async function intelCompare() {
+  const fromR = document.getElementById('intel-from-release')?.value;
+  const toR   = document.getElementById('intel-to-release')?.value;
+  const msgEl = document.getElementById('intel-compare-msg');
+  const btn   = document.getElementById('intel-compare-btn');
+
+  if (!fromR || !toR) { if (msgEl) { msgEl.textContent = 'Select both releases.'; msgEl.style.display = ''; } return; }
+  if (fromR === toR)  { if (msgEl) { msgEl.textContent = 'From and To releases must differ.'; msgEl.style.display = ''; } return; }
+
+  if (btn) { btn.disabled = true; btn.textContent = 'Comparing…'; }
+  if (msgEl) msgEl.style.display = 'none';
+
+  try {
+    const res = await _apiFetch(`/api/intelligence/compare?from_release=${encodeURIComponent(fromR)}&to_release=${encodeURIComponent(toR)}`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Server error ${res.status}`);
+    }
+    const delta = await res.json();
+    _renderIntelResults(fromR, toR, delta);
+    document.getElementById('intel-results')?.classList.remove('hidden');
+  } catch (e) {
+    if (msgEl) { msgEl.textContent = `Error: ${e.message}`; msgEl.style.display = ''; }
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = 'Compare Releases'; }
+  }
+}
+
+function _renderIntelResults(fromR, toR, delta) {
+  // API returns modules as an array: [{module, severity, changes, new_features, ...}, ...]
+  const modulesArr   = Array.isArray(delta.modules) ? delta.modules : [];
+  const aiAgents     = delta.new_ai_agents || [];
+  const breaking     = delta.breaking_changes || [];
+  const complexity   = delta.upgrade_complexity || '';
+  const summary      = delta.summary || '';
+  const highSev      = modulesArr.filter(m => ['critical','high'].includes((m.severity||'').toLowerCase()));
+
+  // Summary stats
+  const statsEl = document.getElementById('intel-summary-stats');
+  if (statsEl) {
+    statsEl.innerHTML = [
+      { val: complexity || `${fromR}→${toR}`, lbl: 'Upgrade Complexity' },
+      { val: modulesArr.length,               lbl: 'Modules Changed' },
+      { val: highSev.length,                  lbl: 'High/Critical' },
+      { val: breaking.length,                 lbl: 'Breaking Changes' },
+    ].map(s => `<div class="stat-card"><div class="stat-value" style="font-size:${typeof s.val==='string'&&s.val.length>5?'15px':'24px'}">${_esc(String(s.val))}</div><div class="stat-label">${_esc(s.lbl)}</div></div>`).join('');
+  }
+
+  // Summary text (if provided)
+  const msgEl = document.getElementById('intel-compare-msg');
+  if (msgEl && summary) { msgEl.textContent = summary; msgEl.style.display = ''; }
+
+  // High-severity section
+  const highCard = document.getElementById('intel-high-sev-card');
+  const highList = document.getElementById('intel-high-sev-list');
+  if (highCard && highList) {
+    if (highSev.length) {
+      highCard.style.display = '';
+      highList.innerHTML = highSev.map(m => {
+        const detail = [...(m.changes||[]), ...(m.new_features||[])].slice(0,3).join(' · ') || '—';
+        return `
+          <div class="intel-module-row">
+            <div class="intel-module-name">${_esc(m.module)}</div>
+            <div class="intel-module-detail">${_esc(detail)}</div>
+            <span class="intel-sev-badge ${_sevClass(m.severity)}">${_esc(m.severity)}</span>
+          </div>`;
+      }).join('');
+    } else {
+      highCard.style.display = 'none';
+    }
+  }
+
+  // All modules
+  const moduleList = document.getElementById('intel-module-list');
+  if (moduleList) {
+    if (!modulesArr.length) {
+      moduleList.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">No module-level changes found between these releases in the Knowledge Base. Import more impact analysis KB entries to populate this view.</p>';
+    } else {
+      const sevOrd = {critical:0, high:1, medium:2, low:3};
+      moduleList.innerHTML = [...modulesArr]
+        .sort((a,b) => (sevOrd[(a.severity||'').toLowerCase()]??4) - (sevOrd[(b.severity||'').toLowerCase()]??4))
+        .map(m => {
+          const detail = [...(m.changes||[]), ...(m.new_features||[])].slice(0,4).join(' · ') || '—';
+          const deprs  = (m.deprecations||[]).length ? ` <span style="color:#dc2626;font-size:11px">(${m.deprecations.length} deprecated)</span>` : '';
+          return `
+            <div class="intel-module-row">
+              <div class="intel-module-name">${_esc(m.module)}${deprs}</div>
+              <div class="intel-module-detail">${_esc(detail)}</div>
+              <span class="intel-sev-badge ${_sevClass(m.severity)}">${_esc(m.severity || 'Low')}</span>
+            </div>`;
+        }).join('');
+    }
+  }
+
+  // AI agents
+  const aiCard = document.getElementById('intel-ai-card');
+  const aiList = document.getElementById('intel-ai-list');
+  if (aiCard && aiList) {
+    if (aiAgents.length) {
+      aiCard.style.display = '';
+      aiList.innerHTML = aiAgents.map(a => `
+        <div style="padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:13px">
+          <strong>${_esc(a.name || a)}</strong>
+          ${a.module ? `<span style="color:var(--ib-text-2)"> · ${_esc(a.module)}</span>` : ''}
+          ${a.description ? `<div style="font-size:12px;color:var(--ib-text-2);margin-top:2px">${_esc(a.description)}</div>` : ''}
+        </div>`).join('');
+    } else {
+      aiCard.style.display = 'none';
+    }
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── SME REVIEW QUEUE PAGE ────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _reviewPendingReject = null; // kb_id pending rejection confirmation
+
+async function platformReviewInit() {
+  await platformReviewRefresh();
+}
+
+async function platformReviewRefresh() {
+  const listEl    = document.getElementById('review-queue-list');
+  const cardEl    = document.getElementById('review-queue-card');
+  const deniedEl  = document.getElementById('review-access-denied');
+  if (!listEl) return;
+
+  listEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Loading…</div>';
+
+  try {
+    const res = await _apiFetch('/api/kb/review-queue');
+    if (res.status === 403) {
+      if (cardEl)   cardEl.classList.add('hidden');
+      if (deniedEl) deniedEl.classList.remove('hidden');
+      return;
+    }
+    if (!res.ok) throw new Error(`Server error ${res.status}`);
+
+    if (deniedEl) deniedEl.classList.add('hidden');
+    if (cardEl)   cardEl.classList.remove('hidden');
+
+    const entries = await res.json();
+    const badge = document.getElementById('review-count-badge');
+    if (badge) badge.textContent = entries.length;
+
+    // Also update sidebar badge
+    const sideBadge = document.getElementById('sidebar-review-badge');
+    if (sideBadge) {
+      sideBadge.textContent = entries.length;
+      sideBadge.classList.toggle('hidden', entries.length === 0);
+    }
+
+    if (!entries.length) {
+      listEl.innerHTML = `
+        <div style="text-align:center;padding:32px 0;color:var(--ib-text-2)">
+          <div style="font-size:32px;margin-bottom:8px">&#10003;</div>
+          <div style="font-weight:600">Review queue is empty</div>
+          <div style="font-size:13px;margin-top:4px">All KB entries have been reviewed.</div>
+        </div>`;
+      return;
+    }
+
+    listEl.innerHTML = entries.map(e => {
+      const conf = Math.round((e.confidence || 0) * 100);
+      const confColor = conf >= 80 ? '#16a34a' : conf >= 60 ? '#ca8a04' : '#dc2626';
+      const module = e.meta?.module || e.module_name || e.module || '—';
+      const release = e.oracle_version || e.oracle_release || '—';
+      const type = (e.entry_type || '').replace(/_/g, ' ');
+      return `
+        <div class="review-entry" id="review-entry-${_esc(e.kb_id)}">
+          <div class="review-entry-info">
+            <div class="review-entry-title" title="${_esc(e.kb_id)}">${_esc(e.kb_id)}</div>
+            <div class="review-entry-meta">
+              <span>${_esc(type)}</span>
+              <span>Module: ${_esc(module)}</span>
+              <span>Release: ${_esc(release)}</span>
+              <span class="review-conf-bar">
+                Confidence:
+                <span class="review-conf-track"><span class="review-conf-fill" style="width:${conf}%;background:${confColor}"></span></span>
+                <span style="color:${confColor};font-weight:600">${conf}%</span>
+              </span>
+            </div>
+          </div>
+          <div class="review-entry-actions">
+            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#16a34a;border-color:#16a34a" onclick="reviewApprove('${_esc(e.kb_id)}')">&#10003; Approve</button>
+            <button class="btn-outline" style="font-size:12px;padding:5px 12px;color:#dc2626;border-color:#dc2626" onclick="reviewRejectOpen('${_esc(e.kb_id)}')">&#10007; Reject</button>
+          </div>
+        </div>`;
+    }).join('');
+  } catch (err) {
+    listEl.innerHTML = `<div style="color:#dc2626;font-size:13px">Failed to load review queue: ${_esc(err.message)}</div>`;
+  }
+}
+
+async function reviewApprove(kb_id) {
+  const entryEl = document.getElementById(`review-entry-${kb_id}`);
+  if (entryEl) {
+    entryEl.style.opacity = '0.5';
+    entryEl.querySelector('button').disabled = true;
+  }
+  try {
+    const res = await _apiFetch(`/api/kb/${encodeURIComponent(kb_id)}/approve`, { method: 'POST', body: JSON.stringify({ notes: '' }) });
+    if (!res.ok) { const d = await res.json().catch(()=>({})); throw new Error(d.detail || 'Failed'); }
+    if (entryEl) entryEl.remove();
+    const badge = document.getElementById('review-count-badge');
+    if (badge) badge.textContent = parseInt(badge.textContent || '0') - 1;
+    _refreshReviewBadge();
+    // Check if list is now empty
+    const list = document.getElementById('review-queue-list');
+    if (list && !list.querySelector('.review-entry')) {
+      list.innerHTML = '<div style="text-align:center;padding:32px 0;color:var(--ib-text-2)"><div style="font-size:32px;margin-bottom:8px">&#10003;</div><div style="font-weight:600">All entries reviewed!</div></div>';
+    }
+  } catch (e) {
+    if (entryEl) { entryEl.style.opacity = ''; entryEl.querySelector('button').disabled = false; }
+    alert(`Approve failed: ${e.message}`);
+  }
+}
+
+function reviewRejectOpen(kb_id) {
+  _reviewPendingReject = kb_id;
+  const modal = document.getElementById('review-reject-modal');
+  if (modal) modal.classList.remove('hidden');
+  const ta = document.getElementById('review-reject-reason');
+  if (ta) { ta.value = ''; ta.focus(); }
+}
+
+function reviewRejectClose() {
+  _reviewPendingReject = null;
+  document.getElementById('review-reject-modal')?.classList.add('hidden');
+}
+
+async function reviewRejectConfirm() {
+  const kb_id  = _reviewPendingReject;
+  const reason = document.getElementById('review-reject-reason')?.value?.trim();
+  if (!kb_id) return;
+  if (!reason) { alert('Please enter a rejection reason.'); return; }
+
+  reviewRejectClose();
+  const entryEl = document.getElementById(`review-entry-${kb_id}`);
+  if (entryEl) entryEl.style.opacity = '0.5';
+
+  try {
+    const res = await _apiFetch(`/api/kb/${encodeURIComponent(kb_id)}/reject`, { method: 'POST', body: JSON.stringify({ reason }) });
+    if (!res.ok) { const d = await res.json().catch(()=>({})); throw new Error(d.detail || 'Failed'); }
+    if (entryEl) entryEl.remove();
+    const badge = document.getElementById('review-count-badge');
+    if (badge) badge.textContent = parseInt(badge.textContent || '0') - 1;
+    _refreshReviewBadge();
+  } catch (e) {
+    if (entryEl) entryEl.style.opacity = '';
+    alert(`Reject failed: ${e.message}`);
+  }
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// ── AGENT MESH PAGE ──────────────────────────────────────────────────────────
+// ════════════════════════════════════════════════════════════════════════════
+
+let _meshLoaded = false;
+
+async function platformMeshInit() {
+  if (_meshLoaded) return;
+  await platformMeshRefresh();
+}
+
+async function platformMeshRefresh() {
+  _meshLoaded = true;
+  const gridEl = document.getElementById('mesh-agents-grid');
+  const capSel = document.getElementById('mesh-dispatch-cap');
+  if (!gridEl) return;
+
+  gridEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Loading agents…</div>';
+
+  try {
+    const res = await _apiFetch('/api/agents/mesh');
+    if (!res.ok) throw new Error(`Server error ${res.status}`);
+    const data = await res.json();
+    const agents = data.agents || [];
+    const allCaps = data.capabilities || [];
+
+    // Render agent cards
+    if (!agents.length) {
+      gridEl.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No agents registered. Start the server with the agent mesh enabled.</div>';
+    } else {
+      gridEl.innerHTML = agents.map(a => `
+        <div class="mesh-agent-card">
+          <div class="mesh-agent-name">
+            <span class="mesh-agent-dot"></span>
+            ${_esc(a.name || a)}
+          </div>
+          <div style="font-size:11px;color:var(--ib-text-2);margin-bottom:6px">Status: <span style="color:#22c55e;font-weight:600">Active</span></div>
+          <div class="mesh-cap-list">
+            ${(a.capabilities || []).map(c => `<span class="mesh-cap-tag">${_esc(c)}</span>`).join('')}
+          </div>
+        </div>`).join('');
+    }
+
+    // Populate capabilities dropdown
+    if (capSel) {
+      const caps = allCaps.length ? allCaps : agents.flatMap(a => a.capabilities || []);
+      const unique = [...new Set(caps)].sort();
+      capSel.innerHTML = '<option value="">Select capability…</option>' +
+        unique.map(c => `<option value="${_esc(c)}">${_esc(c)}</option>`).join('');
+    }
+  } catch (e) {
+    gridEl.innerHTML = `<div style="color:#dc2626;font-size:13px">Failed to load agent mesh: ${_esc(e.message)}</div>`;
+  }
+}
+
+async function meshDispatch() {
+  const cap     = document.getElementById('mesh-dispatch-cap')?.value;
+  const payStr  = document.getElementById('mesh-dispatch-payload')?.value?.trim() || '{}';
+  const resultEl = document.getElementById('mesh-dispatch-result');
+  if (!resultEl) return;
+
+  if (!cap) { resultEl.className = 'mesh-dispatch-result-err'; resultEl.textContent = 'Select a capability first.'; resultEl.classList.remove('hidden'); return; }
+
+  let payload = {};
+  try { payload = JSON.parse(payStr); } catch (_) {
+    resultEl.className = 'mesh-dispatch-result-err';
+    resultEl.textContent = 'Invalid JSON payload.';
+    resultEl.classList.remove('hidden');
+    return;
+  }
+
+  resultEl.className = '';
+  resultEl.textContent = 'Dispatching…';
+  resultEl.classList.remove('hidden');
+
+  try {
+    const res = await _apiFetch('/api/agents/mesh/dispatch', {
+      method: 'POST',
+      body: JSON.stringify({ capability: cap, payload }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Error ${res.status}`);
+
+    resultEl.className = data.error ? 'mesh-dispatch-result-err' : 'mesh-dispatch-result-ok';
+    resultEl.textContent = JSON.stringify(data, null, 2);
+  } catch (e) {
+    resultEl.className = 'mesh-dispatch-result-err';
+    resultEl.textContent = `Dispatch failed: ${e.message}`;
+  }
+}
+
+// ── Platform auth integration ─────────────────────────────────────────────────
+
+function _platformPostAuth() {
+  _refreshReviewBadge();
+  _dashLoaded = false;
+  _kgPageLoaded = false;
+  _intelLoaded = false;
+  _meshLoaded = false;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  setTimeout(_refreshReviewBadge, 1500);
+});
+

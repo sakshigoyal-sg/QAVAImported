@@ -112,6 +112,32 @@
     Knowledge Base
   </a>
 
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">PLATFORM</div>
+  <a class="nav-item" onclick="navigateTo('platform-dash'); platformDashInit();" data-page="platform-dash">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    Platform Dashboard
+    <span class="ng-nav-badge">NEW</span>
+  </a>
+  <a class="nav-item" onclick="navigateTo('platform-kg'); platformKgInit();" data-page="platform-kg">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>
+    Knowledge Graph
+  </a>
+  <a class="nav-item" onclick="navigateTo('platform-intel'); platformIntelInit();" data-page="platform-intel">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Release Intelligence
+    <span class="ng-nav-badge">NEW</span>
+  </a>
+  <a class="nav-item" onclick="navigateTo('platform-review'); platformReviewInit();" data-page="platform-review">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    SME Review Queue
+    <span class="review-nav-badge hidden" id="sidebar-review-badge">0</span>
+  </a>
+  <a class="nav-item" onclick="navigateTo('platform-mesh'); platformMeshInit();" data-page="platform-mesh">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+    Agent Mesh
+  </a>
+
   <!-- User info + sign out -->
   <div class="sidebar-user hidden" id="sidebar-user">
     <div class="sidebar-user-avatar" id="sidebar-avatar">?</div>
@@ -295,7 +321,7 @@
       <!-- Upload section (default) -->
       <div id="tg-upload-section" style="margin-top:14px">
       <div class="drop-zone" id="tg-drop-zone" onclick="document.getElementById('tg-file-input').click()">
-        <input type="file" id="tg-file-input" accept=".pdf,.docx,.doc,.xlsx,.xls,.zip" style="display:none" multiple onchange="tgOnFileSelected(event)" />
+        <input type="file" id="tg-file-input" accept=".pdf,.docx,.doc,.xlsx,.xls,.zip,.apk" style="display:none" multiple onchange="tgOnFileSelected(event)" />
         <div class="drop-icon" id="tg-drop-icon">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
         </div>
@@ -829,6 +855,7 @@
             <div class="field-group">
               <label class="field-label">Training Type</label>
               <select id="kb-upload-type" class="field-input" onchange="kbUploadTypeChanged()">
+                <option value="smart_extract">&#129302; AI Smart Extract (Any Format)</option>
                 <option value="test_cases">Test Cases (Excel / CSV)</option>
                 <option value="business_process">Business Process Doc (PDF / Word)</option>
                 <option value="test_generation">Existing KB Export — Test Generation (JSON)</option>
@@ -854,7 +881,7 @@
             <div class="field-group" style="flex:2">
               <label class="field-label" id="kb-file-label">File</label>
               <label class="kb-upload-zone" id="kb-drop-zone">
-                <input type="file" id="kb-file-input" accept=".xlsx,.xls,.csv" style="display:none" onchange="kbOnFile(event)" />
+                <input type="file" id="kb-file-input" accept=".pdf,.docx,.doc,.xlsx,.xls,.csv,.txt" style="display:none" onchange="kbOnFile(event)" />
                 <span class="kb-upload-icon">&#128196;</span>
                 <span class="drop-text">Click to select file</span>
               </label>
@@ -2105,6 +2132,258 @@
 
 </div><!-- /page-copilot-admin -->
 
+
+<!-- ─────────────── PAGE: PLATFORM DASHBOARD ─────────────── -->
+<div id="page-platform-dash" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">AI Platform Intelligence</div>
+      <h1 class="page-title">Platform Dashboard</h1>
+      <p class="page-subtitle">Knowledge graph health, module coverage, and quality telemetry across all Oracle modules</p>
+    </div>
+    <button class="btn-outline" style="align-self:flex-start" onclick="platformDashRefresh()">&#8635; Refresh</button>
+  </div>
+
+  <!-- KG + Telemetry stats -->
+  <div class="stats-row" id="dash-stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+    <div class="stat-card"><div class="stat-value" id="dash-stat-entities">—</div><div class="stat-label">KG Entities</div></div>
+    <div class="stat-card"><div class="stat-value" id="dash-stat-edges">—</div><div class="stat-label">KG Edges</div></div>
+    <div class="stat-card"><div class="stat-value" id="dash-stat-modules-strong">—</div><div class="stat-label">Well-Covered Modules</div></div>
+    <div class="stat-card"><div class="stat-value" id="dash-stat-modules-gap">—</div><div class="stat-label">Coverage Gaps</div></div>
+  </div>
+
+  <!-- Entity type breakdown -->
+  <div class="card" style="margin-top:16px">
+    <div class="card-title" style="margin-bottom:12px">Knowledge Graph Composition</div>
+    <div id="dash-entity-breakdown" class="platform-entity-grid">
+      <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Module Coverage Heatmap -->
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="card-title" style="margin:0">Module Coverage Heatmap</div>
+      <div class="platform-heatmap-legend">
+        <span class="platform-legend-dot strong"></span>Strong (10+)
+        <span class="platform-legend-dot partial"></span>Partial (3–9)
+        <span class="platform-legend-dot gap"></span>Gap (0–2)
+      </div>
+    </div>
+    <div id="dash-heatmap" class="platform-heatmap-grid">
+      <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+    </div>
+  </div>
+</div><!-- /page-platform-dash -->
+
+
+<!-- ─────────────── PAGE: KNOWLEDGE GRAPH ─────────────── -->
+<div id="page-platform-kg" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Entity Relationship Layer</div>
+      <h1 class="page-title">Knowledge Graph</h1>
+      <p class="page-subtitle">Browse entities, relationships, and test case coverage seeded from 69 KB entries — 186 entities, 322 edges</p>
+    </div>
+    <button class="btn-outline" style="align-self:flex-start" onclick="platformKgRefresh()">&#8635; Refresh</button>
+  </div>
+
+  <!-- Stats -->
+  <div id="kg-stats-bar" class="platform-kg-stats-bar">
+    <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+  </div>
+
+  <!-- Entity type pills + search -->
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <div class="card-title" style="margin:0">Browse Entities</div>
+      <div id="kg-type-pills" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:14px">
+      <input type="text" id="kg-search-input" class="field-input" placeholder="Search entity name…" style="max-width:280px" oninput="kgSearch()" />
+      <select id="kg-type-select" class="field-input" style="max-width:180px" onchange="kgSearch()">
+        <option value="module">Modules</option>
+        <option value="test_case">Test Cases</option>
+        <option value="release">Releases</option>
+        <option value="change">Changes</option>
+        <option value="process">Processes</option>
+        <option value="kb_entry">KB Entries</option>
+        <option value="ai_agent">AI Agents</option>
+        <option value="integration">Integrations</option>
+      </select>
+    </div>
+    <div id="kg-entity-results">
+      <div style="color:var(--ib-text-2);font-size:13px">Select a type to browse entities.</div>
+    </div>
+  </div>
+
+  <!-- Coverage heatmap -->
+  <div class="card" style="margin-top:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="card-title" style="margin:0">51-Module Coverage Grid</div>
+      <div class="platform-heatmap-legend">
+        <span class="platform-legend-dot strong"></span>Strong
+        <span class="platform-legend-dot partial"></span>Partial
+        <span class="platform-legend-dot gap"></span>Gap
+      </div>
+    </div>
+    <div id="kg-heatmap" class="platform-heatmap-grid">
+      <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+    </div>
+  </div>
+</div><!-- /page-platform-kg -->
+
+
+<!-- ─────────────── PAGE: RELEASE INTELLIGENCE ─────────────── -->
+<div id="page-platform-intel" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Oracle Release Comparison Engine</div>
+      <h1 class="page-title">Release Intelligence</h1>
+      <p class="page-subtitle">Compare any two Oracle Fusion releases — module deltas, severity breakdown, AI agent changes, and upgrade complexity score</p>
+    </div>
+  </div>
+
+  <!-- Compare controls -->
+  <div class="card">
+    <div class="card-title" style="margin-bottom:14px">Compare Releases</div>
+    <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+      <div class="field-group" style="flex:0 0 180px">
+        <label class="field-label">From Release</label>
+        <select id="intel-from-release" class="field-input">
+          <option value="">Loading…</option>
+        </select>
+      </div>
+      <div style="padding-bottom:9px;color:var(--ib-text-2);font-size:18px">&rarr;</div>
+      <div class="field-group" style="flex:0 0 180px">
+        <label class="field-label">To Release</label>
+        <select id="intel-to-release" class="field-input">
+          <option value="">Loading…</option>
+        </select>
+      </div>
+      <div class="field-group" style="flex:0 0 auto">
+        <label class="field-label">&nbsp;</label>
+        <button class="btn-primary" onclick="intelCompare()" id="intel-compare-btn">Compare Releases</button>
+      </div>
+    </div>
+    <div id="intel-compare-msg" style="font-size:13px;color:var(--ib-text-2);margin-top:10px;display:none"></div>
+  </div>
+
+  <!-- Delta results -->
+  <div id="intel-results" class="hidden">
+    <!-- Summary bar -->
+    <div class="stats-row" id="intel-summary-stats" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:16px"></div>
+
+    <!-- High-severity modules -->
+    <div class="card" id="intel-high-sev-card" style="margin-top:16px;display:none">
+      <div class="card-title" style="margin-bottom:12px">&#9888; High-Severity Module Changes</div>
+      <div id="intel-high-sev-list"></div>
+    </div>
+
+    <!-- All module deltas -->
+    <div class="card" style="margin-top:16px">
+      <div class="card-title" style="margin-bottom:12px">Module-Level Deltas</div>
+      <div id="intel-module-list"></div>
+    </div>
+
+    <!-- AI agent changes -->
+    <div class="card" id="intel-ai-card" style="margin-top:16px;display:none">
+      <div class="card-title" style="margin-bottom:12px">&#129302; AI Agent Changes</div>
+      <div id="intel-ai-list"></div>
+    </div>
+  </div>
+</div><!-- /page-platform-intel -->
+
+
+<!-- ─────────────── PAGE: SME REVIEW QUEUE ─────────────── -->
+<div id="page-platform-review" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Human-in-the-Loop Quality Gate</div>
+      <h1 class="page-title">SME Review Queue</h1>
+      <p class="page-subtitle">Approve or reject AI-generated KB entries to raise confidence scores and build a verified knowledge corpus</p>
+    </div>
+    <button class="btn-outline" style="align-self:flex-start" onclick="platformReviewRefresh()">&#8635; Refresh</button>
+  </div>
+
+  <!-- Access denied notice (for non-admin users) -->
+  <div id="review-access-denied" class="card hidden" style="margin-top:0">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:28px">&#128274;</span>
+      <div>
+        <div class="card-title" style="margin-bottom:4px">Permission Required</div>
+        <div style="font-size:13px;color:var(--ib-text-2)">SME Review requires <strong>project_admin</strong> role or above. Contact your administrator to request access.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Queue list -->
+  <div class="card" id="review-queue-card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div class="card-title" style="margin:0">Pending Reviews <span class="review-count-badge" id="review-count-badge">0</span></div>
+    </div>
+    <div id="review-queue-list">
+      <div style="color:var(--ib-text-2);font-size:13px">Loading review queue…</div>
+    </div>
+  </div>
+
+  <!-- Reject modal -->
+  <div id="review-reject-modal" class="modal-overlay hidden">
+    <div class="modal-box" style="max-width:440px">
+      <div class="modal-header"><div class="modal-title">Reject KB Entry</div></div>
+      <div class="modal-body">
+        <label class="field-label">Reason <span class="required">*</span></label>
+        <textarea id="review-reject-reason" class="field-input" rows="3" placeholder="Why is this entry being rejected?"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" onclick="reviewRejectClose()">Cancel</button>
+        <button class="btn-primary" style="background:#dc2626" onclick="reviewRejectConfirm()">Confirm Reject</button>
+      </div>
+    </div>
+  </div>
+</div><!-- /page-platform-review -->
+
+
+<!-- ─────────────── PAGE: AGENT MESH ─────────────── -->
+<div id="page-platform-mesh" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Autonomous Agent Infrastructure</div>
+      <h1 class="page-title">Agent Mesh</h1>
+      <p class="page-subtitle">Peer-to-peer agent network with capability-indexed routing — dispatch capabilities directly from the portal</p>
+    </div>
+    <button class="btn-outline" style="align-self:flex-start" onclick="platformMeshRefresh()">&#8635; Refresh</button>
+  </div>
+
+  <!-- Agents grid -->
+  <div id="mesh-agents-grid" class="platform-mesh-grid">
+    <div style="color:var(--ib-text-2);font-size:13px">Loading…</div>
+  </div>
+
+  <!-- Dispatch panel -->
+  <div class="card" style="margin-top:16px">
+    <div class="card-title" style="margin-bottom:14px">Dispatch a Capability</div>
+    <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+      <div class="field-group" style="flex:0 0 240px">
+        <label class="field-label">Capability</label>
+        <select id="mesh-dispatch-cap" class="field-input">
+          <option value="">Select capability…</option>
+        </select>
+      </div>
+      <div class="field-group" style="flex:1;min-width:220px">
+        <label class="field-label">Payload JSON <span class="optional-tag">optional</span></label>
+        <input type="text" id="mesh-dispatch-payload" class="field-input" placeholder='{"key": "value"}' />
+      </div>
+      <div class="field-group" style="flex:0 0 auto">
+        <label class="field-label">&nbsp;</label>
+        <button class="btn-primary" onclick="meshDispatch()">&#9654; Dispatch</button>
+      </div>
+    </div>
+    <div id="mesh-dispatch-result" class="hidden" style="margin-top:14px;font-size:13px"></div>
+  </div>
+</div><!-- /page-platform-mesh -->
+
+
 </main>
 
 <script src="portal.js"></script>
@@ -2183,5 +2462,84 @@
   </div>
   <button class="training-toast-close" onclick="document.getElementById('training-toast').classList.add('hidden')" title="Dismiss">&#10005;</button>
 </div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     Test Case Detail Modal
+     Opens when user clicks "View Test Cases" on a completed job.
+     JS: tcModalOpen() / tcModalClose() / tcModalNav() / tcToggleStep()
+     ══════════════════════════════════════════════════════════════ -->
+<div id="tc-detail-modal" class="tc-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tc-modal-title">
+  <div class="tc-modal-box">
+
+    <!-- Header -->
+    <div class="tc-modal-header">
+      <div class="tc-modal-header-left">
+        <span class="tc-modal-eyebrow" id="tc-modal-eyebrow">Test Case</span>
+        <h2 class="tc-modal-title" id="tc-modal-title">Loading…</h2>
+        <div class="tc-modal-meta" id="tc-modal-meta"></div>
+      </div>
+      <div class="tc-modal-header-right">
+        <div class="tc-modal-badges" id="tc-modal-badges"></div>
+        <button class="tc-modal-close-btn" onclick="tcModalClose()" title="Close">&#10005;</button>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="tc-modal-body">
+
+      <!-- Steps table -->
+      <div class="tc-table-wrapper">
+        <table class="tc-steps-table">
+          <thead>
+            <tr>
+              <th class="tc-col-num">#</th>
+              <th class="tc-col-action">Action / Step</th>
+              <th class="tc-col-expected">Expected Result</th>
+              <th class="tc-col-actual">Actual Result</th>
+              <th class="tc-col-status">Pass / Fail</th>
+            </tr>
+          </thead>
+          <tbody id="tc-steps-tbody">
+            <!-- Rows injected by _tcRender() -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Test Data section (hidden when empty) -->
+      <div id="tc-test-data-section" class="tc-section hidden">
+        <h3 class="tc-section-title">Test Data</h3>
+        <pre id="tc-test-data-content" class="tc-test-data"></pre>
+      </div>
+
+      <!-- Expected Result (top-level, shown when no step-level) -->
+      <div id="tc-expected-result-section" class="tc-section hidden">
+        <h3 class="tc-section-title">Expected Outcome</h3>
+        <div id="tc-expected-result-content" class="tc-expected-result"></div>
+      </div>
+
+      <!-- Screenshot placeholder (populated on failure) -->
+      <div id="tc-screenshot-section" class="tc-section hidden">
+        <h3 class="tc-section-title">Failure Screenshot</h3>
+        <div id="tc-screenshot-content" class="tc-screenshot-placeholder">
+          No screenshot captured — attach manually if required.
+        </div>
+      </div>
+
+    </div><!-- /body -->
+
+    <!-- Footer: navigation + counter -->
+    <div class="tc-modal-footer">
+      <div class="tc-modal-nav">
+        <button class="btn-ghost" id="tc-prev-btn" onclick="tcModalNav(-1)" disabled>&#8592; Prev</button>
+        <span class="tc-modal-counter" id="tc-modal-counter">1 / 1</span>
+        <button class="btn-ghost" id="tc-next-btn" onclick="tcModalNav(1)" disabled>Next &#8594;</button>
+      </div>
+      <button class="btn-secondary" onclick="tcModalClose()">Close</button>
+    </div>
+
+  </div><!-- /tc-modal-box -->
+</div><!-- /tc-detail-modal -->
+
+
 </body>
 </html>
