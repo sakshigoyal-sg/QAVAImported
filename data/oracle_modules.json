@@ -1,0 +1,261 @@
+{
+  "_meta": {
+    "description": "Oracle Fusion Cloud module context \u2014 nav paths, roles, test data, and notes per pillar.",
+    "last_updated": "2026-03",
+    "release": "26A",
+    "total_modules": 107
+  },
+  "Finance": {
+    "nav_base": "Navigator > Financials",
+    "color": "#1d4ed8",
+    "modules": [
+      "General Ledger",
+      "Accounts Payable",
+      "Accounts Receivable",
+      "Fixed Assets",
+      "Cash Management",
+      "Expenses",
+      "Revenue Management",
+      "Tax Management",
+      "Joint Venture Management",
+      "Advanced Financial Controls",
+      "Advanced Access Controls",
+      "Planning and Budgeting",
+      "Financial Consolidation",
+      "Accounting Hub",
+      "Payment Processing",
+      "Intercompany Processing",
+      "U.S. Federal Financials",
+      "Local Compliance and Reporting",
+      "Financial Reporting",
+      "Self Service Financials"
+    ],
+    "module_count": 20,
+    "roles": [
+      "General Accountant",
+      "Financial Analyst",
+      "AP Specialist",
+      "AR Specialist",
+      "Controller",
+      "Payables Manager"
+    ],
+    "key_processes": [
+      "Journal Entry",
+      "Account Reconciliation",
+      "Period Close",
+      "AP Invoice",
+      "AR Invoice",
+      "Payments"
+    ]
+  },
+  "HCM": {
+    "nav_base": "Navigator > My Client Groups",
+    "color": "#7c3aed",
+    "modules": [
+      "Global Human Resources",
+      "Workforce Structures",
+      "Employment",
+      "Person Management",
+      "Payroll",
+      "Benefits",
+      "Compensation",
+      "Talent Management",
+      "Performance Management",
+      "Goal Management",
+      "Succession Management",
+      "Profile Management",
+      "Recruiting",
+      "Learning and Development",
+      "Dynamic Skills",
+      "Opportunity Marketplace",
+      "Journeys",
+      "Document Records",
+      "Workforce Directory",
+      "HCM Data Loader",
+      "HCM Common",
+      "Oracle Me Employee Experience"
+    ],
+    "module_count": 22,
+    "roles": [
+      "HR Specialist",
+      "Line Manager",
+      "Employee",
+      "Payroll Administrator",
+      "Benefits Administrator",
+      "Recruiter"
+    ],
+    "key_processes": [
+      "Hire Employee",
+      "Manage Compensation",
+      "Performance Management",
+      "Absence Management",
+      "Payroll Processing"
+    ]
+  },
+  "SCM": {
+    "nav_base": "Navigator > Supply Chain Execution",
+    "color": "#0891b2",
+    "modules": [
+      "Inventory Management",
+      "Order Management",
+      "Demand Management",
+      "Supply Planning",
+      "Replenishment Planning",
+      "Sales and Operations Planning",
+      "Product Lifecycle Management",
+      "Maintenance",
+      "Service Logistics",
+      "Transportation Management",
+      "Warehouse Management",
+      "Global Trade Management",
+      "Supply Chain Collaboration",
+      "Supply Chain Orchestration",
+      "Cost Management",
+      "Backlog Management",
+      "Configure to Order",
+      "Production Scheduling",
+      "Receiving",
+      "Fiscal Document Capture"
+    ],
+    "module_count": 20,
+    "roles": [
+      "Warehouse Manager",
+      "Inventory Analyst",
+      "Shipping Clerk",
+      "Receiving Clerk",
+      "Supply Chain Manager"
+    ],
+    "key_processes": [
+      "Inventory Management",
+      "Order Fulfillment",
+      "Shipping",
+      "Returns",
+      "Cycle Count"
+    ]
+  },
+  "Procurement": {
+    "nav_base": "Navigator > Procurement",
+    "color": "#d97706",
+    "modules": [
+      "Purchasing",
+      "Sourcing",
+      "Supplier Management",
+      "Procurement Contracts",
+      "Self Service Procurement",
+      "Supplier Qualification Management",
+      "Spend Classification",
+      "Common Procurement"
+    ],
+    "module_count": 8,
+    "roles": [
+      "Buyer",
+      "Procurement Manager",
+      "Requester",
+      "Approver",
+      "Receiving Agent"
+    ],
+    "key_processes": [
+      "Create Purchase Order",
+      "Manage Requisitions",
+      "Supplier Management",
+      "Receiving",
+      "Agreements"
+    ]
+  },
+  "Projects": {
+    "nav_base": "Navigator > Projects",
+    "color": "#16a34a",
+    "modules": [
+      "Project Management",
+      "Project Costing",
+      "Project Billing",
+      "Grant Management",
+      "Resource Management",
+      "Project Planning and Scheduling",
+      "Project Asset Management",
+      "Program Management"
+    ],
+    "module_count": 8,
+    "roles": [
+      "Project Manager",
+      "Project Accountant",
+      "Team Member",
+      "Resource Manager",
+      "Project Executive"
+    ],
+    "key_processes": [
+      "Create Project",
+      "Task Management",
+      "Time and Labor",
+      "Project Billing",
+      "Cost Management"
+    ]
+  },
+  "Manufacturing": {
+    "nav_base": "Navigator > Manufacturing and Supply Chain",
+    "color": "#dc2626",
+    "modules": [
+      "Manufacturing",
+      "Quality Management",
+      "Process Manufacturing",
+      "Mobile Manufacturing",
+      "Flow Manufacturing",
+      "IoT and Smart Manufacturing"
+    ],
+    "module_count": 6,
+    "roles": [
+      "Production Supervisor",
+      "Shop Floor Worker",
+      "Quality Inspector",
+      "Manufacturing Engineer"
+    ],
+    "key_processes": [
+      "Work Order",
+      "Production Scheduling",
+      "Quality Inspection",
+      "BOM Management",
+      "Dispatch"
+    ]
+  },
+  "CX": {
+    "nav_base": "Navigator > Sales / Service",
+    "color": "#db2777",
+    "modules": [
+      "Sales Force Automation",
+      "Configure Price Quote",
+      "Subscription Management",
+      "B2B Commerce",
+      "Customer Data Management",
+      "Sales Performance Management",
+      "Incentive Compensation",
+      "Enterprise Contracts",
+      "Service Center",
+      "Help Desk",
+      "Field Service",
+      "Knowledge Management",
+      "Digital Customer Service",
+      "Intelligent Advisor",
+      "Service Request Management",
+      "Case Management"
+    ],
+    "module_count": 16,
+    "roles": [],
+    "key_processes": []
+  },
+  "Platform": {
+    "nav_base": "Common",
+    "color": "#6b7280",
+    "modules": [
+      "Applications Security",
+      "Configuration and Extensibility",
+      "Fusion AI",
+      "Reporting and Analytics",
+      "User Experience (Redwood)",
+      "Data Integration",
+      "Collaboration Messaging"
+    ],
+    "module_count": 7,
+    "roles": [],
+    "key_processes": []
+  }
+}

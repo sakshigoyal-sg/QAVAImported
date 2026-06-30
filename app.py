@@ -3555,11 +3555,11 @@ async def copilot_admin_trigger_ingestion(
     user_role = current_user.get("role", "user")
     if user_role not in ("admin", "super_admin"):
         raise HTTPException(403, "Admin access required to trigger ingestion")
-    if run_type not in ("full", "incremental"):
-        raise HTTPException(400, "run_type must be 'full' or 'incremental'")
+    if run_type not in ("full", "incremental", "product_docs", "release"):
+        raise HTTPException(400, "run_type must be 'full', 'incremental', 'product_docs', or 'release'")
     try:
         from core.copilot.ingestion.scheduler import trigger_manual, is_running
-        if is_running():
+        if run_type not in ("product_docs", "release") and is_running():
             return {"status": "already_running", "message": "Ingestion is already in progress"}
         started = trigger_manual(run_type)
         if started:
@@ -3568,6 +3568,62 @@ async def copilot_admin_trigger_ingestion(
     except Exception as e:
         logger.error("[Copilot] Ingestion trigger error: %s", e)
         raise HTTPException(500, f"Failed to trigger ingestion: {e}")
+
+
+@app.post("/api/copilot/admin/ingest/product-docs")
+async def copilot_ingest_product_docs(
+    pillar: str = "",
+    guide: str = "",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Trigger Oracle product documentation ingestion in the background.
+    Crawls Using/Implementing guides for all ~75 priority guides across 7 pillars.
+    Optional filters: pillar (e.g. 'HCM', 'Financials', 'SCM') or guide code (e.g. 'faugl').
+    Requires admin or super_admin role.
+    """
+    user_role = current_user.get("role", "user")
+    if user_role not in ("admin", "super_admin"):
+        raise HTTPException(403, "Admin access required")
+    try:
+        import threading
+        from core.copilot.ingestion.oracle_product_docs_ingester import (
+            run_product_docs_ingestion, GUIDE_CATALOG
+        )
+
+        def _run():
+            run_product_docs_ingestion(pillar_filter=pillar, guide_filter=guide)
+
+        t = threading.Thread(target=_run, daemon=True, name="product_docs_api")
+        t.start()
+        guides_in_scope = len([g for g in GUIDE_CATALOG
+                                if (not pillar or g[2].lower() == pillar.lower())
+                                and (not guide or g[0] == guide)])
+        return {
+            "status": "started",
+            "guides_in_scope": guides_in_scope,
+            "pillar_filter": pillar or "all",
+            "guide_filter": guide or "all",
+            "message": f"Ingesting {guides_in_scope} Oracle product docs guides in background",
+        }
+    except Exception as e:
+        logger.error("[Copilot] Product docs trigger error: %s", e)
+        raise HTTPException(500, f"Failed to trigger product docs ingestion: {e}")
+
+
+@app.get("/api/copilot/admin/ingest/product-docs/catalog")
+async def copilot_product_docs_catalog(current_user: dict = Depends(get_current_user)):
+    """List all guide codes in the product docs catalog."""
+    try:
+        from core.copilot.ingestion.oracle_product_docs_ingester import GUIDE_CATALOG
+        by_pillar: dict = {}
+        for code, title, pillar, product, url in GUIDE_CATALOG:
+            if pillar not in by_pillar:
+                by_pillar[pillar] = []
+            by_pillar[pillar].append({"code": code, "title": title, "product": product})
+        return {"total": len(GUIDE_CATALOG), "by_pillar": by_pillar}
+    except Exception as e:
+        return {"error": str(e)}
 
 
 @app.get("/api/copilot/admin/ingest/status")
@@ -3640,6 +3696,77 @@ async def release_ingestion_status(current_user: dict = Depends(get_current_user
             "releases": releases,
             "auto_ingest_releases": AUTO_INGEST_RELEASES,
         }
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.post("/api/readiness/ingest")
+async def readiness_ingest_trigger(
+    background_tasks: BackgroundTasks,
+    releases: Optional[str] = None,
+    pillars:  Optional[str] = None,
+    force:    bool = False,
+    fetch_details: bool = False,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Trigger a crawl of Oracle Cloud readiness What's New documentation.
+    Persists structured KB entries from all product guides.
+    - releases: comma-separated e.g. "26A,26B,26C" (default: all recent)
+    - pillars:  comma-separated e.g. "HCM,Finance" (default: all)
+    - force:    re-ingest even if already done
+    - fetch_details: also fetch individual feature description pages (slower)
+    """
+    try:
+        from core.copilot.ingestion.oracle_readiness_ingester import ingest_all_readiness, get_status
+        status = get_status()
+        if status.get("running"):
+            return {"status": "already_running", "current": status}
+
+        rel_list   = [r.strip().upper() for r in releases.split(",")] if releases else None
+        pillar_list = [p.strip() for p in pillars.split(",")]  if pillars  else None
+
+        def _run():
+            ingest_all_readiness(
+                releases=rel_list,
+                pillars=pillar_list,
+                force=force,
+                fetch_details=fetch_details,
+                max_workers=3,
+            )
+
+        background_tasks.add_task(_run)
+        return {
+            "status": "started",
+            "releases": rel_list or "all",
+            "pillars":  pillar_list or "all",
+            "force":    force,
+            "message":  "Readiness docs ingestion started. Poll /api/readiness/status for progress.",
+        }
+    except Exception as e:
+        logger.exception("Error starting readiness ingestion")
+        raise HTTPException(500, str(e))
+
+
+@app.get("/api/readiness/status")
+async def readiness_ingest_status(current_user: dict = Depends(get_current_user)):
+    """Return current state of Oracle readiness docs ingestion."""
+    try:
+        from core.copilot.ingestion.oracle_readiness_ingester import get_status
+        return get_status()
+    except Exception as e:
+        return {"error": str(e)}
+
+
+@app.get("/api/readiness/catalog")
+async def readiness_catalog(current_user: dict = Depends(get_current_user)):
+    """List all guides in the ingestion catalog."""
+    try:
+        from core.copilot.ingestion.oracle_readiness_ingester import _GUIDE_CATALOG
+        by_release: dict = {}
+        for area, release, dirp, pillar, prod in _GUIDE_CATALOG:
+            by_release.setdefault(release, []).append({"pillar": pillar, "product": prod, "area": area})
+        return {"total": len(_GUIDE_CATALOG), "by_release": by_release}
     except Exception as e:
         return {"error": str(e)}
 
@@ -3878,16 +4005,17 @@ async def kg_stats(current_user: dict = Depends(get_current_user)):
 async def kg_entities(
     entity_type: str,
     name: str = "",
-    limit: int = 50,
+    limit: int = 200,
+    pillar: str = "",
     current_user: dict = Depends(get_current_user),
 ):
-    """Search entities by type and optional name substring."""
+    """Search entities by type and optional name substring or pillar."""
     from core.knowledge_graph import KnowledgeGraph, EntityType
     try:
         et = EntityType(entity_type)
     except ValueError:
         raise HTTPException(status_code=400, detail=f"Unknown entity_type '{entity_type}'")
-    return KnowledgeGraph().find_entities(et, name_contains=name, limit=limit)
+    return KnowledgeGraph().find_entities(et, name_contains=name, limit=limit, pillar=pillar)
 
 
 @app.get("/api/knowledge-graph/coverage")

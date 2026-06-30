@@ -2139,40 +2139,51 @@
     <div>
       <div class="page-eyebrow">AI Platform Intelligence</div>
       <h1 class="page-title">Platform Dashboard</h1>
-      <p class="page-subtitle">Knowledge graph health, module coverage, and quality telemetry across all Oracle modules</p>
+      <p class="page-subtitle">Knowledge graph health, module coverage, and entity composition across your Oracle AI knowledge base</p>
     </div>
     <button class="btn-outline" style="align-self:flex-start" onclick="platformDashRefresh()">&#8635; Refresh</button>
   </div>
 
-  <!-- KG + Telemetry stats -->
+  <!-- Top-level KG stats -->
   <div class="stats-row" id="dash-stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
     <div class="stat-card"><div class="stat-value" id="dash-stat-entities">—</div><div class="stat-label">KG Entities</div></div>
-    <div class="stat-card"><div class="stat-value" id="dash-stat-edges">—</div><div class="stat-label">KG Edges</div></div>
+    <div class="stat-card"><div class="stat-value" id="dash-stat-edges">—</div><div class="stat-label">KG Relationships</div></div>
     <div class="stat-card"><div class="stat-value" id="dash-stat-modules-strong">—</div><div class="stat-label">Well-Covered Modules</div></div>
-    <div class="stat-card"><div class="stat-value" id="dash-stat-modules-gap">—</div><div class="stat-label">Coverage Gaps</div></div>
+    <div class="stat-card"><div class="stat-value" id="dash-stat-modules-gap">—</div><div class="stat-label">Modules Need Coverage</div></div>
   </div>
 
-  <!-- Entity type breakdown -->
-  <div class="card" style="margin-top:16px">
-    <div class="card-title" style="margin-bottom:12px">Knowledge Graph Composition</div>
-    <div id="dash-entity-breakdown" class="platform-entity-grid">
-      <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
-    </div>
-  </div>
+  <!-- 2-column: composition (left) | heatmap (right) -->
+  <div class="platform-2col" style="margin-top:16px">
 
-  <!-- Module Coverage Heatmap -->
-  <div class="card" style="margin-top:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <div class="card-title" style="margin:0">Module Coverage Heatmap</div>
-      <div class="platform-heatmap-legend">
-        <span class="platform-legend-dot strong"></span>Strong (10+)
-        <span class="platform-legend-dot partial"></span>Partial (3–9)
-        <span class="platform-legend-dot gap"></span>Gap (0–2)
+    <!-- Left: Entity composition breakdown -->
+    <div class="card">
+      <div class="card-title" style="margin-bottom:16px">Knowledge Graph Composition</div>
+      <div id="dash-entity-breakdown">
+        <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+      </div>
+      <div id="dash-kg-note" style="margin-top:16px;font-size:12px;color:var(--ib-text-2);display:none">
+        The Knowledge Graph is built from impact analysis and test generation jobs you run. Run more jobs to expand coverage.
       </div>
     </div>
-    <div id="dash-heatmap" class="platform-heatmap-grid">
-      <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+
+    <!-- Right: Module Coverage Heatmap -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="card-title" style="margin:0">Module Coverage</div>
+        <div class="platform-heatmap-legend">
+          <span class="platform-legend-dot strong"></span>10+ TCs
+          <span class="platform-legend-dot partial"></span>3–9
+          <span class="platform-legend-dot gap"></span>&lt;3
+        </div>
+      </div>
+      <div id="dash-heatmap" class="platform-heatmap-grid">
+        <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+      </div>
+      <div style="margin-top:12px;font-size:11px;color:var(--ib-text-2)">
+        Coverage is measured by test cases in the Knowledge Graph per Oracle module. Add more impact analysis jobs to improve coverage.
+      </div>
     </div>
+
   </div>
 </div><!-- /page-platform-dash -->
 
@@ -2188,49 +2199,60 @@
     <button class="btn-outline" style="align-self:flex-start" onclick="platformKgRefresh()">&#8635; Refresh</button>
   </div>
 
-  <!-- Stats (uses standard stats-row / stat-card pattern) -->
+  <!-- Stats row (dynamically populated) -->
   <div id="kg-stats-bar" class="stats-row" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))">
     <div class="stat-card"><div class="stat-value">—</div><div class="stat-label">Entities</div></div>
   </div>
 
-  <!-- Entity type pills + search -->
-  <div class="card" style="margin-top:16px">
-    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px">
-      <div class="card-title" style="margin:0">Browse Entities</div>
-      <div id="kg-type-pills" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-    </div>
-    <div style="display:flex;gap:8px;margin-bottom:14px">
-      <input type="text" id="kg-search-input" class="field-input" placeholder="Search entity name…" style="max-width:280px" oninput="kgSearch()" />
-      <select id="kg-type-select" class="field-input" style="max-width:200px" onchange="kgSearch()">
-        <option value="test_case">Test Cases</option>
-        <option value="kb_entry">KB Entries</option>
-        <option value="module">Modules</option>
-        <option value="release">Releases</option>
-        <option value="e2e_scenario">E2E Scenarios</option>
-        <option value="change">Changes</option>
-        <option value="process">Processes</option>
-        <option value="ai_agent">AI Agents</option>
-        <option value="integration">Integrations</option>
-      </select>
-    </div>
-    <div id="kg-entity-results">
-      <div style="color:var(--ib-text-2);font-size:13px">Select a type to browse entities.</div>
-    </div>
-  </div>
+  <!-- Pillar module strip -->
+  <div id="kg-pillar-strip" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;margin-bottom:4px"></div>
 
-  <!-- Coverage heatmap -->
-  <div class="card" style="margin-top:16px">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-      <div class="card-title" style="margin:0">Module Coverage</div>
-      <div class="platform-heatmap-legend">
-        <span class="platform-legend-dot strong"></span>Strong
-        <span class="platform-legend-dot partial"></span>Partial
-        <span class="platform-legend-dot gap"></span>Gap
+  <!-- 2-column: entity browser (wide left) | coverage heatmap (narrow right) -->
+  <div class="platform-2col kg-2col" style="margin-top:16px">
+
+    <!-- Left: Entity browser (primary, full-featured) -->
+    <div class="card">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
+        <div class="card-title" style="margin:0">Entity Browser</div>
+        <span id="kg-result-count" style="font-size:11px;color:var(--ib-text-2)"></span>
+      </div>
+
+      <!-- Type tab bar -->
+      <div class="platform-type-tabs" id="kg-type-tabs">
+        <button class="platform-type-tab active" data-type="test_case"    onclick="kgTabSelect(this)">Test Cases</button>
+        <button class="platform-type-tab"         data-type="kb_entry"    onclick="kgTabSelect(this)">KB Entries</button>
+        <button class="platform-type-tab"         data-type="module"      onclick="kgTabSelect(this)">Modules</button>
+        <button class="platform-type-tab"         data-type="release"     onclick="kgTabSelect(this)">Releases</button>
+        <button class="platform-type-tab"         data-type="e2e_scenario" onclick="kgTabSelect(this)">E2E Scenarios</button>
+        <button class="platform-type-tab"         data-type="change"      onclick="kgTabSelect(this)">Changes</button>
+      </div>
+
+      <!-- Search -->
+      <div style="margin-bottom:12px">
+        <input type="text" id="kg-search-input" class="field-input" placeholder="Filter by name…" style="max-width:320px" oninput="kgSearch()" />
+      </div>
+
+      <!-- Results table -->
+      <div id="kg-entity-results">
+        <div style="color:var(--ib-text-2);font-size:13px">Loading entities…</div>
       </div>
     </div>
-    <div id="kg-heatmap" class="platform-heatmap-grid">
-      <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+
+    <!-- Right: Module coverage heatmap -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <div class="card-title" style="margin:0">Module Coverage</div>
+      </div>
+      <div class="platform-heatmap-legend" style="margin-bottom:12px">
+        <span class="platform-legend-dot strong"></span>Strong (10+)&nbsp;&nbsp;
+        <span class="platform-legend-dot partial"></span>Partial (3–9)&nbsp;&nbsp;
+        <span class="platform-legend-dot gap"></span>Gap (&lt;3)
+      </div>
+      <div id="kg-heatmap" class="platform-heatmap-grid platform-heatmap-grid--compact">
+        <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+      </div>
     </div>
+
   </div>
 </div><!-- /page-platform-kg -->
 
@@ -2272,25 +2294,48 @@
 
   <!-- Delta results -->
   <div id="intel-results" class="hidden">
-    <!-- Summary bar -->
+    <!-- Summary stats bar -->
     <div class="stats-row" id="intel-summary-stats" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr));margin-top:16px"></div>
 
-    <!-- High-severity modules -->
-    <div class="card" id="intel-high-sev-card" style="margin-top:16px;display:none">
-      <div class="card-title" style="margin-bottom:12px">&#9888; High-Severity Module Changes</div>
-      <div id="intel-high-sev-list"></div>
-    </div>
+    <!-- 2-column results layout -->
+    <div class="platform-2col intel-2col" style="margin-top:16px;align-items:start">
+      <!-- Left: all module deltas with filter -->
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div class="card-title">Module-Level Deltas</div>
+          <span id="intel-module-count" style="font-size:12px;color:var(--ib-text-2)"></span>
+        </div>
+        <!-- Severity filter tabs -->
+        <div class="platform-type-tabs" id="intel-filter-tabs" style="margin-bottom:12px">
+          <button class="platform-type-tab active" data-sev="all" onclick="intelSetFilter(this)">All</button>
+          <button class="platform-type-tab" data-sev="critical" onclick="intelSetFilter(this)">Critical</button>
+          <button class="platform-type-tab" data-sev="high" onclick="intelSetFilter(this)">High</button>
+          <button class="platform-type-tab" data-sev="medium" onclick="intelSetFilter(this)">Medium</button>
+          <button class="platform-type-tab" data-sev="low" onclick="intelSetFilter(this)">Low</button>
+          <button class="platform-type-tab" data-sev="breaking" onclick="intelSetFilter(this)">Breaking</button>
+        </div>
+        <div id="intel-module-list"></div>
+      </div>
 
-    <!-- All module deltas -->
-    <div class="card" style="margin-top:16px">
-      <div class="card-title" style="margin-bottom:12px">Module-Level Deltas</div>
-      <div id="intel-module-list"></div>
-    </div>
+      <!-- Right: high-severity summary + AI agents -->
+      <div>
+        <!-- High-severity callout -->
+        <div class="card" id="intel-high-sev-card" style="display:none">
+          <div class="card-title" style="margin-bottom:10px">&#9888; Critical / High Priority</div>
+          <div id="intel-high-sev-list"></div>
+        </div>
 
-    <!-- AI agent changes -->
-    <div class="card" id="intel-ai-card" style="margin-top:16px;display:none">
-      <div class="card-title" style="margin-bottom:12px">&#129302; AI Agent Changes</div>
-      <div id="intel-ai-list"></div>
+        <!-- AI agent changes -->
+        <div class="card" id="intel-ai-card" style="margin-top:12px;display:none">
+          <div class="card-title" style="margin-bottom:10px">&#129302; AI Agent Changes</div>
+          <div id="intel-ai-list"></div>
+        </div>
+
+        <!-- Empty state for right column -->
+        <div id="intel-right-empty" class="card">
+          <p style="color:var(--ib-text-2);font-size:13px;margin:0">High-severity and AI agent changes will appear here after comparison.</p>
+        </div>
+      </div>
     </div>
   </div>
 </div><!-- /page-platform-intel -->

@@ -17,9 +17,16 @@ logger = logging.getLogger(__name__)
 # ── Cron schedules (configurable via env) ─────────────────────────────────────
 CRON_FULL          = os.environ.get("INGESTION_CRON_FULL",          "0 2 * * 0")   # Sunday 2am
 CRON_INCREMENTAL   = os.environ.get("INGESTION_CRON_INCREMENTAL",   "0 3 * * *")   # Daily 3am
+CRON_RELEASE_CHECK = os.environ.get("INGESTION_CRON_RELEASE_CHECK", "0 6 * * 1")   # Monday 6am
+CRON_PRODUCT_DOCS  = os.environ.get("INGESTION_CRON_PRODUCT_DOCS",  "0 4 * * 0")   # Sunday 4am
+
+# Releases to auto-ingest — add new releases here as Oracle publishes them
+AUTO_INGEST_RELEASES = os.environ.get("AUTO_INGEST_RELEASES", "26B").split(",")
 
 _scheduler: BackgroundScheduler = None
 _ingestion_running: bool = False  # Guard: prevent concurrent runs
+_release_ingestion_running: bool = False
+_product_docs_running: bool = False
 
 
 def run_full_ingestion():
@@ -121,6 +128,50 @@ def run_incremental_ingestion():
         _ingestion_running = False
 
 
+def run_product_docs_ingestion_job(pillar_filter: str = "") -> dict:
+    """
+    Run Oracle product documentation ingestion (all or by pillar).
+    Safe to call from cron or API trigger.
+    """
+    global _product_docs_running
+    if _product_docs_running:
+        logger.info("[Scheduler] Product docs ingestion already running — skipping")
+        return {"skipped": True, "reason": "already_running"}
+    _product_docs_running = True
+    start = time.time()
+    try:
+        from core.copilot.ingestion.oracle_product_docs_ingester import run_product_docs_ingestion
+        logger.info("[Scheduler] Starting Oracle product docs ingestion (pillar=%s)...", pillar_filter or "all")
+        stats = run_product_docs_ingestion(pillar_filter=pillar_filter)
+        duration = time.time() - start
+        stats["duration_seconds"] = duration
+        try:
+            loop = asyncio.new_event_loop()
+            from core.database import log_ingestion_run
+            loop.run_until_complete(log_ingestion_run(
+                run_type="product_docs",
+                sources_found=stats.get("guides_attempted", 0),
+                sources_ingested=stats.get("guides_completed", 0),
+                chunks_created=stats.get("chunks_total", 0),
+                redwood_items=0,
+                errors=stats.get("errors", 0),
+                duration_seconds=duration,
+                summary=stats,
+            ))
+            loop.close()
+        except Exception as e:
+            logger.warning("[Scheduler] Could not log product docs run: %s", e)
+        logger.info("[Scheduler] Product docs done in %.0fs — %d guides, %d chapters, %d chunks",
+                    duration, stats.get("guides_completed", 0),
+                    stats.get("chapters_ingested", 0), stats.get("chunks_total", 0))
+        return stats
+    except Exception as e:
+        logger.error("[Scheduler] Product docs ingestion failed: %s", e)
+        return {"success": False, "error": str(e)}
+    finally:
+        _product_docs_running = False
+
+
 def start_scheduler() -> BackgroundScheduler:
     """
     Start the APScheduler with ingestion jobs.
@@ -152,8 +203,35 @@ def start_scheduler() -> BackgroundScheduler:
         misfire_grace_time=3600,
     )
 
+    # Weekly release check — ingest any new Oracle releases not yet ingested
+    _scheduler.add_job(
+        run_release_check,
+        trigger=CronTrigger.from_crontab(CRON_RELEASE_CHECK),
+        id="release_check",
+        replace_existing=True,
+        max_instances=1,
+        misfire_grace_time=3600,
+    )
+
+    # Weekly product docs ingestion (Sunday 4am, after full ingestion completes)
+    _scheduler.add_job(
+        run_product_docs_ingestion_job,
+        trigger=CronTrigger.from_crontab(CRON_PRODUCT_DOCS),
+        id="product_docs",
+        replace_existing=True,
+        max_instances=1,
+        misfire_grace_time=7200,
+    )
+
     _scheduler.start()
-    logger.info("Ingestion scheduler started — full: '%s', incremental: '%s'", CRON_FULL, CRON_INCREMENTAL)
+    logger.info(
+        "Ingestion scheduler started — full: '%s', incremental: '%s', release_check: '%s'",
+        CRON_FULL, CRON_INCREMENTAL, CRON_RELEASE_CHECK,
+    )
+
+    # On startup: ingest any releases not yet done (non-blocking)
+    startup_release_check()
+
     return _scheduler
 
 
@@ -169,13 +247,129 @@ def is_running() -> bool:
     return _ingestion_running
 
 
-def trigger_manual(run_type: str = "full") -> bool:
-    """Manually trigger ingestion in background thread. Returns False if already running."""
-    global _ingestion_running
+def run_release_ingestion(oracle_release: str = "26B", force: bool = False) -> dict:
+    """
+    Ingest Oracle Cloud Readiness pages for a specific release.
+    Skips automatically if already ingested (unless force=True).
+    Safe to call repeatedly — incremental by default.
+    """
+    global _release_ingestion_running
+    if _release_ingestion_running:
+        logger.info("[Scheduler] Release ingestion already running — skipping %s", oracle_release)
+        return {"skipped": True, "reason": "already_running"}
+
+    _release_ingestion_running = True
+    start = time.time()
+    try:
+        from core.copilot.ingestion.release_ingester import ingest_release, is_release_ingested
+        release_upper = oracle_release.strip().upper()
+
+        if not force and is_release_ingested(release_upper):
+            logger.info("[Scheduler] %s already ingested — skipping (use force=True to re-run)", release_upper)
+            return {"skipped": True, "reason": "already_ingested", "release": release_upper}
+
+        logger.info("[Scheduler] Starting release ingestion for Oracle %s ...", release_upper)
+        stats = ingest_release(release_upper, force=force)
+        duration = time.time() - start
+
+        # Log to DB
+        try:
+            loop = asyncio.new_event_loop()
+            from core.database import log_ingestion_run
+            loop.run_until_complete(log_ingestion_run(
+                run_type=f"release_{release_upper}",
+                sources_found=stats.get("sources_attempted", 0),
+                sources_ingested=stats.get("pages_fetched", 0),
+                chunks_created=stats.get("chunks_created", 0),
+                redwood_items=0,
+                errors=stats.get("errors", 0),
+                duration_seconds=duration,
+                summary=stats,
+            ))
+            loop.close()
+        except Exception as e:
+            logger.warning("[Scheduler] Could not log release ingestion run: %s", e)
+
+        logger.info("[Scheduler] Release %s ingestion done in %.0fs — %s pages, %s chunks, %s KB entries",
+                    release_upper, duration, stats.get("pages_fetched", 0),
+                    stats.get("chunks_created", 0), stats.get("kb_entries_saved", 0))
+        return stats
+    except Exception as e:
+        logger.error("[Scheduler] Release ingestion failed for %s: %s", oracle_release, e)
+        return {"success": False, "error": str(e), "release": oracle_release}
+    finally:
+        _release_ingestion_running = False
+
+
+def run_release_check():
+    """Weekly cron: check all configured releases — ingest any not yet done."""
+    for release in AUTO_INGEST_RELEASES:
+        release = release.strip().upper()
+        if not release:
+            continue
+        logger.info("[Scheduler] Weekly release check: %s", release)
+        run_release_ingestion(release)
+
+
+def trigger_manual(run_type: str = "full", oracle_release: str = "26B") -> bool:
+    """
+    Manually trigger ingestion in background thread. Returns False if already running.
+    run_type: "full" | "incremental" | "release"
+    """
+    global _ingestion_running, _release_ingestion_running
+    import threading
+
+    if run_type == "release":
+        if _release_ingestion_running:
+            return False
+        t = threading.Thread(
+            target=run_release_ingestion,
+            kwargs={"oracle_release": oracle_release},
+            daemon=True,
+            name=f"release_ingestion_{oracle_release}",
+        )
+        t.start()
+        return True
+
+    if run_type == "product_docs":
+        if _product_docs_running:
+            return False
+        t = threading.Thread(
+            target=run_product_docs_ingestion_job,
+            kwargs={"pillar_filter": oracle_release},  # repurpose arg as pillar filter
+            daemon=True,
+            name="product_docs_ingestion",
+        )
+        t.start()
+        return True
+
     if _ingestion_running:
         return False
-    import threading
     fn = run_full_ingestion if run_type == "full" else run_incremental_ingestion
     t  = threading.Thread(target=fn, daemon=True, name=f"manual_ingestion_{run_type}")
     t.start()
     return True
+
+
+def startup_release_check():
+    """
+    Called on server startup. Triggers release ingestion for any configured
+    release that has not yet been ingested. Runs in a background thread — does
+    not block server startup.
+    """
+    import threading
+
+    def _check():
+        from core.copilot.ingestion.release_ingester import is_release_ingested
+        for release in AUTO_INGEST_RELEASES:
+            release = release.strip().upper()
+            if not release:
+                continue
+            if not is_release_ingested(release):
+                logger.info("[Scheduler] Startup: %s not yet ingested — starting background ingestion", release)
+                run_release_ingestion(release)
+            else:
+                logger.info("[Scheduler] Startup: %s already ingested — skipping", release)
+
+    t = threading.Thread(target=_check, daemon=True, name="startup_release_check")
+    t.start()

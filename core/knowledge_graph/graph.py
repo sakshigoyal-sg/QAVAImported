@@ -95,7 +95,8 @@ class KnowledgeGraph:
             conn.close()
 
     def find_entities(self, entity_type: EntityType, name_contains: str = "",
-                      project_id: str = "", limit: int = 100) -> List[dict]:
+                      project_id: str = "", limit: int = 100,
+                      pillar: str = "") -> List[dict]:
         conn = _conn()
         try:
             q = "SELECT * FROM kg_entities WHERE type=?"
@@ -106,7 +107,11 @@ class KnowledgeGraph:
             if project_id:
                 q += " AND (project_id=? OR project_id='')"
                 params.append(project_id)
-            q += " ORDER BY created_at DESC LIMIT ?"
+            if pillar:
+                q += " AND props_json LIKE ?"
+                params.append(f'%"pillar": "{pillar}"%')
+            order = "name" if entity_type.value == "module" else "created_at DESC"
+            q += f" ORDER BY {order} LIMIT ?"
             params.append(limit)
             rows = conn.execute(q, params).fetchall()
             result = []
@@ -294,7 +299,22 @@ class KnowledgeGraph:
                     "SELECT type, COUNT(*) as cnt FROM kg_entities GROUP BY type"
                 ).fetchall()
             }
-            return {"entities": total_entities, "edges": total_edges, "by_type": by_type}
+            # Module breakdown by pillar
+            modules_by_pillar: dict = {}
+            for r in conn.execute(
+                "SELECT props_json FROM kg_entities WHERE type='module'"
+            ).fetchall():
+                try:
+                    p = json.loads(r["props_json"] or "{}").get("pillar", "Other")
+                    modules_by_pillar[p] = modules_by_pillar.get(p, 0) + 1
+                except Exception:
+                    pass
+            return {
+                "entities": total_entities,
+                "edges": total_edges,
+                "by_type": by_type,
+                "modules_by_pillar": modules_by_pillar,
+            }
         finally:
             conn.close()
 

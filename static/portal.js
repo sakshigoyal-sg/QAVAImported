@@ -5517,6 +5517,18 @@ const _ENTITY_LABELS = {
   process:      'Processes',
 };
 
+const _ENTITY_COLORS = {
+  test_case:    '#ea1b3d',
+  kb_entry:     '#7c3aed',
+  module:       '#2563eb',
+  release:      '#0891b2',
+  e2e_scenario: '#16a34a',
+  change:       '#d97706',
+  ai_agent:     '#db2777',
+  integration:  '#0d9488',
+  process:      '#6b7280',
+};
+
 function _titleCase(s) {
   return s.replace(/\b\w/g, c => c.toUpperCase());
 }
@@ -5602,18 +5614,33 @@ async function platformDashRefresh() {
       el('dash-stat-entities').textContent = totalEntities.toLocaleString();
       el('dash-stat-edges').textContent    = totalEdges.toLocaleString();
 
-      // Entity type breakdown pills
+      // Entity type breakdown — bar rows
       const breakdown = document.getElementById('dash-entity-breakdown');
+      const noteEl    = document.getElementById('dash-kg-note');
       if (breakdown) {
-        const types = stats.by_type || stats.entities_by_type || {};
+        const types   = stats.by_type || stats.entities_by_type || {};
         const entries = Object.entries(types).sort((a, b) => b[1] - a[1]);
-        breakdown.innerHTML = entries.length
-          ? entries.map(([type, count]) => `
-            <div class="platform-entity-pill">
-              <strong>${count}</strong>
-              <span>${_esc(_entityLabel(type))}</span>
-            </div>`).join('')
-          : '<span style="color:var(--ib-text-2);font-size:13px">No entities yet — run jobs to populate the knowledge graph.</span>';
+        const total   = entries.reduce((s, [, c]) => s + c, 0) || 1;
+        if (entries.length) {
+          if (noteEl) noteEl.style.display = '';
+          breakdown.innerHTML = `<div class="kg-breakdown-list">${
+            entries.map(([type, count]) => {
+              const pct   = Math.round((count / total) * 100);
+              const color = _ENTITY_COLORS[type] || '#6b7280';
+              return `<div class="kg-breakdown-row">
+                <span class="kg-breakdown-dot" style="background:${color}"></span>
+                <span class="kg-breakdown-label">${_esc(_entityLabel(type))}</span>
+                <div class="kg-breakdown-bar-track">
+                  <div class="kg-breakdown-bar" style="width:${pct}%;background:${color}"></div>
+                </div>
+                <span class="kg-breakdown-count">${count}</span>
+                <span class="kg-breakdown-pct">${pct}%</span>
+              </div>`;
+            }).join('')
+          }</div>`;
+        } else {
+          breakdown.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;margin:0">No entities yet. Run impact analysis or test generation jobs to populate the knowledge graph.</p>';
+        }
       }
     }
 
@@ -5657,15 +5684,35 @@ async function platformKgRefresh() {
       const types = stats.by_type || stats.entities_by_type || {};
       const bar = document.getElementById('kg-stats-bar');
       if (bar) {
+        const modsByPillar = stats.modules_by_pillar || {};
+        const pillarEntries = Object.entries(modsByPillar).sort((a,b)=>b[1]-a[1]);
         bar.innerHTML = [
-          { val: totalEntities, lbl: 'Total Entities' },
-          { val: totalEdges,    lbl: 'Total Edges' },
-          ...Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([t,c]) => ({ val: c, lbl: _entityLabel(t) }))
+          { val: totalEntities, lbl: 'Total Entities', color: '' },
+          { val: totalEdges,    lbl: 'Total Edges',    color: '' },
+          { val: types.module || 0, lbl: 'Modules',   color: '#2563eb' },
+          { val: types.test_case || 0, lbl: 'Test Cases', color: '#ea1b3d' },
+          { val: types.kb_entry || 0, lbl: 'KB Entries',  color: '#7c3aed' },
+          { val: types.release || 0,  lbl: 'Releases',    color: '#0891b2' },
         ].map(s => `
           <div class="stat-card">
-            <div class="stat-value">${s.val.toLocaleString()}</div>
+            <div class="stat-value" style="${s.color ? `color:${s.color}` : ''}">${s.val.toLocaleString()}</div>
             <div class="stat-label">${_esc(s.lbl)}</div>
           </div>`).join('');
+      }
+      // Module pillar summary strip
+      const pillarStrip = document.getElementById('kg-pillar-strip');
+      if (pillarStrip) {
+        const modsByPillar = stats.modules_by_pillar || {};
+        const pillarOrder = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform'];
+        pillarStrip.innerHTML = pillarOrder.filter(p => modsByPillar[p]).map(p => {
+          const color = _PILLAR_COLORS[p] || '#6b7280';
+          return `<div style="display:flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid ${color}33;border-radius:4px;cursor:pointer"
+            onclick="kgFilterByPillar(this,'${p}')">
+            <span style="width:8px;height:8px;border-radius:50%;background:${color}"></span>
+            <span style="font-size:11px;font-weight:600;color:${color}">${_esc(p)}</span>
+            <span style="font-size:11px;color:#9ca3af">${modsByPillar[p]}</span>
+          </div>`;
+        }).join('');
       }
     }
 
@@ -5675,41 +5722,127 @@ async function platformKgRefresh() {
       _renderHeatmap(document.getElementById('kg-heatmap'), hdata.modules || []);
     }
 
-    // Load default entity type
+    // Load the currently active tab type
     kgSearch();
+
   } catch (e) {
     console.error('[platform-kg]', e);
   }
 }
 
+function kgTabSelect(btn) {
+  document.querySelectorAll('#kg-type-tabs .platform-type-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  if (document.getElementById('kg-search-input')) document.getElementById('kg-search-input').value = '';
+  kgSearch();
+}
+
+function kgFilterByPillar(btn, pillar) {
+  // Switch to modules tab and filter by pillar
+  const moduleTab = document.querySelector('#kg-type-tabs .platform-type-tab[data-type="module"]');
+  if (moduleTab) kgTabSelect(moduleTab);
+  const inp = document.getElementById('kg-search-input');
+  if (inp) inp.value = '';
+  // Store pillar filter and re-search
+  window._kgPillarFilter = pillar;
+  kgSearch();
+}
+
+const _PILLAR_COLORS = {
+  'Finance':       '#1d4ed8',
+  'HCM':           '#7c3aed',
+  'SCM':           '#0891b2',
+  'Procurement':   '#d97706',
+  'Projects':      '#16a34a',
+  'Manufacturing': '#dc2626',
+  'CX':            '#db2777',
+  'Platform':      '#6b7280',
+};
+
 async function kgSearch() {
-  const type  = document.getElementById('kg-type-select')?.value || 'module';
+  const activeTab = document.querySelector('#kg-type-tabs .platform-type-tab.active');
+  const type  = activeTab?.dataset.type || 'test_case';
   const name  = document.getElementById('kg-search-input')?.value || '';
   const el    = document.getElementById('kg-entity-results');
+  const countEl = document.getElementById('kg-result-count');
   if (!el) return;
-  el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Loading…</div>';
+  // Clear pillar filter when name search is used
+  if (name) window._kgPillarFilter = '';
+  const pillarFilter = (type === 'module') ? (window._kgPillarFilter || '') : '';
+  el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">Loading…</div>';
+  if (countEl) countEl.textContent = '';
   try {
-    const res = await _apiFetch(`/api/knowledge-graph/entities?entity_type=${encodeURIComponent(type)}&name=${encodeURIComponent(name)}&limit=60`);
-    if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No results.</div>'; return; }
+    let url = `/api/knowledge-graph/entities?entity_type=${encodeURIComponent(type)}&name=${encodeURIComponent(name)}&limit=200`;
+    if (pillarFilter) url += `&pillar=${encodeURIComponent(pillarFilter)}`;
+    const res = await _apiFetch(url);
+    if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">No results found.</div>'; return; }
     const entities = await res.json();
+    if (countEl) countEl.textContent = entities.length ? `${entities.length} found` : '';
     if (!entities.length) {
-      el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No entities found for this type.</div>';
+      el.innerHTML = `<div style="color:var(--ib-text-2);font-size:13px;padding:16px 0;text-align:center">
+        No ${_entityLabel(type).toLowerCase()} in the Knowledge Graph yet.<br>
+        <span style="font-size:12px">Run jobs to populate this entity type.</span>
+      </div>`;
       return;
     }
+
+    // Modules: render grouped by pillar
+    if (type === 'module') {
+      const byPillar = {};
+      entities.forEach(e => {
+        const pillar = (e.props || {}).pillar || 'Other';
+        (byPillar[pillar] = byPillar[pillar] || []).push(e);
+      });
+      const pillarOrder = ['Finance','HCM','SCM','Procurement','Projects','Manufacturing','CX','Platform','Other'];
+      el.innerHTML = pillarOrder.filter(p => byPillar[p]).map(pillar => {
+        const mods = byPillar[pillar];
+        const color = _PILLAR_COLORS[pillar] || '#6b7280';
+        return `<div style="margin-bottom:18px">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid ${color}22">
+            <span style="width:10px;height:10px;border-radius:2px;background:${color};display:inline-block"></span>
+            <span style="font-weight:700;font-size:13px;color:${color}">${_esc(pillar)}</span>
+            <span style="font-size:11px;color:#9ca3af">${mods.length} modules</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 12px">
+            ${mods.map(e => `<div style="display:flex;align-items:center;gap:6px;padding:4px 0">
+              <span style="width:6px;height:6px;border-radius:50%;background:${color};flex-shrink:0"></span>
+              <span style="font-size:12px;color:var(--ib-text)">${_esc(e.name)}</span>
+            </div>`).join('')}
+          </div>
+        </div>`;
+      }).join('');
+      return;
+    }
+
+    // All other entity types: clean table
+    const color = _ENTITY_COLORS[type] || '#6b7280';
     el.innerHTML = `<table class="platform-entity-table">
-      <thead><tr><th>Name</th><th>Type</th><th>Properties</th></tr></thead>
+      <thead><tr>
+        <th style="padding-left:12px">Name</th>
+        <th>Details</th>
+      </tr></thead>
       <tbody>${entities.map(e => {
         const props = e.props || {};
-        const propStr = Object.entries(props).slice(0,4).map(([k,v]) => `<span style="color:#6b7280">${k}:</span> ${_esc(String(v).substring(0,60))}`).join(' &nbsp;·&nbsp; ');
+        const skip = new Set(['id','type','created_at','updated_at','entity_id','canonical']);
+        const propPairs = Object.entries(props)
+          .filter(([k]) => !skip.has(k))
+          .slice(0, 4)
+          .map(([k, v]) => `<span class="kg-prop-key">${_esc(k.replace(/_/g,' '))}:</span> ${_esc(String(v).substring(0, 70))}`);
         return `<tr>
-          <td><strong>${_esc(e.name)}</strong></td>
-          <td><span class="platform-entity-type-tag">${_esc(_entityLabel(e.type||''))}</span></td>
-          <td style="font-size:11px;color:#6b7280">${propStr || '—'}</td>
+          <td style="padding-left:12px">
+            <div style="display:flex;align-items:center;gap:7px">
+              <span style="width:8px;height:8px;border-radius:2px;background:${color};display:inline-block;flex-shrink:0"></span>
+              <strong style="font-size:13px">${_esc(e.name)}</strong>
+            </div>
+          </td>
+          <td style="font-size:11px;color:#6b7280;max-width:400px">
+            ${propPairs.length ? propPairs.join(' &nbsp;&middot;&nbsp; ') : '<span style="color:#d1d5db">—</span>'}
+          </td>
         </tr>`;
       }).join('')}</tbody>
     </table>`;
   } catch (e_) {
-    el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">Failed to load entities.</div>';
+    el.innerHTML = '<div style="color:#dc2626;font-size:13px;padding:12px 0">Failed to load entities.</div>';
   }
 }
 
@@ -5780,6 +5913,57 @@ async function intelCompare() {
   }
 }
 
+let _intelModules = []; // cached for filter re-render
+
+function intelSetFilter(btn) {
+  document.querySelectorAll('#intel-filter-tabs .platform-type-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const sev = btn.dataset.sev || 'all';
+  _renderIntelModuleList(sev);
+}
+
+function _renderIntelModuleList(sevFilter) {
+  const moduleList = document.getElementById('intel-module-list');
+  const countEl    = document.getElementById('intel-module-count');
+  if (!moduleList) return;
+
+  const isBreaking = sevFilter === 'breaking';
+  const filtered = _intelModules.filter(m => {
+    if (sevFilter === 'all') return true;
+    if (isBreaking) return (m.changes || []).some(c => /breaking/i.test(c));
+    return (m.severity || '').toLowerCase() === sevFilter;
+  });
+
+  if (countEl) countEl.textContent = `${filtered.length} of ${_intelModules.length}`;
+
+  if (!filtered.length) {
+    moduleList.innerHTML = `<p style="color:var(--ib-text-2);font-size:13px;padding:12px 0">No modules match this filter.</p>`;
+    return;
+  }
+
+  const sevOrd = {critical:0, high:1, medium:2, low:3};
+  moduleList.innerHTML = [...filtered]
+    .sort((a,b) => (sevOrd[(a.severity||'').toLowerCase()]??4) - (sevOrd[(b.severity||'').toLowerCase()]??4))
+    .map(m => {
+      const changes = [...(m.changes||[]), ...(m.new_features||[])];
+      const topChange = changes[0] || '—';
+      const moreCount = changes.length > 1 ? changes.length - 1 : 0;
+      const hasBreak  = changes.some(c => /breaking/i.test(c));
+      const deprs     = (m.deprecations||[]).length ? ` <span class="intel-depr-tag">${m.deprecations.length} deprecated</span>` : '';
+      return `<div class="intel-module-row" data-sev="${(m.severity||'low').toLowerCase()}">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+            <strong class="intel-module-name">${_esc(m.module)}</strong>
+            ${hasBreak ? '<span class="intel-depr-tag" style="background:#fee2e2;color:#dc2626">Breaking</span>' : ''}
+            ${deprs}
+          </div>
+          <div class="intel-module-detail">${_esc(topChange)}${moreCount ? ` <span style="color:var(--ib-text-2)">+${moreCount} more</span>` : ''}</div>
+        </div>
+        <span class="intel-sev-badge ${_sevClass(m.severity)}">${_esc(m.severity || 'Low')}</span>
+      </div>`;
+    }).join('');
+}
+
 function _renderIntelResults(fromR, toR, delta) {
   // API returns modules as an array: [{module, severity, changes, new_features, ...}, ...]
   const modulesArr   = Array.isArray(delta.modules) ? delta.modules : [];
@@ -5788,6 +5972,9 @@ function _renderIntelResults(fromR, toR, delta) {
   const complexity   = delta.upgrade_complexity || '';
   const summary      = delta.summary || '';
   const highSev      = modulesArr.filter(m => ['critical','high'].includes((m.severity||'').toLowerCase()));
+
+  // Cache for filter
+  _intelModules = modulesArr;
 
   // Summary stats (numeric only — complexity shown as badge)
   const statsEl = document.getElementById('intel-summary-stats');
@@ -5810,45 +5997,38 @@ function _renderIntelResults(fromR, toR, delta) {
   const msgEl = document.getElementById('intel-compare-msg');
   if (msgEl && summary) { msgEl.textContent = summary; msgEl.style.display = ''; }
 
-  // High-severity section
+  // Reset filter to "All"
+  document.querySelectorAll('#intel-filter-tabs .platform-type-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('#intel-filter-tabs [data-sev="all"]')?.classList.add('active');
+
+  // Render module list
+  if (!modulesArr.length) {
+    const moduleList = document.getElementById('intel-module-list');
+    if (moduleList) moduleList.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;padding:12px 0">No module-level changes found between these releases in the Knowledge Base. Run impact analysis jobs for both releases to populate this view.</p>';
+    const countEl = document.getElementById('intel-module-count');
+    if (countEl) countEl.textContent = '0 modules';
+  } else {
+    _renderIntelModuleList('all');
+  }
+
+  // High-severity section (right column)
   const highCard = document.getElementById('intel-high-sev-card');
   const highList = document.getElementById('intel-high-sev-list');
   if (highCard && highList) {
     if (highSev.length) {
       highCard.style.display = '';
-      highList.innerHTML = highSev.map(m => {
-        const detail = [...(m.changes||[]), ...(m.new_features||[])].slice(0,3).join(' · ') || '—';
-        return `
-          <div class="intel-module-row">
-            <div class="intel-module-name">${_esc(m.module)}</div>
-            <div class="intel-module-detail">${_esc(detail)}</div>
-            <span class="intel-sev-badge ${_sevClass(m.severity)}">${_esc(m.severity)}</span>
-          </div>`;
-      }).join('');
+      highList.innerHTML = highSev.slice(0, 8).map(m => {
+        const topChange = [...(m.changes||[]), ...(m.new_features||[])][0] || '—';
+        return `<div class="intel-module-row" style="padding:8px 0;gap:8px">
+          <div style="flex:1;min-width:0">
+            <div class="intel-module-name" style="margin-bottom:2px">${_esc(m.module)}</div>
+            <div class="intel-module-detail">${_esc(topChange.substring(0,80))}${topChange.length>80?'…':''}</div>
+          </div>
+          <span class="intel-sev-badge ${_sevClass(m.severity)}">${_esc(m.severity)}</span>
+        </div>`;
+      }).join('') + (highSev.length > 8 ? `<p style="font-size:12px;color:var(--ib-text-2);margin-top:8px">+${highSev.length-8} more — use filter above</p>` : '');
     } else {
       highCard.style.display = 'none';
-    }
-  }
-
-  // All modules
-  const moduleList = document.getElementById('intel-module-list');
-  if (moduleList) {
-    if (!modulesArr.length) {
-      moduleList.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px">No module-level changes found between these releases in the Knowledge Base. Import more impact analysis KB entries to populate this view.</p>';
-    } else {
-      const sevOrd = {critical:0, high:1, medium:2, low:3};
-      moduleList.innerHTML = [...modulesArr]
-        .sort((a,b) => (sevOrd[(a.severity||'').toLowerCase()]??4) - (sevOrd[(b.severity||'').toLowerCase()]??4))
-        .map(m => {
-          const detail = [...(m.changes||[]), ...(m.new_features||[])].slice(0,4).join(' · ') || '—';
-          const deprs  = (m.deprecations||[]).length ? ` <span style="color:#dc2626;font-size:11px">(${m.deprecations.length} deprecated)</span>` : '';
-          return `
-            <div class="intel-module-row">
-              <div class="intel-module-name">${_esc(m.module)}${deprs}</div>
-              <div class="intel-module-detail">${_esc(detail)}</div>
-              <span class="intel-sev-badge ${_sevClass(m.severity)}">${_esc(m.severity || 'Low')}</span>
-            </div>`;
-        }).join('');
     }
   }
 
@@ -5859,7 +6039,7 @@ function _renderIntelResults(fromR, toR, delta) {
     if (aiAgents.length) {
       aiCard.style.display = '';
       aiList.innerHTML = aiAgents.map(a => `
-        <div style="padding:8px 0;border-bottom:1px solid #f3f4f6;font-size:13px">
+        <div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:13px">
           <strong>${_esc(a.name || a)}</strong>
           ${a.module ? `<span style="color:var(--ib-text-2)"> · ${_esc(a.module)}</span>` : ''}
           ${a.description ? `<div style="font-size:12px;color:var(--ib-text-2);margin-top:2px">${_esc(a.description)}</div>` : ''}
@@ -5868,6 +6048,10 @@ function _renderIntelResults(fromR, toR, delta) {
       aiCard.style.display = 'none';
     }
   }
+
+  // Show/hide right-column empty state
+  const rightEmpty = document.getElementById('intel-right-empty');
+  if (rightEmpty) rightEmpty.style.display = (highSev.length || aiAgents.length) ? 'none' : '';
 }
 
 // ════════════════════════════════════════════════════════════════════════════
