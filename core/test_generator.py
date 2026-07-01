@@ -30,21 +30,63 @@ logger = logging.getLogger(__name__)
 
 # ─── Oracle Module Context — loaded from data/oracle_modules.json ───────────
 
+_GENERIC_ORACLE_CTX = {
+    "nav_base": "Navigator > [Module]",
+    "roles": ["Implementation Consultant", "Functional Analyst", "End User"],
+    "key_processes": ["Create", "Update", "Approve", "Review", "Submit"],
+    "oracle_notes": "Use exact Oracle Fusion Cloud navigation paths and terminology.",
+    "nav_paths": {},
+    "test_data_examples": {},
+}
+
+
 def _load_oracle_modules() -> tuple[dict, dict]:
-    """Load MODULE_CONTEXT and ORACLE_RELEASE_NOTES from the external JSON config."""
+    """Load MODULE_CONTEXT and ORACLE_RELEASE_NOTES.
+
+    The JSON file stores data at the *pillar* level (Finance, HCM, SCM…).
+    We build a flat module-name → context dict so test_generator can look up
+    "Order Management", "General Ledger", etc. directly without crashing.
+    """
     config_path = Path(__file__).parent.parent / "data" / "oracle_modules.json"
     try:
         with open(config_path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
         release_notes = data.pop("oracle_release_notes", {})
         data.pop("_meta", None)
-        return data, release_notes
+
+        # Build flat module→ctx map from pillar structure
+        flat: dict = {}
+        for pillar_name, pillar in data.items():
+            if not isinstance(pillar, dict):
+                continue
+            pillar_ctx = {
+                "nav_base":   pillar.get("nav_base", f"Navigator > {pillar_name}"),
+                "roles":      pillar.get("roles", _GENERIC_ORACLE_CTX["roles"]),
+                "key_processes": pillar.get("key_processes", _GENERIC_ORACLE_CTX["key_processes"]),
+                "oracle_notes": f"Oracle Fusion {pillar_name} — use exact module terminology.",
+                "nav_paths":  {},
+                "test_data_examples": {},
+            }
+            # Pillar itself is addressable (e.g. "Finance")
+            flat[pillar_name] = pillar_ctx
+            # Each sub-module gets the same pillar-level context
+            for mod in pillar.get("modules", []):
+                if mod and isinstance(mod, str):
+                    flat[mod] = {**pillar_ctx,
+                                 "nav_base": f"{pillar_ctx['nav_base']} > {mod}",
+                                 "oracle_notes": f"Oracle Fusion {pillar_name} — {mod} module."}
+
+        # Always provide an "Other" fallback so MODULE_CONTEXT["Other"] never crashes
+        flat["Other"] = _GENERIC_ORACLE_CTX.copy()
+        flat["All"]   = _GENERIC_ORACLE_CTX.copy()
+        return flat, release_notes
+
     except FileNotFoundError:
         logger.warning("oracle_modules.json not found at %s — using empty context", config_path)
-        return {}, {}
+        return {"Other": _GENERIC_ORACLE_CTX.copy(), "All": _GENERIC_ORACLE_CTX.copy()}, {}
     except Exception as exc:
         logger.error("Failed to load oracle_modules.json: %s", exc)
-        return {}, {}
+        return {"Other": _GENERIC_ORACLE_CTX.copy(), "All": _GENERIC_ORACLE_CTX.copy()}, {}
 
 
 MODULE_CONTEXT, ORACLE_RELEASE_NOTES = _load_oracle_modules()
@@ -356,23 +398,28 @@ def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> st
 # ─── System Prompt Builder ────────────────────────────────────────────────────
 
 def build_system_prompt(module: str = "AUTO", oracle_release: str = "AUTO") -> str:
-    if module and module not in ("AUTO", "Other", ""):
-        ctx = MODULE_CONTEXT.get(module, MODULE_CONTEXT.get("Other", {}))
+    _fallback = _GENERIC_ORACLE_CTX
+    if module and module not in ("AUTO", ""):
+        ctx = MODULE_CONTEXT.get(module) or MODULE_CONTEXT.get("Other") or _fallback
         release_note = ORACLE_RELEASE_NOTES.get(oracle_release, f"Oracle Fusion Cloud {oracle_release}")
         nav_paths_str = "\n".join(f"  - {k}: {v}" for k, v in ctx.get("nav_paths", {}).items())
         test_data_str = "\n".join(f"  - {k}: {v}" for k, v in ctx.get("test_data_examples", {}).items())
+        nav_base      = ctx.get("nav_base",      _fallback["nav_base"])
+        roles         = ctx.get("roles",         _fallback["roles"])
+        key_processes = ctx.get("key_processes", _fallback["key_processes"])
+        oracle_notes  = ctx.get("oracle_notes",  _fallback["oracle_notes"])
         module_section = f"""
 ORACLE RELEASE: {release_note}
 
 MODULE CONTEXT: {module}
-- Base Navigation: {ctx['nav_base']}
-- Standard Roles: {', '.join(ctx['roles'])}
-- Key Processes: {', '.join(ctx['key_processes'])}
-- Oracle-Specific Notes: {ctx['oracle_notes']}
+- Base Navigation: {nav_base}
+- Standard Roles: {', '.join(roles) if isinstance(roles, list) else roles}
+- Key Processes: {', '.join(key_processes) if isinstance(key_processes, list) else key_processes}
+- Oracle-Specific Notes: {oracle_notes}
 - Navigation Paths:
-{nav_paths_str}
+{nav_paths_str if nav_paths_str else '  (Use standard Oracle Fusion navigation)'}
 - Example Test Data for this module:
-{test_data_str}"""
+{test_data_str if test_data_str else '  (Use realistic Oracle Fusion test data)'}"""
     else:
         module_section = """
 ORACLE RELEASE: Auto-detect from document. Use exact Oracle Fusion release terminology.
@@ -925,7 +972,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     cfg: ProjectConfig = project_config or ProjectConfig()
 
     detected_module = requirements.get("module", params.get("module", "AUTO"))
-    detected_release = requirements.get("release", params.get("oracle_release", "26A"))
+    detected_release = requirements.get("release", params.get("oracle_release", "26B"))
     system_prompt = build_system_prompt(detected_module, detected_release)
     module_prefix = (detected_module[:3] if detected_module and detected_module != "AUTO" else "TC").upper()
     kb_block = _build_kb_context(kb_examples or [])

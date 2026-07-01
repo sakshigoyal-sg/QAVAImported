@@ -2910,10 +2910,84 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         from core.project_config import build_client_config
         project_cfg = build_client_config(client_name="", module=module, context_block=scenario_context)
         _update_job(job, JobStatus.GENERATING, 55, "Generating test cases from scenario...")
-        test_data = await asyncio.to_thread(
-            generate_test_cases, client, provider, model, requirements, params,
-            kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
-        )
+
+        # ── KB-first: load pre-validated steps for this module ─────────────────
+        import json as _json_sc
+        from pathlib import Path as _Path_sc
+        _sc_steps_dir = _Path_sc(__file__).parent / "knowledge_base" / "test_steps"
+        _sc_safe_mod = module.replace("/", "-").replace(" ", "_") if module and module not in ("AUTO", "Oracle Fusion") else None
+        kb_scenario_tcs = []
+        if _sc_safe_mod:
+            _sc_steps_file = _sc_steps_dir / f"{_sc_safe_mod}.json"
+            if _sc_steps_file.exists():
+                try:
+                    _sc_steps_data = _json_sc.loads(_sc_steps_file.read_text())
+                    from datetime import date as _sc_date
+                    _sc_today = _sc_date.today().strftime("%Y-%m-%d")
+                    _sc_prefix = (module[:3]).upper()
+                    for _sc_i, (_sc_name, _sc_info) in enumerate(_sc_steps_data.items()):
+                        if not isinstance(_sc_info, dict): continue
+                        _sc_raw = _sc_info.get("steps", [])
+                        _sc_steps_out = [
+                            {"step_no": s.get("step_no", i+1), "action": s.get("action", ""),
+                             "navigation_path": s.get("navigation", s.get("navigation_path", "")),
+                             "expected_result": s.get("expected_result", "")}
+                            if isinstance(s, dict) else {"step_no": i+1, "action": str(s), "expected_result": ""}
+                            for i, s in enumerate(_sc_raw)
+                        ] if isinstance(_sc_raw, list) else [{"step_no": 1, "action": str(_sc_raw), "expected_result": ""}]
+                        _sc_preconds = _sc_info.get("preconditions", [])
+                        kb_scenario_tcs.append({
+                            "s_no": _sc_i + 1, "tc_id": f"{_sc_prefix}-SC-{_sc_i+1:03d}",
+                            "tc_name": _sc_name, "summary": _sc_name,
+                            "steps": _sc_steps_out,
+                            "preconditions": "; ".join(_sc_preconds) if isinstance(_sc_preconds, list) else str(_sc_preconds),
+                            "expected_result": _sc_info.get("expected_final_outcome", ""),
+                            "test_data": "\n".join(f"{k}: {v}" for k, v in _sc_info.get("test_data", {}).items()),
+                            "module": module, "sub_module": _sc_info.get("sub_module", ""),
+                            "test_type": "Positive", "priority": "Medium",
+                            "source": "KB", "coverage_status": "KB_VALIDATED",
+                            "oracle_release": oracle_release, "status": "Not Executed",
+                            "actual_result": "", "pillar": "Functional",
+                            "client_specific": "NO", "created_date": _sc_today,
+                            "l2_process": module, "tpl_applicable": "YES",
+                        })
+                    if kb_scenario_tcs:
+                        logger.info(f"[Job {job_id[:8]}] Scenario KB-first: loaded {len(kb_scenario_tcs)} steps for {module}")
+                except Exception as _sc_kbe:
+                    logger.warning(f"Scenario KB-first load failed: {_sc_kbe}")
+
+        try:
+            test_data = await asyncio.to_thread(
+                generate_test_cases, client, provider, model, requirements, params,
+                kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
+            )
+            # Prepend KB TCs to AI-generated ones
+            if kb_scenario_tcs:
+                test_data.setdefault("test_cases", [])
+                test_data["test_cases"] = kb_scenario_tcs + test_data["test_cases"]
+        except Exception as _sc_gen_err:
+            if kb_scenario_tcs or similar_tcs:
+                logger.warning(f"[Job {job_id[:8]}] AI scenario gen failed ({_sc_gen_err}); using KB TCs")
+                _fallback_tcs = kb_scenario_tcs or [
+                    {"s_no": i+1, "tc_id": f"SC-{i+1:03d}", "tc_name": tc.get("tc_name", ""),
+                     "summary": tc.get("summary", ""), "steps": tc.get("steps", []),
+                     "preconditions": tc.get("preconditions", ""),
+                     "expected_result": tc.get("expected_result", ""),
+                     "test_data": tc.get("test_data", ""), "module": module,
+                     "test_type": "Positive", "priority": "Medium",
+                     "source": "KB", "coverage_status": "KB_VALIDATED",
+                     "oracle_release": oracle_release, "status": "Not Executed",
+                     "actual_result": "", "pillar": "Functional",
+                     "client_specific": "NO", "created_date": "",
+                     "l2_process": module, "tpl_applicable": "YES",
+                    }
+                    for i, tc in enumerate(similar_tcs[:20])
+                ]
+                test_data = {"test_cases": _fallback_tcs, "test_scenarios": [],
+                             "generation_stats": {"scenario_kb_fallback": True}}
+            else:
+                raise
+
         tc_count = len(test_data.get("test_cases", []))
         sc_count = len(test_data.get("test_scenarios", []))
         if tc_count == 0:
