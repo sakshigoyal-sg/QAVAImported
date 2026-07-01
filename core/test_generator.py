@@ -357,7 +357,7 @@ def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> st
 
 def build_system_prompt(module: str = "AUTO", oracle_release: str = "AUTO") -> str:
     if module and module not in ("AUTO", "Other", ""):
-        ctx = MODULE_CONTEXT.get(module, MODULE_CONTEXT["Other"])
+        ctx = MODULE_CONTEXT.get(module, MODULE_CONTEXT.get("Other", {}))
         release_note = ORACLE_RELEASE_NOTES.get(oracle_release, f"Oracle Fusion Cloud {oracle_release}")
         nav_paths_str = "\n".join(f"  - {k}: {v}" for k, v in ctx.get("nav_paths", {}).items())
         test_data_str = "\n".join(f"  - {k}: {v}" for k, v in ctx.get("test_data_examples", {}).items())
@@ -787,7 +787,7 @@ def _build_chunk_prompt(
     fr_count = len(frs)
     bp_count = len(chunk_reqs.get("business_processes", []))
     td_examples = json.dumps(
-        MODULE_CONTEXT.get(detected_module, MODULE_CONTEXT["Other"]).get("test_data_examples", {}),
+        MODULE_CONTEXT.get(detected_module, MODULE_CONTEXT.get("Other", {})).get("test_data_examples", {}),
         indent=2
     )[:600]
     req_json = json.dumps(chunk_reqs, separators=(",", ":"))[:7000]  # compact JSON, was indent=2 [:14000]
