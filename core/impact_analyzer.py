@@ -939,7 +939,7 @@ def _detect_ai_capabilities(
     # Scope to modules that appear in the input text — prevents cross-pillar contamination
     # Build a set of module names from the actual impacted modules list
     input_module_names = {
-        m.get("module", "").lower() for m in modules if isinstance(m, dict)
+        m.get("module_name", "").lower() for m in modules if isinstance(m, dict)
     }
     # Also add pillar-level keywords present in the release text
     release_lower = (release_text or "").lower()
@@ -2122,13 +2122,42 @@ def analyze_release_impact(
                        ai_capabilities, deprecated_features]:
         _enforce_source_citations(collection, oracle_release)
 
-    # ── Step 13: Recalculate stats accurately ────────────────────────────────
+    # ── Severity calibration: actively downgrade when everything is inflated ─────
+    # LLMs systematically over-rate. If ALL modules are High/Critical, downgrade
+    # non-breaking, non-opt-in ones to Medium so the signal stays meaningful.
+    total_mods = len(result.get("impacted_modules", []))
+    all_high = all(
+        m.get("severity", "High") in ("High", "Critical")
+        for m in result.get("impacted_modules", [])
+    )
+    if all_high and total_mods >= 3:
+        for m in result.get("impacted_modules", []):
+            is_breaking = (
+                m.get("change_type", "") in ("Breaking", "Removed") or
+                any("break" in str(kc).lower() for kc in m.get("key_changes", []))
+            )
+            has_opt_in = bool(m.get("opt_in_required", False) or m.get("opt_in_features"))
+            has_ai_cap = any(
+                cap.get("module", "") == m.get("module_name", "")
+                for cap in result.get("ai_capabilities", [])
+            )
+            sev = m.get("severity", "High")
+            if sev == "High" and not is_breaking and not has_opt_in and not has_ai_cap:
+                m["severity"] = "Medium"
+            elif sev == "Critical" and not is_breaking:
+                m["severity"] = "High"
+
+    # ── Step 13: Recalculate stats post-calibration so counts match output ───
     final_modules      = result.get("impacted_modules", [])
     final_integrations = result.get("impacted_integrations", [])
     final_regression   = result.get("regression_test_areas", [])
     final_actions      = result.get("recommended_actions", [])
     final_configs      = result.get("impacted_configurations", [])
     all_findings       = final_modules + final_configs
+
+    high_c  = sum(1 for m in final_modules if m.get("severity") in ("High", "Critical"))
+    med_c   = sum(1 for m in final_modules if m.get("severity") == "Medium")
+    crit_c  = sum(1 for m in final_modules if m.get("severity") == "Critical")
 
     stats = {
         "total_impacted_modules":  len(final_modules),
@@ -2148,37 +2177,9 @@ def analyze_release_impact(
         "redwood_changes_count":   len(result.get("redwood_impacts", [])),
     }
 
-    # ── Severity calibration: actively downgrade when everything is inflated ─────
-    # LLMs systematically over-rate. If ALL modules are High/Critical, downgrade
-    # non-breaking, non-opt-in ones to Medium so the signal stays meaningful.
-    total_mods = len(result.get("impacted_modules", []))
-    all_high = all(
-        m.get("severity", "High") in ("High", "Critical")
-        for m in result.get("impacted_modules", [])
-    )
-    if all_high and total_mods >= 3:
-        for m in result.get("impacted_modules", []):
-            is_breaking = any(
-                c.get("breaking", False) or c.get("change_type", "") == "Breaking"
-                for c in m.get("changes", [])
-            )
-            has_opt_in = bool(m.get("opt_in_required", False) or m.get("opt_in_features"))
-            has_ai_cap = any(
-                cap.get("module", "") == m.get("module", "")
-                for cap in result.get("ai_capabilities", [])
-            )
-            sev = m.get("severity", "High")
-            if sev == "High" and not is_breaking and not has_opt_in and not has_ai_cap:
-                m["severity"] = "Medium"
-            elif sev == "Critical" and not is_breaking:
-                m["severity"] = "High"
-
-    # Recalculate overall risk from actual (now-calibrated) severity distribution
-    high_c   = sum(1 for m in result.get("impacted_modules", []) if m.get("severity") in ("High", "Critical"))
-    med_c    = sum(1 for m in result.get("impacted_modules", []) if m.get("severity") == "Medium")
-    crit_c   = sum(1 for m in result.get("impacted_modules", []) if m.get("severity") == "Critical")
-    # Derive a numeric risk_score (1-100) for the validator
-    risk_score = min(100, int((crit_c * 25) + (high_c * 15) + (med_c * 5)))
+    # Recalculate overall risk from calibrated severity distribution
+    # Critical=25pts, High-only=15pts, Medium=5pts (no double-counting of Critical in high_c)
+    risk_score = min(100, int((crit_c * 25) + ((high_c - crit_c) * 15) + (med_c * 5)))
     if crit_c > 0 or high_c >= 3:
         result["overall_risk"] = "High"
     elif high_c >= 1 or med_c >= 5:

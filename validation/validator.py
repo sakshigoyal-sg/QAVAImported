@@ -27,7 +27,8 @@ logger = logging.getLogger(__name__)
 def _enabled() -> bool:
     return os.environ.get("ENABLE_AI_VALIDATION", "false").lower() in ("1", "true", "yes")
 
-CONFIDENCE_THRESHOLD = float(os.environ.get("AI_VALIDATION_CONFIDENCE", "0.7"))
+def _confidence_threshold() -> float:
+    return float(os.environ.get("AI_VALIDATION_CONFIDENCE", "0.7"))
 
 
 # ── Result dataclass ───────────────────────────────────────────────────────────
@@ -102,8 +103,9 @@ def validate_test_output(result: dict) -> ValidationResult:
 
     # Confidence score
     confidence = _score_test_output(result)
-    if confidence < CONFIDENCE_THRESHOLD:
-        errors.append(f"Confidence {confidence:.2f} below threshold {CONFIDENCE_THRESHOLD}")
+    threshold = _confidence_threshold()
+    if confidence < threshold:
+        errors.append(f"Confidence {confidence:.2f} below threshold {threshold}")
 
     valid = len(errors) == 0
     if not valid:
@@ -130,8 +132,9 @@ def validate_impact_output(result: dict) -> ValidationResult:
         warnings.append(f"Hallucination signal [{field_path}]: {reason}")
 
     confidence = _score_impact_output(result)
-    if confidence < CONFIDENCE_THRESHOLD:
-        errors.append(f"Confidence {confidence:.2f} below threshold {CONFIDENCE_THRESHOLD}")
+    threshold = _confidence_threshold()
+    if confidence < threshold:
+        errors.append(f"Confidence {confidence:.2f} below threshold {threshold}")
 
     valid = len(errors) == 0
     if not valid:

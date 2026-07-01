@@ -585,8 +585,8 @@ async function _applyCurrentRelease() {
         opt.value = rel; opt.textContent = rel;
         sel.insertBefore(opt, sel.options[id === 'ng-release' ? 1 : 0]);
       }
-      // Only auto-select if the user hasn't chosen a non-AUTO value
-      if (!sel.value || sel.value === 'AUTO') return;
+      // Only skip if the user has already chosen a non-AUTO value
+      if (sel.value && sel.value !== 'AUTO') return;
       sel.value = rel;
     });
   } catch (_) {}

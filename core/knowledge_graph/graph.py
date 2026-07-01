@@ -404,6 +404,7 @@ def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
                             project_id=project_id, entity_id=f"kb_{kb_id[:12]}")
 
     # Module entity (find or create)
+    mod_eid = None
     if module and module not in ("", "All", "Other"):
         mod_eid = kg.find_or_create(EntityType.MODULE, module, {"pillar": _module_pillar(module)})
         kg.add_edge(kb_eid, mod_eid, Relation.BELONGS_TO)
@@ -435,8 +436,8 @@ def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
             entity_id=f"tc_{kb_id[:8]}_{tc_id_val[:8]}" if tc_id_val else None,
         )
         kg.add_edge(tc_eid, kb_eid, Relation.TRAINED_FROM)
-        if module and module not in ("", "All", "Other"):
-            kg.add_edge(tc_eid, mod_eid, Relation.BELONGS_TO)  # type: ignore[possibly-undefined]
+        if mod_eid:
+            kg.add_edge(tc_eid, mod_eid, Relation.BELONGS_TO)
         edge_count += 1
 
     return edge_count

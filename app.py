@@ -365,70 +365,73 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         similar_tcs = []
         kb_sourced_tcs = []  # TCs pulled directly from KB with full steps
 
+        detected_module = requirements.get("module", params.get("module", "AUTO"))
+        detected_release = requirements.get("release", params.get("oracle_release", "AUTO"))
         try:
-            detected_module = requirements.get("module", params.get("module", "AUTO"))
-            detected_release = requirements.get("release", params.get("oracle_release", "AUTO"))
             kb_examples = await asyncio.to_thread(
                 kb.retrieve_test_examples, detected_module, detected_release, params.get("doc_type", "")
             )
             if kb_examples:
                 logger.info(f"[Job {job_id[:8]}] Injecting {len(kb_examples)} KB examples into prompt")
+        except Exception as _kbe_ex:
+            logger.warning(f"[Job {job_id[:8]}] KB examples retrieval skipped: {_kbe_ex}")
 
-            # ── KB-FIRST: Load pre-generated steps for detected module ────────
-            import json as _json
-            from pathlib import Path as _Path
-            _steps_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
-            _safe_mod = detected_module.replace("/", "-").replace(" ", "_") if detected_module and detected_module != "AUTO" else None
-            if _safe_mod:
-                _steps_file = _steps_dir / f"{_safe_mod}.json"
-                if _steps_file.exists():
-                    try:
-                        _steps_data = _json.loads(_steps_file.read_text())
-                        for _tc_name, _step_info in _steps_data.items():
-                            if not isinstance(_step_info, dict): continue
-                            _steps_raw = _step_info.get("steps", [])
-                            _preconds  = _step_info.get("preconditions", [])
-                            _expected  = _step_info.get("expected_final_outcome", "")
-                            _test_data_raw = _step_info.get("test_data", {})
-                            # Keep steps as list of dicts for output_builder compatibility
-                            if isinstance(_steps_raw, list):
-                                _steps_out = [
-                                    {"step_no": s.get("step_no", i+1),
-                                     "action": s.get("action", ""),
-                                     "navigation_path": s.get("navigation", s.get("navigation_path", "")),
-                                     "expected_result": s.get("expected_result", "")}
-                                    if isinstance(s, dict)
-                                    else {"step_no": i+1, "action": str(s), "expected_result": ""}
-                                    for i, s in enumerate(_steps_raw)
-                                ]
-                            else:
-                                _steps_out = [{"step_no": 1, "action": str(_steps_raw), "expected_result": ""}]
-                            _precond_str = "; ".join(_preconds) if isinstance(_preconds, list) else str(_preconds)
-                            _test_data_str = "\n".join(f"{k}: {v}" for k,v in _test_data_raw.items() if v) if isinstance(_test_data_raw, dict) else str(_test_data_raw)
-                            kb_sourced_tcs.append({
-                                "tc_name":              _tc_name,
-                                "steps":                _steps_out,
-                                "preconditions":        _precond_str,
-                                "expected_result":      _expected,
-                                "test_data":            _test_data_str,
-                                "module":               detected_module,
-                                "sub_module":           _step_info.get("sub_module", ""),
-                                "test_type":            "Positive",
-                                "priority":             "Medium",
-                                "source":               "KB",
-                                "coverage_status":      "KB_VALIDATED",
-                                "oracle_release":       "26B",
-                                "status":               "Not Executed",
-                                "actual_result":        "",
-                                "pillar":               "Functional",
-                                "client_specific":      "NO",
-                            })
-                        if kb_sourced_tcs:
-                            logger.info(f"[Job {job_id[:8]}] KB-first: loaded {len(kb_sourced_tcs)} pre-validated TCs for {detected_module}")
-                    except Exception as _kbe:
-                        logger.warning(f"KB-first load failed: {_kbe}")
+        # ── KB-FIRST: Load pre-generated steps for detected module ────────
+        import json as _json
+        from pathlib import Path as _Path
+        _steps_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
+        _safe_mod = detected_module.replace("/", "-").replace(" ", "_") if detected_module and detected_module != "AUTO" else None
+        if _safe_mod:
+            _steps_file = _steps_dir / f"{_safe_mod}.json"
+            if _steps_file.exists():
+                try:
+                    _steps_data = _json.loads(_steps_file.read_text())
+                    for _tc_name, _step_info in _steps_data.items():
+                        if not isinstance(_step_info, dict): continue
+                        _steps_raw = _step_info.get("steps", [])
+                        _preconds  = _step_info.get("preconditions", [])
+                        _expected  = _step_info.get("expected_final_outcome", "")
+                        _test_data_raw = _step_info.get("test_data", {})
+                        # Keep steps as list of dicts for output_builder compatibility
+                        if isinstance(_steps_raw, list):
+                            _steps_out = [
+                                {"step_no": s.get("step_no", i+1),
+                                 "action": s.get("action", ""),
+                                 "navigation_path": s.get("navigation", s.get("navigation_path", "")),
+                                 "expected_result": s.get("expected_result", "")}
+                                if isinstance(s, dict)
+                                else {"step_no": i+1, "action": str(s), "expected_result": ""}
+                                for i, s in enumerate(_steps_raw)
+                            ]
+                        else:
+                            _steps_out = [{"step_no": 1, "action": str(_steps_raw), "expected_result": ""}]
+                        _precond_str = "; ".join(_preconds) if isinstance(_preconds, list) else str(_preconds)
+                        _test_data_str = "\n".join(f"{k}: {v}" for k,v in _test_data_raw.items() if v) if isinstance(_test_data_raw, dict) else str(_test_data_raw)
+                        kb_sourced_tcs.append({
+                            "tc_name":              _tc_name,
+                            "steps":                _steps_out,
+                            "preconditions":        _precond_str,
+                            "expected_result":      _expected,
+                            "test_data":            _test_data_str,
+                            "module":               detected_module,
+                            "sub_module":           _step_info.get("sub_module", ""),
+                            "test_type":            "Positive",
+                            "priority":             "Medium",
+                            "source":               "KB",
+                            "coverage_status":      "KB_VALIDATED",
+                            "oracle_release":       detected_release,
+                            "status":               "Not Executed",
+                            "actual_result":        "",
+                            "pillar":               "Functional",
+                            "client_specific":      "NO",
+                        })
+                    if kb_sourced_tcs:
+                        logger.info(f"[Job {job_id[:8]}] KB-first: loaded {len(kb_sourced_tcs)} pre-validated TCs for {detected_module}")
+                except Exception as _kbe:
+                    logger.warning(f"KB-first load failed: {_kbe}")
 
-            # Per-TC retrieval: build query from FR descriptions
+        # Per-TC retrieval: build query from FR descriptions
+        try:
             fr_query = " ".join(
                 str(fr.get("description", ""))
                 for fr in requirements.get("functional_requirements", [])[:20]
@@ -2970,7 +2973,10 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
                 logger.warning(f"[Job {job_id[:8]}] AI scenario gen failed ({_sc_gen_err}); using KB TCs")
                 _fallback_tcs = kb_scenario_tcs or [
                     {"s_no": i+1, "tc_id": f"SC-{i+1:03d}", "tc_name": tc.get("tc_name", ""),
-                     "summary": tc.get("summary", ""), "steps": tc.get("steps", []),
+                     "summary": tc.get("summary", ""),
+                     "steps": [{"step_no": j+1, "action": s.strip(), "expected_result": ""}
+                               for j, s in enumerate((tc.get("steps_text") or "").split("|")) if s.strip()]
+                              or tc.get("steps", []),
                      "preconditions": tc.get("preconditions", ""),
                      "expected_result": tc.get("expected_result", ""),
                      "test_data": tc.get("test_data", ""), "module": module,
