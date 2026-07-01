@@ -5621,11 +5621,11 @@ async function platformDashInit() {
 
 async function platformDashRefresh() {
   _dashLoaded = true;
-  // Load stats + heatmap in parallel
   try {
-    const [statsRes, heatmapRes] = await Promise.all([
+    const [statsRes, heatmapRes, telRes] = await Promise.all([
       _apiFetch('/api/knowledge-graph/stats'),
       _apiFetch('/api/coverage/heatmap'),
+      _apiFetch('/api/telemetry/dashboard?days=7'),
     ]);
 
     // KG stats
@@ -5676,6 +5676,43 @@ async function platformDashRefresh() {
       document.getElementById('dash-stat-modules-strong').textContent = sum.strong ?? '—';
       document.getElementById('dash-stat-modules-gap').textContent    = sum.gap ?? '—';
       _renderHeatmap(document.getElementById('dash-heatmap'), hdata.modules || []);
+    }
+
+    // Telemetry
+    if (telRes && telRes.ok) {
+      const tel = await telRes.json();
+      const fmt$ = v => v != null ? `$${Number(v).toFixed(2)}` : '—';
+      const fmtPct = v => v != null ? `${Math.round(v * 100)}%` : '—';
+      const fmtScore = v => v != null ? Math.round(v) : '—';
+
+      document.getElementById('dash-stat-jobs').textContent    = tel.total_jobs ?? tel.job_count ?? '—';
+      document.getElementById('dash-stat-cost').textContent    = fmt$(tel.total_cost_usd ?? tel.cost_usd);
+      document.getElementById('dash-stat-quality').textContent = fmtScore(tel.avg_quality_score ?? tel.quality_score);
+      document.getElementById('dash-stat-errors').textContent  = fmtPct(tel.error_rate);
+
+      const body = document.getElementById('dash-telemetry-body');
+      if (body) {
+        const byFeature = tel.by_feature || tel.by_job_type || {};
+        const rows = Object.entries(byFeature).sort((a, b) => (b[1].cost_usd || 0) - (a[1].cost_usd || 0));
+        if (rows.length) {
+          body.innerHTML = `<table style="width:100%;border-collapse:collapse;font-size:12px">
+            <thead><tr style="border-bottom:1px solid var(--ib-border)">
+              <th style="text-align:left;padding:4px 6px;font-weight:600;color:var(--ib-text-2)">Feature</th>
+              <th style="text-align:right;padding:4px 6px;font-weight:600;color:var(--ib-text-2)">Jobs</th>
+              <th style="text-align:right;padding:4px 6px;font-weight:600;color:var(--ib-text-2)">Cost</th>
+              <th style="text-align:right;padding:4px 6px;font-weight:600;color:var(--ib-text-2)">Quality</th>
+            </tr></thead>
+            <tbody>${rows.map(([feat, d]) => `<tr style="border-bottom:1px solid var(--ib-border)">
+              <td style="padding:5px 6px;text-transform:capitalize">${_esc(feat.replace(/_/g,' '))}</td>
+              <td style="padding:5px 6px;text-align:right">${d.count ?? '—'}</td>
+              <td style="padding:5px 6px;text-align:right">${fmt$(d.cost_usd)}</td>
+              <td style="padding:5px 6px;text-align:right">${fmtScore(d.avg_quality)}</td>
+            </tr>`).join('')}</tbody>
+          </table>`;
+        } else {
+          body.innerHTML = '<p style="color:var(--ib-text-2);font-size:12px;margin:0">No job data yet for this period. Run impact analysis or test generation to see usage metrics.</p>';
+        }
+      }
     }
   } catch (e) {
     console.error('[platform-dash]', e);

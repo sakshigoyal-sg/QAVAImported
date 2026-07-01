@@ -149,7 +149,7 @@
   </div>
 
   <div class="sidebar-footer">
-    <div class="sidebar-version">v1.3 &middot; Oracle AI Assistant</div>
+    <div class="sidebar-version">v1.5 &middot; Oracle AI Assistant</div>
     <div class="sidebar-copy">&copy; 2026 InfoBeans Technologies</div>
   </div>
 </nav>
@@ -2148,7 +2148,7 @@
     <button class="btn-outline" style="align-self:flex-start" onclick="platformDashRefresh()">&#8635; Refresh</button>
   </div>
 
-  <!-- Top-level KG stats -->
+  <!-- KG stats row -->
   <div class="stats-row" id="dash-stats-grid" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
     <div class="stat-card"><div class="stat-value" id="dash-stat-entities">—</div><div class="stat-label">KG Entities</div></div>
     <div class="stat-card"><div class="stat-value" id="dash-stat-edges">—</div><div class="stat-label">KG Relationships</div></div>
@@ -2156,8 +2156,16 @@
     <div class="stat-card"><div class="stat-value" id="dash-stat-modules-gap">—</div><div class="stat-label">Modules Need Coverage</div></div>
   </div>
 
-  <!-- Full-width: entity composition -->
-  <div style="margin-top:16px">
+  <!-- Telemetry stats row -->
+  <div class="stats-row" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:10px">
+    <div class="stat-card"><div class="stat-value" id="dash-stat-jobs">—</div><div class="stat-label">Jobs (7d)</div></div>
+    <div class="stat-card"><div class="stat-value" id="dash-stat-cost">—</div><div class="stat-label">AI Cost (7d)</div></div>
+    <div class="stat-card"><div class="stat-value" id="dash-stat-quality">—</div><div class="stat-label">Avg Quality Score</div></div>
+    <div class="stat-card"><div class="stat-value" id="dash-stat-errors">—</div><div class="stat-label">Error Rate</div></div>
+  </div>
+
+  <!-- 2-column body: entity composition + telemetry -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;align-items:start">
     <div class="card">
       <div class="card-title" style="margin-bottom:16px">Knowledge Graph Composition</div>
       <div id="dash-entity-breakdown">
@@ -2167,7 +2175,15 @@
         The Knowledge Graph is built from impact analysis and test generation jobs you run. Run more jobs to expand coverage.
       </div>
     </div>
+
+    <div class="card">
+      <div class="card-title" style="margin-bottom:14px">AI Usage &amp; Quality (last 7 days)</div>
+      <div id="dash-telemetry-body">
+        <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
+      </div>
+    </div>
   </div>
+
   <!-- Hidden heatmap container kept for JS compatibility -->
   <div id="dash-heatmap" style="display:none"></div>
 </div><!-- /page-platform-dash -->
