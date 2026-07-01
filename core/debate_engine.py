@@ -642,12 +642,12 @@ def get_debate_caller(
         _model: str,
         system_prompt: str,
         user_prompt: str,
-        _max_tokens: int = max_tokens,
+        max_tokens: int = max_tokens,
     ) -> str:
         result = engine.debate(system_prompt, user_prompt, response_type=response_type)
         if not result.success:
             logger.warning("[Debate] Debate failed (%s) — falling back to single call", result.error)
-            return call_ai_fn(_client, _provider, _model, system_prompt, user_prompt, _max_tokens)
+            return call_ai_fn(_client, _provider, _model, system_prompt, user_prompt, max_tokens)
         return result.final_output
 
     logger.info(

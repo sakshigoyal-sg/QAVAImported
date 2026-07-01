@@ -254,12 +254,16 @@ def _detect_doc_type(parsed: ParsedDocument) -> str:
     return best if scores[best] > 0 else "FDD"
 
 
-def truncate_for_llm(text: str, max_chars: int = 50000) -> str:
-    """Truncate document text to fit within LLM context limits."""
+def truncate_for_llm(text: str, max_chars: int = 32000) -> str:
+    """Truncate document text to fit within LLM context limits.
+    Was 50000 (12500 tokens) → 32000 (8000 tokens): saves ~4500 tokens per call.
+    Keeps first 24k (intro + requirements) + last 8k (conclusions/appendices).
+    """
     if len(text) <= max_chars:
         return text
-    # Keep first 40k + last 10k to preserve intro and conclusions
-    return text[:40000] + "\n\n[...document truncated for analysis...]\n\n" + text[-10000:]
+    head = int(max_chars * 0.75)   # 24000 chars — covers most FDD content
+    tail = max_chars - head        # 8000  chars — catches late appendix items
+    return text[:head] + "\n\n[...document truncated...]\n\n" + text[-tail:]
 
 
 def split_by_sections(text: str, section_patterns: list[str]) -> list[dict]:

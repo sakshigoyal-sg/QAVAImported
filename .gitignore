@@ -25,17 +25,26 @@ ENV/
 *.env.local
 *.env.production
 
+# Encryption keys — NEVER commit
+data/.fernet_key
+*.key
+*.pem
+oci_api_key*
+
 # Project outputs (generated files — don't commit)
 outputs/
 uploads/
+
+# Database files
 data/*.db
 data/*.db-shm
 data/*.db-wal
 
-# Knowledge base (auto-generated — optionally commit if you want to persist training)
+# Knowledge base (auto-generated — commit to persist training data across deploys)
+# Uncomment the next line to exclude from git (useful if KB is large or frequently rebuilt):
 # knowledge_base/
 
-# VS Code (keep .vscode/ for shared project settings)
+# VS Code (keep .vscode/ for shared project settings, not personal logs)
 .vscode/*.log
 
 # macOS
@@ -48,10 +57,8 @@ Thumbs.db
 *.log
 logs/
 
-# OCI key files
-*.pem
-oci_api_key*
-
-# Agent memory (optionally commit agent_state.json to persist learning)
+# Agent memory
+# agent_state.json persists agent learning — commit it to preserve knowledge across deploys.
+# Exclude only the runtime log:
 agent_memory/*.log
-# agent_memory/agent_state.json  ← uncomment to exclude agent memory from git
+# agent_memory/agent_state.json  ← uncomment to exclude from git entirely

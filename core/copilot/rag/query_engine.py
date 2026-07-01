@@ -26,8 +26,18 @@ logger = logging.getLogger(__name__)
 # ── LLM provider defaults ─────────────────────────────────────────────────────
 DEFAULT_LLM_PROVIDER = os.environ.get("COPILOT_LLM_PROVIDER", "openai")
 DEFAULT_LLM_MODEL    = os.environ.get("COPILOT_LLM_MODEL",    "gpt-4o")
-MAX_CONTEXT_CHUNKS   = 8      # Max chunks to send to LLM
+MAX_CONTEXT_CHUNKS   = 5      # Max chunks to send to LLM (was 8 — saves ~30% retrieval tokens)
 MIN_CHUNKS_WARNING   = 2      # Log warning if fewer than this are retrieved
+
+# Role-aware max_tokens: expensive roles (c_suite) need fewer tokens
+_ROLE_MAX_TOKENS: dict[str, int] = {
+    "c_suite":               600,
+    "finance_user":          800,
+    "project_manager":       900,
+    "functional_consultant": 1100,
+    "technical_consultant":  1100,
+}
+_DEFAULT_MAX_TOKENS = 1000  # fallback
 
 
 _MODEL_DEFAULTS = {
@@ -90,7 +100,27 @@ def _resolve_provider(requested_provider: str, requested_model: str) -> tuple[st
 
 # ── LLM caller helpers ────────────────────────────────────────────────────────
 
-def _call_openai(system: str, user: str, model: str) -> str:
+def _role_max_tokens(system: str, role: str = "") -> int:
+    """
+    Return role-appropriate max_tokens.
+    Uses explicit role name first (reliable); falls back to system prompt scan.
+    """
+    if role and role in _ROLE_MAX_TOKENS:
+        return _ROLE_MAX_TOKENS[role]
+    # Fallback: infer from system prompt text (handles callers that don't pass role)
+    s = system.lower()
+    if "c-suite" in s or "executive briefing" in s:
+        return _ROLE_MAX_TOKENS["c_suite"]
+    if "end-user" in s or "helping an end-user" in s:
+        return _ROLE_MAX_TOKENS["finance_user"]
+    if "project manager" in s:
+        return _ROLE_MAX_TOKENS["project_manager"]
+    if "technical consultant" in s:
+        return _ROLE_MAX_TOKENS["technical_consultant"]
+    return _ROLE_MAX_TOKENS.get("functional_consultant", _DEFAULT_MAX_TOKENS)
+
+
+def _call_openai(system: str, user: str, model: str, role: str = "") -> str:
     from openai import OpenAI
     client = OpenAI(api_key=os.environ.get("OPENAI_API_KEY", ""))
     resp = client.chat.completions.create(
@@ -100,17 +130,17 @@ def _call_openai(system: str, user: str, model: str) -> str:
             {"role": "user",    "content": user},
         ],
         temperature=0.3,
-        max_tokens=1500,
+        max_tokens=_role_max_tokens(system, role),
     )
     return resp.choices[0].message.content.strip()
 
 
-def _call_anthropic(system: str, user: str, model: str) -> str:
+def _call_anthropic(system: str, user: str, model: str, role: str = "") -> str:
     import anthropic
     client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", ""))
     resp = client.messages.create(
         model=model or "claude-sonnet-4-5",
-        max_tokens=1500,
+        max_tokens=_role_max_tokens(system, role),
         system=system,
         messages=[{"role": "user", "content": user}],
         temperature=0.3,
@@ -118,7 +148,7 @@ def _call_anthropic(system: str, user: str, model: str) -> str:
     return resp.content[0].text.strip()
 
 
-def _call_oci(system: str, user: str, model: str) -> str:
+def _call_oci(system: str, user: str, model: str, role: str = "") -> str:
     """OCI Generative AI (Cohere / Llama via OCI SDK)."""
     try:
         import oci
@@ -138,7 +168,7 @@ def _call_oci(system: str, user: str, model: str) -> str:
                     SystemMessage(role="SYSTEM", content=[{"type": "TEXT", "text": system}]),
                     UserMessage(role="USER",   content=[{"type": "TEXT", "text": user}]),
                 ],
-                max_tokens=1500,
+                max_tokens=_role_max_tokens(system, role),
                 temperature=0.3,
             )
         )
@@ -148,7 +178,7 @@ def _call_oci(system: str, user: str, model: str) -> str:
         raise RuntimeError(f"OCI LLM call failed: {e}") from e
 
 
-def _call_groq(system: str, user: str, model: str) -> str:
+def _call_groq(system: str, user: str, model: str, role: str = "") -> str:
     from groq import Groq
     client = Groq(api_key=os.environ.get("GROQ_API_KEY", ""))
     resp = client.chat.completions.create(
@@ -158,23 +188,24 @@ def _call_groq(system: str, user: str, model: str) -> str:
             {"role": "user",   "content": user},
         ],
         temperature=0.3,
-        max_tokens=1500,
+        max_tokens=_role_max_tokens(system, role),
     )
     return resp.choices[0].message.content.strip()
 
 
-def _call_gemini(system: str, user: str, model: str) -> str:
+def _call_gemini(system: str, user: str, model: str, role: str = "") -> str:
     import google.generativeai as genai
     genai.configure(api_key=os.environ.get("GOOGLE_API_KEY", ""))
     m = genai.GenerativeModel(
         model_name=model or "gemini-1.5-flash",
         system_instruction=system,
     )
-    resp = m.generate_content(user)
+    cfg = {"max_output_tokens": _role_max_tokens(system, role)}
+    resp = m.generate_content(user, generation_config=cfg)
     return resp.text.strip()
 
 
-def _call_openrouter(system: str, user: str, model: str) -> str:
+def _call_openrouter(system: str, user: str, model: str, role: str = "") -> str:
     """OpenRouter uses the OpenAI-compatible API."""
     from openai import OpenAI
     client = OpenAI(
@@ -188,12 +219,12 @@ def _call_openrouter(system: str, user: str, model: str) -> str:
             {"role": "user",   "content": user},
         ],
         temperature=0.3,
-        max_tokens=1500,
+        max_tokens=_role_max_tokens(system, role),
     )
     return resp.choices[0].message.content.strip()
 
 
-def _call_together(system: str, user: str, model: str) -> str:
+def _call_together(system: str, user: str, model: str, role: str = "") -> str:
     """Together AI uses the OpenAI-compatible API."""
     from openai import OpenAI
     client = OpenAI(
@@ -207,7 +238,7 @@ def _call_together(system: str, user: str, model: str) -> str:
             {"role": "user",   "content": user},
         ],
         temperature=0.3,
-        max_tokens=1500,
+        max_tokens=_role_max_tokens(system, role),
     )
     return resp.choices[0].message.content.strip()
 
@@ -226,30 +257,30 @@ def _call_cerebras(system: str, user: str, model: str) -> str:
             {"role": "user",   "content": user},
         ],
         temperature=0.3,
-        max_tokens=1500,
+        max_tokens=_role_max_tokens(system, role),
     )
     return resp.choices[0].message.content.strip()
 
 
-def _call_llm(system: str, user: str, provider: str, model: str) -> str:
+def _call_llm(system: str, user: str, provider: str, model: str, role: str = "") -> str:
     """Dispatch LLM call to the right provider, with automatic billing-error fallback."""
     def _try(p: str, m: str) -> str:
         if p == "openai":
-            return _call_openai(system, user, m or DEFAULT_LLM_MODEL)
+            return _call_openai(system, user, m or DEFAULT_LLM_MODEL, role)
         if p == "anthropic":
-            return _call_anthropic(system, user, m)
+            return _call_anthropic(system, user, m, role)
         if p == "groq":
-            return _call_groq(system, user, m)
+            return _call_groq(system, user, m, role)
         if p == "gemini":
-            return _call_gemini(system, user, m)
+            return _call_gemini(system, user, m, role)
         if p == "openrouter":
-            return _call_openrouter(system, user, m)
+            return _call_openrouter(system, user, m, role)
         if p == "together":
-            return _call_together(system, user, m)
+            return _call_together(system, user, m, role)
         if p == "cerebras":
-            return _call_cerebras(system, user, m)
+            return _call_cerebras(system, user, m, role)
         if p == "oci":
-            return _call_oci(system, user, m)
+            return _call_oci(system, user, m, role)
         raise ValueError(f"Unknown LLM provider: {p}")
 
     try:
@@ -373,17 +404,20 @@ def _build_sources(chunks: list[dict], rag_active: bool = True) -> list[dict]:
 
 
 def _append_source_citations(answer: str, sources: list[dict]) -> str:
-    """Append 📚 Sources block to the end of the answer text."""
+    """
+    Append a 📚 Sources section to the end of the answer text.
+    Format: bullet list, one entry per source, [title] — [url] when URL available.
+    Renders correctly with _cpRenderMarkdown (links + hr + bullets all supported).
+    """
     lines = []
     for s in sources:
         title = s.get("title") or "Oracle Fusion Knowledge Base"
         url   = s.get("url", "")
         if url:
-            lines.append(f"📚 [{title}]({url})")
+            lines.append(f"- 📚 [{title}]({url})")
         else:
-            lines.append(f"📚 {title}")
-    citation_block = "\n".join(lines)
-    return answer.rstrip() + f"\n\n---\n**Sources:** {citation_block}"
+            lines.append(f"- 📚 {title}")
+    return answer.rstrip() + "\n\n---\n**📚 Sources:**\n" + "\n".join(lines)
 
 
 def _extract_suggestions(raw_answer: str) -> tuple[str, list[str]]:
@@ -528,19 +562,19 @@ def answer_query(
     if redwood_block:
         user_prompt += redwood_block
 
-    # If session_context exists, incorporate prior turns into user message
+    # If session_context exists, include last 2 turns (truncated) to save tokens
     if session_context:
         history_text = "\n".join(
-            f"{m['role'].upper()}: {m['content']}" for m in session_context[-4:]
+            f"{m['role'].upper()}: {m['content'][:150]}" for m in session_context[-2:]
         )
-        user_prompt = f"Previous conversation:\n{history_text}\n\n{user_prompt}"
+        user_prompt = f"Prior context:\n{history_text}\n\n{user_prompt}"
 
     # Append follow-up question request (suggestions come back in the raw answer and are parsed out)
     user_prompt += _SUGGESTIONS_INSTRUCTION
 
     # 8. LLM call
     try:
-        raw_answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model)
+        raw_answer = _call_llm(system=system_prompt, user=user_prompt, provider=provider, model=model, role=role)
     except Exception as e:
         logger.error("LLM call failed (provider=%s, model=%s): %s", provider, model, e)
         raise RuntimeError(f"LLM call failed: {e}") from e
@@ -684,5 +718,5 @@ def answer_query_stream(
     for s in sources:
         title = s.get("title") or "Oracle Fusion Knowledge Base"
         url   = s.get("url", "")
-        citation_lines.append(f"📚 [{title}]({url})" if url else f"📚 {title}")
-    yield f"\n\n---\n**Sources:** " + " · ".join(citation_lines)
+        citation_lines.append(f"- 📚 [{title}]({url})" if url else f"- 📚 {title}")
+    yield "\n\n---\n**📚 Sources:**\n" + "\n".join(citation_lines)

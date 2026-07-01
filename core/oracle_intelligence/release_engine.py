@@ -214,9 +214,13 @@ class OracleReleaseIntelligence:
         if not kb_dir.exists():
             return {}
 
+        def _mod_key(m: dict) -> str:
+            return (m.get("module_name") or m.get("module") or "").strip()
+
         merged: dict = {"impacted_modules": [], "ai_capabilities": []}
+        seen_modules: set = set()
         found = 0
-        for fpath in kb_dir.glob("*.json"):
+        for fpath in sorted(kb_dir.glob("*.json")):
             try:
                 entry = json.loads(fpath.read_text())
                 entry_release = (entry.get("oracle_version") or
@@ -225,12 +229,21 @@ class OracleReleaseIntelligence:
                     continue
                 found += 1
                 for m in entry.get("impacted_modules", []):
-                    if not any(x["module"] == m.get("module") for x in merged["impacted_modules"]):
-                        merged["impacted_modules"].append(m)
+                    key = _mod_key(m)
+                    if not key:
+                        continue
+                    if key not in seen_modules:
+                        seen_modules.add(key)
+                        # Normalise: ensure both 'module' and 'module_name' are set
+                        norm = dict(m)
+                        norm.setdefault("module", key)
+                        norm.setdefault("module_name", key)
+                        merged["impacted_modules"].append(norm)
                 for ai in entry.get("ai_capabilities", []):
                     if ai not in merged["ai_capabilities"]:
                         merged["ai_capabilities"].append(ai)
-            except Exception:
+            except Exception as exc:
+                logger.debug("Skipping KB file %s: %s", fpath.name, exc)
                 continue
 
         if not found:

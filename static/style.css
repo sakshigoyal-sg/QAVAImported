@@ -4077,40 +4077,110 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 .platform-legend-dot.partial { background: #ca8a04; }
 .platform-legend-dot.gap { background: var(--ib-red); }
 
-/* ── Entity grid (dashboard breakdown) ── */
-.platform-entity-grid {
+/* ── 2-column platform layout ── */
+.platform-2col {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 16px;
+  align-items: start;
+}
+.platform-2col.kg-2col {
+  grid-template-columns: 5fr 2fr;
+}
+@media (max-width: 960px) {
+  .platform-2col { grid-template-columns: 1fr; }
+}
+
+/* ── Entity type tab bar (KG browser) ── */
+.platform-type-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 14px;
+  padding-bottom: 0;
 }
-.platform-entity-pill {
+.platform-type-tab {
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  color: var(--ib-text-2);
+  background: none;
+  border-radius: 0;
+  transition: color 0.15s, border-color 0.15s;
+}
+.platform-type-tab:hover { color: var(--ib-charcoal); }
+.platform-type-tab.active {
+  color: var(--ib-red);
+  border-bottom-color: var(--ib-red);
+  background: none;
+}
+
+/* ── Entity composition breakdown rows (Dashboard) ── */
+.kg-breakdown-list { display: flex; flex-direction: column; gap: 0; }
+.kg-breakdown-row {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  font-size: 12px;
-  color: var(--ib-text-1);
-  box-shadow: 3px 3px 0 var(--ib-red-soft);
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f3f4f6;
 }
-.platform-entity-pill strong {
-  color: var(--ib-red);
+.kg-breakdown-row:last-child { border-bottom: none; }
+.kg-breakdown-dot {
+  width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0;
+}
+.kg-breakdown-label {
+  flex: 0 0 110px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ib-charcoal);
+}
+.kg-breakdown-bar-track {
+  flex: 1;
+  height: 6px;
+  background: #f3f4f6;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.kg-breakdown-bar { height: 100%; border-radius: 3px; }
+.kg-breakdown-count {
+  flex: 0 0 40px;
+  text-align: right;
   font-weight: 700;
-  font-size: 18px;
-  line-height: 1;
+  font-size: 14px;
+  color: var(--ib-charcoal);
 }
-.platform-entity-pill span {
-  color: var(--ib-text-2);
+.kg-breakdown-pct {
+  flex: 0 0 36px;
+  text-align: right;
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  color: var(--ib-text-2);
 }
+
+/* ── Compact heatmap variant (right column) ── */
+.platform-heatmap-grid--compact {
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 5px;
+}
+.platform-heatmap-grid--compact .platform-heatmap-cell {
+  min-height: 42px;
+  padding: 6px 7px;
+}
+.platform-heatmap-grid--compact .hm-name { font-size: 10px; }
+.platform-heatmap-grid--compact .hm-count { font-size: 9px; }
 
 /* KG page stats use standard .stats-row / .stat-card */
 
 /* ── KG entity table ── */
+.kg-prop-key {
+  color: #9ca3af;
+  font-weight: 500;
+  text-transform: capitalize;
+}
 .platform-entity-table {
   width: 100%;
   border-collapse: collapse;
@@ -4147,6 +4217,10 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 }
 
 /* ── Release delta ── */
+/* Intel 2-col: wider left panel for module list */
+.intel-2col { grid-template-columns: 3fr 2fr; }
+@media (max-width: 960px) { .intel-2col { grid-template-columns: 1fr; } }
+
 .intel-module-row {
   display: flex;
   align-items: flex-start;
@@ -4156,7 +4230,6 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
 }
 .intel-module-row:last-child { border-bottom: none; }
 .intel-module-name {
-  flex: 0 0 200px;
   font-weight: 600;
   font-size: 13px;
   color: var(--ib-charcoal);
@@ -4167,6 +4240,15 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   font-size: 12px;
   color: var(--ib-text-2);
   line-height: 1.5;
+}
+.intel-depr-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  background: #fef9c3;
+  color: #92400e;
 }
 .intel-sev-badge {
   flex: 0 0 auto;
