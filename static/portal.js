@@ -5640,17 +5640,26 @@ async function platformDashRefresh() {
       el('dash-stat-edges').textContent    = totalEdges.toLocaleString();
 
       // Entity type breakdown — bar rows
+      // Separate leaf nodes (test_case) from structural graph nodes so the bar
+      // chart shows meaningful relative proportions instead of test_case at 92%
       const breakdown = document.getElementById('dash-entity-breakdown');
       const noteEl    = document.getElementById('dash-kg-note');
       if (breakdown) {
-        const types   = stats.by_type || stats.entities_by_type || {};
-        const entries = Object.entries(types).sort((a, b) => b[1] - a[1]);
-        const total   = entries.reduce((s, [, c]) => s + c, 0) || 1;
-        if (entries.length) {
+        const types      = stats.by_type || stats.entities_by_type || {};
+        const LEAF_TYPES = new Set(['test_case']);
+        const structural = Object.entries(types).filter(([t]) => !LEAF_TYPES.has(t)).sort((a, b) => b[1] - a[1]);
+        const leafCount  = Object.entries(types).filter(([t]) => LEAF_TYPES.has(t)).reduce((s, [, c]) => s + c, 0);
+        if (structural.length || leafCount) {
           if (noteEl) noteEl.style.display = '';
-          const maxCount = entries[0]?.[1] || 1;
+          const maxCount = structural[0]?.[1] || 1;
+          const leafRow  = leafCount ? `<div class="kg-breakdown-row" style="margin-top:6px;padding-top:6px;border-top:1px solid var(--ib-border)">
+            <span class="kg-breakdown-dot" style="background:${_ENTITY_COLORS.test_case}"></span>
+            <span class="kg-breakdown-label" style="font-style:italic">Test Cases (linked)</span>
+            <div class="kg-breakdown-bar-track"><div class="kg-breakdown-bar" style="width:100%;background:${_ENTITY_COLORS.test_case};opacity:0.35"></div></div>
+            <span class="kg-breakdown-count">${leafCount.toLocaleString()}</span>
+          </div>` : '';
           breakdown.innerHTML = `<div class="kg-breakdown-list">${
-            entries.map(([type, count]) => {
+            structural.map(([type, count]) => {
               const barPct = Math.round((count / maxCount) * 100);
               const color  = _ENTITY_COLORS[type] || '#6b7280';
               return `<div class="kg-breakdown-row">
@@ -5662,7 +5671,7 @@ async function platformDashRefresh() {
                 <span class="kg-breakdown-count">${count.toLocaleString()}</span>
               </div>`;
             }).join('')
-          }</div>`;
+          }${leafRow}</div>`;
         } else {
           breakdown.innerHTML = '<p style="color:var(--ib-text-2);font-size:13px;margin:0">No entities yet. Run impact analysis or test generation jobs to populate the knowledge graph.</p>';
         }

@@ -162,17 +162,16 @@ class Telemetry:
         async with aiosqlite.connect(DB_PATH) as conn:
             conn.row_factory = aiosqlite.Row
 
-            # Total cost + tokens
+            # LLM-level cost + tokens from telemetry_events (populated as spans are wired in)
             async with conn.execute(
                 f"SELECT SUM(cost_usd), SUM(input_tokens), SUM(output_tokens) FROM telemetry_events WHERE created_at > ? {project_filter}",
                 base_params
             ) as c:
                 row = await c.fetchone()
-                total_cost      = round(row[0] or 0, 4)
-                total_input_tok = int(row[1] or 0)
+                total_cost       = round(row[0] or 0, 4)
+                total_input_tok  = int(row[1] or 0)
                 total_output_tok = int(row[2] or 0)
 
-            # Average latency p50 and count
             async with conn.execute(
                 f"SELECT AVG(duration_ms), COUNT(*) FROM telemetry_events WHERE created_at > ? {project_filter}",
                 base_params
@@ -181,45 +180,81 @@ class Telemetry:
                 avg_latency_ms = int(row[0] or 0)
                 total_events   = int(row[1] or 0)
 
-            # Cost by provider
             async with conn.execute(
                 f"SELECT provider, SUM(cost_usd) as cost FROM telemetry_events WHERE created_at > ? {project_filter} GROUP BY provider ORDER BY cost DESC",
                 base_params
             ) as c:
                 cost_by_provider = {r["provider"]: round(r["cost"] or 0, 4) for r in await c.fetchall()}
 
-            # Cost by job_type
             async with conn.execute(
                 f"SELECT job_type, SUM(cost_usd) as cost FROM telemetry_events WHERE created_at > ? {project_filter} AND job_type != '' GROUP BY job_type ORDER BY cost DESC",
                 base_params
             ) as c:
-                cost_by_feature = {r["job_type"]: round(r["cost"] or 0, 4) for r in await c.fetchall()}
+                cost_by_telemetry = {r["job_type"]: round(r["cost"] or 0, 4) for r in await c.fetchall()}
 
-            # Quality trends by job_type
             async with conn.execute(
-                f"SELECT job_type, AVG(quality_score) as avg_q, COUNT(*) as cnt FROM telemetry_events WHERE created_at > ? {project_filter} AND quality_score IS NOT NULL GROUP BY job_type",
+                f"SELECT job_type, AVG(quality_score) as avg_q FROM telemetry_events WHERE created_at > ? {project_filter} AND quality_score IS NOT NULL GROUP BY job_type",
                 base_params
             ) as c:
-                quality_by_type = {r["job_type"]: {"avg": round(r["avg_q"] or 0, 3), "count": r["cnt"]} for r in await c.fetchall()}
+                quality_by_telemetry = {r["job_type"]: round(r["avg_q"] or 0, 3) for r in await c.fetchall()}
 
-            # Error rate
             async with conn.execute(
                 f"SELECT COUNT(*) FROM telemetry_events WHERE created_at > ? {project_filter} AND error IS NOT NULL",
                 base_params
             ) as c:
-                error_count = (await c.fetchone())[0]
+                tel_error_count = (await c.fetchone())[0]
 
-        error_rate = round(error_count / total_events, 3) if total_events > 0 else 0.0
+            # Job counts and failure rate from job_history (the authoritative source)
+            async with conn.execute(
+                "SELECT job_type, COUNT(*) as cnt, SUM(CASE WHEN status='failed' THEN 1 ELSE 0 END) as fails "
+                "FROM job_history WHERE created_at > ? GROUP BY job_type",
+                [cutoff]
+            ) as c:
+                job_rows = await c.fetchall()
+
+            async with conn.execute(
+                "SELECT COUNT(*) FROM job_history WHERE created_at > ? AND status='complete'",
+                [cutoff]
+            ) as c:
+                total_jobs = (await c.fetchone())[0]
+
+            async with conn.execute(
+                "SELECT COUNT(*) FROM job_history WHERE created_at > ? AND status='failed'",
+                [cutoff]
+            ) as c:
+                total_failed = (await c.fetchone())[0]
+
+        # Build unified by_feature from job_history counts + telemetry cost/quality
+        by_feature = {}
+        for r in job_rows:
+            jt = r["job_type"]
+            cnt = int(r["cnt"] or 0)
+            cost = cost_by_telemetry.get(jt, 0)
+            avg_q = quality_by_telemetry.get(jt)
+            by_feature[jt] = {
+                "count":       cnt,
+                "cost_usd":    cost,
+                "avg_quality": round(avg_q * 100) if avg_q is not None else None,
+            }
+
+        total_attempted = total_jobs + total_failed
+        error_rate = round(total_failed / total_attempted, 3) if total_attempted > 0 else \
+                     (round(tel_error_count / total_events, 3) if total_events > 0 else 0.0)
+
+        # Overall avg quality from telemetry (0–100 scale for display)
+        all_q = [v for v in quality_by_telemetry.values() if v]
+        avg_quality_score = round(sum(all_q) / len(all_q) * 100) if all_q else None
 
         return {
-            "period_days":       days,
-            "total_events":      total_events,
-            "total_cost_usd":    total_cost,
-            "total_input_tokens": total_input_tok,
+            "period_days":         days,
+            "total_jobs":          total_jobs,
+            "total_events":        total_events,
+            "total_cost_usd":      total_cost,
+            "total_input_tokens":  total_input_tok,
             "total_output_tokens": total_output_tok,
-            "avg_latency_ms":    avg_latency_ms,
-            "error_rate":        error_rate,
-            "cost_by_provider":  cost_by_provider,
-            "cost_by_feature":   cost_by_feature,
-            "quality_by_type":   quality_by_type,
+            "avg_latency_ms":      avg_latency_ms,
+            "avg_quality_score":   avg_quality_score,
+            "error_rate":          error_rate,
+            "cost_by_provider":    cost_by_provider,
+            "by_feature":          by_feature,
         }
