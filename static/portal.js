@@ -5699,12 +5699,6 @@ async function platformDashRefresh() {
       document.getElementById('dash-stat-jobs').textContent    = tel.total_jobs ?? tel.job_count ?? '—';
       document.getElementById('dash-stat-cost').textContent    = fmt$(tel.total_cost_usd ?? tel.cost_usd);
       document.getElementById('dash-stat-quality').textContent = fmtScore(tel.avg_quality_score ?? tel.quality_score);
-      const errEl = document.getElementById('dash-stat-errors');
-      errEl.textContent = fmtPct(tel.error_rate);
-      if (tel.config_errors > 0) {
-        errEl.title = `${tel.config_errors} API config error(s) (invalid keys / rate limits) excluded from this rate`;
-        errEl.style.cursor = 'help';
-      }
 
       const body = document.getElementById('dash-telemetry-body');
       if (body) {
