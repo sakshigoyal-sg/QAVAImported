@@ -1,0 +1,167 @@
+{
+  "kb_id": "4277540a",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:56.650212+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Field Service",
+    "area": "service",
+    "feature_count": 16,
+    "module_count": 6
+  },
+  "summary": "Field Service 26C What's New: 16 features across 6 modules. 9 require opt-in/setup.",
+  "keywords": [
+    "Field Service",
+    "CX",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "APIs",
+    "Administration",
+    "Collaboration",
+    "Core Application",
+    "Integration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "APIs",
+      "module": "APIs",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in APIs.",
+      "affected_features": [
+        "Object Storage Attachments API",
+        "Filtering for Inventory REST API Operations"
+      ],
+      "key_changes": [
+        "Object Storage Attachments API",
+        "Filtering for Inventory REST API Operations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Administration",
+      "module": "Administration",
+      "severity": "Low",
+      "severity_justification": "8 features, 5 require opt-in.",
+      "impact_description": "8 new features in Administration.",
+      "affected_features": [
+        "DKIM-compliant reply addresses in message scenario email steps",
+        "Extend Cloud Maintenance Work into Field Service Scheduling and Enablement",
+        "Extend Project-Based Work with Project and Task Fields in Forms",
+        "Formatted Address Field for Field Service Pages",
+        "Inventory Photo Attachments with OCI Object Storage",
+        "Move Field Resources Pages under Fusion Setup and Maintenance",
+        "Use Fusion Service Work Order Fields in Forms and Expanded Address Fields on Standard Screens",
+        "Auto-Configuration of Travel Areas for Oracle Field Service"
+      ],
+      "key_changes": [
+        "DKIM-compliant reply addresses in message scenario email steps",
+        "Extend Cloud Maintenance Work into Field Service Scheduling and Enablement",
+        "Extend Project-Based Work with Project and Task Fields in Forms",
+        "Formatted Address Field for Field Service Pages",
+        "Inventory Photo Attachments with OCI Object Storage",
+        "Move Field Resources Pages under Fusion Setup and Maintenance",
+        "Use Fusion Service Work Order Fields in Forms and Expanded Address Fields on Standard Screens",
+        "Auto-Configuration of Travel Areas for Oracle Field Service"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Collaboration",
+      "module": "Collaboration",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Collaboration.",
+      "affected_features": [
+        "Field Assist AI Agent Support in Oracle Fusion Field Service",
+        "Initiating Microsoft Teams Meetings in Collaboration"
+      ],
+      "key_changes": [
+        "Field Assist AI Agent Support in Oracle Fusion Field Service",
+        "Initiating Microsoft Teams Meetings in Collaboration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Core Application",
+      "module": "Core Application",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Core Application.",
+      "affected_features": [
+        "Multi-Image Watermark"
+      ],
+      "key_changes": [
+        "Multi-Image Watermark"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Integration",
+      "module": "Integration",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Integration.",
+      "affected_features": [
+        "Confirm Prerequisites for Configuring the Fusion Service Application in Oracle Field Service"
+      ],
+      "key_changes": [
+        "Confirm Prerequisites for Configuring the Fusion Service Application in Oracle Field Service"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Plugin Framework",
+      "module": "Plugin Framework",
+      "severity": "High",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Plugin Framework.",
+      "affected_features": [
+        "Update Crew Member Labor Time to Oracle Time & Labor using Debrief",
+        "Navigation to MyRoute from Plugins"
+      ],
+      "key_changes": [
+        "Update Crew Member Labor Time to Oracle Time & Labor using Debrief",
+        "Navigation to MyRoute from Plugins"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "APIs",
+    "Administration",
+    "Collaboration",
+    "Core Application",
+    "Integration",
+    "Plugin Framework"
+  ],
+  "recommended_actions": [
+    "Review APIs changes and run regression tests.",
+    "Review Administration changes and run regression tests.",
+    "Review Collaboration changes and run regression tests.",
+    "Review Core Application changes and run regression tests.",
+    "Review Integration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Field Service 26C delivers 16 new features and enhancements across 6 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 9.",
+  "ai_capabilities": [
+    "DKIM-compliant reply addresses in message scenario email steps",
+    "Extend Cloud Maintenance Work into Field Service Scheduling and Enablement",
+    "Move Field Resources Pages under Fusion Setup and Maintenance",
+    "Field Assist AI Agent Support in Oracle Fusion Field Service"
+  ]
+}

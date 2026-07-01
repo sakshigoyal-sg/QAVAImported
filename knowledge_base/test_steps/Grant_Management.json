@@ -1,0 +1,330 @@
+{
+  "[25C] Grant Management — Award Creation with System-Generated Award Numbers Using File-Based Data Import": {
+    "tc_name": "[25C] Grant Management — Award Creation with System-Generated Award Numbers Using File-Based Data Import",
+    "module": "Grant Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Award Creation with System-Generated Award Numbers Using File-Based Data Import are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Grant Management",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The Grant Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Award Creation with System-Generated Award Numbers Using File-Based Data Import settings as per 26B specifications",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The Award Creation with System-Generated Award Numbers Using File-Based Data Import configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Award Creation with System-Generated Award Numbers Using File-Based Data Import details are saved correctly",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "All entered data is displayed accurately; Award Creation with System-Generated Award Numbers Using File-Based Data Import is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Award Creation with System-Generated Award Numbers Using File-Based Data Import' workflow in Grant Management as per specification."
+  },
+  "[25C] Grant Management — Service Excellence Continuing Investments for Grant Management": {
+    "tc_name": "[25C] Grant Management — Service Excellence Continuing Investments for Grant Management",
+    "module": "Grant Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Service Excellence Continuing Investments for Grant Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Grant Management",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The Grant Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Service Excellence Continuing Investments for Grant Management settings as per 26B specifications",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The Service Excellence Continuing Investments for Grant Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Service Excellence Continuing Investments for Grant Management details are saved correctly",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "All entered data is displayed accurately; Service Excellence Continuing Investments for Grant Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Service Excellence Continuing Investments for Grant Management' workflow in Grant Management as per specification."
+  },
+  "[25D] Grant Management — Sponsored Project Cost Funding Pattern Distribution Adjustments": {
+    "tc_name": "[25D] Grant Management — Sponsored Project Cost Funding Pattern Distribution Adjustments",
+    "module": "Grant Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Sponsored Project Cost Funding Pattern Distribution Adjustments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Grant Management",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The Grant Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Sponsored Project Cost Funding Pattern Distribution Adjustments settings as per 26B specifications",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The Sponsored Project Cost Funding Pattern Distribution Adjustments configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Sponsored Project Cost Funding Pattern Distribution Adjustments details are saved correctly",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "All entered data is displayed accurately; Sponsored Project Cost Funding Pattern Distribution Adjustments is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Sponsored Project Cost Funding Pattern Distribution Adjustments' workflow in Grant Management as per specification."
+  },
+  "[26A] Grant Management — Burden Schedule Assignment by Lowest Task for Award Project": {
+    "tc_name": "[26A] Grant Management — Burden Schedule Assignment by Lowest Task for Award Project",
+    "module": "Grant Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Burden Schedule Assignment by Lowest Task for Award Project are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Grant Management",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The Grant Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Burden Schedule Assignment by Lowest Task for Award Project settings as per 26B specifications",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The Burden Schedule Assignment by Lowest Task for Award Project configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Burden Schedule Assignment by Lowest Task for Award Project details are saved correctly",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "All entered data is displayed accurately; Burden Schedule Assignment by Lowest Task for Award Project is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Burden Schedule Assignment by Lowest Task for Award Project' workflow in Grant Management as per specification."
+  },
+  "[26B] Grant Management — Award-Specific Viewer Access": {
+    "tc_name": "[26B] Grant Management — Award-Specific Viewer Access",
+    "module": "Grant Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Award-Specific Viewer Access are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Grant Management",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The Grant Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Award-Specific Viewer Access",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Award-Specific Viewer Access information is complete and accurate",
+        "navigation": "Navigator > Grant Management",
+        "expected_result": "All Award-Specific Viewer Access data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Award-Specific Viewer Access' workflow in Grant Management as per specification."
+  }
+}

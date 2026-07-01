@@ -802,5 +802,10 @@
       "oracle_notes": "Inventory receipt requires valid purchase order and item",
       "created_date": "2026-03-16"
     }
-  ]
+  ],
+  "oracle_version": "22C",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-14T01:59:07.380117+00:00",
+  "usage_count": 0
 }

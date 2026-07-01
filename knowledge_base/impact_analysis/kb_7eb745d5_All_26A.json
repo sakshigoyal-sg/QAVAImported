@@ -1,0 +1,276 @@
+{
+  "kb_id": "7eb745d5-9b86-49c7-9919-0035585c664c",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-04-09T00:55:18.505172+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "breaking",
+    "cx - sales",
+    "financials - general ledger",
+    "hcm - payroll",
+    "human capital management - core hr",
+    "platform - security console",
+    "procurement - supplier management",
+    "projects - project management",
+    "scm - inventory"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 5,
+    "breaking_changes": 1,
+    "elapsed_seconds": 5.6
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "severity": "High",
+      "severity_justification": "The Redwood experience is broadly enabled, changing implementation team navigation and workflows.",
+      "impact_description": "Functional Setup Manager now opens Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation. Setup data export/import behavior changes materially when Redwood is enabled for workforce structures.",
+      "affected_features": [
+        "Person Management",
+        "Workforce Structures"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "key_changes": [
+        "FSM launches Redwood pages directly",
+        "Setup data export/import behavior changes when Redwood enabled"
+      ]
+    },
+    {
+      "module_name": "Procurement - Supplier Management",
+      "severity": "High",
+      "severity_justification": "The Supplier Registration and Profile Change Request processes have been converted to Redwood, introducing centralized administrative control.",
+      "impact_description": "The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approval requirements. New approval-rule attributes are available for Business Classifications Changed, Contact Changed, and Payment Methods Changed, necessitating AME rule reviews.",
+      "affected_features": [
+        "Supplier Registration",
+        "Profile Change Request"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Procurement > Supplier Management",
+      "key_changes": [
+        "New Redwood setup pages for supplier profile sections and required attachments",
+        "Expanded AME approval attributes for supplier changes"
+      ]
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "severity": "Medium",
+      "severity_justification": "New accounting rules and improved support for multiple ledgers provide enhanced financial reporting and compliance capabilities.",
+      "impact_description": "New accounting rules and improved support for multiple ledgers provide enhanced financial reporting and compliance capabilities. However, existing accounting setups and reports may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Accounting Rules",
+        "Multiple Ledgers"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "key_changes": [
+        "New accounting rules",
+        "Improved support for multiple ledgers"
+      ]
+    },
+    {
+      "module_name": "SCM - Inventory",
+      "severity": "Low",
+      "severity_justification": "Cosmetic changes to the inventory management screens.",
+      "impact_description": "The inventory management screens have undergone minor cosmetic changes to improve usability.",
+      "affected_features": [
+        "Inventory Management"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory",
+      "key_changes": [
+        "Cosmetic changes to inventory management screens"
+      ]
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "severity": "Medium",
+      "severity_justification": "New project billing and costing rules have been introduced.",
+      "impact_description": "New project billing and costing rules have been introduced, providing enhanced financial management capabilities. However, existing project setups and reports may require updates to take advantage of these changes.",
+      "affected_features": [
+        "Project Billing",
+        "Project Costing"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "key_changes": [
+        "New project billing rules",
+        "New project costing rules"
+      ]
+    },
+    {
+      "module_name": "HCM - Payroll",
+      "severity": "High",
+      "severity_justification": "Changes to payroll processing and reporting.",
+      "impact_description": "Changes to payroll processing and reporting have been introduced, requiring updates to existing payroll setups and reports.",
+      "affected_features": [
+        "Payroll Processing",
+        "Payroll Reporting"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Human Capital Management > Payroll",
+      "key_changes": [
+        "Changes to payroll processing",
+        "Changes to payroll reporting"
+      ]
+    },
+    {
+      "module_name": "CX - Sales",
+      "severity": "Low",
+      "severity_justification": "Minor changes to sales order management.",
+      "impact_description": "Minor changes to sales order management have been introduced, providing enhanced sales management capabilities.",
+      "affected_features": [
+        "Sales Order Management"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Customer Experience > Sales",
+      "key_changes": [
+        "Minor changes to sales order management"
+      ]
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "severity": "Medium",
+      "severity_justification": "Changes to security role management.",
+      "impact_description": "Changes to security role management have been introduced, requiring updates to existing security role setups.",
+      "affected_features": [
+        "Security Role Management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "key_changes": [
+        "Changes to security role management"
+      ]
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Approval Management Engine Rules",
+      "severity": "High",
+      "description": "AME rules for supplier changes have been updated, requiring reviews and updates to existing rules.",
+      "action_required": "Review and update AME rules for supplier changes.",
+      "module": "Procurement - Supplier Management",
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management Engine Rules"
+    },
+    {
+      "config_area": "BIP Report Templates",
+      "severity": "Medium",
+      "description": "BIP report templates for financial reporting have been updated, requiring updates to existing report setups.",
+      "action_required": "Update BIP report templates for financial reporting.",
+      "module": "Financials - General Ledger",
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Report Templates"
+    },
+    {
+      "config_area": "Profile Options",
+      "severity": "High",
+      "description": "Profile options for Redwood experience enablement have been updated, requiring reviews and updates to existing profile options.",
+      "action_required": "Review and update profile options for Redwood experience enablement.",
+      "module": "Human Capital Management - Core HR",
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options"
+    },
+    {
+      "config_area": "Lookups",
+      "severity": "Low",
+      "description": "Lookups for inventory management have been updated, requiring minor updates to existing lookup setups.",
+      "action_required": "Update lookups for inventory management.",
+      "module": "SCM - Inventory",
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/purchaseOrders",
+      "severity": "High",
+      "change_type": "Breaking",
+      "description": "The purchase order API has been updated to include new fields for supplier information.",
+      "recommended_action": "Update API calls to include new fields for supplier information.",
+      "module": "Procurement - Purchasing",
+      "affected_systems": [
+        "Procurement System",
+        "Supplier System"
+      ]
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/invoices",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "description": "The invoice API has been updated to include new fields for payment information.",
+      "recommended_action": "Update API calls to include new fields for payment information.",
+      "module": "Financials - Payables",
+      "affected_systems": [
+        "Financial System",
+        "Payment System"
+      ]
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "Changes to purchase order API and AME rules require thorough testing of 3-way match validation.",
+      "test_scope": "Test creation of standard PO with 3-way match validation, including various supplier and payment scenarios.",
+      "test_scenarios": [
+        "Create PO with unit price above tolerance and verify approval routing",
+        "Create PO with unit price below tolerance and verify automatic approval"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing"
+    },
+    {
+      "area": "Financials > Create Invoice > Payment Processing",
+      "priority": "P2",
+      "rationale": "Changes to invoice API and payment processing require testing of payment processing scenarios.",
+      "test_scope": "Test creation of invoice with payment processing, including various payment methods and scenarios.",
+      "test_scenarios": [
+        "Create invoice with payment method of credit card and verify payment processing",
+        "Create invoice with payment method of check and verify payment processing"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - Payables"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Redwood Enablement",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update profile options for Redwood experience enablement, ensuring correct setup and navigation for implementation teams.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ]
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update AME Rules",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Review and update AME rules for supplier changes, ensuring correct approval routing and processing.",
+      "owner_role": "Procurement Manager",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ]
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across all pillars, with a major focus on the Redwood experience, new accounting rules, and improved support for multiple ledgers. The overall risk rating is High, with top concerns including changes to approval management engine rules, updates to profile options, and new project billing and costing rules. Immediate actions include reviewing Redwood enablement, updating AME rules, and testing 3-way match validation and payment processing scenarios. The estimated total testing effort is 200 hours, and the go/no-go recommendation is to proceed with caution and thorough testing.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-07-08T00:55:18.505172+00:00",
+  "usage_count": 0
+}

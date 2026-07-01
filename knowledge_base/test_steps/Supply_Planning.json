@@ -1,0 +1,1888 @@
+{
+  "[25C] Supply Planning — AI Agent: Supply Chain Planning Process Advisor": {
+    "tc_name": "[25C] Supply Planning — AI Agent: Supply Chain Planning Process Advisor",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for AI Agent: Supply Chain Planning Process Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: Supply Chain Planning Process Advisor",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: Supply Chain Planning Process Advisor process/flow",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: Supply Chain Planning Process Advisor output and downstream data",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The AI Agent: Supply Chain Planning Process Advisor has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Supply Chain Planning Process Advisor' workflow in Supply Planning as per specification."
+  },
+  "[25C] Supply Planning — Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock": {
+    "tc_name": "[25C] Supply Planning — Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock process/flow",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock output and downstream data",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock' workflow in Supply Planning as per specification."
+  },
+  "[25C] Supply Planning — Feature": {
+    "tc_name": "[25C] Supply Planning — Feature",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Supply Planning as per specification."
+  },
+  "[25C] Supply Planning — Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities": {
+    "tc_name": "[25C] Supply Planning — Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities' workflow in Supply Planning as per specification."
+  },
+  "[25C] Supply Planning — Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience": {
+    "tc_name": "[25C] Supply Planning — Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience' workflow in Supply Planning as per specification."
+  },
+  "[25D] Supply Planning — AI Agent: Planning Advisor for Notes": {
+    "tc_name": "[25D] Supply Planning — AI Agent: Planning Advisor for Notes",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for AI Agent: Planning Advisor for Notes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Planning Advisor for Notes settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The AI Agent: Planning Advisor for Notes configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all AI Agent: Planning Advisor for Notes details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Planning Advisor for Notes is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Advisor for Notes' workflow in Supply Planning as per specification."
+  },
+  "[25D] Supply Planning — Feature": {
+    "tc_name": "[25D] Supply Planning — Feature",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Supply Planning as per specification."
+  },
+  "[25D] Supply Planning — Process Global Forecast for Items with Different UOM's Across Organizations": {
+    "tc_name": "[25D] Supply Planning — Process Global Forecast for Items with Different UOM's Across Organizations",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Process Global Forecast for Items with Different UOM's Across Organizations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Process Global Forecast for Items with Different UOM's Across Organizations",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Process Global Forecast for Items with Different UOM's Across Organizations process/flow",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Process Global Forecast for Items with Different UOM's Across Organizations process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Process Global Forecast for Items with Different UOM's Across Organizations output and downstream data",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Process Global Forecast for Items with Different UOM's Across Organizations has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Process Global Forecast for Items with Different UOM's Across Organizations' workflow in Supply Planning as per specification."
+  },
+  "[25D] Supply Planning — Redwood: Manage Measures Using a New User Experience": {
+    "tc_name": "[25D] Supply Planning — Redwood: Manage Measures Using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Manage Measures Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Measures Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Manage Measures Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Manage Measures Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Measures Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Measures Using a New User Experience' workflow in Supply Planning as per specification."
+  },
+  "[25D] Supply Planning — Redwood: Review Forecast Consumption Using a New User Experience": {
+    "tc_name": "[25D] Supply Planning — Redwood: Review Forecast Consumption Using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Review Forecast Consumption Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Review Forecast Consumption Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Review Forecast Consumption Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Review Forecast Consumption Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Review Forecast Consumption Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Review Forecast Consumption Using a New User Experience' workflow in Supply Planning as per specification."
+  },
+  "[26A] Supply Planning — AI Agent: Planning Measure Expression Assistant": {
+    "tc_name": "[26A] Supply Planning — AI Agent: Planning Measure Expression Assistant",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for AI Agent: Planning Measure Expression Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Planning Measure Expression Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The AI Agent: Planning Measure Expression Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all AI Agent: Planning Measure Expression Assistant details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Planning Measure Expression Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Measure Expression Assistant' workflow in Supply Planning as per specification."
+  },
+  "[26A] Supply Planning — AI Agent: Planning Order Release Assistant": {
+    "tc_name": "[26A] Supply Planning — AI Agent: Planning Order Release Assistant",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for AI Agent: Planning Order Release Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Planning Order Release Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The AI Agent: Planning Order Release Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all AI Agent: Planning Order Release Assistant details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Planning Order Release Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Order Release Assistant' workflow in Supply Planning as per specification."
+  },
+  "[26A] Supply Planning — Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula": {
+    "tc_name": "[26A] Supply Planning — Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula process/flow",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula output and downstream data",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Honor the Validity Dates of Process Manufacturing Outputs Specified on a Formula' workflow in Supply Planning as per specification."
+  },
+  "[26A] Supply Planning — Redwood: Configure Exceptions Sets Using a New User Experience": {
+    "tc_name": "[26A] Supply Planning — Redwood: Configure Exceptions Sets Using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for supply plan create",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The page opens showing supply plan list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to create a supply plan related to Redwood: Configure Exceptions Sets Using a New User Experience with invalid or missing data",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Error message is clear, specific to the Redwood: Configure Exceptions Sets Using a New User Experience violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "With valid data, the supply plan is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Plan": "INVALID_VALUE_FOR_TEST",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026",
+      "Test Note": "Use INVALID values to trigger validation error for Redwood: Configure Exceptions Sets Using a New User Experience"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configure Exceptions Sets Using a New User Experience' validation error in Supply Planning as per specification."
+  },
+  "[26A] Supply Planning — Redwood: Create Link to External Systems Using a New User Experience": {
+    "tc_name": "[26A] Supply Planning — Redwood: Create Link to External Systems Using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Create Link to External Systems Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Link to External Systems Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Create Link to External Systems Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Create Link to External Systems Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Link to External Systems Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Link to External Systems Using a New User Experience' workflow in Supply Planning as per specification."
+  },
+  "[26A] Supply Planning — Redwood: Create a Duplicate of an Existing Visualization": {
+    "tc_name": "[26A] Supply Planning — Redwood: Create a Duplicate of an Existing Visualization",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Create a Duplicate of an Existing Visualization are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create a Duplicate of an Existing Visualization settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Create a Duplicate of an Existing Visualization configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Create a Duplicate of an Existing Visualization details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create a Duplicate of an Existing Visualization is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create a Duplicate of an Existing Visualization' workflow in Supply Planning as per specification."
+  },
+  "[26A] Supply Planning — Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience": {
+    "tc_name": "[26A] Supply Planning — Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Attribute-Based Transfer Recommendations Using a New User Experience' workflow in Supply Planning as per specification."
+  },
+  "[26A] Supply Planning — Redwood: Manage Bills of Distribution Using a New User Experience": {
+    "tc_name": "[26A] Supply Planning — Redwood: Manage Bills of Distribution Using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Manage Bills of Distribution Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Bills of Distribution Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Manage Bills of Distribution Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Manage Bills of Distribution Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Bills of Distribution Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Bills of Distribution Using a New User Experience' workflow in Supply Planning as per specification."
+  },
+  "[26B] Supply Planning — AI Agent: Planning Order Release Assistant - Batch Processing of Orders": {
+    "tc_name": "[26B] Supply Planning — AI Agent: Planning Order Release Assistant - Batch Processing of Orders",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for AI Agent: Planning Order Release Assistant - Batch Processing of Orders are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: Planning Order Release Assistant - Batch Processing of Orders",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: Planning Order Release Assistant - Batch Processing of Orders process/flow",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The AI Agent: Planning Order Release Assistant - Batch Processing of Orders process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: Planning Order Release Assistant - Batch Processing of Orders output and downstream data",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The AI Agent: Planning Order Release Assistant - Batch Processing of Orders has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Order Release Assistant - Batch Processing of Orders' workflow in Supply Planning as per specification."
+  },
+  "[26B] Supply Planning — Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems": {
+    "tc_name": "[26B] Supply Planning — Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable Targeted Collections of Source Data by Organization Groups in Parallel for External Systems' workflow in Supply Planning as per specification."
+  },
+  "[26B] Supply Planning — Redwood: Configure Exceptions Using a New User Experience": {
+    "tc_name": "[26B] Supply Planning — Redwood: Configure Exceptions Using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for supply plan create",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The page opens showing supply plan list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to create a supply plan related to Redwood: Configure Exceptions Using a New User Experience with invalid or missing data",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Error message is clear, specific to the Redwood: Configure Exceptions Using a New User Experience violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "With valid data, the supply plan is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Plan": "INVALID_VALUE_FOR_TEST",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026",
+      "Test Note": "Use INVALID values to trigger validation error for Redwood: Configure Exceptions Using a New User Experience"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configure Exceptions Using a New User Experience' validation error in Supply Planning as per specification."
+  },
+  "[26B] Supply Planning — Redwood: Display Alternate UOM Quantities for On-Hand Lots Using Lot-Specific UOM Conversion Rates": {
+    "tc_name": "[26B] Supply Planning — Redwood: Display Alternate UOM Quantities for On-Hand Lots Using Lot-Specific UOM Conversion Rates",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Display Alternate UOM Quantities for On-Hand Lots Using Lot-Specific UOM Conversion Rates are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Display Alternate UOM Quantities for On-Hand Lots Using Lot-Specific UOM Conversion Rates",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Plan = 'Master Supply Plan 26B'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Display Alternate UOM Quantities for On-Hand Lots Using Lot-Specific UOM Conversion Rates information is complete and accurate",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All Redwood: Display Alternate UOM Quantities for On-Hand Lots Using Lot-Specific UOM Conversion Rates data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Display Alternate UOM Quantities for On-Hand Lots Using Lot-Specific UOM Conversion Rates' workflow in Supply Planning as per specification."
+  },
+  "[26B] Supply Planning — Redwood: Manage Publish Order Forecast Using a New User Experience": {
+    "tc_name": "[26B] Supply Planning — Redwood: Manage Publish Order Forecast Using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Manage Publish Order Forecast Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Publish Order Forecast Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Manage Publish Order Forecast Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Manage Publish Order Forecast Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Publish Order Forecast Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Publish Order Forecast Using a New User Experience' workflow in Supply Planning as per specification."
+  },
+  "[26B] Supply Planning — Redwood: Use Oracle Object Storage for Data Extract Scheduled Output": {
+    "tc_name": "[26B] Supply Planning — Redwood: Use Oracle Object Storage for Data Extract Scheduled Output",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Use Oracle Object Storage for Data Extract Scheduled Output are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the supply plans related to Redwood: Use Oracle Object Storage for Data Extract Scheduled Output",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Redwood: Use Oracle Object Storage for Data Extract Scheduled Output data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Oracle Object Storage for Data Extract Scheduled Output' workflow in Supply Planning as per specification."
+  },
+  "[26C] Supply Planning — AI Agent: Planning Order Release Assistant - Root Cause Analysis": {
+    "tc_name": "[26C] Supply Planning — AI Agent: Planning Order Release Assistant - Root Cause Analysis",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for AI Agent: Planning Order Release Assistant - Root Cause Analysis are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Planning Order Release Assistant - Root Cause Analysis settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The AI Agent: Planning Order Release Assistant - Root Cause Analysis configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all AI Agent: Planning Order Release Assistant - Root Cause Analysis details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Planning Order Release Assistant - Root Cause Analysis is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Planning Order Release Assistant - Root Cause Analysis' workflow in Supply Planning as per specification."
+  },
+  "[26C] Supply Planning — Enable Buyer Planning for Supply Planning": {
+    "tc_name": "[26C] Supply Planning — Enable Buyer Planning for Supply Planning",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Enable Buyer Planning for Supply Planning are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enable Buyer Planning for Supply Planning settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Enable Buyer Planning for Supply Planning configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Enable Buyer Planning for Supply Planning details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Enable Buyer Planning for Supply Planning is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable Buyer Planning for Supply Planning' workflow in Supply Planning as per specification."
+  },
+  "[26C] Supply Planning — Redwood: Create Link to AI Agents Using a New User Experience": {
+    "tc_name": "[26C] Supply Planning — Redwood: Create Link to AI Agents Using a New User Experience",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Create Link to AI Agents Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new supply plan",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Create Supply Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Master Supply Plan 26B, Organization: V1 - Seattle Mfg, Planning Horizon: 90 days, Plan Date: 01/15/2026",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Link to AI Agents Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Redwood: Create Link to AI Agents Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Success confirmation message appears: 'Supply Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created supply plan in the list",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the supply plan and verify all Redwood: Create Link to AI Agents Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Link to AI Agents Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Link to AI Agents Using a New User Experience' workflow in Supply Planning as per specification."
+  },
+  "[26C] Supply Planning — Redwood: Enable Wildcard Search": {
+    "tc_name": "[26C] Supply Planning — Redwood: Enable Wildcard Search",
+    "module": "Supply Planning",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Supply Planner' role with appropriate privileges",
+      "Master data is available: Plan, Organization",
+      "Required setups for Redwood: Enable Wildcard Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Supply Planner",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supply Plans",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The Supply Plans page opens with the list of supply plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Enable Wildcard Search",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Plan = 'Master Supply Plan 26B'",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "The supply plan details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Enable Wildcard Search information is complete and accurate",
+        "navigation": "Navigator > Supply Chain Planning > Supply Planning > Supply Plans",
+        "expected_result": "All Redwood: Enable Wildcard Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Master Supply Plan 26B",
+      "Organization": "V1 - Seattle Mfg",
+      "Planning Horizon": "90 days",
+      "Plan Date": "01/15/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enable Wildcard Search' workflow in Supply Planning as per specification."
+  }
+}

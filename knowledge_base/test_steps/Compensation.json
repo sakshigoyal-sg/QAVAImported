@@ -1,0 +1,1673 @@
+{
+  "[25C] Compensation — Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas": {
+    "tc_name": "[25C] Compensation — Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Assignment Flexfields in Compensation Workforce Assignment Salary Subject Areas' workflow in Compensation as per specification."
+  },
+  "[25C] Compensation — Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers": {
+    "tc_name": "[25C] Compensation — Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers process/flow",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > My Team > Compensation > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers output and downstream data",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Calculate Rate Values as on Proposed Start Date for Offer Candidates and Pending Workers' workflow in Compensation as per specification."
+  },
+  "[25C] Compensation — Compensation Advisor (My Team) - AI Agent": {
+    "tc_name": "[25C] Compensation — Compensation Advisor (My Team) - AI Agent",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Compensation Advisor (My Team) - AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Compensation Advisor (My Team) - AI Agent settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation Advisor (My Team) - AI Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Compensation Advisor (My Team) - AI Agent details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Compensation Advisor (My Team) - AI Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Compensation Advisor (My Team) - AI Agent' workflow in Compensation as per specification."
+  },
+  "[25C] Compensation — Compensation Advisor - AI Agent": {
+    "tc_name": "[25C] Compensation — Compensation Advisor - AI Agent",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Compensation Advisor - AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Compensation Advisor - AI Agent settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation Advisor - AI Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Compensation Advisor - AI Agent details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Compensation Advisor - AI Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Compensation Advisor - AI Agent' workflow in Compensation as per specification."
+  },
+  "[25C] Compensation — Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows": {
+    "tc_name": "[25C] Compensation — Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Currency Switcher Introduction in Salary and Individual Compensation Sections of Redwood Global HR Flows' workflow in Compensation as per specification."
+  },
+  "[25D] Compensation — Adjustment Amount and Percentage Introduction for Rates-Based Salary": {
+    "tc_name": "[25D] Compensation — Adjustment Amount and Percentage Introduction for Rates-Based Salary",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Adjustment Amount and Percentage Introduction for Rates-Based Salary are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Adjustment Amount and Percentage Introduction for Rates-Based Salary settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Adjustment Amount and Percentage Introduction for Rates-Based Salary configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Adjustment Amount and Percentage Introduction for Rates-Based Salary details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Adjustment Amount and Percentage Introduction for Rates-Based Salary is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Adjustment Amount and Percentage Introduction for Rates-Based Salary' workflow in Compensation as per specification."
+  },
+  "[25D] Compensation — Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages": {
+    "tc_name": "[25D] Compensation — Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Exclude Future Individual Compensation Details from My Compensation, Compensation Info Pages' workflow in Compensation as per specification."
+  },
+  "[25D] Compensation — Exclude Pending Worker Details from My Compensation, Compensation Info Pages": {
+    "tc_name": "[25D] Compensation — Exclude Pending Worker Details from My Compensation, Compensation Info Pages",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Exclude Pending Worker Details from My Compensation, Compensation Info Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Exclude Pending Worker Details from My Compensation, Compensation Info Pages settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Exclude Pending Worker Details from My Compensation, Compensation Info Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Exclude Pending Worker Details from My Compensation, Compensation Info Pages details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Exclude Pending Worker Details from My Compensation, Compensation Info Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Exclude Pending Worker Details from My Compensation, Compensation Info Pages' workflow in Compensation as per specification."
+  },
+  "[25D] Compensation — Factor Displayed for Derived Rate Definitions": {
+    "tc_name": "[25D] Compensation — Factor Displayed for Derived Rate Definitions",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Factor Displayed for Derived Rate Definitions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Factor Displayed for Derived Rate Definitions",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Plan = 'Annual Merit Plan 2026'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Factor Displayed for Derived Rate Definitions information is complete and accurate",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All Factor Displayed for Derived Rate Definitions data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Factor Displayed for Derived Rate Definitions' workflow in Compensation as per specification."
+  },
+  "[25D] Compensation — Reporting on Compensation Assignment Segments in Workforce Compensation Real Time Subject Area": {
+    "tc_name": "[25D] Compensation — Reporting on Compensation Assignment Segments in Workforce Compensation Real Time Subject Area",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Reporting on Compensation Assignment Segments in Workforce Compensation Real Time Subject Area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the compensation plans related to Reporting on Compensation Assignment Segments in Workforce Compensation Real Time Subject Area",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Reporting on Compensation Assignment Segments in Workforce Compensation Real Time Subject Area data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Reporting on Compensation Assignment Segments in Workforce Compensation Real Time Subject Area' workflow in Compensation as per specification."
+  },
+  "[26A] Compensation — Business Rule Defaulting and Validation of Input Values Introduction": {
+    "tc_name": "[26A] Compensation — Business Rule Defaulting and Validation of Input Values Introduction",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Business Rule Defaulting and Validation of Input Values Introduction are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant compensation plan for the Business Rule Defaulting and Validation of Input Values Introduction test",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Compensation Plan is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Business Rule Defaulting and Validation of Input Values Introduction action",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Business Rule Defaulting and Validation of Input Values Introduction process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Business Rule Defaulting and Validation of Input Values Introduction result in the system",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "System reflects the Business Rule Defaulting and Validation of Input Values Introduction changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Rule Defaulting and Validation of Input Values Introduction' workflow in Compensation as per specification."
+  },
+  "[26A] Compensation — Configure Redwood Landing Page Tabs": {
+    "tc_name": "[26A] Compensation — Configure Redwood Landing Page Tabs",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Configure Redwood Landing Page Tabs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configure Redwood Landing Page Tabs settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Configure Redwood Landing Page Tabs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Configure Redwood Landing Page Tabs details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Configure Redwood Landing Page Tabs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Redwood Landing Page Tabs' workflow in Compensation as per specification."
+  },
+  "[26A] Compensation — Enhancements to AI Assist for Individual Compensation Plan Instruction Generation": {
+    "tc_name": "[26A] Compensation — Enhancements to AI Assist for Individual Compensation Plan Instruction Generation",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Enhancements to AI Assist for Individual Compensation Plan Instruction Generation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation Plans",
+        "navigation": "Navigator > My Team > Compensation > Compensation Plans",
+        "expected_result": "The Compensation Plans page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Enhancements to AI Assist for Individual Compensation Plan Instruction Generation",
+        "navigation": "Navigator > My Team > Compensation > Compensation Plans",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Enhancements to AI Assist for Individual Compensation Plan Instruction Generation process/flow",
+        "navigation": "Navigator > My Team > Compensation > Compensation Plans",
+        "expected_result": "The Enhancements to AI Assist for Individual Compensation Plan Instruction Generation process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD",
+        "navigation": "Navigator > My Team > Compensation > Compensation Plans",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > My Team > Compensation > Compensation Plans",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > My Team > Compensation > Compensation Plans > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Enhancements to AI Assist for Individual Compensation Plan Instruction Generation output and downstream data",
+        "navigation": "Navigator > My Team > Compensation > Compensation Plans",
+        "expected_result": "The Enhancements to AI Assist for Individual Compensation Plan Instruction Generation has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhancements to AI Assist for Individual Compensation Plan Instruction Generation' workflow in Compensation as per specification."
+  },
+  "[26A] Compensation — Hide or Show Component Columns in Salary Section of Global HR pages": {
+    "tc_name": "[26A] Compensation — Hide or Show Component Columns in Salary Section of Global HR pages",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Hide or Show Component Columns in Salary Section of Global HR pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Hide or Show Component Columns in Salary Section of Global HR pages settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Hide or Show Component Columns in Salary Section of Global HR pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Hide or Show Component Columns in Salary Section of Global HR pages details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Hide or Show Component Columns in Salary Section of Global HR pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Hide or Show Component Columns in Salary Section of Global HR pages' workflow in Compensation as per specification."
+  },
+  "[26B] Compensation — Compensation Advisor (My Team) - AI Agent, inclusion of Market Composites": {
+    "tc_name": "[26B] Compensation — Compensation Advisor (My Team) - AI Agent, inclusion of Market Composites",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Compensation Advisor (My Team) - AI Agent, inclusion of Market Composites are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Compensation Advisor (My Team) - AI Agent, inclusion of Market Composites settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation Advisor (My Team) - AI Agent, inclusion of Market Composites configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Compensation Advisor (My Team) - AI Agent, inclusion of Market Composites details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Compensation Advisor (My Team) - AI Agent, inclusion of Market Composites is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Compensation Advisor (My Team) - AI Agent, inclusion of Market Composites' workflow in Compensation as per specification."
+  },
+  "[26B] Compensation — Extensibility Enhancements to Redwood Individual Compensation Start and End Date Attributes": {
+    "tc_name": "[26B] Compensation — Extensibility Enhancements to Redwood Individual Compensation Start and End Date Attributes",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Extensibility Enhancements to Redwood Individual Compensation Start and End Date Attributes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Extensibility Enhancements to Redwood Individual Compensation Start and End Date Attributes settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Extensibility Enhancements to Redwood Individual Compensation Start and End Date Attributes configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Extensibility Enhancements to Redwood Individual Compensation Start and End Date Attributes details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Extensibility Enhancements to Redwood Individual Compensation Start and End Date Attributes is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extensibility Enhancements to Redwood Individual Compensation Start and End Date Attributes' workflow in Compensation as per specification."
+  },
+  "[26B] Compensation — External Data: Redwood Experience for External Data": {
+    "tc_name": "[26B] Compensation — External Data: Redwood Experience for External Data",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for External Data: Redwood Experience for External Data are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the External Data: Redwood Experience for External Data settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The External Data: Redwood Experience for External Data configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all External Data: Redwood Experience for External Data details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; External Data: Redwood Experience for External Data is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'External Data: Redwood Experience for External Data' workflow in Compensation as per specification."
+  },
+  "[26B] Compensation — Handling of Pending Salary Transactions During Grade Step Progression Processes": {
+    "tc_name": "[26B] Compensation — Handling of Pending Salary Transactions During Grade Step Progression Processes",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Handling of Pending Salary Transactions During Grade Step Progression Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Handling of Pending Salary Transactions During Grade Step Progression Processes",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Handling of Pending Salary Transactions During Grade Step Progression Processes process/flow",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Handling of Pending Salary Transactions During Grade Step Progression Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > My Team > Compensation > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Handling of Pending Salary Transactions During Grade Step Progression Processes output and downstream data",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Handling of Pending Salary Transactions During Grade Step Progression Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Handling of Pending Salary Transactions During Grade Step Progression Processes' workflow in Compensation as per specification."
+  },
+  "[26B] Compensation — Reporting in Compensation Workforce Assignment Salary Subject Areas": {
+    "tc_name": "[26B] Compensation — Reporting in Compensation Workforce Assignment Salary Subject Areas",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Reporting in Compensation Workforce Assignment Salary Subject Areas are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the compensation plans related to Reporting in Compensation Workforce Assignment Salary Subject Areas",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Reporting in Compensation Workforce Assignment Salary Subject Areas data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Reporting in Compensation Workforce Assignment Salary Subject Areas' workflow in Compensation as per specification."
+  },
+  "[26C] Compensation — Introducing the Total Compensation Statements Setup Subject Area": {
+    "tc_name": "[26C] Compensation — Introducing the Total Compensation Statements Setup Subject Area",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Introducing the Total Compensation Statements Setup Subject Area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Introducing the Total Compensation Statements Setup Subject Area settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Introducing the Total Compensation Statements Setup Subject Area configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Introducing the Total Compensation Statements Setup Subject Area details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Introducing the Total Compensation Statements Setup Subject Area is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Introducing the Total Compensation Statements Setup Subject Area' workflow in Compensation as per specification."
+  },
+  "[26C] Compensation — Redwood Experience for Workforce Compensation Worksheet": {
+    "tc_name": "[26C] Compensation — Redwood Experience for Workforce Compensation Worksheet",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Redwood Experience for Workforce Compensation Worksheet are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation Worksheet",
+        "navigation": "Navigator > My Team > Compensation > Compensation Worksheet",
+        "expected_result": "The Compensation Worksheet page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation > Compensation Worksheet",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation > Compensation Worksheet",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience for Workforce Compensation Worksheet settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation > Compensation Worksheet",
+        "expected_result": "The Redwood Experience for Workforce Compensation Worksheet configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation > Compensation Worksheet",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation > Compensation Worksheet",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Redwood Experience for Workforce Compensation Worksheet details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation > Compensation Worksheet",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience for Workforce Compensation Worksheet is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience for Workforce Compensation Worksheet' workflow in Compensation as per specification."
+  },
+  "[26C] Compensation — Reporting on Workforce Compensation Custom Segment Date Columns": {
+    "tc_name": "[26C] Compensation — Reporting on Workforce Compensation Custom Segment Date Columns",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Reporting on Workforce Compensation Custom Segment Date Columns are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the compensation plans related to Reporting on Workforce Compensation Custom Segment Date Columns",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Reporting on Workforce Compensation Custom Segment Date Columns data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Reporting on Workforce Compensation Custom Segment Date Columns' workflow in Compensation as per specification."
+  },
+  "[26C] Compensation — Total Compensation Statement: Redwood Experience for Generate Printable Statements": {
+    "tc_name": "[26C] Compensation — Total Compensation Statement: Redwood Experience for Generate Printable Statements",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Total Compensation Statement: Redwood Experience for Generate Printable Statements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Total Compensation Statement: Redwood Experience for Generate Printable Statements",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Total Compensation Statement: Redwood Experience for Generate Printable Statements process/flow",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Total Compensation Statement: Redwood Experience for Generate Printable Statements process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > My Team > Compensation > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Total Compensation Statement: Redwood Experience for Generate Printable Statements output and downstream data",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Total Compensation Statement: Redwood Experience for Generate Printable Statements has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Total Compensation Statement: Redwood Experience for Generate Printable Statements' workflow in Compensation as per specification."
+  },
+  "[26C] Compensation — Total Compensation Statement: Redwood Experience for Monitor Processes": {
+    "tc_name": "[26C] Compensation — Total Compensation Statement: Redwood Experience for Monitor Processes",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Total Compensation Statement: Redwood Experience for Monitor Processes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Total Compensation Statement: Redwood Experience for Monitor Processes",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Total Compensation Statement: Redwood Experience for Monitor Processes process/flow",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Total Compensation Statement: Redwood Experience for Monitor Processes process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > My Team > Compensation > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Total Compensation Statement: Redwood Experience for Monitor Processes output and downstream data",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Total Compensation Statement: Redwood Experience for Monitor Processes has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Total Compensation Statement: Redwood Experience for Monitor Processes' workflow in Compensation as per specification."
+  },
+  "[26C] Compensation — Total Compensation Statement: Redwood Experience for Printable Statement Template": {
+    "tc_name": "[26C] Compensation — Total Compensation Statement: Redwood Experience for Printable Statement Template",
+    "module": "Compensation",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Compensation Manager' role with appropriate privileges",
+      "Master data is available: Plan, Start Date",
+      "Required setups for Total Compensation Statement: Redwood Experience for Printable Statement Template are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Compensation Manager",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Compensation",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Compensation page opens with the list of compensation plans"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new compensation plan",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Create Compensation Plan dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Plan: Annual Merit Plan 2026, Start Date: 01/01/2026, Currency: USD, Budget Amount: 500000.00",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Total Compensation Statement: Redwood Experience for Printable Statement Template settings as per 26B specifications",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The Total Compensation Statement: Redwood Experience for Printable Statement Template configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "Success confirmation message appears: 'Compensation Plan created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created compensation plan in the list",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "The compensation plan appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the compensation plan and verify all Total Compensation Statement: Redwood Experience for Printable Statement Template details are saved correctly",
+        "navigation": "Navigator > My Team > Compensation",
+        "expected_result": "All entered data is displayed accurately; Total Compensation Statement: Redwood Experience for Printable Statement Template is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Plan": "Annual Merit Plan 2026",
+      "Start Date": "01/01/2026",
+      "Currency": "USD",
+      "Budget Amount": "500000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Total Compensation Statement: Redwood Experience for Printable Statement Template' workflow in Compensation as per specification."
+  }
+}

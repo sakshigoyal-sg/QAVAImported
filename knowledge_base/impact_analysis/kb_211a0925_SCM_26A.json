@@ -373,5 +373,10 @@
       "dependencies": []
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant enhancements and changes across various modules, necessitating thorough review, testing, and configuration to ensure a smooth transition. The overall risk rating for this release is High, primarily due to the breaking changes and mandatory configurations in modules such as SCM, Financials, and HCM. The top three high-risk areas are the changes to procurement processes, the enhancements to financials and accounting, and the updates to human capital management. Critical immediate actions include reviewing and updating approval rules, configuring profile options, and testing the procurement REST API. The estimated total testing effort is substantial, requiring careful planning and resource allocation. Based on the analysis, a go/no-go recommendation will depend on the successful completion of these critical actions and thorough regression testing."
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant enhancements and changes across various modules, necessitating thorough review, testing, and configuration to ensure a smooth transition. The overall risk rating for this release is High, primarily due to the breaking changes and mandatory configurations in modules such as SCM, Financials, and HCM. The top three high-risk areas are the changes to procurement processes, the enhancements to financials and accounting, and the updates to human capital management. Critical immediate actions include reviewing and updating approval rules, configuring profile options, and testing the procurement REST API. The estimated total testing effort is substantial, requiring careful planning and resource allocation. Based on the analysis, a go/no-go recommendation will depend on the successful completion of these critical actions and thorough regression testing.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-24T18:20:38.318663+00:00",
+  "usage_count": 0
 }

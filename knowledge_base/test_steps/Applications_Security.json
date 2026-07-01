@@ -1,0 +1,1134 @@
+{
+  "HCM - Employee Management - Update Demographic and Veteran Info - Security": {
+    "tc_name": "HCM - Employee Management - Update Demographic and Veteran Info - Security",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Update Demographic and Veteran Info are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Update Demographic and Veteran Info field with the new value: Test Record 26B",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Update Demographic and Veteran Info is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Update Demographic and Veteran Info' workflow in Applications Security as per specification."
+  },
+  "[25C] Applications Security — Approvals Work Area: New Features": {
+    "tc_name": "[25C] Applications Security — Approvals Work Area: New Features",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Approvals Work Area: New Features are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Approvals Work Area: New Features settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Approvals Work Area: New Features configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Approvals Work Area: New Features details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Approvals Work Area: New Features is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Approvals Work Area: New Features' workflow in Applications Security as per specification."
+  },
+  "[25C] Applications Security — Auditing & Migration of Public Worker Access Configuration": {
+    "tc_name": "[25C] Applications Security — Auditing & Migration of Public Worker Access Configuration",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Auditing & Migration of Public Worker Access Configuration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Auditing & Migration of Public Worker Access Configuration settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Auditing & Migration of Public Worker Access Configuration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Auditing & Migration of Public Worker Access Configuration details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Auditing & Migration of Public Worker Access Configuration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Auditing & Migration of Public Worker Access Configuration' workflow in Applications Security as per specification."
+  },
+  "[25C] Applications Security — Configuring Public Workers for Oracle Search": {
+    "tc_name": "[25C] Applications Security — Configuring Public Workers for Oracle Search",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configuring Public Workers for Oracle Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Configuring Public Workers for Oracle Search",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Configuring Public Workers for Oracle Search information is complete and accurate",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All Configuring Public Workers for Oracle Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configuring Public Workers for Oracle Search' workflow in Applications Security as per specification."
+  },
+  "[25C] Applications Security — Enable Multifactor Authentication (MFA)": {
+    "tc_name": "[25C] Applications Security — Enable Multifactor Authentication (MFA)",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enable Multifactor Authentication (MFA) are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enable Multifactor Authentication (MFA) settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Enable Multifactor Authentication (MFA) configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enable Multifactor Authentication (MFA) details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Enable Multifactor Authentication (MFA) is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable Multifactor Authentication (MFA)' workflow in Applications Security as per specification."
+  },
+  "[25C] Applications Security — Feature": {
+    "tc_name": "[25C] Applications Security — Feature",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Applications Security as per specification."
+  },
+  "[25D] Applications Security — Multifactor Authentication (MFA)": {
+    "tc_name": "[25D] Applications Security — Multifactor Authentication (MFA)",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Multifactor Authentication (MFA) are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Multifactor Authentication (MFA) settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Multifactor Authentication (MFA) configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Multifactor Authentication (MFA) details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Multifactor Authentication (MFA) is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Multifactor Authentication (MFA)' workflow in Applications Security as per specification."
+  },
+  "[26A] Applications Security — Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers": {
+    "tc_name": "[26A] Applications Security — Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers' workflow in Applications Security as per specification."
+  },
+  "[26A] Applications Security — Disable Multifactor Authentication": {
+    "tc_name": "[26A] Applications Security — Disable Multifactor Authentication",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Disable Multifactor Authentication are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Disable Multifactor Authentication settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Disable Multifactor Authentication configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Disable Multifactor Authentication details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Disable Multifactor Authentication is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Disable Multifactor Authentication' workflow in Applications Security as per specification."
+  },
+  "[26A] Applications Security — Enhanced Public Worker Access for Oracle Search": {
+    "tc_name": "[26A] Applications Security — Enhanced Public Worker Access for Oracle Search",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Public Worker Access for Oracle Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Enhanced Public Worker Access for Oracle Search",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Enhanced Public Worker Access for Oracle Search information is complete and accurate",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All Enhanced Public Worker Access for Oracle Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Public Worker Access for Oracle Search' workflow in Applications Security as per specification."
+  },
+  "[26A] Applications Security — Multifactor Authentication (MFA)": {
+    "tc_name": "[26A] Applications Security — Multifactor Authentication (MFA)",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Multifactor Authentication (MFA) are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Multifactor Authentication (MFA) settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Multifactor Authentication (MFA) configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Multifactor Authentication (MFA) details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Multifactor Authentication (MFA) is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Multifactor Authentication (MFA)' workflow in Applications Security as per specification."
+  },
+  "[26A] Applications Security — Redwood Experience for Role Mappings": {
+    "tc_name": "[26A] Applications Security — Redwood Experience for Role Mappings",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience for Role Mappings are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience for Role Mappings settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Redwood Experience for Role Mappings configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Experience for Role Mappings details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience for Role Mappings is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience for Role Mappings' workflow in Applications Security as per specification."
+  },
+  "[26B] Applications Security — Multifactor Authentication (MFA)": {
+    "tc_name": "[26B] Applications Security — Multifactor Authentication (MFA)",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Multifactor Authentication (MFA) are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Multifactor Authentication (MFA) settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Multifactor Authentication (MFA) configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Multifactor Authentication (MFA) details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Multifactor Authentication (MFA) is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Multifactor Authentication (MFA)' workflow in Applications Security as per specification."
+  },
+  "[26B] Applications Security — Redwood Experience for Users and Roles Quick Action": {
+    "tc_name": "[26B] Applications Security — Redwood Experience for Users and Roles Quick Action",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience for Users and Roles Quick Action are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Experience for Users and Roles Quick Action settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Redwood Experience for Users and Roles Quick Action configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Experience for Users and Roles Quick Action details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Redwood Experience for Users and Roles Quick Action is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience for Users and Roles Quick Action' workflow in Applications Security as per specification."
+  },
+  "[26C] Applications Security — Configure Roles and Delegations and Manage User Account Quick Action Pages": {
+    "tc_name": "[26C] Applications Security — Configure Roles and Delegations and Manage User Account Quick Action Pages",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configure Roles and Delegations and Manage User Account Quick Action Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configure Roles and Delegations and Manage User Account Quick Action Pages settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Configure Roles and Delegations and Manage User Account Quick Action Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Configure Roles and Delegations and Manage User Account Quick Action Pages details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Configure Roles and Delegations and Manage User Account Quick Action Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configure Roles and Delegations and Manage User Account Quick Action Pages' workflow in Applications Security as per specification."
+  },
+  "[26C] Applications Security — Multifactor Authentication (MFA)": {
+    "tc_name": "[26C] Applications Security — Multifactor Authentication (MFA)",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Multifactor Authentication (MFA) are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Multifactor Authentication (MFA) settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Multifactor Authentication (MFA) configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Multifactor Authentication (MFA) details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Multifactor Authentication (MFA) is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Multifactor Authentication (MFA)' workflow in Applications Security as per specification."
+  },
+  "[26C] Applications Security — Resolve HCM Data Security Access using AI Assistance": {
+    "tc_name": "[26C] Applications Security — Resolve HCM Data Security Access using AI Assistance",
+    "module": "Applications Security",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Resolve HCM Data Security Access using AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Applications Security",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Applications Security page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Resolve HCM Data Security Access using AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The Resolve HCM Data Security Access using AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Resolve HCM Data Security Access using AI Assistance details are saved correctly",
+        "navigation": "Navigator > Applications Security",
+        "expected_result": "All entered data is displayed accurately; Resolve HCM Data Security Access using AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Resolve HCM Data Security Access using AI Assistance' workflow in Applications Security as per specification."
+  }
+}

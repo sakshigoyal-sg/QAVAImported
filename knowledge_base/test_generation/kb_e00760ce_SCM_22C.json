@@ -851,5 +851,10 @@
       "oracle_notes": "Use Oracle Fusion Cloud 22C version",
       "created_date": "2026-03-17"
     }
-  ]
+  ],
+  "oracle_version": "22C",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-15T02:42:29.508913+00:00",
+  "usage_count": 0
 }

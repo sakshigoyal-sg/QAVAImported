@@ -1,0 +1,68 @@
+{
+  "kb_id": "f94e5434",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:42:04.532101+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Opportunity Marketplace",
+    "area": "hcm",
+    "feature_count": 8,
+    "module_count": 1
+  },
+  "summary": "Opportunity Marketplace 26C What's New: 8 features across 1 modules. 4 require opt-in/setup.",
+  "keywords": [
+    "Opportunity Marketplace",
+    "HCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Opportunity Marketplace"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Opportunity Marketplace",
+      "module": "Opportunity Marketplace",
+      "severity": "Low",
+      "severity_justification": "8 features, 4 require opt-in.",
+      "impact_description": "8 new features in Opportunity Marketplace.",
+      "affected_features": [
+        "Career Advancement Command Center",
+        "Control Visibility of Favorite Career Roles",
+        "Internal Hiring Events",
+        "My Career Recommendations",
+        "Recommend and Manage Career Roles for Employees",
+        "View Role Match Summary",
+        "Add Development Goals for Employees\u00e2\u0080\u0099 Favorite Career Roles",
+        "View Real-Time Skill Gap Recommendations for Favorite Careers"
+      ],
+      "key_changes": [
+        "Career Advancement Command Center",
+        "Control Visibility of Favorite Career Roles",
+        "Internal Hiring Events",
+        "My Career Recommendations",
+        "Recommend and Manage Career Roles for Employees",
+        "View Role Match Summary",
+        "Add Development Goals for Employees\u00e2\u0080\u0099 Favorite Career Roles",
+        "View Real-Time Skill Gap Recommendations for Favorite Careers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Opportunity Marketplace"
+  ],
+  "recommended_actions": [
+    "Review Opportunity Marketplace changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Opportunity Marketplace 26C delivers 8 new features and enhancements across 1 functional areas. Features requiring opt-in or setup: 4.",
+  "ai_capabilities": []
+}

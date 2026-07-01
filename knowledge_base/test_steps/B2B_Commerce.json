@@ -1,0 +1,1568 @@
+{
+  "[25C] B2B Commerce — AI-Powered Quote Assistance Agent": {
+    "tc_name": "[25C] B2B Commerce — AI-Powered Quote Assistance Agent",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI-Powered Quote Assistance Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI-Powered Quote Assistance Agent settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The AI-Powered Quote Assistance Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI-Powered Quote Assistance Agent details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; AI-Powered Quote Assistance Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI-Powered Quote Assistance Agent' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — Allow designated IDs for organization": {
+    "tc_name": "[25C] B2B Commerce — Allow designated IDs for organization",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Allow designated IDs for organization are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Allow designated IDs for organization settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Allow designated IDs for organization configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Allow designated IDs for organization details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Allow designated IDs for organization is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Allow designated IDs for organization' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — Assign at least one legal approver during account onboarding": {
+    "tc_name": "[25C] B2B Commerce — Assign at least one legal approver during account onboarding",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Assign at least one legal approver during account onboarding are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Assign at least one legal approver during account onboarding details",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record details are displayed; Assign at least one legal approver during account onboarding information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Assign at least one legal approver during account onboarding is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Assign at least one legal approver during account onboarding' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — CPQ Implementation Report": {
+    "tc_name": "[25C] B2B Commerce — CPQ Implementation Report",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for CPQ Implementation Report are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to CPQ Implementation Report",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify CPQ Implementation Report data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'CPQ Implementation Report' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — Caching support for self-service APIs": {
+    "tc_name": "[25C] B2B Commerce — Caching support for self-service APIs",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Caching support for self-service APIs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Caching support for self-service APIs settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Caching support for self-service APIs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Caching support for self-service APIs details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Caching support for self-service APIs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Caching support for self-service APIs' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction": {
+    "tc_name": "[25C] B2B Commerce — Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction process/flow",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > B2B Commerce > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction output and downstream data",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhancements to quote process: sales rep assistance, e-signature management, and buyer-seller interaction' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — Native quoting integration with Oracle CPQ": {
+    "tc_name": "[25C] B2B Commerce — Native quoting integration with Oracle CPQ",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Native quoting integration with Oracle CPQ are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Native quoting integration with Oracle CPQ test",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Native quoting integration with Oracle CPQ action",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Native quoting integration with Oracle CPQ process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Native quoting integration with Oracle CPQ result in the system",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "System reflects the Native quoting integration with Oracle CPQ changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Native quoting integration with Oracle CPQ' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — Oracle IDCS OAuth support for CPQ configuration": {
+    "tc_name": "[25C] B2B Commerce — Oracle IDCS OAuth support for CPQ configuration",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Oracle IDCS OAuth support for CPQ configuration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Oracle IDCS OAuth support for CPQ configuration settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Oracle IDCS OAuth support for CPQ configuration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Oracle IDCS OAuth support for CPQ configuration details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Oracle IDCS OAuth support for CPQ configuration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Oracle IDCS OAuth support for CPQ configuration' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — Redwood Quote UI Preview Price Waterfall for Charges and Product Pricing": {
+    "tc_name": "[25C] B2B Commerce — Redwood Quote UI Preview Price Waterfall for Charges and Product Pricing",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Quote UI Preview Price Waterfall for Charges and Product Pricing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood Quote UI Preview Price Waterfall for Charges and Product Pricing",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood Quote UI Preview Price Waterfall for Charges and Product Pricing information is complete and accurate",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All Redwood Quote UI Preview Price Waterfall for Charges and Product Pricing data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Quote UI Preview Price Waterfall for Charges and Product Pricing' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — Redwood Quoting Enhancements": {
+    "tc_name": "[25C] B2B Commerce — Redwood Quoting Enhancements",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Quoting Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Quoting Enhancements settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Redwood Quoting Enhancements configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Quoting Enhancements details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Redwood Quoting Enhancements is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Quoting Enhancements' workflow in B2B Commerce as per specification."
+  },
+  "[25C] B2B Commerce — Reference store - approval of orders": {
+    "tc_name": "[25C] B2B Commerce — Reference store - approval of orders",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Reference store - approval of orders are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Reference store - approval of orders details",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record details are displayed; Reference store - approval of orders information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Reference store - approval of orders is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Reference store - approval of orders' workflow in B2B Commerce as per specification."
+  },
+  "[25D] B2B Commerce — Redwood Quote AI-Powered Rewrite Assistant": {
+    "tc_name": "[25D] B2B Commerce — Redwood Quote AI-Powered Rewrite Assistant",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Quote AI-Powered Rewrite Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Quote AI-Powered Rewrite Assistant settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Redwood Quote AI-Powered Rewrite Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Quote AI-Powered Rewrite Assistant details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Redwood Quote AI-Powered Rewrite Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Quote AI-Powered Rewrite Assistant' workflow in B2B Commerce as per specification."
+  },
+  "[26A] B2B Commerce — Add or Request New Billing and Shipping Address during Checkout": {
+    "tc_name": "[26A] B2B Commerce — Add or Request New Billing and Shipping Address during Checkout",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Add or Request New Billing and Shipping Address during Checkout are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Add or Request New Billing and Shipping Address during Checkout settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Add or Request New Billing and Shipping Address during Checkout configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Add or Request New Billing and Shipping Address during Checkout details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Add or Request New Billing and Shipping Address during Checkout is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Add or Request New Billing and Shipping Address during Checkout' workflow in B2B Commerce as per specification."
+  },
+  "[26A] B2B Commerce — Display Upfront Payment from Oracle CPQ": {
+    "tc_name": "[26A] B2B Commerce — Display Upfront Payment from Oracle CPQ",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Display Upfront Payment from Oracle CPQ are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Display Upfront Payment from Oracle CPQ",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Display Upfront Payment from Oracle CPQ information is complete and accurate",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All Display Upfront Payment from Oracle CPQ data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Display Upfront Payment from Oracle CPQ' workflow in B2B Commerce as per specification."
+  },
+  "[26A] B2B Commerce — Filter Quotes Based on Company vs Individual": {
+    "tc_name": "[26A] B2B Commerce — Filter Quotes Based on Company vs Individual",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Filter Quotes Based on Company vs Individual are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Filter Quotes Based on Company vs Individual settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Filter Quotes Based on Company vs Individual configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Filter Quotes Based on Company vs Individual details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Filter Quotes Based on Company vs Individual is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Filter Quotes Based on Company vs Individual' workflow in B2B Commerce as per specification."
+  },
+  "[26A] B2B Commerce — Node 24 Upgrade for Open Storefront Framework": {
+    "tc_name": "[26A] B2B Commerce — Node 24 Upgrade for Open Storefront Framework",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Node 24 Upgrade for Open Storefront Framework are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Node 24 Upgrade for Open Storefront Framework settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Node 24 Upgrade for Open Storefront Framework configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Node 24 Upgrade for Open Storefront Framework details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Node 24 Upgrade for Open Storefront Framework is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Node 24 Upgrade for Open Storefront Framework' workflow in B2B Commerce as per specification."
+  },
+  "[26A] B2B Commerce — Node 24 Upgrade for Server-side Extensions": {
+    "tc_name": "[26A] B2B Commerce — Node 24 Upgrade for Server-side Extensions",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Node 24 Upgrade for Server-side Extensions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Node 24 Upgrade for Server-side Extensions settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Node 24 Upgrade for Server-side Extensions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Node 24 Upgrade for Server-side Extensions details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Node 24 Upgrade for Server-side Extensions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Node 24 Upgrade for Server-side Extensions' workflow in B2B Commerce as per specification."
+  },
+  "[26A] B2B Commerce — View and Manage Subscriptions via Self Service": {
+    "tc_name": "[26A] B2B Commerce — View and Manage Subscriptions via Self Service",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for View and Manage Subscriptions via Self Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to View and Manage Subscriptions via Self Service",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the View and Manage Subscriptions via Self Service information is complete and accurate",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All View and Manage Subscriptions via Self Service data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'View and Manage Subscriptions via Self Service' workflow in B2B Commerce as per specification."
+  },
+  "[26B] B2B Commerce — Align end dates of active subscriptions via Self-Service": {
+    "tc_name": "[26B] B2B Commerce — Align end dates of active subscriptions via Self-Service",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Align end dates of active subscriptions via Self-Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Align end dates of active subscriptions via Self-Service settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Align end dates of active subscriptions via Self-Service configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Align end dates of active subscriptions via Self-Service details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Align end dates of active subscriptions via Self-Service is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Align end dates of active subscriptions via Self-Service' workflow in B2B Commerce as per specification."
+  },
+  "[26B] B2B Commerce — Buying Configurable Subscriptions via Self-Service": {
+    "tc_name": "[26B] B2B Commerce — Buying Configurable Subscriptions via Self-Service",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Buying Configurable Subscriptions via Self-Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Buying Configurable Subscriptions via Self-Service settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Buying Configurable Subscriptions via Self-Service configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Buying Configurable Subscriptions via Self-Service details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Buying Configurable Subscriptions via Self-Service is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Buying Configurable Subscriptions via Self-Service' workflow in B2B Commerce as per specification."
+  },
+  "[26B] B2B Commerce — Buying keep-it-together(KIT) subscription via Self-Service": {
+    "tc_name": "[26B] B2B Commerce — Buying keep-it-together(KIT) subscription via Self-Service",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Buying keep-it-together(KIT) subscription via Self-Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Buying keep-it-together(KIT) subscription via Self-Service settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Buying keep-it-together(KIT) subscription via Self-Service configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Buying keep-it-together(KIT) subscription via Self-Service details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Buying keep-it-together(KIT) subscription via Self-Service is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Buying keep-it-together(KIT) subscription via Self-Service' workflow in B2B Commerce as per specification."
+  },
+  "[26B] B2B Commerce — Change Contact for Existing Active Subscriptions": {
+    "tc_name": "[26B] B2B Commerce — Change Contact for Existing Active Subscriptions",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Change Contact for Existing Active Subscriptions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Change Contact for Existing Active Subscriptions field with the new value: Test Record 26B",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Change Contact for Existing Active Subscriptions is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Change Contact for Existing Active Subscriptions' workflow in B2B Commerce as per specification."
+  },
+  "[26C] B2B Commerce — Add new subscription products to an existing subscription with end date alignment": {
+    "tc_name": "[26C] B2B Commerce — Add new subscription products to an existing subscription with end date alignment",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Add new subscription products to an existing subscription with end date alignment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Add new subscription products to an existing subscription with end date alignment settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Add new subscription products to an existing subscription with end date alignment configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Add new subscription products to an existing subscription with end date alignment details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Add new subscription products to an existing subscription with end date alignment is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Add new subscription products to an existing subscription with end date alignment' workflow in B2B Commerce as per specification."
+  },
+  "[26C] B2B Commerce — Merge multiple subscriptions": {
+    "tc_name": "[26C] B2B Commerce — Merge multiple subscriptions",
+    "module": "B2B Commerce",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Merge multiple subscriptions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to B2B Commerce",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The B2B Commerce page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Merge multiple subscriptions settings as per 26B specifications",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The Merge multiple subscriptions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Merge multiple subscriptions details are saved correctly",
+        "navigation": "Navigator > B2B Commerce",
+        "expected_result": "All entered data is displayed accurately; Merge multiple subscriptions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Merge multiple subscriptions' workflow in B2B Commerce as per specification."
+  }
+}

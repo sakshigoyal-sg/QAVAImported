@@ -1,0 +1,127 @@
+{
+  "kb_id": "c8c2ac84",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:41:56.149511+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Procurement",
+    "product": "Self Service Procurement",
+    "area": "scm",
+    "feature_count": 22,
+    "module_count": 3
+  },
+  "summary": "Self Service Procurement 26C What's New: 22 features across 3 modules. 5 require opt-in/setup.",
+  "keywords": [
+    "Self Service Procurement",
+    "Procurement",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Common Procurement",
+    "Self Service Procurement",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Common Procurement",
+      "module": "Common Procurement",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Common Procurement.",
+      "affected_features": [
+        "Initiate Procurement Activities with Intake Requests",
+        "Integrate and Extend Procurement Using REST Resources"
+      ],
+      "key_changes": [
+        "Initiate Procurement Activities with Intake Requests",
+        "Integrate and Extend Procurement Using REST Resources"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Self Service Procurement",
+      "module": "Self Service Procurement",
+      "severity": "Low",
+      "severity_justification": "18 features, 4 require opt-in.",
+      "impact_description": "18 new features in Self Service Procurement.",
+      "affected_features": [
+        "AI Agent: Purchase Requisition Creation Guide \u00e2\u0080\u0093 Additional Capabilities and Policy Compliance",
+        "Access Noncatalog Request from the Actions Menu on the Home Page",
+        "Create a Noncatalog Request Without Copying Supplier Details From a Previous Request",
+        "Launch Quote to Purchase Requisition Assistant from Menu",
+        "Manage Public Shopping Lists",
+        "Manage Shopping Catalog Category Hierarchies",
+        "Restrict Deliver-To Locations to Valid Delivery Sites When Creating Requisitions and Purchase Orders",
+        "Retain Column Personalizations for Table Layouts",
+        "Search for Deliver-to Locations Using Additional Attributes in Requisitions",
+        "Sort Shopping Search Results and Shopping Lists by Item Number and Supplier Item"
+      ],
+      "key_changes": [
+        "AI Agent: Purchase Requisition Creation Guide \u00e2\u0080\u0093 Additional Capabilities and Policy Compliance",
+        "Access Noncatalog Request from the Actions Menu on the Home Page",
+        "Create a Noncatalog Request Without Copying Supplier Details From a Previous Request",
+        "Launch Quote to Purchase Requisition Assistant from Menu",
+        "Manage Public Shopping Lists",
+        "Manage Shopping Catalog Category Hierarchies",
+        "Restrict Deliver-To Locations to Valid Delivery Sites When Creating Requisitions and Purchase Orders",
+        "Retain Column Personalizations for Table Layouts",
+        "Search for Deliver-to Locations Using Additional Attributes in Requisitions",
+        "Sort Shopping Search Results and Shopping Lists by Item Number and Supplier Item",
+        "Use Extensibility Capabilities",
+        "Use an Email Trigger with Quote to Purchase Requisition Assistant",
+        "View Additional Information About Deliver-to Locations",
+        "View Punchout Cart and Additional Details During Shopping",
+        "Access Cart Details Directly During Requisition Creation",
+        "Identify Attachments and Notes on My Requisitions",
+        "Selected Self Service Procurement Bug Fixes in This Update",
+        "View Additional Information About Preparers, Requesters, Buyers, and Approvers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "key_changes": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Common Procurement",
+    "Self Service Procurement",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Common Procurement changes and run regression tests.",
+    "Review Self Service Procurement changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Self Service Procurement 26C delivers 22 new features and enhancements across 3 functional areas. AI-driven features: 6. Features requiring opt-in or setup: 5.",
+  "ai_capabilities": [
+    "AI Agent: Purchase Requisition Creation Guide \u00e2\u0080\u0093 Additional Capabilities and Policy Compliance",
+    "Create a Noncatalog Request Without Copying Supplier Details From a Previous Request",
+    "Retain Column Personalizations for Table Layouts",
+    "Use an Email Trigger with Quote to Purchase Requisition Assistant",
+    "View Punchout Cart and Additional Details During Shopping",
+    "Access Cart Details Directly During Requisition Creation"
+  ]
+}

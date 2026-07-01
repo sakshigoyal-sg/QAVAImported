@@ -1,0 +1,427 @@
+{
+  "scenario_type": "P2P",
+  "name": "Procure-to-Pay",
+  "release": "26B",
+  "description": "End-to-end procurement cycle from purchase requisition through supplier payment and bank reconciliation in Oracle Fusion Cloud 26B.",
+  "business_context": "This scenario validates the complete procurement lifecycle for a buying organisation using Oracle Fusion Procurement, Payables, and Cash Management modules. It verifies that a business user can raise a need, obtain approvals, receive goods, match invoices, process payment, and reconcile the bank statement — with all accounting entries generated correctly in General Ledger.",
+  "total_steps": 46,
+  "modules": [
+    "Purchasing",
+    "Receiving",
+    "Accounts Payable",
+    "Cash Management",
+    "General Ledger"
+  ],
+  "personas": [
+    "Requestor",
+    "Buyer",
+    "Approving Manager",
+    "Warehouse Operator",
+    "AP Specialist",
+    "Payment Manager",
+    "GL Accountant"
+  ],
+  "test_data": {
+    "Business Unit": "Vision Operations",
+    "Supplier": "Oracle Test Supplier (Site: US)",
+    "Item": "AS54888 — Sentinel Standard Desktop",
+    "Quantity": "10",
+    "Unit Price": "2,000.00 USD",
+    "PO Total": "20,000.00 USD",
+    "Payment Terms": "Net 30",
+    "GL Account": "01-110-7410-0000-000",
+    "Bank Account": "BofA Vision Ops Main — 123456"
+  },
+  "phases": [
+    {
+      "phase_no": 1,
+      "phase_name": "Purchase Requisition",
+      "module": "Purchasing",
+      "navigation": "Navigator > Procurement > Purchase Orders > Manage Requisitions",
+      "business_purpose": "Employee raises a need via a purchase requisition; manager approves.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in as Requestor (Vision Operations BU)",
+          "navigation": "Oracle Fusion Cloud Login",
+          "expected_result": "Redwood home page loads"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Me > Procurement > Purchase Requisitions",
+          "navigation": "Navigator > Me > Procurement",
+          "expected_result": "Requisitions list page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Create Requisition'",
+          "navigation": "Manage Requisitions",
+          "expected_result": "Create Requisition page opens with blank form"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter Requisition Name: 'PR-26B-Desktop-001', Description: 'IT Desktop Upgrade Q1 2026'",
+          "navigation": "Create Requisition",
+          "expected_result": "Header fields accepted"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Add Item' and search for item 'AS54888'",
+          "navigation": "Create Requisition > Lines",
+          "expected_result": "Item AS54888 — Sentinel Standard Desktop is found"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter Quantity: 10, Unit Price: 2000.00, Deliver-To Location: Seattle HQ",
+          "navigation": "Create Requisition > Lines",
+          "expected_result": "Line total = 20,000.00 USD; no validation errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Submit' to send for approval",
+          "navigation": "Create Requisition",
+          "expected_result": "Requisition is submitted; status changes to 'Pending Approval'; approval notification sent to manager"
+        },
+        {
+          "step_no": 8,
+          "action": "Log in as Approving Manager and navigate to Worklist > Notifications",
+          "navigation": "Navigator > Worklist",
+          "expected_result": "Approval notification for PR-26B-Desktop-001 is visible"
+        },
+        {
+          "step_no": 9,
+          "action": "Review requisition details and click 'Approve'",
+          "navigation": "Notification > Requisition Details",
+          "expected_result": "Requisition status changes to 'Approved'; buyer is notified"
+        }
+      ],
+      "expected_outcome": "Purchase Requisition PR-26B-Desktop-001 is approved and available for PO creation.",
+      "handoff_to_next": "Approved Requisition Number passed to Buyer for PO creation"
+    },
+    {
+      "phase_no": 2,
+      "phase_name": "Purchase Order Creation & Approval",
+      "module": "Purchasing",
+      "navigation": "Navigator > Procurement > Purchase Orders",
+      "business_purpose": "Buyer creates a Purchase Order from the approved requisition and obtains required approval.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in as Buyer and navigate to Procurement > Purchase Orders > Manage Orders",
+          "navigation": "Navigator > Procurement > Purchase Orders",
+          "expected_result": "Purchase Orders list opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Create Order'; select Supplier: Oracle Test Supplier, Site: US, BU: Vision Operations",
+          "navigation": "Create Purchase Order",
+          "expected_result": "PO header is created with supplier details defaulted"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Add from Requisitions' and search for PR-26B-Desktop-001",
+          "navigation": "Create PO > Lines",
+          "expected_result": "Requisition line is found and selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Confirm line details: Item AS54888, Qty 10, Price 2000.00, Payment Terms: Net 30",
+          "navigation": "Create PO > Lines",
+          "expected_result": "PO line total = 20,000.00 USD; distributions assigned to GL account 01-110-7410"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Submit' to send PO for approval",
+          "navigation": "Create PO",
+          "expected_result": "PO submitted; status 'Pending Approval'; approval workflow triggers"
+        },
+        {
+          "step_no": 6,
+          "action": "Approver logs in, reviews PO in Worklist, clicks 'Approve'",
+          "navigation": "Navigator > Worklist",
+          "expected_result": "PO status changes to 'Open'; PO number assigned (e.g. PO-26B-0001)"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify PO is visible in Manage Orders with status 'Open'",
+          "navigation": "Procurement > Purchase Orders",
+          "expected_result": "PO-26B-0001 listed with Open status; encumbrance created if budgetary control enabled"
+        }
+      ],
+      "expected_outcome": "PO-26B-0001 is approved with status Open, total 20,000 USD.",
+      "handoff_to_next": "PO Number PO-26B-0001 passed to Warehouse for receiving"
+    },
+    {
+      "phase_no": 3,
+      "phase_name": "Goods Receipt",
+      "module": "Receiving",
+      "navigation": "Navigator > Supply Chain Execution > Receiving > Receive Expected Shipments",
+      "business_purpose": "Warehouse operator records receipt of goods against the PO, triggering accrual accounting.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in as Warehouse Operator; navigate to Supply Chain Execution > Receiving",
+          "navigation": "Navigator > Supply Chain Execution > Receiving",
+          "expected_result": "Receiving page opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Receive Expected Shipments'; search by PO Number: PO-26B-0001",
+          "navigation": "Receive Expected Shipments",
+          "expected_result": "PO-26B-0001 lines appear showing 10 units expected"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the PO line and enter Quantity Received: 10, Date: today, Subinventory: FGI",
+          "navigation": "Receive Expected Shipments > Receipt Lines",
+          "expected_result": "Receipt quantity accepted; no validation errors"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Submit' to confirm the receipt",
+          "navigation": "Receive Expected Shipments",
+          "expected_result": "Receipt is created (e.g. RCV-26B-0001); PO line Quantity Received updated to 10"
+        },
+        {
+          "step_no": 5,
+          "action": "Navigate to PO-26B-0001 and verify Fulfillment: 10/10 received",
+          "navigation": "Procurement > Purchase Orders > PO-26B-0001",
+          "expected_result": "PO shows Receipt Status: Fully Received"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify Receiving Accrual accounting event is created in Subledger Accounting",
+          "navigation": "Tools > Review Journal Entries",
+          "expected_result": "Debit Inventory/Expense account; Credit AP Accrual account for 20,000 USD"
+        }
+      ],
+      "expected_outcome": "Goods received; PO fully received; accrual journal created for 20,000 USD.",
+      "handoff_to_next": "Receipt RCV-26B-0001 and PO-26B-0001 used for 3-way match in Payables"
+    },
+    {
+      "phase_no": 4,
+      "phase_name": "Supplier Invoice Processing & 3-Way Match",
+      "module": "Accounts Payable",
+      "navigation": "Navigator > Financials > Payables > Invoices > Create Invoice",
+      "business_purpose": "AP Specialist creates and validates the supplier invoice; system performs 3-way match against PO and Receipt.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in as AP Specialist; navigate to Financials > Payables > Invoices",
+          "navigation": "Navigator > Financials > Payables > Invoices",
+          "expected_result": "Manage Invoices page opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Create' invoice; enter Supplier: Oracle Test Supplier, Site: US, Invoice Number: SUPP-INV-26B-001, Invoice Date: today",
+          "navigation": "Create Invoice",
+          "expected_result": "Invoice header created; Supplier info defaulted (currency USD, payment terms Net 30)"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Match to PO'; search and select PO-26B-0001",
+          "navigation": "Create Invoice > Match to PO",
+          "expected_result": "PO line appears: Item AS54888, Qty 10, Price 2000.00"
+        },
+        {
+          "step_no": 4,
+          "action": "Confirm match quantities (10) and click 'Apply Matching'",
+          "navigation": "Match to PO",
+          "expected_result": "Invoice line created for 20,000 USD; matched to PO and Receipt; Match Status: Fully Matched"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Validate' to run invoice validation",
+          "navigation": "Create Invoice > Actions > Validate",
+          "expected_result": "Invoice status changes to 'Validated'; no holds; distributions created"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Actions > Create Accounting' to generate subledger accounting",
+          "navigation": "Manage Invoices > Actions",
+          "expected_result": "AP accounting entries created: Debit Expense/Inventory, Credit AP Liability 20,000 USD"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify invoice appears in Manage Invoices with Status: Validated, Payment Status: Unpaid",
+          "navigation": "Financials > Payables > Invoices",
+          "expected_result": "SUPP-INV-26B-001 is visible, fully matched, due date = today + 30 days"
+        }
+      ],
+      "expected_outcome": "Invoice SUPP-INV-26B-001 validated with 3-way match; 20,000 USD due in 30 days.",
+      "handoff_to_next": "Validated invoice available for payment run"
+    },
+    {
+      "phase_no": 5,
+      "phase_name": "Payment Processing",
+      "module": "Accounts Payable",
+      "navigation": "Navigator > Financials > Payables > Payments > Payment Process Requests",
+      "business_purpose": "Payment Manager runs the payment process to pay the validated invoice.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to Financials > Payables > Payments > Payment Process Requests",
+          "navigation": "Navigator > Financials > Payables > Payments",
+          "expected_result": "Payment Process Requests page opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Submit Payment Process Request'; enter Name: PAY-RUN-26B-001, Pay Through Date: invoice due date, Bank Account: BofA Vision Ops Main",
+          "navigation": "Submit Payment Process Request",
+          "expected_result": "Payment request submitted; eligible invoices are fetched"
+        },
+        {
+          "step_no": 3,
+          "action": "Review the Selected Invoices: confirm SUPP-INV-26B-001 for 20,000 USD is included",
+          "navigation": "Payment Process Request > Review Proposed Payments",
+          "expected_result": "Invoice is in the payment batch; payment method EFT or Check; supplier bank details verified"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Confirm' to submit payment",
+          "navigation": "Review Proposed Payments",
+          "expected_result": "Payment is confirmed; payment document number PAY-26B-001 created"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify invoice status is updated to Paid",
+          "navigation": "Financials > Payables > Invoices > SUPP-INV-26B-001",
+          "expected_result": "Invoice Status: Paid; Amount Paid: 20,000 USD; Payment Date updated"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify payment accounting entry in Subledger Accounting",
+          "navigation": "Payables > Actions > Review Subledger Journal",
+          "expected_result": "Debit AP Liability 20,000 USD; Credit Cash/Bank Account 20,000 USD"
+        }
+      ],
+      "expected_outcome": "Payment PAY-26B-001 processed for 20,000 USD; invoice marked Paid.",
+      "handoff_to_next": "Bank payment file transmitted; bank statement expected with this payment"
+    },
+    {
+      "phase_no": 6,
+      "phase_name": "Bank Reconciliation",
+      "module": "Cash Management",
+      "navigation": "Navigator > Financials > Cash Management > Bank Statements and Reconciliation",
+      "business_purpose": "Finance team reconciles the bank statement to confirm the payment cleared.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to Financials > Cash Management > Bank Statements and Reconciliation",
+          "navigation": "Navigator > Financials > Cash Management",
+          "expected_result": "Bank Statements page opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Load or import bank statement for BofA Vision Ops Main for the payment date",
+          "navigation": "Bank Statements > Create or Import",
+          "expected_result": "Bank statement loaded with the 20,000 USD debit entry"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Reconcile' and search for unreconciled transactions",
+          "navigation": "Bank Statements > Reconciliation",
+          "expected_result": "Payment PAY-26B-001 appears as an unreconciled item"
+        },
+        {
+          "step_no": 4,
+          "action": "Match the bank statement line to PAY-26B-001 (amount 20,000 USD) and click 'Reconcile'",
+          "navigation": "Reconciliation",
+          "expected_result": "Statement line is reconciled; status changes to Reconciled"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify reconciliation is complete and generate reconciliation report",
+          "navigation": "Cash Management > Reconciliation Reports",
+          "expected_result": "Reconciliation report shows 0 unreconciled items for the payment; bank and book balance match"
+        }
+      ],
+      "expected_outcome": "Bank statement reconciled; payment confirmed cleared; zero unreconciled items.",
+      "handoff_to_next": "All subledger entries transferred to GL for period close"
+    },
+    {
+      "phase_no": 7,
+      "phase_name": "General Ledger Verification",
+      "module": "General Ledger",
+      "navigation": "Navigator > Financials > General Accounting > Accounting Hub",
+      "business_purpose": "GL Accountant verifies all accounting entries are correctly reflected in the ledger.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to General Accounting > Journals > Accounting Hub",
+          "navigation": "Navigator > Financials > General Accounting",
+          "expected_result": "Accounting Hub opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Search for journal entries with Source: Payables, Period: Jan-26",
+          "navigation": "Accounting Hub > Review Journal Entries",
+          "expected_result": "Payables journal entries for the P2P cycle appear"
+        },
+        {
+          "step_no": 3,
+          "action": "Verify Receiving Accrual entry: Debit Expense 20,000 / Credit AP Accrual 20,000",
+          "navigation": "Journal Entries",
+          "expected_result": "Entry found and balanced"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify Invoice Liability entry: Debit AP Accrual 20,000 / Credit AP Liability 20,000",
+          "navigation": "Journal Entries",
+          "expected_result": "Entry found and balanced"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify Payment entry: Debit AP Liability 20,000 / Credit Cash 20,000",
+          "navigation": "Journal Entries",
+          "expected_result": "Entry found and balanced"
+        },
+        {
+          "step_no": 6,
+          "action": "Run Trial Balance report for GL account 01-110-7410 for the period",
+          "navigation": "Financial Reporting Center > Trial Balance",
+          "expected_result": "Account balance correctly reflects the expense; debits = credits across all entries"
+        }
+      ],
+      "expected_outcome": "All P2P accounting entries are posted and balanced in GL. Trial balance verified.",
+      "handoff_to_next": "P2P cycle complete"
+    }
+  ],
+  "business_checkpoints": [
+    {
+      "checkpoint": "PR Approved",
+      "module": "Purchasing",
+      "status_to_verify": "Approved"
+    },
+    {
+      "checkpoint": "PO Open",
+      "module": "Purchasing",
+      "status_to_verify": "Open"
+    },
+    {
+      "checkpoint": "Goods Received",
+      "module": "Receiving",
+      "status_to_verify": "Fully Received"
+    },
+    {
+      "checkpoint": "Invoice Validated & Matched",
+      "module": "Accounts Payable",
+      "status_to_verify": "Validated"
+    },
+    {
+      "checkpoint": "Payment Processed",
+      "module": "Accounts Payable",
+      "status_to_verify": "Paid"
+    },
+    {
+      "checkpoint": "Bank Reconciled",
+      "module": "Cash Management",
+      "status_to_verify": "Reconciled"
+    },
+    {
+      "checkpoint": "GL Entries Balanced",
+      "module": "General Ledger",
+      "status_to_verify": "Posted"
+    }
+  ]
+}

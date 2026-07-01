@@ -1,0 +1,250 @@
+{
+  "kb_id": "5551bcb9",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:42:56.605244+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Recruiting",
+    "area": "hcm",
+    "feature_count": 49,
+    "module_count": 8
+  },
+  "summary": "Recruiting 26B What's New: 49 features across 8 modules. 46 require opt-in/setup.",
+  "keywords": [
+    "Recruiting",
+    "HCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Activity Centers",
+    "Candidate Experience",
+    "Candidate Interviews",
+    "Job Requisitions",
+    "Recruiting"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Activity Centers",
+      "module": "Activity Centers",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Activity Centers.",
+      "affected_features": [
+        "Manage Activities in the Sourcing Activity Center",
+        "Recruiting Activity Center: Candidate Follow-Up Task Activities"
+      ],
+      "key_changes": [
+        "Manage Activities in the Sourcing Activity Center",
+        "Recruiting Activity Center: Candidate Follow-Up Task Activities"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Candidate Experience",
+      "module": "Candidate Experience",
+      "severity": "Low",
+      "severity_justification": "7 features, 7 require opt-in.",
+      "impact_description": "7 new features in Candidate Experience.",
+      "affected_features": [
+        "Career Coach Enhancements: Framework Update",
+        "Career Coach Enhancements: Interview Management Agents",
+        "Character Limit for Name Fields in External Application Flows",
+        "Enforce Content Security Policy for External Career Sites",
+        "Multiple Tracking Pixel",
+        "Recruiting Vanity URL Coexistence with Fusion Vanity URL",
+        "Smart Search for Jobs"
+      ],
+      "key_changes": [
+        "Career Coach Enhancements: Framework Update",
+        "Career Coach Enhancements: Interview Management Agents",
+        "Character Limit for Name Fields in External Application Flows",
+        "Enforce Content Security Policy for External Career Sites",
+        "Multiple Tracking Pixel",
+        "Recruiting Vanity URL Coexistence with Fusion Vanity URL",
+        "Smart Search for Jobs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "Candidate Interviews",
+      "module": "Candidate Interviews",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Candidate Interviews.",
+      "affected_features": [
+        "Redwood Experience: Coordinate Interviews",
+        "Redwood Experience: Interviews Area"
+      ],
+      "key_changes": [
+        "Redwood Experience: Coordinate Interviews",
+        "Redwood Experience: Interviews Area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Job Requisitions",
+      "module": "Job Requisitions",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Job Requisitions.",
+      "affected_features": [
+        "Skill Suggestions from Job Requisitions",
+        "Changes to Skill Suggestions in Job Requisitions"
+      ],
+      "key_changes": [
+        "Skill Suggestions from Job Requisitions",
+        "Changes to Skill Suggestions in Job Requisitions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Recruiting",
+      "module": "Recruiting",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Recruiting.",
+      "affected_features": [
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages"
+      ],
+      "key_changes": [
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Recruiting Booster",
+      "module": "Recruiting Booster",
+      "severity": "Low",
+      "severity_justification": "5 features, 3 require opt-in.",
+      "impact_description": "5 new features in Recruiting Booster.",
+      "affected_features": [
+        "Event Reminder Notifications for Registered Candidates",
+        "Redwood Experience: Manage Check-In and Cancel Check-In Actions for Event Attendees",
+        "Redwood Experience: QR Code Based Check-in for Event Audience",
+        "Redwood Experience: Walk-in Registrations for Hiring Events",
+        "Redwood Experience: Meeting Link Visibility Based on Registration Status"
+      ],
+      "key_changes": [
+        "Event Reminder Notifications for Registered Candidates",
+        "Redwood Experience: Manage Check-In and Cancel Check-In Actions for Event Attendees",
+        "Redwood Experience: QR Code Based Check-in for Event Audience",
+        "Redwood Experience: Walk-in Registrations for Hiring Events",
+        "Redwood Experience: Meeting Link Visibility Based on Registration Status"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Redwood Experience",
+      "module": "Redwood Experience",
+      "severity": "Low",
+      "severity_justification": "26 features, 26 require opt-in.",
+      "impact_description": "26 new features in Redwood Experience.",
+      "affected_features": [
+        "Redwood Experience: Add Interaction and Tag Actions in Bulk on Candidate Lists",
+        "Redwood Experience: Add Tags Action on Job Applications List",
+        "Redwood Experience: Agency Hiring",
+        "Redwood Experience: Business Rules for How to Start and Requisition Structure in Create Job Requisition Flow",
+        "Redwood Experience: Campaign Opt In Renamed to Marketing Communications Opt In",
+        "Redwood Experience: Create Interview Schedule Template",
+        "Redwood Experience: Create Prescreening Questions While Creating or Editing Job Requisitions",
+        "Redwood Experience: Create Sourcing Campaigns Using AI Agent",
+        "Redwood Experience: Find Candidates and Create and Populate a Candidate Pool Using AI Agent",
+        "Redwood Experience: Interview Schedule Template Details"
+      ],
+      "key_changes": [
+        "Redwood Experience: Add Interaction and Tag Actions in Bulk on Candidate Lists",
+        "Redwood Experience: Add Tags Action on Job Applications List",
+        "Redwood Experience: Agency Hiring",
+        "Redwood Experience: Business Rules for How to Start and Requisition Structure in Create Job Requisition Flow",
+        "Redwood Experience: Campaign Opt In Renamed to Marketing Communications Opt In",
+        "Redwood Experience: Create Interview Schedule Template",
+        "Redwood Experience: Create Prescreening Questions While Creating or Editing Job Requisitions",
+        "Redwood Experience: Create Sourcing Campaigns Using AI Agent",
+        "Redwood Experience: Find Candidates and Create and Populate a Candidate Pool Using AI Agent",
+        "Redwood Experience: Interview Schedule Template Details",
+        "Redwood Experience: Interview Schedule Template List",
+        "Redwood Experience: Job Application AI Overview",
+        "Redwood Experience: Job Application AI Rating Sort Options",
+        "Redwood Experience: Job Offers List Page and Manage Job Offers List Page Extensibility",
+        "Redwood Experience: Move Application Action Extensibility",
+        "Redwood Experience: New Interaction Filters on Candidate List Pages",
+        "Redwood Experience: New Sections When Merging Candidates After Job Offer",
+        "Redwood Experience: Preview Job Requisition Template",
+        "Redwood Experience: Restrict Updates to Candidate Personal Information",
+        "Redwood Experience: Saved Search in Rule-Based Pools",
+        "Redwood Experience: Schedule Interview for Multiple Candidates",
+        "Redwood Experience: Search for Candidates Using Generative AI",
+        "Redwood Experience: Translate Job Requisition Template",
+        "Redwood Experience: Workers and Workforce Structure LOV in Oracle Search",
+        "Redwood Experience: Zoom Authorization Page",
+        "View in Browser Link Removed from Campaign Emails"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 26
+    },
+    {
+      "module_name": "Two-Way Candidate Messaging",
+      "module": "Two-Way Candidate Messaging",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Two-Way Candidate Messaging.",
+      "affected_features": [
+        "Career Coach Enhancements: Text Assistant Support",
+        "Enhancements to WhatsApp Configuration and Template Library",
+        "Inbox Response Agent to Answer Candidate Emails",
+        "Twilio Support for WhatsApp Communications"
+      ],
+      "key_changes": [
+        "Career Coach Enhancements: Text Assistant Support",
+        "Enhancements to WhatsApp Configuration and Template Library",
+        "Inbox Response Agent to Answer Candidate Emails",
+        "Twilio Support for WhatsApp Communications"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Activity Centers",
+    "Candidate Experience",
+    "Candidate Interviews",
+    "Job Requisitions",
+    "Recruiting",
+    "Recruiting Booster",
+    "Redwood Experience",
+    "Two-Way Candidate Messaging"
+  ],
+  "recommended_actions": [
+    "Review Activity Centers changes and run regression tests.",
+    "Review Candidate Experience changes and run regression tests.",
+    "Review Candidate Interviews changes and run regression tests.",
+    "Review Job Requisitions changes and run regression tests.",
+    "Review Recruiting changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Recruiting 26B delivers 49 new features and enhancements across 8 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 46.",
+  "ai_capabilities": [
+    "Redwood Experience: Campaign Opt In Renamed to Marketing Communications Opt In",
+    "Redwood Experience: Create Sourcing Campaigns Using AI Agent",
+    "Redwood Experience: Find Candidates and Create and Populate a Candidate Pool Using AI Agent",
+    "Redwood Experience: Interview Schedule Template Details",
+    "Redwood Experience: Job Application AI Overview",
+    "Redwood Experience: Job Application AI Rating Sort Options",
+    "Redwood Experience: Search for Candidates Using Generative AI",
+    "View in Browser Link Removed from Campaign Emails",
+    "Inbox Response Agent to Answer Candidate Emails"
+  ]
+}

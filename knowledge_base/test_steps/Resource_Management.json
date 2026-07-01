@@ -1,0 +1,268 @@
+{
+  "[25C] Resource Management — Assignment Workflow Notification and Open Resource Request Enhancements": {
+    "tc_name": "[25C] Resource Management — Assignment Workflow Notification and Open Resource Request Enhancements",
+    "module": "Resource Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Assignment Workflow Notification and Open Resource Request Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Resource Management",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The Resource Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Assignment Workflow Notification and Open Resource Request Enhancements settings as per 26B specifications",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The Assignment Workflow Notification and Open Resource Request Enhancements configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Assignment Workflow Notification and Open Resource Request Enhancements details are saved correctly",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "All entered data is displayed accurately; Assignment Workflow Notification and Open Resource Request Enhancements is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Assignment Workflow Notification and Open Resource Request Enhancements' workflow in Resource Management as per specification."
+  },
+  "[25C] Resource Management — Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart": {
+    "tc_name": "[25C] Resource Management — Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart",
+    "module": "Resource Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Resource Management",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The Resource Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart settings as per 26B specifications",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart details are saved correctly",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "All entered data is displayed accurately; Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart' workflow in Resource Management as per specification."
+  },
+  "[26A] Resource Management — Assignment Date and Role Updates when Replacing Resources": {
+    "tc_name": "[26A] Resource Management — Assignment Date and Role Updates when Replacing Resources",
+    "module": "Resource Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Assignment Date and Role Updates when Replacing Resources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Resource Management",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The Resource Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Assignment Date and Role Updates when Replacing Resources field with the new value: Test Record 26B",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The Assignment Date and Role Updates when Replacing Resources is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Assignment Date and Role Updates when Replacing Resources' workflow in Resource Management as per specification."
+  },
+  "[26B] Resource Management — Replacement Nomination Approval Workflow": {
+    "tc_name": "[26B] Resource Management — Replacement Nomination Approval Workflow",
+    "module": "Resource Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Replacement Nomination Approval Workflow are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Resource Management",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The Resource Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Replacement Nomination Approval Workflow details",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "The record details are displayed; Replacement Nomination Approval Workflow information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Resource Management",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Replacement Nomination Approval Workflow is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Replacement Nomination Approval Workflow' workflow in Resource Management as per specification."
+  }
+}

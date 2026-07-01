@@ -1,0 +1,92 @@
+{
+  "kb_id": "694a462b",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:53.675452+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Subscription Management",
+    "area": "sales",
+    "feature_count": 13,
+    "module_count": 2
+  },
+  "summary": "Subscription Management 25D What's New: 13 features across 2 modules. 2 require opt-in/setup.",
+  "keywords": [
+    "Subscription Management",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Subscription Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Subscription Management",
+      "module": "Subscription Management",
+      "severity": "High",
+      "severity_justification": "12 features, 2 require opt-in.",
+      "impact_description": "12 new features in Subscription Management.",
+      "affected_features": [
+        "Redwood: Create and Manage Subscription and Subscription products",
+        "Redwood: Subscription and Subscription Products List",
+        "Advanced Options for Usage Event Import and Export",
+        "Amend Subscription using REST",
+        "Automated Batches for Usage Events",
+        "Flexible Balance Adjustments and Transfer",
+        "Flexible Balance Profile Period Alignment Options",
+        "Flexible Price Adjustment",
+        "Redwood: Manage Coverage Entitlements",
+        "Redwood: Manage Usage Entitlements and Usage Events"
+      ],
+      "key_changes": [
+        "Redwood: Create and Manage Subscription and Subscription products",
+        "Redwood: Subscription and Subscription Products List",
+        "Advanced Options for Usage Event Import and Export",
+        "Amend Subscription using REST",
+        "Automated Batches for Usage Events",
+        "Flexible Balance Adjustments and Transfer",
+        "Flexible Balance Profile Period Alignment Options",
+        "Flexible Price Adjustment",
+        "Redwood: Manage Coverage Entitlements",
+        "Redwood: Manage Usage Entitlements and Usage Events",
+        "Revise Closed and Amended Subscriptions",
+        "Support All Adjustment Types for Usage Charges"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Subscription Management"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Subscription Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Subscription Management 25D delivers 13 new features and enhancements across 2 functional areas. Features requiring opt-in or setup: 2.",
+  "ai_capabilities": []
+}

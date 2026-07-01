@@ -1,0 +1,2210 @@
+{
+  "[25C] Customer Data Management — CX Sales LinkedIn Sales Navigator Integration": {
+    "tc_name": "[25C] Customer Data Management — CX Sales LinkedIn Sales Navigator Integration",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for CX Sales LinkedIn Sales Navigator Integration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant customer account for the CX Sales LinkedIn Sales Navigator Integration test",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Customer Account is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the CX Sales LinkedIn Sales Navigator Integration action",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The CX Sales LinkedIn Sales Navigator Integration process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the CX Sales LinkedIn Sales Navigator Integration result in the system",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "System reflects the CX Sales LinkedIn Sales Navigator Integration changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'CX Sales LinkedIn Sales Navigator Integration' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker": {
+    "tc_name": "[25C] Customer Data Management — Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Control Create Actions on Redwood List Pages via Smart Actions": {
+    "tc_name": "[25C] Customer Data Management — Control Create Actions on Redwood List Pages via Smart Actions",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Control Create Actions on Redwood List Pages via Smart Actions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Control Create Actions on Redwood List Pages via Smart Actions settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Control Create Actions on Redwood List Pages via Smart Actions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Control Create Actions on Redwood List Pages via Smart Actions details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Control Create Actions on Redwood List Pages via Smart Actions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Control Create Actions on Redwood List Pages via Smart Actions' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Deprecating Adaptive Search Aggregates": {
+    "tc_name": "[25C] Customer Data Management — Deprecating Adaptive Search Aggregates",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Deprecating Adaptive Search Aggregates are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Deprecating Adaptive Search Aggregates",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Deprecating Adaptive Search Aggregates information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All Deprecating Adaptive Search Aggregates data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Deprecating Adaptive Search Aggregates' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Feature": {
+    "tc_name": "[25C] Customer Data Management — Feature",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Feature are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Feature settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Feature configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Feature details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Feature is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Feature' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts": {
+    "tc_name": "[25C] Customer Data Management — Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Accounts",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The Accounts page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts details are saved correctly",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "All entered data is displayed accurately; Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search": {
+    "tc_name": "[25C] Customer Data Management — Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Include Rollup Attributes in Schedule Routines": {
+    "tc_name": "[25C] Customer Data Management — Include Rollup Attributes in Schedule Routines",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Include Rollup Attributes in Schedule Routines are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Include Rollup Attributes in Schedule Routines settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Include Rollup Attributes in Schedule Routines configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Include Rollup Attributes in Schedule Routines details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Include Rollup Attributes in Schedule Routines is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Include Rollup Attributes in Schedule Routines' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Language Support for Message Templates and Footers": {
+    "tc_name": "[25C] Customer Data Management — Language Support for Message Templates and Footers",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Language Support for Message Templates and Footers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Language Support for Message Templates and Footers settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Language Support for Message Templates and Footers configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Language Support for Message Templates and Footers details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Language Support for Message Templates and Footers is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Language Support for Message Templates and Footers' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Select Routine Schedule Day and Time": {
+    "tc_name": "[25C] Customer Data Management — Select Routine Schedule Day and Time",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Select Routine Schedule Day and Time are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Select Routine Schedule Day and Time settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Select Routine Schedule Day and Time configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Select Routine Schedule Day and Time details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Select Routine Schedule Day and Time is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Select Routine Schedule Day and Time' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job": {
+    "tc_name": "[25C] Customer Data Management — Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — View Audit History of Object Records in Redwood": {
+    "tc_name": "[25C] Customer Data Management — View Audit History of Object Records in Redwood",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for View Audit History of Object Records in Redwood are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the View Audit History of Object Records in Redwood settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The View Audit History of Object Records in Redwood configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all View Audit History of Object Records in Redwood details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; View Audit History of Object Records in Redwood is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'View Audit History of Object Records in Redwood' workflow in Customer Data Management as per specification."
+  },
+  "[25C] Customer Data Management — Writing Assistant for Long Text fields": {
+    "tc_name": "[25C] Customer Data Management — Writing Assistant for Long Text fields",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Writing Assistant for Long Text fields are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Writing Assistant for Long Text fields settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Writing Assistant for Long Text fields configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Writing Assistant for Long Text fields details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Writing Assistant for Long Text fields is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Writing Assistant for Long Text fields' workflow in Customer Data Management as per specification."
+  },
+  "[25D] Customer Data Management — Adaptive Search REST Describe Now OpenAPI 3.0 Compliant": {
+    "tc_name": "[25D] Customer Data Management — Adaptive Search REST Describe Now OpenAPI 3.0 Compliant",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Adaptive Search REST Describe Now OpenAPI 3.0 Compliant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Adaptive Search REST Describe Now OpenAPI 3.0 Compliant",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Adaptive Search REST Describe Now OpenAPI 3.0 Compliant information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All Adaptive Search REST Describe Now OpenAPI 3.0 Compliant data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Adaptive Search REST Describe Now OpenAPI 3.0 Compliant' workflow in Customer Data Management as per specification."
+  },
+  "[25D] Customer Data Management — Add multiple records for a related object in the same flow": {
+    "tc_name": "[25D] Customer Data Management — Add multiple records for a related object in the same flow",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Add multiple records for a related object in the same flow are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Add multiple records for a related object in the same flow settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Add multiple records for a related object in the same flow configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Add multiple records for a related object in the same flow details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Add multiple records for a related object in the same flow is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Add multiple records for a related object in the same flow' workflow in Customer Data Management as per specification."
+  },
+  "[25D] Customer Data Management — Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers": {
+    "tc_name": "[25D] Customer Data Management — Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Pick",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Pick'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Pick page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success message: 'Pick completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Quantities and statuses are updated correctly; Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers is reflected"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers' workflow in Customer Data Management as per specification."
+  },
+  "[25D] Customer Data Management — Global Action to display custom content and navigate to the URL": {
+    "tc_name": "[25D] Customer Data Management — Global Action to display custom content and navigate to the URL",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Global Action to display custom content and navigate to the URL are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Global Action to display custom content and navigate to the URL",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Global Action to display custom content and navigate to the URL information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All Global Action to display custom content and navigate to the URL data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Global Action to display custom content and navigate to the URL' workflow in Customer Data Management as per specification."
+  },
+  "[25D] Customer Data Management — Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields": {
+    "tc_name": "[25D] Customer Data Management — Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields' workflow in Customer Data Management as per specification."
+  },
+  "[25D] Customer Data Management — Subview fragment to add custom content": {
+    "tc_name": "[25D] Customer Data Management — Subview fragment to add custom content",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Subview fragment to add custom content are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Subview fragment to add custom content settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Subview fragment to add custom content configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Subview fragment to add custom content details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Subview fragment to add custom content is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Subview fragment to add custom content' workflow in Customer Data Management as per specification."
+  },
+  "[25D] Customer Data Management — Support Opportunity Selection from Account Hierarchies in Business Plans": {
+    "tc_name": "[25D] Customer Data Management — Support Opportunity Selection from Account Hierarchies in Business Plans",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Support Opportunity Selection from Account Hierarchies in Business Plans are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Accounts",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The Accounts page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Support Opportunity Selection from Account Hierarchies in Business Plans settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The Support Opportunity Selection from Account Hierarchies in Business Plans configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Support Opportunity Selection from Account Hierarchies in Business Plans details are saved correctly",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "All entered data is displayed accurately; Support Opportunity Selection from Account Hierarchies in Business Plans is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support Opportunity Selection from Account Hierarchies in Business Plans' workflow in Customer Data Management as per specification."
+  },
+  "[25D] Customer Data Management — View Account Summary in a Banner": {
+    "tc_name": "[25D] Customer Data Management — View Account Summary in a Banner",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for View Account Summary in a Banner are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Accounts",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The Accounts page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to View Account Summary in a Banner",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the View Account Summary in a Banner information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "All View Account Summary in a Banner data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'View Account Summary in a Banner' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — AI Account Advisor for Oracle Sales Cloud": {
+    "tc_name": "[26A] Customer Data Management — AI Account Advisor for Oracle Sales Cloud",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for AI Account Advisor for Oracle Sales Cloud are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Accounts",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The Accounts page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Account Advisor for Oracle Sales Cloud settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The AI Account Advisor for Oracle Sales Cloud configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all AI Account Advisor for Oracle Sales Cloud details are saved correctly",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "All entered data is displayed accurately; AI Account Advisor for Oracle Sales Cloud is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Account Advisor for Oracle Sales Cloud' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — An Administrator can create a Global action to show the Agent Team in a drawer.": {
+    "tc_name": "[26A] Customer Data Management — An Administrator can create a Global action to show the Agent Team in a drawer.",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for An Administrator can create a Global action to show the Agent Team in a drawer. are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the An Administrator can create a Global action to show the Agent Team in a drawer. settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The An Administrator can create a Global action to show the Agent Team in a drawer. configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all An Administrator can create a Global action to show the Agent Team in a drawer. details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; An Administrator can create a Global action to show the Agent Team in a drawer. is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'An Administrator can create a Global action to show the Agent Team in a drawer.' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — An administrator can configure the title field on the Edit page": {
+    "tc_name": "[26A] Customer Data Management — An administrator can configure the title field on the Edit page",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for An administrator can configure the title field on the Edit page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing customer account using filters",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the customer account name to open it",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Customer Account details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Customer Account is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the An administrator can configure the title field on the Edit page field with the new value: Advanced Network Devices",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success message: 'Customer Account updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the customer account to verify the changes",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The An administrator can configure the title field on the Edit page is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'An administrator can configure the title field on the Edit page' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — An event is raised for REST-based actions to support post-processing": {
+    "tc_name": "[26A] Customer Data Management — An event is raised for REST-based actions to support post-processing",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for An event is raised for REST-based actions to support post-processing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for An event is raised for REST-based actions to support post-processing",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the An event is raised for REST-based actions to support post-processing process/flow",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The An event is raised for REST-based actions to support post-processing process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Customer Data Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the An event is raised for REST-based actions to support post-processing output and downstream data",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The An event is raised for REST-based actions to support post-processing has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'An event is raised for REST-based actions to support post-processing' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — Business Plan Summary using GenAI": {
+    "tc_name": "[26A] Customer Data Management — Business Plan Summary using GenAI",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Business Plan Summary using GenAI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Business Plan Summary using GenAI settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Business Plan Summary using GenAI configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Business Plan Summary using GenAI details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Business Plan Summary using GenAI is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Plan Summary using GenAI' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — Perform search and filtering on Descriptive Flexfields using Adaptive Search": {
+    "tc_name": "[26A] Customer Data Management — Perform search and filtering on Descriptive Flexfields using Adaptive Search",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Perform search and filtering on Descriptive Flexfields using Adaptive Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Perform search and filtering on Descriptive Flexfields using Adaptive Search",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Perform search and filtering on Descriptive Flexfields using Adaptive Search information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All Perform search and filtering on Descriptive Flexfields using Adaptive Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Perform search and filtering on Descriptive Flexfields using Adaptive Search' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — Pick fields for partial term matching in Adaptive Search": {
+    "tc_name": "[26A] Customer Data Management — Pick fields for partial term matching in Adaptive Search",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Pick fields for partial term matching in Adaptive Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Pick fields for partial term matching in Adaptive Search",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Pick fields for partial term matching in Adaptive Search information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All Pick fields for partial term matching in Adaptive Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Pick fields for partial term matching in Adaptive Search' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — Present Matching Suppliers and Partners in Dup Check when Creating Accounts": {
+    "tc_name": "[26A] Customer Data Management — Present Matching Suppliers and Partners in Dup Check when Creating Accounts",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Present Matching Suppliers and Partners in Dup Check when Creating Accounts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Accounts",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The Accounts page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Present Matching Suppliers and Partners in Dup Check when Creating Accounts settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The Present Matching Suppliers and Partners in Dup Check when Creating Accounts configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Present Matching Suppliers and Partners in Dup Check when Creating Accounts details are saved correctly",
+        "navigation": "Navigator > Customer Data Management > Accounts",
+        "expected_result": "All entered data is displayed accurately; Present Matching Suppliers and Partners in Dup Check when Creating Accounts is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Present Matching Suppliers and Partners in Dup Check when Creating Accounts' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — Sales machine learning enhancements": {
+    "tc_name": "[26A] Customer Data Management — Sales machine learning enhancements",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Sales machine learning enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Sales machine learning enhancements settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Sales machine learning enhancements configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Sales machine learning enhancements details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Sales machine learning enhancements is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Sales machine learning enhancements' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — Support Global Actions for Mobile": {
+    "tc_name": "[26A] Customer Data Management — Support Global Actions for Mobile",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Support Global Actions for Mobile are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new customer account",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Create Customer Account dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States, Industry: Technology",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Support Global Actions for Mobile settings as per 26B specifications",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Support Global Actions for Mobile configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success confirmation message appears: 'Customer Account created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created customer account in the list",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the customer account and verify all Support Global Actions for Mobile details are saved correctly",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All entered data is displayed accurately; Support Global Actions for Mobile is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support Global Actions for Mobile' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — Update Any Public or Role based Saved Search As an Administrator": {
+    "tc_name": "[26A] Customer Data Management — Update Any Public or Role based Saved Search As an Administrator",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Update Any Public or Role based Saved Search As an Administrator are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing customer account using filters",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the customer account name to open it",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Customer Account details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Customer Account is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Update Any Public or Role based Saved Search As an Administrator field with the new value: Advanced Network Devices",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success message: 'Customer Account updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the customer account to verify the changes",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Update Any Public or Role based Saved Search As an Administrator is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Update Any Public or Role based Saved Search As an Administrator' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — Usability improvements for LinkedIn Integration": {
+    "tc_name": "[26A] Customer Data Management — Usability improvements for LinkedIn Integration",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for Usability improvements for LinkedIn Integration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant customer account for the Usability improvements for LinkedIn Integration test",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Customer Account is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Usability improvements for LinkedIn Integration action",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Usability improvements for LinkedIn Integration process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Account Name: Advanced Network Devices, Account Type: Customer, Country: United States",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Usability improvements for LinkedIn Integration result in the system",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "System reflects the Usability improvements for LinkedIn Integration changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Usability improvements for LinkedIn Integration' workflow in Customer Data Management as per specification."
+  },
+  "[26A] Customer Data Management — View Descriptive Flexfield Values in CX": {
+    "tc_name": "[26A] Customer Data Management — View Descriptive Flexfield Values in CX",
+    "module": "Customer Data Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Data Steward' role with appropriate privileges",
+      "Master data is available: Account Name, Account Type",
+      "Required setups for View Descriptive Flexfield Values in CX are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Data Steward",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Customer Data Management",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The Customer Data Management page opens with the list of customer accounts"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to View Descriptive Flexfield Values in CX",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Account Name = 'Advanced Network Devices'",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "The customer account details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the View Descriptive Flexfield Values in CX information is complete and accurate",
+        "navigation": "Navigator > Customer Data Management",
+        "expected_result": "All View Descriptive Flexfield Values in CX data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Account Name": "Advanced Network Devices",
+      "Account Type": "Customer",
+      "Country": "United States",
+      "Industry": "Technology"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'View Descriptive Flexfield Values in CX' workflow in Customer Data Management as per specification."
+  }
+}

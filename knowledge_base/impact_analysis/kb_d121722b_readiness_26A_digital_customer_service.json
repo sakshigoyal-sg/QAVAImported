@@ -1,0 +1,63 @@
+{
+  "kb_id": "d121722b",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:47:00.597194+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Digital Customer Service",
+    "area": "service",
+    "feature_count": 4,
+    "module_count": 1
+  },
+  "summary": "Digital Customer Service 26A What's New: 4 features across 1 modules. 4 require opt-in/setup.",
+  "keywords": [
+    "Digital Customer Service",
+    "CX",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Digital Customer Service"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Digital Customer Service",
+      "module": "Digital Customer Service",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Digital Customer Service.",
+      "affected_features": [
+        "Chat History on DCS Portal",
+        "Embedded Service 26A Reference Implementation with Rules Engine",
+        "Provide an AI Agent Generated Answer as the Top Search Result in Portal",
+        "Support new AI homepage for Agentic AI on DCS portal"
+      ],
+      "key_changes": [
+        "Chat History on DCS Portal",
+        "Embedded Service 26A Reference Implementation with Rules Engine",
+        "Provide an AI Agent Generated Answer as the Top Search Result in Portal",
+        "Support new AI homepage for Agentic AI on DCS portal"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Digital Customer Service"
+  ],
+  "recommended_actions": [
+    "Review Digital Customer Service changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Digital Customer Service 26A delivers 4 new features and enhancements across 1 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 4.",
+  "ai_capabilities": [
+    "Provide an AI Agent Generated Answer as the Top Search Result in Portal",
+    "Support new AI homepage for Agentic AI on DCS portal"
+  ]
+}

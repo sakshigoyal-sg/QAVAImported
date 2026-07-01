@@ -1,0 +1,143 @@
+{
+  "kb_id": "6c74bd55",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:43:10.588953+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Help Desk",
+    "area": "service",
+    "feature_count": 11,
+    "module_count": 5
+  },
+  "summary": "Help Desk 26B What's New: 11 features across 5 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Help Desk",
+    "CX",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Case Management",
+    "Help Desk Request Management",
+    "Help Desk Self-Service",
+    "Service Workflow and Automation",
+    "Visual Builder"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Case Management",
+      "module": "Case Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Case Management.",
+      "affected_features": [
+        "Add or Remove Fields from Primary Contact and Employee Pickers for Case Pages",
+        "Enhance the Case Analyzer AI Agent with Custom Starter Questions",
+        "Hide Inactive Employees Displayed in the Employee Picker for Cases",
+        "Case Management Subject Area Enhancements"
+      ],
+      "key_changes": [
+        "Add or Remove Fields from Primary Contact and Employee Pickers for Case Pages",
+        "Enhance the Case Analyzer AI Agent with Custom Starter Questions",
+        "Hide Inactive Employees Displayed in the Employee Picker for Cases",
+        "Case Management Subject Area Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Help Desk Request Management",
+      "module": "Help Desk Request Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Help Desk Request Management.",
+      "affected_features": [
+        "Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record"
+      ],
+      "key_changes": [
+        "Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Help Desk Self-Service",
+      "module": "Help Desk Self-Service",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Help Desk Self-Service.",
+      "affected_features": [
+        "Hide Chat Icon when No Agents are Available",
+        "Use AI Agent for Summarization",
+        "Use the Improved Employee Self Service Assistant to set Product and Category",
+        "Embed the Help Desk Request Creator in Your AI Agent Team"
+      ],
+      "key_changes": [
+        "Hide Chat Icon when No Agents are Available",
+        "Use AI Agent for Summarization",
+        "Use the Improved Employee Self Service Assistant to set Product and Category",
+        "Embed the Help Desk Request Creator in Your AI Agent Team"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Service Workflow and Automation",
+      "module": "Service Workflow and Automation",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Service Workflow and Automation.",
+      "affected_features": [
+        "Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience"
+      ],
+      "key_changes": [
+        "Use Resource Teams in Queue Resource Assignment for Help Desk in the Redwood Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Visual Builder",
+      "module": "Visual Builder",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Visual Builder.",
+      "affected_features": [
+        "REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D"
+      ],
+      "key_changes": [
+        "REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Case Management",
+    "Help Desk Request Management",
+    "Help Desk Self-Service",
+    "Service Workflow and Automation",
+    "Visual Builder"
+  ],
+  "recommended_actions": [
+    "Review Case Management changes and run regression tests.",
+    "Review Help Desk Request Management changes and run regression tests.",
+    "Review Help Desk Self-Service changes and run regression tests.",
+    "Review Service Workflow and Automation changes and run regression tests.",
+    "Review Visual Builder changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Help Desk 26B delivers 11 new features and enhancements across 5 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "Enhance the Case Analyzer AI Agent with Custom Starter Questions",
+    "Hide Chat Icon when No Agents are Available",
+    "Use AI Agent for Summarization",
+    "Embed the Help Desk Request Creator in Your AI Agent Team"
+  ]
+}

@@ -1,0 +1,1270 @@
+{
+  "[25C] Enterprise Contracts — Generate Reports on Contract Requests and Key Terms Using OTBI": {
+    "tc_name": "[25C] Enterprise Contracts — Generate Reports on Contract Requests and Key Terms Using OTBI",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Generate Reports on Contract Requests and Key Terms Using OTBI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Generate Reports on Contract Requests and Key Terms Using OTBI",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Generate Reports on Contract Requests and Key Terms Using OTBI process/flow",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Generate Reports on Contract Requests and Key Terms Using OTBI process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Enterprise Contracts > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Generate Reports on Contract Requests and Key Terms Using OTBI output and downstream data",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Generate Reports on Contract Requests and Key Terms Using OTBI has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Generate Reports on Contract Requests and Key Terms Using OTBI' workflow in Enterprise Contracts as per specification."
+  },
+  "[25C] Enterprise Contracts — Mass Update Contract Internal Contact": {
+    "tc_name": "[25C] Enterprise Contracts — Mass Update Contract Internal Contact",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Mass Update Contract Internal Contact are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Mass Update Contract Internal Contact field with the new value: Test Record 26B",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Mass Update Contract Internal Contact is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Mass Update Contract Internal Contact' workflow in Enterprise Contracts as per specification."
+  },
+  "[25C] Enterprise Contracts — Option To Not Copy Documents During Contract Amendment": {
+    "tc_name": "[25C] Enterprise Contracts — Option To Not Copy Documents During Contract Amendment",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Option To Not Copy Documents During Contract Amendment are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Option To Not Copy Documents During Contract Amendment field with the new value: Test Record 26B",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Option To Not Copy Documents During Contract Amendment is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Option To Not Copy Documents During Contract Amendment' workflow in Enterprise Contracts as per specification."
+  },
+  "[25C] Enterprise Contracts — Redwood: View Procurement Contracts as a Supplier": {
+    "tc_name": "[25C] Enterprise Contracts — Redwood: View Procurement Contracts as a Supplier",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: View Procurement Contracts as a Supplier are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: View Procurement Contracts as a Supplier",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: View Procurement Contracts as a Supplier information is complete and accurate",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All Redwood: View Procurement Contracts as a Supplier data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: View Procurement Contracts as a Supplier' workflow in Enterprise Contracts as per specification."
+  },
+  "[25D] Enterprise Contracts — Enhance Contract Request User Experience": {
+    "tc_name": "[25D] Enterprise Contracts — Enhance Contract Request User Experience",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhance Contract Request User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhance Contract Request User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enhance Contract Request User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhance Contract Request User Experience details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Enhance Contract Request User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhance Contract Request User Experience' workflow in Enterprise Contracts as per specification."
+  },
+  "[25D] Enterprise Contracts — Generate Contract Summary Using AI Agent": {
+    "tc_name": "[25D] Enterprise Contracts — Generate Contract Summary Using AI Agent",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Generate Contract Summary Using AI Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Generate Contract Summary Using AI Agent",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Generate Contract Summary Using AI Agent process/flow",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Generate Contract Summary Using AI Agent process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Enterprise Contracts > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Generate Contract Summary Using AI Agent output and downstream data",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Generate Contract Summary Using AI Agent has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Generate Contract Summary Using AI Agent' workflow in Enterprise Contracts as per specification."
+  },
+  "[25D] Enterprise Contracts — Redwood: Send Procurement Contract Notifications to Buyer": {
+    "tc_name": "[25D] Enterprise Contracts — Redwood: Send Procurement Contract Notifications to Buyer",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Send Procurement Contract Notifications to Buyer are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Send Procurement Contract Notifications to Buyer settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Redwood: Send Procurement Contract Notifications to Buyer configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Send Procurement Contract Notifications to Buyer details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Redwood: Send Procurement Contract Notifications to Buyer is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Send Procurement Contract Notifications to Buyer' workflow in Enterprise Contracts as per specification."
+  },
+  "[26A] Enterprise Contracts — Control Access to Contracts Using Access Groups": {
+    "tc_name": "[26A] Enterprise Contracts — Control Access to Contracts Using Access Groups",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Control Access to Contracts Using Access Groups are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Control Access to Contracts Using Access Groups settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Control Access to Contracts Using Access Groups configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Control Access to Contracts Using Access Groups details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Control Access to Contracts Using Access Groups is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Control Access to Contracts Using Access Groups' workflow in Enterprise Contracts as per specification."
+  },
+  "[26A] Enterprise Contracts — Redwood: Create and Manage Procurement Contracts": {
+    "tc_name": "[26A] Enterprise Contracts — Redwood: Create and Manage Procurement Contracts",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create and Manage Procurement Contracts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create and Manage Procurement Contracts settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Redwood: Create and Manage Procurement Contracts configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create and Manage Procurement Contracts details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create and Manage Procurement Contracts is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create and Manage Procurement Contracts' workflow in Enterprise Contracts as per specification."
+  },
+  "[26A] Enterprise Contracts — Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand": {
+    "tc_name": "[26A] Enterprise Contracts — Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand' workflow in Enterprise Contracts as per specification."
+  },
+  "[26A] Enterprise Contracts — Redwood: Search and Manage Contracts from List Page": {
+    "tc_name": "[26A] Enterprise Contracts — Redwood: Search and Manage Contracts from List Page",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Search and Manage Contracts from List Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Search and Manage Contracts from List Page",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Search and Manage Contracts from List Page information is complete and accurate",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All Redwood: Search and Manage Contracts from List Page data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Search and Manage Contracts from List Page' workflow in Enterprise Contracts as per specification."
+  },
+  "[26B] Enterprise Contracts — Author Contract Terms with AI Powered Word Add-In": {
+    "tc_name": "[26B] Enterprise Contracts — Author Contract Terms with AI Powered Word Add-In",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Author Contract Terms with AI Powered Word Add-In are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Author Contract Terms with AI Powered Word Add-In settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Author Contract Terms with AI Powered Word Add-In configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Author Contract Terms with AI Powered Word Add-In details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Author Contract Terms with AI Powered Word Add-In is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Author Contract Terms with AI Powered Word Add-In' workflow in Enterprise Contracts as per specification."
+  },
+  "[26B] Enterprise Contracts — Automatically Generate Purchasing Change Orders for Contract Amendments": {
+    "tc_name": "[26B] Enterprise Contracts — Automatically Generate Purchasing Change Orders for Contract Amendments",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Automatically Generate Purchasing Change Orders for Contract Amendments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Automatically Generate Purchasing Change Orders for Contract Amendments field with the new value: Test Record 26B",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Automatically Generate Purchasing Change Orders for Contract Amendments is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automatically Generate Purchasing Change Orders for Contract Amendments' workflow in Enterprise Contracts as per specification."
+  },
+  "[26B] Enterprise Contracts — Contracts AI Counsel": {
+    "tc_name": "[26B] Enterprise Contracts — Contracts AI Counsel",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Contracts AI Counsel are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Contracts AI Counsel settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Contracts AI Counsel configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Contracts AI Counsel details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Contracts AI Counsel is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Contracts AI Counsel' workflow in Enterprise Contracts as per specification."
+  },
+  "[26B] Enterprise Contracts — Redwood: Manage Structured Terms, Notes and Related Contracts": {
+    "tc_name": "[26B] Enterprise Contracts — Redwood: Manage Structured Terms, Notes and Related Contracts",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Structured Terms, Notes and Related Contracts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Structured Terms, Notes and Related Contracts settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Redwood: Manage Structured Terms, Notes and Related Contracts configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Structured Terms, Notes and Related Contracts details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Structured Terms, Notes and Related Contracts is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Structured Terms, Notes and Related Contracts' workflow in Enterprise Contracts as per specification."
+  },
+  "[26C] Enterprise Contracts — Author Contract Terms using Policy Playbook in the Word Add-In": {
+    "tc_name": "[26C] Enterprise Contracts — Author Contract Terms using Policy Playbook in the Word Add-In",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Author Contract Terms using Policy Playbook in the Word Add-In are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Author Contract Terms using Policy Playbook in the Word Add-In settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Author Contract Terms using Policy Playbook in the Word Add-In configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Author Contract Terms using Policy Playbook in the Word Add-In details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Author Contract Terms using Policy Playbook in the Word Add-In is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Author Contract Terms using Policy Playbook in the Word Add-In' workflow in Enterprise Contracts as per specification."
+  },
+  "[26C] Enterprise Contracts — Contract Collaboration using Microsoft SharePoint": {
+    "tc_name": "[26C] Enterprise Contracts — Contract Collaboration using Microsoft SharePoint",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Contract Collaboration using Microsoft SharePoint are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Contract Collaboration using Microsoft SharePoint settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Contract Collaboration using Microsoft SharePoint configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Contract Collaboration using Microsoft SharePoint details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Contract Collaboration using Microsoft SharePoint is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Contract Collaboration using Microsoft SharePoint' workflow in Enterprise Contracts as per specification."
+  },
+  "[26C] Enterprise Contracts — Contract Compliance Workspace": {
+    "tc_name": "[26C] Enterprise Contracts — Contract Compliance Workspace",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Contract Compliance Workspace are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Contract Compliance Workspace settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Contract Compliance Workspace configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Contract Compliance Workspace details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Contract Compliance Workspace is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Contract Compliance Workspace' workflow in Enterprise Contracts as per specification."
+  },
+  "[26C] Enterprise Contracts — Redwood: Manage Contract Fulfillment Lines": {
+    "tc_name": "[26C] Enterprise Contracts — Redwood: Manage Contract Fulfillment Lines",
+    "module": "Enterprise Contracts",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Manage Contract Fulfillment Lines are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Enterprise Contracts",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Enterprise Contracts page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Contract Fulfillment Lines settings as per 26B specifications",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The Redwood: Manage Contract Fulfillment Lines configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Manage Contract Fulfillment Lines details are saved correctly",
+        "navigation": "Navigator > Enterprise Contracts",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Contract Fulfillment Lines is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Contract Fulfillment Lines' workflow in Enterprise Contracts as per specification."
+  }
+}

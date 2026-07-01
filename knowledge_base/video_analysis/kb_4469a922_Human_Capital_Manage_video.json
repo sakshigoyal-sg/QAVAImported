@@ -82,5 +82,10 @@
     "Username": "Isabelle.Ross",
     "Employee Name": "Isabelle Ross"
   },
-  "expected_final_outcome": "New Absence creation page successfully loaded for employee Isabelle Ross with Save and Submit action buttons available, ready for absence type selection and date entry"
+  "expected_final_outcome": "New Absence creation page successfully loaded for employee Isabelle Ross with Save and Submit action buttons available, ready for absence type selection and date entry",
+  "oracle_version": "",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-14T09:56:23.383973+00:00",
+  "usage_count": 0
 }

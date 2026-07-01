@@ -1,0 +1,95 @@
+{
+  "kb_id": "bdd23fca",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:31.809013+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Sales and Operations Planning",
+    "area": "scm",
+    "feature_count": 13,
+    "module_count": 2
+  },
+  "summary": "Sales and Operations Planning 25D What's New: 13 features across 2 modules. 4 require opt-in/setup.",
+  "keywords": [
+    "Sales and Operations Planning",
+    "SCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Sales and Operations Planning"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Sales and Operations Planning",
+      "module": "Sales and Operations Planning",
+      "severity": "Low",
+      "severity_justification": "12 features, 4 require opt-in.",
+      "impact_description": "12 new features in Sales and Operations Planning.",
+      "affected_features": [
+        "AI Agent: Planning Advisor for Notes",
+        "Redwood: Manage Measures Using a New User Experience",
+        "Redwood: Manage Product Launches Using a New User Experience",
+        "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+        "Purge Plan Messages Automatically",
+        "Redwood: Add New Items to a Simulation Set",
+        "Redwood: Add New Resources to a Simulation Set",
+        "Redwood: Manage Build Plan in Sales and Operations Planning Using a New User Experience",
+        "Redwood: Manage Planning Cycles with Additional Capabilities",
+        "Redwood: Review Collected Measure Data Using a New User Experience"
+      ],
+      "key_changes": [
+        "AI Agent: Planning Advisor for Notes",
+        "Redwood: Manage Measures Using a New User Experience",
+        "Redwood: Manage Product Launches Using a New User Experience",
+        "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+        "Purge Plan Messages Automatically",
+        "Redwood: Add New Items to a Simulation Set",
+        "Redwood: Add New Resources to a Simulation Set",
+        "Redwood: Manage Build Plan in Sales and Operations Planning Using a New User Experience",
+        "Redwood: Manage Planning Cycles with Additional Capabilities",
+        "Redwood: Review Collected Measure Data Using a New User Experience",
+        "Redwood: Search for Planning Data More Efficiently Using Advanced Capabilities",
+        "Redwood: Use Additional Capabilities to Analyze Planning Exceptions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Sales and Operations Planning"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Sales and Operations Planning changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales and Operations Planning 25D delivers 13 new features and enhancements across 2 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 4.",
+  "ai_capabilities": [
+    "AI Agent: Planning Advisor for Notes",
+    "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning"
+  ]
+}

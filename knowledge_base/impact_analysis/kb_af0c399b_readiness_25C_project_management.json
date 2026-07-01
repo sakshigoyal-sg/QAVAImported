@@ -1,0 +1,182 @@
+{
+  "kb_id": "af0c399b",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:31.101366+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Projects",
+    "product": "Project Management",
+    "area": "erp",
+    "feature_count": 18,
+    "module_count": 7
+  },
+  "summary": "Project Management 25C What's New: 18 features across 7 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Project Management",
+    "Projects",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Billing and Revenue Management",
+    "Cost Management and Control",
+    "Grant Management",
+    "Planning, Scheduling, and Forecasting"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Billing and Revenue Management",
+      "module": "Billing and Revenue Management",
+      "severity": "Low",
+      "severity_justification": "6 features, 0 require opt-in.",
+      "impact_description": "6 new features in Billing and Revenue Management.",
+      "affected_features": [
+        "Bill Transaction Adjustment Prevention During Contract Amendment",
+        "Generate Reports on Contract Requests and Key Terms Using OTBI",
+        "Option To Not Copy Documents During Contract Amendment",
+        "Service Excellence Continuing Investments for Billing and Revenue Management",
+        "Mass Update Contract Internal Contact",
+        "Project Role Rate Schedule for Contract Bill Plans"
+      ],
+      "key_changes": [
+        "Bill Transaction Adjustment Prevention During Contract Amendment",
+        "Generate Reports on Contract Requests and Key Terms Using OTBI",
+        "Option To Not Copy Documents During Contract Amendment",
+        "Service Excellence Continuing Investments for Billing and Revenue Management",
+        "Mass Update Contract Internal Contact",
+        "Project Role Rate Schedule for Contract Bill Plans"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Cost Management and Control",
+      "module": "Cost Management and Control",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Cost Management and Control.",
+      "affected_features": [
+        "Service Excellence Continuing Investments for Cost Management and Control",
+        "Distribute Payroll Costs to Projects Using Organizations"
+      ],
+      "key_changes": [
+        "Service Excellence Continuing Investments for Cost Management and Control",
+        "Distribute Payroll Costs to Projects Using Organizations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Grant Management",
+      "module": "Grant Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Grant Management.",
+      "affected_features": [
+        "Award Creation with System-Generated Award Numbers Using File-Based Data Import",
+        "Service Excellence Continuing Investments for Grant Management"
+      ],
+      "key_changes": [
+        "Award Creation with System-Generated Award Numbers Using File-Based Data Import",
+        "Service Excellence Continuing Investments for Grant Management"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Planning, Scheduling, and Forecasting",
+      "module": "Planning, Scheduling, and Forecasting",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Planning, Scheduling, and Forecasting.",
+      "affected_features": [
+        "Change Order Automation for Project Scope Adjustments",
+        "Real-Time Project Cost and Revenue Updates for Project Forecasts",
+        "Budget and Forecast Notes in Project-Related OTBI Subject Areas",
+        "Change Order Budget Comparison"
+      ],
+      "key_changes": [
+        "Change Order Automation for Project Scope Adjustments",
+        "Real-Time Project Cost and Revenue Updates for Project Forecasts",
+        "Budget and Forecast Notes in Project-Related OTBI Subject Areas",
+        "Change Order Budget Comparison"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Project Asset Management",
+      "module": "Project Asset Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Project Asset Management.",
+      "affected_features": [
+        "Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs"
+      ],
+      "key_changes": [
+        "Capital Project Automatic Asset Generation for Expense and Inventory Destination Costs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Resource Management",
+      "module": "Resource Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Resource Management.",
+      "affected_features": [
+        "Assignment Workflow Notification and Open Resource Request Enhancements",
+        "Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart"
+      ],
+      "key_changes": [
+        "Assignment Workflow Notification and Open Resource Request Enhancements",
+        "Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Billing and Revenue Management",
+    "Cost Management and Control",
+    "Grant Management",
+    "Planning, Scheduling, and Forecasting",
+    "Project Asset Management",
+    "Resource Management"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Billing and Revenue Management changes and run regression tests.",
+    "Review Cost Management and Control changes and run regression tests.",
+    "Review Grant Management changes and run regression tests.",
+    "Review Planning, Scheduling, and Forecasting changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Project Management 25C delivers 18 new features and enhancements across 7 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Variable Weekly Assignment Creation and Maintenance in the Resource Schedule Gantt Chart"
+  ]
+}

@@ -357,5 +357,10 @@
       "dependencies": []
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across all pillars, including Financials, HCM, SCM, Procurement, Projects, and Platform. The overall risk rating is High due to the comprehensive validation and configuration updates required. The top 3 highest-risk areas are Procurement, Human Capital Management - Core HR, and Platform - Security Console. The most critical immediate actions are reviewing Redwood enablement, updating approval management engine rules, and testing standard PO creation. The estimated total testing effort is Medium to High. The go/no-go recommendation is to proceed with caution and ensure comprehensive validation and configuration updates before going live."
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across all pillars, including Financials, HCM, SCM, Procurement, Projects, and Platform. The overall risk rating is High due to the comprehensive validation and configuration updates required. The top 3 highest-risk areas are Procurement, Human Capital Management - Core HR, and Platform - Security Console. The most critical immediate actions are reviewing Redwood enablement, updating approval management engine rules, and testing standard PO creation. The estimated total testing effort is Medium to High. The go/no-go recommendation is to proceed with caution and ensure comprehensive validation and configuration updates before going live.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-12T12:03:48.630589+00:00",
+  "usage_count": 0
 }

@@ -501,5 +501,10 @@
       "coverage_status": "OK",
       "created_date": "2026-03-26"
     }
-  ]
+  ],
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-23T19:21:04.535733+00:00",
+  "usage_count": 0
 }

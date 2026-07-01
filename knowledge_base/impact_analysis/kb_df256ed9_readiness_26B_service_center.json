@@ -1,0 +1,190 @@
+{
+  "kb_id": "df256ed9",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:46:57.994933+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Service Center",
+    "area": "service",
+    "feature_count": 28,
+    "module_count": 6
+  },
+  "summary": "Service Center 26B What's New: 28 features across 6 modules. 9 require opt-in/setup.",
+  "keywords": [
+    "Service Center",
+    "CX",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Case Management",
+    "Service Analytics",
+    "Service Center",
+    "Service Channels",
+    "Service Request Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Case Management",
+      "module": "Case Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Case Management.",
+      "affected_features": [
+        "Add or Remove Fields from Primary Contact and Employee Pickers for Case Pages",
+        "Enhance the Case Analyzer AI Agent with Custom Starter Questions",
+        "Case Management Subject Area Enhancements"
+      ],
+      "key_changes": [
+        "Add or Remove Fields from Primary Contact and Employee Pickers for Case Pages",
+        "Enhance the Case Analyzer AI Agent with Custom Starter Questions",
+        "Case Management Subject Area Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Service Analytics",
+      "module": "Service Analytics",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Service Analytics.",
+      "affected_features": [
+        "AI Usage, Effectiveness and Engagement Reports"
+      ],
+      "key_changes": [
+        "AI Usage, Effectiveness and Engagement Reports"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Service Center",
+      "module": "Service Center",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Service Center.",
+      "affected_features": [
+        "REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion"
+      ],
+      "key_changes": [
+        "REMINDER - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Service Channels",
+      "module": "Service Channels",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Service Channels.",
+      "affected_features": [
+        "A standalone duty role for accessing Interactions",
+        "Automatically Respond to New Inbound Email Requests",
+        "Store the problem and solution for each chat",
+        "Notification Assistant available as a Workflow Agent"
+      ],
+      "key_changes": [
+        "A standalone duty role for accessing Interactions",
+        "Automatically Respond to New Inbound Email Requests",
+        "Store the problem and solution for each chat",
+        "Notification Assistant available as a Workflow Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Service Request Management",
+      "module": "Service Request Management",
+      "severity": "High",
+      "severity_justification": "17 features, 3 require opt-in.",
+      "impact_description": "17 new features in Service Request Management.",
+      "affected_features": [
+        "AI-Powered Action Suggestions in the Action Bar",
+        "CX Service: Drag-and-Drop Relation Object Tables for SR Pages",
+        "Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record",
+        "Compose Message Field Automation for Service Requests",
+        "Deliver Most Recently Used Suggestions for Service Center Assigned To and Queue Fields",
+        "Hide SR Attachment category and URL through extensibility",
+        "Iterative AI Recommendation Cards for Faster Resolutions",
+        "New Global Function to Invoke AI Agent Flows from Custom UI Components",
+        "Notifications Now Appear Only on the Active Tab",
+        "Optionally hide some elements of the Copy SR Action"
+      ],
+      "key_changes": [
+        "AI-Powered Action Suggestions in the Action Bar",
+        "CX Service: Drag-and-Drop Relation Object Tables for SR Pages",
+        "Cancel Action Plans and Solo Actions on a Service Request, Help Desk Request and Case Record",
+        "Compose Message Field Automation for Service Requests",
+        "Deliver Most Recently Used Suggestions for Service Center Assigned To and Queue Fields",
+        "Hide SR Attachment category and URL through extensibility",
+        "Iterative AI Recommendation Cards for Faster Resolutions",
+        "New Global Function to Invoke AI Agent Flows from Custom UI Components",
+        "Notifications Now Appear Only on the Active Tab",
+        "Optionally hide some elements of the Copy SR Action",
+        "Rapidly Improve Message Content with Generative AI",
+        "SR Summarization is Now a Configurable AI Agent",
+        "Smart Actions to launch AI Agents in Service Center",
+        "Time-based Automations - Scheduling Data Lifecycle Management Actions",
+        "View Milestones in the new SR Details Page",
+        "View which Linked Knowledge Articles were shared and helped to solve the SR",
+        "Enhancements to Service Request Creation Assistant"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Work Order Management",
+      "module": "Work Order Management",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Work Order Management.",
+      "affected_features": [
+        "Copy Service Work Orders",
+        "Service Profile Foldout Page Usability Enhancements"
+      ],
+      "key_changes": [
+        "Copy Service Work Orders",
+        "Service Profile Foldout Page Usability Enhancements"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Case Management",
+    "Service Analytics",
+    "Service Center",
+    "Service Channels",
+    "Service Request Management",
+    "Work Order Management"
+  ],
+  "recommended_actions": [
+    "Review Case Management changes and run regression tests.",
+    "Review Service Analytics changes and run regression tests.",
+    "Review Service Center changes and run regression tests.",
+    "Review Service Channels changes and run regression tests.",
+    "Review Service Request Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Service Center 26B delivers 28 new features and enhancements across 6 functional areas. AI-driven features: 11. Features requiring opt-in or setup: 9.",
+  "ai_capabilities": [
+    "Enhance the Case Analyzer AI Agent with Custom Starter Questions",
+    "AI Usage, Effectiveness and Engagement Reports",
+    "Automatically Respond to New Inbound Email Requests",
+    "Notification Assistant available as a Workflow Agent",
+    "AI-Powered Action Suggestions in the Action Bar",
+    "Iterative AI Recommendation Cards for Faster Resolutions",
+    "New Global Function to Invoke AI Agent Flows from Custom UI Components",
+    "Rapidly Improve Message Content with Generative AI",
+    "SR Summarization is Now a Configurable AI Agent",
+    "Smart Actions to launch AI Agents in Service Center"
+  ]
+}

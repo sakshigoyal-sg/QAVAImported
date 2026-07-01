@@ -1,0 +1,135 @@
+{
+  "kb_id": "7c48d8cc",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:42:00.343544+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "HCM Common",
+    "area": "hcm",
+    "feature_count": 8,
+    "module_count": 5
+  },
+  "summary": "HCM Common 26C What's New: 8 features across 5 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "HCM Common",
+    "HCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Applications Security",
+    "HCM Common",
+    "HCM Data Loader",
+    "HCM Extract",
+    "HCM Spreadsheet Data Loader"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Applications Security",
+      "module": "Applications Security",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Applications Security.",
+      "affected_features": [
+        "Configure Roles and Delegations and Manage User Account Quick Action Pages",
+        "Resolve HCM Data Security Access using AI Assistance"
+      ],
+      "key_changes": [
+        "Configure Roles and Delegations and Manage User Account Quick Action Pages",
+        "Resolve HCM Data Security Access using AI Assistance"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "HCM Common",
+      "module": "HCM Common",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in HCM Common.",
+      "affected_features": [
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "Redwood Experience: Alerts Composer"
+      ],
+      "key_changes": [
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "Redwood Experience: Alerts Composer"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "HCM Data Loader",
+      "module": "HCM Data Loader",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in HCM Data Loader.",
+      "affected_features": [
+        "Redwood Experience for Remove Person Information",
+        "Business Object Enhancements"
+      ],
+      "key_changes": [
+        "Redwood Experience for Remove Person Information",
+        "Business Object Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "HCM Extract",
+      "module": "HCM Extract",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in HCM Extract.",
+      "affected_features": [
+        "Redwood Experience for HCM Extracts"
+      ],
+      "key_changes": [
+        "Redwood Experience for HCM Extracts"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "HCM Spreadsheet Data Loader",
+      "module": "HCM Spreadsheet Data Loader",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in HCM Spreadsheet Data Loader.",
+      "affected_features": [
+        "AI Agent: Spreadsheet Data Loader Advisor for HSDL"
+      ],
+      "key_changes": [
+        "AI Agent: Spreadsheet Data Loader Advisor for HSDL"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Applications Security",
+    "HCM Common",
+    "HCM Data Loader",
+    "HCM Extract",
+    "HCM Spreadsheet Data Loader"
+  ],
+  "recommended_actions": [
+    "Review Applications Security changes and run regression tests.",
+    "Review HCM Common changes and run regression tests.",
+    "Review HCM Data Loader changes and run regression tests.",
+    "Review HCM Extract changes and run regression tests.",
+    "Review HCM Spreadsheet Data Loader changes and run regression tests."
+  ],
+  "executive_summary": "Oracle HCM Common 26C delivers 8 new features and enhancements across 5 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "Resolve HCM Data Security Access using AI Assistance",
+    "AI Agent: Spreadsheet Data Loader Advisor for HSDL"
+  ]
+}

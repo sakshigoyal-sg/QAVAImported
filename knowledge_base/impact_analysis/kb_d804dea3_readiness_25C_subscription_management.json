@@ -1,0 +1,79 @@
+{
+  "kb_id": "d804dea3",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:52.580268+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Subscription Management",
+    "area": "sales",
+    "feature_count": 15,
+    "module_count": 1
+  },
+  "summary": "Subscription Management 25C What's New: 15 features across 1 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Subscription Management",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Subscription Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Subscription Management",
+      "module": "Subscription Management",
+      "severity": "High",
+      "severity_justification": "15 features, 0 require opt-in.",
+      "impact_description": "15 new features in Subscription Management.",
+      "affected_features": [
+        "Validation and Activation of Large Subscriptions",
+        "Accelerated Ingestion of High Volume of Usage Events",
+        "Additional Adjustment Options for Service Agreement Level Pricing",
+        "Asynchronous Renewal of Subscriptions",
+        "Automatically Renew Specific Subscriptions",
+        "Configurable Grouping Rules for Subscriptions",
+        "Create 0 Value Credit Memo on Close",
+        "Flexible Pricing Models for Summarized and Volume based Usage Rating",
+        "Move Subscription Products Across Subscriptions",
+        "Preview Amendment and Close API"
+      ],
+      "key_changes": [
+        "Validation and Activation of Large Subscriptions",
+        "Accelerated Ingestion of High Volume of Usage Events",
+        "Additional Adjustment Options for Service Agreement Level Pricing",
+        "Asynchronous Renewal of Subscriptions",
+        "Automatically Renew Specific Subscriptions",
+        "Configurable Grouping Rules for Subscriptions",
+        "Create 0 Value Credit Memo on Close",
+        "Flexible Pricing Models for Summarized and Volume based Usage Rating",
+        "Move Subscription Products Across Subscriptions",
+        "Preview Amendment and Close API",
+        "Reporting Errors in Importing Credit Memos",
+        "Retain Sales Credits on Renewal",
+        "Support Custom BI Driven Usage Invoice Attachment",
+        "Track Fulfilment of Subscription",
+        "Update Interface Date and Planned Invoice Date"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Subscription Management"
+  ],
+  "recommended_actions": [
+    "Review Subscription Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Subscription Management 25C delivers 15 new features and enhancements across 1 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Retain Sales Credits on Renewal"
+  ]
+}

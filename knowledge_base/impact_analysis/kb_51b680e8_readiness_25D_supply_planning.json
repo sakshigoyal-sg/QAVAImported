@@ -1,0 +1,177 @@
+{
+  "kb_id": "51b680e8",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:35.798879+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Supply Planning",
+    "area": "scm",
+    "feature_count": 35,
+    "module_count": 5
+  },
+  "summary": "Supply Planning 25D What's New: 35 features across 5 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Supply Planning",
+    "SCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Backlog Management",
+    "Production Scheduling",
+    "Supply Chain Orchestration",
+    "Supply Planning"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Backlog Management",
+      "module": "Backlog Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Backlog Management.",
+      "affected_features": [
+        "Redwood: Add New Resources to a Simulation Set",
+        "Reschedule Sales Orders for Flow Manufacturing Items"
+      ],
+      "key_changes": [
+        "Redwood: Add New Resources to a Simulation Set",
+        "Reschedule Sales Orders for Flow Manufacturing Items"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Production Scheduling",
+      "module": "Production Scheduling",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Production Scheduling.",
+      "affected_features": [
+        "Consider Under-Completion Tolerance for Process Work Orders",
+        "Schedule a Flow Manufacturing Production Line"
+      ],
+      "key_changes": [
+        "Consider Under-Completion Tolerance for Process Work Orders",
+        "Schedule a Flow Manufacturing Production Line"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "6 features, 0 require opt-in.",
+      "impact_description": "6 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "key_changes": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Planning",
+      "module": "Supply Planning",
+      "severity": "Low",
+      "severity_justification": "24 features, 0 require opt-in.",
+      "impact_description": "24 new features in Supply Planning.",
+      "affected_features": [
+        "AI Agent: Planning Advisor for Notes",
+        "Process Global Forecast for Items with Different UOM's Across Organizations",
+        "Redwood: Manage Measures Using a New User Experience",
+        "Redwood: Review Forecast Consumption Using a New User Experience",
+        "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+        "AI Agent: Planning Advisor for Exceptions",
+        "Consider Under-Completion Tolerance for Process Work Orders",
+        "Enforce Integer Values of Quantities for Planned Make Orders",
+        "Handle Intermediate Operations Completion in a Production Line",
+        "Monitor and Visualize Warehouse Capacity Utilization"
+      ],
+      "key_changes": [
+        "AI Agent: Planning Advisor for Notes",
+        "Process Global Forecast for Items with Different UOM's Across Organizations",
+        "Redwood: Manage Measures Using a New User Experience",
+        "Redwood: Review Forecast Consumption Using a New User Experience",
+        "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+        "AI Agent: Planning Advisor for Exceptions",
+        "Consider Under-Completion Tolerance for Process Work Orders",
+        "Enforce Integer Values of Quantities for Planned Make Orders",
+        "Handle Intermediate Operations Completion in a Production Line",
+        "Monitor and Visualize Warehouse Capacity Utilization",
+        "Plan Supplies Based on a Formula",
+        "Purge Plan Messages Automatically",
+        "Redwood: Add Item Structures and Work Definitions to a Simulation Set",
+        "Redwood: Add New Items to a Simulation Set",
+        "Redwood: Add New Resources to a Simulation Set",
+        "Redwood: Analyze Supply Plans with a Gantt Chart Using a New User Experience",
+        "Redwood: Compare Orders Using a New User Experience",
+        "Redwood: Manage Demand Fulfillment Using a New User Experience",
+        "Redwood: Review Collected Measure Data Using a New User Experience",
+        "Redwood: Search for Planning Data More Efficiently Using Advanced Capabilities",
+        "Redwood: Use Additional Capabilities to Analyze Build Plan",
+        "Redwood: Use Additional Capabilities to Analyze Planning Exceptions",
+        "Redwood: Use Additional Capabilities to Analyze Supplies and Demands",
+        "Use Alternate UOM to Display and Release Order Quantities"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Backlog Management",
+    "Production Scheduling",
+    "Supply Chain Orchestration",
+    "Supply Planning"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Backlog Management changes and run regression tests.",
+    "Review Production Scheduling changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests.",
+    "Review Supply Planning changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Supply Planning 25D delivers 35 new features and enhancements across 5 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+    "AI Agent: Planning Advisor for Notes",
+    "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+    "AI Agent: Planning Advisor for Exceptions"
+  ]
+}

@@ -1,0 +1,753 @@
+{
+  "kb_id": "30cf9dbc-cabc-420d-bbc4-4253fff3c136",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-01T01:49:20.304151+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-09-29T01:49:20.304158+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order Management",
+    "oracle_release": "26B",
+    "doc_type": "SCENARIO_BUILDER",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "",
+    "process_name": ""
+  },
+  "keywords": [
+    "26b",
+    "fulfillment",
+    "order",
+    "order management",
+    "sales",
+    "scenario_builder"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 90,
+    "requirements_count": 1,
+    "elapsed_seconds": 1.7,
+    "positive_count": 0,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "Order Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "FR-001",
+        "process_id": "",
+        "description": "sales order fulfillment end to end",
+        "acceptance_criteria": "Sales order created, approved, shipped and invoiced"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "s_no": 1,
+      "tc_id": "ORD-SC-001",
+      "tc_name": "[25C] Order Management \u2014 AI Agent: Claim Policy Advisor",
+      "summary": "[25C] Order Management \u2014 AI Agent: Claim Policy Advisor",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' or '+' button to create a new sales order",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Create Sales Order dialog/page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the required fields: Customer: Advanced Network Devices, Order Type: Standard Orders, Business Unit: Vision Operations, Item: AS54888",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All mandatory fields are populated without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Configure the AI Agent: Claim Policy Advisor settings as per 26B specifications",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The AI Agent: Claim Policy Advisor configuration is accepted and shown correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' or 'Submit'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Success confirmation message appears: 'Sales Order created successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created sales order in the list",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The sales order appears in the list with status 'Active' or 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the sales order and verify all AI Agent: Claim Policy Advisor details are saved correctly",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All entered data is displayed accurately; AI Agent: Claim Policy Advisor is properly configured per Oracle Fusion 26B"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for AI Agent: Claim Policy Advisor are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'AI Agent: Claim Policy Advisor' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    },
+    {
+      "s_no": 2,
+      "tc_id": "ORD-SC-002",
+      "tc_name": "[25C] Order Management \u2014 AI Agent: Sales Promotions Advisor",
+      "summary": "[25C] Order Management \u2014 AI Agent: Sales Promotions Advisor",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' or '+' button to create a new sales order",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Create Sales Order dialog/page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the required fields: Customer: Advanced Network Devices, Order Type: Standard Orders, Business Unit: Vision Operations, Item: AS54888",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All mandatory fields are populated without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Configure the AI Agent: Sales Promotions Advisor settings as per 26B specifications",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The AI Agent: Sales Promotions Advisor configuration is accepted and shown correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' or 'Submit'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Success confirmation message appears: 'Sales Order created successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created sales order in the list",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The sales order appears in the list with status 'Active' or 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the sales order and verify all AI Agent: Sales Promotions Advisor details are saved correctly",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All entered data is displayed accurately; AI Agent: Sales Promotions Advisor is properly configured per Oracle Fusion 26B"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for AI Agent: Sales Promotions Advisor are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'AI Agent: Sales Promotions Advisor' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    },
+    {
+      "s_no": 3,
+      "tc_id": "ORD-SC-003",
+      "tc_name": "[25C] Order Management \u2014 AI Agent: Sales Return Order Assistant",
+      "summary": "[25C] Order Management \u2014 AI Agent: Sales Return Order Assistant",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' or '+' button to create a new sales order",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Create Sales Order dialog/page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the required fields: Customer: Advanced Network Devices, Order Type: Standard Orders, Business Unit: Vision Operations, Item: AS54888",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All mandatory fields are populated without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Configure the AI Agent: Sales Return Order Assistant settings as per 26B specifications",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The AI Agent: Sales Return Order Assistant configuration is accepted and shown correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' or 'Submit'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Success confirmation message appears: 'Sales Order created successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created sales order in the list",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The sales order appears in the list with status 'Active' or 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the sales order and verify all AI Agent: Sales Return Order Assistant details are saved correctly",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All entered data is displayed accurately; AI Agent: Sales Return Order Assistant is properly configured per Oracle Fusion 26B"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for AI Agent: Sales Return Order Assistant are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'AI Agent: Sales Return Order Assistant' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    },
+    {
+      "s_no": 4,
+      "tc_id": "ORD-SC-004",
+      "tc_name": "[25C] Order Management \u2014 Cascade Extensible Flexfields from Root Parents to Children for Configured Items",
+      "summary": "[25C] Order Management \u2014 Cascade Extensible Flexfields from Root Parents to Children for Configured Items",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' or '+' button to create a new sales order",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Create Sales Order dialog/page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the required fields: Customer: Advanced Network Devices, Order Type: Standard Orders, Business Unit: Vision Operations, Item: AS54888",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All mandatory fields are populated without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Configure the Cascade Extensible Flexfields from Root Parents to Children for Configured Items settings as per 26B specifications",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Cascade Extensible Flexfields from Root Parents to Children for Configured Items configuration is accepted and shown correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' or 'Submit'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Success confirmation message appears: 'Sales Order created successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created sales order in the list",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The sales order appears in the list with status 'Active' or 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the sales order and verify all Cascade Extensible Flexfields from Root Parents to Children for Configured Items details are saved correctly",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All entered data is displayed accurately; Cascade Extensible Flexfields from Root Parents to Children for Configured Items is properly configured per Oracle Fusion 26B"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for Cascade Extensible Flexfields from Root Parents to Children for Configured Items are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'Cascade Extensible Flexfields from Root Parents to Children for Configured Items' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    },
+    {
+      "s_no": 5,
+      "tc_id": "ORD-SC-005",
+      "tc_name": "[25C] Order Management \u2014 Create a Draft Field Service Work Order",
+      "summary": "[25C] Order Management \u2014 Create a Draft Field Service Work Order",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' or '+' button to create a new sales order",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Create Sales Order dialog/page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the required fields: Customer: Advanced Network Devices, Order Type: Standard Orders, Business Unit: Vision Operations, Item: AS54888",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All mandatory fields are populated without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Configure the Create a Draft Field Service Work Order settings as per 26B specifications",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Create a Draft Field Service Work Order configuration is accepted and shown correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' or 'Submit'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Success confirmation message appears: 'Sales Order created successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created sales order in the list",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The sales order appears in the list with status 'Active' or 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the sales order and verify all Create a Draft Field Service Work Order details are saved correctly",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All entered data is displayed accurately; Create a Draft Field Service Work Order is properly configured per Oracle Fusion 26B"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for Create a Draft Field Service Work Order are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'Create a Draft Field Service Work Order' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    },
+    {
+      "s_no": 6,
+      "tc_id": "ORD-SC-006",
+      "tc_name": "[25C] Order Management \u2014 Import and Export Service Work Orders",
+      "summary": "[25C] Order Management \u2014 Import and Export Service Work Orders",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Apply filters to select the sales orders related to Import and Export Service Work Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Filtered list shows relevant records"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Export dialog opens with format options"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the file format and click 'Export'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "File downloads successfully to the local system"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the exported file and verify Import and Export Service Work Orders data",
+          "navigation_path": "Local file system",
+          "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for Import and Export Service Work Orders are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'Import and Export Service Work Orders' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    },
+    {
+      "s_no": 7,
+      "tc_id": "ORD-SC-007",
+      "tc_name": "[25C] Order Management \u2014 Order Base Line Packing Detail Screen - Hide Ship Ready Quantity and Ready Quantity",
+      "summary": "[25C] Order Management \u2014 Order Base Line Packing Detail Screen - Hide Ship Ready Quantity and Ready Quantity",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the source document (PO/Order) to Ship",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Source document is found with eligible lines"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the lines and click 'Ship'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Ship page opens showing the eligible lines"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the required details: Customer: Advanced Network Devices, Order Type: Standard Orders, Business Unit: Vision Operations",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All details are entered without errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Review the Order Base Line Packing Detail Screen - Hide Ship Ready Quantity and Ready Quantity settings and click 'Confirm' or 'Submit'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Success message: 'Ship completed successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify inventory/fulfillment balances are updated",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Quantities and statuses are updated correctly; Order Base Line Packing Detail Screen - Hide Ship Ready Quantity and Ready Quantity is reflected"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for Order Base Line Packing Detail Screen - Hide Ship Ready Quantity and Ready Quantity are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'Order Base Line Packing Detail Screen - Hide Ship Ready Quantity and Ready Quantity' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    },
+    {
+      "s_no": 8,
+      "tc_id": "ORD-SC-008",
+      "tc_name": "[25C] Order Management \u2014 Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience",
+      "summary": "[25C] Order Management \u2014 Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' or '+' button to create a new sales order",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Create Sales Order dialog/page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the required fields: Customer: Advanced Network Devices, Order Type: Standard Orders, Business Unit: Vision Operations, Item: AS54888",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All mandatory fields are populated without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Configure the Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience settings as per 26B specifications",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience configuration is accepted and shown correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' or 'Submit'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Success confirmation message appears: 'Sales Order created successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created sales order in the list",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The sales order appears in the list with status 'Active' or 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the sales order and verify all Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience details are saved correctly",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All entered data is displayed accurately; Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience is properly configured per Oracle Fusion 26B"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'Quota-based Scheduler UI now supports Availability-based Booking in the Redwood User Experience' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    },
+    {
+      "s_no": 9,
+      "tc_id": "ORD-SC-009",
+      "tc_name": "[25C] Order Management \u2014 Redwood: Comply with French E-Reporting Requirements",
+      "summary": "[25C] Order Management \u2014 Redwood: Comply with French E-Reporting Requirements",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Apply filters to select the sales orders related to Redwood: Comply with French E-Reporting Requirements",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Filtered list shows relevant records"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Export dialog opens with format options"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the file format and click 'Export'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "File downloads successfully to the local system"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the exported file and verify Redwood: Comply with French E-Reporting Requirements data",
+          "navigation_path": "Local file system",
+          "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for Redwood: Comply with French E-Reporting Requirements are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'Redwood: Comply with French E-Reporting Requirements' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    },
+    {
+      "s_no": 10,
+      "tc_id": "ORD-SC-010",
+      "tc_name": "[25C] Order Management \u2014 Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+      "summary": "[25C] Order Management \u2014 Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud as Order Manager",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Sales Orders page opens with the list of sales orders"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' or '+' button to create a new sales order",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Create Sales Order dialog/page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the required fields: Customer: Advanced Network Devices, Order Type: Standard Orders, Business Unit: Vision Operations, Item: AS54888",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All mandatory fields are populated without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Configure the Redwood: Define Default Connection and Message Routing Options for B2B Messages settings as per 26B specifications",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The Redwood: Define Default Connection and Message Routing Options for B2B Messages configuration is accepted and shown correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' or 'Submit'",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "Success confirmation message appears: 'Sales Order created successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created sales order in the list",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "The sales order appears in the list with status 'Active' or 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the sales order and verify all Redwood: Define Default Connection and Message Routing Options for B2B Messages details are saved correctly",
+          "navigation_path": "Navigator > Order Management > Orders > Sales Orders",
+          "expected_result": "All entered data is displayed accurately; Redwood: Define Default Connection and Message Routing Options for B2B Messages is properly configured per Oracle Fusion 26B"
+        }
+      ],
+      "preconditions": "Oracle Fusion Cloud 26B environment is accessible and operational; Test user has the 'Order Manager' role with appropriate privileges; Master data is available: Customer, Order Type; Required setups for Redwood: Define Default Connection and Message Routing Options for B2B Messages are completed in Oracle Fusion 26B",
+      "expected_result": "Oracle Fusion 26B successfully handles the 'Redwood: Define Default Connection and Message Routing Options for B2B Messages' workflow in Order Management as per specification.",
+      "test_data": "Customer: Advanced Network Devices\nOrder Type: Standard Orders\nBusiness Unit: Vision Operations\nItem: AS54888\nQuantity: 10\nPrice: 1500.00",
+      "module": "Order Management",
+      "sub_module": "",
+      "test_type": "Positive",
+      "priority": "Medium",
+      "source": "KB",
+      "coverage_status": "KB_VALIDATED",
+      "oracle_release": "26B",
+      "status": "Not Executed",
+      "actual_result": "",
+      "pillar": "Functional",
+      "client_specific": "NO",
+      "created_date": "2026-07-01",
+      "l2_process": "Order Management",
+      "tpl_applicable": "YES"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "scenario_type": "S2P",
+  "name": "Source-to-Pay",
+  "release": "26B",
+  "description": "Extended procurement cycle from sourcing event and supplier negotiation through contract award, PO creation, and payment in Oracle Fusion 26B.",
+  "business_context": "This scenario covers the strategic procurement cycle. A category manager creates a sourcing event (RFQ), suppliers submit bids, the best bid is awarded, a blanket purchase agreement is created, individual POs are placed against it, goods received, and invoices processed. This tests Oracle Fusion Sourcing, Purchasing, and Payables integration.",
+  "total_steps": 18,
+  "modules": [
+    "Sourcing",
+    "Purchasing",
+    "Accounts Payable"
+  ],
+  "personas": [
+    "Category Manager",
+    "Supplier",
+    "Procurement Manager",
+    "Buyer",
+    "AP Specialist"
+  ],
+  "test_data": {
+    "Sourcing Event": "RFQ-26B-001 — IT Hardware Procurement",
+    "Category": "Computer Hardware — IT",
+    "Budget": "100,000 USD",
+    "Supplier 1": "Oracle Test Supplier",
+    "Supplier 2": "Vision Tech Supplies",
+    "Winning Bid": "Oracle Test Supplier — 95,000 USD",
+    "Agreement Type": "Blanket Purchase Agreement",
+    "Agreement Amount": "95,000 USD"
+  },
+  "phases": [
+    {
+      "phase_no": 1,
+      "phase_name": "Sourcing Event Creation & Publishing",
+      "module": "Sourcing",
+      "navigation": "Navigator > Procurement > Sourcing > Negotiation Overview",
+      "business_purpose": "Category Manager creates an RFQ and invites suppliers to bid.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to Procurement > Sourcing > Negotiation Overview; click 'Create Negotiation'",
+          "navigation": "Navigator > Procurement > Sourcing",
+          "expected_result": "Create Negotiation wizard opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Select Type: Request for Quotation (RFQ); enter Title: RFQ-26B-001 IT Hardware, Category: Computer Hardware, BU: Vision Operations",
+          "navigation": "Create Negotiation > Header",
+          "expected_result": "RFQ header created"
+        },
+        {
+          "step_no": 3,
+          "action": "Add line items: Item AS54888 Qty 50, Target Price 2,000 USD each; set response deadline",
+          "navigation": "Create Negotiation > Lines",
+          "expected_result": "Line added; target total = 100,000 USD"
+        },
+        {
+          "step_no": 4,
+          "action": "Add Invited Suppliers: Oracle Test Supplier, Vision Tech Supplies; configure scoring criteria",
+          "navigation": "Create Negotiation > Suppliers",
+          "expected_result": "Both suppliers invited; automated email notifications sent"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Publish' to make the RFQ live",
+          "navigation": "Create Negotiation",
+          "expected_result": "RFQ status: Active; suppliers can now submit bids in Supplier Portal"
+        }
+      ],
+      "expected_outcome": "RFQ-26B-001 published; 2 suppliers invited.",
+      "handoff_to_next": "Suppliers submit bids via Supplier Portal"
+    },
+    {
+      "phase_no": 2,
+      "phase_name": "Bid Evaluation & Award",
+      "module": "Sourcing",
+      "navigation": "Navigator > Procurement > Sourcing > Negotiation Overview > Analyze Responses",
+      "business_purpose": "Category Manager evaluates bids and awards to the best supplier.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Open RFQ-26B-001 and navigate to Analyze Responses",
+          "navigation": "Negotiation Overview > Analyze Responses",
+          "expected_result": "Both supplier responses are visible with bid amounts"
+        },
+        {
+          "step_no": 2,
+          "action": "Review bids: Oracle Test Supplier — 95,000 USD; Vision Tech — 98,000 USD; compare price, quality scores",
+          "navigation": "Analyze Responses > Compare",
+          "expected_result": "Side-by-side comparison shows Oracle Test Supplier wins on price and score"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Oracle Test Supplier lines and click 'Award'",
+          "navigation": "Analyze Responses > Award",
+          "expected_result": "Award confirmed; losing suppliers notified; winner notification sent"
+        },
+        {
+          "step_no": 4,
+          "action": "Complete award and initiate agreement creation",
+          "navigation": "Award > Create Agreement",
+          "expected_result": "Award finalised; BPA creation initiated"
+        }
+      ],
+      "expected_outcome": "RFQ-26B-001 awarded to Oracle Test Supplier for 95,000 USD.",
+      "handoff_to_next": "Award creates Blanket Purchase Agreement in Purchasing"
+    },
+    {
+      "phase_no": 3,
+      "phase_name": "Blanket Purchase Agreement",
+      "module": "Purchasing",
+      "navigation": "Navigator > Procurement > Purchase Orders > Manage Agreements",
+      "business_purpose": "Procurement Manager confirms and approves the BPA created from the award.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to Procurement > Purchase Orders > Manage Agreements; locate the agreement from RFQ-26B-001",
+          "navigation": "Manage Agreements",
+          "expected_result": "Draft BPA found for Oracle Test Supplier, 95,000 USD"
+        },
+        {
+          "step_no": 2,
+          "action": "Review agreement terms: Item AS54888, Qty up to 50, Price 1,900 USD (negotiated), Valid: 01/01–12/31/2026",
+          "navigation": "BPA Details",
+          "expected_result": "Terms are accurate per award"
+        },
+        {
+          "step_no": 3,
+          "action": "Submit BPA for approval",
+          "navigation": "BPA > Submit",
+          "expected_result": "BPA pending approval; Procurement Manager notified"
+        },
+        {
+          "step_no": 4,
+          "action": "Procurement Manager approves BPA",
+          "navigation": "Worklist",
+          "expected_result": "BPA status: Active; BPA number BPA-26B-001 assigned; available for PO releases"
+        }
+      ],
+      "expected_outcome": "BPA-26B-001 active for 95,000 USD; buyers can now create PO releases.",
+      "handoff_to_next": "Buyers create PO releases against BPA-26B-001"
+    },
+    {
+      "phase_no": 4,
+      "phase_name": "PO Release & Invoice Payment",
+      "module": "Purchasing",
+      "navigation": "Navigator > Procurement > Purchase Orders > Manage Orders",
+      "business_purpose": "Buyer creates a PO release against the BPA and AP processes the invoice.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Create a PO Release against BPA-26B-001: Qty 10, Ship-To: Seattle HQ",
+          "navigation": "Manage Orders > Create Release",
+          "expected_result": "PO Release PO-26B-REL-001 created at 1,900 USD each = 19,000 USD"
+        },
+        {
+          "step_no": 2,
+          "action": "Submit and approve the PO Release",
+          "navigation": "PO Release > Submit",
+          "expected_result": "PO Release approved; goods ordered"
+        },
+        {
+          "step_no": 3,
+          "action": "Receive goods against PO-26B-REL-001 (10 units received in Receiving module)",
+          "navigation": "Supply Chain Execution > Receiving",
+          "expected_result": "Receipt created; PO fully received"
+        },
+        {
+          "step_no": 4,
+          "action": "AP Specialist creates invoice from supplier for 19,000 USD; match to PO-26B-REL-001",
+          "navigation": "Payables > Invoices > Create",
+          "expected_result": "Invoice matched and validated; 3-way match passes"
+        },
+        {
+          "step_no": 5,
+          "action": "Process payment for 19,000 USD in payment run",
+          "navigation": "Payables > Payments",
+          "expected_result": "Payment processed; invoice Paid; BPA utilisation updated: 19,000/95,000 spent"
+        }
+      ],
+      "expected_outcome": "S2P cycle complete: 19,000 USD paid; BPA utilisation tracked.",
+      "handoff_to_next": "S2P cycle complete"
+    }
+  ],
+  "business_checkpoints": [
+    {
+      "checkpoint": "RFQ Published",
+      "module": "Sourcing",
+      "status_to_verify": "Active"
+    },
+    {
+      "checkpoint": "Award Completed",
+      "module": "Sourcing",
+      "status_to_verify": "Awarded"
+    },
+    {
+      "checkpoint": "BPA Active",
+      "module": "Purchasing",
+      "status_to_verify": "Active"
+    },
+    {
+      "checkpoint": "PO Release Approved",
+      "module": "Purchasing",
+      "status_to_verify": "Open"
+    },
+    {
+      "checkpoint": "Invoice Paid",
+      "module": "Accounts Payable",
+      "status_to_verify": "Paid"
+    }
+  ]
+}

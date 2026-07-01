@@ -1,0 +1,142 @@
+{
+  "kb_id": "05aa8b3c",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:32.892972+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Projects",
+    "product": "Project Management",
+    "area": "erp",
+    "feature_count": 12,
+    "module_count": 5
+  },
+  "summary": "Project Management 26A What's New: 12 features across 5 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Project Management",
+    "Projects",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Billing and Revenue Management",
+    "Cost Management and Control",
+    "Grant Management",
+    "Planning, Scheduling, and Forecasting",
+    "Resource Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Billing and Revenue Management",
+      "module": "Billing and Revenue Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Billing and Revenue Management.",
+      "affected_features": [
+        "Bill Groups to Combine Bill Transactions into Invoices",
+        "Control Access to Contracts Using Access Groups",
+        "Service Excellence Continuing Investments for Billing and Revenue Management"
+      ],
+      "key_changes": [
+        "Bill Groups to Combine Bill Transactions into Invoices",
+        "Control Access to Contracts Using Access Groups",
+        "Service Excellence Continuing Investments for Billing and Revenue Management"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Cost Management and Control",
+      "module": "Cost Management and Control",
+      "severity": "High",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Cost Management and Control.",
+      "affected_features": [
+        "Updated Labor Distribution Management Pages",
+        "Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual",
+        "Project Organization Labor Schedule Reporting in OTBI"
+      ],
+      "key_changes": [
+        "Updated Labor Distribution Management Pages",
+        "Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual",
+        "Project Organization Labor Schedule Reporting in OTBI"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Grant Management",
+      "module": "Grant Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Grant Management.",
+      "affected_features": [
+        "Burden Schedule Assignment by Lowest Task for Award Project"
+      ],
+      "key_changes": [
+        "Burden Schedule Assignment by Lowest Task for Award Project"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Planning, Scheduling, and Forecasting",
+      "module": "Planning, Scheduling, and Forecasting",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Planning, Scheduling, and Forecasting.",
+      "affected_features": [
+        "Change Order Automation for Contract Updates",
+        "Project Change Request Lifecycle Management",
+        "Team Member Maintenance for Project Customers Using a REST API",
+        "Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting"
+      ],
+      "key_changes": [
+        "Change Order Automation for Contract Updates",
+        "Project Change Request Lifecycle Management",
+        "Team Member Maintenance for Project Customers Using a REST API",
+        "Service Excellence Continuing Investments for Planning, Scheduling, and Forecasting"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Resource Management",
+      "module": "Resource Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Resource Management.",
+      "affected_features": [
+        "Assignment Date and Role Updates when Replacing Resources"
+      ],
+      "key_changes": [
+        "Assignment Date and Role Updates when Replacing Resources"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Billing and Revenue Management",
+    "Cost Management and Control",
+    "Grant Management",
+    "Planning, Scheduling, and Forecasting",
+    "Resource Management"
+  ],
+  "recommended_actions": [
+    "Review Billing and Revenue Management changes and run regression tests.",
+    "Review Cost Management and Control changes and run regression tests.",
+    "Review Grant Management changes and run regression tests.",
+    "Review Planning, Scheduling, and Forecasting changes and run regression tests.",
+    "Review Resource Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Project Management 26A delivers 12 new features and enhancements across 5 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "Team Member Maintenance for Project Customers Using a REST API"
+  ]
+}

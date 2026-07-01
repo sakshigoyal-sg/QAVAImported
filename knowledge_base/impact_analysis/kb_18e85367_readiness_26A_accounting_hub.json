@@ -1,0 +1,54 @@
+{
+  "kb_id": "18e85367",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:31.056195+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Accounting Hub",
+    "area": "erp",
+    "feature_count": 1,
+    "module_count": 1
+  },
+  "summary": "Accounting Hub 26A What's New: 1 features across 1 modules. 1 require opt-in/setup.",
+  "keywords": [
+    "Accounting Hub",
+    "Finance",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Accounting Hub"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Accounting Hub",
+      "module": "Accounting Hub",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Accounting Hub.",
+      "affected_features": [
+        "Advanced Event Model Configuration in Accounting Hub"
+      ],
+      "key_changes": [
+        "Advanced Event Model Configuration in Accounting Hub"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Accounting Hub"
+  ],
+  "recommended_actions": [
+    "Review Accounting Hub changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Accounting Hub 26A delivers 1 new features and enhancements across 1 functional areas. Features requiring opt-in or setup: 1.",
+  "ai_capabilities": []
+}

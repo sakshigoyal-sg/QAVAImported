@@ -1,0 +1,256 @@
+{
+  "scenario_type": "R2R",
+  "name": "Record-to-Report",
+  "release": "26B",
+  "description": "Accounting period close cycle from journal entry through subledger transfer, reconciliation, period close, and financial reporting in Oracle Fusion GL 26B.",
+  "business_context": "This scenario validates the complete accounting close cycle for a finance organisation using Oracle Fusion General Ledger. It confirms journal entries are created, approved, and posted; subledger accounting is transferred; account reconciliation is performed; period is closed; and financial statements (P&L, Balance Sheet) are generated and certified.",
+  "total_steps": 24,
+  "modules": [
+    "General Ledger",
+    "Accounts Payable",
+    "Accounts Receivable",
+    "Financial Reporting"
+  ],
+  "personas": [
+    "GL Accountant",
+    "GL Manager",
+    "Financial Controller",
+    "CFO"
+  ],
+  "test_data": {
+    "Ledger": "US Primary Ledger",
+    "Period": "January 2026 (Jan-26)",
+    "Currency": "USD",
+    "Journal Category": "Adjustment",
+    "Reporting Currency": "USD / EUR (optional)",
+    "Consolidation": "Vision Corporation Global"
+  },
+  "phases": [
+    {
+      "phase_no": 1,
+      "phase_name": "Subledger Close & Transfer to GL",
+      "module": "General Ledger",
+      "navigation": "Navigator > Financials > General Accounting > Accounting Hub",
+      "business_purpose": "Transfer all subledger accounting entries (AP, AR, Payroll) to General Ledger for the period.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Run 'Transfer to GL' for Payables for period Jan-26",
+          "navigation": "Financials > Payables > Period Close > Transfer to GL",
+          "expected_result": "Payables subledger entries transferred; process completed successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Run 'Transfer to GL' for Receivables for period Jan-26",
+          "navigation": "Financials > Receivables > Period Close > Transfer to GL",
+          "expected_result": "AR subledger entries transferred"
+        },
+        {
+          "step_no": 3,
+          "action": "Run 'Transfer to GL' for Payroll Costing for period Jan-26",
+          "navigation": "Payroll > Costing > Transfer to GL",
+          "expected_result": "Payroll cost entries transferred to GL"
+        },
+        {
+          "step_no": 4,
+          "action": "Post all unposted journals in GL: navigate to General Accounting > Journals > Post Journals",
+          "navigation": "General Accounting > Journals > Post Journals",
+          "expected_result": "All imported subledger journals are posted; no unposted batches remaining"
+        }
+      ],
+      "expected_outcome": "All subledger journals posted to GL for Jan-26.",
+      "handoff_to_next": "Posted journals available for reconciliation"
+    },
+    {
+      "phase_no": 2,
+      "phase_name": "Manual Journal Entry & Approval",
+      "module": "General Ledger",
+      "navigation": "Navigator > Financials > General Accounting > Journals > Create Journal",
+      "business_purpose": "GL Accountant creates and posts a period-end accrual journal.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to General Accounting > Journals > Create Journal",
+          "navigation": "Navigator > Financials > General Accounting > Journals",
+          "expected_result": "Create Journal page opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter Journal Header: Ledger: US Primary, Period: Jan-26, Category: Accrual, Currency: USD, Description: 'Jan-26 Period-End Accruals'",
+          "navigation": "Create Journal > Header",
+          "expected_result": "Header accepted; journal batch created"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter journal lines: Line 1: Account 01-110-7410, Debit 5,000 (Accrued Expense); Line 2: Account 01-000-2100, Credit 5,000 (Accrued Liability)",
+          "navigation": "Create Journal > Lines",
+          "expected_result": "Lines entered; Debit = Credit = 5,000; no error"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Save and Close'; then click 'Actions > Submit for Approval'",
+          "navigation": "Create Journal",
+          "expected_result": "Journal submitted for approval; GL Manager notified"
+        },
+        {
+          "step_no": 5,
+          "action": "GL Manager reviews and approves from Worklist",
+          "navigation": "Navigator > Worklist",
+          "expected_result": "Journal status: Approved; ready to post"
+        },
+        {
+          "step_no": 6,
+          "action": "Post the approved journal batch",
+          "navigation": "Journals > Post",
+          "expected_result": "Journal posted; account balances updated; Audit Trail created"
+        }
+      ],
+      "expected_outcome": "Accrual journal of 5,000 USD posted to GL for Jan-26.",
+      "handoff_to_next": "All journals posted; trial balance ready for review"
+    },
+    {
+      "phase_no": 3,
+      "phase_name": "Account Reconciliation",
+      "module": "General Ledger",
+      "navigation": "Navigator > Financials > General Accounting > Reconciliation",
+      "business_purpose": "Finance team reconciles key balance sheet accounts before closing the period.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to General Accounting > Account Monitor or Account Reconciliation",
+          "navigation": "Navigator > Financials > General Accounting",
+          "expected_result": "Account balances and reconciliation workspace visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Review Trial Balance: verify total Debits = total Credits for Jan-26",
+          "navigation": "General Accounting > Trial Balance",
+          "expected_result": "Trial Balance is in balance; no suspense account balances"
+        },
+        {
+          "step_no": 3,
+          "action": "Reconcile AR Control account: GL balance = AR Subledger aging balance",
+          "navigation": "Account Monitor > AR Control",
+          "expected_result": "GL AR balance matches AR Aging report total — no discrepancy"
+        },
+        {
+          "step_no": 4,
+          "action": "Reconcile AP Control account: GL balance = AP Subledger aging balance",
+          "navigation": "Account Monitor > AP Control",
+          "expected_result": "GL AP balance matches AP Aging — no discrepancy"
+        },
+        {
+          "step_no": 5,
+          "action": "Reconcile Bank account: GL Cash balance = bank statement reconciled balance",
+          "navigation": "Account Monitor > Bank/Cash",
+          "expected_result": "GL Cash balance matches reconciled bank balance"
+        }
+      ],
+      "expected_outcome": "All key accounts reconciled; Trial Balance in balance.",
+      "handoff_to_next": "Reconciliation sign-off enables period close"
+    },
+    {
+      "phase_no": 4,
+      "phase_name": "Period Close",
+      "module": "General Ledger",
+      "navigation": "Navigator > Financials > General Accounting > Open and Close Periods",
+      "business_purpose": "Financial Controller closes the GL period to prevent further postings.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to General Accounting > Open and Close Periods",
+          "navigation": "Navigator > Financials > General Accounting",
+          "expected_result": "Period status page opens showing Jan-26 as Open"
+        },
+        {
+          "step_no": 2,
+          "action": "Select period Jan-26 for US Primary Ledger; click 'Close Period'",
+          "navigation": "Open and Close Periods",
+          "expected_result": "Confirmation dialog: 'Are you sure you want to close Jan-26?'"
+        },
+        {
+          "step_no": 3,
+          "action": "Confirm close",
+          "navigation": "Open and Close Periods",
+          "expected_result": "Jan-26 status changes to Closed; no further postings allowed; Feb-26 status: Open"
+        },
+        {
+          "step_no": 4,
+          "action": "Attempt to post a journal to Jan-26 (negative test)",
+          "navigation": "Create Journal > Jan-26",
+          "expected_result": "System rejects the posting with error: 'Period Jan-26 is Closed'"
+        }
+      ],
+      "expected_outcome": "Period Jan-26 closed; Feb-26 open; no further postings accepted for Jan-26.",
+      "handoff_to_next": "Closed period available for financial reporting"
+    },
+    {
+      "phase_no": 5,
+      "phase_name": "Financial Reporting",
+      "module": "Financial Reporting",
+      "navigation": "Navigator > Financials > Financial Reporting Center",
+      "business_purpose": "Generate and certify the Income Statement and Balance Sheet for Jan-26.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to Financial Reporting Center",
+          "navigation": "Navigator > Financials > Financial Reporting Center",
+          "expected_result": "Financial Reporting workspace opens with available reports"
+        },
+        {
+          "step_no": 2,
+          "action": "Open 'Income Statement' report; set parameters: Ledger: US Primary, Period: Jan-26, Currency: USD",
+          "navigation": "Financial Reporting Center > Income Statement",
+          "expected_result": "Income Statement generates with revenue and expense totals for Jan-26"
+        },
+        {
+          "step_no": 3,
+          "action": "Verify Net Income figure matches manual calculation from posted journals",
+          "navigation": "Income Statement",
+          "expected_result": "Net Income is accurate; no unexplained variances"
+        },
+        {
+          "step_no": 4,
+          "action": "Open 'Balance Sheet' report for Jan-26; verify Assets = Liabilities + Equity",
+          "navigation": "Financial Reporting Center > Balance Sheet",
+          "expected_result": "Balance Sheet is balanced; opening balances are correct"
+        },
+        {
+          "step_no": 5,
+          "action": "Export both reports to Excel and PDF; certify in Financial Reporting Compliance",
+          "navigation": "Reports > Export",
+          "expected_result": "Reports exported successfully; certification logged in system"
+        }
+      ],
+      "expected_outcome": "Certified financial statements for Jan-26 generated and exported. R2R cycle complete.",
+      "handoff_to_next": "R2R cycle complete"
+    }
+  ],
+  "business_checkpoints": [
+    {
+      "checkpoint": "Subledgers Transferred",
+      "module": "General Ledger",
+      "status_to_verify": "Posted"
+    },
+    {
+      "checkpoint": "Accruals Posted",
+      "module": "General Ledger",
+      "status_to_verify": "Posted"
+    },
+    {
+      "checkpoint": "Trial Balance in Balance",
+      "module": "General Ledger",
+      "status_to_verify": "Balanced"
+    },
+    {
+      "checkpoint": "Period Closed",
+      "module": "General Ledger",
+      "status_to_verify": "Closed"
+    },
+    {
+      "checkpoint": "Financial Statements Generated",
+      "module": "Financial Reporting",
+      "status_to_verify": "Certified"
+    }
+  ]
+}

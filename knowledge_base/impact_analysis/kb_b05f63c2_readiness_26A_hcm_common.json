@@ -1,0 +1,124 @@
+{
+  "kb_id": "b05f63c2",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:52.978965+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "HCM Common",
+    "area": "hcm",
+    "feature_count": 10,
+    "module_count": 4
+  },
+  "summary": "HCM Common 26A What's New: 10 features across 4 modules. 8 require opt-in/setup.",
+  "keywords": [
+    "HCM Common",
+    "HCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Applications Security",
+    "HCM Common",
+    "HCM Data Loader",
+    "HCM Extract"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Applications Security",
+      "module": "Applications Security",
+      "severity": "High",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Applications Security.",
+      "affected_features": [
+        "Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers",
+        "Enhanced Public Worker Access for Oracle Search",
+        "Redwood Experience for Role Mappings"
+      ],
+      "key_changes": [
+        "Areas of Responsibility UIs Trigger Role Provisioning for Individual Workers",
+        "Enhanced Public Worker Access for Oracle Search",
+        "Redwood Experience for Role Mappings"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "HCM Common",
+      "module": "HCM Common",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in HCM Common.",
+      "affected_features": [
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "Employee Self-Service with AI Assistance",
+        "Team Management with AI Assistance"
+      ],
+      "key_changes": [
+        "Display Optional Regions in Compact Guided Process Redwood Template Pages",
+        "Employee Self-Service with AI Assistance",
+        "Team Management with AI Assistance"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "HCM Data Loader",
+      "module": "HCM Data Loader",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in HCM Data Loader.",
+      "affected_features": [
+        "AI Agent for HCM Data Loader",
+        "Redwood Experience for HCM Data Loader",
+        "Business Object Enhancements"
+      ],
+      "key_changes": [
+        "AI Agent for HCM Data Loader",
+        "Redwood Experience for HCM Data Loader",
+        "Business Object Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "HCM Extract",
+      "module": "HCM Extract",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in HCM Extract.",
+      "affected_features": [
+        "Redwood Experience for HCM Extracts"
+      ],
+      "key_changes": [
+        "Redwood Experience for HCM Extracts"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Applications Security",
+    "HCM Common",
+    "HCM Data Loader",
+    "HCM Extract"
+  ],
+  "recommended_actions": [
+    "Review Applications Security changes and run regression tests.",
+    "Review HCM Common changes and run regression tests.",
+    "Review HCM Data Loader changes and run regression tests.",
+    "Review HCM Extract changes and run regression tests."
+  ],
+  "executive_summary": "Oracle HCM Common 26A delivers 10 new features and enhancements across 4 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 8.",
+  "ai_capabilities": [
+    "Employee Self-Service with AI Assistance",
+    "Team Management with AI Assistance",
+    "AI Agent for HCM Data Loader"
+  ]
+}

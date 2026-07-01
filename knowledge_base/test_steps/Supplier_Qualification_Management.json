@@ -1,0 +1,806 @@
+{
+  "[25C] Supplier Qualification Management — Redwood: Respond to Internal Questionnaires": {
+    "tc_name": "[25C] Supplier Qualification Management — Redwood: Respond to Internal Questionnaires",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Respond to Internal Questionnaires are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Respond to Internal Questionnaires settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Respond to Internal Questionnaires configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Respond to Internal Questionnaires details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Respond to Internal Questionnaires is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Respond to Internal Questionnaires' workflow in Supplier Qualification Management as per specification."
+  },
+  "[25C] Supplier Qualification Management — Redwood: Use and Configure Redwood-Style Questionnaire Canceled, Closed, and Response Submitted FYI Notifications": {
+    "tc_name": "[25C] Supplier Qualification Management — Redwood: Use and Configure Redwood-Style Questionnaire Canceled, Closed, and Response Submitted FYI Notifications",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Use and Configure Redwood-Style Questionnaire Canceled, Closed, and Response Submitted FYI Notifications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use and Configure Redwood-Style Questionnaire Canceled, Closed, and Response Submitted FYI Notifications settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Use and Configure Redwood-Style Questionnaire Canceled, Closed, and Response Submitted FYI Notifications configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Use and Configure Redwood-Style Questionnaire Canceled, Closed, and Response Submitted FYI Notifications details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use and Configure Redwood-Style Questionnaire Canceled, Closed, and Response Submitted FYI Notifications is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use and Configure Redwood-Style Questionnaire Canceled, Closed, and Response Submitted FYI Notifications' workflow in Supplier Qualification Management as per specification."
+  },
+  "[25D] Supplier Qualification Management — Redwood: Qualifications": {
+    "tc_name": "[25D] Supplier Qualification Management — Redwood: Qualifications",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Qualifications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Qualifications settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Qualifications configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Qualifications details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Qualifications is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Qualifications' workflow in Supplier Qualification Management as per specification."
+  },
+  "[25D] Supplier Qualification Management — Redwood: Supplier Qualification Management Landing Page": {
+    "tc_name": "[25D] Supplier Qualification Management — Redwood: Supplier Qualification Management Landing Page",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Supplier Qualification Management Landing Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Supplier Qualification Management Landing Page settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Supplier Qualification Management Landing Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Supplier Qualification Management Landing Page details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Supplier Qualification Management Landing Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Supplier Qualification Management Landing Page' workflow in Supplier Qualification Management as per specification."
+  },
+  "[25D] Supplier Qualification Management — Redwood: Use Enhanced Search for Internal Questionnaires": {
+    "tc_name": "[25D] Supplier Qualification Management — Redwood: Use Enhanced Search for Internal Questionnaires",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Use Enhanced Search for Internal Questionnaires are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Use Enhanced Search for Internal Questionnaires",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Use Enhanced Search for Internal Questionnaires information is complete and accurate",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All Redwood: Use Enhanced Search for Internal Questionnaires data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Enhanced Search for Internal Questionnaires' workflow in Supplier Qualification Management as per specification."
+  },
+  "[25D] Supplier Qualification Management — Redwood: Use and Configure Redwood-Style Automatic Evaluation, Assessment Updated, and Supplier Repository Update Incomplete FYI notificatio": {
+    "tc_name": "[25D] Supplier Qualification Management — Redwood: Use and Configure Redwood-Style Automatic Evaluation, Assessment Updated, and Supplier Repository Update Incomplete FYI notificatio",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Use and Configure Redwood-Style Automatic Evaluation, Assessment Updated, and Supplier Repository Update Incomplete FYI notificatio are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood: Use and Configure Redwood-Style Automatic Evaluation, Assessment Updated, and Supplier Repository Update Incomplete FYI notificatio field with the new value: Test Record 26B",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Use and Configure Redwood-Style Automatic Evaluation, Assessment Updated, and Supplier Repository Update Incomplete FYI notificatio is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use and Configure Redwood-Style Automatic Evaluation, Assessment Updated, and Supplier Repository Update Incomplete FYI notificatio' workflow in Supplier Qualification Management as per specification."
+  },
+  "[26B] Supplier Qualification Management — Redwood: Create Qualification Initiatives": {
+    "tc_name": "[26B] Supplier Qualification Management — Redwood: Create Qualification Initiatives",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Qualification Initiatives are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Qualification Initiatives settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Create Qualification Initiatives configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Qualification Initiatives details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Qualification Initiatives is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Qualification Initiatives' workflow in Supplier Qualification Management as per specification."
+  },
+  "[26B] Supplier Qualification Management — Redwood: Monitor Qualification Initiatives": {
+    "tc_name": "[26B] Supplier Qualification Management — Redwood: Monitor Qualification Initiatives",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Monitor Qualification Initiatives are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Monitor Qualification Initiatives settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Monitor Qualification Initiatives configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Monitor Qualification Initiatives details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Monitor Qualification Initiatives is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Monitor Qualification Initiatives' workflow in Supplier Qualification Management as per specification."
+  },
+  "[26C] Supplier Qualification Management — AI Agentic App: Supplier Qualification Workspace": {
+    "tc_name": "[26C] Supplier Qualification Management — AI Agentic App: Supplier Qualification Workspace",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agentic App: Supplier Qualification Workspace are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agentic App: Supplier Qualification Workspace settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The AI Agentic App: Supplier Qualification Workspace configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agentic App: Supplier Qualification Workspace details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; AI Agentic App: Supplier Qualification Workspace is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agentic App: Supplier Qualification Workspace' workflow in Supplier Qualification Management as per specification."
+  },
+  "[26C] Supplier Qualification Management — Redwood: Assess Supplier Eligibility": {
+    "tc_name": "[26C] Supplier Qualification Management — Redwood: Assess Supplier Eligibility",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Assess Supplier Eligibility are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Assess Supplier Eligibility settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Assess Supplier Eligibility configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Assess Supplier Eligibility details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Assess Supplier Eligibility is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Assess Supplier Eligibility' workflow in Supplier Qualification Management as per specification."
+  },
+  "[26C] Supplier Qualification Management — Redwood: Create and Monitor Assessment Initiatives": {
+    "tc_name": "[26C] Supplier Qualification Management — Redwood: Create and Monitor Assessment Initiatives",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create and Monitor Assessment Initiatives are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create and Monitor Assessment Initiatives settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Create and Monitor Assessment Initiatives configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create and Monitor Assessment Initiatives details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create and Monitor Assessment Initiatives is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create and Monitor Assessment Initiatives' workflow in Supplier Qualification Management as per specification."
+  },
+  "[26C] Supplier Qualification Management — Redwood: Evaluate Assessments": {
+    "tc_name": "[26C] Supplier Qualification Management — Redwood: Evaluate Assessments",
+    "module": "Supplier Qualification Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Evaluate Assessments are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Supplier Qualification Management",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Supplier Qualification Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Evaluate Assessments settings as per 26B specifications",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The Redwood: Evaluate Assessments configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Evaluate Assessments details are saved correctly",
+        "navigation": "Navigator > Supplier Qualification Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Evaluate Assessments is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Evaluate Assessments' workflow in Supplier Qualification Management as per specification."
+  }
+}

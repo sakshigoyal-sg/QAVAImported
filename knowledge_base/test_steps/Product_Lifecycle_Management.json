@@ -1,0 +1,1808 @@
+{
+  "[25C] Product Lifecycle Management — AI Agent: Manufacturer Onboarding and Risk Assessment Advisor": {
+    "tc_name": "[25C] Product Lifecycle Management — AI Agent: Manufacturer Onboarding and Risk Assessment Advisor",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Manufacturer Onboarding and Risk Assessment Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Manufacturer Onboarding and Risk Assessment Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Manufacturer Onboarding and Risk Assessment Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Manufacturer Onboarding and Risk Assessment Advisor details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Manufacturer Onboarding and Risk Assessment Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Manufacturer Onboarding and Risk Assessment Advisor' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25C] Product Lifecycle Management — AI Agent: Master Data Governance Standards Advisor": {
+    "tc_name": "[25C] Product Lifecycle Management — AI Agent: Master Data Governance Standards Advisor",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Master Data Governance Standards Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Master Data Governance Standards Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Master Data Governance Standards Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Master Data Governance Standards Advisor details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Master Data Governance Standards Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Master Data Governance Standards Advisor' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25C] Product Lifecycle Management — AI Agent: Product Regulatory and Compliance Advisor": {
+    "tc_name": "[25C] Product Lifecycle Management — AI Agent: Product Regulatory and Compliance Advisor",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Product Regulatory and Compliance Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Product Regulatory and Compliance Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Product Regulatory and Compliance Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Product Regulatory and Compliance Advisor details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Product Regulatory and Compliance Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Product Regulatory and Compliance Advisor' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25C] Product Lifecycle Management — AI Agent: Workflow Policy Advisor": {
+    "tc_name": "[25C] Product Lifecycle Management — AI Agent: Workflow Policy Advisor",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Workflow Policy Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Workflow Policy Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Workflow Policy Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Workflow Policy Advisor details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Workflow Policy Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Workflow Policy Advisor' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25C] Product Lifecycle Management — Edit Activities in Bulk Using FBDI": {
+    "tc_name": "[25C] Product Lifecycle Management — Edit Activities in Bulk Using FBDI",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Edit Activities in Bulk Using FBDI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Edit Activities in Bulk Using FBDI field with the new value: Test Record 26B",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Edit Activities in Bulk Using FBDI is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Edit Activities in Bulk Using FBDI' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25C] Product Lifecycle Management — Extend the Activities Dashboard with OTBI KPIs and Visualizations": {
+    "tc_name": "[25C] Product Lifecycle Management — Extend the Activities Dashboard with OTBI KPIs and Visualizations",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Extend the Activities Dashboard with OTBI KPIs and Visualizations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Extend the Activities Dashboard with OTBI KPIs and Visualizations settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Extend the Activities Dashboard with OTBI KPIs and Visualizations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Extend the Activities Dashboard with OTBI KPIs and Visualizations details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; Extend the Activities Dashboard with OTBI KPIs and Visualizations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extend the Activities Dashboard with OTBI KPIs and Visualizations' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25C] Product Lifecycle Management — Increase Productivity Using Generative AI Capabilities": {
+    "tc_name": "[25C] Product Lifecycle Management — Increase Productivity Using Generative AI Capabilities",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Increase Productivity Using Generative AI Capabilities are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Increase Productivity Using Generative AI Capabilities",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Increase Productivity Using Generative AI Capabilities process/flow",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Increase Productivity Using Generative AI Capabilities process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Product Lifecycle Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Increase Productivity Using Generative AI Capabilities output and downstream data",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Increase Productivity Using Generative AI Capabilities has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Increase Productivity Using Generative AI Capabilities' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25D] Product Lifecycle Management — AI Agent: Component Replacement Assistant": {
+    "tc_name": "[25D] Product Lifecycle Management — AI Agent: Component Replacement Assistant",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Component Replacement Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Component Replacement Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Component Replacement Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Component Replacement Assistant details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Component Replacement Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Component Replacement Assistant' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25D] Product Lifecycle Management — AI Agent: Product 360 Advisor": {
+    "tc_name": "[25D] Product Lifecycle Management — AI Agent: Product 360 Advisor",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Product 360 Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Product 360 Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Product 360 Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Product 360 Advisor details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Product 360 Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Product 360 Advisor' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25D] Product Lifecycle Management — AI Agent: Product Comparison Advisor": {
+    "tc_name": "[25D] Product Lifecycle Management — AI Agent: Product Comparison Advisor",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Product Comparison Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Product Comparison Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Product Comparison Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Product Comparison Advisor details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Product Comparison Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Product Comparison Advisor' workflow in Product Lifecycle Management as per specification."
+  },
+  "[25D] Product Lifecycle Management — Redwood: Create and Edit Formulas": {
+    "tc_name": "[25D] Product Lifecycle Management — Redwood: Create and Edit Formulas",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create and Edit Formulas are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create and Edit Formulas settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Redwood: Create and Edit Formulas configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create and Edit Formulas details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create and Edit Formulas is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create and Edit Formulas' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26A] Product Lifecycle Management — AI Agent: Product 360 Advisor - Get Concise Response for User Queries": {
+    "tc_name": "[26A] Product Lifecycle Management — AI Agent: Product 360 Advisor - Get Concise Response for User Queries",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Product 360 Advisor - Get Concise Response for User Queries are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Product 360 Advisor - Get Concise Response for User Queries settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Product 360 Advisor - Get Concise Response for User Queries configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Product 360 Advisor - Get Concise Response for User Queries details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Product 360 Advisor - Get Concise Response for User Queries is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Product 360 Advisor - Get Concise Response for User Queries' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26A] Product Lifecycle Management — AI Agent: Product Comparison Advisor - Answer Follow Up Questions": {
+    "tc_name": "[26A] Product Lifecycle Management — AI Agent: Product Comparison Advisor - Answer Follow Up Questions",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Product Comparison Advisor - Answer Follow Up Questions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Product Comparison Advisor - Answer Follow Up Questions settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Product Comparison Advisor - Answer Follow Up Questions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Product Comparison Advisor - Answer Follow Up Questions details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Product Comparison Advisor - Answer Follow Up Questions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Product Comparison Advisor - Answer Follow Up Questions' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26A] Product Lifecycle Management — AI Agent: Use the Improved Component Replacement Assistant": {
+    "tc_name": "[26A] Product Lifecycle Management — AI Agent: Use the Improved Component Replacement Assistant",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Use the Improved Component Replacement Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Use the Improved Component Replacement Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Use the Improved Component Replacement Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Use the Improved Component Replacement Assistant details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Use the Improved Component Replacement Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Use the Improved Component Replacement Assistant' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26A] Product Lifecycle Management — Redwood: Allow Supplier Portal Users to Access Redwood Pages": {
+    "tc_name": "[26A] Product Lifecycle Management — Redwood: Allow Supplier Portal Users to Access Redwood Pages",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Allow Supplier Portal Users to Access Redwood Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Allow Supplier Portal Users to Access Redwood Pages settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Redwood: Allow Supplier Portal Users to Access Redwood Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Allow Supplier Portal Users to Access Redwood Pages details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Allow Supplier Portal Users to Access Redwood Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Allow Supplier Portal Users to Access Redwood Pages' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26A] Product Lifecycle Management — Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page": {
+    "tc_name": "[26A] Product Lifecycle Management — Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26A] Product Lifecycle Management — Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience": {
+    "tc_name": "[26A] Product Lifecycle Management — Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Translate Units of Measure in Multiple Languages Using a New User Experience' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26B] Product Lifecycle Management — AI Agent: Change Order Auditor": {
+    "tc_name": "[26B] Product Lifecycle Management — AI Agent: Change Order Auditor",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Change Order Auditor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the AI Agent: Change Order Auditor field with the new value: Test Record 26B",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agent: Change Order Auditor is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Change Order Auditor' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26B] Product Lifecycle Management — AI Agentic App: Design-to-Source Workspace": {
+    "tc_name": "[26B] Product Lifecycle Management — AI Agentic App: Design-to-Source Workspace",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agentic App: Design-to-Source Workspace are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agentic App: Design-to-Source Workspace settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agentic App: Design-to-Source Workspace configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agentic App: Design-to-Source Workspace details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agentic App: Design-to-Source Workspace is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agentic App: Design-to-Source Workspace' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26B] Product Lifecycle Management — AI Agentic App: Product Readiness Workspace": {
+    "tc_name": "[26B] Product Lifecycle Management — AI Agentic App: Product Readiness Workspace",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agentic App: Product Readiness Workspace are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agentic App: Product Readiness Workspace settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The AI Agentic App: Product Readiness Workspace configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agentic App: Product Readiness Workspace details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; AI Agentic App: Product Readiness Workspace is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agentic App: Product Readiness Workspace' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26B] Product Lifecycle Management — Define Dynamic Variables for Approver and Reviewer Participants": {
+    "tc_name": "[26B] Product Lifecycle Management — Define Dynamic Variables for Approver and Reviewer Participants",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Define Dynamic Variables for Approver and Reviewer Participants are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Define Dynamic Variables for Approver and Reviewer Participants details",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record details are displayed; Define Dynamic Variables for Approver and Reviewer Participants information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Define Dynamic Variables for Approver and Reviewer Participants is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Define Dynamic Variables for Approver and Reviewer Participants' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26B] Product Lifecycle Management — Redwood: Support Use of Inverse Conversion Factors Between Units of Measure": {
+    "tc_name": "[26B] Product Lifecycle Management — Redwood: Support Use of Inverse Conversion Factors Between Units of Measure",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Support Use of Inverse Conversion Factors Between Units of Measure are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Support Use of Inverse Conversion Factors Between Units of Measure settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Redwood: Support Use of Inverse Conversion Factors Between Units of Measure configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Support Use of Inverse Conversion Factors Between Units of Measure details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Support Use of Inverse Conversion Factors Between Units of Measure is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Support Use of Inverse Conversion Factors Between Units of Measure' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26B] Product Lifecycle Management — Redwood: Use Oracle Object Storage for Data Extract Scheduled Output": {
+    "tc_name": "[26B] Product Lifecycle Management — Redwood: Use Oracle Object Storage for Data Extract Scheduled Output",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Use Oracle Object Storage for Data Extract Scheduled Output are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Redwood: Use Oracle Object Storage for Data Extract Scheduled Output",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Redwood: Use Oracle Object Storage for Data Extract Scheduled Output data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Oracle Object Storage for Data Extract Scheduled Output' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26C] Product Lifecycle Management — Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests": {
+    "tc_name": "[26C] Product Lifecycle Management — Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Alert Users of Incomplete Definition Tasks in New Item Requests' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26C] Product Lifecycle Management — Redwood: Configure Decimal Precision for Quantity and Yield": {
+    "tc_name": "[26C] Product Lifecycle Management — Redwood: Configure Decimal Precision for Quantity and Yield",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Configure Decimal Precision for Quantity and Yield are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Configure Decimal Precision for Quantity and Yield settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Redwood: Configure Decimal Precision for Quantity and Yield configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Configure Decimal Precision for Quantity and Yield details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Configure Decimal Precision for Quantity and Yield is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configure Decimal Precision for Quantity and Yield' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26C] Product Lifecycle Management — Redwood: Govern Trading Partner Items Using Item Rules": {
+    "tc_name": "[26C] Product Lifecycle Management — Redwood: Govern Trading Partner Items Using Item Rules",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Govern Trading Partner Items Using Item Rules are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Govern Trading Partner Items Using Item Rules settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Redwood: Govern Trading Partner Items Using Item Rules configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Govern Trading Partner Items Using Item Rules details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Govern Trading Partner Items Using Item Rules is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Govern Trading Partner Items Using Item Rules' workflow in Product Lifecycle Management as per specification."
+  },
+  "[26C] Product Lifecycle Management — Redwood: Optimized Extensible Flexfield User Experience": {
+    "tc_name": "[26C] Product Lifecycle Management — Redwood: Optimized Extensible Flexfield User Experience",
+    "module": "Product Lifecycle Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Optimized Extensible Flexfield User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Product Lifecycle Management",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Product Lifecycle Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Optimized Extensible Flexfield User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The Redwood: Optimized Extensible Flexfield User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Optimized Extensible Flexfield User Experience details are saved correctly",
+        "navigation": "Navigator > Product Lifecycle Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Optimized Extensible Flexfield User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Optimized Extensible Flexfield User Experience' workflow in Product Lifecycle Management as per specification."
+  }
+}

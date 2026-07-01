@@ -1,0 +1,172 @@
+{
+  "kb_id": "dd80db95",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:46:52.540824+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Configure Price Quote",
+    "area": "sales",
+    "feature_count": 24,
+    "module_count": 5
+  },
+  "summary": "Configure Price Quote 26C What's New: 24 features across 5 modules. 14 require opt-in/setup.",
+  "keywords": [
+    "Configure Price Quote",
+    "CX",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Asset-Based Ordering",
+    "Configuration",
+    "Pricing",
+    "Quoting",
+    "Web Services"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Asset-Based Ordering",
+      "module": "Asset-Based Ordering",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Asset-Based Ordering.",
+      "affected_features": [
+        "Standard ABO: Commerce Action Co-Term By Grouping Subscriptions",
+        "Standard ABO: Asset Charge Visibility in ABO Workbench",
+        "Standard ABO: Support for Delta Charges"
+      ],
+      "key_changes": [
+        "Standard ABO: Commerce Action Co-Term By Grouping Subscriptions",
+        "Standard ABO: Asset Charge Visibility in ABO Workbench",
+        "Standard ABO: Support for Delta Charges"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Configuration",
+      "module": "Configuration",
+      "severity": "Low",
+      "severity_justification": "5 features, 4 require opt-in.",
+      "impact_description": "5 new features in Configuration.",
+      "affected_features": [
+        "Guided Configuration AI-Assist Agent for CPQ Running in Fusion",
+        "Message Only Rules",
+        "Redwood Configuration UI for Sales Users",
+        "Redwood Migration Tool for Modernizing Configurator UI",
+        "Rule Advisor for CPQ Running in Fusion"
+      ],
+      "key_changes": [
+        "Guided Configuration AI-Assist Agent for CPQ Running in Fusion",
+        "Message Only Rules",
+        "Redwood Configuration UI for Sales Users",
+        "Redwood Migration Tool for Modernizing Configurator UI",
+        "Rule Advisor for CPQ Running in Fusion"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Pricing",
+      "module": "Pricing",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Pricing.",
+      "affected_features": [
+        "Deal Pricing AI-Assist Agent",
+        "Fusion Pricing Rate Plan",
+        "Service Contract Coverage Pricing for Oracle CPQ Running in Fusion",
+        "Support for Read-Only Columns in Pricing Matrix Templates"
+      ],
+      "key_changes": [
+        "Deal Pricing AI-Assist Agent",
+        "Fusion Pricing Rate Plan",
+        "Service Contract Coverage Pricing for Oracle CPQ Running in Fusion",
+        "Support for Read-Only Columns in Pricing Matrix Templates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Quoting",
+      "module": "Quoting",
+      "severity": "Low",
+      "severity_justification": "10 features, 7 require opt-in.",
+      "impact_description": "10 new features in Quoting.",
+      "affected_features": [
+        "AI-Assist Rewrite Agent in Oracle CPQ RTE Template Editor",
+        "Proposal Document Generation Supports .XLSX Format",
+        "Redwood Quote Layout Translation Support",
+        "Redwood Quote List Action Availability Based on User Access Permissions",
+        "Subscription Phasing for Quoting",
+        "Support Multiple Pricing Options (Rate Plans) in Redwood Quoting UI",
+        "Support Primary Charge in Quoting",
+        "AI-Powered Quote Assistance Agent Supports Verbose Input",
+        "Recommended Next Steps Added to Quote Summary AI Agent",
+        "Support Multiple File Types for Product Extraction AI Agent"
+      ],
+      "key_changes": [
+        "AI-Assist Rewrite Agent in Oracle CPQ RTE Template Editor",
+        "Proposal Document Generation Supports .XLSX Format",
+        "Redwood Quote Layout Translation Support",
+        "Redwood Quote List Action Availability Based on User Access Permissions",
+        "Subscription Phasing for Quoting",
+        "Support Multiple Pricing Options (Rate Plans) in Redwood Quoting UI",
+        "Support Primary Charge in Quoting",
+        "AI-Powered Quote Assistance Agent Supports Verbose Input",
+        "Recommended Next Steps Added to Quote Summary AI Agent",
+        "Support Multiple File Types for Product Extraction AI Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "Web Services",
+      "module": "Web Services",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Web Services.",
+      "affected_features": [
+        "Configuration Administration REST APIs",
+        "Parts Setup REST APIs"
+      ],
+      "key_changes": [
+        "Configuration Administration REST APIs",
+        "Parts Setup REST APIs"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Asset-Based Ordering",
+    "Configuration",
+    "Pricing",
+    "Quoting",
+    "Web Services"
+  ],
+  "recommended_actions": [
+    "Review Asset-Based Ordering changes and run regression tests.",
+    "Review Configuration changes and run regression tests.",
+    "Review Pricing changes and run regression tests.",
+    "Review Quoting changes and run regression tests.",
+    "Review Web Services changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Configure Price Quote 26C delivers 24 new features and enhancements across 5 functional areas. AI-driven features: 7. Features requiring opt-in or setup: 14.",
+  "ai_capabilities": [
+    "Guided Configuration AI-Assist Agent for CPQ Running in Fusion",
+    "Deal Pricing AI-Assist Agent",
+    "AI-Assist Rewrite Agent in Oracle CPQ RTE Template Editor",
+    "Redwood Quote List Action Availability Based on User Access Permissions",
+    "AI-Powered Quote Assistance Agent Supports Verbose Input",
+    "Recommended Next Steps Added to Quote Summary AI Agent",
+    "Support Multiple File Types for Product Extraction AI Agent"
+  ]
+}

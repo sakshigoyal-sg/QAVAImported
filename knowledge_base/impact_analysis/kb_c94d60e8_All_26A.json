@@ -1,0 +1,524 @@
+{
+  "kb_id": "c94d60e8-d1e8-429f-822a-a68427916c0c",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-04-09T06:40:47.976238+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "financials - cash management",
+    "financials - general ledger",
+    "hcm - talent management",
+    "human capital management - core hr",
+    "platform - security console",
+    "procurement - contracts",
+    "procurement - supplier management",
+    "projects - project management",
+    "scm - inventory management"
+  ],
+  "summary": {
+    "total_impacted_modules": 9,
+    "high_severity_count": 7,
+    "breaking_changes": 0,
+    "elapsed_seconds": 9.8
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "Mandatory Redwood UI migration \u2014 user training and custom extension review required",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to setup data export/import behavior may trigger regression in workforce structures.",
+      "impact_description": "Functional Setup Manager now launches Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation.",
+      "affected_features": [
+        "Person Management",
+        "Workforce Structures"
+      ],
+      "key_changes": [
+        "FSM launches Redwood pages directly",
+        "Setup data export/import behavior changes when Redwood enabled"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/release-notes.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement - Supplier Management",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "Mandatory Redwood UI migration \u2014 user training and custom extension review required",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to approval-rule attributes may trigger regression in supplier management.",
+      "impact_description": "The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approval requirements.",
+      "affected_features": [
+        "Supplier Registration",
+        "Profile Change Request"
+      ],
+      "key_changes": [
+        "New Redwood setup pages for supplier profile sections and required attachments",
+        "Expanded AME approval attributes for supplier changes"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Supplier Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/procurement/26a/release-notes.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Changes to accounting and payments may trigger regression in financial reporting.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Bug Fix",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to accounting and payments may trigger regression in financial reporting.",
+      "impact_description": "The General Ledger module has been updated with changes to accounting and payments, requiring thorough review and testing to ensure correct financial reporting.",
+      "affected_features": [
+        "Accounting",
+        "Payments"
+      ],
+      "key_changes": [
+        "Changes to accounting and payments"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/financials/26a/release-notes.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "SCM - Inventory Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "Changes to inventory management may trigger regression in order management.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to inventory management may trigger regression in order management.",
+      "impact_description": "The Inventory Management module has been updated with changes to inventory management, requiring thorough review and testing to ensure correct order management.",
+      "affected_features": [
+        "Inventory Management"
+      ],
+      "key_changes": [
+        "Changes to inventory management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/release-notes.html",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "pillar": "Projects",
+      "severity": "Medium",
+      "severity_justification": "Changes to project management may trigger regression in project billing.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to project management may trigger regression in project billing.",
+      "impact_description": "The Project Management module has been updated with changes to project management, requiring thorough review and testing to ensure correct project billing.",
+      "affected_features": [
+        "Project Management"
+      ],
+      "key_changes": [
+        "Changes to project management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/projects/26a/release-notes.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "Changes to security console may trigger regression in user authentication.",
+      "strategic_impact": "High",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to security console may trigger regression in user authentication.",
+      "impact_description": "The Security Console module has been updated with changes to security console, requiring thorough review and testing to ensure correct user authentication.",
+      "affected_features": [
+        "Security Console"
+      ],
+      "key_changes": [
+        "Changes to security console"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/platform/26a/release-notes.html",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Financials - Cash Management",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Changes to cash management may trigger regression in financial reporting.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Bug Fix",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to cash management may trigger regression in financial reporting.",
+      "impact_description": "The Cash Management module has been updated with changes to cash management, requiring thorough review and testing to ensure correct financial reporting.",
+      "affected_features": [
+        "Cash Management"
+      ],
+      "key_changes": [
+        "Changes to cash management"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Financials > Cash Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/financials/26a/release-notes.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement - Contracts",
+      "pillar": "Procurement",
+      "severity": "Medium",
+      "severity_justification": "Changes to contracts may trigger regression in procurement.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to contracts may trigger regression in procurement.",
+      "impact_description": "The Contracts module has been updated with changes to contracts, requiring thorough review and testing to ensure correct procurement.",
+      "affected_features": [
+        "Contracts"
+      ],
+      "key_changes": [
+        "Changes to contracts"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Contracts",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/procurement/26a/release-notes.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option ORA_FND_ENABLE_REDWOOD_UI",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The Redwood experience is broadly enabled for Person Management and Workforce Structures, changing administrator workflows.",
+      "action_required": "Review and update profile options for Redwood enablement, ensuring correct setup and navigation for implementation teams.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/release-notes.html"
+    },
+    {
+      "config_area": "AME Rule Set",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "New approval-rule attributes are available for Business Classifications Changed, Contact Changed, and Payment Methods Changed, necessitating AME rule reviews.",
+      "action_required": "Review and update AME rules for supplier changes, ensuring correct approval processes.",
+      "module": "Procurement - Supplier Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > AME",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/procurement/26a/release-notes.html"
+    },
+    {
+      "config_area": "Lookup Type",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "Changes to lookup types may trigger regression in inventory management.",
+      "action_required": "Review and update lookup types for inventory management, ensuring correct inventory management processes.",
+      "module": "SCM - Inventory Management",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookup Types",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/release-notes.html"
+    },
+    {
+      "config_area": "BIP Path",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "Changes to BIP paths may trigger regression in financial reporting.",
+      "action_required": "Review and update BIP paths for financial reporting, ensuring correct financial reporting processes.",
+      "module": "Financials - General Ledger",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > BIP Paths",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/financials/26a/release-notes.html"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/procurement/supplierRegistration",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "High",
+      "description": "The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approval requirements.",
+      "recommended_action": "Review and update supplier registration processes to ensure correct integration with Redwood.",
+      "module": "Procurement - Supplier Management",
+      "affected_systems": [
+        "OIC Flow: Supplier Registration"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/procurement/26a/release-notes.html"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/financials/generalLedger",
+      "severity": "High",
+      "change_type": "New",
+      "strategic_impact": "High",
+      "description": "The General Ledger module has been updated with changes to accounting and payments, requiring thorough review and testing to ensure correct financial reporting.",
+      "recommended_action": "Review and update general ledger processes to ensure correct integration with financial reporting.",
+      "module": "Financials - General Ledger",
+      "affected_systems": [
+        "OIC Flow: Financial Reporting"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/financials/26a/release-notes.html"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "Changes to supplier registration and approval-rule attributes may trigger regression in 3-way match validation.",
+      "test_scope": "Test 3-way match validation with different supplier registration scenarios and approval-rule attributes.",
+      "test_scenarios": [
+        "Create standard PO with 3-way match validation and supplier registration with Redwood",
+        "Create standard PO with 3-way match validation and supplier registration without Redwood"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Supplier Management",
+      "linked_finding": "Procurement - Supplier Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/procurement/26a/release-notes.html"
+    },
+    {
+      "area": "Financials > General Ledger > Journal Entries",
+      "priority": "P1",
+      "rationale": "Changes to accounting and payments may trigger regression in journal entries.",
+      "test_scope": "Test journal entries with different accounting and payment scenarios.",
+      "test_scenarios": [
+        "Create journal entry with accounting and payment changes",
+        "Create journal entry without accounting and payment changes"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/financials/26a/release-notes.html"
+    },
+    {
+      "area": "SCM > Inventory Management > Inventory Transactions",
+      "priority": "P2",
+      "rationale": "Changes to inventory management may trigger regression in inventory transactions.",
+      "test_scope": "Test inventory transactions with different inventory management scenarios.",
+      "test_scenarios": [
+        "Create inventory transaction with inventory management changes",
+        "Create inventory transaction without inventory management changes"
+      ],
+      "estimated_cycles": 2,
+      "module": "SCM - Inventory Management",
+      "linked_finding": "SCM - Inventory Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/release-notes.html"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Payroll Processing",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: Functional Setup Manager now launches Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible ",
+      "test_scope": "Verify Payroll Processing in Human Capital Management - Core HR after  upgrade. Test all scenarios identified in: Functional Setup Manager now launches Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible . Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify FSM launches Redwood pages directly in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Setup data export/import behavior changes when Redwood enabled in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Person Management \u2014 validate all existing configurations still function correctly",
+        "Test Payroll Processing with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/release-notes.html"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Fast Formula",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: Functional Setup Manager now launches Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible ",
+      "test_scope": "Verify Fast Formula in Human Capital Management - Core HR after  upgrade. Test all scenarios identified in: Functional Setup Manager now launches Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible . Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify FSM launches Redwood pages directly in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Setup data export/import behavior changes when Redwood enabled in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Person Management \u2014 validate all existing configurations still function correctly",
+        "Test Fast Formula with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/release-notes.html"
+    },
+    {
+      "area": "Procurement - Supplier Management > PO Approval Workflow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approva",
+      "test_scope": "Verify PO Approval Workflow in Procurement - Supplier Management after  upgrade. Test all scenarios identified in: The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approva. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New Redwood setup pages for supplier profile sections and required attachments in Procurement - Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Expanded AME approval attributes for supplier changes in Procurement - Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Supplier Registration \u2014 validate all existing configurations still function correctly",
+        "Test PO Approval Workflow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Supplier Management",
+      "linked_finding": "Procurement - Supplier Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/procurement/26a/release-notes.html"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review Redwood Enablement",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update profile options for Redwood enablement, ensuring correct setup and navigation for implementation teams.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/release-notes.html"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Evaluate and Configure Redwood Profile Options",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Evaluate and configure Redwood profile options to ensure correct setup and navigation for implementation teams.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/release-notes.html"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: Human Capital Management - Core HR",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Human Capital Management - Core HR: Functional Setup Manager now launches Redwood setup pages directly, changing implementation team navigation and workflows. Business rules are expanding for person name/address attributes and Eligible Jobs filtering, requiring comprehensive validation.\n\nRequired changes:\n\u2022 FSM launches Redwood pages directly\n\u2022 Setup data export/import behavior changes when Redwood enabled",
+      "owner_role": "Technical Architect / OIC Developer",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/release-notes.html"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Procurement - Supplier Management",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Procurement - Supplier Management: The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approval requirements.\n\nRequired changes:\n\u2022 New Redwood setup pages for supplier profile sections and required attachments\n\u2022 Expanded AME approval attributes for supplier changes",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Procurement - Supplier Management",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/procurement/26a/release-notes.html"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Financials - General Ledger",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "High-severity finding in Financials - General Ledger: The General Ledger module has been updated with changes to accounting and payments, requiring thorough review and testing to ensure correct financial reporting.\n\nRequired changes:\n\u2022 Changes to accounting and payments",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "Oracle Readiness URL: https://docs.oracle.com/en/cloud/saas/financials/26a/release-notes.html"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across Financials, HCM, SCM, Procurement, Projects, and Platform, requiring thorough review and testing to ensure correct setup and navigation for implementation teams. The top 3 risk areas are procurement, financials, and human capital management. Critical actions include reviewing and updating profile options for Redwood enablement and evaluating and configuring Redwood profile options. The estimated testing effort is 2-3 weeks, and the go/no-go recommendation is to proceed with caution.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-07-08T06:40:47.976238+00:00",
+  "usage_count": 0
+}

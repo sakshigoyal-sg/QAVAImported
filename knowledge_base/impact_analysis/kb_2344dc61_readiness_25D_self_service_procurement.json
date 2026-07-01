@@ -1,0 +1,142 @@
+{
+  "kb_id": "2344dc61",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:38.172200+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Procurement",
+    "product": "Self Service Procurement",
+    "area": "scm",
+    "feature_count": 18,
+    "module_count": 4
+  },
+  "summary": "Self Service Procurement 25D What's New: 18 features across 4 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Self Service Procurement",
+    "Procurement",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Common Procurement",
+    "Redwood Self Service Procurement",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Common Procurement",
+      "module": "Common Procurement",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Common Procurement.",
+      "affected_features": [
+        "Integrate and Extend Procurement Using REST Resources",
+        "Redwood: Use Redwood-Style Procurement Notifications"
+      ],
+      "key_changes": [
+        "Integrate and Extend Procurement Using REST Resources",
+        "Redwood: Use Redwood-Style Procurement Notifications"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Redwood Self Service Procurement",
+      "module": "Redwood Self Service Procurement",
+      "severity": "Low",
+      "severity_justification": "9 features, 0 require opt-in.",
+      "impact_description": "9 new features in Redwood Self Service Procurement.",
+      "affected_features": [
+        "AI Agent: Quote to Purchase Requisition Assistant",
+        "Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page",
+        "Create Requisitions from XML-Based Punchouts with Purchase Agreement References",
+        "Display Charge Accounts in the Table View of the Shopping Cart",
+        "Edit Information Template and Special Handling Details from the Shopping Cart",
+        "Identify Line Numbers in Requisition Details",
+        "Refine Shopping Search Using Filters",
+        "Use Extensibility Capabilities",
+        "View Detailed Statuses for Requisition Lines Pending Buyer Action"
+      ],
+      "key_changes": [
+        "AI Agent: Quote to Purchase Requisition Assistant",
+        "Create Purchase Order Changes as a Requester Using an Enhanced Redwood Change Order Page",
+        "Create Requisitions from XML-Based Punchouts with Purchase Agreement References",
+        "Display Charge Accounts in the Table View of the Shopping Cart",
+        "Edit Information Template and Special Handling Details from the Shopping Cart",
+        "Identify Line Numbers in Requisition Details",
+        "Refine Shopping Search Using Filters",
+        "Use Extensibility Capabilities",
+        "View Detailed Statuses for Requisition Lines Pending Buyer Action"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "6 features, 0 require opt-in.",
+      "impact_description": "6 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "key_changes": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Common Procurement",
+    "Redwood Self Service Procurement",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Common Procurement changes and run regression tests.",
+    "Review Redwood Self Service Procurement changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Self Service Procurement 25D delivers 18 new features and enhancements across 4 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "AI Agent: Quote to Purchase Requisition Assistant",
+    "Edit Information Template and Special Handling Details from the Shopping Cart",
+    "Identify Line Numbers in Requisition Details",
+    "View Detailed Statuses for Requisition Lines Pending Buyer Action",
+    "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration"
+  ]
+}

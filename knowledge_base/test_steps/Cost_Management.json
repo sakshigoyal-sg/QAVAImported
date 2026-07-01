@@ -1,0 +1,2311 @@
+{
+  "[25C] Cost Management — AI Agent: Costing Period Close Assistant": {
+    "tc_name": "[25C] Cost Management — AI Agent: Costing Period Close Assistant",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Costing Period Close Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for AI Agent: Costing Period Close Assistant",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the AI Agent: Costing Period Close Assistant process/flow",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The AI Agent: Costing Period Close Assistant process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Cost Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the AI Agent: Costing Period Close Assistant output and downstream data",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The AI Agent: Costing Period Close Assistant has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Costing Period Close Assistant' workflow in Cost Management as per specification."
+  },
+  "[25C] Cost Management — AI Agent: Costing Setup Assistant": {
+    "tc_name": "[25C] Cost Management — AI Agent: Costing Setup Assistant",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Costing Setup Assistant are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Costing Setup Assistant settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The AI Agent: Costing Setup Assistant configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Costing Setup Assistant details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Costing Setup Assistant is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Costing Setup Assistant' workflow in Cost Management as per specification."
+  },
+  "[25C] Cost Management — Account for Service Costs": {
+    "tc_name": "[25C] Cost Management — Account for Service Costs",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Account for Service Costs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Account for Service Costs settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Account for Service Costs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Account for Service Costs details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Account for Service Costs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Account for Service Costs' workflow in Cost Management as per specification."
+  },
+  "[25C] Cost Management — Distribute Payroll Costs to Projects Using Organizations": {
+    "tc_name": "[25C] Cost Management — Distribute Payroll Costs to Projects Using Organizations",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Distribute Payroll Costs to Projects Using Organizations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Distribute Payroll Costs to Projects Using Organizations settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Distribute Payroll Costs to Projects Using Organizations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Distribute Payroll Costs to Projects Using Organizations details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Distribute Payroll Costs to Projects Using Organizations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Distribute Payroll Costs to Projects Using Organizations' workflow in Cost Management as per specification."
+  },
+  "[25C] Cost Management — Redwood: Review Period Close Summary Using Generative AI": {
+    "tc_name": "[25C] Cost Management — Redwood: Review Period Close Summary Using Generative AI",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Review Period Close Summary Using Generative AI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Review Period Close Summary Using Generative AI",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Review Period Close Summary Using Generative AI information is complete and accurate",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All Redwood: Review Period Close Summary Using Generative AI data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Review Period Close Summary Using Generative AI' workflow in Cost Management as per specification."
+  },
+  "[25C] Cost Management — Service Excellence Continuing Investments for Cost Management and Control": {
+    "tc_name": "[25C] Cost Management — Service Excellence Continuing Investments for Cost Management and Control",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Service Excellence Continuing Investments for Cost Management and Control are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Service Excellence Continuing Investments for Cost Management and Control settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Service Excellence Continuing Investments for Cost Management and Control configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Service Excellence Continuing Investments for Cost Management and Control details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Service Excellence Continuing Investments for Cost Management and Control is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Service Excellence Continuing Investments for Cost Management and Control' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Account Interorganization Shipments as Cost-Derived Transactions and Value Them Using the Periodic Average Cost for the Current Period": {
+    "tc_name": "[25D] Cost Management — Account Interorganization Shipments as Cost-Derived Transactions and Value Them Using the Periodic Average Cost for the Current Period",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Account Interorganization Shipments as Cost-Derived Transactions and Value Them Using the Periodic Average Cost for the Current Period are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Ship",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Ship'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Ship page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Account Interorganization Shipments as Cost-Derived Transactions and Value Them Using the Periodic Average Cost for the Current Period settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success message: 'Ship completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Quantities and statuses are updated correctly; Account Interorganization Shipments as Cost-Derived Transactions and Value Them Using the Periodic Average Cost for the Current Period is reflected"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Account Interorganization Shipments as Cost-Derived Transactions and Value Them Using the Periodic Average Cost for the Current Period' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Account for Operation Variances in Process Manufacturing Work Order": {
+    "tc_name": "[25D] Cost Management — Account for Operation Variances in Process Manufacturing Work Order",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Account for Operation Variances in Process Manufacturing Work Order are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Account for Operation Variances in Process Manufacturing Work Order",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Account for Operation Variances in Process Manufacturing Work Order process/flow",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Account for Operation Variances in Process Manufacturing Work Order process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Cost Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Account for Operation Variances in Process Manufacturing Work Order output and downstream data",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Account for Operation Variances in Process Manufacturing Work Order has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Account for Operation Variances in Process Manufacturing Work Order' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Account for Operation Yield in Process Manufacturing": {
+    "tc_name": "[25D] Cost Management — Account for Operation Yield in Process Manufacturing",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Account for Operation Yield in Process Manufacturing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Account for Operation Yield in Process Manufacturing",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Account for Operation Yield in Process Manufacturing process/flow",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Account for Operation Yield in Process Manufacturing process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Cost Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Account for Operation Yield in Process Manufacturing output and downstream data",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Account for Operation Yield in Process Manufacturing has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Account for Operation Yield in Process Manufacturing' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Allocate Landed Cost for Transfer Order Receipts": {
+    "tc_name": "[25D] Cost Management — Allocate Landed Cost for Transfer Order Receipts",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Allocate Landed Cost for Transfer Order Receipts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Allocate Landed Cost for Transfer Order Receipts test",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Allocate Landed Cost for Transfer Order Receipts action",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Allocate Landed Cost for Transfer Order Receipts process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Allocate Landed Cost for Transfer Order Receipts result in the system",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System reflects the Allocate Landed Cost for Transfer Order Receipts changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Allocate Landed Cost for Transfer Order Receipts' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Derive Account Combinations for Costing Distributions in Periodic Average Costing": {
+    "tc_name": "[25D] Cost Management — Derive Account Combinations for Costing Distributions in Periodic Average Costing",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Derive Account Combinations for Costing Distributions in Periodic Average Costing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Derive Account Combinations for Costing Distributions in Periodic Average Costing settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Derive Account Combinations for Costing Distributions in Periodic Average Costing configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Derive Account Combinations for Costing Distributions in Periodic Average Costing details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Derive Account Combinations for Costing Distributions in Periodic Average Costing is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Derive Account Combinations for Costing Distributions in Periodic Average Costing' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Expenditure Type Derivation from Payroll Cost Attributes": {
+    "tc_name": "[25D] Cost Management — Expenditure Type Derivation from Payroll Cost Attributes",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Expenditure Type Derivation from Payroll Cost Attributes are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Expenditure Type Derivation from Payroll Cost Attributes settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Expenditure Type Derivation from Payroll Cost Attributes configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Expenditure Type Derivation from Payroll Cost Attributes details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Expenditure Type Derivation from Payroll Cost Attributes is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Expenditure Type Derivation from Payroll Cost Attributes' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Project Labor Schedule Distribution Rule Flexfield Data in OTBI": {
+    "tc_name": "[25D] Cost Management — Project Labor Schedule Distribution Rule Flexfield Data in OTBI",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Project Labor Schedule Distribution Rule Flexfield Data in OTBI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Project Labor Schedule Distribution Rule Flexfield Data in OTBI settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Project Labor Schedule Distribution Rule Flexfield Data in OTBI configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Project Labor Schedule Distribution Rule Flexfield Data in OTBI details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Project Labor Schedule Distribution Rule Flexfield Data in OTBI is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Labor Schedule Distribution Rule Flexfield Data in OTBI' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Redwood: Analyze Landed Cost Summary and Details Using the New User Experience": {
+    "tc_name": "[25D] Cost Management — Redwood: Analyze Landed Cost Summary and Details Using the New User Experience",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Analyze Landed Cost Summary and Details Using the New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Analyze Landed Cost Summary and Details Using the New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Redwood: Analyze Landed Cost Summary and Details Using the New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Analyze Landed Cost Summary and Details Using the New User Experience details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Analyze Landed Cost Summary and Details Using the New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Analyze Landed Cost Summary and Details Using the New User Experience' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Redwood: Create Trade Operations Using the New User Experience": {
+    "tc_name": "[25D] Cost Management — Redwood: Create Trade Operations Using the New User Experience",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Trade Operations Using the New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Trade Operations Using the New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Redwood: Create Trade Operations Using the New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Trade Operations Using the New User Experience details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Trade Operations Using the New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Trade Operations Using the New User Experience' workflow in Cost Management as per specification."
+  },
+  "[25D] Cost Management — Redwood: Create and Edit Trade Operation Templates Using the New User Experience": {
+    "tc_name": "[25D] Cost Management — Redwood: Create and Edit Trade Operation Templates Using the New User Experience",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create and Edit Trade Operation Templates Using the New User Experience are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create and Edit Trade Operation Templates Using the New User Experience settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Redwood: Create and Edit Trade Operation Templates Using the New User Experience configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create and Edit Trade Operation Templates Using the New User Experience details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create and Edit Trade Operation Templates Using the New User Experience is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create and Edit Trade Operation Templates Using the New User Experience' workflow in Cost Management as per specification."
+  },
+  "[26A] Cost Management — AI Agent: Landed Cost Estimation Advisor": {
+    "tc_name": "[26A] Cost Management — AI Agent: Landed Cost Estimation Advisor",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Landed Cost Estimation Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Landed Cost Estimation Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The AI Agent: Landed Cost Estimation Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Landed Cost Estimation Advisor details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Landed Cost Estimation Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Landed Cost Estimation Advisor' workflow in Cost Management as per specification."
+  },
+  "[26A] Cost Management — AI Agent: Maintenance Work Order Cost Estimation Advisor": {
+    "tc_name": "[26A] Cost Management — AI Agent: Maintenance Work Order Cost Estimation Advisor",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Maintenance Work Order Cost Estimation Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Maintenance Work Order Cost Estimation Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The AI Agent: Maintenance Work Order Cost Estimation Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Maintenance Work Order Cost Estimation Advisor details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Maintenance Work Order Cost Estimation Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Maintenance Work Order Cost Estimation Advisor' workflow in Cost Management as per specification."
+  },
+  "[26A] Cost Management — Apply Project Identifiers and Asset Categories from Physical Organizations in Drop Shipment Flows": {
+    "tc_name": "[26A] Cost Management — Apply Project Identifiers and Asset Categories from Physical Organizations in Drop Shipment Flows",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Apply Project Identifiers and Asset Categories from Physical Organizations in Drop Shipment Flows are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the source document (PO/Order) to Ship",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Source document is found with eligible lines"
+      },
+      {
+        "step_no": 4,
+        "action": "Select the lines and click 'Ship'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Ship page opens showing the eligible lines"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required details: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All details are entered without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Review the Apply Project Identifiers and Asset Categories from Physical Organizations in Drop Shipment Flows settings and click 'Confirm' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success message: 'Ship completed successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify inventory/fulfillment balances are updated",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Quantities and statuses are updated correctly; Apply Project Identifiers and Asset Categories from Physical Organizations in Drop Shipment Flows is reflected"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Apply Project Identifiers and Asset Categories from Physical Organizations in Drop Shipment Flows' workflow in Cost Management as per specification."
+  },
+  "[26A] Cost Management — Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation": {
+    "tc_name": "[26A] Cost Management — Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation process/flow",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Cost Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation output and downstream data",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Calculate and Track Product Costs when Using an Ingredient Multiple Times in a Work Order Operation' workflow in Cost Management as per specification."
+  },
+  "[26A] Cost Management — Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual": {
+    "tc_name": "[26A] Cost Management — Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual process/flow",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Cost Management > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual output and downstream data",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Payroll Cost Distribution to Projects Using Time Cards with Cost Accrual' workflow in Cost Management as per specification."
+  },
+  "[26A] Cost Management — Project Organization Labor Schedule Reporting in OTBI": {
+    "tc_name": "[26A] Cost Management — Project Organization Labor Schedule Reporting in OTBI",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Project Organization Labor Schedule Reporting in OTBI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Project Organization Labor Schedule Reporting in OTBI",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Project Organization Labor Schedule Reporting in OTBI data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Project Organization Labor Schedule Reporting in OTBI' workflow in Cost Management as per specification."
+  },
+  "[26A] Cost Management — Propagate Cost Changes for Cost-Based Transfers in Actual Cost": {
+    "tc_name": "[26A] Cost Management — Propagate Cost Changes for Cost-Based Transfers in Actual Cost",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Propagate Cost Changes for Cost-Based Transfers in Actual Cost are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Propagate Cost Changes for Cost-Based Transfers in Actual Cost field with the new value: Test Record 26B",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Propagate Cost Changes for Cost-Based Transfers in Actual Cost is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Propagate Cost Changes for Cost-Based Transfers in Actual Cost' workflow in Cost Management as per specification."
+  },
+  "[26A] Cost Management — Updated Labor Distribution Management Pages": {
+    "tc_name": "[26A] Cost Management — Updated Labor Distribution Management Pages",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Updated Labor Distribution Management Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Updated Labor Distribution Management Pages field with the new value: Test Record 26B",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Updated Labor Distribution Management Pages is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Updated Labor Distribution Management Pages' workflow in Cost Management as per specification."
+  },
+  "[26B] Cost Management — AI Agent: Gross Margin Analyst": {
+    "tc_name": "[26B] Cost Management — AI Agent: Gross Margin Analyst",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Gross Margin Analyst are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Gross Margin Analyst settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The AI Agent: Gross Margin Analyst configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Gross Margin Analyst details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Gross Margin Analyst is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Gross Margin Analyst' workflow in Cost Management as per specification."
+  },
+  "[26B] Cost Management — AI Agentic App: Cost Accounting Close Workspace": {
+    "tc_name": "[26B] Cost Management — AI Agentic App: Cost Accounting Close Workspace",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agentic App: Cost Accounting Close Workspace are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agentic App: Cost Accounting Close Workspace settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The AI Agentic App: Cost Accounting Close Workspace configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agentic App: Cost Accounting Close Workspace details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; AI Agentic App: Cost Accounting Close Workspace is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agentic App: Cost Accounting Close Workspace' workflow in Cost Management as per specification."
+  },
+  "[26B] Cost Management — Labor Commitment Integration from Third-Party Payroll Sources": {
+    "tc_name": "[26B] Cost Management — Labor Commitment Integration from Third-Party Payroll Sources",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Labor Commitment Integration from Third-Party Payroll Sources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Labor Commitment Integration from Third-Party Payroll Sources test",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Labor Commitment Integration from Third-Party Payroll Sources action",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Labor Commitment Integration from Third-Party Payroll Sources process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Labor Commitment Integration from Third-Party Payroll Sources result in the system",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System reflects the Labor Commitment Integration from Third-Party Payroll Sources changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Labor Commitment Integration from Third-Party Payroll Sources' workflow in Cost Management as per specification."
+  },
+  "[26B] Cost Management — Labor Costing by Project Role": {
+    "tc_name": "[26B] Cost Management — Labor Costing by Project Role",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Labor Costing by Project Role are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Labor Costing by Project Role settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Labor Costing by Project Role configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Labor Costing by Project Role details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Labor Costing by Project Role is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Labor Costing by Project Role' workflow in Cost Management as per specification."
+  },
+  "[26B] Cost Management — Redwood: Track Asset Costs for Maintenance Work Orders": {
+    "tc_name": "[26B] Cost Management — Redwood: Track Asset Costs for Maintenance Work Orders",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Track Asset Costs for Maintenance Work Orders are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Track Asset Costs for Maintenance Work Orders settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Redwood: Track Asset Costs for Maintenance Work Orders configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Track Asset Costs for Maintenance Work Orders details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Track Asset Costs for Maintenance Work Orders is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Track Asset Costs for Maintenance Work Orders' workflow in Cost Management as per specification."
+  },
+  "[26B] Cost Management — Support the Landed Cost Enabled Attribute in Payables FBDI Upload": {
+    "tc_name": "[26B] Cost Management — Support the Landed Cost Enabled Attribute in Payables FBDI Upload",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support the Landed Cost Enabled Attribute in Payables FBDI Upload are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Support the Landed Cost Enabled Attribute in Payables FBDI Upload test",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Support the Landed Cost Enabled Attribute in Payables FBDI Upload action",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Support the Landed Cost Enabled Attribute in Payables FBDI Upload process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Support the Landed Cost Enabled Attribute in Payables FBDI Upload result in the system",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System reflects the Support the Landed Cost Enabled Attribute in Payables FBDI Upload changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support the Landed Cost Enabled Attribute in Payables FBDI Upload' workflow in Cost Management as per specification."
+  },
+  "[26B] Cost Management — Track Costs for Parallel Work Order Operations Using Precedence Constraints": {
+    "tc_name": "[26B] Cost Management — Track Costs for Parallel Work Order Operations Using Precedence Constraints",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Track Costs for Parallel Work Order Operations Using Precedence Constraints are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Track Costs for Parallel Work Order Operations Using Precedence Constraints settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Track Costs for Parallel Work Order Operations Using Precedence Constraints configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Track Costs for Parallel Work Order Operations Using Precedence Constraints details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Track Costs for Parallel Work Order Operations Using Precedence Constraints is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Track Costs for Parallel Work Order Operations Using Precedence Constraints' workflow in Cost Management as per specification."
+  },
+  "[26B] Cost Management — Unprocessed Project Cost Exception Control for Predefined Sources": {
+    "tc_name": "[26B] Cost Management — Unprocessed Project Cost Exception Control for Predefined Sources",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for record process",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The page opens showing record list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to process a record related to Unprocessed Project Cost Exception Control for Predefined Sources with invalid or missing data",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Error message is clear, specific to the Unprocessed Project Cost Exception Control for Predefined Sources violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "With valid data, the record is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Name": "INVALID_VALUE_FOR_TEST",
+      "Status": "Active",
+      "Effective Date": "01/01/2026",
+      "Test Note": "Use INVALID values to trigger validation error for Unprocessed Project Cost Exception Control for Predefined Sources"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Unprocessed Project Cost Exception Control for Predefined Sources' validation error in Cost Management as per specification."
+  },
+  "[26C] Cost Management — AI Agent: Gross Margin Analyst for Configured Items": {
+    "tc_name": "[26C] Cost Management — AI Agent: Gross Margin Analyst for Configured Items",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Gross Margin Analyst for Configured Items are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Gross Margin Analyst for Configured Items settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The AI Agent: Gross Margin Analyst for Configured Items configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Gross Margin Analyst for Configured Items details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Gross Margin Analyst for Configured Items is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Gross Margin Analyst for Configured Items' workflow in Cost Management as per specification."
+  },
+  "[26C] Cost Management — Labor Commitment Reporting in OTBI": {
+    "tc_name": "[26C] Cost Management — Labor Commitment Reporting in OTBI",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Labor Commitment Reporting in OTBI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Labor Commitment Reporting in OTBI",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Labor Commitment Reporting in OTBI data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Labor Commitment Reporting in OTBI' workflow in Cost Management as per specification."
+  },
+  "[26C] Cost Management — Track Rework Costs Across Standard and Nonstandard Discrete Work Orders": {
+    "tc_name": "[26C] Cost Management — Track Rework Costs Across Standard and Nonstandard Discrete Work Orders",
+    "module": "Cost Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Track Rework Costs Across Standard and Nonstandard Discrete Work Orders are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Cost Management",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Cost Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Track Rework Costs Across Standard and Nonstandard Discrete Work Orders settings as per 26B specifications",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The Track Rework Costs Across Standard and Nonstandard Discrete Work Orders configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Track Rework Costs Across Standard and Nonstandard Discrete Work Orders details are saved correctly",
+        "navigation": "Navigator > Cost Management",
+        "expected_result": "All entered data is displayed accurately; Track Rework Costs Across Standard and Nonstandard Discrete Work Orders is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Track Rework Costs Across Standard and Nonstandard Discrete Work Orders' workflow in Cost Management as per specification."
+  }
+}

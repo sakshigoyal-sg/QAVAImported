@@ -1,0 +1,487 @@
+{
+  "kb_id": "c9c27d50",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:43.080088+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Transportation Management",
+    "area": "logistics",
+    "feature_count": 57,
+    "module_count": 23
+  },
+  "summary": "Transportation Management 25C What's New: 57 features across 23 modules. 28 require opt-in/setup.",
+  "keywords": [
+    "Transportation Management",
+    "SCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Appointment Management",
+    "Commitment Allocation",
+    "Enhanced Workbench",
+    "External Distance Engines"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Appointment Management",
+      "module": "Appointment Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Appointment Management.",
+      "affected_features": [
+        "Dock Scheduling Gantt - Time Range Based on Shipment Stop Times"
+      ],
+      "key_changes": [
+        "Dock Scheduling Gantt - Time Range Based on Shipment Stop Times"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Commitment Allocation",
+      "module": "Commitment Allocation",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Commitment Allocation.",
+      "affected_features": [
+        "Commitment Allocation Based on Tender Response - Planner and Service Provider"
+      ],
+      "key_changes": [
+        "Commitment Allocation Based on Tender Response - Planner and Service Provider"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Enhanced Workbench",
+      "module": "Enhanced Workbench",
+      "severity": "Low",
+      "severity_justification": "7 features, 1 require opt-in.",
+      "impact_description": "7 new features in Enhanced Workbench.",
+      "affected_features": [
+        "Add Delete Shipment Cost Detail Table",
+        "Support Post Action Checks",
+        "XLS Export Column Enhancement",
+        "Buy Non Freight Related Charges Table",
+        "Diagram Component Type",
+        "Location ID or Location Name Display on Gantt Stop Label",
+        "MapLibre Map Vendor Option"
+      ],
+      "key_changes": [
+        "Add Delete Shipment Cost Detail Table",
+        "Support Post Action Checks",
+        "XLS Export Column Enhancement",
+        "Buy Non Freight Related Charges Table",
+        "Diagram Component Type",
+        "Location ID or Location Name Display on Gantt Stop Label",
+        "MapLibre Map Vendor Option"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "External Distance Engines",
+      "module": "External Distance Engines",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in External Distance Engines.",
+      "affected_features": [
+        "Enable Country Code Validation for HERE Geocoding",
+        "Here Technologies Speed Cap Parameter"
+      ],
+      "key_changes": [
+        "Enable Country Code Validation for HERE Geocoding",
+        "Here Technologies Speed Cap Parameter"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Fleet Management",
+      "module": "Fleet Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Fleet Management.",
+      "affected_features": [
+        "Add Shipment to Work Assignment Process",
+        "Driver to Return Home at the end of Work Assignment",
+        "Non-Freight Related Stop Type",
+        "Use New Non-Freight Related Stop Type to Remove Stops when Disbanding Work Assignments"
+      ],
+      "key_changes": [
+        "Add Shipment to Work Assignment Process",
+        "Driver to Return Home at the end of Work Assignment",
+        "Non-Freight Related Stop Type",
+        "Use New Non-Freight Related Stop Type to Remove Stops when Disbanding Work Assignments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Logistics Network Modeling",
+      "module": "Logistics Network Modeling",
+      "severity": "Low",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Logistics Network Modeling.",
+      "affected_features": [
+        "LNM - Modeling Order Movement Table Added to Enhanced Workbench",
+        "LNM - Add Accessorial Costs Loaded (Sourcing Rates) in Scenario Plan",
+        "LNM - New Tables and Data Fields in Data Rule",
+        "LNM - Shipment Emissions Added to LNM Data Visualization"
+      ],
+      "key_changes": [
+        "LNM - Modeling Order Movement Table Added to Enhanced Workbench",
+        "LNM - Add Accessorial Costs Loaded (Sourcing Rates) in Scenario Plan",
+        "LNM - New Tables and Data Fields in Data Rule",
+        "LNM - Shipment Emissions Added to LNM Data Visualization"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Master Data",
+      "module": "Master Data",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Master Data.",
+      "affected_features": [
+        "Additional Attribute Flex Fields Added to Location"
+      ],
+      "key_changes": [
+        "Additional Attribute Flex Fields Added to Location"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Mobile",
+      "module": "Mobile",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Mobile.",
+      "affected_features": [
+        "Mobile - Dock Appointment Scheduling",
+        "Mobile - Managing Service Provider Invoices"
+      ],
+      "key_changes": [
+        "Mobile - Dock Appointment Scheduling",
+        "Mobile - Managing Service Provider Invoices"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "OTM and WMS Integration Flow",
+      "module": "OTM and WMS Integration Flow",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in OTM and WMS Integration Flow.",
+      "affected_features": [
+        "OTM and WMS Parcel Flow"
+      ],
+      "key_changes": [
+        "OTM and WMS Parcel Flow"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Oracle Business Network (OBN)",
+      "module": "Oracle Business Network (OBN)",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Oracle Business Network (OBN).",
+      "affected_features": [
+        "Digital Freight Broker External Quote ID Processing - Oracle Business Network"
+      ],
+      "key_changes": [
+        "Digital Freight Broker External Quote ID Processing - Oracle Business Network"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Performance",
+      "module": "Performance",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Performance.",
+      "affected_features": [
+        "Use LRU Cache for Shipment Allocation"
+      ],
+      "key_changes": [
+        "Use LRU Cache for Shipment Allocation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Planning Execution",
+      "module": "Planning Execution",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Planning Execution.",
+      "affected_features": [
+        "Invoke Container Optimization for Ground Schedules",
+        "Build Shipment Show Network Routing Options - Replan Option Enabled by Default"
+      ],
+      "key_changes": [
+        "Invoke Container Optimization for Ground Schedules",
+        "Build Shipment Show Network Routing Options - Replan Option Enabled by Default"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "REST Services",
+      "module": "REST Services",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in REST Services.",
+      "affected_features": [
+        "REST API - Replace Children - Order Release Lines"
+      ],
+      "key_changes": [
+        "REST API - Replace Children - Order Release Lines"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "REST Services Data Export API",
+      "module": "REST Services Data Export API",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in REST Services Data Export API.",
+      "affected_features": [
+        "Data Export API - Select List Character Limitation Removed"
+      ],
+      "key_changes": [
+        "Data Export API - Select List Character Limitation Removed"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Rates and Rating",
+      "module": "Rates and Rating",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Rates and Rating.",
+      "affected_features": [
+        "Enable Acc Cost Restricted RBI Visibility",
+        "Limit the Rate Basis Items Displayed for Accessorial Cost",
+        "Copy Rate Service",
+        "Incoterm Location Text Added to Remote Query RIQ Request"
+      ],
+      "key_changes": [
+        "Enable Acc Cost Restricted RBI Visibility",
+        "Limit the Rate Basis Items Displayed for Accessorial Cost",
+        "Copy Rate Service",
+        "Incoterm Location Text Added to Remote Query RIQ Request"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Service Time",
+      "module": "Service Time",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Service Time.",
+      "affected_features": [
+        "Service Time Adjustment Factor"
+      ],
+      "key_changes": [
+        "Service Time Adjustment Factor"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Transportation Intelligence",
+      "module": "Transportation Intelligence",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Transportation Intelligence.",
+      "affected_features": [
+        "Introducing Oracle Analytics Cloud (OAC)",
+        "Sustainability Metrics in LNM Subject Area",
+        "Transportation Operational Intelligence (TOI) Extension"
+      ],
+      "key_changes": [
+        "Introducing Oracle Analytics Cloud (OAC)",
+        "Sustainability Metrics in LNM Subject Area",
+        "Transportation Operational Intelligence (TOI) Extension"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Transportation Operational Planning",
+      "module": "Transportation Operational Planning",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Transportation Operational Planning.",
+      "affected_features": [
+        "Bulk Compartment Compatibility",
+        "Multi-Stop Diagnosis"
+      ],
+      "key_changes": [
+        "Bulk Compartment Compatibility",
+        "Multi-Stop Diagnosis"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Transportation Order Management",
+      "module": "Transportation Order Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Transportation Order Management.",
+      "affected_features": [
+        "Order Base Line Packing Detail Screen - Hide Ship Ready Quantity and Ready Quantity",
+        "Ship Unit Line Received Quantities Tag Fields"
+      ],
+      "key_changes": [
+        "Order Base Line Packing Detail Screen - Hide Ship Ready Quantity and Ready Quantity",
+        "Ship Unit Line Received Quantities Tag Fields"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Usability and Performance",
+      "module": "Usability and Performance",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Usability and Performance.",
+      "affected_features": [
+        "Order Release Involved Party Override Address Line Increased Character Limit",
+        "Rapid Order Entry Buy/Sell Quote Includes Service Provider Name",
+        "Shipment Derived Fields - Performance Improvement"
+      ],
+      "key_changes": [
+        "Order Release Involved Party Override Address Line Increased Character Limit",
+        "Rapid Order Entry Buy/Sell Quote Includes Service Provider Name",
+        "Shipment Derived Fields - Performance Improvement"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Usability, Performance and Stability",
+      "module": "Usability, Performance and Stability",
+      "severity": "Low",
+      "severity_justification": "9 features, 9 require opt-in.",
+      "impact_description": "9 new features in Usability, Performance and Stability.",
+      "affected_features": [
+        "Cache Access Tokens by External System",
+        "Disable HTTP Basic Authentication",
+        "Disable Publish For Staging Trans Type",
+        "Implement VPD for CSV Import Export",
+        "Minimize VPD Database Roundtrips on Read",
+        "Screen Sets - Display UOM As Entered",
+        "Select Added Language In User Preference",
+        "Support Audit of Imported Data",
+        "Support Basic Auth BatchCSVUtilServlet"
+      ],
+      "key_changes": [
+        "Cache Access Tokens by External System",
+        "Disable HTTP Basic Authentication",
+        "Disable Publish For Staging Trans Type",
+        "Implement VPD for CSV Import Export",
+        "Minimize VPD Database Roundtrips on Read",
+        "Screen Sets - Display UOM As Entered",
+        "Select Added Language In User Preference",
+        "Support Audit of Imported Data",
+        "Support Basic Auth BatchCSVUtilServlet"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 9
+    },
+    {
+      "module_name": "sustainability",
+      "module": "sustainability",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in sustainability.",
+      "affected_features": [
+        "Allocation of Emissions to Order Release and Order Release Line",
+        "Calc Emissions Before Creating Ship Action Result",
+        "Configurable Emissions Results Weight UOM"
+      ],
+      "key_changes": [
+        "Allocation of Emissions to Order Release and Order Release Line",
+        "Calc Emissions Before Creating Ship Action Result",
+        "Configurable Emissions Results Weight UOM"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Appointment Management",
+    "Commitment Allocation",
+    "Enhanced Workbench",
+    "External Distance Engines",
+    "Fleet Management",
+    "Logistics Network Modeling",
+    "Master Data",
+    "Mobile",
+    "OTM and WMS Integration Flow",
+    "Oracle Business Network (OBN)",
+    "Performance",
+    "Planning Execution",
+    "REST Services",
+    "REST Services Data Export API",
+    "Rates and Rating",
+    "Service Time",
+    "Transportation Intelligence",
+    "Transportation Operational Planning",
+    "Transportation Order Management",
+    "Usability and Performance",
+    "Usability, Performance and Stability",
+    "sustainability"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Appointment Management changes and run regression tests.",
+    "Review Commitment Allocation changes and run regression tests.",
+    "Review Enhanced Workbench changes and run regression tests.",
+    "Review External Distance Engines changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Transportation Management 25C delivers 57 new features and enhancements across 23 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 28.",
+  "ai_capabilities": [
+    "Add Delete Shipment Cost Detail Table",
+    "Invoke Container Optimization for Ground Schedules",
+    "Sustainability Metrics in LNM Subject Area",
+    "Order Base Line Packing Detail Screen - Hide Ship Ready Quantity and Ready Quantity"
+  ]
+}

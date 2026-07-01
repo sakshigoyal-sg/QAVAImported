@@ -81,5 +81,10 @@
     "Username": "Isabelle.Ross",
     "Employee Name": "Isabelle Ross"
   },
-  "expected_final_outcome": "User successfully navigates to the New Absence page where they can create and submit a new absence request. The page displays with Save and Submit action buttons available."
+  "expected_final_outcome": "User successfully navigates to the New Absence page where they can create and submit a new absence request. The page displays with Save and Submit action buttons available.",
+  "oracle_version": "",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-14T11:01:02.504139+00:00",
+  "usage_count": 0
 }

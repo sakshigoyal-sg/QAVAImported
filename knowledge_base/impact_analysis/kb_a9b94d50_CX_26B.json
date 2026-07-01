@@ -1,0 +1,556 @@
+{
+  "kb_id": "a9b94d50-0499-4aa0-b8cb-6081242a5b22",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-01T01:57:16.307076+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-09-29T01:57:16.307082+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "CX",
+    "oracle_release": "26B",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "accounts payable",
+    "breaking",
+    "configure, price, and quote (cpq)",
+    "cx",
+    "general ledger",
+    "human capital management (hcm)",
+    "platform",
+    "procurement",
+    "project management",
+    "sales force automation",
+    "supply chain management (scm)"
+  ],
+  "summary": {
+    "total_impacted_modules": 9,
+    "high_severity_count": 5,
+    "breaking_changes": 2,
+    "elapsed_seconds": 51.5
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Sales Force Automation",
+      "pillar": "CX",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to sales forecasting and pipeline management may trigger regression in sales performance reporting and compensation management.",
+      "impact_description": "The introduction of AI next-best-action recommendations in Sales Force Automation aims to enhance sales efficiency and effectiveness. However, this change may require adjustments to sales forecasting, pipeline management, and performance reporting. Users must opt-in to enable this feature and configure it according to their sales processes.",
+      "affected_features": [
+        "Sales Forecasting",
+        "Pipeline Management"
+      ],
+      "key_changes": [
+        "Introduction of AI next-best-action recommendations",
+        "Enhanced sales forecasting and pipeline management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Sales > Sales Force Automation",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Configure, Price, and Quote (CPQ)",
+      "pillar": "CX",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to product configuration and pricing may trigger regression in sales order processing, inventory management, and supply chain planning.",
+      "impact_description": "The introduction of AI-assisted product configuration in CPQ aims to enhance sales order processing and reduce errors. However, this change may require adjustments to product catalog management, pricing, and inventory management. Users must opt-in to enable this feature and configure it according to their sales processes.",
+      "affected_features": [
+        "Product Catalog Management",
+        "Pricing"
+      ],
+      "key_changes": [
+        "Introduction of AI-assisted product configuration",
+        "Enhanced product catalog management and pricing"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Sales > Configure, Price, and Quote (CPQ)",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Changes to ledger accounting and journal entry processing may significantly impact financial reporting and compliance.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to ledger accounting and journal entry processing may trigger regression in financial reporting, account reconciliation, and period close.",
+      "impact_description": "The enhancements to General Ledger aim to improve ledger accounting and journal entry processing. However, these changes may require adjustments to financial reporting, account reconciliation, and period close processes. Users should review and update their journal entry options to ensure compatibility with the changes.",
+      "affected_features": [
+        "Ledger Accounting",
+        "Journal Entry Processing"
+      ],
+      "key_changes": [
+        "Enhanced ledger accounting and journal entry processing",
+        "Improved financial reporting and compliance"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Accounts Payable",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Changes to payment processing and invoicing may significantly impact cash management and supplier relationships.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to payment processing and invoicing may trigger regression in cash management, supplier relationships, and procure-to-pay processes.",
+      "impact_description": "The enhancements to Accounts Payable aim to improve payment processing and invoicing. However, these changes may require adjustments to cash management, supplier relationships, and procure-to-pay processes. Users should review and update their payment processing and invoicing options to ensure compatibility with the changes.",
+      "affected_features": [
+        "Payment Processing",
+        "Invoicing"
+      ],
+      "key_changes": [
+        "Enhanced payment processing and invoicing",
+        "Improved cash management and supplier relationships"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Financials > Accounts Payable",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement",
+      "pillar": "Procurement",
+      "severity": "Medium",
+      "severity_justification": "Changes to procurement processes and supplier management may impact purchasing and sourcing operations.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to procurement processes and supplier management may trigger regression in purchasing and sourcing operations, contract management, and supplier qualification.",
+      "impact_description": "The enhancements to Procurement aim to improve procurement processes and supplier management. However, these changes may require adjustments to purchasing and sourcing operations, contract management, and supplier qualification processes. Users should review and update their procurement options to ensure compatibility with the changes.",
+      "affected_features": [
+        "Procurement Processes",
+        "Supplier Management"
+      ],
+      "key_changes": [
+        "Enhanced procurement processes and supplier management",
+        "Improved purchasing and sourcing operations"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Procurement > Procurement",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Human Capital Management (HCM)",
+      "pillar": "HCM",
+      "severity": "Medium",
+      "severity_justification": "Changes to employee data management and benefits administration may impact HR operations and compliance.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": true,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to employee data management and benefits administration may trigger regression in HR operations, payroll processing, and benefits administration.",
+      "impact_description": "The enhancements to HCM aim to improve employee data management and benefits administration. However, these changes may require adjustments to HR operations, payroll processing, and benefits administration processes. Users should review and update their HCM options to ensure compatibility with the changes.",
+      "affected_features": [
+        "Employee Data Management",
+        "Benefits Administration"
+      ],
+      "key_changes": [
+        "Enhanced employee data management and benefits administration",
+        "Improved HR operations and compliance"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Human Capital Management > Human Capital Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Supply Chain Management (SCM)",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "Changes to inventory management and order fulfillment may impact supply chain operations and logistics.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": true,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to inventory management and order fulfillment may trigger regression in supply chain operations, logistics, and warehouse management.",
+      "impact_description": "The enhancements to SCM aim to improve inventory management and order fulfillment. However, these changes may require adjustments to supply chain operations, logistics, and warehouse management processes. Users should review and update their SCM options to ensure compatibility with the changes.",
+      "affected_features": [
+        "Inventory Management",
+        "Order Fulfillment"
+      ],
+      "key_changes": [
+        "Enhanced inventory management and order fulfillment",
+        "Improved supply chain operations and logistics"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Supply Chain Management > Supply Chain Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Project Management",
+      "pillar": "Projects",
+      "severity": "Medium",
+      "severity_justification": "Changes to project planning and execution may impact project delivery and customer satisfaction.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Medium",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to project planning and execution may trigger regression in project delivery, customer satisfaction, and project billing.",
+      "impact_description": "The enhancements to Project Management aim to improve project planning and execution. However, these changes may require adjustments to project delivery, customer satisfaction, and project billing processes. Users should review and update their project management options to ensure compatibility with the changes.",
+      "affected_features": [
+        "Project Planning",
+        "Project Execution"
+      ],
+      "key_changes": [
+        "Enhanced project planning and execution",
+        "Improved project delivery and customer satisfaction"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Project Management > Project Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "ORA_HR_PROFILES",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The introduction of AI next-best-action recommendations in Sales Force Automation requires updates to HR profiles to ensure compatibility with the new feature.",
+      "action_required": "Update HR profiles to include AI next-best-action recommendations",
+      "module": "Sales Force Automation",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > HR Profiles",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "AME_RULE_SET",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The introduction of AI-assisted product configuration in Configure, Price, and Quote (CPQ) requires updates to approval management engine (AME) rules to ensure compatibility with the new feature.",
+      "action_required": "Update AME rules to include AI-assisted product configuration",
+      "module": "Configure, Price, and Quote (CPQ)",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Setup and Maintenance > Approval Management Engine",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "BIP_PATH",
+      "severity": "High",
+      "strategic_impact": "Low",
+      "description": "The enhancements to General Ledger require updates to BIP paths to ensure compatibility with the new features.",
+      "action_required": "Update BIP paths to include new General Ledger features",
+      "module": "General Ledger",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > BI Publisher",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "LOOKUP_TYPE",
+      "severity": "Low",
+      "strategic_impact": "Low",
+      "description": "The enhancements to Accounts Payable require updates to lookup types to ensure compatibility with the new features.",
+      "action_required": "Update lookup types to include new Accounts Payable features",
+      "module": "Accounts Payable",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Lookups",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/generalLedger",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The introduction of AI next-best-action recommendations in Sales Force Automation requires updates to the general ledger REST API to ensure compatibility with the new feature.",
+      "recommended_action": "Update the general ledger REST API to include AI next-best-action recommendations",
+      "module": "Sales Force Automation",
+      "affected_systems": [
+        "Sales Cloud",
+        "ERP Cloud"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/accountsPayable",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The introduction of AI-assisted product configuration in Configure, Price, and Quote (CPQ) requires updates to the accounts payable REST API to ensure compatibility with the new feature.",
+      "recommended_action": "Update the accounts payable REST API to include AI-assisted product configuration",
+      "module": "Configure, Price, and Quote (CPQ)",
+      "affected_systems": [
+        "Procurement Cloud",
+        "ERP Cloud"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/hr",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The enhancements to Human Capital Management (HCM) require updates to the HR REST API to ensure compatibility with the new features.",
+      "recommended_action": "Update the HR REST API to include new HCM features",
+      "module": "Human Capital Management (HCM)",
+      "affected_systems": [
+        "HCM Cloud",
+        "ERP Cloud"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The introduction of AI next-best-action recommendations in Sales Force Automation and AI-assisted product configuration in Configure, Price, and Quote (CPQ) may trigger regression in procurement processes, including 3-way match validation.",
+      "test_scope": "Test procurement processes, including 3-way match validation, to ensure compatibility with the new features.",
+      "test_scenarios": [
+        "Create a standard purchase order with a 3-way match validation",
+        "Verify that the AI next-best-action recommendations and AI-assisted product configuration are correctly applied"
+      ],
+      "estimated_cycles": 2,
+      "module": "Configure, Price, and Quote (CPQ)",
+      "linked_finding": "Sales Force Automation",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "General Ledger > Journal Entry Processing > Auto-Reconciliation",
+      "priority": "P2",
+      "rationale": "The enhancements to General Ledger may trigger regression in journal entry processing, including auto-reconciliation.",
+      "test_scope": "Test journal entry processing, including auto-reconciliation, to ensure compatibility with the new features.",
+      "test_scenarios": [
+        "Create a journal entry with auto-reconciliation enabled",
+        "Verify that the journal entry is correctly reconciled"
+      ],
+      "estimated_cycles": 1,
+      "module": "General Ledger",
+      "linked_finding": "General Ledger",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Accounts Payable > Payment Processing > Electronic Funds Transfer (EFT)",
+      "priority": "P3",
+      "rationale": "The enhancements to Accounts Payable may trigger regression in payment processing, including EFT.",
+      "test_scope": "Test payment processing, including EFT, to ensure compatibility with the new features.",
+      "test_scenarios": [
+        "Create a payment batch with EFT enabled",
+        "Verify that the payment is correctly processed"
+      ],
+      "estimated_cycles": 1,
+      "module": "Accounts Payable",
+      "linked_finding": "Accounts Payable",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Sales Force Automation > End-to-End Transaction Flow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The introduction of AI next-best-action recommendations in Sales Force Automation aims to enhance sales efficiency and effectiveness. However, this change may require adjustments to sales forecasting,",
+      "test_scope": "Verify End-to-End Transaction Flow in Sales Force Automation after  upgrade. Test all scenarios identified in: The introduction of AI next-best-action recommendations in Sales Force Automation aims to enhance sales efficiency and effectiveness. However, this change may require adjustments to sales forecasting,. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Introduction of AI next-best-action recommendations in Sales Force Automation \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Enhanced sales forecasting and pipeline management in Sales Force Automation \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Sales Forecasting \u2014 validate all existing configurations still function correctly",
+        "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Sales Force Automation",
+      "linked_finding": "Sales Force Automation",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Sales Force Automation > Integration Points Validation",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The introduction of AI next-best-action recommendations in Sales Force Automation aims to enhance sales efficiency and effectiveness. However, this change may require adjustments to sales forecasting,",
+      "test_scope": "Verify Integration Points Validation in Sales Force Automation after  upgrade. Test all scenarios identified in: The introduction of AI next-best-action recommendations in Sales Force Automation aims to enhance sales efficiency and effectiveness. However, this change may require adjustments to sales forecasting,. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Introduction of AI next-best-action recommendations in Sales Force Automation \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Enhanced sales forecasting and pipeline management in Sales Force Automation \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Sales Forecasting \u2014 validate all existing configurations still function correctly",
+        "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Sales Force Automation",
+      "linked_finding": "Sales Force Automation",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Configure, Price, and Quote (CPQ) > End-to-End Transaction Flow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The introduction of AI-assisted product configuration in CPQ aims to enhance sales order processing and reduce errors. However, this change may require adjustments to product catalog management, prici",
+      "test_scope": "Verify End-to-End Transaction Flow in Configure, Price, and Quote (CPQ) after  upgrade. Test all scenarios identified in: The introduction of AI-assisted product configuration in CPQ aims to enhance sales order processing and reduce errors. However, this change may require adjustments to product catalog management, prici. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Introduction of AI-assisted product configuration in Configure, Price, and Quote (CPQ) \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Enhanced product catalog management and pricing in Configure, Price, and Quote (CPQ) \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Product Catalog Management \u2014 validate all existing configurations still function correctly",
+        "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Configure, Price, and Quote (CPQ)",
+      "linked_finding": "Configure, Price, and Quote (CPQ)",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Update HR Profiles",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update HR profiles to include AI next-best-action recommendations",
+      "owner_role": "HR Administrator",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Sales Force Automation",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update AME Rules",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update AME rules to include AI-assisted product configuration",
+      "owner_role": "Procurement Administrator",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Configure, Price, and Quote (CPQ)",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Test Procurement Processes",
+      "priority": "Short-Term",
+      "category": "Testing",
+      "description": "Test procurement processes, including 3-way match validation, to ensure compatibility with the new features",
+      "owner_role": "Procurement Manager",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001",
+        "RA-002"
+      ],
+      "linked_finding": "Sales Force Automation",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Sales Force Automation",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Sales Force Automation: The introduction of AI next-best-action recommendations in Sales Force Automation aims to enhance sales efficiency and effectiveness. However, this change may require adjustments to sales forecasting, pipeline management, and performance reporting. Users must opt-in to enable this feature and configure it according to their sales processes.\n\nRequired changes:\n\u2022 Introduction of AI next-best-action recommendations\n\u2022 Enhanced sales forecasting and pipeline management",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Sales Force Automation",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Configure, Price, and Quote (CPQ)",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Configure, Price, and Quote (CPQ): The introduction of AI-assisted product configuration in CPQ aims to enhance sales order processing and reduce errors. However, this change may require adjustments to product catalog management, pricing, and inventory management. Users must opt-in to enable this feature and configure it according to their sales processes.\n\nRequired changes:\n\u2022 Introduction of AI-assisted product configuration\n\u2022 Enhanced product catalog management and pricing",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Configure, Price, and Quote (CPQ)",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to Sales Force Automation, Configure, Price, and Quote (CPQ), General Ledger, Accounts Payable, and other modules. The overall risk of this release is High due to the introduction of AI next-best-action recommendations and AI-assisted product configuration, which may trigger regression in various business processes. The top three risk areas are procurement processes, journal entry processing, and payment processing. Critical actions include updating HR profiles, AME rules, and testing procurement processes. The estimated testing effort is Medium, and the go/no-go recommendation is to proceed with caution, ensuring that all critical actions are completed before go-live."
+}

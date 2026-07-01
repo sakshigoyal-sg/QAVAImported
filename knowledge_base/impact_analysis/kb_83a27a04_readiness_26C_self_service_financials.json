@@ -1,0 +1,56 @@
+{
+  "kb_id": "83a27a04",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:41:53.074302+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Self Service Financials",
+    "area": "erp",
+    "feature_count": 2,
+    "module_count": 1
+  },
+  "summary": "Self Service Financials 26C What's New: 2 features across 1 modules. 2 require opt-in/setup.",
+  "keywords": [
+    "Self Service Financials",
+    "Finance",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Expenses Agent"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Expenses Agent",
+      "module": "Expenses Agent",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Expenses Agent.",
+      "affected_features": [
+        "Expenses Agent for Cash Advance Application",
+        "Expenses Agent for Cost Allocations and Additional Information"
+      ],
+      "key_changes": [
+        "Expenses Agent for Cash Advance Application",
+        "Expenses Agent for Cost Allocations and Additional Information"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Expenses Agent"
+  ],
+  "recommended_actions": [
+    "Review Expenses Agent changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Self Service Financials 26C delivers 2 new features and enhancements across 1 functional areas. Features requiring opt-in or setup: 2.",
+  "ai_capabilities": []
+}

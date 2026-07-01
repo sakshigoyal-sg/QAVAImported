@@ -1,0 +1,235 @@
+{
+  "kb_id": "0c92d1a3-3049-465b-92b4-e2939e4dd146",
+  "entry_type": "test_generation",
+  "created_at": "2026-06-14T17:39:21.582480+00:00",
+  "source": "auto_save",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-09-12T17:39:21.582484+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "doc_type": "RELEASE_KNOWLEDGE",
+    "provider": "anthropic",
+    "model": "claude-opus-4-6",
+    "source_filename": "",
+    "process_name": ""
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "release_knowledge"
+  ],
+  "summary": {
+    "scenarios_count": 4,
+    "test_cases_count": 4,
+    "requirements_count": 0,
+    "elapsed_seconds": 51.8,
+    "positive_count": 0,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "",
+    "module": "All",
+    "business_processes": [],
+    "functional_requirements": []
+  },
+  "test_cases": [
+    {
+      "id": "POS-001-001",
+      "steps": [
+        {
+          "step": "Step 1: Login",
+          "action": "Click Navigator icon > Oracle Fusion Cloud > Sign In",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step": "Step 2: Navigate",
+          "action": "Click Navigator icon > Procurement > Purchasing",
+          "expected_result": "Purchasing work area loads"
+        },
+        {
+          "step": "Step 3: Open module",
+          "action": "Click Create Purchase Order",
+          "expected_result": "Create Purchase Order page loads"
+        },
+        {
+          "step": "Step 4: Enter purchase order number",
+          "action": "Enter PO-2024-10001",
+          "expected_result": "PO-2024-10001 displays"
+        },
+        {
+          "step": "Step 5: Enter supplier information",
+          "action": "Select SUPP-001",
+          "expected_result": "SUPP-001 displays"
+        },
+        {
+          "step": "Step 6: Save and verify",
+          "action": "Click Save and Close",
+          "expected_result": "Purchase order created successfully"
+        }
+      ],
+      "created_date": "2026-06-14",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "All",
+      "sub_module": "",
+      "summary": "",
+      "l2_process": "All",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "s_no": 1,
+      "tc_id": "ALL-001"
+    },
+    {
+      "id": "NEG-001-001",
+      "steps": [
+        {
+          "step": "Step 1: Login",
+          "action": "Click Navigator icon > Oracle Fusion Cloud > Sign In",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step": "Step 2: Navigate",
+          "action": "Click Navigator icon > Procurement > Purchasing",
+          "expected_result": "Purchasing work area loads"
+        },
+        {
+          "step": "Step 3: Open module",
+          "action": "Click Create Purchase Order",
+          "expected_result": "Create Purchase Order page loads"
+        },
+        {
+          "step": "Step 4: Enter purchase order number",
+          "action": "Enter PO-2024-10001",
+          "expected_result": "PO-2024-10001 displays"
+        },
+        {
+          "step": "Step 5: Attempt to save without supplier information",
+          "action": "Click Save and Close",
+          "expected_result": "Error message: You must enter a value for Supplier"
+        },
+        {
+          "step": "Step 6: Verify error message",
+          "action": "Verify error message",
+          "expected_result": "Error message displays"
+        }
+      ],
+      "created_date": "2026-06-14",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "All",
+      "sub_module": "",
+      "summary": "",
+      "l2_process": "All",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "s_no": 2,
+      "tc_id": "ALL-002"
+    },
+    {
+      "id": "BND-001-001",
+      "steps": [
+        {
+          "step": "Step 1: Login",
+          "action": "Click Navigator icon > Oracle Fusion Cloud > Sign In",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step": "Step 2: Navigate",
+          "action": "Click Navigator icon > Procurement > Purchasing",
+          "expected_result": "Purchasing work area loads"
+        },
+        {
+          "step": "Step 3: Open module",
+          "action": "Click Create Purchase Order",
+          "expected_result": "Create Purchase Order page loads"
+        },
+        {
+          "step": "Step 4: Enter purchase order number",
+          "action": "Enter PO-2024-10001",
+          "expected_result": "PO-2024-10001 displays"
+        },
+        {
+          "step": "Step 5: Enter maximum quantity",
+          "action": "Enter 1000",
+          "expected_result": "1000 displays"
+        },
+        {
+          "step": "Step 6: Save and verify",
+          "action": "Click Save and Close",
+          "expected_result": "Purchase order created successfully"
+        }
+      ],
+      "created_date": "2026-06-14",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "All",
+      "sub_module": "",
+      "summary": "",
+      "l2_process": "All",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "s_no": 3,
+      "tc_id": "ALL-003"
+    },
+    {
+      "id": "SEC-001-001",
+      "steps": [
+        {
+          "step": "Step 1: Login as End User",
+          "action": "Click Navigator icon > Oracle Fusion Cloud > Sign In as End User",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step": "Step 2: Navigate",
+          "action": "Click Navigator icon > Procurement > Purchasing",
+          "expected_result": "Purchasing work area loads"
+        },
+        {
+          "step": "Step 3: Attempt to create purchase order",
+          "action": "Click Create Purchase Order",
+          "expected_result": "Error message: You do not have permission to create a purchase order"
+        },
+        {
+          "step": "Step 4: Verify error message",
+          "action": "Verify error message",
+          "expected_result": "Error message displays"
+        },
+        {
+          "step": "Step 5: Login as System Administrator",
+          "action": "Click Navigator icon > Oracle Fusion Cloud > Sign In as System Administrator",
+          "expected_result": "Home page loads"
+        },
+        {
+          "step": "Step 6: Create purchase order",
+          "action": "Click Create Purchase Order",
+          "expected_result": "Create Purchase Order page loads"
+        }
+      ],
+      "created_date": "2026-06-14",
+      "actual_result": "",
+      "status": "Not Executed",
+      "pillar": "Functional",
+      "module": "All",
+      "sub_module": "",
+      "summary": "",
+      "l2_process": "All",
+      "client_specific": "NO",
+      "tpl_applicable": "NO",
+      "coverage_status": "OK",
+      "s_no": 4,
+      "tc_id": "ALL-004"
+    }
+  ]
+}

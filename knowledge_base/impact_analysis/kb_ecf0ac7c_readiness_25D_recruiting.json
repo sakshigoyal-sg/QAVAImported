@@ -1,0 +1,275 @@
+{
+  "kb_id": "ecf0ac7c",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:56.658306+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Recruiting",
+    "area": "hcm",
+    "feature_count": 52,
+    "module_count": 10
+  },
+  "summary": "Recruiting 25D What's New: 52 features across 10 modules. 49 require opt-in/setup.",
+  "keywords": [
+    "Recruiting",
+    "HCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Candidate Experience",
+    "Candidate Messaging",
+    "Candidates and Candidate Job Applications",
+    "HCM Data Loader",
+    "Job Offers"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Candidate Experience",
+      "module": "Candidate Experience",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Candidate Experience.",
+      "affected_features": [
+        "AI Agent for Candidate Experience",
+        "New Diversity DDF Fields in Diversity Block of Application Flows",
+        "Oracle Maps Enhancements",
+        "Unified Location Index for Location Search Autosuggest",
+        "WhatsApp for External Candidates"
+      ],
+      "key_changes": [
+        "AI Agent for Candidate Experience",
+        "New Diversity DDF Fields in Diversity Block of Application Flows",
+        "Oracle Maps Enhancements",
+        "Unified Location Index for Location Search Autosuggest",
+        "WhatsApp for External Candidates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Candidate Messaging",
+      "module": "Candidate Messaging",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Candidate Messaging.",
+      "affected_features": [
+        "Remove SMS and WhatsApp Messages Using the Remove Person Information Process"
+      ],
+      "key_changes": [
+        "Remove SMS and WhatsApp Messages Using the Remove Person Information Process"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Candidates and Candidate Job Applications",
+      "module": "Candidates and Candidate Job Applications",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Candidates and Candidate Job Applications.",
+      "affected_features": [
+        "Reasons for Candidate Selection Process Fast Formulas"
+      ],
+      "key_changes": [
+        "Reasons for Candidate Selection Process Fast Formulas"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "HCM Data Loader",
+      "module": "HCM Data Loader",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in HCM Data Loader.",
+      "affected_features": [
+        "Add WhatsApp as Communication Channel in HCM Data Loader",
+        "Update Job Requisition Start Date and End Date in HCM Data Loader"
+      ],
+      "key_changes": [
+        "Add WhatsApp as Communication Channel in HCM Data Loader",
+        "Update Job Requisition Start Date and End Date in HCM Data Loader"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Job Offers",
+      "module": "Job Offers",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Job Offers.",
+      "affected_features": [
+        "Effective Date Changes on the Rates-Based Salary Type in Job Offers",
+        "End Date Offer Assignments for Abandoned Offers"
+      ],
+      "key_changes": [
+        "Effective Date Changes on the Rates-Based Salary Type in Job Offers",
+        "End Date Offer Assignments for Abandoned Offers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Recruiting",
+      "module": "Recruiting",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Recruiting.",
+      "affected_features": [
+        "Job Requisition Index Upgrade"
+      ],
+      "key_changes": [
+        "Job Requisition Index Upgrade"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Recruiting Activity Center",
+      "module": "Recruiting Activity Center",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Recruiting Activity Center.",
+      "affected_features": [
+        "Recruiting Activity Center Action Visibility",
+        "Recruiting Activity Center Sorting Enhancement"
+      ],
+      "key_changes": [
+        "Recruiting Activity Center Action Visibility",
+        "Recruiting Activity Center Sorting Enhancement"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Recruiting Booster",
+      "module": "Recruiting Booster",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Recruiting Booster.",
+      "affected_features": [
+        "Redwood Experience: Hiring Event Actions",
+        "Redwood Experience: Introducing WhatsApp as a Communication Channel"
+      ],
+      "key_changes": [
+        "Redwood Experience: Hiring Event Actions",
+        "Redwood Experience: Introducing WhatsApp as a Communication Channel"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Redwood Experience",
+      "module": "Redwood Experience",
+      "severity": "Low",
+      "severity_justification": "33 features, 33 require opt-in.",
+      "impact_description": "33 new features in Redwood Experience.",
+      "affected_features": [
+        "Redwood Experience: Add to Favorites Action in Attachment Previews",
+        "Redwood Experience: Calculate Rank Score Using Fast Formulas",
+        "Redwood Experience: Campaigns and Events Only in Candidate Sourcing Tile",
+        "Redwood Experience: Candidate Profile Navigation",
+        "Redwood Experience: Change Offer Start Date",
+        "Redwood Experience: Changes to the Required Sections in the Job Requisition Creation Flow",
+        "Redwood Experience: Control Display of Actions on Job Requisition Details Page",
+        "Redwood Experience: Control Display of Rank and Favorite Columns in Job Applications List",
+        "Redwood Experience: Defaulting Primary Location Based on Hiring Manager\u00e2\u0080\u0099s Assignment",
+        "Redwood Experience: Defaulting and Validation Rules for Job Requisition Details Page"
+      ],
+      "key_changes": [
+        "Redwood Experience: Add to Favorites Action in Attachment Previews",
+        "Redwood Experience: Calculate Rank Score Using Fast Formulas",
+        "Redwood Experience: Campaigns and Events Only in Candidate Sourcing Tile",
+        "Redwood Experience: Candidate Profile Navigation",
+        "Redwood Experience: Change Offer Start Date",
+        "Redwood Experience: Changes to the Required Sections in the Job Requisition Creation Flow",
+        "Redwood Experience: Control Display of Actions on Job Requisition Details Page",
+        "Redwood Experience: Control Display of Rank and Favorite Columns in Job Applications List",
+        "Redwood Experience: Defaulting Primary Location Based on Hiring Manager\u00e2\u0080\u0099s Assignment",
+        "Redwood Experience: Defaulting and Validation Rules for Job Requisition Details Page",
+        "Redwood Experience: Descriptive Flexfields in Requisition Section of Position Flows",
+        "Redwood Experience: Document Types Categorization",
+        "Redwood Experience: Enhanced Search Experience in Message Center Using a New Profile Option",
+        "Redwood Experience: Enhancements to Expiration Date While Extending Job Offers",
+        "Redwood Experience: Enhancements to Hiring Manager and Recruiter Filters on Job Requisition List Page",
+        "Redwood Experience: Enhancements to Job Requisition List Page",
+        "Redwood Experience: Feedback Enhancements",
+        "Redwood Experience: Guided Journey on Job Applications List Page",
+        "Redwood Experience: Job Applicant Screening Agent Template",
+        "Redwood Experience: Job Application AI Ratings",
+        "Redwood Experience: Job Application Extensibility Enhancements",
+        "Redwood Experience: Job Application List Date Range Filter",
+        "Redwood Experience: Job Application List New Sort Option",
+        "Redwood Experience: Job Application List Sort Configuration",
+        "Redwood Experience: Job Application New Conditions and Regions in Visual Builder Studio",
+        "Redwood Experience: Job Application Progress Visualization",
+        "Redwood Experience: Manage Job Offers",
+        "Redwood Experience: New Quick Actions for Hiring and Candidate Sourcing",
+        "Redwood Experience: Passing Context Parameters to Guided Journeys on Job Application and Job Requisition Details Pages",
+        "Redwood Experience: Saved Searches on Job Application List Page",
+        "Redwood Experience: Saved Searches on Job Requisition List Page",
+        "Redwood Experience: Schedule Interview",
+        "Redwood Experience: View Duplicates and Merge Duplicates After Job Offer"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 33
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Recruiting",
+      "module": "Transactional Business Intelligence for Recruiting",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Transactional Business Intelligence for Recruiting.",
+      "affected_features": [
+        "Citizenship in Candidate Search Dimension",
+        "New Dimension for Questionnaires",
+        "Work Summary Added as a Job Application Field"
+      ],
+      "key_changes": [
+        "Citizenship in Candidate Search Dimension",
+        "New Dimension for Questionnaires",
+        "Work Summary Added as a Job Application Field"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Candidate Experience",
+    "Candidate Messaging",
+    "Candidates and Candidate Job Applications",
+    "HCM Data Loader",
+    "Job Offers",
+    "Recruiting",
+    "Recruiting Activity Center",
+    "Recruiting Booster",
+    "Redwood Experience",
+    "Transactional Business Intelligence for Recruiting"
+  ],
+  "recommended_actions": [
+    "Review Candidate Experience changes and run regression tests.",
+    "Review Candidate Messaging changes and run regression tests.",
+    "Review Candidates and Candidate Job Applications changes and run regression tests.",
+    "Review HCM Data Loader changes and run regression tests.",
+    "Review Job Offers changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Recruiting 25D delivers 52 new features and enhancements across 10 functional areas. AI-driven features: 7. Features requiring opt-in or setup: 49.",
+  "ai_capabilities": [
+    "AI Agent for Candidate Experience",
+    "Redwood Experience: Campaigns and Events Only in Candidate Sourcing Tile",
+    "Redwood Experience: Control Display of Actions on Job Requisition Details Page",
+    "Redwood Experience: Defaulting and Validation Rules for Job Requisition Details Page",
+    "Redwood Experience: Job Application AI Ratings",
+    "Redwood Experience: Passing Context Parameters to Guided Journeys on Job Application and Job Requisition Details Pages",
+    "New Dimension for Questionnaires"
+  ]
+}

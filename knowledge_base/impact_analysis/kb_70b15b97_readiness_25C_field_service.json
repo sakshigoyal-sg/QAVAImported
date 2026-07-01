@@ -1,0 +1,157 @@
+{
+  "kb_id": "70b15b97",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:55.210672+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Field Service",
+    "area": "service",
+    "feature_count": 11,
+    "module_count": 6
+  },
+  "summary": "Field Service 25C What's New: 11 features across 6 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Field Service",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "APIs",
+    "Capacity",
+    "Core Application",
+    "Integration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "APIs",
+      "module": "APIs",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in APIs.",
+      "affected_features": [
+        "Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain",
+        "Final Travel Allowance Support in Find Matching Resources",
+        "Improved Transparency in Booking Availability Timing"
+      ],
+      "key_changes": [
+        "Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain",
+        "Final Travel Allowance Support in Find Matching Resources",
+        "Improved Transparency in Booking Availability Timing"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Capacity",
+      "module": "Capacity",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Capacity.",
+      "affected_features": [
+        "Dynamic Travel Optimization in Booking with Quota and Capacity Management",
+        "Improvements for Booking and Quota History Screens"
+      ],
+      "key_changes": [
+        "Dynamic Travel Optimization in Booking with Quota and Capacity Management",
+        "Improvements for Booking and Quota History Screens"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Core Application",
+      "module": "Core Application",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Core Application.",
+      "affected_features": [
+        "Extended Location Privacy Configuration",
+        "Form PDF File Generation"
+      ],
+      "key_changes": [
+        "Extended Location Privacy Configuration",
+        "Form PDF File Generation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Integration",
+      "module": "Integration",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Integration.",
+      "affected_features": [
+        "Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator"
+      ],
+      "key_changes": [
+        "Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Plugin Framework",
+      "module": "Plugin Framework",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Plugin Framework.",
+      "affected_features": [
+        "Update Asset Notes and Other Details from Asset Details Plugin",
+        "Use a Plugin Developed in Oracle Visual Builder"
+      ],
+      "key_changes": [
+        "Update Asset Notes and Other Details from Asset Details Plugin",
+        "Use a Plugin Developed in Oracle Visual Builder"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "APIs",
+    "Capacity",
+    "Core Application",
+    "Integration",
+    "Plugin Framework"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review APIs changes and run regression tests.",
+    "Review Capacity changes and run regression tests.",
+    "Review Core Application changes and run regression tests.",
+    "Review Integration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Field Service 25C delivers 11 new features and enhancements across 6 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Call Fusion Field Service API with OAuth token provided by Fusion Applications Identity Domain",
+    "Improved Transparency in Booking Availability Timing",
+    "Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator",
+    "Update Asset Notes and Other Details from Asset Details Plugin"
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "scenario_type": "O2C",
+  "name": "Order-to-Cash",
+  "release": "26B",
+  "description": "Complete sales cycle from customer sales order through shipment, invoicing, cash receipt application, and bank reconciliation in Oracle Fusion 26B.",
+  "business_context": "This scenario tests the full Order-to-Cash cycle ensuring a sales order can be created, fulfilled, billed to the customer, payment received and applied, and the bank statement reconciled. All revenue recognition and accounting entries are verified in General Ledger.",
+  "total_steps": 22,
+  "modules": [
+    "Order Management",
+    "Inventory Management",
+    "Accounts Receivable",
+    "Cash Management",
+    "General Ledger"
+  ],
+  "personas": [
+    "Sales Representative",
+    "Order Manager",
+    "Warehouse Operator",
+    "AR Specialist",
+    "Cash Manager",
+    "GL Accountant"
+  ],
+  "test_data": {
+    "Customer": "Advanced Network Devices",
+    "Order Type": "Standard Orders",
+    "Item": "AS54888 — Sentinel Standard Desktop",
+    "Quantity": "5",
+    "Unit Price": "3,000.00 USD",
+    "Order Total": "15,000.00 USD",
+    "Payment Terms": "Net 30",
+    "Shipping Method": "FedEx Ground",
+    "AR Account": "01-000-1210-0000-000"
+  },
+  "phases": [
+    {
+      "phase_no": 1,
+      "phase_name": "Sales Order Creation",
+      "module": "Order Management",
+      "navigation": "Navigator > Order Management > Orders > Manage Orders",
+      "business_purpose": "Sales team creates a sales order for an existing customer.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to Order Management > Orders > Manage Orders",
+          "navigation": "Navigator > Order Management > Orders",
+          "expected_result": "Sales Orders list opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Create Order'; select Customer: Advanced Network Devices, Order Type: Standard",
+          "navigation": "Create Order",
+          "expected_result": "Order header created; customer defaults (Bill-to, Ship-to, Payment Terms Net 30) applied"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Add Item'; search and select AS54888; enter Quantity: 5, Price: 3,000.00 USD",
+          "navigation": "Create Order > Lines",
+          "expected_result": "Order line total = 15,000.00 USD; pricing rules applied; no holds"
+        },
+        {
+          "step_no": 4,
+          "action": "Set Requested Ship Date: today +2 days; confirm shipping method FedEx Ground",
+          "navigation": "Create Order > Shipping",
+          "expected_result": "Shipping details set; availability check passes (5 units in stock)"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Submit Order'",
+          "navigation": "Create Order",
+          "expected_result": "Sales Order created (e.g. SO-26B-001); status: Booked; fulfillment lines created"
+        }
+      ],
+      "expected_outcome": "Sales Order SO-26B-001 booked for 15,000 USD.",
+      "handoff_to_next": "Fulfillment line triggers picking and shipping in Inventory/Logistics"
+    },
+    {
+      "phase_no": 2,
+      "phase_name": "Pick, Pack & Ship",
+      "module": "Inventory Management",
+      "navigation": "Navigator > Supply Chain Execution > Inventory Management > Pick Slips",
+      "business_purpose": "Warehouse picks and ships the ordered goods; inventory is relieved.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to Supply Chain Execution > Shipping > Release Sales Orders",
+          "navigation": "Supply Chain Execution > Shipping",
+          "expected_result": "Release Sales Orders page opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Search for SO-26B-001 and click 'Release'",
+          "navigation": "Release Sales Orders",
+          "expected_result": "Pick slip created; warehouse task generated for 5 units of AS54888"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Pick Slips; open and complete pick for 5 units from Subinventory FGI, Locator A-1-1",
+          "navigation": "Shipping > Pick Slips",
+          "expected_result": "Pick confirmed for 5 units; inventory reserved and decremented from FGI"
+        },
+        {
+          "step_no": 4,
+          "action": "Navigate to Shipments; confirm shipment: enter Ship Date, Weight, Carrier: FedEx Ground, Tracking: FX-26B-001",
+          "navigation": "Shipping > Shipments",
+          "expected_result": "Shipment confirmed; delivery DLVRY-26B-001 created"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify SO-26B-001 fulfillment line status is Shipped",
+          "navigation": "Order Management > SO-26B-001",
+          "expected_result": "Fulfillment line status: Shipped; inventory balance reduced by 5"
+        }
+      ],
+      "expected_outcome": "5 units shipped; DLVRY-26B-001 created; inventory relieved.",
+      "handoff_to_next": "Shipment triggers AR billing and revenue recognition"
+    },
+    {
+      "phase_no": 3,
+      "phase_name": "Customer Invoice (AR Billing)",
+      "module": "Accounts Receivable",
+      "navigation": "Navigator > Financials > Receivables > Billing > Create Invoice",
+      "business_purpose": "AR Specialist generates the customer invoice from the shipment.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Run 'AutoInvoice' process or manually create invoice from delivery DLVRY-26B-001",
+          "navigation": "Receivables > Billing > Create Invoice",
+          "expected_result": "Invoice INV-26B-001 created for 15,000 USD; Customer: Advanced Network Devices"
+        },
+        {
+          "step_no": 2,
+          "action": "Verify invoice details: Bill-to customer, line item AS54888 Qty 5 × 3,000 = 15,000 USD, Payment Terms Net 30, Due Date = Ship Date + 30",
+          "navigation": "Manage Transactions > INV-26B-001",
+          "expected_result": "Invoice accurate; status: Completed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Actions > Print Invoice' and send to customer by email",
+          "navigation": "Invoice > Actions > Print",
+          "expected_result": "Invoice PDF generated and sent; customer receives invoice"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify accounting: Debit AR 15,000 / Credit Revenue 15,000 in subledger",
+          "navigation": "Invoice > Actions > View Accounting",
+          "expected_result": "Accounting entry correct; revenue recognised on shipment date"
+        }
+      ],
+      "expected_outcome": "Customer invoice INV-26B-001 for 15,000 USD sent; AR balance updated.",
+      "handoff_to_next": "Invoice due for payment by customer within 30 days"
+    },
+    {
+      "phase_no": 4,
+      "phase_name": "Cash Receipt Application",
+      "module": "Accounts Receivable",
+      "navigation": "Navigator > Financials > Receivables > Receipts > Create Receipt",
+      "business_purpose": "AR Specialist applies customer payment to the open invoice.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to Financials > Receivables > Receipts > Create Receipt",
+          "navigation": "Receivables > Receipts",
+          "expected_result": "Create Receipt page opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter Receipt Type: Standard, Amount: 15,000 USD, Receipt Date: due date, Customer: Advanced Network Devices, Payment Method: EFT",
+          "navigation": "Create Receipt",
+          "expected_result": "Receipt header created"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Apply'; search and select invoice INV-26B-001; confirm amount 15,000 USD",
+          "navigation": "Receipt > Apply",
+          "expected_result": "Receipt applied to invoice; Invoice status: Closed; Amount Due: 0.00"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Save and Close'",
+          "navigation": "Receipt",
+          "expected_result": "Receipt RCP-26B-001 saved; accounting: Debit Cash 15,000 / Credit AR 15,000"
+        }
+      ],
+      "expected_outcome": "Receipt RCP-26B-001 applied; invoice closed; AR cleared.",
+      "handoff_to_next": "Bank deposit appears on bank statement for reconciliation"
+    },
+    {
+      "phase_no": 5,
+      "phase_name": "Bank Reconciliation & GL Verification",
+      "module": "Cash Management",
+      "navigation": "Navigator > Financials > Cash Management > Bank Statements and Reconciliation",
+      "business_purpose": "Finance reconciles the bank deposit and verifies all GL entries are correct.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Import bank statement showing 15,000 USD credit from Advanced Network Devices",
+          "navigation": "Cash Management > Bank Statements",
+          "expected_result": "Bank statement imported with the credit entry"
+        },
+        {
+          "step_no": 2,
+          "action": "Reconcile bank statement credit to Receipt RCP-26B-001",
+          "navigation": "Bank Statements > Reconciliation",
+          "expected_result": "Statement line reconciled; status: Reconciled"
+        },
+        {
+          "step_no": 3,
+          "action": "Verify GL journal entries: SO Shipment → Revenue, AR Invoice → AR Receivable, Cash Receipt → Cash",
+          "navigation": "General Accounting > Review Journal Entries",
+          "expected_result": "All three entries posted; total debits = total credits; AR balance for customer = 0"
+        },
+        {
+          "step_no": 4,
+          "action": "Run Aged Receivables Report — confirm Advanced Network Devices balance is zero",
+          "navigation": "Receivables > Reports > Aged Receivables",
+          "expected_result": "Customer balance = 0.00; no outstanding items"
+        }
+      ],
+      "expected_outcome": "O2C cycle complete; all accounting balanced; AR cleared; cash received and reconciled.",
+      "handoff_to_next": "O2C cycle complete"
+    }
+  ],
+  "business_checkpoints": [
+    {
+      "checkpoint": "Order Booked",
+      "module": "Order Management",
+      "status_to_verify": "Booked"
+    },
+    {
+      "checkpoint": "Goods Shipped",
+      "module": "Inventory Management",
+      "status_to_verify": "Shipped"
+    },
+    {
+      "checkpoint": "Invoice Sent",
+      "module": "Accounts Receivable",
+      "status_to_verify": "Completed"
+    },
+    {
+      "checkpoint": "Payment Received & Applied",
+      "module": "Accounts Receivable",
+      "status_to_verify": "Closed"
+    },
+    {
+      "checkpoint": "Bank Reconciled",
+      "module": "Cash Management",
+      "status_to_verify": "Reconciled"
+    }
+  ]
+}

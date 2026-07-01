@@ -1,0 +1,44 @@
+{
+  "kb_id": "125bea67-12bc-4fdf-a050-c3e4982351a5",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-06-29T13:32:03.887175+00:00",
+  "oracle_version": "26B",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2026-12-26T13:32:03.887175+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "SCM",
+    "oracle_release": "26B",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 0
+  },
+  "keywords": [
+    "26b",
+    "scm",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "SCM",
+    "oracle_release": "26B",
+    "ai_agents_found": 0,
+    "content_chars": 2366,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Supply Chain & Manufacturing 26B. Home > Cloud > Cloud Applications > Supply Chain and Manufacturing > 26B. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood All Books APIs & Schema Videos Top Tasks Use Implement Administer Configure and Extend Secure Analyze and Report Integrate Home Cloud Cloud Applications Supply Chain and Manufacturing 26B Oracle Supply Chain & Manufacturing 26B Get Started Oracle Supply Chain & Manufacturing enables you to innovate quickly, execute rapidly, and scale your value chain. Companies can rapidly deploy Oracle's supply chain management functionality with minimal risk, low cost, and maximum flexibility. Select your update: Oracle Supply Chain & Manufacturing 26B Oracle Supply Chain & Manufacturing 26A Oracle Supply Chain & Manufacturing 25D Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation Watch how-to videos See Oracle Architecture Center See Oracle Transactional Business Intelligence library Join Communities Join Oracle Cloud Customer Connect Start your Subscription Activate your order Manage and monitor services\n\nOracle Supply Chain & Manufacturing 26B. Home > Cloud > Cloud Applications > Supply Chain and Manufacturing > 26B. Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood All Books APIs & Schema Videos Top Tasks Use Implement Administer Configure and Extend Secure Analyze and Report Integrate Home Cloud Cloud Applications Supply Chain and Manufacturing 26B Oracle Supply Chain & Manufacturing 26B Get Started Oracle Supply Chain & Manufacturing enables you to innovate quickly, execute rapidly, and scale your value chain. Companies can rapidly deploy Oracle's supply chain management functionality with minimal risk, low cost, and maximum flexibility. Select your update: Oracle Supply Chain & Manufacturing 26B Oracle Supply Chain & Manufacturing 26A Oracle Supply Chain & Manufacturing 25D Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation Watch how-to videos See Oracle Architecture Center See Oracle Transactional Business Intelligence library Join Communities Join Oracle Cloud Customer Connect Start your Subscription Activate your order Manage and monitor services",
+  "ai_agents_discovered": [],
+  "impacted_modules": [
+    {
+      "module_name": "SCM",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26B What's New for SCM \u2014 see release_notes_text for details",
+      "oracle_release": "26B"
+    }
+  ]
+}

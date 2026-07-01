@@ -1,0 +1,136 @@
+{
+  "kb_id": "d16be4c5",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:38.501404+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Procurement",
+    "product": "Self Service Procurement",
+    "area": "scm",
+    "feature_count": 28,
+    "module_count": 3
+  },
+  "summary": "Self Service Procurement 26A What's New: 28 features across 3 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Self Service Procurement",
+    "Procurement",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Common Procurement",
+    "Redwood Self Service Procurement",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Common Procurement",
+      "module": "Common Procurement",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Common Procurement.",
+      "affected_features": [
+        "Integrate and Extend Procurement Using REST Resources",
+        "Redwood: Set up Supplier Registration and Profile Change Request",
+        "Redwood: Use Redwood-Style Procurement Notifications"
+      ],
+      "key_changes": [
+        "Integrate and Extend Procurement Using REST Resources",
+        "Redwood: Set up Supplier Registration and Profile Change Request",
+        "Redwood: Use Redwood-Style Procurement Notifications"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Redwood Self Service Procurement",
+      "module": "Redwood Self Service Procurement",
+      "severity": "Low",
+      "severity_justification": "20 features, 2 require opt-in.",
+      "impact_description": "20 new features in Redwood Self Service Procurement.",
+      "affected_features": [
+        "Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request",
+        "Procure Goods from Preferred Sources Using Shopping Lists",
+        "Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace",
+        "Check Funds from the Requisition Details Page",
+        "Create Work Confirmations for Purchase Orders with Progress Payment Schedules as Procurement Requesters",
+        "Distribute Project Costs Based on an Active Funding Pattern",
+        "Make Requested Delivery Date Optional on Requisition Lines Except for Planned Items or Internal Transfers",
+        "Review Charge Account Descriptions on Requisition Distributions",
+        "Selected Redwood Self Service Procurement Bug Fixes in This Update",
+        "Sort Shopping Search Results by Description"
+      ],
+      "key_changes": [
+        "Get the Best-Fit Purchasing Category Recommendation for a Noncatalog Request",
+        "Procure Goods from Preferred Sources Using Shopping Lists",
+        "Procure Items from GHX Healthcare Catalog via Oracle Healthcare Marketplace",
+        "Check Funds from the Requisition Details Page",
+        "Create Work Confirmations for Purchase Orders with Progress Payment Schedules as Procurement Requesters",
+        "Distribute Project Costs Based on an Active Funding Pattern",
+        "Make Requested Delivery Date Optional on Requisition Lines Except for Planned Items or Internal Transfers",
+        "Review Charge Account Descriptions on Requisition Distributions",
+        "Selected Redwood Self Service Procurement Bug Fixes in This Update",
+        "Sort Shopping Search Results by Description",
+        "Source Master Items Using Supplier Item for Marketplace Punchouts",
+        "Track Requisition lines in the Contracting Phase",
+        "Use Extensibility Capabilities",
+        "Use the Barcode to Search Catalog Items",
+        "View Budget Details with Funds Check Results",
+        "View Document History on a Draft Requisition",
+        "View Negotiation Details from Requisitions Using a Redwood Page",
+        "View Purchase Order Approvers for Requisitions Through Document History",
+        "View Shopping List Items in a Table Layout",
+        "View the More Information Section Expanded by Default"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "key_changes": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Common Procurement",
+    "Redwood Self Service Procurement",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Common Procurement changes and run regression tests.",
+    "Review Redwood Self Service Procurement changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Self Service Procurement 26A delivers 28 new features and enhancements across 3 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "Check Funds from the Requisition Details Page",
+    "View Budget Details with Funds Check Results",
+    "View Negotiation Details from Requisitions Using a Redwood Page",
+    "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+    "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing"
+  ]
+}

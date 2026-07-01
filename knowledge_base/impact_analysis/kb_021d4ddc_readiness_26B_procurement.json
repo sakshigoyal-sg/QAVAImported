@@ -1,0 +1,280 @@
+{
+  "kb_id": "021d4ddc",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:42:36.934875+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Procurement",
+    "product": "Procurement",
+    "area": "scm",
+    "feature_count": 55,
+    "module_count": 9
+  },
+  "summary": "Procurement 26B What's New: 55 features across 9 modules. 31 require opt-in/setup.",
+  "keywords": [
+    "Procurement",
+    "Procurement",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Collaboration Messaging",
+    "Common Procurement",
+    "Configure to Order",
+    "Procurement Contracts",
+    "Purchasing"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Collaboration Messaging",
+      "module": "Collaboration Messaging",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Collaboration Messaging.",
+      "affected_features": [
+        "AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities",
+        "Redwood: Configure Collaboration Messaging",
+        "Redwood: Define Processing Rules for B2B Messages",
+        "Redwood: Override Inbound Message Definitions",
+        "Redwood: Receive an Order from Oracle Configure, Price, Quote (CPQ)",
+        "Redwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities",
+        "Redwood: Configure Collaboration Messaging",
+        "Redwood: Define Processing Rules for B2B Messages",
+        "Redwood: Override Inbound Message Definitions",
+        "Redwood: Receive an Order from Oracle Configure, Price, Quote (CPQ)",
+        "Redwood: Set up Supplier and Customer Collaboration Messaging Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Common Procurement",
+      "module": "Common Procurement",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Common Procurement.",
+      "affected_features": [
+        "Integrate and Extend Procurement Using REST Resources",
+        "Redwood: Set Up Purchasing"
+      ],
+      "key_changes": [
+        "Integrate and Extend Procurement Using REST Resources",
+        "Redwood: Set Up Purchasing"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Configure to Order",
+      "module": "Configure to Order",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Configure to Order.",
+      "affected_features": [
+        "Redwood: Manage Configured Items and Review Their Structures",
+        "AI Agent: Configuration Advisor"
+      ],
+      "key_changes": [
+        "Redwood: Manage Configured Items and Review Their Structures",
+        "AI Agent: Configuration Advisor"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Procurement Contracts",
+      "module": "Procurement Contracts",
+      "severity": "Low",
+      "severity_justification": "5 features, 4 require opt-in.",
+      "impact_description": "5 new features in Procurement Contracts.",
+      "affected_features": [
+        "Author Contract Terms with AI Powered Word Add-In",
+        "Automatically Generate Purchasing Change Orders for Contract Amendments",
+        "Contracts AI Counsel",
+        "Redwood: Manage Structured Terms, Notes and Related Contracts",
+        "Selected Procurement Contracts and Enterprise Contracts Bug Fixes in This Update"
+      ],
+      "key_changes": [
+        "Author Contract Terms with AI Powered Word Add-In",
+        "Automatically Generate Purchasing Change Orders for Contract Amendments",
+        "Contracts AI Counsel",
+        "Redwood: Manage Structured Terms, Notes and Related Contracts",
+        "Selected Procurement Contracts and Enterprise Contracts Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Purchasing",
+      "module": "Purchasing",
+      "severity": "Low",
+      "severity_justification": "20 features, 3 require opt-in.",
+      "impact_description": "20 new features in Purchasing.",
+      "affected_features": [
+        "AI Agent: Purchase Order Status Advisor",
+        "Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions",
+        "Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer",
+        "Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring",
+        "Redwood: Create and Edit Purchase Orders with Supply Chain Financial Orchestration",
+        "Redwood: Duplicate a Purchase Order or Its Lines When Editing the Purchase Order",
+        "Redwood: Edit Delivery Information on Multiple Purchase Order Schedules",
+        "Redwood: Manage Approved Supplier Lists",
+        "Redwood: Manage Purchase Agreements as a Catalog Administrator",
+        "Redwood: Navigate to Master Contracts from Purchasing Documents"
+      ],
+      "key_changes": [
+        "AI Agent: Purchase Order Status Advisor",
+        "Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions",
+        "Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer",
+        "Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring",
+        "Redwood: Create and Edit Purchase Orders with Supply Chain Financial Orchestration",
+        "Redwood: Duplicate a Purchase Order or Its Lines When Editing the Purchase Order",
+        "Redwood: Edit Delivery Information on Multiple Purchase Order Schedules",
+        "Redwood: Manage Approved Supplier Lists",
+        "Redwood: Manage Purchase Agreements as a Catalog Administrator",
+        "Redwood: Navigate to Master Contracts from Purchasing Documents",
+        "Redwood: Navigate to Source Agreements from a Purchase Order",
+        "Redwood: Process Credit Requisition Lines into Purchase Orders",
+        "Redwood: Recalculate the Latest Purchase Order Prices from Blanket Agreement Lines",
+        "Redwood: Renegotiate Blanket Purchase Agreements",
+        "Redwood: Search When Editing Purchase Orders",
+        "Redwood: Upload Agreement Lines",
+        "Redwood: Use Extensibility Capabilities",
+        "Redwood: View Budget Details with Funds Check Results",
+        "Redwood: View an Expired Status for Inactive Purchase Agreements",
+        "Selected Purchasing Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Sourcing",
+      "module": "Sourcing",
+      "severity": "Low",
+      "severity_justification": "13 features, 11 require opt-in.",
+      "impact_description": "13 new features in Sourcing.",
+      "affected_features": [
+        "AI Agent: Autonomous Sourcing Assistant Enhancements",
+        "AI Agent: Research Suppliers with AI",
+        "AI Agentic App: Sourcing Command Center",
+        "Redwood: Capture New Supplier Items in Negotiations",
+        "Redwood: Change Negotiation Outcome During Award",
+        "Redwood: Confidence Rating for Suppliers Suggested by Oracle AI",
+        "Redwood: Delete Negotiations",
+        "Redwood: Manage Large Negotiations",
+        "Redwood: Negotiate Retainage for Services",
+        "Redwood: Reopen Award Decision"
+      ],
+      "key_changes": [
+        "AI Agent: Autonomous Sourcing Assistant Enhancements",
+        "AI Agent: Research Suppliers with AI",
+        "AI Agentic App: Sourcing Command Center",
+        "Redwood: Capture New Supplier Items in Negotiations",
+        "Redwood: Change Negotiation Outcome During Award",
+        "Redwood: Confidence Rating for Suppliers Suggested by Oracle AI",
+        "Redwood: Delete Negotiations",
+        "Redwood: Manage Large Negotiations",
+        "Redwood: Negotiate Retainage for Services",
+        "Redwood: Reopen Award Decision",
+        "Redwood: Update Blanket Purchase Agreement from Award",
+        "Redwood: Use Additional Capabilities in Negotiations",
+        "Redwood: Award by Spreadsheet and Add Award Attachments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 11
+    },
+    {
+      "module_name": "Supplier Model",
+      "module": "Supplier Model",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Supplier Model.",
+      "affected_features": [
+        "Redwood: Enhance Supplier Bank Account and Transaction Tax Management",
+        "Redwood: Register Suppliers with Trusted Data from Moody's",
+        "Redwood: Support Business Rules for Business Classifications in Supplier Registration"
+      ],
+      "key_changes": [
+        "Redwood: Enhance Supplier Bank Account and Transaction Tax Management",
+        "Redwood: Register Suppliers with Trusted Data from Moody's",
+        "Redwood: Support Business Rules for Business Classifications in Supplier Registration"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Supplier Qualification Management",
+      "module": "Supplier Qualification Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Supplier Qualification Management.",
+      "affected_features": [
+        "Redwood: Create Qualification Initiatives",
+        "Redwood: Monitor Qualification Initiatives"
+      ],
+      "key_changes": [
+        "Redwood: Create Qualification Initiatives",
+        "Redwood: Monitor Qualification Initiatives"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+        "Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows"
+      ],
+      "key_changes": [
+        "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+        "Use Supply Chain Orchestration to Support Contract Manufacturing for Process Manufacturing In Your Plan-to-Produce Flows"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Collaboration Messaging",
+    "Common Procurement",
+    "Configure to Order",
+    "Procurement Contracts",
+    "Purchasing",
+    "Sourcing",
+    "Supplier Model",
+    "Supplier Qualification Management",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Collaboration Messaging changes and run regression tests.",
+    "Review Common Procurement changes and run regression tests.",
+    "Review Configure to Order changes and run regression tests.",
+    "Review Procurement Contracts changes and run regression tests.",
+    "Review Purchasing changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Procurement 26B delivers 55 new features and enhancements across 9 functional areas. AI-driven features: 14. Features requiring opt-in or setup: 31.",
+  "ai_capabilities": [
+    "AI Agent: B2B Message Converter - Enrich Workflow Features Along with Upload and Download Capabilities",
+    "AI Agent: Configuration Advisor",
+    "Author Contract Terms with AI Powered Word Add-In",
+    "Contracts AI Counsel",
+    "AI Agent: Purchase Order Status Advisor",
+    "Redwood: Create and Edit Purchase Orders with Supply Chain Financial Orchestration",
+    "Redwood: View Budget Details with Funds Check Results",
+    "AI Agent: Autonomous Sourcing Assistant Enhancements",
+    "AI Agent: Research Suppliers with AI",
+    "AI Agentic App: Sourcing Command Center"
+  ]
+}

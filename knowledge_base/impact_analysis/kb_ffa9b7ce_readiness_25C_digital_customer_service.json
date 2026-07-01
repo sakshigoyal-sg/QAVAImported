@@ -1,0 +1,80 @@
+{
+  "kb_id": "ffa9b7ce",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:47:00.063066+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Digital Customer Service",
+    "area": "service",
+    "feature_count": 5,
+    "module_count": 2
+  },
+  "summary": "Digital Customer Service 25C What's New: 5 features across 2 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Digital Customer Service",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Digital Customer Service"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Digital Customer Service",
+      "module": "Digital Customer Service",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Digital Customer Service.",
+      "affected_features": [
+        "Depot repair RMA List and Detail View in DCS Portal",
+        "Embedded Service 25C Enhancements",
+        "SMS & WhatsApp For Fusion Service",
+        "Social Login Support in DCS Sign-In component"
+      ],
+      "key_changes": [
+        "Depot repair RMA List and Detail View in DCS Portal",
+        "Embedded Service 25C Enhancements",
+        "SMS & WhatsApp For Fusion Service",
+        "Social Login Support in DCS Sign-In component"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Digital Customer Service"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Digital Customer Service changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Digital Customer Service 25C delivers 5 new features and enhancements across 2 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Depot repair RMA List and Detail View in DCS Portal"
+  ]
+}

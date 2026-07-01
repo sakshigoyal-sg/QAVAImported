@@ -1,0 +1,198 @@
+{
+  "kb_id": "aa97f974",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:43:13.213636+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "All",
+    "product": "Common Technologies",
+    "area": "common",
+    "feature_count": 18,
+    "module_count": 8
+  },
+  "summary": "Common Technologies 25C What's New: 18 features across 8 modules. 10 require opt-in/setup.",
+  "keywords": [
+    "Common Technologies",
+    "All",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Applications Security",
+    "Approvals and Notifications",
+    "Configuration and Extensibility",
+    "Fusion AI"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Applications Security",
+      "module": "Applications Security",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Applications Security.",
+      "affected_features": [
+        "Enable Multifactor Authentication (MFA)"
+      ],
+      "key_changes": [
+        "Enable Multifactor Authentication (MFA)"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Approvals and Notifications",
+      "module": "Approvals and Notifications",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Approvals and Notifications.",
+      "affected_features": [
+        "Approvals Work Area: New Features"
+      ],
+      "key_changes": [
+        "Approvals Work Area: New Features"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Configuration and Extensibility",
+      "module": "Configuration and Extensibility",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Configuration and Extensibility.",
+      "affected_features": [
+        "New Page to Resolve Unsupported EL Expressions Used in Navigation Entries",
+        "Oracle Visual Builder Studio"
+      ],
+      "key_changes": [
+        "New Page to Resolve Unsupported EL Expressions Used in Navigation Entries",
+        "Oracle Visual Builder Studio"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Fusion AI",
+      "module": "Fusion AI",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Fusion AI.",
+      "affected_features": [
+        "AI Agent Studio for Oracle Fusion Cloud Applications",
+        "Explore AI Agents for Oracle Fusion Cloud Applications"
+      ],
+      "key_changes": [
+        "AI Agent Studio for Oracle Fusion Cloud Applications",
+        "Explore AI Agents for Oracle Fusion Cloud Applications"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Journeys",
+      "module": "Journeys",
+      "severity": "Low",
+      "severity_justification": "6 features, 5 require opt-in.",
+      "impact_description": "6 new features in Journeys.",
+      "affected_features": [
+        "Additional Context Support to Preview Guided Journeys",
+        "Agent Workflows Supported for External Guided Journeys",
+        "Background Image Supported for Guided Journey Tasks",
+        "Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+        "Workflow Agent Subtask Type in Guided Journeys for Redwood Pages",
+        "Compact Banner for Guided Journey Enabled by Default on Redwood Pages"
+      ],
+      "key_changes": [
+        "Additional Context Support to Preview Guided Journeys",
+        "Agent Workflows Supported for External Guided Journeys",
+        "Background Image Supported for Guided Journey Tasks",
+        "Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+        "Workflow Agent Subtask Type in Guided Journeys for Redwood Pages",
+        "Compact Banner for Guided Journey Enabled by Default on Redwood Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Reporting and Analytics",
+      "module": "Reporting and Analytics",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Reporting and Analytics.",
+      "affected_features": [
+        "Deprecated and New BI View Objects in Oracle BI Cloud Connector",
+        "What's notable and different in Oracle Transactional Business Intelligence"
+      ],
+      "key_changes": [
+        "Deprecated and New BI View Objects in Oracle BI Cloud Connector",
+        "What's notable and different in Oracle Transactional Business Intelligence"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "User Experience",
+      "module": "User Experience",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in User Experience.",
+      "affected_features": [
+        "Updated Oracle ADF Desktop Integration Add-In",
+        "Changes in Oracle Fusion Cloud Applications Sign In Page",
+        "The Default Currency for Latvia Territory is Changed to Euro on Set Preferences Work Area"
+      ],
+      "key_changes": [
+        "Updated Oracle ADF Desktop Integration Add-In",
+        "Changes in Oracle Fusion Cloud Applications Sign In Page",
+        "The Default Currency for Latvia Territory is Changed to Euro on Set Preferences Work Area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Applications Security",
+    "Approvals and Notifications",
+    "Configuration and Extensibility",
+    "Fusion AI",
+    "Journeys",
+    "Reporting and Analytics",
+    "User Experience"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Applications Security changes and run regression tests.",
+    "Review Approvals and Notifications changes and run regression tests.",
+    "Review Configuration and Extensibility changes and run regression tests.",
+    "Review Fusion AI changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Common Technologies 25C delivers 18 new features and enhancements across 8 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 10.",
+  "ai_capabilities": [
+    "AI Agent Studio for Oracle Fusion Cloud Applications",
+    "Explore AI Agents for Oracle Fusion Cloud Applications",
+    "Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages"
+  ]
+}

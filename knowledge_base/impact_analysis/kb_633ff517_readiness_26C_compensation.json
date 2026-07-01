@@ -1,0 +1,97 @@
+{
+  "kb_id": "633ff517",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:42:00.347895+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Compensation",
+    "area": "hcm",
+    "feature_count": 14,
+    "module_count": 2
+  },
+  "summary": "Compensation 26C What's New: 14 features across 2 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Compensation",
+    "HCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Compensation",
+    "Transactional Business Intelligence Enterprise for Compensation"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Compensation",
+      "module": "Compensation",
+      "severity": "Low",
+      "severity_justification": "12 features, 6 require opt-in.",
+      "impact_description": "12 new features in Compensation.",
+      "affected_features": [
+        "Redwood Experience for Workforce Compensation Worksheet",
+        "Total Compensation Statement: Redwood Experience for Generate Printable Statements",
+        "Total Compensation Statement: Redwood Experience for Monitor Processes",
+        "Total Compensation Statement: Redwood Experience for Printable Statement Template",
+        "Total Compensation Statement: Redwood Experience for Statement Definitions",
+        "Workforce Compensation Analyst AI Agent",
+        "Workforce Compensation Change in Alerts for Managers",
+        "Configurable Business Title Switcher Introduction in Compensation Pages",
+        "Enhancements to Redwood Individual Compensation Extensibility",
+        "Enhancements to Redwood Salary, Compensation History Extensibility"
+      ],
+      "key_changes": [
+        "Redwood Experience for Workforce Compensation Worksheet",
+        "Total Compensation Statement: Redwood Experience for Generate Printable Statements",
+        "Total Compensation Statement: Redwood Experience for Monitor Processes",
+        "Total Compensation Statement: Redwood Experience for Printable Statement Template",
+        "Total Compensation Statement: Redwood Experience for Statement Definitions",
+        "Workforce Compensation Analyst AI Agent",
+        "Workforce Compensation Change in Alerts for Managers",
+        "Configurable Business Title Switcher Introduction in Compensation Pages",
+        "Enhancements to Redwood Individual Compensation Extensibility",
+        "Enhancements to Redwood Salary, Compensation History Extensibility",
+        "HSDL and Migration Support for Calculation Type Simple Component",
+        "Setup and Maintenance Links Launch Redwood Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Transactional Business Intelligence Enterprise for Compensation",
+      "module": "Transactional Business Intelligence Enterprise for Compensation",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Transactional Business Intelligence Enterprise for Compensation.",
+      "affected_features": [
+        "Introducing the Total Compensation Statements Setup Subject Area",
+        "Reporting on Workforce Compensation Custom Segment Date Columns"
+      ],
+      "key_changes": [
+        "Introducing the Total Compensation Statements Setup Subject Area",
+        "Reporting on Workforce Compensation Custom Segment Date Columns"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Compensation",
+    "Transactional Business Intelligence Enterprise for Compensation"
+  ],
+  "recommended_actions": [
+    "Review Compensation changes and run regression tests.",
+    "Review Transactional Business Intelligence Enterprise for Compensation changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Compensation 26C delivers 14 new features and enhancements across 2 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "Workforce Compensation Analyst AI Agent",
+    "Setup and Maintenance Links Launch Redwood Pages"
+  ]
+}

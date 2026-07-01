@@ -1,0 +1,532 @@
+{
+  "kb_id": "329bf8f8-5a56-474d-8dcc-c8e53d77ae89",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-01T01:57:50.667900+00:00",
+  "source": "auto_save",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-09-29T01:57:50.667906+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Projects",
+    "oracle_release": "26B",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26b",
+    "accounts payable",
+    "billing",
+    "breaking",
+    "budgeting",
+    "costing",
+    "general ledger",
+    "grants",
+    "otbi",
+    "project",
+    "project accounting",
+    "project billing",
+    "project costing",
+    "project portfolio",
+    "projects",
+    "resource",
+    "resource management",
+    "security console",
+    "task",
+    "time and labor"
+  ],
+  "summary": {
+    "total_impacted_modules": 8,
+    "high_severity_count": 12,
+    "breaking_changes": 1,
+    "elapsed_seconds": 85.9
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Project Billing",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to revenue recognition and accounting",
+      "impact_description": "The introduction of AI-assisted revenue recognition under ASC 606 will change the way revenue is recognized and accounted for in Project Billing. This will have a significant impact on business processes and require careful evaluation and planning.",
+      "affected_features": [
+        "Project Billing",
+        "Revenue Recognition"
+      ],
+      "key_changes": [
+        "Introduction of AI-assisted revenue recognition under ASC 606"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Project Billing > Revenue Recognition",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Resource Management",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": false,
+      "regression_risk_reason": "",
+      "impact_description": "The introduction of AI resource demand prediction will provide more accurate predictions of resource demand, but will not have a significant impact on business processes.",
+      "affected_features": [
+        "Resource Management"
+      ],
+      "key_changes": [
+        "Introduction of AI resource demand prediction"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Resource Management > Resource Planning",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Time and Labor",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": true,
+      "change_type": "New Feature",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to timecard validation and payroll processing",
+      "impact_description": "The introduction of automated timecard validation will change the way timecards are validated and processed, and will have a significant impact on business processes and payroll.",
+      "affected_features": [
+        "Time and Labor",
+        "Payroll"
+      ],
+      "key_changes": [
+        "Introduction of automated timecard validation"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Time and Labor > Timecard Management",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Changes to journal entry processing and integration with Project Billing",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to journal entry processing and integration with Project Billing",
+      "impact_description": "The changes to journal entry processing and integration with Project Billing will have a significant impact on business processes and require careful evaluation and planning.",
+      "affected_features": [
+        "General Ledger",
+        "Journal Entry"
+      ],
+      "key_changes": [
+        "Changes to journal entry processing and integration with Project Billing"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > General Ledger > Journal Entry",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Accounts Payable",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "Changes to invoice processing and integration with Project Billing",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "Changes to invoice processing and integration with Project Billing",
+      "impact_description": "The changes to invoice processing and integration with Project Billing will have a significant impact on business processes and require careful evaluation and planning.",
+      "affected_features": [
+        "Accounts Payable",
+        "Invoice Processing"
+      ],
+      "key_changes": [
+        "Changes to invoice processing and integration with Project Billing"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Accounts Payable > Invoice Processing",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Project Costing",
+      "pillar": "Projects",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Opt-in Required",
+      "opt_in_required": true,
+      "regression_risk": false,
+      "regression_risk_reason": "",
+      "impact_description": "The introduction of real-time budget vs actual alerts will provide more accurate and timely alerts, but will not have a significant impact on business processes.",
+      "affected_features": [
+        "Project Costing"
+      ],
+      "key_changes": [
+        "Introduction of real-time budget vs actual alerts"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Project Costing > Budgeting",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Security Console",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "",
+      "impact_description": "The changes to security and access controls will improve the overall security of the system, but will not have a significant impact on business processes.",
+      "affected_features": [
+        "Security Console",
+        "Access Controls"
+      ],
+      "key_changes": [
+        "Changes to security and access controls"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > Security Console > Access Controls",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    },
+    {
+      "module_name": "OTBI",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": false,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": false,
+      "regression_risk_reason": "",
+      "impact_description": "The changes to reporting and analytics will improve the overall reporting capabilities of the system, but will not have a significant impact on business processes.",
+      "affected_features": [
+        "OTBI",
+        "Reporting"
+      ],
+      "key_changes": [
+        "Changes to reporting and analytics"
+      ],
+      "effort_estimate": "Low",
+      "navigation_path": "Navigator > OTBI > Reporting",
+      "source_citation": "Oracle Readiness URL",
+      "risk_score": 3,
+      "risk_level": "Medium",
+      "risk_score_label": "3/5 \u2014 Medium"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Project Billing",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "Introduction of AI-assisted revenue recognition under ASC 606 requires changes to Project Billing configuration",
+      "action_required": "Update Project Billing configuration to enable AI-assisted revenue recognition",
+      "module": "Project Billing",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Project Billing > Configuration",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "Resource Management",
+      "severity": "High",
+      "strategic_impact": "Medium",
+      "description": "Introduction of AI resource demand prediction requires changes to Resource Management configuration",
+      "action_required": "Update Resource Management configuration to enable AI resource demand prediction",
+      "module": "Resource Management",
+      "opt_in_required": true,
+      "navigation_path": "Navigator > Resource Management > Configuration",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "Time and Labor",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "Introduction of automated timecard validation requires changes to Time and Labor configuration",
+      "action_required": "Update Time and Labor configuration to enable automated timecard validation",
+      "module": "Time and Labor",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Time and Labor > Configuration",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "config_area": "General Ledger",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "Changes to journal entry processing and integration with Project Billing require changes to General Ledger configuration",
+      "action_required": "Update General Ledger configuration to enable changes to journal entry processing and integration with Project Billing",
+      "module": "General Ledger",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > General Ledger > Configuration",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "Project Billing API",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "Introduction of AI-assisted revenue recognition under ASC 606 requires changes to Project Billing API",
+      "recommended_action": "Update Project Billing API to enable AI-assisted revenue recognition",
+      "module": "Project Billing",
+      "affected_systems": [
+        "Project Billing"
+      ],
+      "regression_risk": true,
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "integration_name": "Resource Management API",
+      "severity": "High",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "Introduction of AI resource demand prediction requires changes to Resource Management API",
+      "recommended_action": "Update Resource Management API to enable AI resource demand prediction",
+      "module": "Resource Management",
+      "affected_systems": [
+        "Resource Management"
+      ],
+      "regression_risk": false,
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Project Billing > Revenue Recognition",
+      "priority": "P1",
+      "rationale": "Introduction of AI-assisted revenue recognition under ASC 606 requires thorough testing of revenue recognition and accounting",
+      "test_scope": "Test revenue recognition and accounting for various project scenarios",
+      "test_scenarios": [
+        "Test revenue recognition for fixed-price projects",
+        "Test revenue recognition for time-and-materials projects"
+      ],
+      "estimated_cycles": 3,
+      "module": "Project Billing",
+      "linked_finding": "Project Billing",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Time and Labor > Timecard Management",
+      "priority": "P1",
+      "rationale": "Introduction of automated timecard validation requires thorough testing of timecard management and payroll processing",
+      "test_scope": "Test timecard management and payroll processing for various employee scenarios",
+      "test_scenarios": [
+        "Test timecard validation for hourly employees",
+        "Test timecard validation for salaried employees"
+      ],
+      "estimated_cycles": 3,
+      "module": "Time and Labor",
+      "linked_finding": "Time and Labor",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Project Billing > Project Revenue Recognition",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The introduction of AI-assisted revenue recognition under ASC 606 will change the way revenue is recognized and accounted for in Project Billing. This will have a significant impact on business proces",
+      "test_scope": "Verify Project Revenue Recognition in Project Billing after  upgrade. Test all scenarios identified in: The introduction of AI-assisted revenue recognition under ASC 606 will change the way revenue is recognized and accounted for in Project Billing. This will have a significant impact on business proces. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Introduction of AI-assisted revenue recognition under ASC 606 in Project Billing \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Project Billing \u2014 validate all existing configurations still function correctly",
+        "Test Project Revenue Recognition with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Project Billing",
+      "linked_finding": "Project Billing",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Project Billing > Grant Billing",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The introduction of AI-assisted revenue recognition under ASC 606 will change the way revenue is recognized and accounted for in Project Billing. This will have a significant impact on business proces",
+      "test_scope": "Verify Grant Billing in Project Billing after  upgrade. Test all scenarios identified in: The introduction of AI-assisted revenue recognition under ASC 606 will change the way revenue is recognized and accounted for in Project Billing. This will have a significant impact on business proces. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Introduction of AI-assisted revenue recognition under ASC 606 in Project Billing \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Project Billing \u2014 validate all existing configurations still function correctly",
+        "Test Grant Billing with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Project Billing",
+      "linked_finding": "Project Billing",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Resource Management > End-to-End Transaction Flow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The introduction of AI resource demand prediction will provide more accurate predictions of resource demand, but will not have a significant impact on business processes.",
+      "test_scope": "Verify End-to-End Transaction Flow in Resource Management after  upgrade. Test all scenarios identified in: The introduction of AI resource demand prediction will provide more accurate predictions of resource demand, but will not have a significant impact on business processes.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Introduction of AI resource demand prediction in Resource Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Resource Management \u2014 validate all existing configurations still function correctly",
+        "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Resource Management",
+      "linked_finding": "Resource Management",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "area": "Resource Management > Integration Points Validation",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The introduction of AI resource demand prediction will provide more accurate predictions of resource demand, but will not have a significant impact on business processes.",
+      "test_scope": "Verify Integration Points Validation in Resource Management after  upgrade. Test all scenarios identified in: The introduction of AI resource demand prediction will provide more accurate predictions of resource demand, but will not have a significant impact on business processes.. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify Introduction of AI resource demand prediction in Resource Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Resource Management \u2014 validate all existing configurations still function correctly",
+        "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Resource Management",
+      "linked_finding": "Resource Management",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Update Project Billing Configuration",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Update Project Billing configuration to enable AI-assisted revenue recognition under ASC 606",
+      "owner_role": "Project Billing Administrator",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Project Billing",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Update Resource Management Configuration",
+      "priority": "Short-Term",
+      "category": "Configuration",
+      "description": "Update Resource Management configuration to enable AI resource demand prediction",
+      "owner_role": "Resource Management Administrator",
+      "effort": "Medium",
+      "due_before_go_live": false,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Resource Management",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: Project Billing",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "High-severity finding in Project Billing: The introduction of AI-assisted revenue recognition under ASC 606 will change the way revenue is recognized and accounted for in Project Billing. This will have a significant impact on business processes and require careful evaluation and planning.\n\nRequired changes:\n\u2022 Introduction of AI-assisted revenue recognition under ASC 606",
+      "owner_role": "Oracle Projects Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Project Billing",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Resource Management",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Resource Management: The introduction of AI resource demand prediction will provide more accurate predictions of resource demand, but will not have a significant impact on business processes.\n\nRequired changes:\n\u2022 Introduction of AI resource demand prediction",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Low",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Resource Management",
+      "source_citation": "Oracle Readiness URL"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Time and Labor",
+      "priority": "Immediate",
+      "category": "Testing",
+      "description": "High-severity finding in Time and Labor: The introduction of automated timecard validation will change the way timecards are validated and processed, and will have a significant impact on business processes and payroll.\n\nRequired changes:\n\u2022 Introduction of automated timecard validation",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Time and Labor",
+      "source_citation": "Oracle Readiness URL"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26B release introduces significant changes to the Projects pillar, including AI-assisted revenue recognition under ASC 606, AI resource demand prediction, and automated timecard validation. These changes have a high impact on business processes and require careful evaluation and planning. The overall risk of this release is High, and it is recommended to update Project Billing configuration, Resource Management configuration, and test revenue recognition and timecard management thoroughly before going live."
+}

@@ -1,0 +1,80 @@
+{
+  "kb_id": "052eebde",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:42:03.344892+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Dynamic Skills",
+    "area": "hcm",
+    "feature_count": 5,
+    "module_count": 2
+  },
+  "summary": "Dynamic Skills 26C What's New: 5 features across 2 modules. 5 require opt-in/setup.",
+  "keywords": [
+    "Dynamic Skills",
+    "HCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Skill Center",
+    "Team Skills"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Skill Center",
+      "module": "Skill Center",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Skill Center.",
+      "affected_features": [
+        "Redwood: Display Side Panel for Adding Skills",
+        "Redwood: New Administrator Skills Center Experience",
+        "Redwood: New Employee Skills Center Experience",
+        "Redwood: New Manager Skills Center Experience"
+      ],
+      "key_changes": [
+        "Redwood: Display Side Panel for Adding Skills",
+        "Redwood: New Administrator Skills Center Experience",
+        "Redwood: New Employee Skills Center Experience",
+        "Redwood: New Manager Skills Center Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Team Skills",
+      "module": "Team Skills",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Team Skills.",
+      "affected_features": [
+        "AI Agent: Intelligent Talent Profile Search for Team Skills Center"
+      ],
+      "key_changes": [
+        "AI Agent: Intelligent Talent Profile Search for Team Skills Center"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Skill Center",
+    "Team Skills"
+  ],
+  "recommended_actions": [
+    "Review Skill Center changes and run regression tests.",
+    "Review Team Skills changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Dynamic Skills 26C delivers 5 new features and enhancements across 2 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 5.",
+  "ai_capabilities": [
+    "AI Agent: Intelligent Talent Profile Search for Team Skills Center"
+  ]
+}

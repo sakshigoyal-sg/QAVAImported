@@ -1,0 +1,333 @@
+{
+  "scenario_type": "H2R",
+  "name": "Hire-to-Retire",
+  "release": "26B",
+  "description": "Employee lifecycle from job requisition and offer through onboarding, payroll, benefits, absence management, and eventual termination in Oracle Fusion HCM 26B.",
+  "business_context": "This scenario validates the entire employee lifecycle across Oracle Fusion HCM pillars. It confirms that a new hire can be recruited, onboarded, enrolled in benefits, processed through payroll, managed for absences, and finally terminated with correct final pay — with all HR and financial data consistent throughout.",
+  "total_steps": 33,
+  "modules": [
+    "Recruiting",
+    "HR",
+    "Benefits",
+    "Payroll",
+    "Absence Management",
+    "Compensation",
+    "Talent Management"
+  ],
+  "personas": [
+    "Recruiter",
+    "Hiring Manager",
+    "HR Specialist",
+    "Benefits Administrator",
+    "Payroll Manager",
+    "Employee"
+  ],
+  "test_data": {
+    "Position": "Senior Oracle Consultant — Grade 5",
+    "Department": "IT Operations — Vision Corporation",
+    "Location": "San Francisco, CA",
+    "Salary": "120,000 USD Annual",
+    "Start Date": "01/15/2026",
+    "Payroll": "Monthly Payroll — US LDG",
+    "Benefits Program": "US Benefits Program — Medical PPO + Dental",
+    "Employee Name": "Alex Morgan (Test)"
+  },
+  "phases": [
+    {
+      "phase_no": 1,
+      "phase_name": "Job Requisition & Posting",
+      "module": "Recruiting",
+      "navigation": "Navigator > My Team > Recruiting > Job Requisitions",
+      "business_purpose": "Recruiter creates and publishes the job requisition; hiring manager approves.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in as Recruiter; navigate to My Team > Recruiting > Job Requisitions",
+          "navigation": "Navigator > My Team > Recruiting",
+          "expected_result": "Recruiting workspace opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Create Job Requisition'; select Position: Senior Oracle Consultant, Department: IT Operations, Location: San Francisco",
+          "navigation": "Create Job Requisition",
+          "expected_result": "Requisition form opens with position details defaulted"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter Requisition details: Number of Openings 1, Target Hire Date 01/15/2026, Salary Range 100,000–130,000",
+          "navigation": "Job Requisition > Details",
+          "expected_result": "All fields accepted without errors"
+        },
+        {
+          "step_no": 4,
+          "action": "Add job description and screening questions; set Job Posting: Internal & External",
+          "navigation": "Job Requisition > Job Posting",
+          "expected_result": "Posting configured for both channels"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Submit for Approval' and send to Hiring Manager",
+          "navigation": "Job Requisition",
+          "expected_result": "Requisition status: Pending Approval; Hiring Manager notified"
+        },
+        {
+          "step_no": 6,
+          "action": "Hiring Manager approves the requisition from Worklist notification",
+          "navigation": "Navigator > Worklist",
+          "expected_result": "Requisition status: Open — Approved; posted to career site"
+        }
+      ],
+      "expected_outcome": "Job Requisition is approved and posted.",
+      "handoff_to_next": "Requisition number passed to Recruiting for candidate management"
+    },
+    {
+      "phase_no": 2,
+      "phase_name": "Candidate Management & Offer",
+      "module": "Recruiting",
+      "navigation": "Navigator > My Team > Recruiting > Candidates",
+      "business_purpose": "Recruiter manages candidates through pipeline stages and extends an offer.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Open the Job Requisition and navigate to Candidate Pipeline",
+          "navigation": "Job Requisition > Candidate Pipeline",
+          "expected_result": "Pipeline stages visible (New, Screen, Interview, Offer, Hired)"
+        },
+        {
+          "step_no": 2,
+          "action": "Add candidate Alex Morgan (Test) to the pipeline; upload CV",
+          "navigation": "Candidate Pipeline > New",
+          "expected_result": "Candidate added to New stage"
+        },
+        {
+          "step_no": 3,
+          "action": "Move candidate through screening and interview stages; record interview feedback: Recommended",
+          "navigation": "Candidate Pipeline > Interview",
+          "expected_result": "Candidate progresses to Offer stage"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Create Offer'; enter Offer Details: Grade 5, Salary 120,000 USD, Start Date 01/15/2026",
+          "navigation": "Candidate > Create Offer",
+          "expected_result": "Offer letter generated with entered details"
+        },
+        {
+          "step_no": 5,
+          "action": "Send offer to candidate; record candidate acceptance",
+          "navigation": "Candidate > Offer > Send",
+          "expected_result": "Offer status: Accepted; candidate moves to Hired stage"
+        },
+        {
+          "step_no": 6,
+          "action": "Initiate new hire action — creates pending worker record for HR onboarding",
+          "navigation": "Candidate > Hire",
+          "expected_result": "Hire action triggered; HR receives notification to complete onboarding"
+        }
+      ],
+      "expected_outcome": "Candidate Alex Morgan hired; pending worker record created for HR.",
+      "handoff_to_next": "Hire action triggers HR onboarding in HCM"
+    },
+    {
+      "phase_no": 3,
+      "phase_name": "HR Onboarding & Worker Record",
+      "module": "HR",
+      "navigation": "Navigator > My Team > Workforce Management > Person Management",
+      "business_purpose": "HR Specialist completes onboarding, creates the employee record, and assigns HR data.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in as HR Specialist; navigate to My Team > Person Management",
+          "navigation": "Navigator > My Team > Workforce Management",
+          "expected_result": "Person Management page opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Find pending hire Alex Morgan and open their record",
+          "navigation": "Person Management > Pending Workers",
+          "expected_result": "Pending Worker record shows offer details and Start Date 01/15/2026"
+        },
+        {
+          "step_no": 3,
+          "action": "Complete Hire action: enter Personal Information (address, SSN, contact), Employment Info, and Assignment Details",
+          "navigation": "Hire Action > Personal Details",
+          "expected_result": "All sections completed without errors; worker record created with Employee Number"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign Position: Senior Oracle Consultant, Grade: 5, Department: IT Operations, Manager: John Smith",
+          "navigation": "Hire Action > Employment Info",
+          "expected_result": "Assignment details saved; reporting hierarchy updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the Hire action",
+          "navigation": "Hire Action",
+          "expected_result": "Employee record is active from 01/15/2026; Employee Number assigned (e.g. EMP-26B-001); Org chart updated"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify employee is visible in Workforce Directory with correct assignment",
+          "navigation": "My Team > Workforce Directory",
+          "expected_result": "Alex Morgan listed under IT Operations; manager and position correct"
+        }
+      ],
+      "expected_outcome": "Employee record EMP-26B-001 created and active; visible in all HCM modules.",
+      "handoff_to_next": "Employee record available for Benefits enrollment and Payroll"
+    },
+    {
+      "phase_no": 4,
+      "phase_name": "Benefits Enrollment",
+      "module": "Benefits",
+      "navigation": "Navigator > My Team > Benefits > Person Enrollment",
+      "business_purpose": "Benefits Administrator enrolls the new employee in the US Benefits Program.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to My Team > Benefits > Person Enrollment; search for Alex Morgan",
+          "navigation": "Navigator > My Team > Benefits",
+          "expected_result": "Employee is found with Open Enrollment event triggered by the hire"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the enrollment event and select Program: US Benefits Program",
+          "navigation": "Person Enrollment > Life Events",
+          "expected_result": "Available plans are displayed: Medical, Dental, Vision, Life Insurance"
+        },
+        {
+          "step_no": 3,
+          "action": "Enroll in Medical PPO Plan, Coverage Level: Employee + Family; select Dental Basic",
+          "navigation": "Enrollment > Plan Selection",
+          "expected_result": "Plans selected; employee and employer contributions calculated"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter dependent information if applicable and confirm coverage elections",
+          "navigation": "Enrollment > Dependents",
+          "expected_result": "Dependents added; coverage confirmed"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Confirm and Submit Enrollment'",
+          "navigation": "Enrollment",
+          "expected_result": "Enrollment confirmed; effective 01/15/2026; payroll deductions scheduled"
+        }
+      ],
+      "expected_outcome": "Alex Morgan enrolled in Medical PPO + Dental; payroll deductions set up effective 01/15/2026.",
+      "handoff_to_next": "Benefits deductions feed into Payroll element entries"
+    },
+    {
+      "phase_no": 5,
+      "phase_name": "Payroll Processing",
+      "module": "Payroll",
+      "navigation": "Navigator > My Team > Payroll > Payroll Flows",
+      "business_purpose": "Payroll Manager runs monthly payroll including new employee Alex Morgan.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Navigate to My Team > Payroll > Payroll Flows",
+          "navigation": "Navigator > My Team > Payroll",
+          "expected_result": "Payroll Flows page opens"
+        },
+        {
+          "step_no": 2,
+          "action": "Verify Alex Morgan has salary element entry: Annual Salary 120,000; Monthly Earnings 10,000 USD",
+          "navigation": "Payroll > Element Entries > Alex Morgan",
+          "expected_result": "Salary element entry active from 01/15/2026"
+        },
+        {
+          "step_no": 3,
+          "action": "Submit 'Calculate Payroll' flow for Monthly Payroll — January 2026, Process Date 01/31/2026",
+          "navigation": "Payroll Flows > Submit a Flow",
+          "expected_result": "Calculate Payroll process submitted; process ID assigned"
+        },
+        {
+          "step_no": 4,
+          "action": "Monitor process until status: Completed Successfully",
+          "navigation": "Payroll Flows > Process Results",
+          "expected_result": "Calculate Payroll completes without errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Run 'Calculate QuickPay' for Alex Morgan to verify earnings: Gross 10,000 – Tax 2,500 – Benefits 450 = Net ~7,050",
+          "navigation": "Payroll > Calculate QuickPay",
+          "expected_result": "Payslip breakdown is accurate; benefits deductions match enrollment"
+        },
+        {
+          "step_no": 6,
+          "action": "Run 'Archive and Pay' to generate payslip and initiate bank transfer",
+          "navigation": "Payroll Flows > Archive Periodic Payroll Results",
+          "expected_result": "Payslip archived; payment instruction generated for Net Pay 7,050 USD"
+        }
+      ],
+      "expected_outcome": "Alex Morgan's first payslip processed: Gross 10,000, Net ~7,050 USD; bank transfer initiated.",
+      "handoff_to_next": "Payroll accounting journals transferred to GL"
+    },
+    {
+      "phase_no": 6,
+      "phase_name": "Absence Recording",
+      "module": "Absence Management",
+      "navigation": "Navigator > Me > Time and Absences > Absence Records",
+      "business_purpose": "Employee records an absence; manager approves; absence plan balance updated.",
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in as Alex Morgan; navigate to Me > Time and Absences > Absence Records",
+          "navigation": "Navigator > Me > Time and Absences",
+          "expected_result": "Absence Records page opens showing plan balances"
+        },
+        {
+          "step_no": 2,
+          "action": "Click 'Add' to create a new absence; select Type: Annual Leave, Start: 02/10/2026, End: 02/13/2026",
+          "navigation": "Absence Records > Add",
+          "expected_result": "Absence duration = 4 days; balance check passes (sufficient accrual)"
+        },
+        {
+          "step_no": 3,
+          "action": "Add reason/comment and click 'Submit'",
+          "navigation": "Absence Records",
+          "expected_result": "Absence submitted; status Pending Approval; manager notified"
+        },
+        {
+          "step_no": 4,
+          "action": "Manager approves the absence from Worklist notification",
+          "navigation": "Navigator > Worklist",
+          "expected_result": "Absence status: Approved; Annual Leave balance reduced by 4 days"
+        }
+      ],
+      "expected_outcome": "4-day absence approved; Annual Leave balance updated correctly.",
+      "handoff_to_next": "Approved absence impacts next payroll calculation"
+    }
+  ],
+  "business_checkpoints": [
+    {
+      "checkpoint": "Job Requisition Posted",
+      "module": "Recruiting",
+      "status_to_verify": "Open"
+    },
+    {
+      "checkpoint": "Candidate Hired",
+      "module": "Recruiting",
+      "status_to_verify": "Hired"
+    },
+    {
+      "checkpoint": "Employee Record Active",
+      "module": "HR",
+      "status_to_verify": "Active"
+    },
+    {
+      "checkpoint": "Benefits Enrolled",
+      "module": "Benefits",
+      "status_to_verify": "Enrolled"
+    },
+    {
+      "checkpoint": "First Payroll Processed",
+      "module": "Payroll",
+      "status_to_verify": "Completed"
+    },
+    {
+      "checkpoint": "Absence Approved",
+      "module": "Absence Management",
+      "status_to_verify": "Approved"
+    }
+  ]
+}

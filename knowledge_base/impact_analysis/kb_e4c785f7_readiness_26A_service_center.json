@@ -1,0 +1,115 @@
+{
+  "kb_id": "e4c785f7",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:57.678921+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Service Center",
+    "area": "service",
+    "feature_count": 25,
+    "module_count": 2
+  },
+  "summary": "Service Center 26A What's New: 25 features across 2 modules. 9 require opt-in/setup.",
+  "keywords": [
+    "Service Center",
+    "CX",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Service Center",
+    "Service Request Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Service Center",
+      "module": "Service Center",
+      "severity": "High",
+      "severity_justification": "23 features, 9 require opt-in.",
+      "impact_description": "23 new features in Service Center.",
+      "affected_features": [
+        "Automatically Flag Email Bounces or Out of Office Emails for Service Requests",
+        "Custom Smart Actions for Service Contact Page",
+        "Customizable Columns in the \u00e2\u0080\u009cMy Open Service Requests\u00e2\u0080\u009d Dashboard on the Service Home Page",
+        "Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges",
+        "Deliver Outbound Service Emails through Microsoft Exchange",
+        "Enhanced Activity Stream Message Filtering",
+        "Enhanced Service Contact Page Layout Flexibility",
+        "Global Function for AI Agent Integration in Oracle Fusion Service",
+        "Hide previous responses from the conversation replies in Service Center and Help Desk",
+        "IMPORTANT ANNOUNCEMENT - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion"
+      ],
+      "key_changes": [
+        "Automatically Flag Email Bounces or Out of Office Emails for Service Requests",
+        "Custom Smart Actions for Service Contact Page",
+        "Customizable Columns in the \u00e2\u0080\u009cMy Open Service Requests\u00e2\u0080\u009d Dashboard on the Service Home Page",
+        "Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges",
+        "Deliver Outbound Service Emails through Microsoft Exchange",
+        "Enhanced Activity Stream Message Filtering",
+        "Enhanced Service Contact Page Layout Flexibility",
+        "Global Function for AI Agent Integration in Oracle Fusion Service",
+        "Hide previous responses from the conversation replies in Service Center and Help Desk",
+        "IMPORTANT ANNOUNCEMENT - END OF LIFE NOTICE: Classic Sales and Service Experience in Fusion",
+        "Redwood Smart Picker: Configurable Record Limit",
+        "Support Scorecards on KPI and Custom Dashboards",
+        "UI Events Framework Support for Service Request Activity Objects: Task and Appointment",
+        "Unified work order flow using Oracle Fusion Field Service",
+        "Workflow Automation for Case Management",
+        "A single select menu to select Chat and Service Request availability",
+        "APIs to extract AI Agent Usage and Engagement Data",
+        "Change the Activity Stream Sort Order on the Service Request Details Page",
+        "Convenient Action Buttons for Your Favorite Case Actions",
+        "Display Date and Timestamp for the Activity Stream Entries in the Redwood Service Center UI",
+        "Enhancements to Service Request Creation Assistant",
+        "Natural Language Query support in Service Express Reports",
+        "Support AI-related insights in Service Express Reports"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 9
+    },
+    {
+      "module_name": "Service Request Management",
+      "module": "Service Request Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Service Request Management.",
+      "affected_features": [
+        "Provide Service Center and Help Desk surveys via conversational AI agents",
+        "Rapidly create Service Center and Help Desk surveys"
+      ],
+      "key_changes": [
+        "Provide Service Center and Help Desk surveys via conversational AI agents",
+        "Rapidly create Service Center and Help Desk surveys"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Service Center",
+    "Service Request Management"
+  ],
+  "recommended_actions": [
+    "Review Service Center changes and run regression tests.",
+    "Review Service Request Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Service Center 26A delivers 25 new features and enhancements across 2 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 9.",
+  "ai_capabilities": [
+    "Automatically Flag Email Bounces or Out of Office Emails for Service Requests",
+    "Define a Dynamic Link in an Email Notification that Navigates to Either Redwood or Classic UI Based on User Privileges",
+    "Deliver Outbound Service Emails through Microsoft Exchange",
+    "Global Function for AI Agent Integration in Oracle Fusion Service",
+    "A single select menu to select Chat and Service Request availability",
+    "APIs to extract AI Agent Usage and Engagement Data",
+    "Change the Activity Stream Sort Order on the Service Request Details Page",
+    "Support AI-related insights in Service Express Reports",
+    "Provide Service Center and Help Desk surveys via conversational AI agents"
+  ]
+}

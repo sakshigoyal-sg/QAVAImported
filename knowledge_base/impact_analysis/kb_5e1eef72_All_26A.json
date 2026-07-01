@@ -374,5 +374,10 @@
       ]
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud release 26A includes significant updates across all pillars, with a focus on Redwood enablement, improved security, and enhanced user experience. The overall risk rating is High, due to the significant changes and potential impact on business processes. The top three highest-risk areas are the changes to the Approval Management Engine rules, the updates to the Profile Options, and the new role-based access control features in the Security Console. The most critical immediate actions are to update the Approval Management Engine rules, update the Profile Options, and update the Security Console to support new role-based access control features. The estimated total testing effort is High, due to the significant changes and potential impact on business processes. The go/no-go recommendation is to proceed with the upgrade, but with careful planning and execution to ensure a smooth transition."
+  "executive_summary": "The Oracle Fusion Cloud release 26A includes significant updates across all pillars, with a focus on Redwood enablement, improved security, and enhanced user experience. The overall risk rating is High, due to the significant changes and potential impact on business processes. The top three highest-risk areas are the changes to the Approval Management Engine rules, the updates to the Profile Options, and the new role-based access control features in the Security Console. The most critical immediate actions are to update the Approval Management Engine rules, update the Profile Options, and update the Security Console to support new role-based access control features. The estimated total testing effort is High, due to the significant changes and potential impact on business processes. The go/no-go recommendation is to proceed with the upgrade, but with careful planning and execution to ensure a smooth transition.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-12T12:03:10.556471+00:00",
+  "usage_count": 0
 }

@@ -32,5 +32,10 @@
     "business_processes": [],
     "functional_requirements": []
   },
-  "test_cases": []
+  "test_cases": [],
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-15T03:51:25.378781+00:00",
+  "usage_count": 0
 }

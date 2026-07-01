@@ -1,0 +1,169 @@
+{
+  "kb_id": "da61d56f",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:30.361825+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Demand Management",
+    "area": "scm",
+    "feature_count": 36,
+    "module_count": 4
+  },
+  "summary": "Demand Management 25D What's New: 36 features across 4 modules. 19 require opt-in/setup.",
+  "keywords": [
+    "Demand Management",
+    "SCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Demand Management",
+    "Replenishment Planning",
+    "Supply Chain Orchestration"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Demand Management",
+      "module": "Demand Management",
+      "severity": "Low",
+      "severity_justification": "14 features, 7 require opt-in.",
+      "impact_description": "14 new features in Demand Management.",
+      "affected_features": [
+        "AI Agent: Planning Advisor for Notes",
+        "Process Global Forecast for Items with Different UOM's Across Organizations",
+        "Redwood: Manage Forecasting Profiles Using a New User Experience",
+        "Redwood: Manage Measures Using a New User Experience",
+        "Redwood: Manage Product Launches Using a New User Experience",
+        "Redwood: Publish Data for Demand Collaboration Using a New User Experience",
+        "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+        "Purge Plan Messages Automatically",
+        "Reduce the Time to Copy Data Between Measures",
+        "Redwood: Add New Items to a Simulation Set"
+      ],
+      "key_changes": [
+        "AI Agent: Planning Advisor for Notes",
+        "Process Global Forecast for Items with Different UOM's Across Organizations",
+        "Redwood: Manage Forecasting Profiles Using a New User Experience",
+        "Redwood: Manage Measures Using a New User Experience",
+        "Redwood: Manage Product Launches Using a New User Experience",
+        "Redwood: Publish Data for Demand Collaboration Using a New User Experience",
+        "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+        "Purge Plan Messages Automatically",
+        "Reduce the Time to Copy Data Between Measures",
+        "Redwood: Add New Items to a Simulation Set",
+        "Redwood: Review Collected Measure Data Using a New User Experience",
+        "Redwood: Search for Planning Data More Efficiently Using Advanced Capabilities",
+        "Redwood: Use Additional Capabilities to Analyze Planning Exceptions",
+        "Redwood: View the Planning Advisor Using a New User Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "Replenishment Planning",
+      "module": "Replenishment Planning",
+      "severity": "Low",
+      "severity_justification": "15 features, 11 require opt-in.",
+      "impact_description": "15 new features in Replenishment Planning.",
+      "affected_features": [
+        "AI Agent: Planning Advisor for Notes",
+        "Redwood: Add New Items to a Simulation Set",
+        "Redwood: Manage Forecasting Profiles Using a New User Experience",
+        "Redwood: Manage Items in Replenishment Planning Using a New User Experience",
+        "Redwood: Manage Measures Using a New User Experience",
+        "Redwood: Manage Subinventory Items Using a New User Experience",
+        "Redwood: Review Collected Measure Data Using a New User Experience",
+        "Redwood: Save Changes to a Policy Assignment Set Using a New User Experience",
+        "Redwood: Simulate Policy Assignments Using a New User Experience",
+        "Redwood: Use Additional Capabilities to Analyze Planning Exceptions"
+      ],
+      "key_changes": [
+        "AI Agent: Planning Advisor for Notes",
+        "Redwood: Add New Items to a Simulation Set",
+        "Redwood: Manage Forecasting Profiles Using a New User Experience",
+        "Redwood: Manage Items in Replenishment Planning Using a New User Experience",
+        "Redwood: Manage Measures Using a New User Experience",
+        "Redwood: Manage Subinventory Items Using a New User Experience",
+        "Redwood: Review Collected Measure Data Using a New User Experience",
+        "Redwood: Save Changes to a Policy Assignment Set Using a New User Experience",
+        "Redwood: Simulate Policy Assignments Using a New User Experience",
+        "Redwood: Use Additional Capabilities to Analyze Planning Exceptions",
+        "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+        "Monitor and Visualize Warehouse Capacity Utilization",
+        "Purge Plan Messages Automatically",
+        "Redwood: Search for Planning Data More Efficiently Using Advanced Capabilities",
+        "Use Alternate UOM to Display and Release Order Quantities"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 11
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "6 features, 1 require opt-in.",
+      "impact_description": "6 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "key_changes": [
+        "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration",
+        "Add Lines to Existing Transfer Orders Using a REST Resource",
+        "Create Purchase Orders in Alternative UOMs",
+        "Create Work Orders Using the Supply Requests REST Resource",
+        "Notify Order Management When Back-to-Back Supply Arrives Early",
+        "Redwood: Add Lines to Existing Transfer Orders Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Demand Management",
+    "Replenishment Planning",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Demand Management changes and run regression tests.",
+    "Review Replenishment Planning changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Demand Management 25D delivers 36 new features and enhancements across 4 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 19.",
+  "ai_capabilities": [
+    "AI Agent: Planning Advisor for Notes",
+    "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+    "AI Agent: Planning Advisor for Notes",
+    "Redwood: Use Redwood-Style FYI Notifications for Supply Chain Planning",
+    "Redwood: Create Purchase Orders and Work Orders Using Supply Chain Orchestration"
+  ]
+}

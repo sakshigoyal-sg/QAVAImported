@@ -1,0 +1,152 @@
+{
+  "kb_id": "65c9eb0b",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:34.410881+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Risk Management",
+    "area": "erp",
+    "feature_count": 9,
+    "module_count": 6
+  },
+  "summary": "Risk Management 25D What's New: 9 features across 6 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Risk Management",
+    "Finance",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Access Certification",
+    "Advanced Access Controls",
+    "Advanced Access Requests",
+    "Advanced Financial Controls"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Access Certification",
+      "module": "Access Certification",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Access Certification.",
+      "affected_features": [
+        "Enhancements to GenAI Security Briefing Report"
+      ],
+      "key_changes": [
+        "Enhancements to GenAI Security Briefing Report"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Advanced Access Controls",
+      "module": "Advanced Access Controls",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Advanced Access Controls.",
+      "affected_features": [
+        "Combinations of Fusion and EBS User Access Can Be Analyzed",
+        "Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources"
+      ],
+      "key_changes": [
+        "Combinations of Fusion and EBS User Access Can Be Analyzed",
+        "Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Advanced Access Requests",
+      "module": "Advanced Access Requests",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Advanced Access Requests.",
+      "affected_features": [
+        "Access Request Assistant Enables Users to Request Roles",
+        "Enhancements to GenAI Security Briefing Report"
+      ],
+      "key_changes": [
+        "Access Request Assistant Enables Users to Request Roles",
+        "Enhancements to GenAI Security Briefing Report"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Advanced Financial Controls",
+      "module": "Advanced Financial Controls",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Advanced Financial Controls.",
+      "affected_features": [
+        "Changes Are Made to Business Objects",
+        "Revised Models in Content Library"
+      ],
+      "key_changes": [
+        "Changes Are Made to Business Objects",
+        "Revised Models in Content Library"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Common Risk Management",
+      "module": "Common Risk Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Common Risk Management.",
+      "affected_features": [
+        "Risk and Security Snapshot Page Enabled to Invoke Ask Oracle AI Chatbot"
+      ],
+      "key_changes": [
+        "Risk and Security Snapshot Page Enabled to Invoke Ask Oracle AI Chatbot"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Access Certification",
+    "Advanced Access Controls",
+    "Advanced Access Requests",
+    "Advanced Financial Controls",
+    "Common Risk Management"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Access Certification changes and run regression tests.",
+    "Review Advanced Access Controls changes and run regression tests.",
+    "Review Advanced Access Requests changes and run regression tests.",
+    "Review Advanced Financial Controls changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Risk Management 25D delivers 9 new features and enhancements across 6 functional areas. AI-driven features: 3. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "Enhancements to GenAI Security Briefing Report",
+    "Enhancements to GenAI Security Briefing Report",
+    "Risk and Security Snapshot Page Enabled to Invoke Ask Oracle AI Chatbot"
+  ]
+}

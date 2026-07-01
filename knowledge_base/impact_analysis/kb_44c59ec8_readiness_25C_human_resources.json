@@ -1,0 +1,374 @@
+{
+  "kb_id": "44c59ec8",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:46.499352+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Human Resources",
+    "area": "hcm",
+    "feature_count": 88,
+    "module_count": 12
+  },
+  "summary": "Human Resources 25C What's New: 88 features across 12 modules. 46 require opt-in/setup.",
+  "keywords": [
+    "Human Resources",
+    "HCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Document Records",
+    "Employment",
+    "Global Human Resources",
+    "Global Payroll Interface"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Document Records",
+      "module": "Document Records",
+      "severity": "Low",
+      "severity_justification": "13 features, 5 require opt-in.",
+      "impact_description": "13 new features in Document Records.",
+      "affected_features": [
+        "Ability to Make Document Records Attachments Read Only",
+        "Change in Default Value of Profile Option for Redwood Document Records in Update 25D",
+        "Classify Redwood Document Records Using Tags",
+        "Hide\u00a0View Document Button on Redwood Document Records Page",
+        "Improved Business Rules Configuration for Descriptive Flexfields in Redwood Document Records",
+        "Override Configuration Using Business Rules for Redwood Document Records Pages",
+        "Support of Document Records All Object for Business Rules Configuration in Redwood Document Records",
+        "Support of Employment Worker Assignment Object for Business Rules Configuration in Redwood Document Records",
+        "Allow Initiator to Edit Document Record Pending Approval on Redwood Document Records",
+        "Expired Badge for Document Records Replaced with Past-Dated Badge"
+      ],
+      "key_changes": [
+        "Ability to Make Document Records Attachments Read Only",
+        "Change in Default Value of Profile Option for Redwood Document Records in Update 25D",
+        "Classify Redwood Document Records Using Tags",
+        "Hide\u00a0View Document Button on Redwood Document Records Page",
+        "Improved Business Rules Configuration for Descriptive Flexfields in Redwood Document Records",
+        "Override Configuration Using Business Rules for Redwood Document Records Pages",
+        "Support of Document Records All Object for Business Rules Configuration in Redwood Document Records",
+        "Support of Employment Worker Assignment Object for Business Rules Configuration in Redwood Document Records",
+        "Allow Initiator to Edit Document Record Pending Approval on Redwood Document Records",
+        "Expired Badge for Document Records Replaced with Past-Dated Badge",
+        "HDL Support to Archive, Unarchive, and Purge Document Records",
+        "Hide Duplicate Button on Redwood Document Type Page",
+        "Parameters Supported for Guided Journeys in Redwood Document Records Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Employment",
+      "module": "Employment",
+      "severity": "Low",
+      "severity_justification": "19 features, 7 require opt-in.",
+      "impact_description": "19 new features in Employment.",
+      "affected_features": [
+        "Atomic Approvals for Redwood Additional Assignment Info Page",
+        "Business Rule Supported for Redwood Seniority Dates Page",
+        "Employment Contract Analyst - AI Agent",
+        "Employment Details Assistant (My Team) - AI Agent",
+        "Employment Lifecycle Policy Advisor - AI Agent",
+        "Enhanced Search Configurability for REST LoVs in Redwood Employment Processes",
+        "Support for Deleting V3 Seniority Date for a Person",
+        "Assignment EFF History Display Supported in Redwood Additional Assignment Info Page",
+        "Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes from 25D",
+        "Business Rules Support for Additional Redwood Employment Pages"
+      ],
+      "key_changes": [
+        "Atomic Approvals for Redwood Additional Assignment Info Page",
+        "Business Rule Supported for Redwood Seniority Dates Page",
+        "Employment Contract Analyst - AI Agent",
+        "Employment Details Assistant (My Team) - AI Agent",
+        "Employment Lifecycle Policy Advisor - AI Agent",
+        "Enhanced Search Configurability for REST LoVs in Redwood Employment Processes",
+        "Support for Deleting V3 Seniority Date for a Person",
+        "Assignment EFF History Display Supported in Redwood Additional Assignment Info Page",
+        "Business Rule Configuration Based on Initiated from Offer Supported in Redwood Employment Processes from 25D",
+        "Business Rules Support for Additional Redwood Employment Pages",
+        "DFF & DDF as Flexfield Parameters Supported for Assignment EFF in Redwood Employment Processes",
+        "Enhanced LOV & Checkbox Options for Assignment Flags in Redwood Employment Processes",
+        "Enhanced Message Display for Redwood Employment Processes",
+        "Flex field Parameters Supported for Assignment EFF in Redwood Cancel Work Relationship, Delete Employment Details and Additional Assignment Info",
+        "Formatting and Filtering of List of Values Available in Redwood Collective Agreement Page",
+        "Hide Termination Level from Termination and Resignation Pages",
+        "Panel Drawer Resizing in Redwood Employment Processes",
+        "Parameters Supported for Guided Journeys in Redwood Employment Info Page",
+        "Record Additional Information When Deleting Assignment Using HCM Data Loader"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "Global Human Resources",
+      "module": "Global Human Resources",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Global Human Resources.",
+      "affected_features": [
+        "New Page Properties for Person Attributes in Redwood Page Headers",
+        "Work Pattern Enhancements"
+      ],
+      "key_changes": [
+        "New Page Properties for Person Attributes in Redwood Page Headers",
+        "Work Pattern Enhancements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Global Payroll Interface",
+      "module": "Global Payroll Interface",
+      "severity": "Low",
+      "severity_justification": "7 features, 2 require opt-in.",
+      "impact_description": "7 new features in Global Payroll Interface.",
+      "affected_features": [
+        "Adjust Change Effective On for Elements Deletions - ADP Workforce Now",
+        "Adjust Change Effective On for Elements Deletions - ADP Workforce Now V2",
+        "Bank Account Approvals Uptake In Global Payroll Interface Template",
+        "Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields",
+        "Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll",
+        "Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2",
+        "Save Payload Rules for Payroll Interface for ADP Global Payroll V2"
+      ],
+      "key_changes": [
+        "Adjust Change Effective On for Elements Deletions - ADP Workforce Now",
+        "Adjust Change Effective On for Elements Deletions - ADP Workforce Now V2",
+        "Bank Account Approvals Uptake In Global Payroll Interface Template",
+        "Global Payroll Interface Template: Fast Formulas Support For Custom Flexfields",
+        "Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll",
+        "Perform a Baseline Extraction of Payroll Interface for ADP Global Payroll V2",
+        "Save Payload Rules for Payroll Interface for ADP Global Payroll V2"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Human Capital Management for United States",
+      "module": "Human Capital Management for United States",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Human Capital Management for United States.",
+      "affected_features": [
+        "Enhanced Address Validation for the US"
+      ],
+      "key_changes": [
+        "Enhanced Address Validation for the US"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Journeys",
+      "module": "Journeys",
+      "severity": "High",
+      "severity_justification": "20 features, 17 require opt-in.",
+      "impact_description": "20 new features in Journeys.",
+      "affected_features": [
+        "Additional Context Support to Preview Guided Journeys",
+        "Advanced Instructions Layout Configuration for Journey Task Notes",
+        "Agent Workflows Supported for External Guided Journeys",
+        "Background Image Supported for Guided Journey Tasks",
+        "Business Rules Support for Additional Redwood Embedded Application Tasks in Journeys",
+        "Details of Preceding Completed Journey Task Displayed in Current Journey Task",
+        "Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+        "Display Contextual Journeys on Additional Journey Tabs",
+        "Display Self-Assigned Journeys on Additional Journey Tabs",
+        "Guided Journeys Available for Journey Tasks"
+      ],
+      "key_changes": [
+        "Additional Context Support to Preview Guided Journeys",
+        "Advanced Instructions Layout Configuration for Journey Task Notes",
+        "Agent Workflows Supported for External Guided Journeys",
+        "Background Image Supported for Guided Journey Tasks",
+        "Business Rules Support for Additional Redwood Embedded Application Tasks in Journeys",
+        "Details of Preceding Completed Journey Task Displayed in Current Journey Task",
+        "Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+        "Display Contextual Journeys on Additional Journey Tabs",
+        "Display Self-Assigned Journeys on Additional Journey Tabs",
+        "Guided Journeys Available for Journey Tasks",
+        "Improved Capability to Schedule Recurring Survey Journeys",
+        "More eSignature Options for Journey Tasks",
+        "Redwood Enabled by Default for Journey Setup Pages",
+        "Redwood Enabled by Default for Journeys",
+        "Restrict Assigning Journey When it's in Progress",
+        "Support of Default and User-Defined Content for Journey Notifications",
+        "Workflow Agent Subtask Type in Guided Journeys for Redwood Pages",
+        "Compact Banner for Guided Journey Enabled by Default on Redwood Pages",
+        "Enhanced Journeys Activity Tab",
+        "Maximize Size of Panel Drawers on Redwood Journey Pages"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 17
+    },
+    {
+      "module_name": "Nudges",
+      "module": "Nudges",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Nudges.",
+      "affected_features": [
+        "Improved Capability to Schedule Recurring Nudge Plans",
+        "Nudge Alerts Support Translations"
+      ],
+      "key_changes": [
+        "Improved Capability to Schedule Recurring Nudge Plans",
+        "Nudge Alerts Support Translations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Person",
+      "module": "Person",
+      "severity": "High",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Person.",
+      "affected_features": [
+        "Configurable Workers LOV in Share Data Access Task",
+        "Person Name Attributes Included in Business Rules for Redwood Pages",
+        "New Privilege Use REST Service - HCM Countries List of Values Granted to the Human Resource Analyst Role",
+        "Redwood Disability Category List of Values Improved"
+      ],
+      "key_changes": [
+        "Configurable Workers LOV in Share Data Access Task",
+        "Person Name Attributes Included in Business Rules for Redwood Pages",
+        "New Privilege Use REST Service - HCM Countries List of Values Granted to the Human Resource Analyst Role",
+        "Redwood Disability Category List of Values Improved"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Human Resources",
+      "module": "Transactional Business Intelligence for Human Resources",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Transactional Business Intelligence for Human Resources.",
+      "affected_features": [
+        "New Hierarchical Dimension - Worker Location based Geography Hierarchy"
+      ],
+      "key_changes": [
+        "New Hierarchical Dimension - Worker Location based Geography Hierarchy"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Workforce Directory Management",
+      "module": "Workforce Directory Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Workforce Directory Management.",
+      "affected_features": [
+        "Enhanced My Activity Center and Person Activity Center",
+        "Enhanced Team Activity Center",
+        "Streamlined Access to My Activity Center and Team Activity Center"
+      ],
+      "key_changes": [
+        "Enhanced My Activity Center and Person Activity Center",
+        "Enhanced Team Activity Center",
+        "Streamlined Access to My Activity Center and Team Activity Center"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Workforce Structures",
+      "module": "Workforce Structures",
+      "severity": "Low",
+      "severity_justification": "15 features, 9 require opt-in.",
+      "impact_description": "15 new features in Workforce Structures.",
+      "affected_features": [
+        "Comments and Attachments, Summary of Changes Sections Available in Business Rules for Redwood Workforce Structures Pages",
+        "Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages",
+        "Incumbents Section Added to Request a Position Change Process in Redwood",
+        "Incumbents Supported in Business Rules for Redwood Positions",
+        "Parameters Supported for Guided Journeys in Redwood Workforce Structure Pages",
+        "Position Budgeting Streamlined by Simplifying Allocate By Options",
+        "Redwood Experience for Legal Entity HCM Information",
+        "Redwood Experience for Legal Reporting Unit HCM Information",
+        "Redwood Experience for Request a Duplicate Position Process",
+        "Associate More Than 10 Valid Grades with Redwood Jobs and Positions"
+      ],
+      "key_changes": [
+        "Comments and Attachments, Summary of Changes Sections Available in Business Rules for Redwood Workforce Structures Pages",
+        "Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages",
+        "Incumbents Section Added to Request a Position Change Process in Redwood",
+        "Incumbents Supported in Business Rules for Redwood Positions",
+        "Parameters Supported for Guided Journeys in Redwood Workforce Structure Pages",
+        "Position Budgeting Streamlined by Simplifying Allocate By Options",
+        "Redwood Experience for Legal Entity HCM Information",
+        "Redwood Experience for Legal Reporting Unit HCM Information",
+        "Redwood Experience for Request a Duplicate Position Process",
+        "Associate More Than 10 Valid Grades with Redwood Jobs and Positions",
+        "Cost Allocation Structure of a Legislative Data Group Can't be Changed When It's in Use",
+        "Enhancements to Summary of Changes and History Sections in Workforce Structures Pages",
+        "Formatting and Filtering of List of Values Available in Redwood Workforce Structures Pages",
+        "Job Family Code Defaulted on the Redwood Job Family Page",
+        "Streamline Updating of Historical Records Using Redwood Workforce Structures Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 9
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Document Records",
+    "Employment",
+    "Global Human Resources",
+    "Global Payroll Interface",
+    "Human Capital Management for United States",
+    "Journeys",
+    "Nudges",
+    "Person",
+    "Transactional Business Intelligence for Human Resources",
+    "Workforce Directory Management",
+    "Workforce Structures"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Document Records changes and run regression tests.",
+    "Review Employment changes and run regression tests.",
+    "Review Global Human Resources changes and run regression tests.",
+    "Review Global Payroll Interface changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Human Resources 25C delivers 88 new features and enhancements across 12 functional areas. AI-driven features: 10. Features requiring opt-in or setup: 46.",
+  "ai_capabilities": [
+    "Employment Contract Analyst - AI Agent",
+    "Employment Details Assistant (My Team) - AI Agent",
+    "Employment Lifecycle Policy Advisor - AI Agent",
+    "Flex field Parameters Supported for Assignment EFF in Redwood Cancel Work Relationship, Delete Employment Details and Additional Assignment Info",
+    "Formatting and Filtering of List of Values Available in Redwood Collective Agreement Page",
+    "Details of Preceding Completed Journey Task Displayed in Current Journey Task",
+    "Display AI Agent Task Type in Section Level Guided Journeys on Redwood Pages",
+    "Guided Journeys Available for Journey Tasks",
+    "Comments and Attachments, Summary of Changes Sections Available in Business Rules for Redwood Workforce Structures Pages",
+    "Formatting and Filtering of List of Values Available in Redwood Workforce Structures Pages"
+  ]
+}

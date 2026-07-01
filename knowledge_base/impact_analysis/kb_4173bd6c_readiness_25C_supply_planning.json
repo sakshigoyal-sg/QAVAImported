@@ -1,0 +1,180 @@
+{
+  "kb_id": "4173bd6c",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:34.728167+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Supply Planning",
+    "area": "scm",
+    "feature_count": 34,
+    "module_count": 5
+  },
+  "summary": "Supply Planning 25C What's New: 34 features across 5 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Supply Planning",
+    "SCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Backlog Management",
+    "Production Scheduling",
+    "Supply Chain Orchestration",
+    "Supply Planning"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Backlog Management",
+      "module": "Backlog Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in Backlog Management.",
+      "affected_features": [
+        "AI Agent: Supply Chain Planning Process Advisor",
+        "Redwood: Manage Resource Requirements Using a New User Experience",
+        "Redwood: Manage Resources Using a New User Experience",
+        "Redwood: Review and Update Allocations Using a New User Experience"
+      ],
+      "key_changes": [
+        "AI Agent: Supply Chain Planning Process Advisor",
+        "Redwood: Manage Resource Requirements Using a New User Experience",
+        "Redwood: Manage Resources Using a New User Experience",
+        "Redwood: Review and Update Allocations Using a New User Experience"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Production Scheduling",
+      "module": "Production Scheduling",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Production Scheduling.",
+      "affected_features": [
+        "Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing"
+      ],
+      "key_changes": [
+        "Visualize and Analyze the Impact of Flow Schedules from Oracle Fusion Cloud Manufacturing"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "key_changes": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supply Planning",
+      "module": "Supply Planning",
+      "severity": "Low",
+      "severity_justification": "23 features, 0 require opt-in.",
+      "impact_description": "23 new features in Supply Planning.",
+      "affected_features": [
+        "AI Agent: Supply Chain Planning Process Advisor",
+        "Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock",
+        "Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities",
+        "Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience",
+        "Redwood: Create Supply Plans and Edit Supply Plan Options using a New User Experience",
+        "Redwood: Manage Resource Requirements Using a New User Experience",
+        "Redwood: Analyze Build Plan with Additional Capabilities",
+        "Redwood: Analyze Planning Data Quality Issues",
+        "Redwood: Calculate Measure-Based Exceptions Using a New User Experience",
+        "Redwood: Export Data in the Table Format Using a New User Experience"
+      ],
+      "key_changes": [
+        "AI Agent: Supply Chain Planning Process Advisor",
+        "Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock",
+        "Redwood: Analyze and Manipulate Supplies and Demands Using Additional Capabilities",
+        "Redwood: Create Demand and Supply Plans and Edit Demand and Supply Plan Options using a New User Experience",
+        "Redwood: Create Supply Plans and Edit Supply Plan Options using a New User Experience",
+        "Redwood: Manage Resource Requirements Using a New User Experience",
+        "Redwood: Analyze Build Plan with Additional Capabilities",
+        "Redwood: Analyze Planning Data Quality Issues",
+        "Redwood: Calculate Measure-Based Exceptions Using a New User Experience",
+        "Redwood: Export Data in the Table Format Using a New User Experience",
+        "Redwood: Improve the Performance of Filters on Tables and Graphs",
+        "Redwood: Manage Item Structures Using a New User Experience",
+        "Redwood: Manage Items Using a New User Experience",
+        "Redwood: Manage Resources Using a New User Experience",
+        "Redwood: Manage Work Definitions Using a New User Experience",
+        "Redwood: Open a Plan from the Plans Page Using a New User Experience",
+        "Redwood: Plan Production Targets for a Flow Manufacturing Production Line",
+        "Redwood: Publish a Plan Using a New User Experience",
+        "Redwood: Resolve Planning Exceptions More Efficiently Using a New User Experience",
+        "Redwood: Review Plan Messages Using a New User Experience",
+        "Redwood: Search for Planning Data More Efficiently with a Streamlined Experience",
+        "Redwood: Use a Guided Journey Uptake in a Plan",
+        "Redwood: View More Data in the Supply Chain Planning Work Area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Backlog Management",
+    "Production Scheduling",
+    "Supply Chain Orchestration",
+    "Supply Planning"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Backlog Management changes and run regression tests.",
+    "Review Production Scheduling changes and run regression tests.",
+    "Review Supply Chain Orchestration changes and run regression tests.",
+    "Review Supply Planning changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Supply Planning 25C delivers 34 new features and enhancements across 5 functional areas. AI-driven features: 8. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "AI Agent: Supply Chain Planning Process Advisor",
+    "Redwood: Include Item Details from Product Information Management When You Search",
+    "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+    "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+    "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page",
+    "AI Agent: Supply Chain Planning Process Advisor",
+    "Configure The Starting Date for Calculations of Average Daily Demand for Days of Cover Safety Stock",
+    "Redwood: View More Data in the Supply Chain Planning Work Area"
+  ]
+}

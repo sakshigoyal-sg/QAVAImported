@@ -1,0 +1,107 @@
+{
+  "kb_id": "ae776197",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:46:41.190831+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Product Lifecycle Management",
+    "area": "scm",
+    "feature_count": 22,
+    "module_count": 2
+  },
+  "summary": "Product Lifecycle Management 26B What's New: 22 features across 2 modules. 13 require opt-in/setup.",
+  "keywords": [
+    "Product Lifecycle Management",
+    "SCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Product Management",
+    "SCM Common Components"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Product Management",
+      "module": "Product Management",
+      "severity": "High",
+      "severity_justification": "20 features, 13 require opt-in.",
+      "impact_description": "20 new features in Product Management.",
+      "affected_features": [
+        "AI Agent: Change Order Auditor",
+        "AI Agentic App: Design-to-Source Workspace",
+        "AI Agentic App: Product Readiness Workspace",
+        "Define Dynamic Variables for Approver and Reviewer Participants",
+        "Optimized Management of Reference Organization Items",
+        "Redwood: Allow Duplicate Items to be Added in Quality Workflows and Control Product Line Visibility",
+        "Redwood: Analyze Item Rule Set Impact",
+        "Redwood: Configure Conditional Content Display Using Business Rules",
+        "Redwood: Copy Organization-Level Item Data When Duplicating Item",
+        "Redwood: Create and Manage New Item Requests"
+      ],
+      "key_changes": [
+        "AI Agent: Change Order Auditor",
+        "AI Agentic App: Design-to-Source Workspace",
+        "AI Agentic App: Product Readiness Workspace",
+        "Define Dynamic Variables for Approver and Reviewer Participants",
+        "Optimized Management of Reference Organization Items",
+        "Redwood: Allow Duplicate Items to be Added in Quality Workflows and Control Product Line Visibility",
+        "Redwood: Analyze Item Rule Set Impact",
+        "Redwood: Configure Conditional Content Display Using Business Rules",
+        "Redwood: Copy Organization-Level Item Data When Duplicating Item",
+        "Redwood: Create and Manage New Item Requests",
+        "Redwood: Optimized Extensible Flexfield User Experience",
+        "Redwood: Reassign Items to a Catalog Category",
+        "Redwood: Record History for Trading Partner Items and Item Relationships",
+        "Redwood: Secure Catalogs and Categories Using Access Control Lists",
+        "Redwood: Use Translation Editor for Items",
+        "Check In-Check Out and Upload Files Asynchronously",
+        "Redwood: Create Revision for Item Without Change Order",
+        "Redwood: Tailor Your Manufacturer Toolbar and Action Menu",
+        "Redwood: View Scheduled Processes in the Navigator",
+        "Selected Product Management Bug Fixes In This Update"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 13
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in SCM Common Components.",
+      "affected_features": [
+        "Redwood: Support Use of Inverse Conversion Factors Between Units of Measure",
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "key_changes": [
+        "Redwood: Support Use of Inverse Conversion Factors Between Units of Measure",
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Product Management",
+    "SCM Common Components"
+  ],
+  "recommended_actions": [
+    "Review Product Management changes and run regression tests.",
+    "Review SCM Common Components changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Product Lifecycle Management 26B delivers 22 new features and enhancements across 2 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 13.",
+  "ai_capabilities": [
+    "AI Agent: Change Order Auditor",
+    "AI Agentic App: Design-to-Source Workspace",
+    "AI Agentic App: Product Readiness Workspace",
+    "Redwood: Tailor Your Manufacturer Toolbar and Action Menu"
+  ]
+}

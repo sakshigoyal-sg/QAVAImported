@@ -1,0 +1,140 @@
+{
+  "kb_id": "8ca3681b",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:52.458831+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "HCM Common",
+    "area": "hcm",
+    "feature_count": 12,
+    "module_count": 5
+  },
+  "summary": "HCM Common 25C What's New: 12 features across 5 modules. 7 require opt-in/setup.",
+  "keywords": [
+    "HCM Common",
+    "HCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Applications Security",
+    "HCM Common",
+    "HCM Data Loader",
+    "HCM Extract"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Applications Security",
+      "module": "Applications Security",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Applications Security.",
+      "affected_features": [
+        "Auditing & Migration of Public Worker Access Configuration",
+        "Configuring Public Workers for Oracle Search"
+      ],
+      "key_changes": [
+        "Auditing & Migration of Public Worker Access Configuration",
+        "Configuring Public Workers for Oracle Search"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "HCM Common",
+      "module": "HCM Common",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in HCM Common.",
+      "affected_features": [
+        "Default and Validate Field Values in HCM Redwood Applications",
+        "Flexible Reporting in Redwood Dashboards"
+      ],
+      "key_changes": [
+        "Default and Validate Field Values in HCM Redwood Applications",
+        "Flexible Reporting in Redwood Dashboards"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "HCM Data Loader",
+      "module": "HCM Data Loader",
+      "severity": "Low",
+      "severity_justification": "4 features, 0 require opt-in.",
+      "impact_description": "4 new features in HCM Data Loader.",
+      "affected_features": [
+        "Remove Person Information REST Support",
+        "Business Object Enhancements",
+        "Delete Staging Tables Log File Enhancements",
+        "Enhanced Validation for Large Numbers of Child Records"
+      ],
+      "key_changes": [
+        "Remove Person Information REST Support",
+        "Business Object Enhancements",
+        "Delete Staging Tables Log File Enhancements",
+        "Enhanced Validation for Large Numbers of Child Records"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "HCM Extract",
+      "module": "HCM Extract",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in HCM Extract.",
+      "affected_features": [
+        "CDATA Support for Rule/DBI Inputs",
+        "Extract Configuration Group User Interface",
+        "Manage Delivery Options for Seeded and User-Defined Extracts"
+      ],
+      "key_changes": [
+        "CDATA Support for Rule/DBI Inputs",
+        "Extract Configuration Group User Interface",
+        "Manage Delivery Options for Seeded and User-Defined Extracts"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Applications Security",
+    "HCM Common",
+    "HCM Data Loader",
+    "HCM Extract"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Applications Security changes and run regression tests.",
+    "Review HCM Common changes and run regression tests.",
+    "Review HCM Data Loader changes and run regression tests.",
+    "Review HCM Extract changes and run regression tests."
+  ],
+  "executive_summary": "Oracle HCM Common 25C delivers 12 new features and enhancements across 5 functional areas. Features requiring opt-in or setup: 7.",
+  "ai_capabilities": []
+}

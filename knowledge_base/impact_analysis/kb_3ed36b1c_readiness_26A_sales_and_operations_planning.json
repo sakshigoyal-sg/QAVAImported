@@ -1,0 +1,121 @@
+{
+  "kb_id": "3ed36b1c",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:31.809356+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Sales and Operations Planning",
+    "area": "scm",
+    "feature_count": 17,
+    "module_count": 3
+  },
+  "summary": "Sales and Operations Planning 26A What's New: 17 features across 3 modules. 2 require opt-in/setup.",
+  "keywords": [
+    "Sales and Operations Planning",
+    "SCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Demand Management",
+    "Sales and Operations Planning",
+    "Supply Planning"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Demand Management",
+      "module": "Demand Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 1 require opt-in.",
+      "impact_description": "4 new features in Demand Management.",
+      "affected_features": [
+        "AI Agent: Planning Measure Expression Assistant",
+        "Redwood: Manage Dimension Catalogs Using a New User Experience",
+        "Redwood: Manage Measures Using Additional Capabilities",
+        "Redwood: Manage Product Launches Using Additional Capabilities"
+      ],
+      "key_changes": [
+        "AI Agent: Planning Measure Expression Assistant",
+        "Redwood: Manage Dimension Catalogs Using a New User Experience",
+        "Redwood: Manage Measures Using Additional Capabilities",
+        "Redwood: Manage Product Launches Using Additional Capabilities"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Sales and Operations Planning",
+      "module": "Sales and Operations Planning",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Sales and Operations Planning.",
+      "affected_features": [
+        "AI Agent: Planning Cycle Assistant",
+        "Redwood: Manage Bills of Resources Using a New User Experience",
+        "Redwood: Use Additional Capabilities to Manage Planning Cycles"
+      ],
+      "key_changes": [
+        "AI Agent: Planning Cycle Assistant",
+        "Redwood: Manage Bills of Resources Using a New User Experience",
+        "Redwood: Use Additional Capabilities to Manage Planning Cycles"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Supply Planning",
+      "module": "Supply Planning",
+      "severity": "High",
+      "severity_justification": "10 features, 0 require opt-in.",
+      "impact_description": "10 new features in Supply Planning.",
+      "affected_features": [
+        "Redwood: Configure Exceptions Sets Using a New User Experience",
+        "Redwood: Create Link to External Systems Using a New User Experience",
+        "Redwood: Create a Duplicate of an Existing Visualization",
+        "Redwood: Manage Bills of Distribution Using a New User Experience",
+        "Redwood: Manage Deep Links to Planning Pages and Visualizations",
+        "Redwood: Manage Simulation Sets Using a New User Experience",
+        "Redwood: Manage Sourcing Assignments Using a New User Experience",
+        "Redwood: Manage Sourcing Rules Using a New User Experience",
+        "Redwood: Manage Suppliers Using a New User Experience",
+        "Redwood: Manage Supply Network Model Using a New User Experience"
+      ],
+      "key_changes": [
+        "Redwood: Configure Exceptions Sets Using a New User Experience",
+        "Redwood: Create Link to External Systems Using a New User Experience",
+        "Redwood: Create a Duplicate of an Existing Visualization",
+        "Redwood: Manage Bills of Distribution Using a New User Experience",
+        "Redwood: Manage Deep Links to Planning Pages and Visualizations",
+        "Redwood: Manage Simulation Sets Using a New User Experience",
+        "Redwood: Manage Sourcing Assignments Using a New User Experience",
+        "Redwood: Manage Sourcing Rules Using a New User Experience",
+        "Redwood: Manage Suppliers Using a New User Experience",
+        "Redwood: Manage Supply Network Model Using a New User Experience"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Demand Management",
+    "Sales and Operations Planning",
+    "Supply Planning"
+  ],
+  "recommended_actions": [
+    "Review Demand Management changes and run regression tests.",
+    "Review Sales and Operations Planning changes and run regression tests.",
+    "Review Supply Planning changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales and Operations Planning 26A delivers 17 new features and enhancements across 3 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 2.",
+  "ai_capabilities": [
+    "AI Agent: Planning Measure Expression Assistant",
+    "AI Agent: Planning Cycle Assistant"
+  ]
+}

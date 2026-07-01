@@ -1,0 +1,542 @@
+{
+  "kb_id": "e5dca14a-1445-4db4-ae0a-bf7bd1728c23",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-04-09T08:29:31.532160+00:00",
+  "source": "auto_save",
+  "meta": {
+    "module": "All",
+    "oracle_release": "26A",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "overall_risk": "High"
+  },
+  "keywords": [
+    "26a",
+    "all",
+    "breaking",
+    "financials - expenses",
+    "financials - general ledger",
+    "hcm - payroll",
+    "human capital management - core hr",
+    "platform - security console",
+    "procurement - supplier management",
+    "projects - project management",
+    "scm - inventory management",
+    "scm - order management"
+  ],
+  "summary": {
+    "total_impacted_modules": 9,
+    "high_severity_count": 8,
+    "breaking_changes": 1,
+    "elapsed_seconds": 10.9
+  },
+  "impacted_modules": [
+    {
+      "module_name": "Human Capital Management - Core HR",
+      "pillar": "HCM",
+      "severity": "High",
+      "severity_justification": "The Redwood experience is broadly enabled for Person Management and Workforce Structures, changing administrator workflows and requiring comprehensive validation.",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to Functional Setup Manager and Redwood experience may introduce regression issues in existing workflows and configurations.",
+      "impact_description": "The Redwood experience is now enabled for Person Management and Workforce Structures, introducing a new UI and changes to administrator workflows. Functional Setup Manager now launches Redwood setup pages directly, changing implementation team navigation and workflows.",
+      "affected_features": [
+        "Person Management",
+        "Workforce Structures"
+      ],
+      "key_changes": [
+        "FSM launches Redwood setup pages directly",
+        "Redwood UI for Person Management and Employment"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Human Capital Management > Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/index.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Procurement - Supplier Management",
+      "pillar": "Procurement",
+      "severity": "High",
+      "severity_justification": "The Supplier Registration and Profile Change Request processes have been largely converted to Redwood, introducing a centralized administrative control over required sections, attachments, and approval requirements.",
+      "strategic_impact": "High",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "High",
+      "ai_impact": false,
+      "change_type": "UI (Redwood)",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to Supplier Registration and Profile Change Request processes may introduce regression issues in existing workflows and configurations.",
+      "impact_description": "The Supplier Registration and Profile Change Request processes have been updated to use the Redwood experience, introducing a centralized administrative control over required sections, attachments, and approval requirements.",
+      "affected_features": [
+        "Supplier Registration",
+        "Profile Change Request"
+      ],
+      "key_changes": [
+        "New Redwood setup pages for supplier profile sections and required attachments",
+        "Expanded AME approval attributes for supplier changes"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Procurement > Supplier Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26a/index.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "Financials - General Ledger",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "The introduction of new accounting rules and updates to existing rules may require significant changes to financial reporting and compliance processes.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to accounting rules and financial reporting may introduce regression issues in existing financial processes and configurations.",
+      "impact_description": "New accounting rules have been introduced, and existing rules have been updated, requiring significant changes to financial reporting and compliance processes.",
+      "affected_features": [
+        "General Ledger",
+        "Financial Reporting"
+      ],
+      "key_changes": [
+        "New accounting rules introduced",
+        "Updates to existing accounting rules"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/index.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "SCM - Inventory Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "The updates to inventory management processes may require changes to existing workflows and configurations.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to inventory management processes may introduce regression issues in existing workflows and configurations.",
+      "impact_description": "Inventory management processes have been updated to improve efficiency and accuracy, requiring changes to existing workflows and configurations.",
+      "affected_features": [
+        "Inventory Management",
+        "Warehouse Management"
+      ],
+      "key_changes": [
+        "Updates to inventory management processes",
+        "Improvements to warehouse management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/index.html",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Projects - Project Management",
+      "pillar": "Projects",
+      "severity": "Medium",
+      "severity_justification": "The updates to project management processes may require changes to existing workflows and configurations.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to project management processes may introduce regression issues in existing workflows and configurations.",
+      "impact_description": "Project management processes have been updated to improve efficiency and accuracy, requiring changes to existing workflows and configurations.",
+      "affected_features": [
+        "Project Management",
+        "Project Billing"
+      ],
+      "key_changes": [
+        "Updates to project management processes",
+        "Improvements to project billing"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Projects > Project Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/projects/26a/index.html",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Platform - Security Console",
+      "pillar": "Platform",
+      "severity": "High",
+      "severity_justification": "The introduction of new security features and updates to existing features may require significant changes to security configurations and workflows.",
+      "strategic_impact": "High",
+      "transaction_impact": "Low",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to security features and configurations may introduce regression issues in existing security workflows and configurations.",
+      "impact_description": "New security features have been introduced, and existing features have been updated, requiring significant changes to security configurations and workflows.",
+      "affected_features": [
+        "Security Console",
+        "Roles and Permissions"
+      ],
+      "key_changes": [
+        "New security features introduced",
+        "Updates to existing security features"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Platform > Security Console",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/platform/26a/index.html",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    },
+    {
+      "module_name": "Financials - Expenses",
+      "pillar": "Financials",
+      "severity": "High",
+      "severity_justification": "The introduction of new expense reporting features and updates to existing features may require significant changes to expense reporting and reimbursement processes.",
+      "strategic_impact": "High",
+      "transaction_impact": "High",
+      "financial_impact": "High",
+      "integration_impact": true,
+      "ui_impact": "Low",
+      "ai_impact": false,
+      "change_type": "New Feature",
+      "enablement_type": "Requires Setup/Configuration",
+      "opt_in_required": true,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to expense reporting features and configurations may introduce regression issues in existing expense reporting and reimbursement processes.",
+      "impact_description": "New expense reporting features have been introduced, and existing features have been updated, requiring significant changes to expense reporting and reimbursement processes.",
+      "affected_features": [
+        "Expenses",
+        "Reimbursement"
+      ],
+      "key_changes": [
+        "New expense reporting features introduced",
+        "Updates to existing expense reporting features"
+      ],
+      "effort_estimate": "High",
+      "navigation_path": "Navigator > Financials > Expenses",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/index.html",
+      "risk_score": 5,
+      "risk_level": "Critical",
+      "risk_score_label": "5/5 \u2014 Critical"
+    },
+    {
+      "module_name": "SCM - Order Management",
+      "pillar": "SCM",
+      "severity": "Medium",
+      "severity_justification": "The updates to order management processes may require changes to existing workflows and configurations.",
+      "strategic_impact": "Medium",
+      "transaction_impact": "Medium",
+      "financial_impact": "Low",
+      "integration_impact": true,
+      "ui_impact": "Medium",
+      "ai_impact": false,
+      "change_type": "Enhancement",
+      "enablement_type": "Auto-enabled",
+      "opt_in_required": false,
+      "regression_risk": true,
+      "regression_risk_reason": "The changes to order management processes may introduce regression issues in existing workflows and configurations.",
+      "impact_description": "Order management processes have been updated to improve efficiency and accuracy, requiring changes to existing workflows and configurations.",
+      "affected_features": [
+        "Order Management",
+        "Inventory Management"
+      ],
+      "key_changes": [
+        "Updates to order management processes",
+        "Improvements to inventory management"
+      ],
+      "effort_estimate": "Medium",
+      "navigation_path": "Navigator > Supply Chain Management > Order Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/index.html",
+      "risk_score": 4,
+      "risk_level": "High",
+      "risk_score_label": "4/5 \u2014 High"
+    }
+  ],
+  "impacted_configurations": [
+    {
+      "config_area": "Profile Option ORA_FND_ENABLE_REDWOOD_UI",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The Redwood experience is enabled by default, and this profile option controls the enablement of Redwood for specific features and modules.",
+      "action_required": "Review and update the profile option to ensure that Redwood is enabled for the correct features and modules.",
+      "module": "Human Capital Management - Core HR",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Setup and Maintenance > Profile Options",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/index.html"
+    },
+    {
+      "config_area": "AME Rule Set",
+      "severity": "High",
+      "strategic_impact": "High",
+      "description": "The AME rule set has been updated to include new approval attributes for supplier changes, requiring a review of existing approval rules and configurations.",
+      "action_required": "Review and update the AME rule set to ensure that the new approval attributes are included and configured correctly.",
+      "module": "Procurement - Supplier Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Procurement > Supplier Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26a/index.html"
+    },
+    {
+      "config_area": "Lookup Type",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The lookup type has been updated to include new values and codes, requiring a review of existing configurations and data.",
+      "action_required": "Review and update the lookup type to ensure that the new values and codes are included and configured correctly.",
+      "module": "SCM - Inventory Management",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Supply Chain Management > Inventory Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/index.html"
+    },
+    {
+      "config_area": "BIP Path",
+      "severity": "Medium",
+      "strategic_impact": "Medium",
+      "description": "The BIP path has been updated to include new reports and templates, requiring a review of existing configurations and data.",
+      "action_required": "Review and update the BIP path to ensure that the new reports and templates are included and configured correctly.",
+      "module": "Financials - General Ledger",
+      "opt_in_required": false,
+      "navigation_path": "Navigator > Financials > General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/index.html"
+    }
+  ],
+  "impacted_integrations": [
+    {
+      "integration_name": "/fscmRestApi/resources/11.13.18.05/expenseReports",
+      "severity": "High",
+      "change_type": "Breaking",
+      "strategic_impact": "High",
+      "description": "The expense report API has been updated to include new fields and parameters, requiring a review of existing integrations and configurations.",
+      "recommended_action": "Review and update the integration to ensure that the new fields and parameters are included and configured correctly.",
+      "module": "Financials - Expenses",
+      "affected_systems": [
+        "Oracle ERP Cloud",
+        "Oracle HCM Cloud"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/index.html"
+    },
+    {
+      "integration_name": "OIC Flow",
+      "severity": "Medium",
+      "change_type": "Enhanced",
+      "strategic_impact": "Medium",
+      "description": "The OIC flow has been updated to include new features and functionality, requiring a review of existing configurations and data.",
+      "recommended_action": "Review and update the OIC flow to ensure that the new features and functionality are included and configured correctly.",
+      "module": "SCM - Order Management",
+      "affected_systems": [
+        "Oracle ERP Cloud",
+        "Oracle SCM Cloud"
+      ],
+      "regression_risk": true,
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/index.html"
+    }
+  ],
+  "regression_test_areas": [
+    {
+      "area": "Procurement > Create Standard PO > 3-Way Match Validation",
+      "priority": "P1",
+      "rationale": "The changes to the 3-way match validation process may introduce regression issues in existing workflows and configurations.",
+      "test_scope": "Test the 3-way match validation process with different scenarios and data conditions.",
+      "test_scenarios": [
+        "Create a standard PO with a 3-way match validation rule",
+        "Update the PO to trigger the 3-way match validation rule",
+        "Verify that the 3-way match validation rule is triggered correctly"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Purchasing",
+      "linked_finding": "Procurement - Supplier Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26a/index.html"
+    },
+    {
+      "area": "Financials > General Ledger > Journal Entry",
+      "priority": "P1",
+      "rationale": "The changes to the journal entry process may introduce regression issues in existing workflows and configurations.",
+      "test_scope": "Test the journal entry process with different scenarios and data conditions.",
+      "test_scenarios": [
+        "Create a journal entry with a new account code",
+        "Update the journal entry to trigger the accounting rule",
+        "Verify that the accounting rule is triggered correctly"
+      ],
+      "estimated_cycles": 2,
+      "module": "Financials - General Ledger",
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/index.html"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Payroll Processing",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Redwood experience is now enabled for Person Management and Workforce Structures, introducing a new UI and changes to administrator workflows. Functional Setup Manager now launches Redwood setup p",
+      "test_scope": "Verify Payroll Processing in Human Capital Management - Core HR after  upgrade. Test all scenarios identified in: The Redwood experience is now enabled for Person Management and Workforce Structures, introducing a new UI and changes to administrator workflows. Functional Setup Manager now launches Redwood setup p. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify FSM launches Redwood setup pages directly in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Redwood UI for Person Management and Employment in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Person Management \u2014 validate all existing configurations still function correctly",
+        "Test Payroll Processing with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/index.html"
+    },
+    {
+      "area": "Human Capital Management - Core HR > Fast Formula",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Redwood experience is now enabled for Person Management and Workforce Structures, introducing a new UI and changes to administrator workflows. Functional Setup Manager now launches Redwood setup p",
+      "test_scope": "Verify Fast Formula in Human Capital Management - Core HR after  upgrade. Test all scenarios identified in: The Redwood experience is now enabled for Person Management and Workforce Structures, introducing a new UI and changes to administrator workflows. Functional Setup Manager now launches Redwood setup p. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify FSM launches Redwood setup pages directly in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Redwood UI for Person Management and Employment in Human Capital Management - Core HR \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Person Management \u2014 validate all existing configurations still function correctly",
+        "Test Fast Formula with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Human Capital Management - Core HR",
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/index.html"
+    },
+    {
+      "area": "Procurement - Supplier Management > PO Approval Workflow",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Supplier Registration and Profile Change Request processes have been updated to use the Redwood experience, introducing a centralized administrative control over required sections, attachments, an",
+      "test_scope": "Verify PO Approval Workflow in Procurement - Supplier Management after  upgrade. Test all scenarios identified in: The Supplier Registration and Profile Change Request processes have been updated to use the Redwood experience, introducing a centralized administrative control over required sections, attachments, an. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New Redwood setup pages for supplier profile sections and required attachments in Procurement - Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Expanded AME approval attributes for supplier changes in Procurement - Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Supplier Registration \u2014 validate all existing configurations still function correctly",
+        "Test PO Approval Workflow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Supplier Management",
+      "linked_finding": "Procurement - Supplier Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26a/index.html"
+    },
+    {
+      "area": "Procurement - Supplier Management > Supplier Master",
+      "priority": "P1",
+      "rationale": "Linked to High-severity finding: The Supplier Registration and Profile Change Request processes have been updated to use the Redwood experience, introducing a centralized administrative control over required sections, attachments, an",
+      "test_scope": "Verify Supplier Master in Procurement - Supplier Management after  upgrade. Test all scenarios identified in: The Supplier Registration and Profile Change Request processes have been updated to use the Redwood experience, introducing a centralized administrative control over required sections, attachments, an. Include edge cases, boundary data, and multi-org scenarios.",
+      "test_scenarios": [
+        "Verify New Redwood setup pages for supplier profile sections and required attachments in Procurement - Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Verify Expanded AME approval attributes for supplier changes in Procurement - Supplier Management \u2014 confirm business outcome matches pre-upgrade behavior",
+        "Regression test Supplier Registration \u2014 validate all existing configurations still function correctly",
+        "Test Supplier Master with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+      ],
+      "estimated_cycles": 2,
+      "module": "Procurement - Supplier Management",
+      "linked_finding": "Procurement - Supplier Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26a/index.html"
+    }
+  ],
+  "recommended_actions": [
+    {
+      "action_id": "RA-001",
+      "title": "Review and Update Profile Options",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update the profile options to ensure that the Redwood experience is enabled for the correct features and modules.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-002"
+      ],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/index.html"
+    },
+    {
+      "action_id": "RA-002",
+      "title": "Review and Update AME Rule Set",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "Review and update the AME rule set to ensure that the new approval attributes are included and configured correctly.",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [
+        "RA-001"
+      ],
+      "linked_finding": "Procurement - Supplier Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26a/index.html"
+    },
+    {
+      "action_id": "RA-003",
+      "title": "Address High Impact: Human Capital Management - Core HR",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Human Capital Management - Core HR: The Redwood experience is now enabled for Person Management and Workforce Structures, introducing a new UI and changes to administrator workflows. Functional Setup Manager now launches Redwood setup pages directly, changing implementation team navigation and workflows.\n\nRequired changes:\n\u2022 FSM launches Redwood setup pages directly\n\u2022 Redwood UI for Person Management and Employment",
+      "owner_role": "Technical Architect / OIC Developer",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Human Capital Management - Core HR",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/human-capital-management/26a/index.html"
+    },
+    {
+      "action_id": "RA-004",
+      "title": "Address High Impact: Procurement - Supplier Management",
+      "priority": "Immediate",
+      "category": "Configuration",
+      "description": "High-severity finding in Procurement - Supplier Management: The Supplier Registration and Profile Change Request processes have been updated to use the Redwood experience, introducing a centralized administrative control over required sections, attachments, and approval requirements.\n\nRequired changes:\n\u2022 New Redwood setup pages for supplier profile sections and required attachments\n\u2022 Expanded AME approval attributes for supplier changes",
+      "owner_role": "Oracle Functional Consultant",
+      "effort": "Medium",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Procurement - Supplier Management",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/procurement/26a/index.html"
+    },
+    {
+      "action_id": "RA-005",
+      "title": "Address High Impact: Financials - General Ledger",
+      "priority": "Immediate",
+      "category": "Training",
+      "description": "High-severity finding in Financials - General Ledger: New accounting rules have been introduced, and existing rules have been updated, requiring significant changes to financial reporting and compliance processes.\n\nRequired changes:\n\u2022 New accounting rules introduced\n\u2022 Updates to existing accounting rules",
+      "owner_role": "Oracle Financials Consultant",
+      "effort": "High",
+      "due_before_go_live": true,
+      "dependencies": [],
+      "linked_finding": "Financials - General Ledger",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26a/index.html"
+    }
+  ],
+  "executive_summary": "The Oracle Fusion Cloud 26A release introduces significant changes across all Oracle Fusion pillars, including Financials, Procurement, HCM, SCM, Projects, and Platform. The overall risk of this release is High, with several high-severity findings in the Financials, Procurement, and HCM pillars. The top 3 risk areas are the introduction of new accounting rules, the updates to the 3-way match validation process, and the changes to the expense reporting features. Critical actions include reviewing and updating profile options, AME rule sets, and configurations to ensure that the new features and functionality are enabled and configured correctly. The estimated testing effort is Medium to High, and the go-live recommendation is to proceed with caution and careful planning.",
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-07-08T08:29:31.532160+00:00",
+  "usage_count": 0
+}

@@ -1,0 +1,214 @@
+{
+  "kb_id": "5f6dc16a",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:42:55.433942+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Learning and Development",
+    "area": "hcm",
+    "feature_count": 31,
+    "module_count": 8
+  },
+  "summary": "Learning and Development 26B What's New: 31 features across 8 modules. 17 require opt-in/setup.",
+  "keywords": [
+    "Learning and Development",
+    "HCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "AI Agents",
+    "Career Development",
+    "Content Providers",
+    "Dynamic Skills",
+    "Learners"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "AI Agents",
+      "module": "AI Agents",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in AI Agents.",
+      "affected_features": [
+        "Enhanced Skills Library Translation Agent"
+      ],
+      "key_changes": [
+        "Enhanced Skills Library Translation Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Career Development",
+      "module": "Career Development",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Career Development.",
+      "affected_features": [
+        "View Career Paths for Your Careers of Interest",
+        "View Career Paths for Your Role",
+        "Enhanced Career Path Listing Page"
+      ],
+      "key_changes": [
+        "View Career Paths for Your Careers of Interest",
+        "View Career Paths for Your Role",
+        "Enhanced Career Path Listing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Content Providers",
+      "module": "Content Providers",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Content Providers.",
+      "affected_features": [
+        "BizLibrary Content Provider Integration",
+        "OpenSesame Content Provider Integration",
+        "Udemy Learning Path Support"
+      ],
+      "key_changes": [
+        "BizLibrary Content Provider Integration",
+        "OpenSesame Content Provider Integration",
+        "Udemy Learning Path Support"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Dynamic Skills",
+      "module": "Dynamic Skills",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Dynamic Skills.",
+      "affected_features": [
+        "ESS Job for Moving Nonpublic Skills to Skill Center Skills Section",
+        "Dynamic Skills to Enhanced Dynamic Skills: Migration Script",
+        "Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service"
+      ],
+      "key_changes": [
+        "ESS Job for Moving Nonpublic Skills to Skill Center Skills Section",
+        "Dynamic Skills to Enhanced Dynamic Skills: Migration Script",
+        "Simplified and Intuitive Skill Chip for Learning Outcomes and Prerequisites in Self Service"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Learners",
+      "module": "Learners",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Learners.",
+      "affected_features": [
+        "Learning Tutor Enhancements",
+        "Skills and Qualifications Visual Updates for Learning"
+      ],
+      "key_changes": [
+        "Learning Tutor Enhancements",
+        "Skills and Qualifications Visual Updates for Learning"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Learning Administrators",
+      "module": "Learning Administrators",
+      "severity": "Low",
+      "severity_justification": "16 features, 7 require opt-in.",
+      "impact_description": "16 new features in Learning Administrators.",
+      "affected_features": [
+        "Automatically Import Content Provider Skills",
+        "Enhanced Learning Creation Assistant",
+        "Google Chrome Plugin",
+        "Instructor Activity Center",
+        "Learning Assignment Assistant",
+        "Learning Events Management API",
+        "Learning Events: Online Meetings and Teams Breakout Rooms",
+        "Record and Request Learning Redwood Experience",
+        "Related Materials, Enrollment Forms, and Response Visibility in Redwood Assignment Management",
+        "Enhanced Filtered List Attributes"
+      ],
+      "key_changes": [
+        "Automatically Import Content Provider Skills",
+        "Enhanced Learning Creation Assistant",
+        "Google Chrome Plugin",
+        "Instructor Activity Center",
+        "Learning Assignment Assistant",
+        "Learning Events Management API",
+        "Learning Events: Online Meetings and Teams Breakout Rooms",
+        "Record and Request Learning Redwood Experience",
+        "Related Materials, Enrollment Forms, and Response Visibility in Redwood Assignment Management",
+        "Enhanced Filtered List Attributes",
+        "Enhanced Learning Record Subject Area: Outcomes & Provider Reporting",
+        "Improved HDL Support for Historical Activity and Assignment Completions",
+        "Manage Translations and Duplicate Event",
+        "Manual Content Processing for Self-Paced Learning Post Refresh",
+        "Offering Observation Checklist Enhancements",
+        "Virtual Meeting Recording Retrieval Control"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "Manager",
+      "module": "Manager",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Manager.",
+      "affected_features": [
+        "Ask Oracle: My Team's Learning Assistant",
+        "Team Learning and Development Workspace for Managers"
+      ],
+      "key_changes": [
+        "Ask Oracle: My Team's Learning Assistant",
+        "Team Learning and Development Workspace for Managers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Opportunity Marketplace",
+      "module": "Opportunity Marketplace",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Opportunity Marketplace.",
+      "affected_features": [
+        "Browse and View Career Paths"
+      ],
+      "key_changes": [
+        "Browse and View Career Paths"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "AI Agents",
+    "Career Development",
+    "Content Providers",
+    "Dynamic Skills",
+    "Learners",
+    "Learning Administrators",
+    "Manager",
+    "Opportunity Marketplace"
+  ],
+  "recommended_actions": [
+    "Review AI Agents changes and run regression tests.",
+    "Review Career Development changes and run regression tests.",
+    "Review Content Providers changes and run regression tests.",
+    "Review Dynamic Skills changes and run regression tests.",
+    "Review Learners changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Learning and Development 26B delivers 31 new features and enhancements across 8 functional areas. Features requiring opt-in or setup: 17.",
+  "ai_capabilities": []
+}

@@ -1,0 +1,117 @@
+{
+  "kb_id": "d04a1592",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:43:02.099908+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Oracle Me Employee Experience",
+    "area": "hcm",
+    "feature_count": 14,
+    "module_count": 3
+  },
+  "summary": "Oracle Me Employee Experience 26B What's New: 14 features across 3 modules. 10 require opt-in/setup.",
+  "keywords": [
+    "Oracle Me Employee Experience",
+    "HCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Celebrate",
+    "Grow",
+    "HCM Communicate"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Celebrate",
+      "module": "Celebrate",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Celebrate.",
+      "affected_features": [
+        "Cash Awards for Service Anniversaries",
+        "Configurable Seniority Date for Anniversary Awards"
+      ],
+      "key_changes": [
+        "Cash Awards for Service Anniversaries",
+        "Configurable Seniority Date for Anniversary Awards"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Grow",
+      "module": "Grow",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Grow.",
+      "affected_features": [
+        "View Career Paths for Your Careers of Interest",
+        "View Career Paths for Your Role",
+        "Enhanced Career Path Listing Page"
+      ],
+      "key_changes": [
+        "View Career Paths for Your Careers of Interest",
+        "View Career Paths for Your Role",
+        "Enhanced Career Path Listing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "HCM Communicate",
+      "module": "HCM Communicate",
+      "severity": "Low",
+      "severity_justification": "9 features, 8 require opt-in.",
+      "impact_description": "9 new features in HCM Communicate.",
+      "affected_features": [
+        "Enlighten Employees with Digest Email About Priority Communications and Upcoming Events",
+        "Redwood Experience: Changing the Theme for Employee Events",
+        "Redwood Experience: Promote Events to Employees",
+        "Redwood: Integrate Microsoft Teams",
+        "Redwood: Refine and Lock Campaign Audience with Audience Manager",
+        "Redwood: Send Now Option Activates Campaign and Initiates Process to Send Emails and SMS Messages",
+        "Redwood: Use Spreadsheets to Define Audience List",
+        "Schedule Communicate Campaigns Using Scheduled Process",
+        "Redwood Enabled by Default for Oracle Communicate"
+      ],
+      "key_changes": [
+        "Enlighten Employees with Digest Email About Priority Communications and Upcoming Events",
+        "Redwood Experience: Changing the Theme for Employee Events",
+        "Redwood Experience: Promote Events to Employees",
+        "Redwood: Integrate Microsoft Teams",
+        "Redwood: Refine and Lock Campaign Audience with Audience Manager",
+        "Redwood: Send Now Option Activates Campaign and Initiates Process to Send Emails and SMS Messages",
+        "Redwood: Use Spreadsheets to Define Audience List",
+        "Schedule Communicate Campaigns Using Scheduled Process",
+        "Redwood Enabled by Default for Oracle Communicate"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 8
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Celebrate",
+    "Grow",
+    "HCM Communicate"
+  ],
+  "recommended_actions": [
+    "Review Celebrate changes and run regression tests.",
+    "Review Grow changes and run regression tests.",
+    "Review HCM Communicate changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Oracle Me Employee Experience 26B delivers 14 new features and enhancements across 3 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 10.",
+  "ai_capabilities": [
+    "Enlighten Employees with Digest Email About Priority Communications and Upcoming Events",
+    "Redwood: Refine and Lock Campaign Audience with Audience Manager",
+    "Redwood: Send Now Option Activates Campaign and Initiates Process to Send Emails and SMS Messages",
+    "Schedule Communicate Campaigns Using Scheduled Process"
+  ]
+}

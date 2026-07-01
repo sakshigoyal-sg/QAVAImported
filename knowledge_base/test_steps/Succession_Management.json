@@ -1,0 +1,776 @@
+{
+  "[25C] Succession Management — Redwood: Add Members using Add by Analysis in Talent Pools": {
+    "tc_name": "[25C] Succession Management — Redwood: Add Members using Add by Analysis in Talent Pools",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Add Members using Add by Analysis in Talent Pools are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Add Members using Add by Analysis in Talent Pools settings as per 26B specifications",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Redwood: Add Members using Add by Analysis in Talent Pools configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Add Members using Add by Analysis in Talent Pools details are saved correctly",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Add Members using Add by Analysis in Talent Pools is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Add Members using Add by Analysis in Talent Pools' workflow in Succession Management as per specification."
+  },
+  "[25C] Succession Management — View Succession Plan Descriptive Flexfields in Succession Organization Charts": {
+    "tc_name": "[25C] Succession Management — View Succession Plan Descriptive Flexfields in Succession Organization Charts",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for View Succession Plan Descriptive Flexfields in Succession Organization Charts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to View Succession Plan Descriptive Flexfields in Succession Organization Charts",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the View Succession Plan Descriptive Flexfields in Succession Organization Charts information is complete and accurate",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All View Succession Plan Descriptive Flexfields in Succession Organization Charts data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'View Succession Plan Descriptive Flexfields in Succession Organization Charts' workflow in Succession Management as per specification."
+  },
+  "[25D] Succession Management — Default and Validate Field Values in Redwood Succession Management": {
+    "tc_name": "[25D] Succession Management — Default and Validate Field Values in Redwood Succession Management",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Default and Validate Field Values in Redwood Succession Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Default and Validate Field Values in Redwood Succession Management test",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Default and Validate Field Values in Redwood Succession Management action",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Default and Validate Field Values in Redwood Succession Management process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Default and Validate Field Values in Redwood Succession Management result in the system",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "System reflects the Default and Validate Field Values in Redwood Succession Management changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Default and Validate Field Values in Redwood Succession Management' workflow in Succession Management as per specification."
+  },
+  "[25D] Succession Management — Redwood: Search for Candidates in Succession Plans": {
+    "tc_name": "[25D] Succession Management — Redwood: Search for Candidates in Succession Plans",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Search for Candidates in Succession Plans are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Search for Candidates in Succession Plans",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Search for Candidates in Succession Plans information is complete and accurate",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All Redwood: Search for Candidates in Succession Plans data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Search for Candidates in Succession Plans' workflow in Succession Management as per specification."
+  },
+  "[25D] Succession Management — Redwood: Search for Members in Talent Pools": {
+    "tc_name": "[25D] Succession Management — Redwood: Search for Members in Talent Pools",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Search for Members in Talent Pools are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Search for Members in Talent Pools",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Search for Members in Talent Pools information is complete and accurate",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All Redwood: Search for Members in Talent Pools data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Search for Members in Talent Pools' workflow in Succession Management as per specification."
+  },
+  "[25D] Succession Management — Succession Management - Skills and Qualifications Insights of Succession Candidates": {
+    "tc_name": "[25D] Succession Management — Succession Management - Skills and Qualifications Insights of Succession Candidates",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Succession Management - Skills and Qualifications Insights of Succession Candidates are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Succession Management - Skills and Qualifications Insights of Succession Candidates settings as per 26B specifications",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management - Skills and Qualifications Insights of Succession Candidates configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Succession Management - Skills and Qualifications Insights of Succession Candidates details are saved correctly",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All entered data is displayed accurately; Succession Management - Skills and Qualifications Insights of Succession Candidates is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Succession Management - Skills and Qualifications Insights of Succession Candidates' workflow in Succession Management as per specification."
+  },
+  "[26A] Succession Management — Redwood: Readiness-Based Succession Organization Chart": {
+    "tc_name": "[26A] Succession Management — Redwood: Readiness-Based Succession Organization Chart",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Readiness-Based Succession Organization Chart are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Readiness-Based Succession Organization Chart settings as per 26B specifications",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Redwood: Readiness-Based Succession Organization Chart configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Readiness-Based Succession Organization Chart details are saved correctly",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Readiness-Based Succession Organization Chart is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Readiness-Based Succession Organization Chart' workflow in Succession Management as per specification."
+  },
+  "[26B] Succession Management — Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area": {
+    "tc_name": "[26B] Succession Management — Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area settings as per 26B specifications",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area details are saved correctly",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All entered data is displayed accurately; Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Redesigned Talent Pool Security Profiles Page in Setup and Maintenance Work Area' workflow in Succession Management as per specification."
+  },
+  "[26B] Succession Management — Redwood: Succession Planning Advisor Agent Updates": {
+    "tc_name": "[26B] Succession Management — Redwood: Succession Planning Advisor Agent Updates",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Succession Planning Advisor Agent Updates are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood: Succession Planning Advisor Agent Updates field with the new value: Test Record 26B",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Redwood: Succession Planning Advisor Agent Updates is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Succession Planning Advisor Agent Updates' workflow in Succession Management as per specification."
+  },
+  "[26B] Succession Management — Redwood: Team Succession Planning Dashboard": {
+    "tc_name": "[26B] Succession Management — Redwood: Team Succession Planning Dashboard",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Team Succession Planning Dashboard are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Team Succession Planning Dashboard settings as per 26B specifications",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Redwood: Team Succession Planning Dashboard configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Team Succession Planning Dashboard details are saved correctly",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Team Succession Planning Dashboard is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Team Succession Planning Dashboard' workflow in Succession Management as per specification."
+  },
+  "[26C] Succession Management — Redwood: Succession Planning Guide Workflow Agent": {
+    "tc_name": "[26C] Succession Management — Redwood: Succession Planning Guide Workflow Agent",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Succession Planning Guide Workflow Agent are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Succession Planning Guide Workflow Agent settings as per 26B specifications",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Redwood: Succession Planning Guide Workflow Agent configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Succession Planning Guide Workflow Agent details are saved correctly",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Succession Planning Guide Workflow Agent is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Succession Planning Guide Workflow Agent' workflow in Succession Management as per specification."
+  },
+  "[26C] Succession Management — Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans": {
+    "tc_name": "[26C] Succession Management — Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans",
+    "module": "Succession Management",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Succession Management",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Succession Management page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans settings as per 26B specifications",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans details are saved correctly",
+        "navigation": "Navigator > Succession Management",
+        "expected_result": "All entered data is displayed accurately; Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Support for LinkedIn URL and Attachments for External Candidates of Succession Plans' workflow in Succession Management as per specification."
+  }
+}

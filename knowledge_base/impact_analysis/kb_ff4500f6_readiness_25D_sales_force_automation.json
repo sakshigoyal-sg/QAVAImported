@@ -1,0 +1,236 @@
+{
+  "kb_id": "ff4500f6",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:46:47.264372+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Sales Force Automation",
+    "area": "sales",
+    "feature_count": 27,
+    "module_count": 9
+  },
+  "summary": "Sales Force Automation 25D What's New: 27 features across 9 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Sales Force Automation",
+    "CX",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Accounts and Contacts",
+    "CX Foundation",
+    "CX Framework",
+    "CX Sales Mobile",
+    "Enterprise Contracts"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Accounts and Contacts",
+      "module": "Accounts and Contacts",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Accounts and Contacts.",
+      "affected_features": [
+        "View Account Summary in a Banner",
+        "Support Opportunity Selection from Account Hierarchies in Business Plans"
+      ],
+      "key_changes": [
+        "View Account Summary in a Banner",
+        "Support Opportunity Selection from Account Hierarchies in Business Plans"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "CX Foundation",
+      "module": "CX Foundation",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in CX Foundation.",
+      "affected_features": [
+        "Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers"
+      ],
+      "key_changes": [
+        "Choose Placement for Labels for CX-Picker and Single and Multiselect Fixed Choice List Pickers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "CX Framework",
+      "module": "CX Framework",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in CX Framework.",
+      "affected_features": [
+        "Add multiple records for a related object in the same flow",
+        "Global Action to display custom content and navigate to the URL",
+        "Subview fragment to add custom content"
+      ],
+      "key_changes": [
+        "Add multiple records for a related object in the same flow",
+        "Global Action to display custom content and navigate to the URL",
+        "Subview fragment to add custom content"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "CX Sales Mobile",
+      "module": "CX Sales Mobile",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in CX Sales Mobile.",
+      "affected_features": [
+        "Compose Emails using Generative AI",
+        "Generate Account Summary using Generative AI"
+      ],
+      "key_changes": [
+        "Compose Emails using Generative AI",
+        "Generate Account Summary using Generative AI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Enterprise Contracts",
+      "module": "Enterprise Contracts",
+      "severity": "High",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Enterprise Contracts.",
+      "affected_features": [
+        "Generate Contract Summary Using AI Agent",
+        "Enhance Contract Request User Experience",
+        "Redwood: Send Procurement Contract Notifications to Buyer"
+      ],
+      "key_changes": [
+        "Generate Contract Summary Using AI Agent",
+        "Enhance Contract Request User Experience",
+        "Redwood: Send Procurement Contract Notifications to Buyer"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Redwood User Experience",
+      "module": "Redwood User Experience",
+      "severity": "High",
+      "severity_justification": "10 features, 3 require opt-in.",
+      "impact_description": "10 new features in Redwood User Experience.",
+      "affected_features": [
+        "Express Reports Agent to generate reports in Express Reporting Tool",
+        "Get Account Insights using Account Advisor AI Agent",
+        "Get Opportunity Insights using the Deal Advisor Agent",
+        "Lead Advisor Agent",
+        "Optimize Sales Execution Through Smarter Pipeline Management",
+        "Generative AI features enabled by default",
+        "Interactive Orchestration with Guidance Drawer",
+        "Interactive Pivot Charts with Drill Down",
+        "KPI Page: Configure and Share Dashboard Pages using In-app Personalization",
+        "Multiple Language Support in Generative AI Features in CX Sales"
+      ],
+      "key_changes": [
+        "Express Reports Agent to generate reports in Express Reporting Tool",
+        "Get Account Insights using Account Advisor AI Agent",
+        "Get Opportunity Insights using the Deal Advisor Agent",
+        "Lead Advisor Agent",
+        "Optimize Sales Execution Through Smarter Pipeline Management",
+        "Generative AI features enabled by default",
+        "Interactive Orchestration with Guidance Drawer",
+        "Interactive Pivot Charts with Drill Down",
+        "KPI Page: Configure and Share Dashboard Pages using In-app Personalization",
+        "Multiple Language Support in Generative AI Features in CX Sales"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Sales Analytics",
+      "module": "Sales Analytics",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Sales Analytics.",
+      "affected_features": [
+        "Activity Reporting Enhancement - Call Report Count",
+        "Lead Rollups Reporting in OTBI"
+      ],
+      "key_changes": [
+        "Activity Reporting Enhancement - Call Report Count",
+        "Lead Rollups Reporting in OTBI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Sales for Outlook",
+      "module": "Sales for Outlook",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Sales for Outlook.",
+      "affected_features": [
+        "Streamlined Setup for Generative AI Features",
+        "Enhanced Email Generation: Compose and Reply with Generative AI"
+      ],
+      "key_changes": [
+        "Streamlined Setup for Generative AI Features",
+        "Enhanced Email Generation: Compose and Reply with Generative AI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Search",
+      "module": "Search",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Search.",
+      "affected_features": [
+        "Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields",
+        "Adaptive Search REST Describe Now OpenAPI 3.0 Compliant"
+      ],
+      "key_changes": [
+        "Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields",
+        "Adaptive Search REST Describe Now OpenAPI 3.0 Compliant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Accounts and Contacts",
+    "CX Foundation",
+    "CX Framework",
+    "CX Sales Mobile",
+    "Enterprise Contracts",
+    "Redwood User Experience",
+    "Sales Analytics",
+    "Sales for Outlook",
+    "Search"
+  ],
+  "recommended_actions": [
+    "Review Accounts and Contacts changes and run regression tests.",
+    "Review CX Foundation changes and run regression tests.",
+    "Review CX Framework changes and run regression tests.",
+    "Review CX Sales Mobile changes and run regression tests.",
+    "Review Enterprise Contracts changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Sales Force Automation 25D delivers 27 new features and enhancements across 9 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "Compose Emails using Generative AI",
+    "Generate Account Summary using Generative AI",
+    "Generate Contract Summary Using AI Agent",
+    "Get Account Insights using Account Advisor AI Agent",
+    "Generative AI features enabled by default",
+    "Multiple Language Support in Generative AI Features in CX Sales",
+    "Streamlined Setup for Generative AI Features",
+    "Enhanced Email Generation: Compose and Reply with Generative AI",
+    "Hide Manage Columns from Redwood List Pages to Restrict Viewing of Certain Fields"
+  ]
+}

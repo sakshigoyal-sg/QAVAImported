@@ -1,0 +1,72 @@
+{
+  "kb_id": "569c9f38",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:28.357217+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Self Service Financials",
+    "area": "erp",
+    "feature_count": 2,
+    "module_count": 2
+  },
+  "summary": "Self Service Financials 25C What's New: 2 features across 2 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Self Service Financials",
+    "Finance",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Expenses"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Expenses",
+      "module": "Expenses",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Expenses.",
+      "affected_features": [
+        "Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards"
+      ],
+      "key_changes": [
+        "Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Expenses"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Expenses changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Self Service Financials 25C delivers 2 new features and enhancements across 2 functional areas. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": []
+}

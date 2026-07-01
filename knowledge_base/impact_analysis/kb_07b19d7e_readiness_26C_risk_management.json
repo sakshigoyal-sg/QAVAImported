@@ -1,0 +1,94 @@
+{
+  "kb_id": "07b19d7e",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:41:54.712234+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Risk Management",
+    "area": "erp",
+    "feature_count": 4,
+    "module_count": 3
+  },
+  "summary": "Risk Management 26C What's New: 4 features across 3 modules. 2 require opt-in/setup.",
+  "keywords": [
+    "Risk Management",
+    "Finance",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Advanced Financial Controls",
+    "Common Risk Management",
+    "Transactional Business Intelligence for Risk Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Advanced Financial Controls",
+      "module": "Advanced Financial Controls",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Advanced Financial Controls.",
+      "affected_features": [
+        "Changes Are Made to Business Objects"
+      ],
+      "key_changes": [
+        "Changes Are Made to Business Objects"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Common Risk Management",
+      "module": "Common Risk Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Common Risk Management.",
+      "affected_features": [
+        "Agentic AI App: Security Command Center"
+      ],
+      "key_changes": [
+        "Agentic AI App: Security Command Center"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Risk Management",
+      "module": "Transactional Business Intelligence for Risk Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Transactional Business Intelligence for Risk Management.",
+      "affected_features": [
+        "New Dashboard for Reviewing Intra-Role Violations",
+        "New My Access Requests Dashboard"
+      ],
+      "key_changes": [
+        "New Dashboard for Reviewing Intra-Role Violations",
+        "New My Access Requests Dashboard"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Advanced Financial Controls",
+    "Common Risk Management",
+    "Transactional Business Intelligence for Risk Management"
+  ],
+  "recommended_actions": [
+    "Review Advanced Financial Controls changes and run regression tests.",
+    "Review Common Risk Management changes and run regression tests.",
+    "Review Transactional Business Intelligence for Risk Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Risk Management 26C delivers 4 new features and enhancements across 3 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 2.",
+  "ai_capabilities": [
+    "Agentic AI App: Security Command Center"
+  ]
+}

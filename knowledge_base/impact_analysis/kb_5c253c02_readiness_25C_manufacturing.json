@@ -1,0 +1,218 @@
+{
+  "kb_id": "5c253c02",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:41.154254+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Manufacturing",
+    "product": "Manufacturing",
+    "area": "scm",
+    "feature_count": 35,
+    "module_count": 7
+  },
+  "summary": "Manufacturing 25C What's New: 35 features across 7 modules. 25 require opt-in/setup.",
+  "keywords": [
+    "Manufacturing",
+    "Manufacturing",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Flow Manufacturing (Redwood Experience)",
+    "Manufacturing",
+    "Quality Management",
+    "Smart Operations for Manufacturing (Redwood Experience)"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Flow Manufacturing (Redwood Experience)",
+      "module": "Flow Manufacturing (Redwood Experience)",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Flow Manufacturing (Redwood Experience).",
+      "affected_features": [
+        "Complete an Intermediate Operation for a Flow Schedule on a Production Line"
+      ],
+      "key_changes": [
+        "Complete an Intermediate Operation for a Flow Schedule on a Production Line"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Manufacturing",
+      "module": "Manufacturing",
+      "severity": "Low",
+      "severity_justification": "15 features, 13 require opt-in.",
+      "impact_description": "15 new features in Manufacturing.",
+      "affected_features": [
+        "AI Agent: Operational Procedure Advisor",
+        "AI Agent: Work Instructions Authoring Advisor",
+        "Analyze Workstation Execution Data Using Oracle Transactional Business Intelligence",
+        "Issue and Complete the Same Item in a Process Manufacturing Work Order",
+        "Redwood: Control Access to Work Definition Pages Using Data Security",
+        "Redwood: Create and Edit Work Orders Using a New User Experience",
+        "Redwood: Report Material Transactions in a Warehouse Management System Enabled Organization and View Reservations",
+        "Redwood: Report Orderless Transactions Using a New User Experience",
+        "Redwood: Reserve Materials for a Manufacturing Work Order Using a New User Experience",
+        "Redwood: Send Enhanced Redwood-Style Notifications with Redlined Item Structure Changes for Work Definition Review"
+      ],
+      "key_changes": [
+        "AI Agent: Operational Procedure Advisor",
+        "AI Agent: Work Instructions Authoring Advisor",
+        "Analyze Workstation Execution Data Using Oracle Transactional Business Intelligence",
+        "Issue and Complete the Same Item in a Process Manufacturing Work Order",
+        "Redwood: Control Access to Work Definition Pages Using Data Security",
+        "Redwood: Create and Edit Work Orders Using a New User Experience",
+        "Redwood: Report Material Transactions in a Warehouse Management System Enabled Organization and View Reservations",
+        "Redwood: Report Orderless Transactions Using a New User Experience",
+        "Redwood: Reserve Materials for a Manufacturing Work Order Using a New User Experience",
+        "Redwood: Send Enhanced Redwood-Style Notifications with Redlined Item Structure Changes for Work Definition Review",
+        "Redwood: Send Redwood-Style Notifications for Production Exceptions",
+        "Redwood: Use Electronic Signatures and Electronic Records When Reporting Material Transactions for a Work Order Operation",
+        "Redwood: View Purchasing and Receiving Information for Procured Materials in a Work Order Using a Redwood Page",
+        "Redwood: View Supplier Operation Details for a Manufacturing Work Order Using a New User Experience",
+        "Create Manufacturing Work Definition Reports with Additional Attributes Using Oracle Transactional Business Intelligence or OTBI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 13
+    },
+    {
+      "module_name": "Quality Management",
+      "module": "Quality Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Quality Management.",
+      "affected_features": [
+        "AI Agent: Quality Inspection Standards Advisor",
+        "Redwood: Define Additional Fields for Data Entry while Performing an Inspection"
+      ],
+      "key_changes": [
+        "AI Agent: Quality Inspection Standards Advisor",
+        "Redwood: Define Additional Fields for Data Entry while Performing an Inspection"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Smart Operations for Manufacturing (Redwood Experience)",
+      "module": "Smart Operations for Manufacturing (Redwood Experience)",
+      "severity": "Low",
+      "severity_justification": "9 features, 7 require opt-in.",
+      "impact_description": "9 new features in Smart Operations for Manufacturing (Redwood Experience).",
+      "affected_features": [
+        "Collect Operational Process Data from Connected Equipment When Executing Production at a Workstation",
+        "Enhancements for Workforce Scheduling in the Production Supervisor Workbench",
+        "Execute Flow Schedules at a Workstation",
+        "Inspect Flow Schedules at the End of the Production Line Using the Operator Workbench",
+        "Monitor Flow Schedules for a Production Line Using the Production Supervisor Workbench",
+        "Record Process Data for an Operation When Executing Production at a Workstation",
+        "Update Workstation Statuses Automatically Using Operational Rules",
+        "Export and Import Smart Operations Configurations",
+        "Include Work Center Performance in Your Production Supervisor Workbench Shift Reports"
+      ],
+      "key_changes": [
+        "Collect Operational Process Data from Connected Equipment When Executing Production at a Workstation",
+        "Enhancements for Workforce Scheduling in the Production Supervisor Workbench",
+        "Execute Flow Schedules at a Workstation",
+        "Inspect Flow Schedules at the End of the Production Line Using the Operator Workbench",
+        "Monitor Flow Schedules for a Production Line Using the Production Supervisor Workbench",
+        "Record Process Data for an Operation When Executing Production at a Workstation",
+        "Update Workstation Statuses Automatically Using Operational Rules",
+        "Export and Import Smart Operations Configurations",
+        "Include Work Center Performance in Your Production Supervisor Workbench Shift Reports"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 7
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 3 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "key_changes": [
+        "Notify Users About Supply Disruptions",
+        "Redwood: Include Item Details from Product Information Management When You Search",
+        "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+        "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+        "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Sustainability",
+      "module": "Sustainability",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Sustainability.",
+      "affected_features": [
+        "Edit Activities in Bulk Using FBDI",
+        "Extend the Activities Dashboard with OTBI KPIs and Visualizations"
+      ],
+      "key_changes": [
+        "Edit Activities in Bulk Using FBDI",
+        "Extend the Activities Dashboard with OTBI KPIs and Visualizations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Flow Manufacturing (Redwood Experience)",
+    "Manufacturing",
+    "Quality Management",
+    "Smart Operations for Manufacturing (Redwood Experience)",
+    "Supply Chain Orchestration",
+    "Sustainability"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Flow Manufacturing (Redwood Experience) changes and run regression tests.",
+    "Review Manufacturing changes and run regression tests.",
+    "Review Quality Management changes and run regression tests.",
+    "Review Smart Operations for Manufacturing (Redwood Experience) changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Manufacturing 25C delivers 35 new features and enhancements across 7 functional areas. AI-driven features: 8. Features requiring opt-in or setup: 25.",
+  "ai_capabilities": [
+    "AI Agent: Operational Procedure Advisor",
+    "AI Agent: Work Instructions Authoring Advisor",
+    "Redwood: View Supplier Operation Details for a Manufacturing Work Order Using a New User Experience",
+    "AI Agent: Quality Inspection Standards Advisor",
+    "Redwood: Include Item Details from Product Information Management When You Search",
+    "Use Direct Integrations Between Supply Chain Orchestration and Procurement",
+    "Redwood: Create Flow Schedules to Fulfill Requests from Supply Chain Planning",
+    "Redwood: Use Supply Chain Orchestration's Redesigned Landing Page"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "kb_id": "746cca5a",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:42:04.757119+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Oracle Me Employee Experience",
+    "area": "hcm",
+    "feature_count": 8,
+    "module_count": 4
+  },
+  "summary": "Oracle Me Employee Experience 26C What's New: 8 features across 4 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Oracle Me Employee Experience",
+    "HCM",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Celebrate",
+    "Grow",
+    "HCM Communicate",
+    "Transactional Business Intelligence Enterprise for Oracle Me"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Celebrate",
+      "module": "Celebrate",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Celebrate.",
+      "affected_features": [
+        "Redwood: AI Recommendations for Key Communications to Employees"
+      ],
+      "key_changes": [
+        "Redwood: AI Recommendations for Key Communications to Employees"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Grow",
+      "module": "Grow",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Grow.",
+      "affected_features": [
+        "Personalized Learning Guidance Using Grow Coach"
+      ],
+      "key_changes": [
+        "Personalized Learning Guidance Using Grow Coach"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "HCM Communicate",
+      "module": "HCM Communicate",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in HCM Communicate.",
+      "affected_features": [
+        "Express Communication Teams",
+        "Redwood Experience: Custom Questions for Employee Events",
+        "Redwood Experience: Express Communication Template for Employee Event Invitations",
+        "Redwood: Create Employee Communities for Employees with Common Interests",
+        "Redwood: Integrate Slack"
+      ],
+      "key_changes": [
+        "Express Communication Teams",
+        "Redwood Experience: Custom Questions for Employee Events",
+        "Redwood Experience: Express Communication Template for Employee Event Invitations",
+        "Redwood: Create Employee Communities for Employees with Common Interests",
+        "Redwood: Integrate Slack"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Transactional Business Intelligence Enterprise for Oracle Me",
+      "module": "Transactional Business Intelligence Enterprise for Oracle Me",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Transactional Business Intelligence Enterprise for Oracle Me.",
+      "affected_features": [
+        "Reporting on Celebrate Posted Recognitions Columns"
+      ],
+      "key_changes": [
+        "Reporting on Celebrate Posted Recognitions Columns"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Celebrate",
+    "Grow",
+    "HCM Communicate",
+    "Transactional Business Intelligence Enterprise for Oracle Me"
+  ],
+  "recommended_actions": [
+    "Review Celebrate changes and run regression tests.",
+    "Review Grow changes and run regression tests.",
+    "Review HCM Communicate changes and run regression tests.",
+    "Review Transactional Business Intelligence Enterprise for Oracle Me changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Oracle Me Employee Experience 26C delivers 8 new features and enhancements across 4 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "Redwood: AI Recommendations for Key Communications to Employees"
+  ]
+}

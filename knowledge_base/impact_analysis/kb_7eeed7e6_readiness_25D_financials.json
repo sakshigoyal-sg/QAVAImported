@@ -1,0 +1,376 @@
+{
+  "kb_id": "7eeed7e6",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:27.283988+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Financials",
+    "area": "erp",
+    "feature_count": 38,
+    "module_count": 18
+  },
+  "summary": "Financials 25D What's New: 38 features across 18 modules. 19 require opt-in/setup.",
+  "keywords": [
+    "Financials",
+    "Finance",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Account Rules Management",
+    "Asset Acquisition, Maintenance, and Lease",
+    "Cash and Receipt Processing",
+    "Collaboration Messaging Framework",
+    "Expense Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Account Rules Management",
+      "module": "Account Rules Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Account Rules Management.",
+      "affected_features": [
+        "Accounting Event Exclusion for Adjustment-Only Accounting Method Representation"
+      ],
+      "key_changes": [
+        "Accounting Event Exclusion for Adjustment-Only Accounting Method Representation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Asset Acquisition, Maintenance, and Lease",
+      "module": "Asset Acquisition, Maintenance, and Lease",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Asset Acquisition, Maintenance, and Lease.",
+      "affected_features": [
+        "Lease Classification, Party, and Legal Entity Update in Expense Leases",
+        "Lease Payments in Arrears"
+      ],
+      "key_changes": [
+        "Lease Classification, Party, and Legal Entity Update in Expense Leases",
+        "Lease Payments in Arrears"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Cash and Receipt Processing",
+      "module": "Cash and Receipt Processing",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Cash and Receipt Processing.",
+      "affected_features": [
+        "Receivables Receipt Processing with Withholding Tax Amounts for India",
+        "Transaction Receipt Method for Customer Payments in Bill Management and Collections"
+      ],
+      "key_changes": [
+        "Receivables Receipt Processing with Withholding Tax Amounts for India",
+        "Transaction Receipt Method for Customer Payments in Bill Management and Collections"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Collaboration Messaging Framework",
+      "module": "Collaboration Messaging Framework",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Collaboration Messaging Framework.",
+      "affected_features": [
+        "AI Agent: B2B Message Converter",
+        "Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource",
+        "Redwood: Manage B2B Message History Using a Redwood Page",
+        "Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page",
+        "Send B2B Messages to Your Partners Using OAuth 2.0 Authorization"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Converter",
+        "Include User-Defined Shipment Attributes in Outbound Shipment Notification Messages Using a REST Resource",
+        "Redwood: Manage B2B Message History Using a Redwood Page",
+        "Redwood: Set Up Brazil Tax Authority Messaging Using a Redwood Page",
+        "Send B2B Messages to Your Partners Using OAuth 2.0 Authorization"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Expense Management",
+      "module": "Expense Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Expense Management.",
+      "affected_features": [
+        "Project Cost Distribution for Expenses Using Award Funding Patterns"
+      ],
+      "key_changes": [
+        "Project Cost Distribution for Expenses Using Award Funding Patterns"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Integration & Extensibility",
+      "module": "Integration & Extensibility",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Integration & Extensibility.",
+      "affected_features": [
+        "Service Excellence Continuing Investments"
+      ],
+      "key_changes": [
+        "Service Excellence Continuing Investments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Joint Venture Settlement",
+      "module": "Joint Venture Settlement",
+      "severity": "Low",
+      "severity_justification": "7 features, 0 require opt-in.",
+      "impact_description": "7 new features in Joint Venture Settlement.",
+      "affected_features": [
+        "Joint Venture Invoicing Partners Spreadsheet Usability Improvements",
+        "Joint Venture Overhead Methods Spreadsheet Usability Improvements",
+        "Joint Venture System Options Spreadsheet Usability Improvements",
+        "Joint Venture Transactions and Distributions Usability Improvements",
+        "Partner Contribution Balance Replenishment",
+        "Partner Contributions for Specific Accounts or Projects",
+        "Transaction Exclusion for Specific Subledgers"
+      ],
+      "key_changes": [
+        "Joint Venture Invoicing Partners Spreadsheet Usability Improvements",
+        "Joint Venture Overhead Methods Spreadsheet Usability Improvements",
+        "Joint Venture System Options Spreadsheet Usability Improvements",
+        "Joint Venture Transactions and Distributions Usability Improvements",
+        "Partner Contribution Balance Replenishment",
+        "Partner Contributions for Specific Accounts or Projects",
+        "Transaction Exclusion for Specific Subledgers"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Local Compliance & Reporting",
+      "module": "Local Compliance & Reporting",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Local Compliance & Reporting.",
+      "affected_features": [
+        "Derived Factor Formula for Complex Inclusive Taxes",
+        "Supplier Withholding Threshold for Tax Deducted at Source for India",
+        "Updates for Brazil VAT Reform in 2026",
+        "Validation of ATCUD for Portugal"
+      ],
+      "key_changes": [
+        "Derived Factor Formula for Complex Inclusive Taxes",
+        "Supplier Withholding Threshold for Tax Deducted at Source for India",
+        "Updates for Brazil VAT Reform in 2026",
+        "Validation of ATCUD for Portugal"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Manage Cash Activities and Operations",
+      "module": "Manage Cash Activities and Operations",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Manage Cash Activities and Operations.",
+      "affected_features": [
+        "Embedded Banking Services with PNC Bank: Positive Pay File Enhancements",
+        "Attachments on Bank Account Transfers and Ad Hoc Payments",
+        "External Transaction and Payment File Drilldown"
+      ],
+      "key_changes": [
+        "Embedded Banking Services with PNC Bank: Positive Pay File Enhancements",
+        "Attachments on Bank Account Transfers and Ad Hoc Payments",
+        "External Transaction and Payment File Drilldown"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Manage Payment Configuration",
+      "module": "Manage Payment Configuration",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Manage Payment Configuration.",
+      "affected_features": [
+        "Validate Supplier Bank Accounts - Supplier Profile Management"
+      ],
+      "key_changes": [
+        "Validate Supplier Bank Accounts - Supplier Profile Management"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Payables Invoice Processing",
+      "module": "Payables Invoice Processing",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Payables Invoice Processing.",
+      "affected_features": [
+        "Digital Payment Account for Virtual Card Payments"
+      ],
+      "key_changes": [
+        "Digital Payment Account for Virtual Card Payments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Payment Processing",
+      "module": "Payment Processing",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Payment Processing.",
+      "affected_features": [
+        "Partial Amounts and Upper Limits in Netting Settlements"
+      ],
+      "key_changes": [
+        "Partial Amounts and Upper Limits in Netting Settlements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Performance and Stability",
+      "module": "Performance and Stability",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Performance and Stability.",
+      "affected_features": [
+        "Service Excellence Continuing Investments"
+      ],
+      "key_changes": [
+        "Service Excellence Continuing Investments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Planning and Budgeting",
+      "module": "Planning and Budgeting",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Planning and Budgeting.",
+      "affected_features": [
+        "Carry Forward Purchase Orders Report Performance Improvements"
+      ],
+      "key_changes": [
+        "Carry Forward Purchase Orders Report Performance Improvements"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Procure to Pay Reporting",
+      "module": "Procure to Pay Reporting",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Procure to Pay Reporting.",
+      "affected_features": [
+        "Automatic Project Asset Creation and Cost Allocation"
+      ],
+      "key_changes": [
+        "Automatic Project Asset Creation and Cost Allocation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Receivables Invoice Processing",
+      "module": "Receivables Invoice Processing",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Receivables Invoice Processing.",
+      "affected_features": [
+        "Consolidated Invoices with Charges from Multiple Sources",
+        "Prepayment Invoicing and Applications Using a REST API"
+      ],
+      "key_changes": [
+        "Consolidated Invoices with Charges from Multiple Sources",
+        "Prepayment Invoicing and Applications Using a REST API"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Touchless Expenses",
+      "module": "Touchless Expenses",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Touchless Expenses.",
+      "affected_features": [
+        "Touchless Mobile Expenses"
+      ],
+      "key_changes": [
+        "Touchless Mobile Expenses"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "U.S. Federal Treasury Reporting and Interfaces",
+      "module": "U.S. Federal Treasury Reporting and Interfaces",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in U.S. Federal Treasury Reporting and Interfaces.",
+      "affected_features": [
+        "Payment Justification for SPS Federal Payments",
+        "Federal Attribute Management",
+        "Supplier Default Trading Partner TAS Not Found Report"
+      ],
+      "key_changes": [
+        "Payment Justification for SPS Federal Payments",
+        "Federal Attribute Management",
+        "Supplier Default Trading Partner TAS Not Found Report"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Account Rules Management",
+    "Asset Acquisition, Maintenance, and Lease",
+    "Cash and Receipt Processing",
+    "Collaboration Messaging Framework",
+    "Expense Management",
+    "Integration & Extensibility",
+    "Joint Venture Settlement",
+    "Local Compliance & Reporting",
+    "Manage Cash Activities and Operations",
+    "Manage Payment Configuration",
+    "Payables Invoice Processing",
+    "Payment Processing",
+    "Performance and Stability",
+    "Planning and Budgeting",
+    "Procure to Pay Reporting",
+    "Receivables Invoice Processing",
+    "Touchless Expenses",
+    "U.S. Federal Treasury Reporting and Interfaces"
+  ],
+  "recommended_actions": [
+    "Review Account Rules Management changes and run regression tests.",
+    "Review Asset Acquisition, Maintenance, and Lease changes and run regression tests.",
+    "Review Cash and Receipt Processing changes and run regression tests.",
+    "Review Collaboration Messaging Framework changes and run regression tests.",
+    "Review Expense Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Financials 25D delivers 38 new features and enhancements across 18 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 19.",
+  "ai_capabilities": [
+    "AI Agent: B2B Message Converter"
+  ]
+}

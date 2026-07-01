@@ -308,5 +308,10 @@
       }
     ]
   },
-  "test_cases": []
+  "test_cases": [],
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-15T09:04:57.614580+00:00",
+  "usage_count": 0
 }

@@ -1,0 +1,168 @@
+{
+  "kb_id": "cbeaafab",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:42:06.102765+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "All",
+    "product": "Common Technologies",
+    "area": "common",
+    "feature_count": 16,
+    "module_count": 6
+  },
+  "summary": "Common Technologies 26C What's New: 16 features across 6 modules. 7 require opt-in/setup.",
+  "keywords": [
+    "Common Technologies",
+    "All",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Applications Security",
+    "Configuration and Extensibility",
+    "Data Integration",
+    "Fusion AI",
+    "Reporting and Analytics"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Applications Security",
+      "module": "Applications Security",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Applications Security.",
+      "affected_features": [
+        "Multifactor Authentication (MFA)"
+      ],
+      "key_changes": [
+        "Multifactor Authentication (MFA)"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Configuration and Extensibility",
+      "module": "Configuration and Extensibility",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Configuration and Extensibility.",
+      "affected_features": [
+        "Quick action links on the home page",
+        "Redwood appearance editor: Accurate brand color rendering in application pages"
+      ],
+      "key_changes": [
+        "Quick action links on the home page",
+        "Redwood appearance editor: Accurate brand color rendering in application pages"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Data Integration",
+      "module": "Data Integration",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Data Integration.",
+      "affected_features": [
+        "Redwood: Schedule Data Extracts to Customer Storage Using a Redwood Page"
+      ],
+      "key_changes": [
+        "Redwood: Schedule Data Extracts to Customer Storage Using a Redwood Page"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Fusion AI",
+      "module": "Fusion AI",
+      "severity": "Low",
+      "severity_justification": "8 features, 6 require opt-in.",
+      "impact_description": "8 new features in Fusion AI.",
+      "affected_features": [
+        "Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol",
+        "Create Policy Models in AI Agent Studio Interface",
+        "Deprecation of AI Configurator and Transition to AI Agent Studio",
+        "Long-Term Memory Support for Agents",
+        "Manage Extended Agent Interactions with Long-Running Sessions",
+        "Request Enablement of Bring Your Own LLM (BYOLLM) in AI Agent Studio",
+        "Trace, Test, and Troubleshoot Agentic Workflows with the Debugger",
+        "Use command line interface to access AI Agent Studio"
+      ],
+      "key_changes": [
+        "Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol",
+        "Create Policy Models in AI Agent Studio Interface",
+        "Deprecation of AI Configurator and Transition to AI Agent Studio",
+        "Long-Term Memory Support for Agents",
+        "Manage Extended Agent Interactions with Long-Running Sessions",
+        "Request Enablement of Bring Your Own LLM (BYOLLM) in AI Agent Studio",
+        "Trace, Test, and Troubleshoot Agentic Workflows with the Debugger",
+        "Use command line interface to access AI Agent Studio"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Reporting and Analytics",
+      "module": "Reporting and Analytics",
+      "severity": "High",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Reporting and Analytics.",
+      "affected_features": [
+        "Deprecated and New BI View Objects in Oracle BI Cloud Connector",
+        "What's Notable and Different in Oracle Transactional Business Intelligence"
+      ],
+      "key_changes": [
+        "Deprecated and New BI View Objects in Oracle BI Cloud Connector",
+        "What's Notable and Different in Oracle Transactional Business Intelligence"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "User Experience",
+      "module": "User Experience",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in User Experience.",
+      "affected_features": [
+        "Changes in Oracle Fusion Cloud Applications Sign In page",
+        "Oracle ADF Desktop Integration Add-In"
+      ],
+      "key_changes": [
+        "Changes in Oracle Fusion Cloud Applications Sign In page",
+        "Oracle ADF Desktop Integration Add-In"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Applications Security",
+    "Configuration and Extensibility",
+    "Data Integration",
+    "Fusion AI",
+    "Reporting and Analytics",
+    "User Experience"
+  ],
+  "recommended_actions": [
+    "Review Applications Security changes and run regression tests.",
+    "Review Configuration and Extensibility changes and run regression tests.",
+    "Review Data Integration changes and run regression tests.",
+    "Review Fusion AI changes and run regression tests.",
+    "Review Reporting and Analytics changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Common Technologies 26C delivers 16 new features and enhancements across 6 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 7.",
+  "ai_capabilities": [
+    "Collaborate with AI Agents in other platforms using the Agent2Agent (A2A) Protocol",
+    "Create Policy Models in AI Agent Studio Interface",
+    "Deprecation of AI Configurator and Transition to AI Agent Studio",
+    "Request Enablement of Bring Your Own LLM (BYOLLM) in AI Agent Studio",
+    "Use command line interface to access AI Agent Studio"
+  ]
+}

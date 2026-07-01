@@ -379,5 +379,10 @@
       ]
     }
   ],
-  "executive_summary": "The Oracle Fusion Cloud 25D release introduces significant updates to various modules, including Human Capital Management, Financials, Supply Chain Management, Procurement, and Platform/Integration. The top 3 highest-risk areas are changes to approval routing and contract management, enhancements to budgeting and forecasting capabilities, and changes to security roles and access controls. The estimated total testing effort is high, and the go/no-go recommendation is to proceed with caution, ensuring thorough testing and validation of all impacted areas. The overall risk rating is Medium, with a moderate potential impact on business operations."
+  "executive_summary": "The Oracle Fusion Cloud 25D release introduces significant updates to various modules, including Human Capital Management, Financials, Supply Chain Management, Procurement, and Platform/Integration. The top 3 highest-risk areas are changes to approval routing and contract management, enhancements to budgeting and forecasting capabilities, and changes to security roles and access controls. The estimated total testing effort is high, and the go/no-go recommendation is to proceed with caution, ensuring thorough testing and validation of all impacted areas. The overall risk rating is Medium, with a moderate potential impact on business operations.",
+  "oracle_version": "25D",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-12T12:05:07.889588+00:00",
+  "usage_count": 0
 }

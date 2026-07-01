@@ -1,0 +1,1006 @@
+{
+  "[25C] HCM Data Loader — Business Object Enhancements": {
+    "tc_name": "[25C] HCM Data Loader — Business Object Enhancements",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Object Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Business Object Enhancements test",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Business Object Enhancements action",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Business Object Enhancements process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Business Object Enhancements result in the system",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "System reflects the Business Object Enhancements changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Object Enhancements' workflow in HCM Data Loader as per specification."
+  },
+  "[25C] HCM Data Loader — Delete Staging Tables Log File Enhancements": {
+    "tc_name": "[25C] HCM Data Loader — Delete Staging Tables Log File Enhancements",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Delete Staging Tables Log File Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search and locate the record to be cancelled/reversed",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The record is found with current status visible"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and verify it is eligible for cancel",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record details are shown; cancel/reverse option is available"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Actions' > 'Cancel' (or 'Reverse')",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Confirmation dialog opens asking to confirm the cancellation"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter the reason/comments and click 'Confirm'",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message: 'Record cancelled successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status and verify downstream impacts of Delete Staging Tables Log File Enhancements",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Status is 'Cancelled'; related records are updated accordingly"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Delete Staging Tables Log File Enhancements' workflow in HCM Data Loader as per specification."
+  },
+  "[25C] HCM Data Loader — Enhanced Validation for Large Numbers of Child Records": {
+    "tc_name": "[25C] HCM Data Loader — Enhanced Validation for Large Numbers of Child Records",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Validation for Large Numbers of Child Records are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Validation for Large Numbers of Child Records settings as per 26B specifications",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Enhanced Validation for Large Numbers of Child Records configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Validation for Large Numbers of Child Records details are saved correctly",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "All entered data is displayed accurately; Enhanced Validation for Large Numbers of Child Records is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Validation for Large Numbers of Child Records' workflow in HCM Data Loader as per specification."
+  },
+  "[25C] HCM Data Loader — Rank Job Applications Using HCM Data Loader": {
+    "tc_name": "[25C] HCM Data Loader — Rank Job Applications Using HCM Data Loader",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Rank Job Applications Using HCM Data Loader are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Rank Job Applications Using HCM Data Loader test",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Rank Job Applications Using HCM Data Loader action",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Rank Job Applications Using HCM Data Loader process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Rank Job Applications Using HCM Data Loader result in the system",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "System reflects the Rank Job Applications Using HCM Data Loader changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Rank Job Applications Using HCM Data Loader' workflow in HCM Data Loader as per specification."
+  },
+  "[25C] HCM Data Loader — Remove Person Information REST Support": {
+    "tc_name": "[25C] HCM Data Loader — Remove Person Information REST Support",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Remove Person Information REST Support are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search and locate the record to be cancelled/reversed",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The record is found with current status visible"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and verify it is eligible for cancel",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record details are shown; cancel/reverse option is available"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Actions' > 'Cancel' (or 'Reverse')",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Confirmation dialog opens asking to confirm the cancellation"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter the reason/comments and click 'Confirm'",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message: 'Record cancelled successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status and verify downstream impacts of Remove Person Information REST Support",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Status is 'Cancelled'; related records are updated accordingly"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Remove Person Information REST Support' workflow in HCM Data Loader as per specification."
+  },
+  "[25D] HCM Data Loader — Add WhatsApp as Communication Channel in HCM Data Loader": {
+    "tc_name": "[25D] HCM Data Loader — Add WhatsApp as Communication Channel in HCM Data Loader",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Add WhatsApp as Communication Channel in HCM Data Loader are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Add WhatsApp as Communication Channel in HCM Data Loader settings as per 26B specifications",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Add WhatsApp as Communication Channel in HCM Data Loader configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Add WhatsApp as Communication Channel in HCM Data Loader details are saved correctly",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "All entered data is displayed accurately; Add WhatsApp as Communication Channel in HCM Data Loader is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Add WhatsApp as Communication Channel in HCM Data Loader' workflow in HCM Data Loader as per specification."
+  },
+  "[25D] HCM Data Loader — Business Object Enhancements": {
+    "tc_name": "[25D] HCM Data Loader — Business Object Enhancements",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Object Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Business Object Enhancements test",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Business Object Enhancements action",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Business Object Enhancements process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Business Object Enhancements result in the system",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "System reflects the Business Object Enhancements changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Object Enhancements' workflow in HCM Data Loader as per specification."
+  },
+  "[25D] HCM Data Loader — Enhanced Reporting": {
+    "tc_name": "[25D] HCM Data Loader — Enhanced Reporting",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Reporting are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Enhanced Reporting",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Enhanced Reporting data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Reporting' workflow in HCM Data Loader as per specification."
+  },
+  "[25D] HCM Data Loader — Redwood Experience for HCM Data Loader": {
+    "tc_name": "[25D] HCM Data Loader — Redwood Experience for HCM Data Loader",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience for HCM Data Loader are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Redwood Experience for HCM Data Loader test",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Redwood Experience for HCM Data Loader action",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Redwood Experience for HCM Data Loader process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Redwood Experience for HCM Data Loader result in the system",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "System reflects the Redwood Experience for HCM Data Loader changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience for HCM Data Loader' workflow in HCM Data Loader as per specification."
+  },
+  "[25D] HCM Data Loader — Update Job Requisition Start Date and End Date in HCM Data Loader": {
+    "tc_name": "[25D] HCM Data Loader — Update Job Requisition Start Date and End Date in HCM Data Loader",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Update Job Requisition Start Date and End Date in HCM Data Loader are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Update Job Requisition Start Date and End Date in HCM Data Loader field with the new value: Test Record 26B",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Update Job Requisition Start Date and End Date in HCM Data Loader is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Update Job Requisition Start Date and End Date in HCM Data Loader' workflow in HCM Data Loader as per specification."
+  },
+  "[26A] HCM Data Loader — AI Agent for HCM Data Loader": {
+    "tc_name": "[26A] HCM Data Loader — AI Agent for HCM Data Loader",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent for HCM Data Loader are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the AI Agent for HCM Data Loader test",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the AI Agent for HCM Data Loader action",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The AI Agent for HCM Data Loader process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the AI Agent for HCM Data Loader result in the system",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "System reflects the AI Agent for HCM Data Loader changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent for HCM Data Loader' workflow in HCM Data Loader as per specification."
+  },
+  "[26A] HCM Data Loader — Business Object Enhancements": {
+    "tc_name": "[26A] HCM Data Loader — Business Object Enhancements",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Object Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Business Object Enhancements test",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Business Object Enhancements action",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Business Object Enhancements process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Business Object Enhancements result in the system",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "System reflects the Business Object Enhancements changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Object Enhancements' workflow in HCM Data Loader as per specification."
+  },
+  "[26A] HCM Data Loader — Redwood Experience for HCM Data Loader": {
+    "tc_name": "[26A] HCM Data Loader — Redwood Experience for HCM Data Loader",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience for HCM Data Loader are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Redwood Experience for HCM Data Loader test",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Redwood Experience for HCM Data Loader action",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Redwood Experience for HCM Data Loader process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Redwood Experience for HCM Data Loader result in the system",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "System reflects the Redwood Experience for HCM Data Loader changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience for HCM Data Loader' workflow in HCM Data Loader as per specification."
+  },
+  "[26B] HCM Data Loader — Business Object Enhancements": {
+    "tc_name": "[26B] HCM Data Loader — Business Object Enhancements",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Object Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Business Object Enhancements test",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Business Object Enhancements action",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Business Object Enhancements process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Business Object Enhancements result in the system",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "System reflects the Business Object Enhancements changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Object Enhancements' workflow in HCM Data Loader as per specification."
+  },
+  "[26C] HCM Data Loader — Business Object Enhancements": {
+    "tc_name": "[26C] HCM Data Loader — Business Object Enhancements",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Object Enhancements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Business Object Enhancements test",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Business Object Enhancements action",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The Business Object Enhancements process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Business Object Enhancements result in the system",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "System reflects the Business Object Enhancements changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Object Enhancements' workflow in HCM Data Loader as per specification."
+  },
+  "[26C] HCM Data Loader — Redwood Experience for Remove Person Information": {
+    "tc_name": "[26C] HCM Data Loader — Redwood Experience for Remove Person Information",
+    "module": "HCM Data Loader",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood Experience for Remove Person Information are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to HCM Data Loader",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The HCM Data Loader page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search and locate the record to be cancelled/reversed",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "The record is found with current status visible"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and verify it is eligible for cancel",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Record details are shown; cancel/reverse option is available"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Actions' > 'Cancel' (or 'Reverse')",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Confirmation dialog opens asking to confirm the cancellation"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter the reason/comments and click 'Confirm'",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Success message: 'Record cancelled successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status and verify downstream impacts of Redwood Experience for Remove Person Information",
+        "navigation": "Navigator > HCM Data Loader",
+        "expected_result": "Status is 'Cancelled'; related records are updated accordingly"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood Experience for Remove Person Information' workflow in HCM Data Loader as per specification."
+  }
+}

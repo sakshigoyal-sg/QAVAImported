@@ -1,0 +1,377 @@
+{
+  "kb_id": "927df918",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:41:52.748888+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Financials",
+    "area": "erp",
+    "feature_count": 38,
+    "module_count": 18
+  },
+  "summary": "Financials 26C What's New: 38 features across 18 modules. 20 require opt-in/setup.",
+  "keywords": [
+    "Financials",
+    "Finance",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Asset Acquisition, Maintenance, and Lease",
+    "Assets",
+    "Budgetary Control",
+    "Collaboration Messaging",
+    "Collections Agent"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Asset Acquisition, Maintenance, and Lease",
+      "module": "Asset Acquisition, Maintenance, and Lease",
+      "severity": "Low",
+      "severity_justification": "7 features, 3 require opt-in.",
+      "impact_description": "7 new features in Asset Acquisition, Maintenance, and Lease.",
+      "affected_features": [
+        "Automated Invoice Generation and Revenue Recognition for Equipment Leases",
+        "Calculation Calendar for Secondary Representation",
+        "Liability Reclassification Calculation Options for Negative Short-Term Liability",
+        "Subsidies, Origination, and Interim Rent Payments in Equipment Revenue Leases",
+        "Accrued Expense Migration for Exempt Payments",
+        "Lease Impairments by Representation",
+        "Lease Migration Balances by Representation"
+      ],
+      "key_changes": [
+        "Automated Invoice Generation and Revenue Recognition for Equipment Leases",
+        "Calculation Calendar for Secondary Representation",
+        "Liability Reclassification Calculation Options for Negative Short-Term Liability",
+        "Subsidies, Origination, and Interim Rent Payments in Equipment Revenue Leases",
+        "Accrued Expense Migration for Exempt Payments",
+        "Lease Impairments by Representation",
+        "Lease Migration Balances by Representation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Assets",
+      "module": "Assets",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Assets.",
+      "affected_features": [
+        "Fixed Asset Inquiry Assistant",
+        "Retirement Assistant",
+        "Retirement Request Assistant"
+      ],
+      "key_changes": [
+        "Fixed Asset Inquiry Assistant",
+        "Retirement Assistant",
+        "Retirement Request Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Budgetary Control",
+      "module": "Budgetary Control",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Budgetary Control.",
+      "affected_features": [
+        "Budget Adjustment Assistant"
+      ],
+      "key_changes": [
+        "Budget Adjustment Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Collaboration Messaging",
+      "module": "Collaboration Messaging",
+      "severity": "Low",
+      "severity_justification": "6 features, 6 require opt-in.",
+      "impact_description": "6 new features in Collaboration Messaging.",
+      "affected_features": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "key_changes": [
+        "Purge Expired Outbound and Inbound Message Files from the Oracle Content Repository",
+        "Redwood: Manage B2B Certificates",
+        "Redwood: Migrate B2B Location Codes to Customer B2B properties",
+        "Report Sales Order Import Errors",
+        "Streamline the Import and Export of Messaging Setup Data",
+        "Use Message Converter Service for Outbound Flows"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Collections Agent",
+      "module": "Collections Agent",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Collections Agent.",
+      "affected_features": [
+        "Collector Workspace Agent for Prioritized Work Queue and Guided Resolution"
+      ],
+      "key_changes": [
+        "Collector Workspace Agent for Prioritized Work Queue and Guided Resolution"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Expenses Agent",
+      "module": "Expenses Agent",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Expenses Agent.",
+      "affected_features": [
+        "Expenses Agent for Cash Advance Application",
+        "Expenses Agent for Cost Allocations and Additional Information"
+      ],
+      "key_changes": [
+        "Expenses Agent for Cash Advance Application",
+        "Expenses Agent for Cost Allocations and Additional Information"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Integration & Extensibility",
+      "module": "Integration & Extensibility",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Integration & Extensibility.",
+      "affected_features": [
+        "Attributes for Asset Addition Using ERP Integration REST API"
+      ],
+      "key_changes": [
+        "Attributes for Asset Addition Using ERP Integration REST API"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Intercompany Processing",
+      "module": "Intercompany Processing",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Intercompany Processing.",
+      "affected_features": [
+        "AutoApproved Multitier Intercompany Transaction",
+        "Intercompany Batch Reversals with Standard Credit Memos"
+      ],
+      "key_changes": [
+        "AutoApproved Multitier Intercompany Transaction",
+        "Intercompany Batch Reversals with Standard Credit Memos"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Joint Venture Settlement",
+      "module": "Joint Venture Settlement",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Joint Venture Settlement.",
+      "affected_features": [
+        "Carried Interest Payout Processing",
+        "Active Ownership Definition Corrections"
+      ],
+      "key_changes": [
+        "Carried Interest Payout Processing",
+        "Active Ownership Definition Corrections"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Local Compliance & Reporting",
+      "module": "Local Compliance & Reporting",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Local Compliance & Reporting.",
+      "affected_features": [
+        "Brazilian Fiscal Documents in Local Currency for Shipments of Sales Orders in Foreign Currency",
+        "JPK Audit File for Poland Asset Register",
+        "JPK VAT File Updates for Poland 2026 Electronic Invoicing Changes"
+      ],
+      "key_changes": [
+        "Brazilian Fiscal Documents in Local Currency for Shipments of Sales Orders in Foreign Currency",
+        "JPK Audit File for Poland Asset Register",
+        "JPK VAT File Updates for Poland 2026 Electronic Invoicing Changes"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Payables Agent",
+      "module": "Payables Agent",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Payables Agent.",
+      "affected_features": [
+        "Payables Agent for Invoice Ingestion, Compliance and Control"
+      ],
+      "key_changes": [
+        "Payables Agent for Invoice Ingestion, Compliance and Control"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Payables Invoice Processing",
+      "module": "Payables Invoice Processing",
+      "severity": "High",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Payables Invoice Processing.",
+      "affected_features": [
+        "Invoice Import with Supplier Bank Account Details Using Collaboration Messaging Framework"
+      ],
+      "key_changes": [
+        "Invoice Import with Supplier Bank Account Details Using Collaboration Messaging Framework"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Payment Processing",
+      "module": "Payment Processing",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Payment Processing.",
+      "affected_features": [
+        "Split Installments Based on Payment Threshold Amount for Japan Supplier Payments"
+      ],
+      "key_changes": [
+        "Split Installments Based on Payment Threshold Amount for Japan Supplier Payments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Payments Agent",
+      "module": "Payments Agent",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Payments Agent.",
+      "affected_features": [
+        "Payments Agent for Payment Options, Offers, and Execution"
+      ],
+      "key_changes": [
+        "Payments Agent for Payment Options, Offers, and Execution"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Performance and Stability",
+      "module": "Performance and Stability",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Performance and Stability.",
+      "affected_features": [
+        "Service Excellence Continuing Investments"
+      ],
+      "key_changes": [
+        "Service Excellence Continuing Investments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Planning and Budgeting",
+      "module": "Planning and Budgeting",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Planning and Budgeting.",
+      "affected_features": [
+        "Budget Entry Creation from Revenue for Control Budget"
+      ],
+      "key_changes": [
+        "Budget Entry Creation from Revenue for Control Budget"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Receivables Invoice Processing",
+      "module": "Receivables Invoice Processing",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Receivables Invoice Processing.",
+      "affected_features": [
+        "Original Invoice and Credit Memo References for Rebill Invoices"
+      ],
+      "key_changes": [
+        "Original Invoice and Credit Memo References for Rebill Invoices"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Revenue Management",
+      "module": "Revenue Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Revenue Management.",
+      "affected_features": [
+        "Additional Satisfaction Event Hold Release Using a REST API",
+        "Consumption Allowance Revenue Recognition",
+        "Revenue Contract Realignment"
+      ],
+      "key_changes": [
+        "Additional Satisfaction Event Hold Release Using a REST API",
+        "Consumption Allowance Revenue Recognition",
+        "Revenue Contract Realignment"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Asset Acquisition, Maintenance, and Lease",
+    "Assets",
+    "Budgetary Control",
+    "Collaboration Messaging",
+    "Collections Agent",
+    "Expenses Agent",
+    "Integration & Extensibility",
+    "Intercompany Processing",
+    "Joint Venture Settlement",
+    "Local Compliance & Reporting",
+    "Payables Agent",
+    "Payables Invoice Processing",
+    "Payment Processing",
+    "Payments Agent",
+    "Performance and Stability",
+    "Planning and Budgeting",
+    "Receivables Invoice Processing",
+    "Revenue Management"
+  ],
+  "recommended_actions": [
+    "Review Asset Acquisition, Maintenance, and Lease changes and run regression tests.",
+    "Review Assets changes and run regression tests.",
+    "Review Budgetary Control changes and run regression tests.",
+    "Review Collaboration Messaging changes and run regression tests.",
+    "Review Collections Agent changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Financials 26C delivers 38 new features and enhancements across 18 functional areas. AI-driven features: 2. Features requiring opt-in or setup: 20.",
+  "ai_capabilities": [
+    "Lease Impairments by Representation",
+    "Invoice Import with Supplier Bank Account Details Using Collaboration Messaging Framework"
+  ]
+}

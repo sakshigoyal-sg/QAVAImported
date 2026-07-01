@@ -1,0 +1,275 @@
+{
+  "kb_id": "6ddc4f78",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25D",
+  "created_at": "2026-06-30T01:42:58.009341+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Talent Management",
+    "area": "hcm",
+    "feature_count": 44,
+    "module_count": 10
+  },
+  "summary": "Talent Management 25D What's New: 44 features across 10 modules. 40 require opt-in/setup.",
+  "keywords": [
+    "Talent Management",
+    "HCM",
+    "25D",
+    "what's new",
+    "oracle readiness",
+    "Anytime Feedback",
+    "Check-Ins",
+    "Goal Management",
+    "Performance Management",
+    "Profile Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Anytime Feedback",
+      "module": "Anytime Feedback",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Anytime Feedback.",
+      "affected_features": [
+        "Enable Formatting Options When Giving Anytime Feedback Person Notes",
+        "Redwood: New VB Studio Page Properties To Change Tab And Regions Display Order In Feedback Center",
+        "Filter Anytime Feedback Person Notes by Author"
+      ],
+      "key_changes": [
+        "Enable Formatting Options When Giving Anytime Feedback Person Notes",
+        "Redwood: New VB Studio Page Properties To Change Tab And Regions Display Order In Feedback Center",
+        "Filter Anytime Feedback Person Notes by Author"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Check-Ins",
+      "module": "Check-Ins",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Check-Ins.",
+      "affected_features": [
+        "Enhancements to Check-Ins",
+        "HR Creates Check-Ins"
+      ],
+      "key_changes": [
+        "Enhancements to Check-Ins",
+        "HR Creates Check-Ins"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Goal Management",
+      "module": "Goal Management",
+      "severity": "Low",
+      "severity_justification": "15 features, 15 require opt-in.",
+      "impact_description": "15 new features in Goal Management.",
+      "affected_features": [
+        "AI-Suggested Goals Based on Previous Performance Evaluation Configuration Change",
+        "Additional Measurement Fields",
+        "Approvals Enhancements",
+        "Auditing Support for Goal Attributes and Actions",
+        "Explore Goals Enhancements",
+        "Generative AI Assist Input Validation for Goal Creation",
+        "Goal Plan Information on Team Goals Center",
+        "Goal Setting Dates and Restrictions",
+        "Library Goal Configuration Enhancements",
+        "Manager and HR Navigation Enhancements"
+      ],
+      "key_changes": [
+        "AI-Suggested Goals Based on Previous Performance Evaluation Configuration Change",
+        "Additional Measurement Fields",
+        "Approvals Enhancements",
+        "Auditing Support for Goal Attributes and Actions",
+        "Explore Goals Enhancements",
+        "Generative AI Assist Input Validation for Goal Creation",
+        "Goal Plan Information on Team Goals Center",
+        "Goal Setting Dates and Restrictions",
+        "Library Goal Configuration Enhancements",
+        "Manager and HR Navigation Enhancements",
+        "New Visual Builder Studio Page Properties",
+        "Page Property Conditions Support in Visual Builder Studio",
+        "Select Library Goals When Creating Goals",
+        "Sort Performance Goals",
+        "Team Goals Assistant Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 15
+    },
+    {
+      "module_name": "Performance Management",
+      "module": "Performance Management",
+      "severity": "Low",
+      "severity_justification": "8 features, 8 require opt-in.",
+      "impact_description": "8 new features in Performance Management.",
+      "affected_features": [
+        "Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI",
+        "Enhancements In All-in-One Evaluations",
+        "Performance Document Rating Calculations Use Review Points Decimals Configured In Rating Models",
+        "Redwood: HR Read-Only Access to Feedback Templates Setup Page",
+        "Redwood: Notify Matrix Managers When Requested Feedback is Shared with Managers",
+        "Redwood: Performance Document Evaluations Using Generative AI",
+        "Remove Unevaluated Model Profile Competencies From Performance Documents",
+        "Validate Participant Field Values When Requesting Feedback For Performance Documents"
+      ],
+      "key_changes": [
+        "Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI",
+        "Enhancements In All-in-One Evaluations",
+        "Performance Document Rating Calculations Use Review Points Decimals Configured In Rating Models",
+        "Redwood: HR Read-Only Access to Feedback Templates Setup Page",
+        "Redwood: Notify Matrix Managers When Requested Feedback is Shared with Managers",
+        "Redwood: Performance Document Evaluations Using Generative AI",
+        "Remove Unevaluated Model Profile Competencies From Performance Documents",
+        "Validate Participant Field Values When Requesting Feedback For Performance Documents"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 8
+    },
+    {
+      "module_name": "Profile Management",
+      "module": "Profile Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Profile Management.",
+      "affected_features": [
+        "Setting Skill and Qualification Levels Without Updating the Person Profile",
+        "Support Decimals in Rating Model"
+      ],
+      "key_changes": [
+        "Setting Skill and Qualification Levels Without Updating the Person Profile",
+        "Support Decimals in Rating Model"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Questionnaire",
+      "module": "Questionnaire",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Questionnaire.",
+      "affected_features": [
+        "Enable Redwood Experience to Manage Questionnaires Templates"
+      ],
+      "key_changes": [
+        "Enable Redwood Experience to Manage Questionnaires Templates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Succession Management",
+      "module": "Succession Management",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Succession Management.",
+      "affected_features": [
+        "Default and Validate Field Values in Redwood Succession Management",
+        "Redwood: Search for Candidates in Succession Plans",
+        "Redwood: Search for Members in Talent Pools",
+        "Succession Management - Skills and Qualifications Insights of Succession Candidates",
+        "Succession Planning Advisor Agent"
+      ],
+      "key_changes": [
+        "Default and Validate Field Values in Redwood Succession Management",
+        "Redwood: Search for Candidates in Succession Plans",
+        "Redwood: Search for Members in Talent Pools",
+        "Succession Management - Skills and Qualifications Insights of Succession Candidates",
+        "Succession Planning Advisor Agent"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Talent Management",
+      "module": "Talent Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Talent Management.",
+      "affected_features": [
+        "Redwood: Hide Talent Review Person Notes In Feedback Center And Performance Documents",
+        "Redwood: New VB Studio Page Properties To Control Person Attributes In Talent Management Page Headers",
+        "Redwood: Updated Worker List Of Values In Talent Management Redwood Pages"
+      ],
+      "key_changes": [
+        "Redwood: Hide Talent Review Person Notes In Feedback Center And Performance Documents",
+        "Redwood: New VB Studio Page Properties To Control Person Attributes In Talent Management Page Headers",
+        "Redwood: Updated Worker List Of Values In Talent Management Redwood Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Talent Review",
+      "module": "Talent Review",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Talent Review.",
+      "affected_features": [
+        "Talent Review - Prepare Review Content - Configuration of Order of Ratings",
+        "Talent Review Dashboard - Table View - Additional Columns",
+        "Talent Review Dashboard - Talent Review Actions in Panels"
+      ],
+      "key_changes": [
+        "Talent Review - Prepare Review Content - Configuration of Order of Ratings",
+        "Talent Review Dashboard - Table View - Additional Columns",
+        "Talent Review Dashboard - Talent Review Actions in Panels"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Talent Management",
+      "module": "Transactional Business Intelligence for Talent Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Transactional Business Intelligence for Talent Management.",
+      "affected_features": [
+        "New Attributes added in Worker Performance - Performance Check-In Real Time subject area",
+        "New Skill Descriptor Attributes in Workforce Profiles - Library Objects Real Time subject area"
+      ],
+      "key_changes": [
+        "New Attributes added in Worker Performance - Performance Check-In Real Time subject area",
+        "New Skill Descriptor Attributes in Workforce Profiles - Library Objects Real Time subject area"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Anytime Feedback",
+    "Check-Ins",
+    "Goal Management",
+    "Performance Management",
+    "Profile Management",
+    "Questionnaire",
+    "Succession Management",
+    "Talent Management",
+    "Talent Review",
+    "Transactional Business Intelligence for Talent Management"
+  ],
+  "recommended_actions": [
+    "Review Anytime Feedback changes and run regression tests.",
+    "Review Check-Ins changes and run regression tests.",
+    "Review Goal Management changes and run regression tests.",
+    "Review Performance Management changes and run regression tests.",
+    "Review Profile Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Talent Management 25D delivers 44 new features and enhancements across 10 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 40.",
+  "ai_capabilities": [
+    "AI-Suggested Goals Based on Previous Performance Evaluation Configuration Change",
+    "Generative AI Assist Input Validation for Goal Creation",
+    "Define the Minimum Number of Characters Required to Generate Additional Anytime Feedback Comments Using Generative AI",
+    "Redwood: Performance Document Evaluations Using Generative AI",
+    "Enable Redwood Experience to Manage Questionnaires Templates"
+  ]
+}

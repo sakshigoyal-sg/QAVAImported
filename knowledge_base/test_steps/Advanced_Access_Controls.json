@@ -1,0 +1,268 @@
+{
+  "[25D] Advanced Access Controls — Combinations of Fusion and EBS User Access Can Be Analyzed": {
+    "tc_name": "[25D] Advanced Access Controls — Combinations of Fusion and EBS User Access Can Be Analyzed",
+    "module": "Advanced Access Controls",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Combinations of Fusion and EBS User Access Can Be Analyzed are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Advanced Access Controls",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The Advanced Access Controls page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Combinations of Fusion and EBS User Access Can Be Analyzed settings as per 26B specifications",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The Combinations of Fusion and EBS User Access Can Be Analyzed configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Combinations of Fusion and EBS User Access Can Be Analyzed details are saved correctly",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "All entered data is displayed accurately; Combinations of Fusion and EBS User Access Can Be Analyzed is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Combinations of Fusion and EBS User Access Can Be Analyzed' workflow in Advanced Access Controls as per specification."
+  },
+  "[25D] Advanced Access Controls — Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources": {
+    "tc_name": "[25D] Advanced Access Controls — Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources",
+    "module": "Advanced Access Controls",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Advanced Access Controls",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The Advanced Access Controls page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources test",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources action",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources result in the system",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "System reflects the Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Access Data Ingestion for EPM-ARCS and EPM-FCCS Data Sources' workflow in Advanced Access Controls as per specification."
+  },
+  "[26A] Advanced Access Controls — Configuration Improvement for EPM Data Sources": {
+    "tc_name": "[26A] Advanced Access Controls — Configuration Improvement for EPM Data Sources",
+    "module": "Advanced Access Controls",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configuration Improvement for EPM Data Sources are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Advanced Access Controls",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The Advanced Access Controls page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configuration Improvement for EPM Data Sources settings as per 26B specifications",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The Configuration Improvement for EPM Data Sources configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Configuration Improvement for EPM Data Sources details are saved correctly",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "All entered data is displayed accurately; Configuration Improvement for EPM Data Sources is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configuration Improvement for EPM Data Sources' workflow in Advanced Access Controls as per specification."
+  },
+  "[26A] Advanced Access Controls — Create Application Connectors for Deep SOD Analysis": {
+    "tc_name": "[26A] Advanced Access Controls — Create Application Connectors for Deep SOD Analysis",
+    "module": "Advanced Access Controls",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Create Application Connectors for Deep SOD Analysis are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Advanced Access Controls",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The Advanced Access Controls page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Create Application Connectors for Deep SOD Analysis settings as per 26B specifications",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The Create Application Connectors for Deep SOD Analysis configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Create Application Connectors for Deep SOD Analysis details are saved correctly",
+        "navigation": "Navigator > Advanced Access Controls",
+        "expected_result": "All entered data is displayed accurately; Create Application Connectors for Deep SOD Analysis is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Create Application Connectors for Deep SOD Analysis' workflow in Advanced Access Controls as per specification."
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "kb_id": "288731b4",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:43:10.211706+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Help Desk",
+    "area": "service",
+    "feature_count": 14,
+    "module_count": 6
+  },
+  "summary": "Help Desk 26A What's New: 14 features across 6 modules. 10 require opt-in/setup.",
+  "keywords": [
+    "Help Desk",
+    "CX",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Case Management",
+    "Help Desk Request Management",
+    "Help Desk Self-Service",
+    "Knowledge Management",
+    "Service Workflow and Automation"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Case Management",
+      "module": "Case Management",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Case Management.",
+      "affected_features": [
+        "Copy Case Documents to Document Record",
+        "Take Action on Your Cases with the Case Analyzer AI Agent",
+        "Workflow Automation for Case Management",
+        "Convenient Action Buttons for Your Favorite Case Actions"
+      ],
+      "key_changes": [
+        "Copy Case Documents to Document Record",
+        "Take Action on Your Cases with the Case Analyzer AI Agent",
+        "Workflow Automation for Case Management",
+        "Convenient Action Buttons for Your Favorite Case Actions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Help Desk Request Management",
+      "module": "Help Desk Request Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Help Desk Request Management.",
+      "affected_features": [
+        "Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance",
+        "Run Queue Assignment Smart Action"
+      ],
+      "key_changes": [
+        "Configure the Supervisor Dashboard to Monitor Help Desk Queues & Agent Performance",
+        "Run Queue Assignment Smart Action"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Help Desk Self-Service",
+      "module": "Help Desk Self-Service",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Help Desk Self-Service.",
+      "affected_features": [
+        "Limit view for Help Desk agents when they are the primary contact",
+        "Use AI Suggestions within Help Desk Chat",
+        "Use Help Desk Get AI Assistance for Employees"
+      ],
+      "key_changes": [
+        "Limit view for Help Desk agents when they are the primary contact",
+        "Use AI Suggestions within Help Desk Chat",
+        "Use Help Desk Get AI Assistance for Employees"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Knowledge Management",
+      "module": "Knowledge Management",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Knowledge Management.",
+      "affected_features": [
+        "AI Agent: KM - Question Answering",
+        "Dates and numbers in knowledge articles",
+        "Generate Articles for Custom Content Types"
+      ],
+      "key_changes": [
+        "AI Agent: KM - Question Answering",
+        "Dates and numbers in knowledge articles",
+        "Generate Articles for Custom Content Types"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Service Workflow and Automation",
+      "module": "Service Workflow and Automation",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Service Workflow and Automation.",
+      "affected_features": [
+        "Copy HR Help Desk Documents to Document Record"
+      ],
+      "key_changes": [
+        "Copy HR Help Desk Documents to Document Record"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Visual Builder",
+      "module": "Visual Builder",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Visual Builder.",
+      "affected_features": [
+        "REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D"
+      ],
+      "key_changes": [
+        "REMINDER: Migrate from Classic HR Help Desk to Redwood prior to 26D"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Case Management",
+    "Help Desk Request Management",
+    "Help Desk Self-Service",
+    "Knowledge Management",
+    "Service Workflow and Automation",
+    "Visual Builder"
+  ],
+  "recommended_actions": [
+    "Review Case Management changes and run regression tests.",
+    "Review Help Desk Request Management changes and run regression tests.",
+    "Review Help Desk Self-Service changes and run regression tests.",
+    "Review Knowledge Management changes and run regression tests.",
+    "Review Service Workflow and Automation changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Help Desk 26A delivers 14 new features and enhancements across 6 functional areas. AI-driven features: 4. Features requiring opt-in or setup: 10.",
+  "ai_capabilities": [
+    "Take Action on Your Cases with the Case Analyzer AI Agent",
+    "Use AI Suggestions within Help Desk Chat",
+    "Use Help Desk Get AI Assistance for Employees",
+    "AI Agent: KM - Question Answering"
+  ]
+}

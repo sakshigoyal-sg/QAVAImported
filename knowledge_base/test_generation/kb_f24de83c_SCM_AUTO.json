@@ -795,5 +795,10 @@
       "coverage_status": "OK",
       "created_date": "2026-03-18"
     }
-  ]
+  ],
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-16T02:32:01.823075+00:00",
+  "usage_count": 0
 }

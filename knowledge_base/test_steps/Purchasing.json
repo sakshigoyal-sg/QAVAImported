@@ -1,0 +1,3827 @@
+{
+  "[25C] Purchasing — AI Agent: Supplier Portal Advisor": {
+    "tc_name": "[25C] Purchasing — AI Agent: Supplier Portal Advisor",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for AI Agent: Supplier Portal Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Supplier Portal Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The AI Agent: Supplier Portal Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all AI Agent: Supplier Portal Advisor details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Supplier Portal Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Supplier Portal Advisor' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Allow Partial Processing of Interface Records in External Purchase Prices": {
+    "tc_name": "[25C] Purchasing — Allow Partial Processing of Interface Records in External Purchase Prices",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Allow Partial Processing of Interface Records in External Purchase Prices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Allow Partial Processing of Interface Records in External Purchase Prices settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Allow Partial Processing of Interface Records in External Purchase Prices configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Allow Partial Processing of Interface Records in External Purchase Prices details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Allow Partial Processing of Interface Records in External Purchase Prices is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Allow Partial Processing of Interface Records in External Purchase Prices' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Define Mappings for Contract Owners to Buyers in External Purchase Prices": {
+    "tc_name": "[25C] Purchasing — Define Mappings for Contract Owners to Buyers in External Purchase Prices",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Define Mappings for Contract Owners to Buyers in External Purchase Prices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Define Mappings for Contract Owners to Buyers in External Purchase Prices settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Define Mappings for Contract Owners to Buyers in External Purchase Prices configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Define Mappings for Contract Owners to Buyers in External Purchase Prices details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Define Mappings for Contract Owners to Buyers in External Purchase Prices is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Define Mappings for Contract Owners to Buyers in External Purchase Prices' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Edit Activities in Bulk Using FBDI": {
+    "tc_name": "[25C] Purchasing — Edit Activities in Bulk Using FBDI",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Edit Activities in Bulk Using FBDI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing purchase order using filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the purchase order name to open it",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Edit Activities in Bulk Using FBDI field with the new value: Oracle Test Supplier",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the purchase order to verify the changes",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Edit Activities in Bulk Using FBDI is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Edit Activities in Bulk Using FBDI' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Extend the Activities Dashboard with OTBI KPIs and Visualizations": {
+    "tc_name": "[25C] Purchasing — Extend the Activities Dashboard with OTBI KPIs and Visualizations",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Extend the Activities Dashboard with OTBI KPIs and Visualizations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Extend the Activities Dashboard with OTBI KPIs and Visualizations settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Extend the Activities Dashboard with OTBI KPIs and Visualizations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Extend the Activities Dashboard with OTBI KPIs and Visualizations details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Extend the Activities Dashboard with OTBI KPIs and Visualizations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extend the Activities Dashboard with OTBI KPIs and Visualizations' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Comply with French E-Reporting Requirements": {
+    "tc_name": "[25C] Purchasing — Redwood: Comply with French E-Reporting Requirements",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Comply with French E-Reporting Requirements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the purchase orders related to Redwood: Comply with French E-Reporting Requirements",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Redwood: Comply with French E-Reporting Requirements data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Comply with French E-Reporting Requirements' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Define Default Connection and Message Routing Options for B2B Messages": {
+    "tc_name": "[25C] Purchasing — Redwood: Define Default Connection and Message Routing Options for B2B Messages",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Define Default Connection and Message Routing Options for B2B Messages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Define Default Connection and Message Routing Options for B2B Messages settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Define Default Connection and Message Routing Options for B2B Messages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Define Default Connection and Message Routing Options for B2B Messages details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Define Default Connection and Message Routing Options for B2B Messages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Define Default Connection and Message Routing Options for B2B Messages' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Eliminate Account and Site Specific Setup for E-Invoicing": {
+    "tc_name": "[25C] Purchasing — Redwood: Eliminate Account and Site Specific Setup for E-Invoicing",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Eliminate Account and Site Specific Setup for E-Invoicing are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Eliminate Account and Site Specific Setup for E-Invoicing settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Eliminate Account and Site Specific Setup for E-Invoicing configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Eliminate Account and Site Specific Setup for E-Invoicing details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Eliminate Account and Site Specific Setup for E-Invoicing is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Eliminate Account and Site Specific Setup for E-Invoicing' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Eliminate Supplier Setup for Purchasing and Receiving": {
+    "tc_name": "[25C] Purchasing — Redwood: Eliminate Supplier Setup for Purchasing and Receiving",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Eliminate Supplier Setup for Purchasing and Receiving are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Eliminate Supplier Setup for Purchasing and Receiving settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Eliminate Supplier Setup for Purchasing and Receiving configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Eliminate Supplier Setup for Purchasing and Receiving details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Eliminate Supplier Setup for Purchasing and Receiving is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Eliminate Supplier Setup for Purchasing and Receiving' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Enable Suppliers to Manage Company Profile": {
+    "tc_name": "[25C] Purchasing — Redwood: Enable Suppliers to Manage Company Profile",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Enable Suppliers to Manage Company Profile are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Enable Suppliers to Manage Company Profile settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Enable Suppliers to Manage Company Profile configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Enable Suppliers to Manage Company Profile details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Enable Suppliers to Manage Company Profile is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enable Suppliers to Manage Company Profile' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Manage Purchase Orders as a Supplier": {
+    "tc_name": "[25C] Purchasing — Redwood: Manage Purchase Orders as a Supplier",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Manage Purchase Orders as a Supplier are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Purchase Orders as a Supplier settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Manage Purchase Orders as a Supplier configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Manage Purchase Orders as a Supplier details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Purchase Orders as a Supplier is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Purchase Orders as a Supplier' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Prepare and Manage Electronic Signature for Purchase Orders": {
+    "tc_name": "[25C] Purchasing — Redwood: Prepare and Manage Electronic Signature for Purchase Orders",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Prepare and Manage Electronic Signature for Purchase Orders are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Prepare and Manage Electronic Signature for Purchase Orders settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Prepare and Manage Electronic Signature for Purchase Orders configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Prepare and Manage Electronic Signature for Purchase Orders details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Prepare and Manage Electronic Signature for Purchase Orders is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Prepare and Manage Electronic Signature for Purchase Orders' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Reserve and Liquidate Funds and Encumbrances for Change Orders Using the Current Budget Date": {
+    "tc_name": "[25C] Purchasing — Redwood: Reserve and Liquidate Funds and Encumbrances for Change Orders Using the Current Budget Date",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Reserve and Liquidate Funds and Encumbrances for Change Orders Using the Current Budget Date are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing purchase order using filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the purchase order name to open it",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood: Reserve and Liquidate Funds and Encumbrances for Change Orders Using the Current Budget Date field with the new value: Oracle Test Supplier",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the purchase order to verify the changes",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Reserve and Liquidate Funds and Encumbrances for Change Orders Using the Current Budget Date is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Reserve and Liquidate Funds and Encumbrances for Change Orders Using the Current Budget Date' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Search Purchase Agreements and Agreement Lines": {
+    "tc_name": "[25C] Purchasing — Redwood: Search Purchase Agreements and Agreement Lines",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Search Purchase Agreements and Agreement Lines are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchasing Agreements",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Purchasing Agreements page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Search Purchase Agreements and Agreement Lines",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Supplier = 'Oracle Test Supplier'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The purchase order details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Search Purchase Agreements and Agreement Lines information is complete and accurate",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "All Redwood: Search Purchase Agreements and Agreement Lines data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Search Purchase Agreements and Agreement Lines' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Use Redwood-Style FYI Notifications in Product Replacement": {
+    "tc_name": "[25C] Purchasing — Redwood: Use Redwood-Style FYI Notifications in Product Replacement",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Use Redwood-Style FYI Notifications in Product Replacement are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use Redwood-Style FYI Notifications in Product Replacement settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Use Redwood-Style FYI Notifications in Product Replacement configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Use Redwood-Style FYI Notifications in Product Replacement details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use Redwood-Style FYI Notifications in Product Replacement is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use Redwood-Style FYI Notifications in Product Replacement' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Use and Configure Redwood-Style New Supplier Notification": {
+    "tc_name": "[25C] Purchasing — Redwood: Use and Configure Redwood-Style New Supplier Notification",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Use and Configure Redwood-Style New Supplier Notification are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use and Configure Redwood-Style New Supplier Notification settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Use and Configure Redwood-Style New Supplier Notification configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Use and Configure Redwood-Style New Supplier Notification details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use and Configure Redwood-Style New Supplier Notification is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use and Configure Redwood-Style New Supplier Notification' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Use and Configure Redwood-Style Spend Authorization Approval and FYI Notifications": {
+    "tc_name": "[25C] Purchasing — Redwood: Use and Configure Redwood-Style Spend Authorization Approval and FYI Notifications",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Use and Configure Redwood-Style Spend Authorization Approval and FYI Notifications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the purchase order pending approval using relevant filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the purchase order and review the Redwood: Use and Configure Redwood-Style Spend Authorization Approval and FYI Notifications details",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order details are displayed; Redwood: Use and Configure Redwood-Style Spend Authorization Approval and FYI Notifications information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the purchase order status is updated",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Redwood: Use and Configure Redwood-Style Spend Authorization Approval and FYI Notifications is now in effect"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use and Configure Redwood-Style Spend Authorization Approval and FYI Notifications' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Creation Errors Notification": {
+    "tc_name": "[25C] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Creation Errors Notification",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for purchase order create",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Procurement > Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The page opens showing purchase order list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to create a purchase order related to Redwood: Use and Configure Redwood-Style Supplier Creation Errors Notification with invalid or missing data",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Error message is clear, specific to the Redwood: Use and Configure Redwood-Style Supplier Creation Errors Notification violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "With valid data, the purchase order is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Supplier": "INVALID_VALUE_FOR_TEST",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00",
+      "Test Note": "Use INVALID values to trigger validation error for Redwood: Use and Configure Redwood-Style Supplier Creation Errors Notification"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use and Configure Redwood-Style Supplier Creation Errors Notification' validation error in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Profile Change Request FYI Notifications": {
+    "tc_name": "[25C] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Profile Change Request FYI Notifications",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Use and Configure Redwood-Style Supplier Profile Change Request FYI Notifications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing purchase order using filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the purchase order name to open it",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood: Use and Configure Redwood-Style Supplier Profile Change Request FYI Notifications field with the new value: Oracle Test Supplier",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the purchase order to verify the changes",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Use and Configure Redwood-Style Supplier Profile Change Request FYI Notifications is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use and Configure Redwood-Style Supplier Profile Change Request FYI Notifications' workflow in Purchasing as per specification."
+  },
+  "[25C] Purchasing — Redwood: Use the Improved External Purchase Prices Landing Page": {
+    "tc_name": "[25C] Purchasing — Redwood: Use the Improved External Purchase Prices Landing Page",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Use the Improved External Purchase Prices Landing Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use the Improved External Purchase Prices Landing Page settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Use the Improved External Purchase Prices Landing Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Use the Improved External Purchase Prices Landing Page details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use the Improved External Purchase Prices Landing Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use the Improved External Purchase Prices Landing Page' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Purge Interface Data of External Purchase Prices": {
+    "tc_name": "[25D] Purchasing — Purge Interface Data of External Purchase Prices",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Purge Interface Data of External Purchase Prices are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Purge Interface Data of External Purchase Prices settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purge Interface Data of External Purchase Prices configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Purge Interface Data of External Purchase Prices details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Purge Interface Data of External Purchase Prices is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Purge Interface Data of External Purchase Prices' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Redwood: Enable Buyer-Managed Transportation for Purchasing Documents": {
+    "tc_name": "[25D] Purchasing — Redwood: Enable Buyer-Managed Transportation for Purchasing Documents",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Enable Buyer-Managed Transportation for Purchasing Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Enable Buyer-Managed Transportation for Purchasing Documents settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Redwood: Enable Buyer-Managed Transportation for Purchasing Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Enable Buyer-Managed Transportation for Purchasing Documents details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Enable Buyer-Managed Transportation for Purchasing Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enable Buyer-Managed Transportation for Purchasing Documents' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Redwood: Enable Suppliers to Manage Payment Methods in Company Profile": {
+    "tc_name": "[25D] Purchasing — Redwood: Enable Suppliers to Manage Payment Methods in Company Profile",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Enable Suppliers to Manage Payment Methods in Company Profile are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Enable Suppliers to Manage Payment Methods in Company Profile settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Enable Suppliers to Manage Payment Methods in Company Profile configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Enable Suppliers to Manage Payment Methods in Company Profile details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Enable Suppliers to Manage Payment Methods in Company Profile is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enable Suppliers to Manage Payment Methods in Company Profile' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Redwood: Execute Actions on Multiple Purchase Agreements": {
+    "tc_name": "[25D] Purchasing — Redwood: Execute Actions on Multiple Purchase Agreements",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Execute Actions on Multiple Purchase Agreements are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchasing Agreements",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Purchasing Agreements page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Redwood: Execute Actions on Multiple Purchase Agreements",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Redwood: Execute Actions on Multiple Purchase Agreements process/flow",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Redwood: Execute Actions on Multiple Purchase Agreements process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Redwood: Execute Actions on Multiple Purchase Agreements output and downstream data",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Redwood: Execute Actions on Multiple Purchase Agreements has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Execute Actions on Multiple Purchase Agreements' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Redwood: Manage Contract Terms on Purchasing Documents": {
+    "tc_name": "[25D] Purchasing — Redwood: Manage Contract Terms on Purchasing Documents",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Manage Contract Terms on Purchasing Documents are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Contract Terms on Purchasing Documents settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Manage Contract Terms on Purchasing Documents configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Manage Contract Terms on Purchasing Documents details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Contract Terms on Purchasing Documents is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Contract Terms on Purchasing Documents' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Redwood: Manage Purchase Agreements as a Supplier": {
+    "tc_name": "[25D] Purchasing — Redwood: Manage Purchase Agreements as a Supplier",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Manage Purchase Agreements as a Supplier are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchasing Agreements",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Purchasing Agreements page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Purchase Agreements as a Supplier settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Redwood: Manage Purchase Agreements as a Supplier configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Manage Purchase Agreements as a Supplier details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Purchase Agreements as a Supplier is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Purchase Agreements as a Supplier' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Redwood: Supplier Management Landing Page": {
+    "tc_name": "[25D] Purchasing — Redwood: Supplier Management Landing Page",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Supplier Management Landing Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Supplier Management Landing Page settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Supplier Management Landing Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Supplier Management Landing Page details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Supplier Management Landing Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Supplier Management Landing Page' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Business Classification Expiration FYI Notification": {
+    "tc_name": "[25D] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Business Classification Expiration FYI Notification",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Use and Configure Redwood-Style Supplier Business Classification Expiration FYI Notification are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Use and Configure Redwood-Style Supplier Business Classification Expiration FYI Notification settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Use and Configure Redwood-Style Supplier Business Classification Expiration FYI Notification configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Use and Configure Redwood-Style Supplier Business Classification Expiration FYI Notification details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Use and Configure Redwood-Style Supplier Business Classification Expiration FYI Notification is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use and Configure Redwood-Style Supplier Business Classification Expiration FYI Notification' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Profile Change Request Approval Notifications": {
+    "tc_name": "[25D] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Profile Change Request Approval Notifications",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Use and Configure Redwood-Style Supplier Profile Change Request Approval Notifications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing purchase order using filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the purchase order name to open it",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood: Use and Configure Redwood-Style Supplier Profile Change Request Approval Notifications field with the new value: Oracle Test Supplier",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the purchase order to verify the changes",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Use and Configure Redwood-Style Supplier Profile Change Request Approval Notifications is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use and Configure Redwood-Style Supplier Profile Change Request Approval Notifications' workflow in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Synchronization Service Failed FYI Notification": {
+    "tc_name": "[25D] Purchasing — Redwood: Use and Configure Redwood-Style Supplier Synchronization Service Failed FYI Notification",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for purchase order integrate",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Procurement > Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The page opens showing purchase order list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to integrate a purchase order related to Redwood: Use and Configure Redwood-Style Supplier Synchronization Service Failed FYI Notification with invalid or missing data",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Error message is clear, specific to the Redwood: Use and Configure Redwood-Style Supplier Synchronization Service Failed FYI Notification violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "With valid data, the purchase order is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Supplier": "INVALID_VALUE_FOR_TEST",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00",
+      "Test Note": "Use INVALID values to trigger validation error for Redwood: Use and Configure Redwood-Style Supplier Synchronization Service Failed FYI Notification"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Use and Configure Redwood-Style Supplier Synchronization Service Failed FYI Notification' validation error in Purchasing as per specification."
+  },
+  "[25D] Purchasing — Secure Supplier Portal Using Web Application Firewall": {
+    "tc_name": "[25D] Purchasing — Secure Supplier Portal Using Web Application Firewall",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Secure Supplier Portal Using Web Application Firewall are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Secure Supplier Portal Using Web Application Firewall settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Secure Supplier Portal Using Web Application Firewall configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Secure Supplier Portal Using Web Application Firewall details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Secure Supplier Portal Using Web Application Firewall is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Secure Supplier Portal Using Web Application Firewall' workflow in Purchasing as per specification."
+  },
+  "[26A] Purchasing — AI Agent: External Purchase Prices Errors Resolution Assistant": {
+    "tc_name": "[26A] Purchasing — AI Agent: External Purchase Prices Errors Resolution Assistant",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for purchase order create",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Procurement > Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The page opens showing purchase order list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to create a purchase order related to AI Agent: External Purchase Prices Errors Resolution Assistant with invalid or missing data",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Error message is clear, specific to the AI Agent: External Purchase Prices Errors Resolution Assistant violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "With valid data, the purchase order is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Supplier": "INVALID_VALUE_FOR_TEST",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00",
+      "Test Note": "Use INVALID values to trigger validation error for AI Agent: External Purchase Prices Errors Resolution Assistant"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: External Purchase Prices Errors Resolution Assistant' validation error in Purchasing as per specification."
+  },
+  "[26A] Purchasing — Download and Manage Change Order Errors Using an Excel Template": {
+    "tc_name": "[26A] Purchasing — Download and Manage Change Order Errors Using an Excel Template",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "negative",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Test data prepared with intentionally invalid values for purchase order update",
+      "Understand Oracle Fusion 26B validation rules for the feature under test"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Login successful; Oracle Fusion home page loads"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Navigator > Procurement > Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The page opens showing purchase order list"
+      },
+      {
+        "step_no": 3,
+        "action": "Attempt to update a purchase order related to Download and Manage Change Order Errors Using an Excel Template with invalid or missing data",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "System accepts the navigation to the create/edit form"
+      },
+      {
+        "step_no": 4,
+        "action": "Intentionally leave a mandatory field blank OR enter an invalid value (e.g., text in a numeric field, past date, duplicate record)",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field remains blank or shows the invalid value"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Save' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "System displays a validation error message — the {obj} is NOT saved"
+      },
+      {
+        "step_no": 6,
+        "action": "Note the exact error message displayed",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Error message is clear, specific to the Download and Manage Change Order Errors Using an Excel Template violation, and provides guidance to correct"
+      },
+      {
+        "step_no": 7,
+        "action": "Correct the data with valid values and resubmit",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "With valid data, the purchase order is saved successfully — confirming the validation is working correctly"
+      }
+    ],
+    "test_data": {
+      "Supplier": "INVALID_VALUE_FOR_TEST",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00",
+      "Test Note": "Use INVALID values to trigger validation error for Download and Manage Change Order Errors Using an Excel Template"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Download and Manage Change Order Errors Using an Excel Template' validation error in Purchasing as per specification."
+  },
+  "[26A] Purchasing — Redwood: Configure Search Views for Purchase Orders, Purchase Agreements, and Process Requisitions": {
+    "tc_name": "[26A] Purchasing — Redwood: Configure Search Views for Purchase Orders, Purchase Agreements, and Process Requisitions",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Configure Search Views for Purchase Orders, Purchase Agreements, and Process Requisitions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Requisitions",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "The Requisitions page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Configure Search Views for Purchase Orders, Purchase Agreements, and Process Requisitions",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Supplier = 'Oracle Test Supplier'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "The purchase order details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Configure Search Views for Purchase Orders, Purchase Agreements, and Process Requisitions information is complete and accurate",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "All Redwood: Configure Search Views for Purchase Orders, Purchase Agreements, and Process Requisitions data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configure Search Views for Purchase Orders, Purchase Agreements, and Process Requisitions' workflow in Purchasing as per specification."
+  },
+  "[26A] Purchasing — Redwood: Configure Supplier Registration Custom Content": {
+    "tc_name": "[26A] Purchasing — Redwood: Configure Supplier Registration Custom Content",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Configure Supplier Registration Custom Content are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Configure Supplier Registration Custom Content settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Configure Supplier Registration Custom Content configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Configure Supplier Registration Custom Content details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Configure Supplier Registration Custom Content is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Configure Supplier Registration Custom Content' workflow in Purchasing as per specification."
+  },
+  "[26A] Purchasing — Redwood: Create Purchasing Documents with Compliance Checklists": {
+    "tc_name": "[26A] Purchasing — Redwood: Create Purchasing Documents with Compliance Checklists",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Create Purchasing Documents with Compliance Checklists are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Purchasing Documents with Compliance Checklists settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Create Purchasing Documents with Compliance Checklists configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Create Purchasing Documents with Compliance Checklists details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Purchasing Documents with Compliance Checklists is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Purchasing Documents with Compliance Checklists' workflow in Purchasing as per specification."
+  },
+  "[26A] Purchasing — Redwood: Manage Supplier Profile": {
+    "tc_name": "[26A] Purchasing — Redwood: Manage Supplier Profile",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Manage Supplier Profile are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Supplier Profile settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Manage Supplier Profile configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Manage Supplier Profile details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Supplier Profile is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Supplier Profile' workflow in Purchasing as per specification."
+  },
+  "[26A] Purchasing — Redwood: Notify Buyers of Requisition Lines Reassigned to Them": {
+    "tc_name": "[26A] Purchasing — Redwood: Notify Buyers of Requisition Lines Reassigned to Them",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Notify Buyers of Requisition Lines Reassigned to Them are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Requisitions",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "The Requisitions page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Notify Buyers of Requisition Lines Reassigned to Them settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "The Redwood: Notify Buyers of Requisition Lines Reassigned to Them configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Notify Buyers of Requisition Lines Reassigned to Them details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "All entered data is displayed accurately; Redwood: Notify Buyers of Requisition Lines Reassigned to Them is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Notify Buyers of Requisition Lines Reassigned to Them' workflow in Purchasing as per specification."
+  },
+  "[26A] Purchasing — Redwood: Process Requisition Lines into Supplier Contracts": {
+    "tc_name": "[26A] Purchasing — Redwood: Process Requisition Lines into Supplier Contracts",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Process Requisition Lines into Supplier Contracts are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Requisitions",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "The Requisitions page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Redwood: Process Requisition Lines into Supplier Contracts",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Redwood: Process Requisition Lines into Supplier Contracts process/flow",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "The Redwood: Process Requisition Lines into Supplier Contracts process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Redwood: Process Requisition Lines into Supplier Contracts output and downstream data",
+        "navigation": "Navigator > Procurement > Purchase Orders > Requisitions",
+        "expected_result": "The Redwood: Process Requisition Lines into Supplier Contracts has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Process Requisition Lines into Supplier Contracts' workflow in Purchasing as per specification."
+  },
+  "[26A] Purchasing — Selected Supplier Model Bug Fixes in This Update": {
+    "tc_name": "[26A] Purchasing — Selected Supplier Model Bug Fixes in This Update",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Selected Supplier Model Bug Fixes in This Update are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing purchase order using filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the purchase order name to open it",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Selected Supplier Model Bug Fixes in This Update field with the new value: Oracle Test Supplier",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the purchase order to verify the changes",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Selected Supplier Model Bug Fixes in This Update is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Selected Supplier Model Bug Fixes in This Update' workflow in Purchasing as per specification."
+  },
+  "[26B] Purchasing — AI Agent: Purchase Order Status Advisor": {
+    "tc_name": "[26B] Purchasing — AI Agent: Purchase Order Status Advisor",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for AI Agent: Purchase Order Status Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Purchase Order Status Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The AI Agent: Purchase Order Status Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all AI Agent: Purchase Order Status Advisor details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Purchase Order Status Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Purchase Order Status Advisor' workflow in Purchasing as per specification."
+  },
+  "[26B] Purchasing — Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions": {
+    "tc_name": "[26B] Purchasing — Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Add Ad Hoc Approvers on Purchasing Documents at Additional Positions' workflow in Purchasing as per specification."
+  },
+  "[26B] Purchasing — Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer": {
+    "tc_name": "[26B] Purchasing — Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchasing Agreements",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Purchasing Agreements page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "All entered data is displayed accurately; Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Add Lines from a Catalog to Purchase Orders and Agreements as a Buyer' workflow in Purchasing as per specification."
+  },
+  "[26B] Purchasing — Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring": {
+    "tc_name": "[26B] Purchasing — Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Collaborate with Catalog Administrators and Suppliers on Catalog Authoring' workflow in Purchasing as per specification."
+  },
+  "[26B] Purchasing — Redwood: Enhance Supplier Bank Account and Transaction Tax Management": {
+    "tc_name": "[26B] Purchasing — Redwood: Enhance Supplier Bank Account and Transaction Tax Management",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Enhance Supplier Bank Account and Transaction Tax Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Enhance Supplier Bank Account and Transaction Tax Management settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Enhance Supplier Bank Account and Transaction Tax Management configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Enhance Supplier Bank Account and Transaction Tax Management details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Enhance Supplier Bank Account and Transaction Tax Management is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enhance Supplier Bank Account and Transaction Tax Management' workflow in Purchasing as per specification."
+  },
+  "[26B] Purchasing — Redwood: Register Suppliers with Trusted Data from Moody's": {
+    "tc_name": "[26B] Purchasing — Redwood: Register Suppliers with Trusted Data from Moody's",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Register Suppliers with Trusted Data from Moody's are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Register Suppliers with Trusted Data from Moody's settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Register Suppliers with Trusted Data from Moody's configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Register Suppliers with Trusted Data from Moody's details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Register Suppliers with Trusted Data from Moody's is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Register Suppliers with Trusted Data from Moody's' workflow in Purchasing as per specification."
+  },
+  "[26B] Purchasing — Redwood: Support Business Rules for Business Classifications in Supplier Registration": {
+    "tc_name": "[26B] Purchasing — Redwood: Support Business Rules for Business Classifications in Supplier Registration",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Support Business Rules for Business Classifications in Supplier Registration are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Support Business Rules for Business Classifications in Supplier Registration settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Redwood: Support Business Rules for Business Classifications in Supplier Registration configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Support Business Rules for Business Classifications in Supplier Registration details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Support Business Rules for Business Classifications in Supplier Registration is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Support Business Rules for Business Classifications in Supplier Registration' workflow in Purchasing as per specification."
+  },
+  "[26C] Purchasing — Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions": {
+    "tc_name": "[26C] Purchasing — Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automatically Populate Descriptive Flexfields Using Reference Parameters for Purchase Orders Created from Backing Requisitions' workflow in Purchasing as per specification."
+  },
+  "[26C] Purchasing — Redwood: Cancel an Approved Work Confirmation as a Buyer": {
+    "tc_name": "[26C] Purchasing — Redwood: Cancel an Approved Work Confirmation as a Buyer",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Cancel an Approved Work Confirmation as a Buyer are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the purchase order pending approval using relevant filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the purchase order and review the Redwood: Cancel an Approved Work Confirmation as a Buyer details",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order details are displayed; Redwood: Cancel an Approved Work Confirmation as a Buyer information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the purchase order status is updated",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Redwood: Cancel an Approved Work Confirmation as a Buyer is now in effect"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Cancel an Approved Work Confirmation as a Buyer' workflow in Purchasing as per specification."
+  },
+  "[26C] Purchasing — Redwood: Communicate Purchase Agreements to Multiple Email Recipients": {
+    "tc_name": "[26C] Purchasing — Redwood: Communicate Purchase Agreements to Multiple Email Recipients",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Communicate Purchase Agreements to Multiple Email Recipients are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchasing Agreements",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Purchasing Agreements page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Communicate Purchase Agreements to Multiple Email Recipients settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The Redwood: Communicate Purchase Agreements to Multiple Email Recipients configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Communicate Purchase Agreements to Multiple Email Recipients details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders > Purchasing Agreements",
+        "expected_result": "All entered data is displayed accurately; Redwood: Communicate Purchase Agreements to Multiple Email Recipients is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Communicate Purchase Agreements to Multiple Email Recipients' workflow in Purchasing as per specification."
+  },
+  "[26C] Purchasing — Redwood: Confirm Supplier Business Classification": {
+    "tc_name": "[26C] Purchasing — Redwood: Confirm Supplier Business Classification",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Confirm Supplier Business Classification are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the purchase order pending approval using relevant filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the purchase order and review the Redwood: Confirm Supplier Business Classification details",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order details are displayed; Redwood: Confirm Supplier Business Classification information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the purchase order status is updated",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Redwood: Confirm Supplier Business Classification is now in effect"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Confirm Supplier Business Classification' workflow in Purchasing as per specification."
+  },
+  "[26C] Purchasing — Redwood: Edit Charge Account Segments on Multiple Purchase Order Schedules": {
+    "tc_name": "[26C] Purchasing — Redwood: Edit Charge Account Segments on Multiple Purchase Order Schedules",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Edit Charge Account Segments on Multiple Purchase Order Schedules are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing purchase order using filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the purchase order name to open it",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Redwood: Edit Charge Account Segments on Multiple Purchase Order Schedules field with the new value: Oracle Test Supplier",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the purchase order to verify the changes",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Edit Charge Account Segments on Multiple Purchase Order Schedules is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Edit Charge Account Segments on Multiple Purchase Order Schedules' workflow in Purchasing as per specification."
+  },
+  "[26C] Purchasing — Redwood: Manage Supplier Registrations": {
+    "tc_name": "[26C] Purchasing — Redwood: Manage Supplier Registrations",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Manage Supplier Registrations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new purchase order",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Create Purchase Order dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations, Item: Computer Equipment",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Manage Supplier Registrations settings as per 26B specifications",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Manage Supplier Registrations configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success confirmation message appears: 'Purchase Order created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created purchase order in the list",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the purchase order and verify all Redwood: Manage Supplier Registrations details are saved correctly",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "All entered data is displayed accurately; Redwood: Manage Supplier Registrations is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Manage Supplier Registrations' workflow in Purchasing as per specification."
+  },
+  "[26C] Purchasing — Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos": {
+    "tc_name": "[26C] Purchasing — Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant purchase order for the Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos test",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos action",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Supplier: Oracle Test Supplier, Buyer: John Smith, Business Unit: Vision Operations",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos result in the system",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "System reflects the Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Validate Taxpayer ID in Supplier Registration with TINCheck by Sovos' workflow in Purchasing as per specification."
+  },
+  "[26C] Purchasing — Selected External Purchase Prices Bug Fixes in This Update": {
+    "tc_name": "[26C] Purchasing — Selected External Purchase Prices Bug Fixes in This Update",
+    "module": "Purchasing",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Buyer' role with appropriate privileges",
+      "Master data is available: Supplier, Buyer",
+      "Required setups for Selected External Purchase Prices Bug Fixes in This Update are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Buyer",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Purchase Orders",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Purchase Orders page opens with the list of purchase orders"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing purchase order using filters",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The purchase order is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the purchase order name to open it",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Purchase Order is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Selected External Purchase Prices Bug Fixes in This Update field with the new value: Oracle Test Supplier",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "Success message: 'Purchase Order updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the purchase order to verify the changes",
+        "navigation": "Navigator > Procurement > Purchase Orders",
+        "expected_result": "The Selected External Purchase Prices Bug Fixes in This Update is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Supplier": "Oracle Test Supplier",
+      "Buyer": "John Smith",
+      "Business Unit": "Vision Operations",
+      "Item": "Computer Equipment",
+      "Quantity": "5",
+      "Unit Price": "2000.00"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Selected External Purchase Prices Bug Fixes in This Update' workflow in Purchasing as per specification."
+  }
+}

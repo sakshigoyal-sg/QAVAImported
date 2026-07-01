@@ -1,0 +1,255 @@
+{
+  "kb_id": "7adb40a9",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:55.635336+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "HCM",
+    "product": "Recruiting",
+    "area": "hcm",
+    "feature_count": 41,
+    "module_count": 10
+  },
+  "summary": "Recruiting 25C What's New: 41 features across 10 modules. 34 require opt-in/setup.",
+  "keywords": [
+    "Recruiting",
+    "HCM",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Campaigns",
+    "Candidate Experience",
+    "Candidate Interviews",
+    "Candidates and Candidate Job Applications",
+    "HCM Data Loader"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Campaigns",
+      "module": "Campaigns",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Campaigns.",
+      "affected_features": [
+        "New Labels for the Campaign Feature"
+      ],
+      "key_changes": [
+        "New Labels for the Campaign Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Candidate Experience",
+      "module": "Candidate Experience",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Candidate Experience.",
+      "affected_features": [
+        "Capture Citizenship Information Enhancements",
+        "Specify Countries for Address Auto Suggestions in External Application Flows"
+      ],
+      "key_changes": [
+        "Capture Citizenship Information Enhancements",
+        "Specify Countries for Address Auto Suggestions in External Application Flows"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Candidate Interviews",
+      "module": "Candidate Interviews",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Candidate Interviews.",
+      "affected_features": [
+        "Automated Feedback Requests"
+      ],
+      "key_changes": [
+        "Automated Feedback Requests"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Candidates and Candidate Job Applications",
+      "module": "Candidates and Candidate Job Applications",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Candidates and Candidate Job Applications.",
+      "affected_features": [
+        "LinkedIn Widget in Job Application Page",
+        "Changes to Expiration Date in Notifications"
+      ],
+      "key_changes": [
+        "LinkedIn Widget in Job Application Page",
+        "Changes to Expiration Date in Notifications"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "HCM Data Loader",
+      "module": "HCM Data Loader",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in HCM Data Loader.",
+      "affected_features": [
+        "Rank Job Applications Using HCM Data Loader"
+      ],
+      "key_changes": [
+        "Rank Job Applications Using HCM Data Loader"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Hiring Events",
+      "module": "Hiring Events",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Hiring Events.",
+      "affected_features": [
+        "Redwood Experience: Manage Hiring Event"
+      ],
+      "key_changes": [
+        "Redwood Experience: Manage Hiring Event"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Job Alerts",
+      "module": "Job Alerts",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Job Alerts.",
+      "affected_features": [
+        "New Scheduled Process for Job Alert Processing"
+      ],
+      "key_changes": [
+        "New Scheduled Process for Job Alert Processing"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Redwood Experience",
+      "module": "Redwood Experience",
+      "severity": "Low",
+      "severity_justification": "29 features, 27 require opt-in.",
+      "impact_description": "29 new features in Redwood Experience.",
+      "affected_features": [
+        "Redwood Experience: Banner Message for Send Interview Invite Bulk Action",
+        "Redwood Experience: Cancel a Job Offer",
+        "Redwood Experience: Configure Navigation Tabs",
+        "Redwood Experience: Configure Tabs on the Job Requisition Details Page",
+        "Redwood Experience: Create a Campaign",
+        "Redwood Experience: Create a Candidate with Resume Parsing",
+        "Redwood Experience: Create a Job Offer",
+        "Redwood Experience: Defaulting and Validation Rules for Create Requisition Flow",
+        "Redwood Experience: Defaulting and Validation Rules for Create and Edit Offer Flows",
+        "Redwood Experience: Enhanced Prescreening Questions Section in Job Requisition Creation Flow"
+      ],
+      "key_changes": [
+        "Redwood Experience: Banner Message for Send Interview Invite Bulk Action",
+        "Redwood Experience: Cancel a Job Offer",
+        "Redwood Experience: Configure Navigation Tabs",
+        "Redwood Experience: Configure Tabs on the Job Requisition Details Page",
+        "Redwood Experience: Create a Campaign",
+        "Redwood Experience: Create a Candidate with Resume Parsing",
+        "Redwood Experience: Create a Job Offer",
+        "Redwood Experience: Defaulting and Validation Rules for Create Requisition Flow",
+        "Redwood Experience: Defaulting and Validation Rules for Create and Edit Offer Flows",
+        "Redwood Experience: Enhanced Prescreening Questions Section in Job Requisition Creation Flow",
+        "Redwood Experience: Enhancements to Job Application AI Rating",
+        "Redwood Experience: Estimated Time to Hire in Job Requisition Creation Flow",
+        "Redwood Experience: Exclusion Filters on Candidate Lists",
+        "Redwood Experience: Extend Job Offer from Activity Center Page",
+        "Redwood Experience: Interview Management New Profile Option",
+        "Redwood Experience: Job Application List Data Masking",
+        "Redwood Experience: Job Application Preferred Language Field",
+        "Redwood Experience: Link to Pipeline Requisition",
+        "Redwood Experience: New Candidate Sourcing Tile",
+        "Redwood Experience: New Parameters to Personalize Job Application Details and Job Offer Details Pages",
+        "Redwood Experience: Preview Job Requisition",
+        "Redwood Experience: Provide Feedback",
+        "Redwood Experience: Quick Move in Attachment Preview",
+        "Redwood Experience: Recruiting Dashboard",
+        "Redwood Experience: Request Feedback",
+        "Redwood Experience: Send Message to Team Action",
+        "Redwood Experience: Viewing National Identifier on Candidates and Job Applications",
+        "Redwood Experience: Job Application Prescreening Question Filter",
+        "Redwood Experience: Security Needed to Display Some Offer Salary Fields"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 27
+    },
+    {
+      "module_name": "Transactional Business Intelligence for Recruiting",
+      "module": "Transactional Business Intelligence for Recruiting",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Transactional Business Intelligence for Recruiting.",
+      "affected_features": [
+        "Citizenship Added to the Recruiting Subject Areas",
+        "Enhancements to the Recruit to Hire Dashboard"
+      ],
+      "key_changes": [
+        "Citizenship Added to the Recruiting Subject Areas",
+        "Enhancements to the Recruit to Hire Dashboard"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Two-Way Candidate Messaging",
+      "module": "Two-Way Candidate Messaging",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Two-Way Candidate Messaging.",
+      "affected_features": [
+        "Redwood Experience: Enhancements to the Message Center"
+      ],
+      "key_changes": [
+        "Redwood Experience: Enhancements to the Message Center"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Campaigns",
+    "Candidate Experience",
+    "Candidate Interviews",
+    "Candidates and Candidate Job Applications",
+    "HCM Data Loader",
+    "Hiring Events",
+    "Job Alerts",
+    "Redwood Experience",
+    "Transactional Business Intelligence for Recruiting",
+    "Two-Way Candidate Messaging"
+  ],
+  "recommended_actions": [
+    "Review Campaigns changes and run regression tests.",
+    "Review Candidate Experience changes and run regression tests.",
+    "Review Candidate Interviews changes and run regression tests.",
+    "Review Candidates and Candidate Job Applications changes and run regression tests.",
+    "Review HCM Data Loader changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Recruiting 25C delivers 41 new features and enhancements across 10 functional areas. AI-driven features: 5. Features requiring opt-in or setup: 34.",
+  "ai_capabilities": [
+    "New Labels for the Campaign Feature",
+    "Redwood Experience: Configure Tabs on the Job Requisition Details Page",
+    "Redwood Experience: Create a Campaign",
+    "Redwood Experience: Enhancements to Job Application AI Rating",
+    "Redwood Experience: New Parameters to Personalize Job Application Details and Job Offer Details Pages"
+  ]
+}

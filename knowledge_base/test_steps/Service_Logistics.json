@@ -1,0 +1,1190 @@
+{
+  "[25C] Service Logistics — Account for Service Costs": {
+    "tc_name": "[25C] Service Logistics — Account for Service Costs",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Account for Service Costs are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Account for Service Costs settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Account for Service Costs configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Account for Service Costs details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; Account for Service Costs is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Account for Service Costs' workflow in Service Logistics as per specification."
+  },
+  "[25C] Service Logistics — Depot repair RMA List and Detail View in DCS Portal": {
+    "tc_name": "[25C] Service Logistics — Depot repair RMA List and Detail View in DCS Portal",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Depot repair RMA List and Detail View in DCS Portal are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Depot repair RMA List and Detail View in DCS Portal",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Depot repair RMA List and Detail View in DCS Portal information is complete and accurate",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All Depot repair RMA List and Detail View in DCS Portal data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Depot repair RMA List and Detail View in DCS Portal' workflow in Service Logistics as per specification."
+  },
+  "[25C] Service Logistics — Redwood: Create Charges Based on Estimate": {
+    "tc_name": "[25C] Service Logistics — Redwood: Create Charges Based on Estimate",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Create Charges Based on Estimate are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Create Charges Based on Estimate settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Create Charges Based on Estimate configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Create Charges Based on Estimate details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; Redwood: Create Charges Based on Estimate is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Create Charges Based on Estimate' workflow in Service Logistics as per specification."
+  },
+  "[25C] Service Logistics — Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics": {
+    "tc_name": "[25C] Service Logistics — Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Receive Transfer Orders and Purchase Orders in Field Service Cloud that are Created in Service Logistics' workflow in Service Logistics as per specification."
+  },
+  "[25D] Service Logistics — Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics": {
+    "tc_name": "[25D] Service Logistics — Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics test",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics action",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics result in the system",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "System reflects the Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enable Native Integration of Debriefing in Fusion Field Service with Service Logistics' workflow in Service Logistics as per specification."
+  },
+  "[25D] Service Logistics — Redwood: Improve Usability with New Service Logistics Setup Pages": {
+    "tc_name": "[25D] Service Logistics — Redwood: Improve Usability with New Service Logistics Setup Pages",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Improve Usability with New Service Logistics Setup Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Improve Usability with New Service Logistics Setup Pages settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Improve Usability with New Service Logistics Setup Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Improve Usability with New Service Logistics Setup Pages details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; Redwood: Improve Usability with New Service Logistics Setup Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Improve Usability with New Service Logistics Setup Pages' workflow in Service Logistics as per specification."
+  },
+  "[25D] Service Logistics — Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges": {
+    "tc_name": "[25D] Service Logistics — Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Incorporate New Subscription Coverage Adjustment Types for Service Charges' workflow in Service Logistics as per specification."
+  },
+  "[25D] Service Logistics — Redwood: Initiate Disposition and Processing of Returns": {
+    "tc_name": "[25D] Service Logistics — Redwood: Initiate Disposition and Processing of Returns",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Initiate Disposition and Processing of Returns are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Initiate Disposition and Processing of Returns settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Initiate Disposition and Processing of Returns configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Initiate Disposition and Processing of Returns details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; Redwood: Initiate Disposition and Processing of Returns is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Initiate Disposition and Processing of Returns' workflow in Service Logistics as per specification."
+  },
+  "[26A] Service Logistics — AI Agent: Service Parts Advisor": {
+    "tc_name": "[26A] Service Logistics — AI Agent: Service Parts Advisor",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Service Parts Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Service Parts Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The AI Agent: Service Parts Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Service Parts Advisor details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Service Parts Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Service Parts Advisor' workflow in Service Logistics as per specification."
+  },
+  "[26A] Service Logistics — Redwood: Capture Asset Meter Readings": {
+    "tc_name": "[26A] Service Logistics — Redwood: Capture Asset Meter Readings",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Capture Asset Meter Readings are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Capture Asset Meter Readings settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Capture Asset Meter Readings configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Capture Asset Meter Readings details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; Redwood: Capture Asset Meter Readings is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Capture Asset Meter Readings' workflow in Service Logistics as per specification."
+  },
+  "[26A] Service Logistics — Redwood: Enhance Disposition and Processing of Returns": {
+    "tc_name": "[26A] Service Logistics — Redwood: Enhance Disposition and Processing of Returns",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Enhance Disposition and Processing of Returns are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Redwood: Enhance Disposition and Processing of Returns",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Redwood: Enhance Disposition and Processing of Returns process/flow",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Enhance Disposition and Processing of Returns process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Service Logistics > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Redwood: Enhance Disposition and Processing of Returns output and downstream data",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Enhance Disposition and Processing of Returns has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Enhance Disposition and Processing of Returns' workflow in Service Logistics as per specification."
+  },
+  "[26A] Service Logistics — Redwood: Improve Usability with Additional Service Logistics Setup Pages": {
+    "tc_name": "[26A] Service Logistics — Redwood: Improve Usability with Additional Service Logistics Setup Pages",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Improve Usability with Additional Service Logistics Setup Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Improve Usability with Additional Service Logistics Setup Pages settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Improve Usability with Additional Service Logistics Setup Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Improve Usability with Additional Service Logistics Setup Pages details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; Redwood: Improve Usability with Additional Service Logistics Setup Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Improve Usability with Additional Service Logistics Setup Pages' workflow in Service Logistics as per specification."
+  },
+  "[26B] Service Logistics — AI Agent: Returns Disposition Advisor": {
+    "tc_name": "[26B] Service Logistics — AI Agent: Returns Disposition Advisor",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Returns Disposition Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Returns Disposition Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The AI Agent: Returns Disposition Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Returns Disposition Advisor details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Returns Disposition Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Returns Disposition Advisor' workflow in Service Logistics as per specification."
+  },
+  "[26B] Service Logistics — Redwood: Further Enhance Disposition and Processing of Returns": {
+    "tc_name": "[26B] Service Logistics — Redwood: Further Enhance Disposition and Processing of Returns",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Further Enhance Disposition and Processing of Returns are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Redwood: Further Enhance Disposition and Processing of Returns",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Redwood: Further Enhance Disposition and Processing of Returns process/flow",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Further Enhance Disposition and Processing of Returns process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Service Logistics > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Redwood: Further Enhance Disposition and Processing of Returns output and downstream data",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Further Enhance Disposition and Processing of Returns has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Further Enhance Disposition and Processing of Returns' workflow in Service Logistics as per specification."
+  },
+  "[26C] Service Logistics — AI Agent: Service Charges Advisor": {
+    "tc_name": "[26C] Service Logistics — AI Agent: Service Charges Advisor",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for AI Agent: Service Charges Advisor are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the AI Agent: Service Charges Advisor settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The AI Agent: Service Charges Advisor configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all AI Agent: Service Charges Advisor details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; AI Agent: Service Charges Advisor is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'AI Agent: Service Charges Advisor' workflow in Service Logistics as per specification."
+  },
+  "[26C] Service Logistics — Redwood: Capture Service Estimate Approvals": {
+    "tc_name": "[26C] Service Logistics — Redwood: Capture Service Estimate Approvals",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Capture Service Estimate Approvals are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Redwood: Capture Service Estimate Approvals details",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record details are displayed; Redwood: Capture Service Estimate Approvals information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Redwood: Capture Service Estimate Approvals is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Capture Service Estimate Approvals' workflow in Service Logistics as per specification."
+  },
+  "[26C] Service Logistics — Redwood: Improve Usability with the New Receive Part UI": {
+    "tc_name": "[26C] Service Logistics — Redwood: Improve Usability with the New Receive Part UI",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Improve Usability with the New Receive Part UI are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Redwood: Improve Usability with the New Receive Part UI settings as per 26B specifications",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Redwood: Improve Usability with the New Receive Part UI configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Redwood: Improve Usability with the New Receive Part UI details are saved correctly",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All entered data is displayed accurately; Redwood: Improve Usability with the New Receive Part UI is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Improve Usability with the New Receive Part UI' workflow in Service Logistics as per specification."
+  },
+  "[26C] Service Logistics — Redwood: Incorporate Ship Method Schedules in Parts Search": {
+    "tc_name": "[26C] Service Logistics — Redwood: Incorporate Ship Method Schedules in Parts Search",
+    "module": "Service Logistics",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Incorporate Ship Method Schedules in Parts Search are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Service Logistics",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The Service Logistics page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Use the search/filter panel to search for records related to Redwood: Incorporate Ship Method Schedules in Parts Search",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Search panel is available with relevant filter criteria"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter search criteria: Name = 'Test Record 26B'",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "Search results display matching records"
+      },
+      {
+        "step_no": 5,
+        "action": "Click on the record to view full details",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "The record details are displayed accurately"
+      },
+      {
+        "step_no": 6,
+        "action": "Verify the Redwood: Incorporate Ship Method Schedules in Parts Search information is complete and accurate",
+        "navigation": "Navigator > Service Logistics",
+        "expected_result": "All Redwood: Incorporate Ship Method Schedules in Parts Search data is visible and correctly formatted per 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Incorporate Ship Method Schedules in Parts Search' workflow in Service Logistics as per specification."
+  }
+}

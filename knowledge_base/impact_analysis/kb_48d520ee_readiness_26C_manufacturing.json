@@ -1,0 +1,252 @@
+{
+  "kb_id": "48d520ee",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:41:57.625365+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Manufacturing",
+    "product": "Manufacturing",
+    "area": "scm",
+    "feature_count": 42,
+    "module_count": 8
+  },
+  "summary": "Manufacturing 26C What's New: 42 features across 8 modules. 23 require opt-in/setup.",
+  "keywords": [
+    "Manufacturing",
+    "Manufacturing",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Discrete Manufacturing",
+    "Flow Manufacturing",
+    "Manufacturing",
+    "Process Manufacturing",
+    "Quality Management"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Discrete Manufacturing",
+      "module": "Discrete Manufacturing",
+      "severity": "High",
+      "severity_justification": "9 features, 6 require opt-in.",
+      "impact_description": "9 new features in Discrete Manufacturing.",
+      "affected_features": [
+        "AI Agentic App: Production Readiness Workspace",
+        "Allow Over-Issue When Picking Materials for Work Orders",
+        "Create Automatic Work Definitions for ATO Models",
+        "Issue Reserved Materials Automatically When the Supply Work Order Product Completes",
+        "Redwood: Report Material Transactions for Multiple Product Serial Numbers at a Time",
+        "Use Production Lines in Discrete Manufacturing",
+        "Use Reference Designators for Components in Discrete Manufacturing Work Orders",
+        "Add an Item Structure or Formula to an Existing Work Definition",
+        "Redwood: Use a Separate Operation to Track Rework in a Standard or Nonstandard Discrete Manufacturing Work Order"
+      ],
+      "key_changes": [
+        "AI Agentic App: Production Readiness Workspace",
+        "Allow Over-Issue When Picking Materials for Work Orders",
+        "Create Automatic Work Definitions for ATO Models",
+        "Issue Reserved Materials Automatically When the Supply Work Order Product Completes",
+        "Redwood: Report Material Transactions for Multiple Product Serial Numbers at a Time",
+        "Use Production Lines in Discrete Manufacturing",
+        "Use Reference Designators for Components in Discrete Manufacturing Work Orders",
+        "Add an Item Structure or Formula to an Existing Work Definition",
+        "Redwood: Use a Separate Operation to Track Rework in a Standard or Nonstandard Discrete Manufacturing Work Order"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Flow Manufacturing",
+      "module": "Flow Manufacturing",
+      "severity": "High",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Flow Manufacturing.",
+      "affected_features": [
+        "AI Agentic App: Kanban Administration Workspace",
+        "Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS",
+        "Consolidate Kanban Replenishment",
+        "Source Multiple Suppliers in a Kanban Pull Sequence",
+        "Use Kanban Planning to Manage Just-in-Time Material Replenishment"
+      ],
+      "key_changes": [
+        "AI Agentic App: Kanban Administration Workspace",
+        "Manage and Execute Flow Schedules in Organizations Enabled for Inventory Tracking by COO or Integrated with WMS",
+        "Consolidate Kanban Replenishment",
+        "Source Multiple Suppliers in a Kanban Pull Sequence",
+        "Use Kanban Planning to Manage Just-in-Time Material Replenishment"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Manufacturing",
+      "module": "Manufacturing",
+      "severity": "Low",
+      "severity_justification": "10 features, 6 require opt-in.",
+      "impact_description": "10 new features in Manufacturing.",
+      "affected_features": [
+        "AI Agentic App: Production Shift Operations Workspace - Use Enhanced Advisors",
+        "Assign and Sync Global Work Definitions Using FBDI",
+        "Manage Global Standard Operations in an Item Master Organization",
+        "Redwood: Use Built-in KPIs to Filter Work Definitions",
+        "Redwood: Use Built-in KPIs to Filter Work Execution Objects",
+        "Scan or Enter the Lot and Serial Number Details for Backflush Components Using Industrial Handheld Devices",
+        "Specify the Preferred Grade of Materials and Products in a Recipe",
+        "Track Parent and Child Lots for Batches with Multiple Execution Runs",
+        "Use Additional Parameters for the Process Item Structure Changes to Work Definitions Scheduled Process and Purge Item Structure Events",
+        "Redwood: Manage Tabular Data Efficiently in the Work Definition Pages"
+      ],
+      "key_changes": [
+        "AI Agentic App: Production Shift Operations Workspace - Use Enhanced Advisors",
+        "Assign and Sync Global Work Definitions Using FBDI",
+        "Manage Global Standard Operations in an Item Master Organization",
+        "Redwood: Use Built-in KPIs to Filter Work Definitions",
+        "Redwood: Use Built-in KPIs to Filter Work Execution Objects",
+        "Scan or Enter the Lot and Serial Number Details for Backflush Components Using Industrial Handheld Devices",
+        "Specify the Preferred Grade of Materials and Products in a Recipe",
+        "Track Parent and Child Lots for Batches with Multiple Execution Runs",
+        "Use Additional Parameters for the Process Item Structure Changes to Work Definitions Scheduled Process and Purge Item Structure Events",
+        "Redwood: Manage Tabular Data Efficiently in the Work Definition Pages"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 6
+    },
+    {
+      "module_name": "Process Manufacturing",
+      "module": "Process Manufacturing",
+      "severity": "Low",
+      "severity_justification": "8 features, 5 require opt-in.",
+      "impact_description": "8 new features in Process Manufacturing.",
+      "affected_features": [
+        "AI Agent: Batch Conformance Guide",
+        "AI Agentic App: Batch Process Manufacturing Workspace",
+        "Allow Over-Issue When Picking Materials for Batches",
+        "Create Automatic Detailed Reservations for Manufacturing Batches",
+        "Dispense Materials to Batches",
+        "Use Process Manufacturing Terminology with Scheduled Reports and Business Intelligence Publisher",
+        "Add an Item Structure or Formula to an Existing Recipe",
+        "Manage Process Manufacturing Recipes in a Spreadsheet"
+      ],
+      "key_changes": [
+        "AI Agent: Batch Conformance Guide",
+        "AI Agentic App: Batch Process Manufacturing Workspace",
+        "Allow Over-Issue When Picking Materials for Batches",
+        "Create Automatic Detailed Reservations for Manufacturing Batches",
+        "Dispense Materials to Batches",
+        "Use Process Manufacturing Terminology with Scheduled Reports and Business Intelligence Publisher",
+        "Add an Item Structure or Formula to an Existing Recipe",
+        "Manage Process Manufacturing Recipes in a Spreadsheet"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Quality Management",
+      "module": "Quality Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Quality Management.",
+      "affected_features": [
+        "Redwood: Build an Expression to Calculate an Inspection Result"
+      ],
+      "key_changes": [
+        "Redwood: Build an Expression to Calculate an Inspection Result"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in SCM Common Components.",
+      "affected_features": [
+        "AI Agent - AI Workflow: Inventory Organization Update Assistant"
+      ],
+      "key_changes": [
+        "AI Agent - AI Workflow: Inventory Organization Update Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Smart Operations",
+      "module": "Smart Operations",
+      "severity": "Low",
+      "severity_justification": "6 features, 3 require opt-in.",
+      "impact_description": "6 new features in Smart Operations.",
+      "affected_features": [
+        "Execute Multiple Work Order Operations Simultaneously at a Workstation",
+        "Modify Downtime and Reason Codes for Workstations",
+        "Use the Work Order Operations View When Monitoring Production for Work Centers Without Workstations",
+        "View a Summary of Reversal Transactions in the Shift Report",
+        "Report Primary and Additional Products Using Connected Equipment at Workstations",
+        "Use Additional Details When Moving Materials Between Staging Locations and Workstations"
+      ],
+      "key_changes": [
+        "Execute Multiple Work Order Operations Simultaneously at a Workstation",
+        "Modify Downtime and Reason Codes for Workstations",
+        "Use the Work Order Operations View When Monitoring Production for Work Centers Without Workstations",
+        "View a Summary of Reversal Transactions in the Shift Report",
+        "Report Primary and Additional Products Using Connected Equipment at Workstations",
+        "Use Additional Details When Moving Materials Between Staging Locations and Workstations"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "key_changes": [
+        "Create Transfer Orders with Header Level Descriptive Flexfields",
+        "Create Work Orders with Find Numbers for Substituted Components"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Discrete Manufacturing",
+    "Flow Manufacturing",
+    "Manufacturing",
+    "Process Manufacturing",
+    "Quality Management",
+    "SCM Common Components",
+    "Smart Operations",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Discrete Manufacturing changes and run regression tests.",
+    "Review Flow Manufacturing changes and run regression tests.",
+    "Review Manufacturing changes and run regression tests.",
+    "Review Process Manufacturing changes and run regression tests.",
+    "Review Quality Management changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Manufacturing 26C delivers 42 new features and enhancements across 8 functional areas. AI-driven features: 9. Features requiring opt-in or setup: 23.",
+  "ai_capabilities": [
+    "AI Agentic App: Production Readiness Workspace",
+    "AI Agentic App: Kanban Administration Workspace",
+    "AI Agentic App: Production Shift Operations Workspace - Use Enhanced Advisors",
+    "Scan or Enter the Lot and Serial Number Details for Backflush Components Using Industrial Handheld Devices",
+    "AI Agent: Batch Conformance Guide",
+    "AI Agentic App: Batch Process Manufacturing Workspace",
+    "Create Automatic Detailed Reservations for Manufacturing Batches",
+    "AI Agent - AI Workflow: Inventory Organization Update Assistant",
+    "Use Additional Details When Moving Materials Between Staging Locations and Workstations"
+  ]
+}

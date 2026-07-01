@@ -1,0 +1,112 @@
+{
+  "kb_id": "e71395d4",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26B",
+  "created_at": "2026-06-30T01:46:37.674507+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Maintenance",
+    "area": "scm",
+    "feature_count": 10,
+    "module_count": 3
+  },
+  "summary": "Maintenance 26B What's New: 10 features across 3 modules. 6 require opt-in/setup.",
+  "keywords": [
+    "Maintenance",
+    "SCM",
+    "26B",
+    "what's new",
+    "oracle readiness",
+    "Maintenance",
+    "SCM Common Components",
+    "Service Logistics"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Maintenance",
+      "module": "Maintenance",
+      "severity": "Low",
+      "severity_justification": "7 features, 5 require opt-in.",
+      "impact_description": "7 new features in Maintenance.",
+      "affected_features": [
+        "AI Agentic App: Maintenance Operations Workspace",
+        "Manage Global Maintenance Work Definitions",
+        "Redwood: View Asset Costs",
+        "Restrict User Access to Assigned Organizations for Maintenance Forecasts",
+        "View Maintenance Work Order Costs from Maintenance Supervision",
+        "Advanced Filtering with the Redwood Smart Search for Maintenance",
+        "Group Maintenance Work Orders for Material Availability, Reservation, and Picking"
+      ],
+      "key_changes": [
+        "AI Agentic App: Maintenance Operations Workspace",
+        "Manage Global Maintenance Work Definitions",
+        "Redwood: View Asset Costs",
+        "Restrict User Access to Assigned Organizations for Maintenance Forecasts",
+        "View Maintenance Work Order Costs from Maintenance Supervision",
+        "Advanced Filtering with the Redwood Smart Search for Maintenance",
+        "Group Maintenance Work Orders for Material Availability, Reservation, and Picking"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "SCM Common Components",
+      "module": "SCM Common Components",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in SCM Common Components.",
+      "affected_features": [
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "key_changes": [
+        "Redwood: Use Oracle Object Storage for Data Extract Scheduled Output"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Service Logistics",
+      "module": "Service Logistics",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Service Logistics.",
+      "affected_features": [
+        "AI Agent: Returns Disposition Advisor",
+        "Redwood: Further Enhance Disposition and Processing of Returns"
+      ],
+      "key_changes": [
+        "AI Agent: Returns Disposition Advisor",
+        "Redwood: Further Enhance Disposition and Processing of Returns"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Maintenance",
+    "SCM Common Components",
+    "Service Logistics"
+  ],
+  "recommended_actions": [
+    "Review Maintenance changes and run regression tests.",
+    "Review SCM Common Components changes and run regression tests.",
+    "Review Service Logistics changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Maintenance 26B delivers 10 new features and enhancements across 3 functional areas. AI-driven features: 7. Features requiring opt-in or setup: 6.",
+  "ai_capabilities": [
+    "AI Agentic App: Maintenance Operations Workspace",
+    "Manage Global Maintenance Work Definitions",
+    "Restrict User Access to Assigned Organizations for Maintenance Forecasts",
+    "View Maintenance Work Order Costs from Maintenance Supervision",
+    "Advanced Filtering with the Redwood Smart Search for Maintenance",
+    "Group Maintenance Work Orders for Material Availability, Reservation, and Picking",
+    "AI Agent: Returns Disposition Advisor"
+  ]
+}

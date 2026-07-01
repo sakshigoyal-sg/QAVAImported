@@ -1,0 +1,1384 @@
+{
+  "[25C] Data Integration — Automated Cancel Request for Oracle Commerce Cloud Rejected Renewals": {
+    "tc_name": "[25C] Data Integration — Automated Cancel Request for Oracle Commerce Cloud Rejected Renewals",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Automated Cancel Request for Oracle Commerce Cloud Rejected Renewals are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search and locate the record to be cancelled/reversed",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The record is found with current status visible"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and verify it is eligible for cancel",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record details are shown; cancel/reverse option is available"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Actions' > 'Cancel' (or 'Reverse')",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Confirmation dialog opens asking to confirm the cancellation"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter the reason/comments and click 'Confirm'",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message: 'Record cancelled successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status and verify downstream impacts of Automated Cancel Request for Oracle Commerce Cloud Rejected Renewals",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Status is 'Cancelled'; related records are updated accordingly"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Automated Cancel Request for Oracle Commerce Cloud Rejected Renewals' workflow in Data Integration as per specification."
+  },
+  "[25C] Data Integration — ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations": {
+    "tc_name": "[25C] Data Integration — ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'ESignature Enhancements for Oracle Commerce Cloud Self-Service Integrations' workflow in Data Integration as per specification."
+  },
+  "[25C] Data Integration — Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator": {
+    "tc_name": "[25C] Data Integration — Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Optimized Integration Data Flow between Oracle Fusion Field Service and Maintenance Cloud Accelerator' workflow in Data Integration as per specification."
+  },
+  "[25C] Data Integration — Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites": {
+    "tc_name": "[25C] Data Integration — Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites process/flow",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Data Integration > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites output and downstream data",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support Generative AI Quote Summaries for Non-Oracle CRM-Integrated Sites' workflow in Data Integration as per specification."
+  },
+  "[25C] Data Integration — Support Oracle CPQ â Salesforce Product Synchronization via Integration Center": {
+    "tc_name": "[25C] Data Integration — Support Oracle CPQ â Salesforce Product Synchronization via Integration Center",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support Oracle CPQ â Salesforce Product Synchronization via Integration Center are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Support Oracle CPQ â Salesforce Product Synchronization via Integration Center test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Support Oracle CPQ â Salesforce Product Synchronization via Integration Center action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Support Oracle CPQ â Salesforce Product Synchronization via Integration Center process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Support Oracle CPQ â Salesforce Product Synchronization via Integration Center result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Support Oracle CPQ â Salesforce Product Synchronization via Integration Center changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support Oracle CPQ â Salesforce Product Synchronization via Integration Center' workflow in Data Integration as per specification."
+  },
+  "[25D] Data Integration — Concurrent Synchronization of Both Fusion Products and Salesforce Products": {
+    "tc_name": "[25D] Data Integration — Concurrent Synchronization of Both Fusion Products and Salesforce Products",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Concurrent Synchronization of Both Fusion Products and Salesforce Products are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Concurrent Synchronization of Both Fusion Products and Salesforce Products test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Concurrent Synchronization of Both Fusion Products and Salesforce Products action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Concurrent Synchronization of Both Fusion Products and Salesforce Products process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Concurrent Synchronization of Both Fusion Products and Salesforce Products result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Concurrent Synchronization of Both Fusion Products and Salesforce Products changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Concurrent Synchronization of Both Fusion Products and Salesforce Products' workflow in Data Integration as per specification."
+  },
+  "[25D] Data Integration — Enhanced HCM Accelerator for Oracle Fusion Field Service": {
+    "tc_name": "[25D] Data Integration — Enhanced HCM Accelerator for Oracle Fusion Field Service",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced HCM Accelerator for Oracle Fusion Field Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Enhanced HCM Accelerator for Oracle Fusion Field Service test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Enhanced HCM Accelerator for Oracle Fusion Field Service action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Enhanced HCM Accelerator for Oracle Fusion Field Service process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Enhanced HCM Accelerator for Oracle Fusion Field Service result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Enhanced HCM Accelerator for Oracle Fusion Field Service changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced HCM Accelerator for Oracle Fusion Field Service' workflow in Data Integration as per specification."
+  },
+  "[25D] Data Integration — Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service": {
+    "tc_name": "[25D] Data Integration — Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Maintenance Cloud Accelerator for Oracle Fusion Field Service' workflow in Data Integration as per specification."
+  },
+  "[25D] Data Integration — Native interaction between Fusion Field Service and Fusion Project Management": {
+    "tc_name": "[25D] Data Integration — Native interaction between Fusion Field Service and Fusion Project Management",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Native interaction between Fusion Field Service and Fusion Project Management are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Native interaction between Fusion Field Service and Fusion Project Management test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Native interaction between Fusion Field Service and Fusion Project Management action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Native interaction between Fusion Field Service and Fusion Project Management process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Native interaction between Fusion Field Service and Fusion Project Management result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Native interaction between Fusion Field Service and Fusion Project Management changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Native interaction between Fusion Field Service and Fusion Project Management' workflow in Data Integration as per specification."
+  },
+  "[25D] Data Integration — Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud": {
+    "tc_name": "[25D] Data Integration — Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Pre-priced Orders for Asset-Based Transactions from Oracle Commerce Cloud' workflow in Data Integration as per specification."
+  },
+  "[25D] Data Integration — Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders": {
+    "tc_name": "[25D] Data Integration — Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Self-Service Cart to CPQ Transaction Synchronization for Oracle Commerce Cloud Orders' workflow in Data Integration as per specification."
+  },
+  "[25D] Data Integration — Unified Workflows Across Fusion Field Service and Fusion Service": {
+    "tc_name": "[25D] Data Integration — Unified Workflows Across Fusion Field Service and Fusion Service",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Unified Workflows Across Fusion Field Service and Fusion Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Unified Workflows Across Fusion Field Service and Fusion Service test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Unified Workflows Across Fusion Field Service and Fusion Service action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Unified Workflows Across Fusion Field Service and Fusion Service process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Unified Workflows Across Fusion Field Service and Fusion Service result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Unified Workflows Across Fusion Field Service and Fusion Service changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Unified Workflows Across Fusion Field Service and Fusion Service' workflow in Data Integration as per specification."
+  },
+  "[26A] Data Integration — Generative AI Knowledge Assistance": {
+    "tc_name": "[26A] Data Integration — Generative AI Knowledge Assistance",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Generative AI Knowledge Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Generative AI Knowledge Assistance",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Generative AI Knowledge Assistance process/flow",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Generative AI Knowledge Assistance process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Data Integration > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Generative AI Knowledge Assistance output and downstream data",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Generative AI Knowledge Assistance has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Generative AI Knowledge Assistance' workflow in Data Integration as per specification."
+  },
+  "[26A] Data Integration — Unified Oracle Fusion Field Service and Oracle Fusion Service Flows": {
+    "tc_name": "[26A] Data Integration — Unified Oracle Fusion Field Service and Oracle Fusion Service Flows",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Unified Oracle Fusion Field Service and Oracle Fusion Service Flows are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Unified Oracle Fusion Field Service and Oracle Fusion Service Flows test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Unified Oracle Fusion Field Service and Oracle Fusion Service Flows action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Unified Oracle Fusion Field Service and Oracle Fusion Service Flows process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Unified Oracle Fusion Field Service and Oracle Fusion Service Flows result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Unified Oracle Fusion Field Service and Oracle Fusion Service Flows changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Unified Oracle Fusion Field Service and Oracle Fusion Service Flows' workflow in Data Integration as per specification."
+  },
+  "[26A] Data Integration — Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service": {
+    "tc_name": "[26A] Data Integration — Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Visibility of Maintenance Work Order Fields in Oracle Fusion Field Service' workflow in Data Integration as per specification."
+  },
+  "[26B] Data Integration — Direct Quote to Order Integration for Oracle CPQ Running in Fusion": {
+    "tc_name": "[26B] Data Integration — Direct Quote to Order Integration for Oracle CPQ Running in Fusion",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Direct Quote to Order Integration for Oracle CPQ Running in Fusion are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Direct Quote to Order Integration for Oracle CPQ Running in Fusion",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Direct Quote to Order Integration for Oracle CPQ Running in Fusion process/flow",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Direct Quote to Order Integration for Oracle CPQ Running in Fusion process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Data Integration > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Direct Quote to Order Integration for Oracle CPQ Running in Fusion output and downstream data",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Direct Quote to Order Integration for Oracle CPQ Running in Fusion has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Direct Quote to Order Integration for Oracle CPQ Running in Fusion' workflow in Data Integration as per specification."
+  },
+  "[26B] Data Integration — Fusion Inventory Support": {
+    "tc_name": "[26B] Data Integration — Fusion Inventory Support",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Fusion Inventory Support are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Locate the relevant record for the Fusion Inventory Support test",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is found and accessible"
+      },
+      {
+        "step_no": 4,
+        "action": "Initiate the Fusion Inventory Support action",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Fusion Inventory Support process begins"
+      },
+      {
+        "step_no": 5,
+        "action": "Provide the required inputs: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Inputs are accepted without errors"
+      },
+      {
+        "step_no": 6,
+        "action": "Confirm and submit",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message confirms the action completed"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the Fusion Inventory Support result in the system",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System reflects the Fusion Inventory Support changes correctly per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Fusion Inventory Support' workflow in Data Integration as per specification."
+  },
+  "[26B] Data Integration — Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page": {
+    "tc_name": "[26B] Data Integration — Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Extract Application Data from a Read-Optimized Data Store Using a Redwood Page' workflow in Data Integration as per specification."
+  },
+  "[26B] Data Integration — Support for Integration Users in Oracle CPQ Running in Fusion": {
+    "tc_name": "[26B] Data Integration — Support for Integration Users in Oracle CPQ Running in Fusion",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Support for Integration Users in Oracle CPQ Running in Fusion are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Verify all prerequisites are met for Support for Integration Users in Oracle CPQ Running in Fusion",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "System is in the correct state to run the process"
+      },
+      {
+        "step_no": 4,
+        "action": "Navigate to the Support for Integration Users in Oracle CPQ Running in Fusion process/flow",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Support for Integration Users in Oracle CPQ Running in Fusion process page opens"
+      },
+      {
+        "step_no": 5,
+        "action": "Enter the required parameters: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Parameters are accepted"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Submit' or 'Run' to execute the process",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Process is submitted and confirmation with a process request ID appears"
+      },
+      {
+        "step_no": 7,
+        "action": "Monitor the process status until completion",
+        "navigation": "Navigator > Data Integration > Scheduled Processes",
+        "expected_result": "Process status changes to 'Succeeded'"
+      },
+      {
+        "step_no": 8,
+        "action": "Verify the Support for Integration Users in Oracle CPQ Running in Fusion output and downstream data",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Support for Integration Users in Oracle CPQ Running in Fusion has processed correctly per Oracle Fusion 26B rules"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Support for Integration Users in Oracle CPQ Running in Fusion' workflow in Data Integration as per specification."
+  },
+  "[26B] Data Integration — Update Labor Hours to Oracle Time and Labor Using Debrief": {
+    "tc_name": "[26B] Data Integration — Update Labor Hours to Oracle Time and Labor Using Debrief",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Update Labor Hours to Oracle Time and Labor Using Debrief are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the existing record using filters",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The record is found and displayed in the list"
+      },
+      {
+        "step_no": 4,
+        "action": "Click on the record name to open it",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record details page opens in view mode"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Edit' or 'Actions > Edit'",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Record is now in edit mode; fields are editable"
+      },
+      {
+        "step_no": 6,
+        "action": "Update the Update Labor Hours to Oracle Time and Labor Using Debrief field with the new value: Test Record 26B",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Field accepts the new value without validation errors"
+      },
+      {
+        "step_no": 7,
+        "action": "Click 'Save and Close'",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message: 'Record updated successfully'"
+      },
+      {
+        "step_no": 8,
+        "action": "Re-open the record to verify the changes",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Update Labor Hours to Oracle Time and Labor Using Debrief is updated and displayed correctly per 26B behavior"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Update Labor Hours to Oracle Time and Labor Using Debrief' workflow in Data Integration as per specification."
+  },
+  "[26C] Data Integration — Confirm Prerequisites for Configuring the Fusion Service Application in Oracle Field Service": {
+    "tc_name": "[26C] Data Integration — Confirm Prerequisites for Configuring the Fusion Service Application in Oracle Field Service",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Confirm Prerequisites for Configuring the Fusion Service Application in Oracle Field Service are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Search for the record pending approval using relevant filters",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The record is listed with status 'Pending Approval'"
+      },
+      {
+        "step_no": 4,
+        "action": "Open the record and review the Confirm Prerequisites for Configuring the Fusion Service Application in Oracle Field Service details",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The record details are displayed; Confirm Prerequisites for Configuring the Fusion Service Application in Oracle Field Service information is complete and accurate"
+      },
+      {
+        "step_no": 5,
+        "action": "Click 'Approve' button",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Approval confirmation dialog opens"
+      },
+      {
+        "step_no": 6,
+        "action": "Enter approval comments (optional) and click 'Submit'",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Success message: 'Record approved successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Verify the record status is updated",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Status changes to 'Approved' or 'Active'; Confirm Prerequisites for Configuring the Fusion Service Application in Oracle Field Service is now in effect"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Confirm Prerequisites for Configuring the Fusion Service Application in Oracle Field Service' workflow in Data Integration as per specification."
+  },
+  "[26C] Data Integration — Redwood: Schedule Data Extracts to Customer Storage Using a Redwood Page": {
+    "tc_name": "[26C] Data Integration — Redwood: Schedule Data Extracts to Customer Storage Using a Redwood Page",
+    "module": "Data Integration",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Redwood: Schedule Data Extracts to Customer Storage Using a Redwood Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Data Integration",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "The Data Integration page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Apply filters to select the records related to Redwood: Schedule Data Extracts to Customer Storage Using a Redwood Page",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Filtered list shows relevant records"
+      },
+      {
+        "step_no": 4,
+        "action": "Click 'Actions' > 'Export to Excel' or 'Download'",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "Export dialog opens with format options"
+      },
+      {
+        "step_no": 5,
+        "action": "Select the file format and click 'Export'",
+        "navigation": "Navigator > Data Integration",
+        "expected_result": "File downloads successfully to the local system"
+      },
+      {
+        "step_no": 6,
+        "action": "Open the exported file and verify Redwood: Schedule Data Extracts to Customer Storage Using a Redwood Page data",
+        "navigation": "Local file system",
+        "expected_result": "All data is correctly exported with proper formatting and 26B fields"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Redwood: Schedule Data Extracts to Customer Storage Using a Redwood Page' workflow in Data Integration as per specification."
+  }
+}

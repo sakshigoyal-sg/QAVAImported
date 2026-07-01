@@ -659,5 +659,10 @@
       "tpl_applicable": "NO",
       "coverage_status": "OK"
     }
-  ]
+  ],
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-07-01T10:13:51.750164+00:00",
+  "usage_count": 0
 }

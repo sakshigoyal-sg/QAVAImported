@@ -1,0 +1,286 @@
+{
+  "kb_id": "5d3af972",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:42:37.089189+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Procurement",
+    "product": "Procurement",
+    "area": "scm",
+    "feature_count": 60,
+    "module_count": 9
+  },
+  "summary": "Procurement 26A What's New: 60 features across 9 modules. 37 require opt-in/setup.",
+  "keywords": [
+    "Procurement",
+    "Procurement",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Collaboration Messaging Framework",
+    "Common Procurement",
+    "External Purchase Prices",
+    "Procurement Contracts",
+    "Purchasing"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Collaboration Messaging Framework",
+      "module": "Collaboration Messaging Framework",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Collaboration Messaging Framework.",
+      "affected_features": [
+        "AI Agent: B2B Message Processor - Analyze Additional Document Types",
+        "Manage B2B Cross-References",
+        "Redwood: Eliminate Customer Setup for Order to Cash Messaging",
+        "Redwood: Use a Redesigned Collaboration Messaging Landing Page",
+        "Retransmit Unsuccessful Purchase Orders in Bulk"
+      ],
+      "key_changes": [
+        "AI Agent: B2B Message Processor - Analyze Additional Document Types",
+        "Manage B2B Cross-References",
+        "Redwood: Eliminate Customer Setup for Order to Cash Messaging",
+        "Redwood: Use a Redesigned Collaboration Messaging Landing Page",
+        "Retransmit Unsuccessful Purchase Orders in Bulk"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Common Procurement",
+      "module": "Common Procurement",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Common Procurement.",
+      "affected_features": [
+        "Integrate and Extend Procurement Using REST Resources",
+        "Redwood: Set up Supplier Registration and Profile Change Request",
+        "Redwood: Use Redwood-Style Procurement Notifications"
+      ],
+      "key_changes": [
+        "Integrate and Extend Procurement Using REST Resources",
+        "Redwood: Set up Supplier Registration and Profile Change Request",
+        "Redwood: Use Redwood-Style Procurement Notifications"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "External Purchase Prices",
+      "module": "External Purchase Prices",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in External Purchase Prices.",
+      "affected_features": [
+        "AI Agent: External Purchase Prices Errors Resolution Assistant",
+        "Download and Manage Change Order Errors Using an Excel Template"
+      ],
+      "key_changes": [
+        "AI Agent: External Purchase Prices Errors Resolution Assistant",
+        "Download and Manage Change Order Errors Using an Excel Template"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Procurement Contracts",
+      "module": "Procurement Contracts",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Procurement Contracts.",
+      "affected_features": [
+        "Control Access to Contracts Using Access Groups",
+        "Redwood: Create and Manage Procurement Contracts",
+        "Redwood: Search and Manage Contracts from List Page",
+        "Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand"
+      ],
+      "key_changes": [
+        "Control Access to Contracts Using Access Groups",
+        "Redwood: Create and Manage Procurement Contracts",
+        "Redwood: Search and Manage Contracts from List Page",
+        "Redwood: Release a Purchase Order from a Contract That Fulfills Requisition Demand"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Purchasing",
+      "module": "Purchasing",
+      "severity": "Low",
+      "severity_justification": "19 features, 4 require opt-in.",
+      "impact_description": "19 new features in Purchasing.",
+      "affected_features": [
+        "Redwood: Configure Search Views for Purchase Orders, Purchase Agreements, and Process Requisitions",
+        "Redwood: Create Purchasing Documents with Compliance Checklists",
+        "Redwood: Notify Buyers of Requisition Lines Reassigned to Them",
+        "Redwood: Process Requisition Lines into Supplier Contracts",
+        "Redwood: Summarize Purchase Agreement Attachments with Generative AI in Approval Notifications",
+        "Redwood: Acknowledge Purchase Agreements and Change Orders",
+        "Redwood: Capture Supplier Discounts on Purchase Orders",
+        "Redwood: Create Purchase Agreement Changes as a Buyer",
+        "Redwood: Create Purchase Agreement Changes as a Supplier",
+        "Redwood: Create Purchase Orders with Credit Lines"
+      ],
+      "key_changes": [
+        "Redwood: Configure Search Views for Purchase Orders, Purchase Agreements, and Process Requisitions",
+        "Redwood: Create Purchasing Documents with Compliance Checklists",
+        "Redwood: Notify Buyers of Requisition Lines Reassigned to Them",
+        "Redwood: Process Requisition Lines into Supplier Contracts",
+        "Redwood: Summarize Purchase Agreement Attachments with Generative AI in Approval Notifications",
+        "Redwood: Acknowledge Purchase Agreements and Change Orders",
+        "Redwood: Capture Supplier Discounts on Purchase Orders",
+        "Redwood: Create Purchase Agreement Changes as a Buyer",
+        "Redwood: Create Purchase Agreement Changes as a Supplier",
+        "Redwood: Create Purchase Orders with Credit Lines",
+        "Redwood: Create and Edit Purchase Orders Requiring Special Handling",
+        "Redwood: Create and Edit Purchase Orders for Complex Services with Progress Payment Schedules",
+        "Redwood: Create and Edit Purchase Orders with Retainage Terms",
+        "Redwood: Navigate to Procurement Contract from Purchasing Documents",
+        "Redwood: Rebuild Transaction Accounts on Purchase Orders",
+        "Redwood: Review Purchase Agreement Change and Revision Histories",
+        "Redwood: Review the Changes to Contract Terms in Purchase Orders",
+        "Redwood: Update Requisition Lines from a Catalog When Processing Lines as a Buyer",
+        "Selected Purchasing Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Sourcing",
+      "module": "Sourcing",
+      "severity": "Low",
+      "severity_justification": "18 features, 18 require opt-in.",
+      "impact_description": "18 new features in Sourcing.",
+      "affected_features": [
+        "AI Agent: Autonomous Sourcing Assistant",
+        "Redwood: Add External Cost Factors",
+        "Redwood: Add Line Details with Spreadsheet",
+        "Redwood: Add Lots and Groups",
+        "Redwood: Apply Internal Cost Factors",
+        "Redwood: Award Negotiation",
+        "Redwood: Create Purchasing Documents from Award",
+        "Redwood: Evaluate and Score Responses as Team Members",
+        "Redwood: Manage Contract Terms in Negotiations",
+        "Redwood: Manage Default Line Attributes"
+      ],
+      "key_changes": [
+        "AI Agent: Autonomous Sourcing Assistant",
+        "Redwood: Add External Cost Factors",
+        "Redwood: Add Line Details with Spreadsheet",
+        "Redwood: Add Lots and Groups",
+        "Redwood: Apply Internal Cost Factors",
+        "Redwood: Award Negotiation",
+        "Redwood: Create Purchasing Documents from Award",
+        "Redwood: Evaluate and Score Responses as Team Members",
+        "Redwood: Manage Contract Terms in Negotiations",
+        "Redwood: Manage Default Line Attributes",
+        "Redwood: Manage Public Negotiation Abstracts",
+        "Redwood: Manage Sealed Negotiations",
+        "Redwood: Respond to Large Negotiations",
+        "Redwood: Respond to Requirements for Supplier Profile Attributes",
+        "Redwood: Update Schedule for Approved Negotiations",
+        "Redwood: Uptake Latest Question Revision in Requirements",
+        "Redwood: Use Composite Scoring in Response Evaluation",
+        "Redwood: View Supplier Details"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 18
+    },
+    {
+      "module_name": "Spend Classification",
+      "module": "Spend Classification",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Spend Classification.",
+      "affected_features": [
+        "Update a Manual Corrections Training Set for an Approved Classification Batch"
+      ],
+      "key_changes": [
+        "Update a Manual Corrections Training Set for an Approved Classification Batch"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Supplier Model",
+      "module": "Supplier Model",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Supplier Model.",
+      "affected_features": [
+        "Redwood: Configure Supplier Registration Custom Content",
+        "Redwood: Manage Supplier Profile",
+        "Selected Supplier Model Bug Fixes in This Update"
+      ],
+      "key_changes": [
+        "Redwood: Configure Supplier Registration Custom Content",
+        "Redwood: Manage Supplier Profile",
+        "Selected Supplier Model Bug Fixes in This Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Supply Chain Orchestration",
+      "module": "Supply Chain Orchestration",
+      "severity": "Low",
+      "severity_justification": "5 features, 2 require opt-in.",
+      "impact_description": "5 new features in Supply Chain Orchestration.",
+      "affected_features": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "key_changes": [
+        "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+        "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing",
+        "Create Intraorganization Transfer Requests Without Selecting Source Subinventory",
+        "Delete Temporary Data Created When Exploding Configured Items",
+        "Read Subinventory Descriptions in Your Language"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Collaboration Messaging Framework",
+    "Common Procurement",
+    "External Purchase Prices",
+    "Procurement Contracts",
+    "Purchasing",
+    "Sourcing",
+    "Spend Classification",
+    "Supplier Model",
+    "Supply Chain Orchestration"
+  ],
+  "recommended_actions": [
+    "Review Collaboration Messaging Framework changes and run regression tests.",
+    "Review Common Procurement changes and run regression tests.",
+    "Review External Purchase Prices changes and run regression tests.",
+    "Review Procurement Contracts changes and run regression tests.",
+    "Review Purchasing changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Procurement 26A delivers 60 new features and enhancements across 9 functional areas. AI-driven features: 10. Features requiring opt-in or setup: 37.",
+  "ai_capabilities": [
+    "AI Agent: B2B Message Processor - Analyze Additional Document Types",
+    "AI Agent: External Purchase Prices Errors Resolution Assistant",
+    "Redwood: Summarize Purchase Agreement Attachments with Generative AI in Approval Notifications",
+    "Redwood: Create and Edit Purchase Orders with Retainage Terms",
+    "AI Agent: Autonomous Sourcing Assistant",
+    "Redwood: Add Line Details with Spreadsheet",
+    "Redwood: View Supplier Details",
+    "Update a Manual Corrections Training Set for an Approved Classification Batch",
+    "Use Direct Integrations Between Supply Chain Orchestration and Inventory",
+    "Use Direct Integrations Between Supply Chain Orchestration and Manufacturing"
+  ]
+}

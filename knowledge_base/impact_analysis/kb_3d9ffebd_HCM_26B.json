@@ -1,0 +1,47 @@
+{
+  "kb_id": "3d9ffebd-38d4-4391-b648-61c93dc8a0f4",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-06-29T13:32:03.886764+00:00",
+  "oracle_version": "26B",
+  "confidence": 0.85,
+  "verified_by_human": true,
+  "expires_at": "2026-12-26T13:32:03.886764+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26B",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 0
+  },
+  "keywords": [
+    "26b",
+    "hcm",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "HCM",
+    "oracle_release": "26B",
+    "ai_agents_found": 0,
+    "content_chars": 1896,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Human Resources. Home > Cloud > Cloud Applications > Human Resources. Search Help Center Home Get Started Cloud Readiness Adopt Redwood Fusion AI All Books APIs & Schema Playbooks Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Human Resources Oracle Human Resources Get Started Oracle Human Resources is a complete and integrated solution that aligns common HR processes while supporting local compliance and process needs across multiple countries. Select your update: Oracle Human Resources Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation A quick tour of Home with Ask Oracle Watch how-to videos See Oracle Architecture Center Join Communities Join Oracle Cloud Customer Connect Start Your Subscription Activate your order Manage and monitor services\n\nOracle Human Resources. Home > Cloud > Cloud Applications > Human Resources. Search Help Center Home Get Started Cloud Readiness Adopt Redwood Fusion AI All Books APIs & Schema Playbooks Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Human Resources Oracle Human Resources Get Started Oracle Human Resources is a complete and integrated solution that aligns common HR processes while supporting local compliance and process needs across multiple countries. Select your update: Oracle Human Resources Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation A quick tour of Home with Ask Oracle Watch how-to videos See Oracle Architecture Center Join Communities Join Oracle Cloud Customer Connect Start Your Subscription Activate your order Manage and monitor services",
+  "ai_agents_discovered": [],
+  "impacted_modules": [
+    {
+      "module_name": "HCM",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26B What's New for HCM \u2014 see release_notes_text for details",
+      "oracle_release": "26B"
+    }
+  ],
+  "review_notes": "Integration test approval",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-06-29T17:02:22.835613+00:00"
+}

@@ -1,0 +1,182 @@
+{
+  "kb_id": "41bfa1c7",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26C",
+  "created_at": "2026-06-30T01:41:54.179927+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Projects",
+    "product": "Project Management",
+    "area": "erp",
+    "feature_count": 19,
+    "module_count": 7
+  },
+  "summary": "Project Management 26C What's New: 19 features across 7 modules. 16 require opt-in/setup.",
+  "keywords": [
+    "Project Management",
+    "Projects",
+    "26C",
+    "what's new",
+    "oracle readiness",
+    "Billing and Revenue Management",
+    "Cost Management and Control",
+    "Planning, Scheduling, and Forecasting",
+    "Project Financial Control Agents",
+    "Project Management Common"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Billing and Revenue Management",
+      "module": "Billing and Revenue Management",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Billing and Revenue Management.",
+      "affected_features": [
+        "Optional Ship-To Account and Site Through Configurable Contract Line Validations",
+        "Automatic Creation of Rebills when Canceling Invoices"
+      ],
+      "key_changes": [
+        "Optional Ship-To Account and Site Through Configurable Contract Line Validations",
+        "Automatic Creation of Rebills when Canceling Invoices"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Cost Management and Control",
+      "module": "Cost Management and Control",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Cost Management and Control.",
+      "affected_features": [
+        "Labor Commitment Reporting in OTBI"
+      ],
+      "key_changes": [
+        "Labor Commitment Reporting in OTBI"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Planning, Scheduling, and Forecasting",
+      "module": "Planning, Scheduling, and Forecasting",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Planning, Scheduling, and Forecasting.",
+      "affected_features": [
+        "Milestone Approval History"
+      ],
+      "key_changes": [
+        "Milestone Approval History"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Project Financial Control Agents",
+      "module": "Project Financial Control Agents",
+      "severity": "Low",
+      "severity_justification": "9 features, 9 require opt-in.",
+      "impact_description": "9 new features in Project Financial Control Agents.",
+      "affected_features": [
+        "Project Billing and Revenue Event Creation Assistant",
+        "Project Capitalization Analyst",
+        "Project Contract Bill Transactions Assistant",
+        "Project Contract Invoicing Assistant",
+        "Project Contract Validation Assistant",
+        "Project Contract and Customer Purchase Order Reconciliation Assistant",
+        "Project Contract and Sales Order Reconciliation Assistant",
+        "Project Cost Adjustment Assistant",
+        "Project Cost Exceptions Assistant"
+      ],
+      "key_changes": [
+        "Project Billing and Revenue Event Creation Assistant",
+        "Project Capitalization Analyst",
+        "Project Contract Bill Transactions Assistant",
+        "Project Contract Invoicing Assistant",
+        "Project Contract Validation Assistant",
+        "Project Contract and Customer Purchase Order Reconciliation Assistant",
+        "Project Contract and Sales Order Reconciliation Assistant",
+        "Project Cost Adjustment Assistant",
+        "Project Cost Exceptions Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 9
+    },
+    {
+      "module_name": "Project Management Common",
+      "module": "Project Management Common",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Project Management Common.",
+      "affected_features": [
+        "Data Extraction Using Read-Only Replicated Data"
+      ],
+      "key_changes": [
+        "Data Extraction Using Read-Only Replicated Data"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Project Performance Agents",
+      "module": "Project Performance Agents",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Project Performance Agents.",
+      "affected_features": [
+        "Program Performance Advisor",
+        "Program Progress Summary Generator"
+      ],
+      "key_changes": [
+        "Program Performance Advisor",
+        "Program Progress Summary Generator"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Project Planning Agents",
+      "module": "Project Planning Agents",
+      "severity": "Low",
+      "severity_justification": "3 features, 3 require opt-in.",
+      "impact_description": "3 new features in Project Planning Agents.",
+      "affected_features": [
+        "Project Change Order Initiation Assistant",
+        "Project Change Summary Generation Assistant",
+        "Project Proposal Generation Assistant"
+      ],
+      "key_changes": [
+        "Project Change Order Initiation Assistant",
+        "Project Change Summary Generation Assistant",
+        "Project Proposal Generation Assistant"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Billing and Revenue Management",
+    "Cost Management and Control",
+    "Planning, Scheduling, and Forecasting",
+    "Project Financial Control Agents",
+    "Project Management Common",
+    "Project Performance Agents",
+    "Project Planning Agents"
+  ],
+  "recommended_actions": [
+    "Review Billing and Revenue Management changes and run regression tests.",
+    "Review Cost Management and Control changes and run regression tests.",
+    "Review Planning, Scheduling, and Forecasting changes and run regression tests.",
+    "Review Project Financial Control Agents changes and run regression tests.",
+    "Review Project Management Common changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Project Management 26C delivers 19 new features and enhancements across 7 functional areas. Features requiring opt-in or setup: 16.",
+  "ai_capabilities": []
+}

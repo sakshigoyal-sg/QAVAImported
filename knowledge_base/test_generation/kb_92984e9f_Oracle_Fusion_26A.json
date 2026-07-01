@@ -555,5 +555,10 @@
       "tpl_applicable": "NO",
       "coverage_status": "OK"
     }
-  ]
+  ],
+  "oracle_version": "26A",
+  "confidence": 0.8,
+  "verified_by_human": false,
+  "expires_at": "2026-06-28T06:42:51.384574+00:00",
+  "usage_count": 0
 }

@@ -1,0 +1,615 @@
+{
+  "kb_id": "ca8677c4",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "26A",
+  "created_at": "2026-06-30T01:46:43.968882+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "SCM",
+    "product": "Transportation Management",
+    "area": "logistics",
+    "feature_count": 77,
+    "module_count": 29
+  },
+  "summary": "Transportation Management 26A What's New: 77 features across 29 modules. 53 require opt-in/setup.",
+  "keywords": [
+    "Transportation Management",
+    "SCM",
+    "26A",
+    "what's new",
+    "oracle readiness",
+    "Allocation",
+    "Appointment Management",
+    "Approve Invoice",
+    "Claims",
+    "Compartments"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Allocation",
+      "module": "Allocation",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Allocation.",
+      "affected_features": [
+        "Raise Error On Allocation Failure"
+      ],
+      "key_changes": [
+        "Raise Error On Allocation Failure"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Appointment Management",
+      "module": "Appointment Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Appointment Management.",
+      "affected_features": [
+        "Appointment Action Post Action Checks"
+      ],
+      "key_changes": [
+        "Appointment Action Post Action Checks"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Approve Invoice",
+      "module": "Approve Invoice",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Approve Invoice.",
+      "affected_features": [
+        "Enable Allocated Costs Invoice Approval"
+      ],
+      "key_changes": [
+        "Enable Allocated Costs Invoice Approval"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Claims",
+      "module": "Claims",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Claims.",
+      "affected_features": [
+        "Claim Line Item Enhancement"
+      ],
+      "key_changes": [
+        "Claim Line Item Enhancement"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Compartments",
+      "module": "Compartments",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Compartments.",
+      "affected_features": [
+        "Recombine Split SSU In Same Compartment"
+      ],
+      "key_changes": [
+        "Recombine Split SSU In Same Compartment"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Consols",
+      "module": "Consols",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Consols.",
+      "affected_features": [
+        "Consol Group"
+      ],
+      "key_changes": [
+        "Consol Group"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Data Export API",
+      "module": "Data Export API",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Data Export API.",
+      "affected_features": [
+        "Data Export - Deletes - Include Timestamp"
+      ],
+      "key_changes": [
+        "Data Export - Deletes - Include Timestamp"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Document Management",
+      "module": "Document Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Document Management.",
+      "affected_features": [
+        "Service Provider - Upload Document Action - Hide Content Management System Dropdown"
+      ],
+      "key_changes": [
+        "Service Provider - Upload Document Action - Hide Content Management System Dropdown"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Enhanced Workbench Improvements",
+      "module": "Enhanced Workbench Improvements",
+      "severity": "Low",
+      "severity_justification": "10 features, 8 require opt-in.",
+      "impact_description": "10 new features in Enhanced Workbench Improvements.",
+      "affected_features": [
+        "24-Hour Time Format - Enhanced Workbench Tables",
+        "Filter Text Box Access Options",
+        "Grouped Table - By Columns - Detail Table Grouping",
+        "Show/Hide Time Zone Dropdown For Inline Edit and Mass Update",
+        "Workbench Table - Display Unit of Measure (UOM) Fields As Entered",
+        "24-Hour Time Format - Enhanced Workbench Gantt",
+        "Add First Row to Gantt",
+        "MapLibre Reverse Geocoding",
+        "Advanced Sort",
+        "Export/Import of Personalization Data"
+      ],
+      "key_changes": [
+        "24-Hour Time Format - Enhanced Workbench Tables",
+        "Filter Text Box Access Options",
+        "Grouped Table - By Columns - Detail Table Grouping",
+        "Show/Hide Time Zone Dropdown For Inline Edit and Mass Update",
+        "Workbench Table - Display Unit of Measure (UOM) Fields As Entered",
+        "24-Hour Time Format - Enhanced Workbench Gantt",
+        "Add First Row to Gantt",
+        "MapLibre Reverse Geocoding",
+        "Advanced Sort",
+        "Export/Import of Personalization Data"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 8
+    },
+    {
+      "module_name": "Fleet Management",
+      "module": "Fleet Management",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Fleet Management.",
+      "affected_features": [
+        "Ability to add New Shipment to Work Assignment"
+      ],
+      "key_changes": [
+        "Ability to add New Shipment to Work Assignment"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Freight Payment, Billing, and Claims",
+      "module": "Freight Payment, Billing, and Claims",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Freight Payment, Billing, and Claims.",
+      "affected_features": [
+        "Fix Xpath for Inv or Bill Line Item Flex Fields"
+      ],
+      "key_changes": [
+        "Fix Xpath for Inv or Bill Line Item Flex Fields"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Integration and REST Services",
+      "module": "Integration and REST Services",
+      "severity": "Low",
+      "severity_justification": "4 features, 4 require opt-in.",
+      "impact_description": "4 new features in Integration and REST Services.",
+      "affected_features": [
+        "Enforce Strict Attribute Parsing For REST",
+        "HTTP Header Profile",
+        "Invoke Patch Calls Using HttpClient",
+        "REST Custom Action - Change External Status"
+      ],
+      "key_changes": [
+        "Enforce Strict Attribute Parsing For REST",
+        "HTTP Header Profile",
+        "Invoke Patch Calls Using HttpClient",
+        "REST Custom Action - Change External Status"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 4
+    },
+    {
+      "module_name": "Logistics Network Modeling",
+      "module": "Logistics Network Modeling",
+      "severity": "High",
+      "severity_justification": "6 features, 0 require opt-in.",
+      "impact_description": "6 new features in Logistics Network Modeling.",
+      "affected_features": [
+        "LNM - SCP to OTM Integration to Pull Forecast Orders",
+        "Display Modeling Order Movement in Map",
+        "LNM - Ability to Export Scenario Bulk Plan Results",
+        "LNM - Data rules at Serprov and Location Role Profile Calendar",
+        "LNM - Modelling Shipment Outbound API (send integration)",
+        "LNM - Project level Data Rule"
+      ],
+      "key_changes": [
+        "LNM - SCP to OTM Integration to Pull Forecast Orders",
+        "Display Modeling Order Movement in Map",
+        "LNM - Ability to Export Scenario Bulk Plan Results",
+        "LNM - Data rules at Serprov and Location Role Profile Calendar",
+        "LNM - Modelling Shipment Outbound API (send integration)",
+        "LNM - Project level Data Rule"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Mobile",
+      "module": "Mobile",
+      "severity": "Low",
+      "severity_justification": "4 features, 2 require opt-in.",
+      "impact_description": "4 new features in Mobile.",
+      "affected_features": [
+        "Mobile - Ability to add Line Details in Shipment Actuals",
+        "Mobile - Button to Show Documents",
+        "Mobile - New Planner Flow",
+        "Mobile - Redwood Update"
+      ],
+      "key_changes": [
+        "Mobile - Ability to add Line Details in Shipment Actuals",
+        "Mobile - Button to Show Documents",
+        "Mobile - New Planner Flow",
+        "Mobile - Redwood Update"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Open Tender and Online Booking/Tendering",
+      "module": "Open Tender and Online Booking/Tendering",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in Open Tender and Online Booking/Tendering.",
+      "affected_features": [
+        "Bid Option Pickup Delivery Validation Check",
+        "Modify Tender for Step Tender Shipment - Notify All Service Providers",
+        "Shipment Group Tender",
+        "Service Provider - Reference Number and Remarks Limited to Object Domain"
+      ],
+      "key_changes": [
+        "Bid Option Pickup Delivery Validation Check",
+        "Modify Tender for Step Tender Shipment - Notify All Service Providers",
+        "Shipment Group Tender",
+        "Service Provider - Reference Number and Remarks Limited to Object Domain"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Performance, Stability and Usability",
+      "module": "Performance, Stability and Usability",
+      "severity": "Low",
+      "severity_justification": "6 features, 5 require opt-in.",
+      "impact_description": "6 new features in Performance, Stability and Usability.",
+      "affected_features": [
+        "Handle Dups When Copying REFNUM and Involved Party",
+        "Include Period In XID Restricted Characters",
+        "Log the Event GID for Custom Events",
+        "Optimize Oracle Cloud Infrastructure Use for Email",
+        "Support Copy REFNUMS for Composite Primary Key",
+        "Enhanced Exception Logging"
+      ],
+      "key_changes": [
+        "Handle Dups When Copying REFNUM and Involved Party",
+        "Include Period In XID Restricted Characters",
+        "Log the Event GID for Custom Events",
+        "Optimize Oracle Cloud Infrastructure Use for Email",
+        "Support Copy REFNUMS for Composite Primary Key",
+        "Enhanced Exception Logging"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Planning Actions",
+      "module": "Planning Actions",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Planning Actions.",
+      "affected_features": [
+        "User Preference\u00a0- Disable Show Routing Planning - View Only For Planning Options",
+        "Change Service Provider Action - Rate Record Added To Grid"
+      ],
+      "key_changes": [
+        "User Preference\u00a0- Disable Show Routing Planning - View Only For Planning Options",
+        "Change Service Provider Action - Rate Record Added To Grid"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "REST Services",
+      "module": "REST Services",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in REST Services.",
+      "affected_features": [
+        "SKU Quantity Asset",
+        "Driver Activity Calendar"
+      ],
+      "key_changes": [
+        "SKU Quantity Asset",
+        "Driver Activity Calendar"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Rate Shopping",
+      "module": "Rate Shopping",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Rate Shopping.",
+      "affected_features": [
+        "Enable ERE With Multiple Results",
+        "External Rating Engine - Rate Shopping"
+      ],
+      "key_changes": [
+        "Enable ERE With Multiple Results",
+        "External Rating Engine - Rate Shopping"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Rates and Rating",
+      "module": "Rates and Rating",
+      "severity": "Low",
+      "severity_justification": "5 features, 5 require opt-in.",
+      "impact_description": "5 new features in Rates and Rating.",
+      "affected_features": [
+        "Asynchronous Support for RIQ Custom Action",
+        "Enable Dynamic Rate Unit Breaks Cache",
+        "Enable Time Based Rates",
+        "Rate Cost Sort Options",
+        "Use Improved Rating Rounding"
+      ],
+      "key_changes": [
+        "Asynchronous Support for RIQ Custom Action",
+        "Enable Dynamic Rate Unit Breaks Cache",
+        "Enable Time Based Rates",
+        "Rate Cost Sort Options",
+        "Use Improved Rating Rounding"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 5
+    },
+    {
+      "module_name": "Redwood",
+      "module": "Redwood",
+      "severity": "High",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Redwood.",
+      "affected_features": [
+        "Smart Search",
+        "Try the New Redwood Experience"
+      ],
+      "key_changes": [
+        "Smart Search",
+        "Try the New Redwood Experience"
+      ],
+      "effort_estimate": "Medium",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "SQL Performance Monitoring",
+      "module": "SQL Performance Monitoring",
+      "severity": "Low",
+      "severity_justification": "4 features, 3 require opt-in.",
+      "impact_description": "4 new features in SQL Performance Monitoring.",
+      "affected_features": [
+        "Annotates Custom SQL",
+        "Support SQL Cache Monitoring",
+        "Support SQL Performance IDs",
+        "SQL Performance Monitoring"
+      ],
+      "key_changes": [
+        "Annotates Custom SQL",
+        "Support SQL Cache Monitoring",
+        "Support SQL Performance IDs",
+        "SQL Performance Monitoring"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 3
+    },
+    {
+      "module_name": "Ship Unit /Ship Unit Line Shipment Cost",
+      "module": "Ship Unit /Ship Unit Line Shipment Cost",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Ship Unit /Ship Unit Line Shipment Cost.",
+      "affected_features": [
+        "Add Shipment Ship Unit and Line Cost References",
+        "Ship Unit/Package Level Cost Visibility"
+      ],
+      "key_changes": [
+        "Add Shipment Ship Unit and Line Cost References",
+        "Ship Unit/Package Level Cost Visibility"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Shipment Actuals",
+      "module": "Shipment Actuals",
+      "severity": "Low",
+      "severity_justification": "1 features, 1 require opt-in.",
+      "impact_description": "1 new features in Shipment Actuals.",
+      "affected_features": [
+        "Improved Shipment Actuals Processing"
+      ],
+      "key_changes": [
+        "Improved Shipment Actuals Processing"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Shipment Group",
+      "module": "Shipment Group",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Shipment Group.",
+      "affected_features": [
+        "Display Detailed Cost Breakdown in Shipment Group",
+        "Agent Action - Add Sell Shipments to Shipment Group",
+        "Financials Tab Added to Shipment Group"
+      ],
+      "key_changes": [
+        "Display Detailed Cost Breakdown in Shipment Group",
+        "Agent Action - Add Sell Shipments to Shipment Group",
+        "Financials Tab Added to Shipment Group"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Sustainability",
+      "module": "Sustainability",
+      "severity": "Low",
+      "severity_justification": "2 features, 2 require opt-in.",
+      "impact_description": "2 new features in Sustainability.",
+      "affected_features": [
+        "Data Configuration - New Shipment - Emission Activity Attribute",
+        "Data Configuration Association Added - Shipment Rate - Emission Activity"
+      ],
+      "key_changes": [
+        "Data Configuration - New Shipment - Emission Activity Attribute",
+        "Data Configuration Association Added - Shipment Rate - Emission Activity"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Transportation Intelligence",
+      "module": "Transportation Intelligence",
+      "severity": "Low",
+      "severity_justification": "3 features, 1 require opt-in.",
+      "impact_description": "3 new features in Transportation Intelligence.",
+      "affected_features": [
+        "BI Publisher supports OAuth 2.0 based Authentication",
+        "TI Extension \u00e2\u0080\u0093 Order Release Line",
+        "TOI Extension \u00e2\u0080\u0093 Order Base, Order Base Line and Tracking Event"
+      ],
+      "key_changes": [
+        "BI Publisher supports OAuth 2.0 based Authentication",
+        "TI Extension \u00e2\u0080\u0093 Order Release Line",
+        "TOI Extension \u00e2\u0080\u0093 Order Base, Order Base Line and Tracking Event"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    },
+    {
+      "module_name": "Transportation Operational Planning",
+      "module": "Transportation Operational Planning",
+      "severity": "Low",
+      "severity_justification": "3 features, 2 require opt-in.",
+      "impact_description": "3 new features in Transportation Operational Planning.",
+      "affected_features": [
+        "CONOPT Bulk Packing MIP",
+        "Flexible Route in Multi-stop Sequencing",
+        "Shipment Metrics Workbench"
+      ],
+      "key_changes": [
+        "CONOPT Bulk Packing MIP",
+        "Flexible Route in Multi-stop Sequencing",
+        "Shipment Metrics Workbench"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 2
+    },
+    {
+      "module_name": "Voucher - REST and XML",
+      "module": "Voucher - REST and XML",
+      "severity": "Low",
+      "severity_justification": "2 features, 1 require opt-in.",
+      "impact_description": "2 new features in Voucher - REST and XML.",
+      "affected_features": [
+        "Voucher Interface - Include Shipment Group Secondary Charge Allocation Details",
+        "Voucher REST API - Additional Shipment and Shipment Reference Number Information"
+      ],
+      "key_changes": [
+        "Voucher Interface - Include Shipment Group Secondary Charge Allocation Details",
+        "Voucher REST API - Additional Shipment and Shipment Reference Number Information"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 1
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Allocation",
+    "Appointment Management",
+    "Approve Invoice",
+    "Claims",
+    "Compartments",
+    "Consols",
+    "Data Export API",
+    "Document Management",
+    "Enhanced Workbench Improvements",
+    "Fleet Management",
+    "Freight Payment, Billing, and Claims",
+    "Integration and REST Services",
+    "Logistics Network Modeling",
+    "Mobile",
+    "Open Tender and Online Booking/Tendering",
+    "Performance, Stability and Usability",
+    "Planning Actions",
+    "REST Services",
+    "Rate Shopping",
+    "Rates and Rating",
+    "Redwood",
+    "SQL Performance Monitoring",
+    "Ship Unit /Ship Unit Line Shipment Cost",
+    "Shipment Actuals",
+    "Shipment Group",
+    "Sustainability",
+    "Transportation Intelligence",
+    "Transportation Operational Planning",
+    "Voucher - REST and XML"
+  ],
+  "recommended_actions": [
+    "Review Allocation changes and run regression tests.",
+    "Review Appointment Management changes and run regression tests.",
+    "Review Approve Invoice changes and run regression tests.",
+    "Review Claims changes and run regression tests.",
+    "Review Compartments changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Transportation Management 26A delivers 77 new features and enhancements across 29 functional areas. AI-driven features: 8. Features requiring opt-in or setup: 53.",
+  "ai_capabilities": [
+    "Raise Error On Allocation Failure",
+    "Claim Line Item Enhancement",
+    "Grouped Table - By Columns - Detail Table Grouping",
+    "Mobile - Ability to add Line Details in Shipment Actuals",
+    "Service Provider - Reference Number and Remarks Limited to Object Domain",
+    "Optimize Oracle Cloud Infrastructure Use for Email",
+    "Display Detailed Cost Breakdown in Shipment Group",
+    "Voucher Interface - Include Shipment Group Secondary Charge Allocation Details"
+  ]
+}

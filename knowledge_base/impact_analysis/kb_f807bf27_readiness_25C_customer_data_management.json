@@ -1,0 +1,160 @@
+{
+  "kb_id": "f807bf27",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:46:48.522762+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "CX",
+    "product": "Customer Data Management",
+    "area": "sales",
+    "feature_count": 14,
+    "module_count": 6
+  },
+  "summary": "Customer Data Management 25C What's New: 14 features across 6 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Customer Data Management",
+    "CX",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "CRM Common Components",
+    "CX Foundation",
+    "CX Framework",
+    "Data Quality"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "CRM Common Components",
+      "module": "CRM Common Components",
+      "severity": "Low",
+      "severity_justification": "5 features, 0 require opt-in.",
+      "impact_description": "5 new features in CRM Common Components.",
+      "affected_features": [
+        "CX Sales LinkedIn Sales Navigator Integration",
+        "Include Rollup Attributes in Schedule Routines",
+        "Language Support for Message Templates and Footers",
+        "Select Routine Schedule Day and Time",
+        "Use Generative AI to Generate Goals and Strategies in Business Plans"
+      ],
+      "key_changes": [
+        "CX Sales LinkedIn Sales Navigator Integration",
+        "Include Rollup Attributes in Schedule Routines",
+        "Language Support for Message Templates and Footers",
+        "Select Routine Schedule Day and Time",
+        "Use Generative AI to Generate Goals and Strategies in Business Plans"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "CX Foundation",
+      "module": "CX Foundation",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in CX Foundation.",
+      "affected_features": [
+        "Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker",
+        "View Audit History of Object Records in Redwood",
+        "Control Create Actions on Redwood List Pages via Smart Actions"
+      ],
+      "key_changes": [
+        "Choose Default Saved Search for CX Picker and View Saved Searches When Using Custom Query in CX Picker",
+        "View Audit History of Object Records in Redwood",
+        "Control Create Actions on Redwood List Pages via Smart Actions"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "CX Framework",
+      "module": "CX Framework",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in CX Framework.",
+      "affected_features": [
+        "Writing Assistant for Long Text fields"
+      ],
+      "key_changes": [
+        "Writing Assistant for Long Text fields"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Data Quality",
+      "module": "Data Quality",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Data Quality.",
+      "affected_features": [
+        "Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts"
+      ],
+      "key_changes": [
+        "Find Finance Customers as Part of Duplicate Check When Creating Sales Accounts"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Search",
+      "module": "Search",
+      "severity": "Low",
+      "severity_justification": "3 features, 0 require opt-in.",
+      "impact_description": "3 new features in Search.",
+      "affected_features": [
+        "Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search",
+        "Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job",
+        "Deprecating Adaptive Search Aggregates"
+      ],
+      "key_changes": [
+        "Find Results Using Partial Terms or Separators in Phone Number and PUID Fields in Adaptive Search",
+        "Sync Rollup Field Values in Adaptive Search with New Update Rollups Scheduled Job",
+        "Deprecating Adaptive Search Aggregates"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "CRM Common Components",
+    "CX Foundation",
+    "CX Framework",
+    "Data Quality",
+    "Search"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review CRM Common Components changes and run regression tests.",
+    "Review CX Foundation changes and run regression tests.",
+    "Review CX Framework changes and run regression tests.",
+    "Review Data Quality changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Customer Data Management 25C delivers 14 new features and enhancements across 6 functional areas. AI-driven features: 1. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": [
+    "Use Generative AI to Generate Goals and Strategies in Business Plans"
+  ]
+}

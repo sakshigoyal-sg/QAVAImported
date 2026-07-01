@@ -1,0 +1,1226 @@
+{
+  "[25C] Document Records — Ability to Make Document Records Attachments Read Only": {
+    "tc_name": "[25C] Document Records — Ability to Make Document Records Attachments Read Only",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Make Document Records Attachments Read Only are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Ability to Make Document Records Attachments Read Only settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Ability to Make Document Records Attachments Read Only configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Ability to Make Document Records Attachments Read Only details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Ability to Make Document Records Attachments Read Only is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Make Document Records Attachments Read Only' workflow in Document Records as per specification."
+  },
+  "[25C] Document Records — Change in Default Value of Profile Option for Redwood Document Records in Update 25D": {
+    "tc_name": "[25C] Document Records — Change in Default Value of Profile Option for Redwood Document Records in Update 25D",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Change in Default Value of Profile Option for Redwood Document Records in Update 25D are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Change in Default Value of Profile Option for Redwood Document Records in Update 25D settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Change in Default Value of Profile Option for Redwood Document Records in Update 25D configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Change in Default Value of Profile Option for Redwood Document Records in Update 25D details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Change in Default Value of Profile Option for Redwood Document Records in Update 25D is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Change in Default Value of Profile Option for Redwood Document Records in Update 25D' workflow in Document Records as per specification."
+  },
+  "[25C] Document Records — Classify Redwood Document Records Using Tags": {
+    "tc_name": "[25C] Document Records — Classify Redwood Document Records Using Tags",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Classify Redwood Document Records Using Tags are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Classify Redwood Document Records Using Tags settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Classify Redwood Document Records Using Tags configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Classify Redwood Document Records Using Tags details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Classify Redwood Document Records Using Tags is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Classify Redwood Document Records Using Tags' workflow in Document Records as per specification."
+  },
+  "[25C] Document Records — Hide View Document Button on Redwood Document Records Page": {
+    "tc_name": "[25C] Document Records — Hide View Document Button on Redwood Document Records Page",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Hide View Document Button on Redwood Document Records Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Hide View Document Button on Redwood Document Records Page settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Hide View Document Button on Redwood Document Records Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Hide View Document Button on Redwood Document Records Page details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Hide View Document Button on Redwood Document Records Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Hide View Document Button on Redwood Document Records Page' workflow in Document Records as per specification."
+  },
+  "[25D] Document Records — Ability to Make Document Records Attachments Read Only": {
+    "tc_name": "[25D] Document Records — Ability to Make Document Records Attachments Read Only",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Ability to Make Document Records Attachments Read Only are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Ability to Make Document Records Attachments Read Only settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Ability to Make Document Records Attachments Read Only configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Ability to Make Document Records Attachments Read Only details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Ability to Make Document Records Attachments Read Only is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Ability to Make Document Records Attachments Read Only' workflow in Document Records as per specification."
+  },
+  "[25D] Document Records — Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications": {
+    "tc_name": "[25D] Document Records — Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Configured Labels for Document Type Attributes Displayed in Document Records Approval Notifications' workflow in Document Records as per specification."
+  },
+  "[25D] Document Records — Enhanced Control with Page Properties in Redwood Document Records Pages": {
+    "tc_name": "[25D] Document Records — Enhanced Control with Page Properties in Redwood Document Records Pages",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Control with Page Properties in Redwood Document Records Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Control with Page Properties in Redwood Document Records Pages settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Enhanced Control with Page Properties in Redwood Document Records Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Control with Page Properties in Redwood Document Records Pages details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Enhanced Control with Page Properties in Redwood Document Records Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Control with Page Properties in Redwood Document Records Pages' workflow in Document Records as per specification."
+  },
+  "[25D] Document Records — Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages": {
+    "tc_name": "[25D] Document Records — Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Search Configurability for REST LOVs in Redwood Workforce Structures Pages' workflow in Document Records as per specification."
+  },
+  "[26A] Document Records — Access Redwood Document Types Page from Functional Setup Manager": {
+    "tc_name": "[26A] Document Records — Access Redwood Document Types Page from Functional Setup Manager",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Access Redwood Document Types Page from Functional Setup Manager are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Access Redwood Document Types Page from Functional Setup Manager settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Access Redwood Document Types Page from Functional Setup Manager configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Access Redwood Document Types Page from Functional Setup Manager details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Access Redwood Document Types Page from Functional Setup Manager is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Access Redwood Document Types Page from Functional Setup Manager' workflow in Document Records as per specification."
+  },
+  "[26A] Document Records — Business Rules and Page Properties Support for Redwood Document Records Details Page": {
+    "tc_name": "[26A] Document Records — Business Rules and Page Properties Support for Redwood Document Records Details Page",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Business Rules and Page Properties Support for Redwood Document Records Details Page are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Business Rules and Page Properties Support for Redwood Document Records Details Page settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Business Rules and Page Properties Support for Redwood Document Records Details Page configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Business Rules and Page Properties Support for Redwood Document Records Details Page details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Business Rules and Page Properties Support for Redwood Document Records Details Page is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Business Rules and Page Properties Support for Redwood Document Records Details Page' workflow in Document Records as per specification."
+  },
+  "[26A] Document Records — Enhanced Control with Page Properties for Guided Journeys in Redwood Document Records Pages": {
+    "tc_name": "[26A] Document Records — Enhanced Control with Page Properties for Guided Journeys in Redwood Document Records Pages",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Enhanced Control with Page Properties for Guided Journeys in Redwood Document Records Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Enhanced Control with Page Properties for Guided Journeys in Redwood Document Records Pages settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Enhanced Control with Page Properties for Guided Journeys in Redwood Document Records Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Enhanced Control with Page Properties for Guided Journeys in Redwood Document Records Pages details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Enhanced Control with Page Properties for Guided Journeys in Redwood Document Records Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Enhanced Control with Page Properties for Guided Journeys in Redwood Document Records Pages' workflow in Document Records as per specification."
+  },
+  "[26A] Document Records — Manage Own Document Records with AI Assistance": {
+    "tc_name": "[26A] Document Records — Manage Own Document Records with AI Assistance",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Manage Own Document Records with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Manage Own Document Records with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Manage Own Document Records with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Manage Own Document Records with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Manage Own Document Records with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Manage Own Document Records with AI Assistance' workflow in Document Records as per specification."
+  },
+  "[26B] Document Records — Additional Parameters Supported for Guided Journeys in Redwood Positions Pages": {
+    "tc_name": "[26B] Document Records — Additional Parameters Supported for Guided Journeys in Redwood Positions Pages",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Additional Parameters Supported for Guided Journeys in Redwood Positions Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Additional Parameters Supported for Guided Journeys in Redwood Positions Pages settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Additional Parameters Supported for Guided Journeys in Redwood Positions Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Additional Parameters Supported for Guided Journeys in Redwood Positions Pages details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Additional Parameters Supported for Guided Journeys in Redwood Positions Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Additional Parameters Supported for Guided Journeys in Redwood Positions Pages' workflow in Document Records as per specification."
+  },
+  "[26B] Document Records — Manage Document Records for Managers and HR Specialists with AI Assistance": {
+    "tc_name": "[26B] Document Records — Manage Document Records for Managers and HR Specialists with AI Assistance",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Manage Document Records for Managers and HR Specialists with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Manage Document Records for Managers and HR Specialists with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Manage Document Records for Managers and HR Specialists with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Manage Document Records for Managers and HR Specialists with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Manage Document Records for Managers and HR Specialists with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Manage Document Records for Managers and HR Specialists with AI Assistance' workflow in Document Records as per specification."
+  },
+  "[26C] Document Records — Assignment Attributes Supported as Conditions on Redwood Document Records Pages": {
+    "tc_name": "[26C] Document Records — Assignment Attributes Supported as Conditions on Redwood Document Records Pages",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Assignment Attributes Supported as Conditions on Redwood Document Records Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Assignment Attributes Supported as Conditions on Redwood Document Records Pages settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Assignment Attributes Supported as Conditions on Redwood Document Records Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Assignment Attributes Supported as Conditions on Redwood Document Records Pages details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Assignment Attributes Supported as Conditions on Redwood Document Records Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Assignment Attributes Supported as Conditions on Redwood Document Records Pages' workflow in Document Records as per specification."
+  },
+  "[26C] Document Records — Control Edit and Delete Buttons on Redwood Document Record Pages": {
+    "tc_name": "[26C] Document Records — Control Edit and Delete Buttons on Redwood Document Record Pages",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Control Edit and Delete Buttons on Redwood Document Record Pages are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Control Edit and Delete Buttons on Redwood Document Record Pages settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Control Edit and Delete Buttons on Redwood Document Record Pages configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Control Edit and Delete Buttons on Redwood Document Record Pages details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Control Edit and Delete Buttons on Redwood Document Record Pages is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Control Edit and Delete Buttons on Redwood Document Record Pages' workflow in Document Records as per specification."
+  },
+  "[26C] Document Records — Document Records Administration with AI Assistance": {
+    "tc_name": "[26C] Document Records — Document Records Administration with AI Assistance",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Document Records Administration with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Document Records Administration with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records Administration with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Document Records Administration with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Document Records Administration with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Document Records Administration with AI Assistance' workflow in Document Records as per specification."
+  },
+  "[26C] Document Records — Extract Data from Attachments to Prefill Document Record Attributes with AI Assistance": {
+    "tc_name": "[26C] Document Records — Extract Data from Attachments to Prefill Document Record Attributes with AI Assistance",
+    "module": "Document Records",
+    "release": "26B",
+    "scenario_type": "positive",
+    "preconditions": [
+      "Oracle Fusion Cloud 26B environment is accessible and operational",
+      "Test user has the 'Application User' role with appropriate privileges",
+      "Master data is available: Name, Status",
+      "Required setups for Extract Data from Attachments to Prefill Document Record Attributes with AI Assistance are completed in Oracle Fusion 26B"
+    ],
+    "steps": [
+      {
+        "step_no": 1,
+        "action": "Log in to Oracle Fusion Cloud as Application User",
+        "navigation": "Oracle Fusion Cloud Login Page",
+        "expected_result": "Oracle Fusion Cloud home page (Redwood UI) loads successfully"
+      },
+      {
+        "step_no": 2,
+        "action": "Navigate to Document Records",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Document Records page opens with the list of records"
+      },
+      {
+        "step_no": 3,
+        "action": "Click the 'Create' or '+' button to create a new record",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Create Record dialog/page opens"
+      },
+      {
+        "step_no": 4,
+        "action": "Enter the required fields: Name: Test Record 26B, Status: Active, Effective Date: 01/01/2026",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All mandatory fields are populated without validation errors"
+      },
+      {
+        "step_no": 5,
+        "action": "Configure the Extract Data from Attachments to Prefill Document Record Attributes with AI Assistance settings as per 26B specifications",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The Extract Data from Attachments to Prefill Document Record Attributes with AI Assistance configuration is accepted and shown correctly"
+      },
+      {
+        "step_no": 6,
+        "action": "Click 'Save and Close' or 'Submit'",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "Success confirmation message appears: 'Record created successfully'"
+      },
+      {
+        "step_no": 7,
+        "action": "Search for the newly created record in the list",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "The record appears in the list with status 'Active' or 'Submitted'"
+      },
+      {
+        "step_no": 8,
+        "action": "Open the record and verify all Extract Data from Attachments to Prefill Document Record Attributes with AI Assistance details are saved correctly",
+        "navigation": "Navigator > Document Records",
+        "expected_result": "All entered data is displayed accurately; Extract Data from Attachments to Prefill Document Record Attributes with AI Assistance is properly configured per Oracle Fusion 26B"
+      }
+    ],
+    "test_data": {
+      "Name": "Test Record 26B",
+      "Status": "Active",
+      "Effective Date": "01/01/2026"
+    },
+    "expected_final_outcome": "Oracle Fusion 26B successfully handles the 'Extract Data from Attachments to Prefill Document Record Attributes with AI Assistance' workflow in Document Records as per specification."
+  }
+}

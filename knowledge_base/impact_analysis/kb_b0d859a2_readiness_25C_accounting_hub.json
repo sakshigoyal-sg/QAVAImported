@@ -1,0 +1,92 @@
+{
+  "kb_id": "b0d859a2",
+  "entry_type": "impact_analysis",
+  "source": "oracle_readiness_docs",
+  "oracle_version": "25C",
+  "created_at": "2026-06-30T01:42:29.881036+00:00",
+  "confidence": 0.95,
+  "verified_by_human": false,
+  "expires_at": null,
+  "usage_count": 0,
+  "meta": {
+    "pillar": "Finance",
+    "product": "Accounting Hub",
+    "area": "erp",
+    "feature_count": 4,
+    "module_count": 3
+  },
+  "summary": "Accounting Hub 25C What's New: 4 features across 3 modules. 0 require opt-in/setup.",
+  "keywords": [
+    "Accounting Hub",
+    "Finance",
+    "25C",
+    "what's new",
+    "oracle readiness",
+    "Module",
+    "Accounting Hub",
+    "Performance and Stability"
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Module",
+      "module": "Module",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Module.",
+      "affected_features": [
+        "Feature"
+      ],
+      "key_changes": [
+        "Feature"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Accounting Hub",
+      "module": "Accounting Hub",
+      "severity": "Low",
+      "severity_justification": "2 features, 0 require opt-in.",
+      "impact_description": "2 new features in Accounting Hub.",
+      "affected_features": [
+        "Ledger Derivation on Accounting Hub Transaction Import",
+        "Optimized Create Accounting Orchestration for Multi-Ledger Processing in Accounting Automation"
+      ],
+      "key_changes": [
+        "Ledger Derivation on Accounting Hub Transaction Import",
+        "Optimized Create Accounting Orchestration for Multi-Ledger Processing in Accounting Automation"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    },
+    {
+      "module_name": "Performance and Stability",
+      "module": "Performance and Stability",
+      "severity": "Low",
+      "severity_justification": "1 features, 0 require opt-in.",
+      "impact_description": "1 new features in Performance and Stability.",
+      "affected_features": [
+        "Service Excellence Continuing Investments"
+      ],
+      "key_changes": [
+        "Service Excellence Continuing Investments"
+      ],
+      "effort_estimate": "Low",
+      "opt_in_count": 0
+    }
+  ],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    "Module",
+    "Accounting Hub",
+    "Performance and Stability"
+  ],
+  "recommended_actions": [
+    "Review Module changes and run regression tests.",
+    "Review Accounting Hub changes and run regression tests.",
+    "Review Performance and Stability changes and run regression tests."
+  ],
+  "executive_summary": "Oracle Accounting Hub 25C delivers 4 new features and enhancements across 3 functional areas. Features requiring opt-in or setup: 0.",
+  "ai_capabilities": []
+}
