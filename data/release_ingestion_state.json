@@ -1,0 +1,27 @@
+{
+  "ingested_releases": {
+    "26B": {
+      "first_ingested_at": "2026-06-29T13:32:03Z",
+      "last_ingested_at": "2026-06-29T13:32:03Z",
+      "pages_fetched": 10,
+      "chunks_created": 0,
+      "kb_entries_saved": 5,
+      "ai_agents_found": 2,
+      "url_hashes": [
+        "4ac9c57b524f1ab0",
+        "c079cd2b1aace9d1",
+        "2eaca92d47dd4c89",
+        "952969d33de5112c",
+        "caff5979e2988d0f",
+        "2d2f456b21dd4baa",
+        "7c75152615c563d9",
+        "d32671d37a636910",
+        "7f7e5ba5e89d85fd",
+        "9b8a30212a4dba24"
+      ]
+    }
+  },
+  "last_checked": {
+    "26B": "2026-06-29T13:32:03Z"
+  }
+}
