@@ -5769,11 +5769,11 @@ async function platformKgRefresh() {
         bar.innerHTML = [
           { val: (types.test_case || 0).toLocaleString(), lbl: 'Test Cases',     color: '#ea1b3d' },
           { val: (types.module    || 0).toLocaleString(), lbl: 'Modules',         color: '#2563eb' },
-          { val: (ai.ai_based_test_cases || 0).toLocaleString(), lbl: `AI-Based TCs${ai.ai_tc_pct ? ' ('+ai.ai_tc_pct+'%)' : ''}`, color: '#9333ea', ai: true },
-          { val: (ai.ai_agents_registered || 0).toLocaleString(), lbl: 'AI Agents', color: '#c026d3', ai: true },
+          { val: (ai.ai_based_test_cases || 0).toLocaleString(), lbl: `Oracle AI Feature TCs${ai.ai_tc_pct ? ' ('+ai.ai_tc_pct+'%)' : ''}`, color: '#9333ea', ai: true },
+          { val: (ai.ai_agents_registered || 0).toLocaleString(), lbl: 'Oracle AI Agents', color: '#c026d3', ai: true },
           { val: (types.e2e_scenario || 0).toLocaleString(), lbl: 'E2E Scenarios', color: '#0891b2' },
           { val: `${covPct}%`,                             lbl: 'Module Coverage', color: covColor  },
-        ].map(s => `<div class="stat-card"${s.ai ? ' style="cursor:pointer" onclick="kgShowAITestCases()" title="Click to view AI-based test cases"' : ''}>
+        ].map(s => `<div class="stat-card"${s.ai ? ' style="cursor:pointer" onclick="kgShowAITestCases()" title="Test cases that exercise Oracle Fusion AI capabilities (Ledger Agent, Payments Agent, etc.)"' : ''}>
           <div class="stat-value" style="color:${s.color}">${s.ai ? '✨ ' : ''}${s.val}</div>
           <div class="stat-label">${_esc(s.lbl)}</div>
         </div>`).join('');
@@ -5857,15 +5857,15 @@ async function kgShowAITestCases() {
   window._kgAiOnly = true;
   const el = document.getElementById('kg-entity-results');
   const countEl = document.getElementById('kg-result-count');
-  if (el) el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">Loading AI-based test cases…</div>';
+  if (el) el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px;padding:12px 0">Loading Oracle AI feature test cases…</div>';
   try {
     const res = await _apiFetch('/api/knowledge-graph/entities?entity_type=test_case&ai_only=true&limit=500');
-    if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2)">No AI test cases found.</div>'; return; }
+    if (!res.ok) { el.innerHTML = '<div style="color:var(--ib-text-2)">No Oracle AI feature test cases found.</div>'; return; }
     const entities = await res.json();
-    if (countEl) countEl.innerHTML = `<span style="color:#9333ea;font-weight:600">✨ ${entities.length} AI-based test cases</span>`;
+    if (countEl) countEl.innerHTML = `<span style="color:#9333ea;font-weight:600">✨ ${entities.length} Oracle AI feature TCs</span>`;
     el.innerHTML = `
       <div style="margin-bottom:10px;font-size:12px;color:var(--ib-text-2)">
-        Showing test cases that exercise Oracle Fusion AI agents and AI capabilities.
+        Test cases that exercise Oracle Fusion AI capabilities — Ledger Agent, Payments Agent, Expenses Policy Agent, and other agentic features.
         <button class="btn-secondary" style="font-size:11px;padding:3px 10px;margin-left:8px" onclick="window._kgAiOnly=false;kgSearch()">← Show all</button>
       </div>
       <table style="width:100%;border-collapse:collapse;font-size:12px">

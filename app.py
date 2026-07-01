@@ -4317,7 +4317,11 @@ async def kg_module_tc_download(
             "Test Steps":       steps_text,
             "Expected Outcome": kb.get("expected_outcome", "") or kb.get("expected_final_outcome", ""),
             "Test Data":        test_data_text,
-            "Source":           kb.get("_source", p.get("source", "readiness_docs")),
+            "Source": {
+                "test_generation_kb": "Human-Validated KB",
+                "generated_26b":      "Oracle 26B Templates",
+                "readiness_docs":     "Oracle Readiness Docs",
+            }.get(kb.get("_source", p.get("source", "")), kb.get("_source", p.get("source", "Oracle Readiness Docs"))),
         })
 
     safe_name = module_name.replace(" ", "_").replace("/", "-")
@@ -4497,9 +4501,18 @@ async def kg_module_tc_download(
         sh2.fill = _Fill(fill_type="solid", fgColor="2F2F39")
         ws2.merge_cells("A18:B18")
         ws2.row_dimensions[18].height = 20
+        _SRC_LABEL = {
+            "test_generation_kb": "Human-Validated KB",
+            "generated_26b":      "Oracle 26B Templates",
+            "readiness_docs":     "Oracle Readiness Docs",
+        }
         for ri, (src, cnt) in enumerate(sorted(sources.items()), 19):
-            src_label = {"test_generation_kb": "Human-Validated KB", "generated_26b": "AI-Generated (26B)"}.get(src, src)
+            src_label = _SRC_LABEL.get(src, src)
             _sum_row(ri, src_label, f"{cnt} ({int(cnt/len(records)*100)}%)")
+
+    # ── move Summary sheet to first position ─────────────────────────────────
+    summary_idx = wb.sheetnames.index("Summary")
+    wb._sheets.insert(0, wb._sheets.pop(summary_idx))
 
     # ── write bytes ──────────────────────────────────────────────────────────
     buf_b = io.BytesIO()
