@@ -1,0 +1,62 @@
+# Skill: Release Impact Analysis
+
+Use this skill when the user asks about release impact, Oracle release notes, 26A/25D analysis, module coverage, AI capabilities detection, or severity calibration.
+
+## Pipeline (`core/impact_analyzer.py`)
+
+```
+1. Parse document       → core/document_parser.py
+2. Smart truncate       → preserves AI/deprecation sections (never truncates those)
+3. LLM analysis         → structured JSON prompt → Anthropic/OpenAI/OCI
+4. Post-processing (pure Python, no LLM):
+   ├── _detect_ai_capabilities()      → 2-tier: LLM flags + KNOWN_AI_AGENTS_BY_RELEASE
+   ├── _validate_module_coverage()    → diffs against 51-module canonical list
+   ├── _check_severity_calibration()  → warn if >60% High severity
+   ├── _build_opt_in_tracker()        → all features needing explicit activation
+   └── _build_redwood_impacts()       → UI migration checklist
+5. Risk scoring         → (TxImpact×2) + (FinImpact×2) + (Intg×1.5) + ChangeType + AIBonus
+6. Severity Rules Engine → 2-pass override (force/upgrade first, downgrade second)
+7. Validate output      → validation/validator.py (ENABLE_AI_VALIDATION=true)
+```
+
+## Key Constants
+
+- **`ORACLE_CANONICAL_MODULES`** — 51 modules (ground truth for coverage gap detection)
+- **`KNOWN_AI_AGENTS_BY_RELEASE`** — 26A: 17 confirmed AI agents (authoritative registry)
+- **Severity calibration** — fires if >60% modules flagged High (LLMs over-inflate)
+- **Coverage matching** — 3 rules: exact / canonical-in-analyzed / multi-word-only (no single-word fuzzy)
+
+## Current Release: 26A
+
+Known AI Agents (injected if LLM detects <2): 17 agents across HCM, Finance, SCM, Procurement, CX
+
+## Output Files
+
+```
+outputs/ReleaseImpact_<release>_<modules>_<timestamp>.xlsx
+outputs/ReleaseImpact_<release>_<modules>_<timestamp>.docx
+outputs/ReleaseImpact_<release>_<modules>_<timestamp>.json
+```
+
+## KB Auto-Save
+
+After each successful analysis → `knowledge_base/impact_analysis/kb_<id>_<module>_<release>.json`
+
+New metadata fields (P1): `oracle_version`, `confidence`, `verified_by_human`, `expires_at` (+90 days), `usage_count`
+
+## Common Issues
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| AI capabilities empty | LLM missed them | KNOWN_AI_AGENTS_BY_RELEASE auto-injects |
+| All modules "covered" | Fuzzy match false positives | Fixed — 3-rule strict matching |
+| Everything "High severity" | LLM inflation | Severity rules engine + calibration warning |
+| Opt-in tracker has 1 item | ai_capabilities not passed | Fixed — `_build_opt_in_tracker(ai_capabilities=...)` |
+
+## API Endpoint
+
+```
+POST /api/jobs/impact-analysis
+Content-Type: multipart/form-data
+Fields: file, module, oracle_release, provider, model
+```
