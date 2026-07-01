@@ -2193,10 +2193,16 @@
   <!-- Pillar filter strip -->
   <div id="kg-pillar-strip" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px"></div>
 
-  <!-- 2-column: entity browser (wide) | coverage heatmap (narrow) -->
-  <div class="platform-2col kg-2col" style="margin-top:14px">
+  <!-- Coverage legend — explains the dot colors used in the Modules list -->
+  <div class="platform-heatmap-legend" style="margin-top:10px;margin-bottom:2px">
+    <span style="font-size:11px;color:var(--ib-text-2);margin-right:6px">TC Coverage:</span>
+    <span class="platform-legend-dot strong"></span><span style="font-size:11px;color:#166534">Strong&nbsp;(10+ TCs)</span>&nbsp;&nbsp;
+    <span class="platform-legend-dot partial"></span><span style="font-size:11px;color:#854d0e">Partial&nbsp;(3–9 TCs)</span>&nbsp;&nbsp;
+    <span class="platform-legend-dot gap"></span><span style="font-size:11px;color:#991b1b">Gap&nbsp;(&lt;3 TCs)</span>
+  </div>
 
-    <!-- Left: Entity browser -->
+  <!-- Entity browser — full width -->
+  <div style="margin-top:12px">
     <div class="card">
       <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
         <div class="card-title" style="margin:0">Entity Browser</div>
@@ -2223,23 +2229,10 @@
         <div style="color:var(--ib-text-2);font-size:13px">Loading entities…</div>
       </div>
     </div>
-
-    <!-- Right: Module coverage heatmap -->
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
-        <div class="card-title" style="margin:0">Coverage Heatmap</div>
-      </div>
-      <div class="platform-heatmap-legend" style="margin-bottom:12px">
-        <span class="platform-legend-dot strong"></span>Strong (10+ TCs)&nbsp;&nbsp;
-        <span class="platform-legend-dot partial"></span>Partial (3–9)&nbsp;&nbsp;
-        <span class="platform-legend-dot gap"></span>Gap (&lt;3)
-      </div>
-      <div id="kg-heatmap" class="platform-heatmap-grid platform-heatmap-grid--compact">
-        <div style="color:var(--ib-text-2);font-size:13px">Loading...</div>
-      </div>
-    </div>
-
   </div>
+
+  <!-- Hidden: keeps JS render target for heatmap data (TC count lookup) -->
+  <div id="kg-heatmap" style="display:none"></div>
 
   <!-- Scenario Coverage Analysis Panel -->
   <div class="card" style="margin-top:18px" id="scenario-coverage-panel">
