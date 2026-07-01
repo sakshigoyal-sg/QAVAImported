@@ -266,13 +266,17 @@ class KnowledgeGraph:
         try:
             filter_clause = "AND m.project_id=?" if project_id else ""
             params = [project_id] if project_id else []
+            # Exclude pillar-level entities stored as module type (pillar="Other" is the
+            # signature — real modules always have a named pillar from _module_pillar())
             rows = conn.execute(f"""
                 SELECT m.id, m.name, m.props_json,
                        COUNT(DISTINCT e.from_id) as tc_count
                 FROM kg_entities m
                 LEFT JOIN kg_edges e ON e.to_id=m.id AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
-                WHERE m.type='module' {filter_clause}
+                WHERE m.type='module'
+                  AND json_extract(m.props_json, '$.pillar') != 'Other'
+                  {filter_clause}
                 GROUP BY m.id
                 ORDER BY m.name
             """, params).fetchall()
@@ -299,6 +303,15 @@ class KnowledgeGraph:
                     "SELECT type, COUNT(*) as cnt FROM kg_entities GROUP BY type"
                 ).fetchall()
             }
+            # Exclude pillar-level entities stored as module type from the module count
+            by_type["module"] = conn.execute(
+                "SELECT COUNT(*) FROM kg_entities "
+                "WHERE type='module' AND json_extract(props_json,'$.pillar')!='Other'"
+            ).fetchone()[0]
+            total_entities -= (conn.execute(
+                "SELECT COUNT(*) FROM kg_entities "
+                "WHERE type='module' AND json_extract(props_json,'$.pillar')='Other'"
+            ).fetchone()[0])
             # Module breakdown by pillar with TC counts
             modules_by_pillar: dict = {}
             coverage_by_pillar: dict = {}
@@ -310,6 +323,7 @@ class KnowledgeGraph:
                     AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 LEFT JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
                 WHERE m.type='module'
+                  AND json_extract(m.props_json, '$.pillar') != 'Other'
                 GROUP BY m.id
             """).fetchall():
                 try:
@@ -325,13 +339,17 @@ class KnowledgeGraph:
                 except Exception:
                     pass
 
-            total_modules = by_type.get("module", 0)
+            total_modules = conn.execute(
+                "SELECT COUNT(*) FROM kg_entities "
+                "WHERE type='module' AND json_extract(props_json,'$.pillar')!='Other'"
+            ).fetchone()[0]
             covered_modules = conn.execute("""
                 SELECT COUNT(DISTINCT m.id) FROM kg_entities m
                 JOIN kg_edges e ON e.to_id=m.id
                     AND e.relation IN ('TESTS','belongs_to','BELONGS_TO')
                 JOIN kg_entities tc ON tc.id=e.from_id AND tc.type='test_case'
                 WHERE m.type='module'
+                  AND json_extract(m.props_json,'$.pillar')!='Other'
             """).fetchone()[0]
 
             # ── AI-based test case count (TCs referencing AI agents / capabilities) ──

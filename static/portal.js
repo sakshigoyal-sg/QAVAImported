@@ -5683,7 +5683,9 @@ async function platformDashRefresh() {
       const hdata = await heatmapRes.json();
       const sum = hdata.summary || {};
       document.getElementById('dash-stat-modules-strong').textContent = sum.strong ?? '—';
-      document.getElementById('dash-stat-modules-gap').textContent    = sum.gap ?? '—';
+      // partial + gap both need coverage attention — show combined count
+      const needCount = (sum.partial ?? 0) + (sum.gap ?? 0);
+      document.getElementById('dash-stat-modules-gap').textContent = needCount || '—';
       _renderHeatmap(document.getElementById('dash-heatmap'), hdata.modules || []);
     }
 
