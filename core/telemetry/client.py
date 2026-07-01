@@ -224,6 +224,16 @@ class Telemetry:
             ) as c:
                 total_failed = (await c.fetchone())[0]
 
+            # Config errors (invalid API key, rate limit) excluded from platform error rate
+            async with conn.execute(
+                "SELECT COUNT(*) FROM job_history WHERE created_at > ? AND status='failed' "
+                "AND (error LIKE '%401%' OR error LIKE '%Invalid API%' OR error LIKE '%invalid_api_key%' "
+                "     OR error LIKE '%429%' OR error LIKE '%Rate limit%' OR error LIKE '%rate_limit%' "
+                "     OR error LIKE '%INVALID_ARGUMENT%' OR error LIKE '%invalid key%')",
+                [cutoff]
+            ) as c:
+                config_errors = (await c.fetchone())[0]
+
         # Build unified by_feature from job_history counts + telemetry cost/quality
         by_feature = {}
         for r in job_rows:
@@ -237,8 +247,11 @@ class Telemetry:
                 "avg_quality": round(avg_q * 100) if avg_q is not None else None,
             }
 
+        # Platform error rate excludes API-config failures (bad keys, rate limits)
+        platform_failed = total_failed - config_errors
         total_attempted = total_jobs + total_failed
-        error_rate = round(total_failed / total_attempted, 3) if total_attempted > 0 else \
+        platform_attempted = total_jobs + platform_failed
+        error_rate = round(platform_failed / platform_attempted, 3) if platform_attempted > 0 else \
                      (round(tel_error_count / total_events, 3) if total_events > 0 else 0.0)
 
         # Overall avg quality from telemetry (0–100 scale for display)
@@ -255,6 +268,8 @@ class Telemetry:
             "avg_latency_ms":      avg_latency_ms,
             "avg_quality_score":   avg_quality_score,
             "error_rate":          error_rate,
+            "total_failed":        total_failed,
+            "config_errors":       config_errors,
             "cost_by_provider":    cost_by_provider,
             "by_feature":          by_feature,
         }

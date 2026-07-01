@@ -3281,7 +3281,7 @@ function entShowResult(section, data) {
         <div class="ent-stat"><div class="ent-stat-val">${stats.test_cases_count || 0}</div><div class="ent-stat-lbl">Test Cases</div></div>
         <div class="ent-stat"><div class="ent-stat-val">${stats.scenarios_count || 0}</div><div class="ent-stat-lbl">Scenarios</div></div>
         <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">Provider</div></div>
       </div>`;
     downloadsHtml = `
       <div class="ent-downloads">
@@ -3295,7 +3295,7 @@ function entShowResult(section, data) {
         <div class="ent-stat"><div class="ent-stat-val">${stats.total_impacted_modules || 0}</div><div class="ent-stat-lbl">Modules</div></div>
         <div class="ent-stat"><div class="ent-stat-val">${stats.high_severity_count || 0}</div><div class="ent-stat-lbl">High Risk</div></div>
         <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">Provider</div></div>
       </div>`;
     downloadsHtml = `
       <div class="ent-downloads">
@@ -3309,7 +3309,7 @@ function entShowResult(section, data) {
         <div class="ent-stat"><div class="ent-stat-val">${stats.steps_count || 0}</div><div class="ent-stat-lbl">Steps</div></div>
         <div class="ent-stat"><div class="ent-stat-val">${stats.frames_analyzed || 0}</div><div class="ent-stat-lbl">Frames</div></div>
         <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">AI Used</div></div>
+        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">Provider</div></div>
       </div>`;
     downloadsHtml = `
       <div class="ent-downloads">
@@ -5699,7 +5699,12 @@ async function platformDashRefresh() {
       document.getElementById('dash-stat-jobs').textContent    = tel.total_jobs ?? tel.job_count ?? '—';
       document.getElementById('dash-stat-cost').textContent    = fmt$(tel.total_cost_usd ?? tel.cost_usd);
       document.getElementById('dash-stat-quality').textContent = fmtScore(tel.avg_quality_score ?? tel.quality_score);
-      document.getElementById('dash-stat-errors').textContent  = fmtPct(tel.error_rate);
+      const errEl = document.getElementById('dash-stat-errors');
+      errEl.textContent = fmtPct(tel.error_rate);
+      if (tel.config_errors > 0) {
+        errEl.title = `${tel.config_errors} API config error(s) (invalid keys / rate limits) excluded from this rate`;
+        errEl.style.cursor = 'help';
+      }
 
       const body = document.getElementById('dash-telemetry-body');
       if (body) {
