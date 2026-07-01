@@ -5678,7 +5678,7 @@ function _renderKgComposition(stats) {
   // Node types with descriptions
   const nodes = [
     { type: 'module',       icon: '⬡', color: '#2563eb', label: 'Oracle Modules',    count: types.module||0,       desc: '107 canonical Oracle Cloud modules across 8 pillars' },
-    { type: 'test_case',    icon: '✓',  color: '#ea1b3d', label: 'Test Cases',         count: types.test_case||0,    desc: 'AI-generated + seeded from KB readiness data' },
+    { type: 'test_case',    icon: '✓',  color: '#ea1b3d', label: 'Test Cases',         count: types.test_case||0,    desc: 'Seeded from KB and Oracle readiness data' },
     { type: 'kb_entry',     icon: '◈',  color: '#7c3aed', label: 'KB Entries',         count: types.kb_entry||0,     desc: 'Knowledge base: test gen, impact analysis, docs' },
     { type: 'e2e_scenario', icon: '↻',  color: '#0891b2', label: 'E2E Scenarios',      count: types.e2e_scenario||0, desc: 'End-to-end business process chains (P2P, H2R, O2C…)' },
     { type: 'release',      icon: '◎',  color: '#0d9488', label: 'Oracle Releases',    count: types.release||0,      desc: 'Release versions with impacted module links' },

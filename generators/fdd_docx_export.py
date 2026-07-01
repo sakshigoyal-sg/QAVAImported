@@ -197,7 +197,7 @@ def _build_s1(doc, s1, today):
 
     _h2_para(doc, "1.2  Version History")
     vh = s1.get("1.2", {}).get("table") or [
-        {"Version": "1.0", "Date": today, "Author": "AI-Generated", "Description": "Initial draft"}
+        {"Version": "1.0", "Date": today, "Author": "Oracle AI Assistant", "Description": "Initial draft"}
     ]
     if vh:
         hdrs = list(vh[0].keys())
