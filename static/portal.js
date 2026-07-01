@@ -568,8 +568,33 @@ function tgUpdateButton() {
 }
 
 // Drop zone
+// Fetch current release from backend and pre-select it in all release dropdowns
+async function _applyCurrentRelease() {
+  try {
+    const res = await fetch('/api/config/current-release');
+    if (!res.ok) return;
+    const { current_release: rel } = await res.json();
+    if (!rel) return;
+    const dropdownIds = ['ia-oracle-release', 'cr-oracle-release', 'tg-sc-release', 'ng-release'];
+    dropdownIds.forEach(id => {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      // Add option if not already present
+      if (![...sel.options].some(o => o.value === rel)) {
+        const opt = document.createElement('option');
+        opt.value = rel; opt.textContent = rel;
+        sel.insertBefore(opt, sel.options[id === 'ng-release' ? 1 : 0]);
+      }
+      // Only auto-select if the user hasn't chosen a non-AUTO value
+      if (!sel.value || sel.value === 'AUTO') return;
+      sel.value = rel;
+    });
+  } catch (_) {}
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   _checkAuth();   // validate token or show login overlay
+  _applyCurrentRelease();  // auto-set dropdowns to current Oracle release
   _applyPortalMode(getPortalMode());  // restore saved mode
   _applyProviderUI('tg', 'anthropic');
   _applyProviderUI('ia', 'anthropic');
@@ -3797,7 +3822,7 @@ function _crShowResults(data, elapsedSecs) {
   // Header meta
   document.getElementById('cr-results-title').textContent = data.filename || 'Config Workbook Report';
   document.getElementById('cr-results-subtitle').textContent =
-    `Module: ${data.module || 'General'} · Release ${data.oracle_release || '26A'} · ${data.config_items_count || 0} config items · ${(data.sheet_names || []).slice(0,4).join(', ')}`;
+    `Module: ${data.module || 'General'} · Release ${data.oracle_release || '26B'} · ${data.config_items_count || 0} config items · ${(data.sheet_names || []).slice(0,4).join(', ')}`;
   document.getElementById('cr-results-time').textContent = elapsedSecs + 's';
 
   // Score badge in page header
@@ -3853,7 +3878,7 @@ function _crShowResults(data, elapsedSecs) {
     const riskColor = risk === 'HIGH' ? '#b91c1c' : risk === 'MEDIUM' ? '#b45309' : '#15803d';
     const rn        = impact.release_notes_provided;
 
-    const releaseTag = impact.oracle_release || data.oracle_release || '26A';
+    const releaseTag = impact.oracle_release || data.oracle_release || '26B';
     let html = `<div style="font-weight:700;font-size:13px;color:${riskColor};margin-bottom:10px">
       ${riskEmoji} Overall Impact Risk: ${risk} &nbsp;·&nbsp;
       Release <span style="background:#1e3c78;color:#fff;border-radius:4px;padding:1px 6px;font-size:11px">${escapeHtml(releaseTag)}</span> &nbsp;·&nbsp;
@@ -3989,7 +4014,7 @@ function crReset() {
   document.getElementById('cr-btn-note').textContent = 'Upload a config workbook to begin';
   const badge = document.getElementById('cr-score-badge');
   if (badge) badge.style.display = 'none';
-  document.getElementById('cr-oracle-release').value = '26A';
+  document.getElementById('cr-oracle-release').value = '26B';
   document.getElementById('cr-release-notes').value = '';
   document.getElementById('cr-gen-tests').checked = true;
   // Reset download bar
@@ -6293,13 +6318,13 @@ async function _intelLoadReleases() {
       : [];
 
     // Merge with canonical list so even sparse KGs show all options
-    const knownReleases = ['26A', '25D', '25C', '25B', '25A', '24D', '24C', '24B', '24A', '23D'];
+    const knownReleases = ['26B', '26A', '25D', '25C', '25B', '25A', '24D', '24C', '24B', '24A', '23D'];
     const merged = [...new Set([...knownReleases, ...fromApi])].filter(r => !['AUTO'].includes(r));
 
     ['intel-from-release', 'intel-to-release'].forEach((id, idx) => {
       const sel = document.getElementById(id);
       if (!sel) return;
-      // from defaults to index 1 (25D), to defaults to index 0 (26A)
+      // from defaults to index 1 (26A), to defaults to index 0 (26B)
       sel.innerHTML = merged.map((r, i) =>
         `<option value="${_esc(r)}" ${i === (idx === 0 ? 1 : 0) ? 'selected' : ''}>${_esc(r)}</option>`
       ).join('');

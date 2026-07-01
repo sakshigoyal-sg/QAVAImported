@@ -87,6 +87,7 @@ _AllowedProvider = Literal[
 ]
 _AllowedDocType = Literal["FDD", "TDD", "EXISTING_TC", "AUTO"]
 _AllowedFormat  = Literal["excel", "json", "word", "pdf"]
+CURRENT_RELEASE = "26B"   # update this each Oracle release cycle
 
 
 class LoginRequest(BaseModel):
@@ -105,7 +106,7 @@ class ImpactAnalysisBody(BaseModel):
     provider:       _AllowedProvider = "anthropic"
     api_key:        str               = Field(default="", max_length=512)
     model:          str               = Field(default="", max_length=128)
-    oracle_release: str               = Field(default="26A", max_length=10)
+    oracle_release: str               = Field(default=CURRENT_RELEASE, max_length=10)
     pillar:         str               = Field(default="All",  max_length=50)
     release_text:   str               = Field(default="",     max_length=500_000)
 
@@ -1186,9 +1187,16 @@ async def health():
     return {
         "status": "ok",
         "version": "1.3.0",
+        "current_release": CURRENT_RELEASE,
         "supported_providers": list(ALLOWED_PROVIDERS),
         "supported_formats": list(ALLOWED_EXTENSIONS),
     }
+
+
+@app.get("/api/config/current-release")
+async def get_current_release():
+    """Return the current Oracle release so the UI can auto-set dropdowns."""
+    return {"current_release": CURRENT_RELEASE}
 
 
 # P0: Cost & rate telemetry endpoint
@@ -1414,7 +1422,7 @@ async def analyze_impact(
     provider: str = Form(default="anthropic"),
     api_key: str = Form(default=""),
     model: str = Form(default=""),
-    oracle_release: str = Form(default="26A"),
+    oracle_release: str = Form(default=CURRENT_RELEASE),
     module: str = Form(default="All"),
     release_text: str = Form(default=""),
     file: Optional[list[UploadFile]] = File(default=None),
@@ -1603,7 +1611,7 @@ async def enterprise_generate(
 @app.post("/enterprise/impact")
 async def enterprise_impact(
     background_tasks: BackgroundTasks,
-    oracle_release: str = Form(default="26A"),
+    oracle_release: str = Form(default=CURRENT_RELEASE),
     module: str = Form(default="All"),
     release_text: str = Form(default=""),
     file: Optional[list[UploadFile]] = File(default=None),
@@ -2701,7 +2709,7 @@ async def test_oci_connection(body: OCITestRequest, current_user: dict = Depends
 async def review_config_workbook(
     file: UploadFile = File(...),
     module: str = Form(default=""),
-    oracle_release: str = Form(default="26A"),
+    oracle_release: str = Form(default=CURRENT_RELEASE),
     release_notes: str = Form(default=""),
     generate_tests: str = Form(default="true"),
     current_user: dict = Depends(get_current_user),
@@ -2739,7 +2747,7 @@ async def review_config_workbook(
         # Apply overrides
         if module.strip():
             workbook_data["module_detected"] = module.strip()
-        workbook_data["oracle_release"] = oracle_release.strip() or "26A"
+        workbook_data["oracle_release"] = oracle_release.strip() or CURRENT_RELEASE
 
         # Validation
         validation = await asyncio.to_thread(reviewer.validate_completeness, workbook_data)
@@ -2791,7 +2799,7 @@ async def review_config_workbook(
             "success": True,
             "filename": file.filename,
             "module": workbook_data.get("module_detected", "General"),
-            "oracle_release": workbook_data.get("oracle_release", "26A"),
+            "oracle_release": workbook_data.get("oracle_release", CURRENT_RELEASE),
             "is_config_workbook": workbook_data.get("is_config_workbook", False),
             "config_items_count": workbook_data.get("config_items_count", 0),
             "sheet_names": workbook_data.get("sheet_names", []),
@@ -2875,7 +2883,7 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         job.params = _safe_params(params)
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
         module = params.get("module", "").strip() or "Oracle Fusion"
-        oracle_release = params.get("oracle_release", "").strip() or "26A"
+        oracle_release = params.get("oracle_release", "").strip() or CURRENT_RELEASE
         scenario_context = _build_scenario_context(params)
         requirements = {
             "module": module, "release": oracle_release,
@@ -3012,7 +3020,7 @@ async def run_generation_from_release_job(job_id: str, params: dict, impact_cont
         provider, api_key, model = _resolve_ai_config(params)
         job.params = _safe_params(params)
         client = await asyncio.to_thread(create_ai_client, provider, api_key)
-        oracle_release = params.get("oracle_release", "26A")
+        oracle_release = params.get("oracle_release", CURRENT_RELEASE)
         module = params.get("module", "All")
         requirements = {"module": module, "release": oracle_release,
             "functional_requirements": [], "business_processes": [],
@@ -3187,7 +3195,7 @@ async def enterprise_scenario_generate(
 async def nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
     api_key: str = Form(default=""), provider: str = Form(default="anthropic"),
-    model: str = Form(default=""), oracle_release: str = Form(default="26A"),
+    model: str = Form(default=""), oracle_release: str = Form(default=CURRENT_RELEASE),
     module: str = Form(default="All"), impact_context: str = Form(default=""),
     notify_webhook: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
@@ -3213,7 +3221,7 @@ async def nextgen_generate_from_release(
 @app.post("/enterprise/nextgen/generate-from-release")
 async def enterprise_nextgen_generate_from_release(
     background_tasks: BackgroundTasks,
-    oracle_release: str = Form(default="26A"), module: str = Form(default="All"),
+    oracle_release: str = Form(default=CURRENT_RELEASE), module: str = Form(default="All"),
     impact_context: str = Form(default=""), notify_webhook: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
 ):
