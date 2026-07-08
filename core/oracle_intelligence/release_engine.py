@@ -43,17 +43,26 @@ class OracleReleaseIntelligence:
 
     def compare_releases(self, from_release: str, to_release: str) -> ReleaseDelta:
         """
-        Diff two Oracle releases by scanning KB impact_analysis entries.
-        Returns a ReleaseDelta with per-module changes, AI agents, deprecations.
+        Diff two Oracle releases. Prefers a deterministic structural diff
+        (data/release_features/{release}.json, built once at ingestion time by
+        release_ingester._extract_structured_features) over re-interpreting
+        release-notes prose with an LLM on every comparison — structural data
+        is set-diffed by feature_id, so results are stable across repeated runs
+        and precise enough to map straight to existing test cases. Falls back
+        to the original KB impact_analysis text-diff for any module/release
+        pair where structural data hasn't been ingested yet.
         """
         from_data = self._load_release_data(from_release)
         to_data   = self._load_release_data(to_release)
+        struct_from = self._load_structural_features(from_release)
+        struct_to   = self._load_structural_features(to_release)
 
         def _mod_name(m):
             return m.get("module_name") or m.get("module") or ""
 
         from_modules = {_mod_name(m): m for m in from_data.get("impacted_modules", []) if _mod_name(m)}
         to_modules   = {_mod_name(m): m for m in to_data.get("impacted_modules", [])   if _mod_name(m)}
+        regression_by_module = self._index_regression_by_module(to_data.get("regression_test_areas", []))
 
         deltas: List[ModuleDelta] = []
 
@@ -87,6 +96,16 @@ class OracleReleaseIntelligence:
                 if any(kw in feat.lower() for kw in ["ai ", "agent", "machine learning", "anomaly", "predict", "automat"])
             ][:3]
 
+            struct_result = self._structural_module_diff(mod_name, struct_from, struct_to)
+            feature_ids: List[str] = []
+            if struct_result:
+                # Structural data exists for this module — it's the ground truth.
+                new_features = struct_result["new_feature_names"] or new_features
+                deprecations = struct_result["deprecated_feature_names"] or deprecations
+                if struct_result["changed_descriptions"]:
+                    changes = struct_result["changed_descriptions"] + changes
+                feature_ids = struct_result["feature_ids"]
+
             deltas.append(ModuleDelta(
                 module=mod_name,
                 pillar=new.get("pillar", ""),
@@ -95,17 +114,34 @@ class OracleReleaseIntelligence:
                 new_features=new_features,
                 deprecations=deprecations,
                 ai_features=ai_features,
+                impact_description=desc_text,
+                opt_in_required=bool(new.get("opt_in_required", False)) or bool(struct_result and struct_result["opt_in_required"]),
+                testing_recommendation=self._derive_testing_recommendation(
+                    mod_name, changes, regression_by_module
+                ),
+                feature_ids=feature_ids,
+                **self._existing_tests_for(mod_name, feature_ids),
             ))
 
         # New modules in to_release not in from_release
         for mod_name in set(to_modules) - set(from_modules):
             m = to_modules[mod_name]
+            new_mod_changes = ["New module introduced in this release"]
+            struct_result = self._structural_module_diff(mod_name, {}, struct_to)
+            feature_ids = struct_result["feature_ids"] if struct_result else []
             deltas.append(ModuleDelta(
                 module=mod_name,
                 pillar=m.get("pillar", ""),
-                changes=["New module introduced in this release"],
+                changes=new_mod_changes,
                 severity=m.get("severity", "Medium"),
                 new_features=m.get("new_features", m.get("affected_features", [])),
+                impact_description=m.get("impact_description", m.get("description", "")),
+                opt_in_required=bool(m.get("opt_in_required", False)),
+                testing_recommendation=self._derive_testing_recommendation(
+                    mod_name, new_mod_changes, regression_by_module
+                ),
+                feature_ids=feature_ids,
+                **self._existing_tests_for(mod_name, feature_ids),
             ))
 
         # AI agents
@@ -120,11 +156,21 @@ class OracleReleaseIntelligence:
             set(d for m in to_modules.values() for d in m.get("deprecations", []))
         )
 
-        # Breaking changes (High severity changes)
-        breaking = [
-            f"{d.module}: {d.changes[0]}"
-            for d in deltas if d.severity == "High" and d.changes
-        ]
+        # Breaking changes (High severity changes) — previously just
+        # "{module}: {first change fragment}", often a single truncated
+        # sentence with no explanation of why it breaks anything or what to
+        # do about it. Now includes the why (impact) and the what-to-do
+        # (testing recommendation) so the line stands on its own.
+        breaking = []
+        for d in deltas:
+            if d.severity != "High" or not d.changes:
+                continue
+            line = f"{d.module}: {d.changes[0]}"
+            if d.impact_description and d.impact_description not in d.changes[0]:
+                line += f" — Impact: {d.impact_description[:200]}"
+            if d.testing_recommendation:
+                line += f" — Test: {d.testing_recommendation[:200]}"
+            breaking.append(line)
 
         complexity = self._score_complexity(deltas, breaking, new_ai_agents)
 
@@ -217,7 +263,7 @@ class OracleReleaseIntelligence:
         def _mod_key(m: dict) -> str:
             return (m.get("module_name") or m.get("module") or "").strip()
 
-        merged: dict = {"impacted_modules": [], "ai_capabilities": []}
+        merged: dict = {"impacted_modules": [], "ai_capabilities": [], "regression_test_areas": []}
         seen_modules: set = set()
         found = 0
         for fpath in sorted(kb_dir.glob("*.json")):
@@ -242,6 +288,10 @@ class OracleReleaseIntelligence:
                 for ai in entry.get("ai_capabilities", []):
                     if ai not in merged["ai_capabilities"]:
                         merged["ai_capabilities"].append(ai)
+                # Needed to derive testing_recommendation per module below —
+                # the impact analyzer already generates real test scope/rationale
+                # per finding, this engine just wasn't reading it.
+                merged["regression_test_areas"].extend(entry.get("regression_test_areas", []))
             except Exception as exc:
                 logger.debug("Skipping KB file %s: %s", fpath.name, exc)
                 continue
@@ -249,6 +299,111 @@ class OracleReleaseIntelligence:
         if not found:
             logger.debug("No KB entries found for release %s", release)
         return merged
+
+    def _load_structural_features(self, release: str) -> Dict[str, list]:
+        """Load data/release_features/{release}.json — structured feature
+        records tagged with taxonomy feature_ids at ingestion time. Empty
+        dict if that release hasn't gone through structured extraction yet
+        (older releases, or ingestion ran without an ANTHROPIC_API_KEY)."""
+        import json
+        from pathlib import Path
+
+        path = (Path(__file__).parent.parent.parent / "data" / "release_features"
+                / f"{release.upper()}.json")
+        if not path.exists():
+            return {}
+        try:
+            return json.loads(path.read_text())
+        except Exception as exc:
+            logger.debug("Could not load structural features for %s: %s", release, exc)
+            return {}
+
+    def _structural_module_diff(self, module: str, struct_from: Dict[str, list],
+                                 struct_to: Dict[str, list]) -> Optional[dict]:
+        """Deterministic feature_id set-diff for one module between two
+        releases' structural data. Returns None if to_release has no
+        structural data for this module (caller should fall back to text-diff)."""
+        to_features = struct_to.get(module, [])
+        if not to_features:
+            return None
+        from_ids = {f["feature_id"] for f in struct_from.get(module, [])}
+        to_by_id = {f["feature_id"]: f for f in to_features}
+
+        new_ids = set(to_by_id) - from_ids
+        # A feature present in both releases but whose description changed —
+        # surfaced as a "changed" note rather than silently dropped.
+        changed_descriptions = []
+        for fid in set(to_by_id) & from_ids:
+            old_desc = next((f["description"] for f in struct_from.get(module, [])
+                              if f["feature_id"] == fid), "")
+            new_desc = to_by_id[fid]["description"]
+            if old_desc and new_desc and old_desc != new_desc:
+                changed_descriptions.append(f"{to_by_id[fid]['feature_name']}: {new_desc[:150]}")
+
+        deprecated_names = [f["feature_name"] for f in to_features
+                             if f.get("change_type") in ("deprecated", "removed")]
+
+        return {
+            "feature_ids": sorted(to_by_id),
+            "new_feature_names": [to_by_id[fid]["feature_name"] for fid in sorted(new_ids)],
+            "deprecated_feature_names": deprecated_names,
+            "changed_descriptions": changed_descriptions,
+            "opt_in_required": any(f.get("opt_in_required") for f in to_features),
+        }
+
+    def _existing_tests_for(self, module: str, feature_ids: List[str]) -> dict:
+        """Look up existing test cases tagged with these feature_ids — this is
+        what turns 'Module X changed' into 'here are the N existing tests that
+        cover it' instead of a narrative recommendation. test_gap=True means
+        the feature is known to have changed but no tagged test exists yet."""
+        if not feature_ids:
+            return {"existing_tests_affected": [], "test_gap": False}
+        try:
+            import core.database as _db
+            rows = _db.find_tests_by_feature_tags_sync(module, feature_ids)
+        except Exception as exc:
+            logger.debug("Existing-test lookup failed for %s: %s", module, exc)
+            return {"existing_tests_affected": [], "test_gap": False}
+        tests = [{"tc_name": r["tc_name"], "kb_entry_id": r["kb_entry_id"]} for r in rows]
+        return {"existing_tests_affected": tests, "test_gap": len(tests) == 0}
+
+    def _index_regression_by_module(self, regression_areas: List[dict]) -> Dict[str, List[dict]]:
+        """Group regression_test_areas entries by the module they belong to,
+        so compare_releases can pull the impact analyzer's own test scope/
+        rationale for a module instead of leaving testing_recommendation blank."""
+        index: Dict[str, List[dict]] = {}
+        for r in regression_areas:
+            if not isinstance(r, dict):
+                continue  # some older KB entries stored this as a plain string
+            keys = {(r.get("module") or "").strip().lower(),
+                    (r.get("linked_finding") or "").strip().lower()}
+            for key in keys:
+                if key:
+                    index.setdefault(key, []).append(r)
+        return index
+
+    def _derive_testing_recommendation(self, mod_name: str, changes: List[str],
+                                        regression_by_module: Dict[str, List[dict]]) -> str:
+        """Real test scope/rationale from the impact analyzer when available;
+        otherwise a concrete (not generic) fallback built from the actual changes,
+        so this is never a blank cell."""
+        matches = regression_by_module.get(mod_name.strip().lower(), [])
+        if not matches:
+            # linked_finding is often a longer descriptive string containing the
+            # module name rather than an exact match — check substring too
+            matches = [r for key, rs in regression_by_module.items()
+                       if mod_name.lower() in key for r in rs]
+        if matches:
+            parts = []
+            for r in matches[:2]:
+                scope = r.get("test_scope") or r.get("rationale") or ""
+                if scope:
+                    parts.append(scope if len(scope) <= 200 else scope[:200] + "…")
+            if parts:
+                return " | ".join(parts)
+        if changes:
+            return f"Run regression covering: {'; '.join(changes[:2])}"
+        return f"Run standard regression suite for {mod_name} after upgrade."
 
     def _score_complexity(self, deltas, breaking, new_ai_agents) -> str:
         high_count   = sum(1 for d in deltas if d.severity == "High")

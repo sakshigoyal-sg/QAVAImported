@@ -13,6 +13,7 @@ import json
 import logging
 import re
 from datetime import date
+from pathlib import Path
 from typing import Optional
 
 from .document_parser import truncate_for_llm
@@ -718,6 +719,10 @@ def _apply_severity_rubric(item: dict, context_text: str = "") -> tuple[str, str
     Returns (severity, justification).
     """
     llm_severity = item.get("severity", "Medium")
+    # Match rules against THIS finding's own content only. Blending in the full
+    # release text (context_text) made every module inherit release-wide keywords —
+    # one "deprecated" mention anywhere force-upgraded all 10 modules to High
+    # with the wrong justification. context_text is intentionally unused now.
     combined_text = " ".join([
         str(item.get("module_name", "")),
         str(item.get("impact_description", "")),
@@ -725,7 +730,6 @@ def _apply_severity_rubric(item: dict, context_text: str = "") -> tuple[str, str
         str(item.get("change_type", "")),
         " ".join(item.get("key_changes", [])),
         " ".join(item.get("affected_features", [])),
-        context_text,
     ]).lower()
 
     severity_rank = {"High": 3, "Medium": 2, "Low": 1}
@@ -1408,6 +1412,184 @@ def _build_opt_in_tracker(
             })
 
     return opt_in_items
+
+
+_GROUND_MIN_SIMILARITY = 0.45       # bar when the hit's module agrees with the finding
+_GROUND_MIN_SIMILARITY_XMOD = 0.68  # bar when it doesn't — cross-module hits need to be
+                                     # much stronger to trust, since a generic UI/Redwood
+                                     # screenshot page can land ~0.5 similarity against
+                                     # almost any finding purely on shared boilerplate wording
+_ORACLE_DOCS_KB_DIR = None  # lazy-resolved — see _resolve_chapter_url
+_MODULE_STOPWORDS = {"management", "and", "cloud", "the", "of", "common"}
+
+
+def _module_tokens(name: str) -> set:
+    return {w for w in re.sub(r"[^a-z0-9\s]", " ", (name or "").lower()).split()
+            if len(w) > 2 and w not in _MODULE_STOPWORDS}
+
+
+def _modules_agree(finding_module: str, hit_module: str) -> bool:
+    """True if the two module names share any meaningful token — handles
+    naming variants like 'Global HR' vs 'Global Human Resources' without
+    requiring an exact string match."""
+    a, b = _module_tokens(finding_module), _module_tokens(hit_module)
+    if not a or not b:
+        return True  # can't compare — don't penalize missing metadata
+    return bool(a & b)
+
+
+def _resolve_chapter_url(source_tag: str) -> str:
+    """
+    Some ingested chunks in COLLECTION_ORACLE were embedded with a thin
+    metadata schema (no 'url' field — just 'source': 'docs:kb_<id8>_...').
+    The real page URL survives in the source-of-truth KB entry
+    (knowledge_base/oracle_docs/kb_<id8>_*.json -> meta.chapter_url).
+    This resolves that pointer back to the real URL. Cheap glob, called
+    only on near-misses so it doesn't matter that it's not indexed.
+    """
+    global _ORACLE_DOCS_KB_DIR
+    if not source_tag.startswith("docs:kb_"):
+        return ""
+    kb_id8 = source_tag[len("docs:kb_"):].split("_")[0]
+    if _ORACLE_DOCS_KB_DIR is None:
+        _ORACLE_DOCS_KB_DIR = Path(__file__).parent.parent / "knowledge_base" / "oracle_docs"
+    try:
+        for f in _ORACLE_DOCS_KB_DIR.glob(f"kb_{kb_id8}_*.json"):
+            data = json.loads(f.read_text())
+            return data.get("meta", {}).get("chapter_url") or data.get("chapter_url", "")
+    except Exception:
+        pass
+    return ""
+
+
+def _ground_citations_from_kb(items: list, oracle_release: str) -> int:
+    """
+    Replace generic/LLM-guessed source_citation values with a real Oracle
+    documentation URL when the ingested KB has a chunk that actually supports
+    the finding — pulled from either of two ingestion pipelines that feed
+    COLLECTION_ORACLE (release_ingester.py's Readiness pages, keyed
+    'oracle_release'; oracle_product_docs_ingester.py's product doc chapters,
+    keyed 'release', sometimes missing a direct 'url' and needing
+    _resolve_chapter_url as a fallback). We semantically match each finding's
+    own text against the whole collection (no release filter — the metadata
+    key differs by source, so filtering here would silently drop half the
+    corpus) and only overwrite the citation when the result matches the
+    requested release AND clears the similarity bar — otherwise the existing
+    LLM citation, or the "Inferred" fallback applied afterward, stands.
+
+    Returns the number of citations grounded (for logging/telemetry).
+    """
+    try:
+        from core.copilot.embeddings import embed_single, embeddings_available
+        from core.copilot.vector_store import search, COLLECTION_ORACLE, get_collection
+        if not embeddings_available():
+            return 0
+        if get_collection(COLLECTION_ORACLE).count() == 0:
+            return 0
+    except Exception as e:
+        logger.debug("[Grounding] KB citation grounding unavailable: %s", e)
+        return 0
+
+    grounded = 0
+    for item in items:
+        finding_module = item.get("module_name", "") or item.get("integration_name", "") or item.get("config_area", "")
+        query = " ".join(str(x) for x in [
+            finding_module,
+            item.get("impact_description", "") or item.get("description", ""),
+            " ".join(item.get("key_changes", []) or []),
+        ]).strip()
+        if len(query) < 15:
+            continue
+        try:
+            qvec = embed_single(query)
+            hits = search(COLLECTION_ORACLE, qvec, n_results=5)
+            if not hits:
+                continue
+            for hit in hits:
+                similarity = 1.0 - hit.get("distance", 1.0)
+                if similarity < _GROUND_MIN_SIMILARITY:
+                    break  # results are distance-sorted — nothing further clears either bar
+                meta = hit.get("metadata", {})
+                hit_release = (meta.get("oracle_release") or meta.get("release") or "").upper()
+                if hit_release and hit_release != oracle_release.upper():
+                    continue
+                same_module = _modules_agree(finding_module, meta.get("module", ""))
+                required = _GROUND_MIN_SIMILARITY if same_module else _GROUND_MIN_SIMILARITY_XMOD
+                if similarity < required:
+                    continue
+                url = meta.get("url", "") or _resolve_chapter_url(meta.get("source", ""))
+                if not url:
+                    continue
+                item["source_citation"] = url
+                item["source_snippet"] = (hit.get("text", "") or "")[:180].strip()
+                item["citation_confidence"] = round(similarity, 2)
+                grounded += 1
+                break
+        except Exception as e:
+            logger.debug("[Grounding] Citation match failed for one item: %s", e)
+            continue
+    return grounded
+
+
+def _client_active_modules_from_kg() -> list:
+    """
+    Fallback client footprint when the caller doesn't supply one explicitly:
+    modules the Knowledge Graph actually has test-case coverage for. This is
+    a proxy, not a real client profile — "we've generated tests for this
+    module" implies it's in scope, but a module with zero KG coverage could
+    still be actively used and simply untested. Callers should prefer an
+    explicit active_modules list (from a config workbook or project setting)
+    when one is available; this exists so the feature still does something
+    useful with zero configuration.
+    """
+    try:
+        from core.knowledge_graph import KnowledgeGraph
+        coverage = KnowledgeGraph().get_module_coverage()
+        return [m["name"] for m in coverage if m.get("tc_count", 0) > 0]
+    except Exception as e:
+        logger.debug("[ClientContext] KG module coverage fallback failed: %s", e)
+        return []
+
+
+def _apply_client_context(modules: list, configs: list, integrations: list,
+                           active_modules: list, source: str) -> dict:
+    """
+    Tag every finding with client_relevant=True/False by intersecting its
+    module against the client's active module list (same token-overlap
+    matching used for citation grounding — handles naming variants like
+    'Global HR' vs 'Global Human Resources'). Never drops or reorders
+    findings — this is a filter/sort hint for the report, not a hard cut,
+    since an "impacts modules you don't use" finding may still matter for
+    planned future rollout.
+    """
+    for item in modules:
+        item["client_relevant"] = any(
+            _modules_agree(item.get("module_name", ""), am) for am in active_modules
+        )
+    for item in configs:
+        item["client_relevant"] = any(
+            _modules_agree(item.get("module", ""), am) for am in active_modules
+        )
+    for item in integrations:
+        item["client_relevant"] = any(
+            _modules_agree(item.get("module", ""), am) for am in active_modules
+        )
+
+    relevant_count = sum(1 for m in modules if m.get("client_relevant"))
+    return {
+        "active_modules": active_modules,
+        "active_modules_source": source,
+        "relevant_findings_count": relevant_count,
+        "non_relevant_findings_count": len(modules) - relevant_count,
+        "note": (
+            "No active-modules list was supplied or derivable — every finding "
+            "is shown without client-relevance filtering."
+            if not active_modules else
+            f"Active modules sourced from: {source}. Findings tagged "
+            f"client_relevant=true when they overlap the client's footprint — "
+            f"this reorders attention, it does not hide anything."
+        ),
+    }
 
 
 def _enforce_source_citations(items: list, fallback_release: str) -> list[dict]:
@@ -2116,10 +2298,31 @@ def analyze_release_impact(
         modules, configs, integrations, ai_capabilities=ai_capabilities
     )
 
-    # ── Step 12: Enforce source citations on all items ───────────────────────
-    for collection in [modules, configs, integrations,
-                       result["regression_test_areas"], result["recommended_actions"],
-                       ai_capabilities, deprecated_features]:
+    # ── Step 11b: Client-context — tag findings against the client's footprint ─
+    active_modules_raw = (params.get("active_modules") or "").strip()
+    active_modules_source = "explicit"
+    if active_modules_raw:
+        active_modules = [m.strip() for m in active_modules_raw.split(",") if m.strip()]
+    else:
+        active_modules = _client_active_modules_from_kg()
+        active_modules_source = "kg_test_coverage (proxy — no explicit client footprint supplied)"
+    result["client_context"] = _apply_client_context(
+        modules, configs, integrations, active_modules, active_modules_source
+    )
+
+    # ── Step 12: Ground citations against the real ingested KB, then enforce ─
+    # Grounding tries to replace LLM-guessed/generic citations with real Oracle
+    # Readiness URLs matched from the ingestion pipeline (release_ingester.py).
+    # Enforcement then covers whatever grounding couldn't match.
+    citation_collections = [modules, configs, integrations,
+                            result["regression_test_areas"], result["recommended_actions"],
+                            ai_capabilities, deprecated_features]
+    total_grounded = sum(_ground_citations_from_kb(c, oracle_release) for c in citation_collections)
+    if total_grounded:
+        logger.info(f"[Grounding] {total_grounded} citations grounded against ingested Oracle docs "
+                    f"for release {oracle_release}")
+    result["citations_grounded_count"] = total_grounded
+    for collection in citation_collections:
         _enforce_source_citations(collection, oracle_release)
 
     # ── Severity calibration: actively downgrade when everything is inflated ─────

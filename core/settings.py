@@ -38,14 +38,15 @@ class _Settings:
     allowed_extensions: Set[str] = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".apk", ".zip"}
     video_allowed_extensions: Set[str] = {".mp4", ".mov", ".avi", ".mkv", ".webm"}
 
-    _fdd_text_ext:  Set[str] = {".pdf", ".docx", ".doc", ".txt", ".md", ".xlsx", ".xls"}
-    _fdd_image_ext: Set[str] = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
-    _fdd_video_ext: Set[str] = {".mp4", ".mov", ".avi", ".webm", ".mkv"}
-    _fdd_audio_ext: Set[str] = {".mp3", ".wav", ".m4a"}
+    _fdd_text_ext:       Set[str] = {".pdf", ".docx", ".doc", ".txt", ".md", ".xlsx", ".xls"}
+    _fdd_transcript_ext: Set[str] = {".vtt", ".srt"}   # Teams/Zoom call transcripts
+    _fdd_image_ext:      Set[str] = {".png", ".jpg", ".jpeg", ".gif", ".webp"}
+    _fdd_video_ext:      Set[str] = {".mp4", ".mov", ".avi", ".webm", ".mkv"}
+    _fdd_audio_ext:      Set[str] = {".mp3", ".wav", ".m4a"}
 
     @property
     def fdd_all_extensions(self) -> Set[str]:
-        return (self._fdd_text_ext | self._fdd_image_ext
+        return (self._fdd_text_ext | self._fdd_transcript_ext | self._fdd_image_ext
                 | self._fdd_video_ext | self._fdd_audio_ext)
 
     # ── Job store ──────────────────────────────────────────────────────────

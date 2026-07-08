@@ -64,9 +64,9 @@ _MODEL_DEFAULTS: Dict[str, str] = {
     "openai":      "gpt-4o",
     "groq":        "llama-3.3-70b-versatile",
     "gemini":      "gemini-2.5-flash",
-    "openrouter":  "anthropic/claude-3.5-sonnet",
-    "together":    "meta-llama/Llama-3-70b-chat-hf",
-    "cerebras":    "llama3.1-70b",
+    "openrouter":  "meta-llama/llama-3.3-70b-instruct:free",
+    "together":    "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "cerebras":    "gpt-oss-120b",
     "oci":         "cohere.command-r-plus",
 }
 
@@ -129,11 +129,29 @@ def _call_openai_compat(
 
 
 def _call_gemini(system: str, user: str, model: str, max_tokens: int) -> str:
-    import google.generativeai as genai
-    genai.configure(api_key=os.environ.get("GOOGLE_API_KEY", ""))
-    m = genai.GenerativeModel(model_name=model or "gemini-2.5-flash", system_instruction=system)
-    resp = m.generate_content(user, generation_config={"max_output_tokens": max_tokens})
-    return resp.text.strip()
+    from google import genai
+    from google.genai import types
+    client = genai.Client(api_key=os.environ.get("GOOGLE_API_KEY", ""))
+    model_name = model or "gemini-2.5-flash"
+    config_kwargs = dict(
+        system_instruction=system,
+        max_output_tokens=max(max_tokens, 16000),
+    )
+    if "2.5" in model_name:
+        config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
+    resp = client.models.generate_content(
+        model=model_name,
+        contents=user,
+        config=types.GenerateContentConfig(**config_kwargs),
+    )
+    if resp.text is not None:
+        return resp.text.strip()
+    for candidate in (resp.candidates or []):
+        parts = getattr(getattr(candidate, "content", None), "parts", None) or []
+        for part in parts:
+            if getattr(part, "text", None):
+                return part.text.strip()
+    raise RuntimeError("Gemini returned an empty response")
 
 
 def _call_oci(system: str, user: str, model: str, max_tokens: int) -> str:

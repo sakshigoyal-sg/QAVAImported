@@ -1,0 +1,111 @@
+{
+  "kb_id": "f62f3f23-890b-4510-ba07-582c6c992d55",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Compensation",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Hire-to-Retire"
+  },
+  "keywords": [
+    "compensation",
+    "salary",
+    "grade",
+    "pay",
+    "merit",
+    "bonus",
+    "h2r",
+    "hcm"
+  ],
+  "summary": {
+    "test_cases_count": 2,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "COMP-001",
+      "tc_name": "Assign Salary Grade and Initial Compensation to New Employee",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Employee: EMP-20260801-001, Grade: G5, Salary Basis: Monthly, Salary: 7500",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as HR Specialist. Navigate to Person Management > Manage Salary for employee",
+          "navigation_path": "My Client Groups > Compensation > Manage Salary",
+          "expected_result": "Manage Salary page opens for the employee"
+        },
+        {
+          "step": 2,
+          "action": "Select Salary Basis: Monthly, Effective Date: 01-Aug-2026",
+          "navigation_path": "Salary Basis",
+          "expected_result": "Monthly salary basis selected"
+        },
+        {
+          "step": 3,
+          "action": "Enter Annual Salary Amount: 90000 (7500/month)",
+          "navigation_path": "Salary field",
+          "expected_result": "Salary amount entered \u2014 Grade range validated (G5 range: 70000-110000)"
+        },
+        {
+          "step": 4,
+          "action": "Submit for approval. Line Manager approves",
+          "navigation_path": "Submit",
+          "expected_result": "Salary record approved \u2014 effective from 01-Aug-2026"
+        },
+        {
+          "step": 5,
+          "action": "Verify salary appears in payroll element entries",
+          "navigation_path": "Payroll > Element Entries",
+          "expected_result": "Salary element entry created with 7500 monthly"
+        }
+      ],
+      "expected_result": "Salary element entry created with 7500 monthly"
+    },
+    {
+      "tc_id": "COMP-002",
+      "tc_name": "Submit and Approve Merit Increase for Employee",
+      "test_type": "Positive",
+      "priority": "High",
+      "test_data": "Employee: EMP-2024-0055, Current Salary: 80000, Merit Increase: 5%, New Salary: 84000",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate to Compensation > Manage Salary. Search for employee",
+          "navigation_path": "Manage Salary",
+          "expected_result": "Employee salary record displayed \u2014 Current: 80000"
+        },
+        {
+          "step": 2,
+          "action": "Click Adjust Salary. Enter reason: Merit, % Change: 5",
+          "navigation_path": "Adjust Salary",
+          "expected_result": "New salary calculated: 84000"
+        },
+        {
+          "step": 3,
+          "action": "Submit for approval. HR approves",
+          "navigation_path": "Submit",
+          "expected_result": "Salary increase approved \u2014 effective date applied"
+        },
+        {
+          "step": 4,
+          "action": "Verify payroll element entry updated to 7000/month",
+          "navigation_path": "Payroll Element Entries",
+          "expected_result": "Element entry updated \u2014 change effective from next period"
+        }
+      ],
+      "expected_result": "Element entry updated \u2014 change effective from next period"
+    }
+  ]
+}

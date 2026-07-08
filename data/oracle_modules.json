@@ -3,7 +3,7 @@
     "description": "Oracle Fusion Cloud module context \u2014 nav paths, roles, test data, and notes per pillar.",
     "last_updated": "2026-03",
     "release": "26A",
-    "total_modules": 107
+    "total_modules": 110
   },
   "Finance": {
     "nav_base": "Navigator > Financials",
@@ -22,6 +22,8 @@
       "Advanced Access Controls",
       "Planning and Budgeting",
       "Financial Consolidation",
+      "Account Reconciliation",
+      "Lease Accounting",
       "Accounting Hub",
       "Payment Processing",
       "Intercompany Processing",
@@ -30,7 +32,7 @@
       "Financial Reporting",
       "Self Service Financials"
     ],
-    "module_count": 20,
+    "module_count": 22,
     "roles": [
       "General Accountant",
       "Financial Analyst",
@@ -58,6 +60,7 @@
       "Person Management",
       "Payroll",
       "Benefits",
+      "Absence Management",
       "Compensation",
       "Talent Management",
       "Performance Management",
@@ -75,7 +78,7 @@
       "HCM Common",
       "Oracle Me Employee Experience"
     ],
-    "module_count": 22,
+    "module_count": 23,
     "roles": [
       "HR Specialist",
       "Line Manager",

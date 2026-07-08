@@ -1,0 +1,159 @@
+{
+  "kb_id": "95f2b398-f19c-4d44-8f22-781f71af6b87",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Payroll",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Hire-to-Retire"
+  },
+  "keywords": [
+    "payroll",
+    "payroll run",
+    "payslip",
+    "earnings",
+    "deductions",
+    "tax",
+    "net pay",
+    "costing",
+    "h2r",
+    "hcm"
+  ],
+  "summary": {
+    "test_cases_count": 3,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "PAY-001",
+      "tc_name": "Run Payroll Process for a Pay Period",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Payroll: US Monthly, Pay Period: Aug 2026, Legal Employer: Vision Corp, Employees: 150",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Payroll Manager. Navigate to Payroll > Submit a Process or Report",
+          "navigation_path": "Navigator > My Client Groups > Payroll > Submit a Process or Report",
+          "expected_result": "Submit Process page opens"
+        },
+        {
+          "step": 2,
+          "action": "Select Process: Calculate Payroll. Payroll: US Monthly, Period: Aug-2026",
+          "navigation_path": "Process selection",
+          "expected_result": "Parameters set \u2014 US Monthly, Aug 2026"
+        },
+        {
+          "step": 3,
+          "action": "Submit process. Monitor completion in Process Monitor",
+          "navigation_path": "Submit > Process Monitor",
+          "expected_result": "Calculate Payroll completes \u2014 150 employees processed"
+        },
+        {
+          "step": 4,
+          "action": "Verify no processing errors. Review employee results",
+          "navigation_path": "Person Process Results",
+          "expected_result": "All employees processed \u2014 no errors"
+        },
+        {
+          "step": 5,
+          "action": "Submit Calculate Prepayments. Generate and verify payslips",
+          "navigation_path": "Calculate Prepayments > Generate Payslips",
+          "expected_result": "Payslips generated for 150 employees"
+        },
+        {
+          "step": 6,
+          "action": "Submit Make EFT Payments \u2014 initiate bank payment file",
+          "navigation_path": "Make EFT Payments",
+          "expected_result": "EFT payment file generated \u2014 submitted to bank"
+        }
+      ],
+      "expected_result": "EFT payment file generated \u2014 submitted to bank"
+    },
+    {
+      "tc_id": "PAY-002",
+      "tc_name": "Run Payroll Costing and Transfer to General Ledger",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Payroll: US Monthly Aug 2026, Cost Allocation: Department and Cost Centre",
+      "steps": [
+        {
+          "step": 1,
+          "action": "After payroll run, submit Calculate Payroll Costing process",
+          "navigation_path": "Submit > Calculate Payroll Costing",
+          "expected_result": "Costing process runs \u2014 payroll costs allocated by cost centre"
+        },
+        {
+          "step": 2,
+          "action": "Review payroll costing results by cost centre",
+          "navigation_path": "Payroll Costing Results",
+          "expected_result": "Costs allocated: Engineering 45000, Finance 22000, Operations 31000"
+        },
+        {
+          "step": 3,
+          "action": "Submit Transfer to Subledger Accounting (SLA)",
+          "navigation_path": "Transfer to Subledger Accounting",
+          "expected_result": "Accounting entries created in SLA \u2014 payroll journals generated"
+        },
+        {
+          "step": 4,
+          "action": "Post SLA journal entries to General Ledger",
+          "navigation_path": "Post to GL",
+          "expected_result": "GL journals posted \u2014 Dr Salary Expense, Cr Accrued Payroll"
+        },
+        {
+          "step": 5,
+          "action": "Verify GL account balances updated for payroll period",
+          "navigation_path": "General Ledger > Account Analysis",
+          "expected_result": "GL balances updated \u2014 payroll expense posted correctly"
+        }
+      ],
+      "expected_result": "GL balances updated \u2014 payroll expense posted correctly"
+    },
+    {
+      "tc_id": "PAY-003",
+      "tc_name": "Verify Employee Gross-to-Net Payslip Calculation",
+      "test_type": "Positive",
+      "priority": "High",
+      "test_data": "Employee: EMP-20260801-001, Gross: 7500, 401k: 450, Federal Tax: 1200, State Tax: 400, Net: 5450",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate to Person Process Results for EMP-20260801-001 for Aug 2026 payroll",
+          "navigation_path": "Person Process Results",
+          "expected_result": "Employee payroll result displayed"
+        },
+        {
+          "step": 2,
+          "action": "Verify Gross: 7500, 401k Deduction: 450, Federal Tax: 1200, State Tax: 400",
+          "navigation_path": "Pay details",
+          "expected_result": "All deductions correct"
+        },
+        {
+          "step": 3,
+          "action": "Verify Net Pay: 5450",
+          "navigation_path": "Net Pay",
+          "expected_result": "Net pay: 5450 \u2014 matches expected calculation"
+        },
+        {
+          "step": 4,
+          "action": "Verify payslip available in employee self-service",
+          "navigation_path": "Me > Pay > Payslips",
+          "expected_result": "Payslip displayed correctly for Aug 2026"
+        }
+      ],
+      "expected_result": "Payslip displayed correctly for Aug 2026"
+    }
+  ]
+}

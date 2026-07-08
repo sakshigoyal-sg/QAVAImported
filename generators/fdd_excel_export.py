@@ -149,7 +149,35 @@ def build_fdd_excel(fdd_data: dict, output_dir: str, job_id: str) -> str:
 
     ws3.freeze_panes = "A2"
 
-    # ── Sheet 4: Source Files Summary ─────────────────────────────────────────
+    # ── Sheet 4: Requirements Traceability Matrix ─────────────────────────────
+    rtm = fdd_data.get("rtm", {})
+    if rtm:
+        ws_rtm = wb.create_sheet("Traceability Matrix")
+        ws_rtm.cell(row=1, column=1, value=f"FR Coverage: {rtm.get('fr_coverage_pct', 0)}%   |   "
+                                            f"BP Coverage: {rtm.get('bp_coverage_pct', 0)}%").font = Font(bold=True, size=11)
+        row_cursor = 3
+        for section_title, rows in [("Functional Requirements", rtm.get("fr_rows") or []),
+                                     ("Business Processes", rtm.get("bp_rows") or [])]:
+            ws_rtm.cell(row=row_cursor, column=1, value=section_title).font = Font(bold=True, size=12)
+            row_cursor += 1
+            if rows:
+                hdrs = list(rows[0].keys())
+                for c_idx, h in enumerate(hdrs, 1):
+                    cell = ws_rtm.cell(row=row_cursor, column=c_idx, value=h)
+                    cell.font = HDR_FONT; cell.fill = HDR_FILL
+                    cell.border = THIN; cell.alignment = CENTER
+                    ws_rtm.column_dimensions[cell.column_letter].width = 30
+                row_cursor += 1
+                for r in rows:
+                    fill = ALT_FILL if row_cursor % 2 == 0 else PatternFill("solid", fgColor="FFFFFF")
+                    for c_idx, h in enumerate(hdrs, 1):
+                        cell = ws_rtm.cell(row=row_cursor, column=c_idx, value=r.get(h, ""))
+                        cell.font = BODY_FONT; cell.fill = fill
+                        cell.border = THIN; cell.alignment = WRAP
+                    row_cursor += 1
+            row_cursor += 2
+
+    # ── Sheet 5: Source Files Summary ─────────────────────────────────────────
     ws4 = wb.create_sheet("Source Files")
     sf_headers = ["Filename", "Type", "Extraction Method", "Characters", "Status", "Error"]
     sf_widths   = [40, 10, 30, 15, 12, 50]

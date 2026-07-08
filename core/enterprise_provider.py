@@ -26,7 +26,7 @@ _DEFAULT_MODELS = {
     "groq":        "llama-3.3-70b-versatile",
     "openrouter":  "meta-llama/llama-3.3-70b-instruct:free",
     "togetherai":  "meta-llama/Llama-3.3-70B-Instruct-Turbo",
-    "cerebras":    "llama-3.3-70b",
+    "cerebras":    "gpt-oss-120b",
 }
 
 # Vision-capable models for providers that support image input

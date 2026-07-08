@@ -122,6 +122,38 @@ def reindex_kg_test_cases(db_path: str, batch_size: int = 256) -> int:
     return total
 
 
+def upsert_tc_embeddings(test_cases: List[Dict], module: str, release: str = "",
+                          kb_entry_id: str = "") -> int:
+    """Incrementally embed newly generated test cases into the semantic index
+    so the match engine can find them immediately — no full reindex needed.
+    Safe no-op on any failure (embeddings unavailable, empty input)."""
+    names = [tc.get("tc_name", "") for tc in test_cases
+             if tc.get("tc_name") and len(tc.get("tc_name", "")) >= 8]
+    if not names:
+        return 0
+    try:
+        from core.copilot.embeddings import embed_texts
+        from core.copilot.vector_store import upsert_chunks, COLLECTION_KG_TC
+        embeddings = embed_texts(names)
+        items = [{
+            "id":        f"kb_{kb_entry_id[:8]}_{i}" if kb_entry_id else f"inc_{abs(hash(n)) % 10**10}",
+            "embedding": e,
+            "text":      n,
+            "metadata":  {
+                "module":   module or "",
+                "type":     "",
+                "release":  release or "",
+                "ai_based": "yes" if is_ai_based(n) else "no",
+            },
+        } for i, (n, e) in enumerate(zip(names, embeddings))]
+        count = upsert_chunks(COLLECTION_KG_TC, items)
+        logger.info("upsert_tc_embeddings: embedded %d new test cases (%s)", count, module)
+        return count
+    except Exception as e:
+        logger.debug("upsert_tc_embeddings skipped: %s", e)
+        return 0
+
+
 def semantic_tc_search(query: str, limit: int = 10,
                        module: Optional[str] = None,
                        min_similarity: float = 0.0) -> List[Dict]:

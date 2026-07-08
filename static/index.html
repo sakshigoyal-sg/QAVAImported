@@ -86,14 +86,6 @@
   </a>
 
   <div class="sidebar-divider"></div>
-
-  <div class="sidebar-section-label">HISTORY</div>
-  <a class="nav-item" onclick="navigateTo('history')" data-page="history">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-    Job History
-  </a>
-
-  <div class="sidebar-divider"></div>
   <div class="sidebar-section-label">COPILOT</div>
   <a class="nav-item" onclick="navigateTo('copilot'); copilotInit();" data-page="copilot">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="9" y1="10" x2="15" y2="10"/><line x1="12" y1="7" x2="12" y2="13"/></svg>
@@ -136,6 +128,13 @@
   <a class="nav-item" onclick="navigateTo('platform-mesh'); platformMeshInit();" data-page="platform-mesh">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
     Agent Mesh
+  </a>
+
+  <div class="sidebar-divider"></div>
+  <div class="sidebar-section-label">HISTORY</div>
+  <a class="nav-item" onclick="navigateTo('history')" data-page="history">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Job History
   </a>
 
   <!-- User info + sign out -->
@@ -303,6 +302,32 @@
       </div>
     </div>
 
+    <!-- ── Client context: name + test data catalog ── -->
+    <div class="card" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
+        <div class="field-group" style="margin:0;flex:1;min-width:220px">
+          <label class="field-label">Client Name <span class="optional-tag">optional</span></label>
+          <input type="text" id="tg-client-name" class="field-input" placeholder="e.g. Acme Corp"
+                 onblur="tgCatalogAutoLoad()">
+        </div>
+        <button class="btn-outline" onclick="tgCatalogToggle()" id="tg-catalog-toggle-btn">&#128203; Test Data Catalog</button>
+      </div>
+      <div class="field-hint" style="margin-top:6px">Ties this generation to a client so its test data catalog is used automatically.</div>
+
+      <div id="tg-catalog-panel" class="hidden" style="margin-top:14px;border-top:1px solid #e5e5ea;padding-top:14px">
+        <div class="field-hint" style="margin-bottom:10px">
+          Real reference values for this client (actual suppliers, business units, employee IDs, item numbers).
+          When set, generated test cases use these instead of inventing generic placeholders.
+        </div>
+        <div id="tg-catalog-rows"></div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="btn-outline" style="font-size:12px" onclick="tgCatalogAddRow()">&#43; Add Field</button>
+          <button class="btn-primary" style="font-size:12px" onclick="tgCatalogSave()">&#128190; Save Catalog</button>
+          <span id="tg-catalog-status" style="font-size:12px;color:#6b7280;align-self:center"></span>
+        </div>
+      </div>
+    </div>
+
     <!-- ── Row 2: Upload / Scenario ── -->
     <div class="card" id="tg-idle-state" style="margin-top:16px">
 
@@ -389,6 +414,7 @@
             <label class="field-label">Oracle Release <span class="optional-tag">optional</span></label>
             <select id="tg-sc-release" class="field-input">
               <option value="">— Select release —</option>
+              <option value="26C">26C (2026)</option>
               <option value="26B">26B (2026)</option>
               <option value="26A">26A (2026)</option>
               <option value="25D">25D (2025)</option>
@@ -469,6 +495,10 @@
         <div class="step-arrow">&#8250;</div>
         <div class="step-item" id="tg-pstep-building"><span class="step-dot"></span>Building</div>
       </div>
+      <div style="margin-top:12px;border-top:1px solid #e5e5ea;padding-top:10px">
+        <button class="btn-outline" style="font-size:11px;padding:4px 10px" onclick="tgLogToggle()" id="tg-log-toggle-btn">&#128220; Show Live Log</button>
+        <div id="tg-log-panel" class="hidden" style="margin-top:8px;background:#111827;border-radius:4px;padding:10px 12px;max-height:220px;overflow-y:auto;font-family:monospace;font-size:11px;line-height:1.6"></div>
+      </div>
     </div>
 
     <!-- ── Row 4: Results ── -->
@@ -480,6 +510,10 @@
           <div class="results-subtitle" id="tg-results-subtitle"></div>
         </div>
         <span class="elapsed-pill" id="tg-results-time">0s</span>
+      </div>
+      <div id="tg-partial-warning" class="hidden" style="background:#fef2f2;border:1px solid #fecaca;border-radius:4px;padding:10px 14px;margin-bottom:12px;font-size:12px;color:#991b1b">
+        <div id="tg-partial-warning-text"></div>
+        <button class="btn-outline" style="font-size:11px;padding:4px 10px;margin-top:8px" id="tg-retry-failed-btn" onclick="tgRetryFailed()">&#8635; Retry Failed Requirement Groups</button>
       </div>
       <div class="stats-row" id="tg-stats-grid"></div>
       <div class="breakdown-section">
@@ -605,7 +639,35 @@
         <h1 class="page-title">Oracle Release Analysis</h1>
         <p class="page-subtitle">Paste Oracle Fusion release notes or upload a document to instantly identify impacted modules, configurations, integrations, and regression areas</p>
       </div>
-      <div class="header-badge impact-badge" id="ia-risk-badge" style="display:none"></div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn-outline" onclick="releaseDiffToggle()" id="release-diff-toggle-btn">&#8646; Release Diff</button>
+        <div class="header-badge impact-badge" id="ia-risk-badge" style="display:none"></div>
+      </div>
+    </div>
+
+    <!-- Release-over-Release Diff panel (collapsible) -->
+    <div id="release-diff-panel" class="kb-import-panel hidden">
+      <div style="padding:16px 20px">
+        <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px">
+          <div class="field-group" style="margin:0">
+            <label class="field-label">From Release</label>
+            <select id="rd-from" class="field-input">
+              <option value="26A">26A</option>
+              <option value="26B" selected>26B</option>
+              <option value="26C">26C</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin:0">
+            <label class="field-label">To Release</label>
+            <select id="rd-to" class="field-input">
+              <option value="26B">26B</option>
+              <option value="26C" selected>26C</option>
+            </select>
+          </div>
+          <button class="btn-primary" onclick="releaseDiffRun()" style="font-size:12px">Compare</button>
+        </div>
+        <div id="release-diff-results"></div>
+      </div>
     </div>
 
     <!-- Enterprise mode notice -->
@@ -674,11 +736,12 @@
           <div class="field-group">
             <label class="field-label">Oracle Release</label>
             <select id="ia-oracle-release" class="field-input">
-              <option value="26B" selected>26B &mdash; July 2026</option>
-              <option value="26A">26A &mdash; January 2026</option>
-              <option value="25D">25D &mdash; October 2025</option>
-              <option value="25C">25C &mdash; July 2025</option>
-              <option value="25B">25B &mdash; April 2025</option>
+              <option value="26C">26C &mdash; August 2026 (upcoming)</option>
+              <option value="26B" selected>26B &mdash; May 2026 (current)</option>
+              <option value="26A">26A &mdash; February 2026</option>
+              <option value="25D">25D &mdash; November 2025</option>
+              <option value="25C">25C &mdash; August 2025</option>
+              <option value="25B">25B &mdash; May 2025</option>
             </select>
           </div>
           <div class="field-group mt-3">
@@ -692,6 +755,11 @@
               <option value="Projects">Projects</option>
               <option value="Manufacturing">Manufacturing</option>
             </select>
+          </div>
+          <div class="field-group mt-3">
+            <label class="field-label">Your Active Modules <span style="color:#9ca3af;font-weight:400">(optional)</span></label>
+            <input type="text" id="ia-active-modules" class="field-input" placeholder="e.g. Payables, General Ledger, Order Management">
+            <div class="field-hint">Comma-separated. Flags which findings actually affect your environment vs. modules you don't use. Leave blank to use your Knowledge Base's test coverage as a rough proxy.</div>
           </div>
         </div>
 
@@ -842,6 +910,9 @@
         </div>
         <div style="display:flex;gap:10px;align-items:center">
           <span id="kb-storage-badge" class="kb-storage-badge" style="margin-right:4px"></span>
+          <button class="btn-outline" onclick="kbReviewToggle()" id="kb-review-toggle-btn" style="position:relative">
+            &#9998; Review Queue <span id="kb-review-badge" style="display:none;background:#ea1b3d;color:#fff;border-radius:8px;padding:1px 7px;font-size:11px;font-weight:600;margin-left:4px"></span>
+          </button>
           <button class="btn-outline" onclick="kbLoad()">&#8635; Refresh</button>
           <button class="btn-primary" onclick="kbToggleImport()" id="kb-import-toggle-btn">&#8593; Import JSON</button>
         </div>
@@ -849,6 +920,23 @@
 
       <!-- Stats row -->
       <div id="kb-stats-row" class="kb-stats-row"></div>
+
+      <!-- SME Review Queue panel (collapsible) -->
+      <div id="kb-review-panel" class="kb-import-panel hidden">
+        <div style="padding:16px 20px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div>
+              <div style="font-weight:600;font-size:15px;color:#2f2f39">Pending SME Approval</div>
+              <div style="font-size:12px;color:#6b7280">Generated test cases wait here until a reviewer approves them into the knowledge base. Duplicates of existing cases are filtered automatically.</div>
+            </div>
+            <button class="btn-outline" onclick="kbReviewLoad()" style="font-size:12px">&#8635; Reload</button>
+          </div>
+          <div id="kb-review-list"></div>
+          <div id="kb-review-empty" class="hidden" style="text-align:center;padding:24px;color:#6b7280;font-size:13px">
+            Review queue is empty — nothing awaiting approval.
+          </div>
+        </div>
+      </div>
 
       <!-- Import panel (collapsible) -->
       <div id="kb-import-panel" class="kb-import-panel hidden">
@@ -1224,11 +1312,12 @@
               <label class="field-label">Oracle Release</label>
               <select id="ng-release" class="field-input">
                 <option value="AUTO" selected>Auto-detect</option>
-                <option value="26B">26B &mdash; July 2026</option>
-                <option value="26A">26A &mdash; January 2026</option>
-                <option value="25D">25D &mdash; October 2025</option>
-                <option value="25C">25C &mdash; July 2025</option>
-                <option value="25B">25B &mdash; April 2025</option>
+                <option value="26C">26C &mdash; August 2026 (upcoming)</option>
+                <option value="26B">26B &mdash; May 2026 (current)</option>
+                <option value="26A">26A &mdash; February 2026</option>
+                <option value="25D">25D &mdash; November 2025</option>
+                <option value="25C">25C &mdash; August 2025</option>
+                <option value="25B">25B &mdash; May 2025</option>
               </select>
             </div>
             <div class="field-group mt-3">
@@ -1475,13 +1564,14 @@
           <div class="field-group mt-3">
             <label class="field-label">Oracle Release</label>
             <select id="cr-oracle-release" class="field-input">
-              <option value="26B" selected>26B &mdash; July 2026</option>
-              <option value="26A">26A &mdash; January 2026</option>
-              <option value="25D">25D &mdash; October 2025</option>
-              <option value="25C">25C &mdash; July 2025</option>
-              <option value="25B">25B &mdash; April 2025</option>
-              <option value="25A">25A &mdash; January 2025</option>
-              <option value="24D">24D &mdash; October 2024</option>
+              <option value="26C">26C &mdash; August 2026 (upcoming)</option>
+              <option value="26B" selected>26B &mdash; May 2026 (current)</option>
+              <option value="26A">26A &mdash; February 2026</option>
+              <option value="25D">25D &mdash; November 2025</option>
+              <option value="25C">25C &mdash; August 2025</option>
+              <option value="25B">25B &mdash; May 2025</option>
+              <option value="25A">25A &mdash; February 2025</option>
+              <option value="24D">24D &mdash; November 2024</option>
             </select>
             <div class="field-hint">Used to tag the review and cross-reference known changes in the selected release.</div>
           </div>
@@ -1698,7 +1788,7 @@
             <div class="drop-sub">PDF &middot; DOCX &middot; XLSX &middot; PNG &middot; JPG &middot; MP4 &middot; WEBM &mdash; up to 200 MB &middot; multiple files</div>
           </div>
           <input type="file" id="fdd-file-input" multiple
-                 accept=".pdf,.docx,.doc,.txt,.md,.xlsx,.xls,.png,.jpg,.jpeg,.gif,.webp,.mp4,.mov,.avi,.webm,.mkv,.mp3,.wav,.m4a"
+                 accept=".pdf,.docx,.doc,.txt,.md,.xlsx,.xls,.vtt,.srt,.png,.jpg,.jpeg,.gif,.webp,.mp4,.mov,.avi,.webm,.mkv,.mp3,.wav,.m4a"
                  style="display:none" onchange="fddFilesSelected(this)">
           <div id="fdd-file-list"></div>
           <div class="generate-row">
@@ -2461,7 +2551,7 @@
 
 </main>
 
-<script src="portal.js"></script>
+<script src="portal.js?v=20260707c"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

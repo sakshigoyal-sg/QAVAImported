@@ -21,7 +21,10 @@ CRON_RELEASE_CHECK = os.environ.get("INGESTION_CRON_RELEASE_CHECK", "0 6 * * 1")
 CRON_PRODUCT_DOCS  = os.environ.get("INGESTION_CRON_PRODUCT_DOCS",  "0 4 * * 0")   # Sunday 4am
 
 # Releases to auto-ingest — add new releases here as Oracle publishes them
-AUTO_INGEST_RELEASES = os.environ.get("AUTO_INGEST_RELEASES", "26B").split(",")
+# 26C included ahead of GA (~Aug 2026): the weekly check retries until Oracle
+# publishes the 26C docs, then ingests automatically (0-page runs don't count
+# as ingested — see is_release_ingested).
+AUTO_INGEST_RELEASES = os.environ.get("AUTO_INGEST_RELEASES", "26B,26C").split(",")
 
 _scheduler: BackgroundScheduler = None
 _ingestion_running: bool = False  # Guard: prevent concurrent runs
@@ -218,6 +221,21 @@ def start_scheduler() -> BackgroundScheduler:
         run_product_docs_ingestion_job,
         trigger=CronTrigger.from_crontab(CRON_PRODUCT_DOCS),
         id="product_docs",
+        replace_existing=True,
+        max_instances=1,
+        misfire_grace_time=7200,
+    )
+
+    # Weekly KB test-case review (Monday 5am UTC) — flags expired/stale entries,
+    # low-quality cases, duplicates, and overdue SME reviews. Read-only report.
+    def _run_kb_review():
+        from agent.kb_review_agent import run_weekly_kb_review
+        run_weekly_kb_review()
+
+    _scheduler.add_job(
+        _run_kb_review,
+        trigger=CronTrigger.from_crontab(os.environ.get("CRON_KB_REVIEW", "0 5 * * 1")),
+        id="kb_review",
         replace_existing=True,
         max_instances=1,
         misfire_grace_time=7200,

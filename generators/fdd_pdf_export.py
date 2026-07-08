@@ -11,6 +11,13 @@ logger = logging.getLogger(__name__)
 _INSUFFICIENT = "Insufficient source material — requires input from stakeholders"
 
 
+def _dict_rows(raw: list) -> list:
+    """Filter a 'table' field to dict rows only — see fdd_docx_export._dict_rows for
+    why: the LLM occasionally returns a plain string list instead of row dicts for an
+    empty table, which crashed this exporter on `rt[0].keys()`."""
+    return [r for r in (raw or []) if isinstance(r, dict)]
+
+
 def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     """Build and save FDD as PDF. Returns the output file path."""
     try:
@@ -44,9 +51,11 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     project_name = fdd_data.get("project_name", "Oracle Fusion Cloud Implementation")
     today        = fdd_data.get("generated_date", datetime.now().strftime("%d %B %Y"))
     sections     = fdd_data.get("sections", {})
-    test_cases   = fdd_data.get("test_cases", [])
+    test_cases   = fdd_data.get("test_cases_doc", fdd_data.get("test_cases", []))
+    tc_note      = sections.get("8", {}).get("note", "")
     source_files = fdd_data.get("source_files", [])
     banner       = fdd_data.get("generation_banner", "")
+    rtm          = fdd_data.get("rtm", {})
 
     page_w = A4[0]
     margin = 2.54 * cm
@@ -186,7 +195,7 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     H2("1.1  Document Information")
     BODY(s1.get("1.1", {}).get("content", _INSUFFICIENT))
     H2("1.2  Version History")
-    vh = s1.get("1.2", {}).get("table") or [
+    vh = _dict_rows(s1.get("1.2", {}).get("table")) or [
         {"Version": "1.0", "Date": today, "Author": "Oracle AI Assistant", "Description": "Initial draft"}
     ]
     if vh:
@@ -198,6 +207,13 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     scope = s1.get("1.4", {})
     H3("In Scope"); BULLETS(scope.get("in_scope") or [_INSUFFICIENT])
     H3("Out of Scope"); BULLETS(scope.get("out_of_scope") or ["To be determined"])
+    H2("1.5  Session Participants")
+    sp = _dict_rows(s1.get("1.5", {}).get("table"))
+    if sp:
+        hdrs = list(sp[0].keys())
+        TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in sp])
+    else:
+        BODY(_INSUFFICIENT)
     SP()
 
     # ─── Section 2 ────────────────────────────────────────────────────────────
@@ -220,35 +236,39 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
         H2(f"{num}  {name}")
         H3(f"{num}.1  Description"); BODY(proc.get("description", ""))
         H3(f"{num}.2  Actors and Roles")
-        actors = proc.get("actors_table") or []
+        actors = _dict_rows(proc.get("actors_table"))
         if actors:
             hdrs = list(actors[0].keys())
             TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in actors])
         H3(f"{num}.3  Process Trigger"); BODY(proc.get("trigger", ""))
-        H3(f"{num}.4  Process Steps"); NUMBERED(proc.get("steps") or [])
+        # Flow Table only — strict superset of the plain "Process Steps" list.
+        flow = _dict_rows(proc.get("flow_table"))
+        if flow:
+            H3(f"{num}.4  Process Flow")
+            hdrs = list(flow[0].keys())
+            TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in flow])
+        else:
+            H3(f"{num}.4  Process Steps"); NUMBERED(proc.get("steps") or [])
         H3(f"{num}.5  Expected Outcome"); BODY(proc.get("expected_outcome", ""))
         H3(f"{num}.6  Exceptions"); BULLETS(proc.get("exceptions") or [])
     SP()
 
     # ─── Section 4 ────────────────────────────────────────────────────────────
+    # One dense table instead of a summary table PLUS a full expanded block per FR
+    # (same fix as the DOCX exporter — halves the page count for a typical FR list).
     s4 = sections.get("4", {})
     H1("Section 4 — Functional Requirements")
-    H2("4.1  Requirements Summary")
-    st = s4.get("summary_table") or []
-    if st:
-        TABLE(["FR-ID", "Title", "Priority", "Status"], [
-            [r.get("FR-ID", r.get("fr_id", "")), r.get("Title", r.get("title", "")),
-             r.get("Priority", ""), r.get("Status", "")] for r in st
-        ])
     reqs = s4.get("requirements") or []
-    for req in reqs:
-        H2(f"4.x  {req.get('id', '')}: {req.get('title', '')}")
-        BODY(req.get("description", ""))
-        H3("Business Rule"); BODY(req.get("business_rule", ""))
-        H3("Acceptance Criteria"); BULLETS(req.get("acceptance_criteria") or [])
-        if req.get("dependencies"):
-            H3("Dependencies"); BULLETS(req["dependencies"])
-    if not reqs:
+    if reqs:
+        # Acceptance criteria dropped here (kept in Excel) — see DOCX exporter note.
+        TABLE(["FR ID", "Title", "Description", "Business Rule", "Priority"], [
+            [
+                req.get("id", ""), req.get("title", ""), req.get("description", ""),
+                req.get("business_rule", ""), req.get("priority", ""),
+            ]
+            for req in reqs
+        ])
+    else:
         BODY(_INSUFFICIENT)
     SP()
 
@@ -257,17 +277,18 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     H1("Section 5 — Solution Design")
     H2("5.1  Design Overview"); BODY(s5.get("5.1", {}).get("content", _INSUFFICIENT))
     H2("5.2  Configuration Decisions")
-    cfg = s5.get("5.2", {}).get("table") or []
+    cfg = _dict_rows(s5.get("5.2", {}).get("table"))
     if cfg:
         hdrs = list(cfg[0].keys())
         TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in cfg])
     H2("5.3  Customizations and Extensions")
-    cust = s5.get("5.3", {}).get("table") or []
+    cust = _dict_rows(s5.get("5.3", {}).get("table"))
     if cust:
         hdrs = list(cust[0].keys())
         TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in cust])
     H2("5.4  Integration Design")
-    for intg in (s5.get("5.4", {}).get("integrations") or []):
+    integrations = _dict_rows(s5.get("5.4", {}).get("integrations"))
+    for intg in integrations:
         H3(f"Integration: {intg.get('name', '')}")
         TABLE(["Attribute", "Value"], [
             ["Systems",     intg.get("systems", "")],
@@ -275,7 +296,7 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
             ["Description", intg.get("description", "")],
             ["Frequency",   intg.get("frequency", "")],
         ])
-    if not (s5.get("5.4", {}).get("integrations")):
+    if not integrations:
         BODY(_INSUFFICIENT)
     SP()
 
@@ -283,7 +304,7 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     s6 = sections.get("6", {})
     H1("Section 6 — Data Requirements")
     H2("6.1  Master Data")
-    md = s6.get("6.1", {}).get("table") or []
+    md = _dict_rows(s6.get("6.1", {}).get("table"))
     if md:
         hdrs = list(md[0].keys())
         TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in md])
@@ -298,7 +319,7 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     s7 = sections.get("7", {})
     H1("Section 7 — Security and Access")
     H2("7.1  User Roles")
-    rt = s7.get("7.1", {}).get("table") or []
+    rt = _dict_rows(s7.get("7.1", {}).get("table"))
     if rt:
         hdrs = list(rt[0].keys())
         TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in rt])
@@ -308,36 +329,89 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     BULLETS(s7.get("7.2", {}).get("items") or [_INSUFFICIENT])
     SP()
 
+    # ─── Section 11 ───────────────────────────────────────────────────────────
+    s11 = sections.get("11", {})
+    H1("Section 11 — Key Design Considerations")
+    topics = _dict_rows(s11.get("topics"))
+    if topics:
+        for t in topics:
+            H2(f"{t.get('number', '11.x')}  {t.get('topic', '')}")
+            BODY(t.get("description", ""))
+            ref = _dict_rows(t.get("reference_table"))
+            if ref:
+                hdrs = list(ref[0].keys())
+                TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in ref])
+    else:
+        BODY(_INSUFFICIENT)
+    SP()
+
+    # ─── Section 12 ───────────────────────────────────────────────────────────
+    s12 = sections.get("12", {})
+    H1(f"Section 12 — {s12.get('title', 'Reporting')}")
+    rows12 = _dict_rows(s12.get("table"))
+    if rows12:
+        hdrs = list(rows12[0].keys())
+        TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in rows12])
+    else:
+        BODY(s12.get("note") or _INSUFFICIENT)
+    SP()
+
+    # ─── Section 13 ───────────────────────────────────────────────────────────
+    s13 = sections.get("13", {})
+    H1("Section 13 — Potential Functional Extensions")
+    rows13 = _dict_rows(s13.get("table"))
+    if rows13:
+        hdrs = list(rows13[0].keys())
+        TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in rows13])
+    else:
+        BODY("No functional extensions identified from source material.")
+    SP()
+
     # ─── Section 8 ────────────────────────────────────────────────────────────
+    # One compact table instead of a full card per test case — same fix as DOCX.
     H1("Section 8 — Unit Test Cases")
+    if tc_note:
+        story.append(Paragraph(tc_note, sty["ban"]))
     if not test_cases:
         BODY("No test cases generated — functional requirements not found in source material.")
-    for tc in test_cases:
-        H2(f"{tc.get('tc_id', 'TC-xxx')}:  {tc.get('title', '')}")
-        TABLE(["Attribute", "Value"], [
-            ["TC ID",         tc.get("tc_id", "")],
-            ["Related FR",    tc.get("related_fr_id", "")],
-            ["Process Area",  tc.get("process_area", "")],
-            ["Test Type",     tc.get("test_type", "")],
-            ["Pass Criteria", tc.get("pass_criteria", "")],
+    else:
+        TABLE(["TC ID", "Title", "Related FR", "Process Area", "Expected Result"], [
+            [
+                tc.get("tc_id", ""), tc.get("title", ""), tc.get("related_fr_id", ""),
+                tc.get("process_area", ""), tc.get("expected_result", ""),
+            ]
+            for tc in test_cases
         ])
-        H3("Preconditions"); BULLETS(tc.get("preconditions") or [])
-        H3("Test Steps")
-        steps = tc.get("steps") or []
-        if steps:
-            TABLE(["Step", "Action", "Expected Result"], [
-                [str(s.get("step_no", "")), str(s.get("action", "")), str(s.get("expected_result", ""))]
-                for s in steps
-            ])
-        H3("Overall Expected Result"); BODY(tc.get("expected_result", ""))
-        SP(0.2)
     SP()
+
+    # ─── RTM ──────────────────────────────────────────────────────────────────
+    if rtm:
+        story.append(Paragraph(
+            "Test Case IDs referenced below cover the full suite (all types); only "
+            "positive-path scenarios are printed in this document — see the Excel "
+            "workbook for full test case detail.", sty["ban"]))
+        H2(f"8.1  Requirements Traceability Matrix — FR Coverage ({rtm.get('fr_coverage_pct', 0)}%)")
+        fr_rows = _dict_rows(rtm.get("fr_rows"))
+        if fr_rows:
+            hdrs = list(fr_rows[0].keys())
+            TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in fr_rows])
+        else:
+            BODY("No functional requirements to trace.")
+
+        H2(f"8.2  Requirements Traceability Matrix — Business Process Coverage ({rtm.get('bp_coverage_pct', 0)}%)")
+        bp_rows = _dict_rows(rtm.get("bp_rows"))
+        if bp_rows:
+            hdrs = list(bp_rows[0].keys())
+            TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in bp_rows])
+        else:
+            BODY("No business processes to trace.")
+        SP()
 
     # ─── Section 9 ────────────────────────────────────────────────────────────
     s9 = sections.get("9", {})
     H1("Section 9 — Open Points and Assumptions")
     H2("9.1  Open Points")
-    op = s9.get("9.1", {}).get("table") or []
+    op = _dict_rows(s9.get("9.1", {}).get("table"))
     if op:
         hdrs = list(op[0].keys())
         TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in op])
@@ -346,17 +420,24 @@ def build_fdd_pdf(fdd_data: dict, output_dir: str, job_id: str) -> str:
     H2("9.2  Assumptions")
     BULLETS(s9.get("9.2", {}).get("items") or ["No assumptions identified."])
     H2("9.3  Risks and Dependencies")
-    rd = s9.get("9.3", {}).get("table") or []
+    rd = _dict_rows(s9.get("9.3", {}).get("table"))
     if rd:
         hdrs = list(rd[0].keys())
         TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in rd])
+    H2("9.4  Action Items and Next Steps")
+    ai = _dict_rows(s9.get("9.4", {}).get("table"))
+    if ai:
+        hdrs = list(ai[0].keys())
+        TABLE(hdrs, [[r.get(h, "") for h in hdrs] for r in ai])
+    else:
+        BODY("No action items identified from source material.")
     SP()
 
     # ─── Section 10 ───────────────────────────────────────────────────────────
     s10 = sections.get("10", {})
     H1("Section 10 — Appendix")
     H2("10.1  Glossary")
-    gl = s10.get("10.1", {}).get("table") or []
+    gl = _dict_rows(s10.get("10.1", {}).get("table"))
     if gl:
         TABLE(["Term", "Definition"], [
             [r.get("Term", r.get("term", "")), r.get("Definition", r.get("definition", ""))]

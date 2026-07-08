@@ -1,0 +1,44 @@
+{
+  "kb_id": "018ec563-2768-4935-b734-f056d5e54002",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-04T03:00:28.551915+00:00",
+  "oracle_version": "26C",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2026-12-31T03:00:28.551915+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Projects",
+    "oracle_release": "26C",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 0
+  },
+  "keywords": [
+    "26c",
+    "projects",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Projects",
+    "oracle_release": "26C",
+    "ai_agents_found": 0,
+    "content_chars": 1086,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Project Management 26B. Home > Cloud > Cloud Applications > Project Management > 26B. Search Help Center Home Get Started Cloud Readiness / What's New Fusion AI All Books Playbooks APIs & Schema Videos Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Project Management 26B Oracle Project Management 26B Get Started Oracle Project Management is a complete and integrated solution that dramatically improves the way project-driven organizations work, enabling efficient and effective project management while ensuring smarter business decisions based on a single source of project truth. Select your update: Oracle Project Management 26B Oracle Project Management 26C Oracle Project Management 26A Learn What's New in Your Update See What's New Access readiness announcements Understand Your Solution Review cumulative documentation Watch how-to videos See Oracle Architecture Center Join Communities Join Oracle Cloud Customer Connect Start Your Subscription Activate your order Manage and monitor services",
+  "ai_agents_discovered": [],
+  "impacted_modules": [
+    {
+      "module_name": "Projects",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26C What's New for Projects \u2014 see release_notes_text for details",
+      "oracle_release": "26C"
+    }
+  ]
+}

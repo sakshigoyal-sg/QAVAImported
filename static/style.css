@@ -818,6 +818,7 @@ body {
 .badge-impact  { background: var(--impact-soft); color: var(--impact); }
 .badge-video     { background: #0c4a6e20; color: #0c4a6e; border-color: #0c4a6e40; }
 .badge-training  { background: #14532d20; color: #14532d; border-color: #14532d40; }
+.badge-fdd       { background: #7c3aed20; color: #7c3aed; border-color: #7c3aed40; }
 
 .history-module  { font-size: 14px; font-weight: 500; color: var(--ib-text); }
 .history-release { font-size: 12px; color: var(--ib-text-2); font-weight: 300; }

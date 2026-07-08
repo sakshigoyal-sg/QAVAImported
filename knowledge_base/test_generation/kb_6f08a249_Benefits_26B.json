@@ -1,0 +1,117 @@
+{
+  "kb_id": "6f08a249-351c-4b8e-8ae3-ccfa068b7c10",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Benefits",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Hire-to-Retire"
+  },
+  "keywords": [
+    "benefits",
+    "enrollment",
+    "health",
+    "pension",
+    "life event",
+    "dependent",
+    "h2r",
+    "hcm"
+  ],
+  "summary": {
+    "test_cases_count": 2,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "BEN-001",
+      "tc_name": "Complete New Hire Benefits Enrollment",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Employee: EMP-20260801-001 (Sarah Johnson), Enrollment Window: 31 days from hire date",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Employee. Navigate to Benefits > Open Enrollment",
+          "navigation_path": "Me > Benefits > Open Enrollment",
+          "expected_result": "Enrollment page opens \u2014 new hire enrollment event displayed"
+        },
+        {
+          "step": 2,
+          "action": "Select Medical Plan: Gold PPO, Coverage Level: Employee + Spouse",
+          "navigation_path": "Medical Plan selection",
+          "expected_result": "Gold PPO selected \u2014 premium deduction calculated"
+        },
+        {
+          "step": 3,
+          "action": "Select Dental Plan: Delta Dental Standard, Vision: VSP Basic",
+          "navigation_path": "Dental and Vision",
+          "expected_result": "Plans selected"
+        },
+        {
+          "step": 4,
+          "action": "Enroll in 401k: Contribution 6%, Employer Match: 3%",
+          "navigation_path": "Retirement plan",
+          "expected_result": "401k enrollment configured \u2014 matching applied"
+        },
+        {
+          "step": 5,
+          "action": "Submit enrollment. HR confirms elections",
+          "navigation_path": "Submit > Confirm",
+          "expected_result": "Enrollment submitted \u2014 benefit deductions will apply from next payroll run"
+        }
+      ],
+      "expected_result": "Enrollment submitted \u2014 benefit deductions will apply from next payroll run"
+    },
+    {
+      "tc_id": "BEN-002",
+      "tc_name": "Process Life Event \u2014 Add Dependent After Marriage",
+      "test_type": "Positive",
+      "priority": "High",
+      "test_data": "Employee: EMP-2025-0044, Life Event: Marriage, Effective: 2026-06-15",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Employee. Navigate to Me > Benefits > Life Events > Report a Life Event",
+          "navigation_path": "Me > Benefits > Life Events",
+          "expected_result": "Life Event reporting page opens"
+        },
+        {
+          "step": 2,
+          "action": "Select Life Event: Marriage, Event Date: 15-Jun-2026",
+          "navigation_path": "Life Event type",
+          "expected_result": "Life event submitted for processing"
+        },
+        {
+          "step": 3,
+          "action": "HR processes life event. Coverage change window opens",
+          "navigation_path": "HR Benefits Administration",
+          "expected_result": "30-day change window activated"
+        },
+        {
+          "step": 4,
+          "action": "Add Dependent: Spouse \u2014 enter name, DOB, relationship",
+          "navigation_path": "Manage Dependents",
+          "expected_result": "Spouse added as dependent"
+        },
+        {
+          "step": 5,
+          "action": "Update medical plan coverage to Employee + Spouse",
+          "navigation_path": "Medical Plan",
+          "expected_result": "Coverage updated \u2014 new premium deduction effective from next period"
+        }
+      ],
+      "expected_result": "Coverage updated \u2014 new premium deduction effective from next period"
+    }
+  ]
+}

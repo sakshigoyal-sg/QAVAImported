@@ -11,6 +11,19 @@ class ModuleDelta:
     new_features:    List[str] = field(default_factory=list)
     deprecations:    List[str] = field(default_factory=list)
     ai_features:     List[str] = field(default_factory=list)
+    # These three were read by the frontend (Module Changes tab / download) but
+    # never populated here — always blank/false regardless of the real source
+    # data. See release_engine.py::compare_releases for where they're now filled.
+    impact_description:     str  = ""
+    testing_recommendation: str  = ""
+    opt_in_required:         bool = False
+    # Populated from the structural feature taxonomy (feature_taxonomy.py) when
+    # structured release data is available — canonical feature_ids for this
+    # module's changes, used to look up existing test cases tagged with the
+    # same ids instead of guessing from free-text similarity.
+    feature_ids:             List[str] = field(default_factory=list)
+    existing_tests_affected: List[dict] = field(default_factory=list)
+    test_gap:                bool = False
 
 
 @dataclass
@@ -47,6 +60,12 @@ class ReleaseDelta:
                     "new_features": m.new_features,
                     "deprecations": m.deprecations,
                     "ai_features":  m.ai_features,
+                    "impact_description":     m.impact_description,
+                    "testing_recommendation": m.testing_recommendation,
+                    "opt_in_required":        m.opt_in_required,
+                    "feature_ids":            m.feature_ids,
+                    "existing_tests_affected": m.existing_tests_affected,
+                    "test_gap":               m.test_gap,
                 }
                 for m in self.modules
             ],

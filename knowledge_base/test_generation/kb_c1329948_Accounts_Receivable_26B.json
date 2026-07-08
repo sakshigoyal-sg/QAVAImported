@@ -1,0 +1,145 @@
+{
+  "kb_id": "c1329948-e5c9-46b4-91a8-ba3d1b43ed2a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Accounts Receivable",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Order-to-Cash"
+  },
+  "keywords": [
+    "accounts receivable",
+    "ar",
+    "autoinvoice",
+    "invoice",
+    "cash application",
+    "receipt",
+    "o2c",
+    "receivables"
+  ],
+  "summary": {
+    "test_cases_count": 3,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "AR-001",
+      "tc_name": "Run AutoInvoice to Generate Invoice from Fulfilled Sales Order",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Sales Order: SO-26B-0055, Ship Date: today, Customer: Acme Corp, Amount: 5000",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as AR Specialist. Navigate to Receivables > Billing > Manage AutoInvoice Run Requests",
+          "navigation_path": "Navigator > Financials > Receivables > Billing",
+          "expected_result": "Billing work area opens"
+        },
+        {
+          "step": 2,
+          "action": "Submit AutoInvoice Import Program \u2014 select Source: Order Management",
+          "navigation_path": "Scheduled Processes > AutoInvoice Import",
+          "expected_result": "AutoInvoice process submitted \u2014 Process ID assigned"
+        },
+        {
+          "step": 3,
+          "action": "Monitor process completion. Navigate to Manage Transactions",
+          "navigation_path": "Manage Transactions",
+          "expected_result": "Invoice created for SO-26B-0055 \u2014 Invoice #: AR-26B-0331"
+        },
+        {
+          "step": 4,
+          "action": "Open invoice AR-26B-0331. Verify customer, amount, tax, and due date",
+          "navigation_path": "Invoice details",
+          "expected_result": "Invoice: Acme Corp, Amount 5000, Tax calculated, Due Date: 30 days from today"
+        },
+        {
+          "step": 5,
+          "action": "Submit invoice for approval. Approve and send to customer",
+          "navigation_path": "Submit for Approval > Approve > Print/Email",
+          "expected_result": "Invoice emailed to Acme Corp \u2014 status: Open"
+        }
+      ],
+      "expected_result": "Invoice emailed to Acme Corp \u2014 status: Open"
+    },
+    {
+      "tc_id": "AR-002",
+      "tc_name": "Apply Customer Payment Receipt to Open Invoice",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Customer: Acme Corp, Payment Amount: 5000, Payment Method: EFT, Invoice: AR-26B-0331",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as AR Specialist. Navigate to Receivables > Accounts Receivable > Create Receipt",
+          "navigation_path": "Navigator > Financials > Receivables > Accounts Receivable",
+          "expected_result": "Create Receipt page opens"
+        },
+        {
+          "step": 2,
+          "action": "Enter Customer: Acme Corp, Amount: 5000, Receipt Date: today, Payment Method: EFT",
+          "navigation_path": "Receipt header",
+          "expected_result": "Receipt header populated"
+        },
+        {
+          "step": 3,
+          "action": "Apply receipt to invoice AR-26B-0331",
+          "navigation_path": "Apply receipts > Select invoice AR-26B-0331",
+          "expected_result": "Receipt applied \u2014 invoice balance: 0.00"
+        },
+        {
+          "step": 4,
+          "action": "Post receipt. Verify AR subledger accounting entries",
+          "navigation_path": "Post",
+          "expected_result": "Receipt posted \u2014 Dr Bank, Cr AR. Subledger entries created"
+        },
+        {
+          "step": 5,
+          "action": "Verify invoice status is Closed",
+          "navigation_path": "Manage Transactions > Invoice AR-26B-0331",
+          "expected_result": "Invoice status: Closed. AR balance reduced by 5000"
+        }
+      ],
+      "expected_result": "Invoice status: Closed. AR balance reduced by 5000"
+    },
+    {
+      "tc_id": "AR-003",
+      "tc_name": "Apply Partial Payment with Remaining Balance on Invoice",
+      "test_type": "Positive",
+      "priority": "High",
+      "test_data": "Invoice Amount: 5000, Payment Amount: 3000, Remaining: 2000",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Create receipt for Acme Corp, Amount: 3000",
+          "navigation_path": "Create Receipt",
+          "expected_result": "Receipt created"
+        },
+        {
+          "step": 2,
+          "action": "Apply receipt to invoice AR-26B-0331",
+          "navigation_path": "Apply > Invoice AR-26B-0331",
+          "expected_result": "3000 applied \u2014 invoice remaining balance: 2000"
+        },
+        {
+          "step": 3,
+          "action": "Verify invoice status remains Open with partial balance",
+          "navigation_path": "Manage Transactions",
+          "expected_result": "Invoice status: Open, Balance: 2000.00"
+        }
+      ],
+      "expected_result": "Invoice status: Open, Balance: 2000.00"
+    }
+  ]
+}

@@ -275,6 +275,30 @@ async def init_db() -> None:
         except Exception:
             pass  # Column already exists
 
+        # Safe migration: client_name + allowed_features for scoped client demo views.
+        # allowed_features is a comma-separated list of nav data-page values
+        # (e.g. "testgen,impact,config"); empty string means "all features" (default,
+        # preserves existing behavior for every pre-existing user).
+        try:
+            await conn.execute("ALTER TABLE users ADD COLUMN client_name TEXT NOT NULL DEFAULT ''")
+            await conn.commit()
+        except Exception:
+            pass
+        try:
+            await conn.execute("ALTER TABLE users ADD COLUMN allowed_features TEXT NOT NULL DEFAULT ''")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: job_history never tracked PDF outputs (FDD generator
+        # produces a PDF export that had no column to persist to, so it silently
+        # dropped out of history/downloads after any server restart).
+        try:
+            await conn.execute("ALTER TABLE job_history ADD COLUMN output_pdf_path TEXT")
+            await conn.commit()
+        except Exception:
+            pass
+
         # Ensure first registered user is super_admin
         await conn.execute("""
             UPDATE users SET role = 'super_admin' WHERE id = (SELECT MIN(id) FROM users) AND role = 'user'
@@ -287,24 +311,29 @@ async def init_db() -> None:
 
 # ── User operations ───────────────────────────────────────────────────────────
 
-async def create_user(email: str, username: str, hashed_pw: str) -> dict:
+async def create_user(email: str, username: str, hashed_pw: str,
+                       client_name: str = "", allowed_features: str = "") -> dict:
     now = time.time()
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
-            "INSERT INTO users (email, username, hashed_pw, created_at) VALUES (?,?,?,?)",
-            (email.lower().strip(), username.strip(), hashed_pw, now)
+            "INSERT INTO users (email, username, hashed_pw, created_at, client_name, allowed_features) "
+            "VALUES (?,?,?,?,?,?)",
+            (email.lower().strip(), username.strip(), hashed_pw, now,
+             client_name.strip(), allowed_features.strip())
         )
         await conn.commit()
         user_id = cur.lastrowid
-    return {"id": user_id, "email": email, "username": username}
+    return {"id": user_id, "email": email, "username": username,
+            "client_name": client_name, "allowed_features": allowed_features}
 
 
 async def get_user_by_email(email: str) -> Optional[dict]:
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
-            "SELECT id, email, username, hashed_pw, created_at, last_login FROM users WHERE email=?",
+            "SELECT id, email, username, hashed_pw, role, created_at, last_login, "
+            "client_name, allowed_features FROM users WHERE email=?",
             (email.lower().strip(),)
         ) as cur:
             row = await cur.fetchone()
@@ -315,7 +344,8 @@ async def get_user_by_id(user_id: int) -> Optional[dict]:
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         async with conn.execute(
-            "SELECT id, email, username, role, created_at, last_login FROM users WHERE id=?",
+            "SELECT id, email, username, role, created_at, last_login, "
+            "client_name, allowed_features FROM users WHERE id=?",
             (user_id,)
         ) as cur:
             row = await cur.fetchone()
@@ -374,8 +404,8 @@ async def upsert_job(job, user_id: int) -> None:
                 INSERT INTO job_history
                     (job_id, user_id, job_type, status, progress, message, error,
                      created_at, completed_at, params_json, stats_json,
-                     output_excel_path, output_json_path, output_word_path)
-                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+                     output_excel_path, output_json_path, output_word_path, output_pdf_path)
+                VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
                 ON CONFLICT(job_id) DO UPDATE SET
                     status            = excluded.status,
                     progress          = excluded.progress,
@@ -385,7 +415,8 @@ async def upsert_job(job, user_id: int) -> None:
                     stats_json        = excluded.stats_json,
                     output_excel_path = excluded.output_excel_path,
                     output_json_path  = excluded.output_json_path,
-                    output_word_path  = excluded.output_word_path
+                    output_word_path  = excluded.output_word_path,
+                    output_pdf_path   = excluded.output_pdf_path
             """, (
                 job.job_id,
                 user_id,
@@ -401,6 +432,7 @@ async def upsert_job(job, user_id: int) -> None:
                 getattr(job, "output_excel_path", None),
                 getattr(job, "output_json_path", None),
                 getattr(job, "output_word_path", None),
+                getattr(job, "output_pdf_path", None),
             ))
             await conn.commit()
     except Exception as e:
@@ -417,7 +449,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
         async with conn.execute(f"""
             SELECT jh.job_id, jh.job_type, jh.status, jh.progress, jh.message, jh.error,
                    jh.created_at, jh.completed_at, jh.params_json, jh.stats_json,
-                   jh.output_excel_path, jh.output_json_path, jh.output_word_path,
+                   jh.output_excel_path, jh.output_json_path, jh.output_word_path, jh.output_pdf_path,
                    u.email AS user_email, u.username AS user_name
             FROM job_history jh
             JOIN users u ON u.id = jh.user_id
@@ -449,6 +481,7 @@ async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
+            "has_pdf":   bool(r["output_pdf_path"]    and _os.path.exists(r["output_pdf_path"])),
         })
     return result
 
@@ -487,6 +520,14 @@ def init_kb_index() -> None:
         CREATE INDEX IF NOT EXISTS idx_kbidx_entry  ON kb_tc_index(kb_entry_id);
     """)
     conn.commit()
+    # Safe migration: add feature_tags column (JSON array of taxonomy feature_ids)
+    # so impact analysis can look up existing tests by exact feature match
+    # instead of only free-text similarity.
+    try:
+        conn.execute("ALTER TABLE kb_tc_index ADD COLUMN feature_tags TEXT NOT NULL DEFAULT '[]'")
+        conn.commit()
+    except Exception:
+        pass  # Column already exists
     conn.close()
 
 
@@ -495,6 +536,12 @@ def _is_quality_tc(tc: dict) -> bool:
     name = str(tc.get("tc_name", "") or "").strip()
     steps = tc.get("steps", [])
     expected = str(tc.get("expected_result", "") or tc.get("expected_final_outcome", "") or "").strip()
+    # Manually-authored KB entries often carry the expected result on the final
+    # step instead of a top-level field — that still counts as a real outcome.
+    if not expected and isinstance(steps, list) and steps:
+        last = steps[-1]
+        if isinstance(last, dict):
+            expected = str(last.get("expected_result", "") or "").strip()
 
     # Name must be a real name (not a placeholder)
     if len(name) < 8:
@@ -523,7 +570,9 @@ def _is_quality_tc(tc: dict) -> bool:
 
 def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
                            process_name: str, test_cases: list, source_filename: str) -> int:
-    """Index individual test cases for retrieval. Quality-filtered. Returns count indexed."""
+    """Index individual test cases for retrieval. Quality-filtered. Returns count indexed.
+    Each tc dict may carry a "feature_tags" list (taxonomy feature_ids) assigned
+    at generation time — persisted so impact analysis can find it by exact tag."""
     import time
     now = time.time()
     conn = _kb_sync_conn()
@@ -547,6 +596,9 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
         tc_type        = str(tc.get("test_type", "") or "")
         priority       = str(tc.get("priority", "") or "")
         proc           = process_name or ""
+        feature_tags   = tc.get("feature_tags") or []
+        if not isinstance(feature_tags, list):
+            feature_tags = []
 
         search_blob = " ".join(filter(None, [
             tc_name, proc, steps_text, preconditions, expected, module, release
@@ -556,11 +608,11 @@ def index_test_cases_sync(kb_entry_id: str, module: str, release: str,
             INSERT INTO kb_tc_index
             (kb_entry_id, module, release, process_name, tc_name, tc_type, priority,
              preconditions, steps_text, expected_result, test_data_raw, source_filename,
-             search_blob, created_at)
-            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+             search_blob, created_at, feature_tags)
+            VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         """, (kb_entry_id, module, release, proc, tc_name, tc_type, priority,
               preconditions, steps_text, expected, test_data, source_filename,
-              search_blob, now))
+              search_blob, now, json.dumps(feature_tags)))
         count += 1
     conn.commit()
     conn.close()
@@ -616,6 +668,63 @@ def search_test_cases_sync(query_text: str, module: str = "", limit: int = 10) -
 
     scored.sort(key=lambda x: -x[0])
     return [r for _, r in scored[:limit]]
+
+
+def get_full_tc_by_name_sync(tc_name: str, module: str = "") -> Optional[dict]:
+    """Resolve a semantic-search hit (tc_name + module) back to its full-detail
+    record in kb_tc_index (steps_text, preconditions, expected_result, test_data_raw).
+    Returns None if not indexed with full detail (e.g. never went through
+    index_test_cases_sync / the backfill script)."""
+    if not tc_name:
+        return None
+    conn = _kb_sync_conn()
+    try:
+        if module:
+            row = conn.execute(
+                "SELECT * FROM kb_tc_index WHERE tc_name=? AND module=? "
+                "ORDER BY created_at DESC LIMIT 1",
+                (tc_name, module),
+            ).fetchone()
+            if row:
+                return dict(row)
+        row = conn.execute(
+            "SELECT * FROM kb_tc_index WHERE tc_name=? ORDER BY created_at DESC LIMIT 1",
+            (tc_name,),
+        ).fetchone()
+        return dict(row) if row else None
+    except Exception as e:
+        logger.debug(f"get_full_tc_by_name_sync failed: {e}")
+        return None
+    finally:
+        conn.close()
+
+
+def find_tests_by_feature_tags_sync(module: str, feature_ids: list, limit: int = 20) -> list:
+    """Exact lookup of existing test cases tagged with any of feature_ids —
+    used by release impact analysis to map a change directly to the tests
+    that cover it, instead of a semantic-similarity guess. Returns
+    [] if no feature_ids given or none match (an empty result IS the signal
+    that this is a coverage gap, not a bug)."""
+    feature_ids = [f for f in (feature_ids or []) if f]
+    if not feature_ids:
+        return []
+    conn = _kb_sync_conn()
+    try:
+        clauses = " OR ".join(["feature_tags LIKE ?"] * len(feature_ids))
+        params = [f'%"{fid}"%' for fid in feature_ids]
+        query = f"SELECT * FROM kb_tc_index WHERE ({clauses})"
+        if module and module not in ("AUTO", "All", "Other", ""):
+            query += " AND module=?"
+            params.append(module)
+        query += " ORDER BY created_at DESC LIMIT ?"
+        params.append(limit)
+        rows = conn.execute(query, params).fetchall()
+        return [dict(r) for r in rows]
+    except Exception as e:
+        logger.debug(f"find_tests_by_feature_tags_sync failed: {e}")
+        return []
+    finally:
+        conn.close()
 
 
 def delete_kb_entry_index(kb_entry_id: str) -> None:
@@ -700,7 +809,7 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
         async with conn.execute("""
             SELECT job_id, job_type, status, progress, message, error,
                    created_at, completed_at, params_json, stats_json,
-                   output_excel_path, output_json_path, output_word_path
+                   output_excel_path, output_json_path, output_word_path, output_pdf_path
             FROM job_history
             WHERE user_id = ?
             ORDER BY created_at DESC
@@ -730,6 +839,7 @@ async def get_history_for_user(user_id: int, limit: int = 200) -> list:
             "has_excel": bool(r["output_excel_path"] and _os.path.exists(r["output_excel_path"])),
             "has_json":  bool(r["output_json_path"]  and _os.path.exists(r["output_json_path"])),
             "has_word":  bool(r["output_word_path"]  and _os.path.exists(r["output_word_path"])),
+            "has_pdf":   bool(r["output_pdf_path"]    and _os.path.exists(r["output_pdf_path"])),
         })
     return result
 

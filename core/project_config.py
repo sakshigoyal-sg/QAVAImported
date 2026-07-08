@@ -11,8 +11,13 @@ runtime from the UI — not hardcoded per client.
 """
 
 from __future__ import annotations
+import json
+import logging
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Optional
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -43,6 +48,13 @@ class ProjectConfig:
 
     # Whether this module uses 3PL/WMS external execution
     has_3pl: bool = False
+
+    # Real reference values for this client — e.g. {"Supplier": ["Acme Corp",
+    # "Global Metals Inc"], "Business Unit": ["US East Ops"]}. When set, test
+    # generation uses these specific values instead of inventing generic ones
+    # ("ABC Corp", "Vision Operations"). Filled from UI / API, persisted per
+    # client_name — see save_test_data_catalog / load_test_data_catalog below.
+    test_data_catalog: dict[str, list[str]] = field(default_factory=dict)
 
 
 # ── Oracle Fusion Inventory Management — applies to ALL clients ────────────────
@@ -176,5 +188,69 @@ def build_client_config(
         cfg.context_block = context_block
     if custom_keywords:
         cfg.custom_keywords = custom_keywords
+    if client_name:
+        catalog = load_test_data_catalog(client_name)
+        if catalog:
+            cfg.test_data_catalog = catalog
 
     return cfg
+
+
+# ── Per-client test data catalog ────────────────────────────────────────────
+# File-based, same pattern as other lightweight per-entity JSON stores in this
+# codebase (data/discovered_agents_<release>.json, release_ingestion_state.json).
+
+_CATALOG_DIR = Path(__file__).parent.parent / "data" / "test_data_catalogs"
+
+
+def _catalog_path(client_name: str) -> Path:
+    safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in client_name.strip())[:80]
+    return _CATALOG_DIR / f"{safe or 'default'}.json"
+
+
+def save_test_data_catalog(client_name: str, catalog: dict[str, list[str]]) -> None:
+    """Persist a client's reference-value catalog. Overwrites any existing one."""
+    if not client_name.strip():
+        raise ValueError("client_name is required to save a test data catalog")
+    _CATALOG_DIR.mkdir(parents=True, exist_ok=True)
+    clean = {
+        str(field).strip(): [str(v).strip() for v in values if str(v).strip()]
+        for field, values in (catalog or {}).items()
+        if str(field).strip() and values
+    }
+    _catalog_path(client_name).write_text(json.dumps(clean, indent=2))
+    logger.info("Test data catalog saved for client '%s': %d field(s)", client_name, len(clean))
+
+
+def load_test_data_catalog(client_name: str) -> dict[str, list[str]]:
+    """Return a client's saved catalog, or {} if none exists."""
+    path = _catalog_path(client_name)
+    if not path.exists():
+        return {}
+    try:
+        return json.loads(path.read_text())
+    except Exception as e:
+        logger.warning("Failed to load test data catalog for '%s': %s", client_name, e)
+        return {}
+
+
+def delete_test_data_catalog(client_name: str) -> bool:
+    path = _catalog_path(client_name)
+    if path.exists():
+        path.unlink()
+        return True
+    return False
+
+
+def build_catalog_prompt_block(catalog: dict[str, list[str]]) -> str:
+    """Render a client's catalog as an instruction block for the generation prompt."""
+    if not catalog:
+        return ""
+    lines = [
+        "\n\nCLIENT TEST DATA CATALOG (use these ACTUAL values instead of inventing "
+        "generic placeholders — every test_data value for a listed field must come "
+        "from this catalog, cycling through the values across test cases):"
+    ]
+    for field_name, values in catalog.items():
+        lines.append(f"  - {field_name}: {', '.join(values[:15])}")
+    return "\n".join(lines)

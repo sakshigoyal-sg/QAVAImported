@@ -194,15 +194,29 @@ def _call_groq(system: str, user: str, model: str, role: str = "") -> str:
 
 
 def _call_gemini(system: str, user: str, model: str, role: str = "") -> str:
-    import google.generativeai as genai
-    genai.configure(api_key=os.environ.get("GOOGLE_API_KEY", ""))
-    m = genai.GenerativeModel(
-        model_name=model or "gemini-1.5-flash",
+    from google import genai
+    from google.genai import types
+    client = genai.Client(api_key=os.environ.get("GOOGLE_API_KEY", ""))
+    model_name = model or "gemini-2.5-flash"
+    config_kwargs = dict(
         system_instruction=system,
+        max_output_tokens=max(_role_max_tokens(system, role), 16000),
     )
-    cfg = {"max_output_tokens": _role_max_tokens(system, role)}
-    resp = m.generate_content(user, generation_config=cfg)
-    return resp.text.strip()
+    if "2.5" in model_name:
+        config_kwargs["thinking_config"] = types.ThinkingConfig(thinking_budget=0)
+    resp = client.models.generate_content(
+        model=model_name,
+        contents=user,
+        config=types.GenerateContentConfig(**config_kwargs),
+    )
+    if resp.text is not None:
+        return resp.text.strip()
+    for candidate in (resp.candidates or []):
+        parts = getattr(getattr(candidate, "content", None), "parts", None) or []
+        for part in parts:
+            if getattr(part, "text", None):
+                return part.text.strip()
+    raise RuntimeError("Gemini returned an empty response")
 
 
 def _call_openrouter(system: str, user: str, model: str, role: str = "") -> str:

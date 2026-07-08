@@ -32,18 +32,45 @@ _STATE_FILE = Path(__file__).parent.parent.parent.parent / "data" / "release_ing
 # Oracle uses consistent URL patterns: /<product>/cloud/readiness/<release>/<module>/
 
 _RELEASE_SOURCES: dict[str, list[tuple]] = {
+    # 26B/26C use Oracle's Cloud Readiness "What's New" pages — the ONLY pattern
+    # that still serves real per-release feature text. The old
+    # /<product>/<release>/release-guide/ URLs all silently redirect to
+    # release-less landing pages now (confirmed live 2026-07-08: every catalogued
+    # URL 302'd to a generic index — the ingested "26B" KB content was actually
+    # current-release boilerplate). Pattern verified live:
+    #   docs.oracle.com/en/cloud/saas/readiness/<pillar>/<rel>/<module-slug>/index.html
+    # Unverified sibling-slug guesses are safe to include: the release-mismatch
+    # guard skips (never ingests) anything that redirects out of the release.
+    "26C": [
+        ("Financials 26C What's New",     "Finance",       "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/index.html"),
+        ("Self-Service Fin 26C What's New","Finance",      "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssfin26c/index.html"),
+        ("Projects 26C What's New",       "Projects",      "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/index.html"),
+        ("Risk Mgmt 26C What's New",      "Finance",       "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/risk26c/index.html"),
+        ("Inventory 26C What's New",      "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/inv26c/index.html"),
+        ("Procurement 26C What's New",    "Procurement",   "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/index.html"),
+        ("Maintenance 26C What's New",    "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/maint26c/index.html"),
+        ("Demand Mgmt 26C What's New",    "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/demand26c/index.html"),
+        ("Order Mgmt 26C What's New",     "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/om26c/index.html"),
+        ("Manufacturing 26C What's New",  "Manufacturing", "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/index.html"),
+        ("Payroll 26C What's New",        "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/index.html"),
+        ("Absence 26C What's New",        "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/amg-26c/index.html"),
+        ("Time & Labor 26C What's New",   "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/tila-26c/index.html"),
+        ("Recruiting 26C What's New",     "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/index.html"),
+        ("Global HR 26C What's New",      "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/ghr-26c/index.html"),
+    ],
     "26B": [
-        ("Financials Release Guide",     "Finance",         "https://docs.oracle.com/en/cloud/saas/financials/26b/release-guide/"),
-        ("HCM Release Guide",            "HCM",             "https://docs.oracle.com/en/cloud/saas/human-resources/26b/release-guide/"),
-        ("Procurement Release Guide",    "Procurement",     "https://docs.oracle.com/en/cloud/saas/procurement/26b/release-guide/"),
-        ("SCM Release Guide",            "SCM",             "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26b/release-guide/"),
-        ("Projects Release Guide",       "Projects",        "https://docs.oracle.com/en/cloud/saas/project-portfolio-management/26b/release-guide/"),
-        ("CX Sales Release Guide",       "CX",              "https://docs.oracle.com/en/cloud/saas/sales/26b/release-guide/"),
-        ("CX Service Release Guide",     "CX",              "https://docs.oracle.com/en/cloud/saas/service/26b/release-guide/"),
-        ("Financials 26B Docs",          "Finance",         "https://docs.oracle.com/en/cloud/saas/financials/26b/"),
-        ("HCM 26B Docs",                 "HCM",             "https://docs.oracle.com/en/cloud/saas/human-resources/26b/"),
-        ("SCM 26B Docs",                 "SCM",             "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26b/"),
-        ("Projects 26B Docs",            "Projects",        "https://docs.oracle.com/en/cloud/saas/project-portfolio-management/26b/"),
+        ("Financials 26B What's New",     "Finance",       "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html"),
+        ("Projects 26B What's New",       "Projects",      "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/ppm26b/index.html"),
+        ("Inventory 26B What's New",      "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/index.html"),
+        ("Procurement 26B What's New",    "Procurement",   "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/index.html"),
+        ("Maintenance 26B What's New",    "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/maint26b/index.html"),
+        ("Order Mgmt 26B What's New",     "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/om26b/index.html"),
+        ("Manufacturing 26B What's New",  "Manufacturing", "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html"),
+        ("Payroll 26B What's New",        "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/payr-26b/index.html"),
+        ("Absence 26B What's New",        "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/amg-26b/index.html"),
+        ("Time & Labor 26B What's New",   "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/index.html"),
+        ("Recruiting 26B What's New",     "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/index.html"),
+        ("Global HR 26B What's New",      "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/ghr-26b/index.html"),
     ],
     "26A": [
         ("Financials 26A Release Guide", "Finance",         "https://docs.oracle.com/en/cloud/saas/financials/26a/release-guide/"),
@@ -85,13 +112,22 @@ _REQUEST_DELAY   = 2.0   # seconds between requests (polite crawling)
 _REQUEST_TIMEOUT = 20    # seconds
 
 # ── AI agent pattern detection ────────────────────────────────────────────────
+# Real Oracle agent names are Title Case, 1-4 words ("Payables Agent", "Ledger
+# Agent", "Source-to-Settle Assurance Advisor"). Each captured word must itself
+# start with a capital letter and contain no whitespace/punctuation, so the
+# match can never cross a sentence or paragraph boundary — the previous
+# `[A-Z][a-zA-Z\s]+` was greedy across `\s` (which matches newlines too),
+# so on a long page it would span from one capital letter all the way to the
+# LAST "Agent" mention in the document, gluing unrelated sentence fragments
+# into garbage names like "S New Adopt Redwood Fusion Ai Ai Agent".
+_TITLE_WORD = r"[A-Z][a-zA-Z\-]*"
+_SEP = r"[ \t]+"  # same-line whitespace only — \s would also match \n and glue
+                  # a heading on one line to unrelated capitalized words below it
 _AI_AGENT_PATTERNS = [
-    r"([A-Z][a-zA-Z\s]+ Agent)",
-    r"([A-Z][a-zA-Z\s]+ Advisor)",
-    r"([A-Z][a-zA-Z\s]+ Assistant)",
-    r"AI[- ](powered|driven|enabled)\s+([A-Z][a-zA-Z\s]+)",
-    r"autonomous[ly]?\s+([a-z][a-zA-Z\s]+)",
-    r"agentic\s+([a-z][a-zA-Z\s]+)",
+    rf"\b({_TITLE_WORD}(?:{_SEP}{_TITLE_WORD}){{0,3}}{_SEP}Agent)\b",
+    rf"\b({_TITLE_WORD}(?:{_SEP}{_TITLE_WORD}){{0,3}}{_SEP}Advisor)\b",
+    rf"\b({_TITLE_WORD}(?:{_SEP}{_TITLE_WORD}){{0,3}}{_SEP}Assistant)\b",
+    rf"AI[- ](?:powered|driven|enabled){_SEP}({_TITLE_WORD}(?:{_SEP}{_TITLE_WORD}){{0,3}})",
 ]
 
 _OPT_IN_KEYWORDS = ["opt-in", "opt in", "enable feature", "feature opt", "requires configuration", "must enable"]
@@ -115,8 +151,14 @@ def _save_state(state: dict) -> None:
 
 
 def is_release_ingested(oracle_release: str) -> bool:
+    """True only if the release was ingested WITH content. A run that fetched
+    0 pages (e.g. an upcoming release whose Oracle docs URLs are not live yet)
+    does not count — the weekly check will keep retrying until content lands."""
     state = _load_state()
-    return oracle_release.upper() in state.get("ingested_releases", {})
+    rec = state.get("ingested_releases", {}).get(oracle_release.upper())
+    if not rec:
+        return False
+    return (rec.get("pages_fetched", 0) or 0) > 0 or (rec.get("chunks_created", 0) or 0) > 0
 
 
 def get_ingestion_state() -> dict:
@@ -126,12 +168,27 @@ def get_ingestion_state() -> dict:
 # ── Fetching & parsing ────────────────────────────────────────────────────────
 
 def _fetch(url: str, client: httpx.Client) -> Optional[str]:
+    html, _final = _fetch_with_final_url(url, client)
+    return html
+
+
+def _fetch_with_final_url(url: str, client: httpx.Client) -> tuple:
+    """Fetch a URL following redirects; returns (html, final_url).
+
+    The final URL matters: Oracle silently redirects stale release-guide URLs to
+    the CURRENT release under a possibly renamed product slug (confirmed live:
+    .../supply-chain-management/26b/release-guide/ → 302 →
+    .../supply-chain-and-manufacturing/26c/index.html). Callers must check the
+    final URL still belongs to the requested release, or they will ingest
+    current-release content mislabeled as the older release."""
     try:
         r = client.get(url, headers=_HEADERS, timeout=_REQUEST_TIMEOUT, follow_redirects=True)
-        return r.text if r.status_code == 200 else None
+        if r.status_code == 200:
+            return r.text, str(r.url)
+        return None, str(r.url)
     except Exception as e:
         logger.debug("[ReleaseIngester] Fetch failed %s: %s", url, e)
-        return None
+        return None, url
 
 
 def _parse_html(html: str, url: str) -> Optional[dict]:
@@ -165,6 +222,63 @@ def _parse_html(html: str, url: str) -> Optional[dict]:
         return None
 
 
+# ── Depth-1 content-link discovery ─────────────────────────────────────────────
+# The catalogued release-guide URLs are landing/TOC pages: confirmed live, a full
+# 26B ingestion fetched 10 pages and produced ZERO content chunks, because the
+# landing page's own text is navigational boilerplate. The actual feature text
+# lives one level deeper (per-chapter/per-feature pages the TOC links to). These
+# constants bound the crawl: same docs.oracle.com host, same release path, and a
+# hard per-landing-page cap so one TOC can't fan out into hundreds of requests.
+_MAX_CHILD_LINKS_PER_PAGE = 12
+_MAX_PAGES_PER_SOURCE = 15  # BFS page budget per catalogued source URL
+_CHILD_LINK_SKIP = re.compile(
+    r"(\.pdf|\.zip|\.png|\.jpg|\.xlsx?|\.docx?|\.pptx?|\.csv|/index\.html?$|#|mailto:|javascript:)", re.I)
+
+
+def _discover_content_links(html: str, base_url: str) -> list:
+    """Return up to _MAX_CHILD_LINKS_PER_PAGE absolute same-release child-page URLs
+    found on a landing/TOC page, deepest-path-first (deeper = more likely to be a
+    real content page rather than another TOC layer)."""
+    try:
+        from bs4 import BeautifulSoup
+        from urllib.parse import urljoin, urlparse
+        soup = BeautifulSoup(html, "html.parser")
+        base_parsed = urlparse(base_url)
+        base_path = base_parsed.path.rstrip("/")
+        # If the base URL ends in a filename (e.g. .../26c/index.html after a
+        # redirect), scope children to its directory, not the file itself.
+        if base_path.rsplit("/", 1)[-1].count("."):
+            base_path = base_path.rsplit("/", 1)[0]
+        found, seen = [], set()
+        for a in soup.find_all("a", href=True):
+            href = a["href"].strip()
+            if not href:
+                continue
+            absolute = urljoin(base_url, href)
+            # Filter on the RESOLVED path, not the raw href — a relative
+            # "index.html" href doesn't match the /index.html$ pattern until
+            # it's joined to the base URL.
+            if _CHILD_LINK_SKIP.search(absolute):
+                continue
+            p = urlparse(absolute)
+            # Same host, strictly under the landing page's own release path
+            if p.netloc != base_parsed.netloc:
+                continue
+            if not p.path.startswith(base_path + "/"):
+                continue
+            clean = f"{p.scheme}://{p.netloc}{p.path}"
+            if clean in seen or clean.rstrip("/") == base_url.rstrip("/"):
+                continue
+            seen.add(clean)
+            found.append(clean)
+        # Deeper paths first — most likely to be leaf content pages
+        found.sort(key=lambda u: u.count("/"), reverse=True)
+        return found[:_MAX_CHILD_LINKS_PER_PAGE]
+    except Exception as e:
+        logger.debug("[ReleaseIngester] Link discovery failed for %s: %s", base_url, e)
+        return []
+
+
 def _extract_ai_agents(text: str, module: str, oracle_release: str, source_url: str) -> list[dict]:
     """Extract AI agent mentions from page text."""
     agents = []
@@ -172,9 +286,18 @@ def _extract_ai_agents(text: str, module: str, oracle_release: str, source_url: 
     text_lower = text.lower()
 
     for pattern in _AI_AGENT_PATTERNS:
-        for m in re.finditer(pattern, text, re.IGNORECASE):
+        # No IGNORECASE: the whole point of requiring [A-Z]-led words is to
+        # only capture genuine Title Case proper nouns. IGNORECASE silently
+        # turned that into "any letter", so any lowercase filler word ("the",
+        # "by", "automatically") satisfied it too — the actual source of the
+        # garbage multi-word names, not the \s-across-newlines issue alone.
+        for m in re.finditer(pattern, text):
             name = m.group(1).strip() if m.lastindex >= 1 else m.group(0).strip()
             name = re.sub(r"\s+", " ", name).title()
+            # A sentence-initial word right before the real name is still
+            # capitalized ("The Payables Agent") — strip common leading
+            # filler so it dedupes against the bare "Payables Agent" match.
+            name = re.sub(r"^(?:The|This|That|New|Its|Our|Your|A|An)\s+", "", name)
             if len(name) < 5 or len(name) > 60 or name.lower() in seen_names:
                 continue
             seen_names.add(name.lower())
@@ -210,6 +333,95 @@ def _extract_ai_agents(text: str, module: str, oracle_release: str, source_url: 
 
 def _url_hash(url: str) -> str:
     return hashlib.sha256(url.encode()).hexdigest()[:16]
+
+
+# ── Structural feature extraction ─────────────────────────────────────────────
+# Text-diffing release notes with an LLM (the old approach in release_engine.py)
+# re-interprets prose every comparison and drifts between runs. Instead, extract
+# each release's features into a structured record ONCE at ingestion time, tag
+# it with a canonical feature_id via the taxonomy, and let release comparisons
+# do a deterministic set-diff against those records. Quality of this one-time
+# extraction matters more than the (cheap, frequent) diff step downstream, so
+# this always calls Claude directly rather than the general provider cascade.
+
+_STRUCT_FEATURE_MODEL = "claude-opus-4-6"
+
+_STRUCT_FEATURE_SYSTEM = """You extract structured feature records from an Oracle Fusion Cloud release notes page.
+Return ONLY a JSON array (no prose, no markdown fences). Each element:
+{
+  "feature_name": "short canonical name of the feature, e.g. 'Invoice Approval Rules'",
+  "change_type": "new | enhanced | deprecated | removed",
+  "description": "1-2 sentence description of what changed and why it matters for testing",
+  "opt_in_required": true or false
+}
+Extract every distinct feature mentioned — do not merge unrelated features into one record.
+If the page has no distinct features (e.g. it is a navigation/index page), return []."""
+
+
+def _extract_structured_features(text: str, module: str, release: str) -> list[dict]:
+    """Best-effort structured extraction via a direct Claude call. Returns []
+    on any failure (missing key, API error, bad JSON) — structural diffing
+    then falls back to the existing text-diff path, it never crashes."""
+    import os
+
+    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+    if not api_key or not text.strip():
+        return []
+
+    try:
+        import anthropic
+        client = anthropic.Anthropic(api_key=api_key, timeout=120.0)
+        response = client.messages.create(
+            model=_STRUCT_FEATURE_MODEL,
+            max_tokens=4096,
+            system=_STRUCT_FEATURE_SYSTEM,
+            messages=[{"role": "user", "content": f"Module: {module}\nRelease: {release}\n\n{text[:6000]}"}],
+        )
+        raw = response.content[0].text.strip()
+        raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
+        records = json.loads(raw)
+        if not isinstance(records, list):
+            return []
+        cleaned = []
+        for r in records:
+            if not isinstance(r, dict) or not r.get("feature_name"):
+                continue
+            cleaned.append({
+                "feature_name":    str(r.get("feature_name", "")).strip()[:150],
+                "change_type":     str(r.get("change_type", "enhanced")).strip().lower(),
+                "description":     str(r.get("description", "")).strip()[:500],
+                "opt_in_required": bool(r.get("opt_in_required", False)),
+            })
+        return cleaned
+    except Exception as exc:
+        logger.debug("[ReleaseIngester] Structured feature extraction failed for %s/%s: %s",
+                     module, release, exc)
+        return []
+
+
+def _save_structural_features(release: str, module_features: dict[str, list[dict]]) -> None:
+    """Persist tagged structural feature records to data/release_features/{release}.json
+    so release_engine.compare_releases() can set-diff two releases deterministically."""
+    from core.oracle_intelligence.feature_taxonomy import FeatureTaxonomy
+
+    out_dir = Path(__file__).parent.parent.parent.parent / "data" / "release_features"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_path = out_dir / f"{release.upper()}.json"
+
+    taxonomy = FeatureTaxonomy()
+    tagged: dict[str, list[dict]] = {}
+    for module, features in module_features.items():
+        rows = []
+        for feat in features:
+            feature_id = taxonomy.register(module, feat["feature_name"], release)
+            if not feature_id:
+                continue
+            rows.append({**feat, "feature_id": feature_id})
+        if rows:
+            tagged[module] = rows
+
+    out_path.write_text(json.dumps(tagged, indent=2))
+    logger.info("[ReleaseIngester] Structural features saved: %s (%d modules)", out_path.name, len(tagged))
 
 
 # ── Main ingestion function ───────────────────────────────────────────────────
@@ -256,24 +468,42 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
         _vector_available = False
 
     with httpx.Client(timeout=_REQUEST_TIMEOUT) as client:
-        for label, module_code, url in sources:
-            vh = _url_hash(url)
+
+        def _ingest_one_page(page_url: str, module_code: str) -> tuple:
+            """Fetch + parse + accumulate + index one page. Returns
+            (html, final_url) for child-link discovery by the caller —
+            (None, None) on any skip/failure."""
+            vh = _url_hash(page_url)
             if not force and vh in already_done:
                 stats["pages_skipped"] += 1
-                continue
+                return None, None
 
             time.sleep(_REQUEST_DELAY)
-            logger.info("[ReleaseIngester] Fetching %s — %s", release_upper, url)
-            html = _fetch(url, client)
+            logger.info("[ReleaseIngester] Fetching %s — %s", release_upper, page_url)
+            html, final_url = _fetch_with_final_url(page_url, client)
             if not html:
-                logger.warning("[ReleaseIngester] Could not fetch %s", url)
+                logger.warning("[ReleaseIngester] Could not fetch %s", page_url)
                 stats["errors"] += 1
-                continue
+                return None, None
 
-            page = _parse_html(html, url)
+            # Release-mismatch guard: Oracle redirects stale release URLs to the
+            # CURRENT release (confirmed live for 26B → a 26C landing page).
+            # Ingesting that would store wrong-release content labeled as
+            # release_upper — the exact silent corruption found in the 26B KB.
+            release_slug = release_upper.lower()
+            if release_slug not in final_url.lower():
+                logger.warning(
+                    "[ReleaseIngester] %s redirected outside release %s (→ %s) — skipping "
+                    "to avoid ingesting wrong-release content.",
+                    page_url, release_upper, final_url)
+                stats["pages_skipped"] += 1
+                already_done.add(vh)  # don't retry a permanently-redirected URL every run
+                return None, None
+
+            page = _parse_html(html, final_url)
             if not page:
                 stats["pages_skipped"] += 1
-                continue
+                return html, final_url  # unparseable body, but its links may still be useful
 
             stats["pages_fetched"] += 1
             full_text = f"{page['title']}. {page['breadcrumb']}. {page['text']}"
@@ -282,7 +512,7 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
             all_module_texts.setdefault(module_code, []).append(full_text[:4000])
 
             # Extract AI agents
-            agents = _extract_ai_agents(page["text"], module_code, release_upper, url)
+            agents = _extract_ai_agents(page["text"], module_code, release_upper, page_url)
             discovered_agents.extend(agents)
             stats["ai_agents_discovered"] += len(agents)
 
@@ -299,7 +529,7 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
                                 "embedding": emb,
                                 "text":      chunk,
                                 "metadata":  {
-                                    "url":            url,
+                                    "url":            final_url,
                                     "url_hash":       vh,
                                     "title":          page["title"],
                                     "breadcrumb":     page["breadcrumb"],
@@ -314,10 +544,36 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
                         upsert_chunks(COLLECTION_ORACLE, docs)
                         stats["chunks_created"] += len(docs)
                 except Exception as e:
-                    logger.warning("[ReleaseIngester] ChromaDB upsert failed for %s: %s", url, e)
+                    logger.warning("[ReleaseIngester] ChromaDB upsert failed for %s: %s", page_url, e)
                     stats["errors"] += 1
 
             already_done.add(vh)
+            return html, final_url
+
+        for label, module_code, url in sources:
+            # Bounded BFS from each catalogued landing page. Oracle's readiness
+            # "What's New" pages are a CHAIN — the module index links to the first
+            # feature page, and each feature page links to the next (confirmed
+            # live: inv26c/index.html → ...f46484.htm → ...f46487.htm) — so a
+            # single depth-1 hop would only ever capture the first feature. BFS
+            # with a per-source page budget walks the whole chain; the
+            # release-mismatch guard within _ingest_one_page stops any hop that
+            # leaves the requested release.
+            queue = [url]
+            visited: set = set()
+            pages_budget = _MAX_PAGES_PER_SOURCE
+            while queue and pages_budget > 0:
+                current = queue.pop(0)
+                if current in visited:
+                    continue
+                visited.add(current)
+                html, final_url = _ingest_one_page(current, module_code)
+                if not html:
+                    continue
+                pages_budget -= 1
+                for child_url in _discover_content_links(html, final_url):
+                    if child_url not in visited:
+                        queue.append(child_url)
 
     # ── Save KB entries per module ────────────────────────────────────────────
     if all_module_texts:
@@ -327,6 +583,20 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
         except Exception as e:
             logger.error("[ReleaseIngester] KB save failed: %s", e)
             stats["errors"] += 1
+
+        # ── Structured feature extraction (enables structural release diffing
+        # and impact→existing-test mapping downstream) ──────────────────────
+        try:
+            structural: dict[str, list[dict]] = {}
+            for module, texts in all_module_texts.items():
+                feats = _extract_structured_features("\n\n".join(texts), module, release_upper)
+                if feats:
+                    structural[module] = feats
+            if structural:
+                _save_structural_features(release_upper, structural)
+                stats["structured_features_extracted"] = sum(len(v) for v in structural.values())
+        except Exception as e:
+            logger.warning("[ReleaseIngester] Structured feature extraction pass failed: %s", e)
 
     # ── Save discovered agents to JSON ────────────────────────────────────────
     if discovered_agents:
@@ -371,7 +641,12 @@ def _save_kb_entries(release: str, module_texts: dict[str, list[str]], agents: l
         agents_by_module.setdefault(ag["module"], []).append(ag)
 
     for module, texts in module_texts.items():
-        combined = "\n\n".join(texts)[:8000]
+        # Fair-share the cap across pages instead of first-pages-win: with the
+        # BFS crawl the first pages are the TOC/title/legal boilerplate, and a
+        # naive join[:8000] filled the entire KB entry before any real feature
+        # page's text was reached (confirmed on a live 15-page 26B ingestion).
+        per_page = max(500, 12000 // max(len(texts), 1))
+        combined = "\n\n".join(t[:per_page] for t in texts)[:12000]
         module_agents = agents_by_module.get(module, [])
 
         kb_id   = str(uuid.uuid4())

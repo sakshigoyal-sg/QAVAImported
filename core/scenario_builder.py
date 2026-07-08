@@ -15,11 +15,11 @@ Platform services used (all mandatory per Shared Services Contract):
   - EvaluationEngine  — auto-score the generated scenario
 
 Scenario types and their module chains:
-  P2P  (Procure-to-Pay):   Purchasing → Payables → Cash Management
-  H2R  (Hire-to-Retire):   Core HR → Payroll → Benefits → Absence Management
-  O2C  (Order-to-Cash):    Order Management → Receivables → Cash Management
-  R2R  (Record-to-Report): General Ledger → Intercompany → Financial Reporting
-  S2P  (Source-to-Pay):    Sourcing → Purchasing → Payables
+  P2P  (Procure-to-Pay):   Purchasing → Receiving → Accounts Payable → Cash Management → General Ledger
+  H2R  (Hire-to-Retire):   Recruiting → Global Human Resources → Benefits → Compensation → Payroll → General Ledger
+  O2C  (Order-to-Cash):    Order Management → Inventory Management → Accounts Receivable → Cash Management → General Ledger
+  R2R  (Record-to-Report): Accounts Payable → Accounts Receivable → Fixed Assets → General Ledger → Intercompany Processing → Financial Consolidation → Financial Reporting
+  S2P  (Source-to-Pay):    Sourcing → Supplier Management → Procurement Contracts → Purchasing → Receiving → Accounts Payable → Cash Management → General Ledger
 """
 import logging
 import time
@@ -40,62 +40,113 @@ logger = logging.getLogger(__name__)
 E2E_CHAINS: Dict[str, Dict] = {
     "P2P": {
         "name": "Procure-to-Pay",
-        "modules": ["Purchasing", "Payables", "Cash Management"],
-        "description": "End-to-end procurement cycle from requisition through payment",
+        "modules": [
+            "Purchasing",
+            "Receiving",
+            "Accounts Payable",
+            "Cash Management",
+            "General Ledger",
+        ],
+        "description": "End-to-end procurement cycle from requisition through payment and GL posting",
         "key_checkpoints": [
-            "Purchase Requisition approved",
-            "Purchase Order created and approved",
-            "Goods/Services received",
-            "Supplier invoice matched and validated",
-            "Payment processed and reconciled",
+            "Purchase requisition created and approved — budget check passed",
+            "Purchase order created from approved requisition, approved, and dispatched to supplier",
+            "Goods or services received — receipt created in Receiving workbench, quantity and quality verified",
+            "3-way match completed: PO, receipt, and supplier invoice reconciled in Accounts Payable",
+            "Invoice approved — holds resolved, payment terms and due date confirmed",
+            "Payment batch created and processed (EFT/BACS/cheque) — supplier remittance sent",
+            "GL accounting entries posted — AP subledger transferred to General Ledger, liability recognised",
+            "Bank statement imported and payment cleared in Cash Management — reconciliation complete",
         ],
     },
     "H2R": {
         "name": "Hire-to-Retire",
-        "modules": ["Core HR", "Payroll", "Benefits", "Absence Management"],
-        "description": "Employee lifecycle from onboarding through separation",
+        "modules": [
+            "Recruiting",
+            "Global Human Resources",
+            "Benefits",
+            "Compensation",
+            "Payroll",
+            "General Ledger",
+        ],
+        "description": "Employee lifecycle from recruitment and onboarding through separation and final pay",
         "key_checkpoints": [
-            "Employee record created",
-            "Benefits enrollment completed",
-            "First payroll processed correctly",
-            "Absence recorded and approved",
-            "Termination processed and final pay calculated",
+            "Job requisition created and approved — posted to job boards via Recruiting",
+            "Candidate selected, offer letter issued, and offer accepted",
+            "New hire record created in Global Human Resources — personal details, employment record, and position assignment complete",
+            "Benefits enrollment completed — health, pension, and voluntary deductions elected within enrolment window",
+            "Compensation grade, salary, and allowances assigned — approved by line manager",
+            "First payroll run processed — earnings, deductions, tax, and net pay validated",
+            "Payroll costing entries generated and transferred to General Ledger — cost centre allocations verified",
+            "Termination initiated — final pay calculated, statutory deductions applied, benefits end-dated, system access revoked",
         ],
     },
     "O2C": {
         "name": "Order-to-Cash",
-        "modules": ["Order Management", "Receivables", "Cash Management"],
-        "description": "Sales cycle from customer order through cash receipt",
+        "modules": [
+            "Order Management",
+            "Inventory Management",
+            "Accounts Receivable",
+            "Cash Management",
+            "General Ledger",
+        ],
+        "description": "Sales cycle from customer order through fulfilment, AR invoicing, cash receipt, and GL posting",
         "key_checkpoints": [
-            "Sales order created and approved",
-            "Shipment confirmed",
-            "Invoice generated and sent",
-            "Customer payment received and applied",
-            "Reconciliation completed",
+            "Sales order created, priced, and approved — credit check passed, pricing rules applied",
+            "Inventory availability confirmed — reservation created against sales order line in Inventory Management",
+            "Pick released — goods picked and packed, shipment confirmed in Shipping Workbench, delivery note generated",
+            "AutoInvoice import program run — AR invoice generated from fulfilled Order Management lines",
+            "AR invoice reviewed, tax lines validated, invoice approved and sent to customer",
+            "Customer payment received — payment applied against open AR invoice, invoice status closed",
+            "Revenue recognised — AR subledger accounting transferred to General Ledger, revenue and COGS posted",
+            "Bank statement imported and customer receipt reconciled in Cash Management",
         ],
     },
     "R2R": {
         "name": "Record-to-Report",
-        "modules": ["General Ledger", "Intercompany", "Financial Reporting"],
-        "description": "Accounting cycle from journal entry through financial close",
+        "modules": [
+            "Accounts Payable",
+            "Accounts Receivable",
+            "Fixed Assets",
+            "General Ledger",
+            "Intercompany Processing",
+            "Financial Consolidation",
+            "Financial Reporting",
+        ],
+        "description": "Accounting period close from sub-ledger sweep through consolidated financial reporting",
         "key_checkpoints": [
-            "Journal entries posted",
-            "Intercompany eliminations completed",
-            "Trial balance balanced",
-            "Period closed successfully",
-            "Financial reports generated",
+            "All AP invoices approved — AP subledger accounting entries created and period closed",
+            "All AR invoices and receipts processed — AR subledger accounting transferred to General Ledger",
+            "Fixed asset additions, retirements, and depreciation run — asset accounting entries posted",
+            "Manual journal entries created, reviewed, and approved — posted to General Ledger",
+            "Intercompany transactions reconciled — elimination entries posted across legal entities",
+            "Trial balance reviewed — all accounts reconciled, discrepancies investigated and resolved",
+            "GL period closed — posting prevented, close status confirmed across all ledgers",
+            "Consolidated financial statements generated — income statement, balance sheet, and cash flow report",
         ],
     },
     "S2P": {
         "name": "Source-to-Pay",
-        "modules": ["Sourcing", "Purchasing", "Payables"],
-        "description": "Extended procurement from sourcing events through payment",
+        "modules": [
+            "Sourcing",
+            "Supplier Management",
+            "Procurement Contracts",
+            "Purchasing",
+            "Receiving",
+            "Accounts Payable",
+            "Cash Management",
+            "General Ledger",
+        ],
+        "description": "Extended procurement from sourcing event through contract, purchase order, receipt, payment, and GL posting",
         "key_checkpoints": [
-            "Sourcing event created and published",
-            "Supplier responses evaluated",
-            "Contract awarded and PO created",
-            "Invoice processed against contract",
-            "Payment reconciled",
+            "Sourcing event (RFQ/RFP) created, published, and supplier responses collected",
+            "Supplier responses evaluated and scored — award decision made and communicated",
+            "Supplier onboarded in Supplier Management — bank details, payment terms, and tax registration confirmed",
+            "Procurement contract created from award — pricing, terms, validity period, and spend thresholds defined",
+            "Purchase order created against contract — approved and dispatched to supplier",
+            "Goods or services received — receipt created in Receiving, matched to PO line (2-way or 3-way match)",
+            "Supplier invoice matched to contract, PO, and receipt in Accounts Payable — approved, no holds",
+            "Payment processed and cleared — GL accounting entries posted, payment reconciled in Cash Management",
         ],
     },
 }
@@ -215,20 +266,36 @@ class ScenarioBuilder:
                                         entity_type_filter=EntityType.TEST_CASE)
                 mod_tcs.extend(tcs)
 
+            # Fallback: if KG has nothing, search KB JSON files directly
+            if not mod_tcs:
+                mod_tcs = self._kb_json_fallback(mod_name, release)
+
             # Take top 2 positive TCs per module for the scenario chain
             positives = [tc for tc in mod_tcs
                          if tc.get("props", {}).get("tc_type", "").lower() in ("positive", "")][:2]
+            # KB JSON fallback entries use test_type instead of props.tc_type
+            if not positives:
+                positives = [tc for tc in mod_tcs
+                             if tc.get("test_type", "").lower() in ("positive", "")][:2]
 
             for tc in positives:
+                tc_name = tc.get("name") or tc.get("tc_name", "")
+                if not tc_name:
+                    continue
+                tc_id_val = (tc.get("props", {}).get("tc_id")
+                             or tc.get("tc_id", tc.get("id", "")))
+                # Build a rich action from the KB TC's actual steps, not just the name
+                action_text = self._expand_tc_to_action(tc, mod_name, tc_name)
+                expected_text = self._extract_tc_expected(tc)
                 steps.append(E2EStep(
                     step_number=step_num,
                     module=mod_name,
-                    action=tc["name"],
-                    expected=f"Successful completion — proceed to next module checkpoint",
-                    test_case_id=tc.get("props", {}).get("tc_id", tc["id"]),
+                    action=action_text,
+                    expected=expected_text,
+                    test_case_id=tc_id_val,
                     is_generated=False,
                 ))
-                source_tcs.append({"tc_name": tc["name"], "module": mod_name})
+                source_tcs.append({"tc_name": tc_name, "module": mod_name})
                 step_num += 1
 
         # ── Phase 2: AI gap-filling for modules with no KB TCs ─────────────────
@@ -320,6 +387,68 @@ class ScenarioBuilder:
             release=release,
         )
 
+    def _expand_tc_to_action(self, tc: dict, module: str, tc_name: str) -> str:
+        """
+        Build a rich, detailed action string from a KB TC's step list.
+        Falls back to tc_name if no steps are available.
+        """
+        steps_list = tc.get("steps", [])
+        if not steps_list or not isinstance(steps_list, list):
+            # KB JSON fallback TCs have steps in a list; KG entities have nothing
+            return tc_name
+
+        # Combine the first 3 steps into a coherent action narrative
+        parts = []
+        for s in steps_list[:3]:
+            if isinstance(s, dict):
+                action = s.get("action", "")
+                nav    = s.get("navigation_path", "")
+                if nav and nav not in action:
+                    parts.append(f"{action} ({nav})")
+                elif action:
+                    parts.append(action)
+        if parts:
+            return " → ".join(parts)
+        return tc_name
+
+    def _extract_tc_expected(self, tc: dict) -> str:
+        """
+        Extract the final expected result from a KB TC's last step.
+        """
+        steps_list = tc.get("steps", [])
+        if steps_list and isinstance(steps_list, list):
+            last = steps_list[-1]
+            if isinstance(last, dict):
+                er = last.get("expected_result", "")
+                if er:
+                    return er
+        # Fallback to TC-level expected outcome
+        return (tc.get("expected_final_outcome")
+                or tc.get("expected_result")
+                or "Transaction completes successfully — proceed to next module")
+
+    def _kb_json_fallback(self, mod_name: str, release: str) -> List[dict]:
+        """
+        Search KB JSON files directly when the KG has no entities for a module.
+        Returns test case dicts in the same shape as KB entry test_cases lists.
+        """
+        try:
+            from core.knowledge_base import KnowledgeBase
+            kb = KnowledgeBase()
+            entries = kb.retrieve_test_examples(mod_name, release, limit=3)
+            tcs: List[dict] = []
+            for entry in entries:
+                for tc in entry.get("test_cases", []):
+                    tc_name = tc.get("tc_name", "")
+                    if tc_name and len(tc_name) >= 5:
+                        tcs.append(tc)
+                if len(tcs) >= 4:
+                    break
+            return tcs
+        except Exception as e:
+            logger.debug("KB JSON fallback failed for module '%s': %s", mod_name, e)
+            return []
+
     def _ai_fill_gaps(
         self,
         chain_def: dict,
@@ -348,16 +477,41 @@ class ScenarioBuilder:
             )
 
             covered_summary = "\n".join(f"- {s.module}: {s.action}" for s in existing_steps[:5])
-            user_prompt = (
-                f"Build E2E test steps for: {chain_def['name']}\n"
-                f"All modules in scope: {', '.join(all_modules)}\n"
-                f"Gaps (no KB test cases found): {', '.join(gap_modules) if gap_modules else 'None — enrich existing steps'}\n"
-                f"Oracle release: {release or 'Latest'}\n"
-                f"Already covered:\n{covered_summary}\n\n"
-                f"Key business checkpoints to validate:\n"
-                + "\n".join(f"- {cp}" for cp in chain_def.get("key_checkpoints", []))
-                + "\n\nReturn JSON: {\"steps\": [{\"module\": str, \"action\": str, \"expected\": str}]}"
-            )
+            gap_list = ", ".join(gap_modules) if gap_modules else "None — enrich all existing steps with more depth"
+            checkpoints = "\n".join(f"  {i+1}. {cp}" for i, cp in enumerate(chain_def.get("key_checkpoints", [])))
+
+            user_prompt = f"""You are an Oracle Fusion senior QA architect. Generate DETAILED, ORACLE-SPECIFIC test steps for an E2E scenario.
+
+SCENARIO: {chain_def['name']}
+ORACLE RELEASE: {release or 'Latest'}
+ALL MODULES IN SCOPE: {', '.join(all_modules)}
+GAPS (modules needing test steps): {gap_list}
+
+ALREADY COVERED BY KB (do not repeat — add complementary steps):
+{covered_summary or '(none yet)'}
+
+KEY BUSINESS CHECKPOINTS TO VALIDATE:
+{checkpoints}
+
+REQUIREMENTS FOR EACH STEP:
+- One step per module in the gaps list (minimum)
+- action: Specific Oracle UI action with exact navigation path, field names, and values
+  Format: "Log in as [Role]. Navigate to [Navigator > Module > Workarea]. [Action verb] [specific field/button]. Enter [field]: [value]."
+  Example: "Log in as AP Specialist. Navigate to Financials > Payables > Invoices > Create Invoice. Enter Supplier: ABC Corp, Invoice #: INV-2026-001, Amount: 15000. Match to PO-0042. Click Validate."
+- expected: Specific Oracle outcome — exact status, confirmation message, or next workflow step
+  Example: "Invoice status: Validated. 3-way match confirmed. No holds. Accounting entry Dr AP Accrual 15000 / Cr Cash 15000 generated."
+- module: Exact Oracle module name
+
+Return ONLY this JSON:
+{{
+  "steps": [
+    {{
+      "module": "<exact Oracle module name>",
+      "action": "<specific Oracle navigation + action + field values — minimum 30 words>",
+      "expected": "<exact Oracle outcome, status, or confirmation — minimum 15 words>"
+    }}
+  ]
+}}"""
 
             with telemetry.span("e2e_ai_fill", job_type="e2e_scenario",
                                 module=chain_def["name"], provider=routing["provider"],

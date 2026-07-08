@@ -462,22 +462,41 @@ def seed_from_kb_entry(kg: KnowledgeGraph, entry: dict) -> int:
 
 
 _PILLAR_MAP = {
-    "general ledger": "Financials", "payables": "Financials", "receivables": "Financials",
-    "fixed assets": "Financials", "cash management": "Financials", "treasury": "Financials",
-    "expenses": "Financials", "tax": "Financials", "intercompany": "Financials",
+    # Financials — canonical names from oracle_modules.json
+    "general ledger": "Financials",
+    "accounts payable": "Financials", "payables": "Financials",
+    "accounts receivable": "Financials", "receivables": "Financials",
+    "fixed assets": "Financials",
+    "cash management": "Financials", "treasury": "Financials",
+    "expenses": "Financials", "tax": "Financials",
+    "intercompany processing": "Financials", "intercompany": "Financials",
+    "financial reporting": "Financials",
     "lease accounting": "Financials", "revenue management": "Financials",
     "collections": "Financials", "joint ventures": "Financials",
-    "purchasing": "Procurement", "sourcing": "Procurement", "supplier management": "Procurement",
+    # Procurement
+    "purchasing": "Procurement", "sourcing": "Procurement",
+    "supplier management": "Procurement",
+    "procurement contracts": "Procurement",
     "self-service procurement": "Procurement", "contracts": "Procurement",
-    "core hr": "HCM", "payroll": "HCM", "benefits": "HCM", "absence management": "HCM",
+    "receiving": "Procurement",
+    # HCM — canonical names from oracle_modules.json
+    "global human resources": "HCM", "core hr": "HCM",
+    "payroll": "HCM", "benefits": "HCM", "absence management": "HCM",
     "talent management": "HCM", "recruiting": "HCM", "learning": "HCM",
     "workforce management": "HCM", "compensation": "HCM",
-    "inventory management": "SCM", "order management": "SCM", "manufacturing": "SCM",
-    "cost management": "SCM", "warehouse management": "SCM", "shipping": "SCM",
+    # SCM
+    "inventory management": "SCM", "order management": "SCM",
+    "manufacturing": "SCM", "cost management": "SCM",
+    "warehouse management": "SCM", "shipping": "SCM",
+    # Projects
     "project management": "Projects", "project billing": "Projects",
     "project costing": "Projects", "grants management": "Projects",
-    "planning": "EPM", "financial consolidation": "EPM", "account reconciliation": "EPM",
+    # EPM
+    "planning": "EPM", "financial consolidation": "EPM",
+    "account reconciliation": "EPM",
+    # CX
     "sales": "CX", "service": "CX", "marketing": "CX",
+    # Platform
     "security console": "Platform", "otbi": "Platform", "bi publisher": "Platform",
     "rest apis": "Platform", "fbdi": "Platform", "oic": "Platform",
     "redwood ui": "Platform", "scheduled processes": "Platform",

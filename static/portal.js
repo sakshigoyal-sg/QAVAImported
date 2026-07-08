@@ -18,6 +18,8 @@ const JOB_TYPE_LABELS = Object.freeze({
   test_generation: 'Test Generation',
   impact_analysis: 'Impact Analysis',
   video_analysis:  'Video Analysis',
+  fdd_generation:  'FDD Generator',
+  config_review:   'Config Review',
 });
 
 const MAX_FILE_SIZE_MB   = 150;
@@ -37,7 +39,12 @@ let _savedProviders = new Set(); // providers that have a saved key in DB
 // ── PORTAL MODE (lite / enterprise) ─────────────────
 // ════════════════════════════════════════════════════════
 
+// Feature-scoped accounts (e.g. DEMO client views) run silently in enterprise
+// mode — no API key required, no mode toggle, no "Enterprise Mode" banner chrome.
+let _scopedAccount = false;
+
 function getPortalMode() {
+  if (_scopedAccount) return 'enterprise';
   return localStorage.getItem('portal_mode') || 'lite';
 }
 
@@ -55,10 +62,11 @@ function _applyPortalMode(mode) {
   if (btnAdv) btnAdv.classList.toggle('active', mode === 'lite');
   if (btnEnt) btnEnt.classList.toggle('active', mode === 'enterprise');
 
-  // Show/hide enterprise notices
+  // Show/hide enterprise notices — scoped accounts never see this banner,
+  // even though they're silently running in enterprise mode underneath.
   ['tg', 'ia', 'vc', 'ng', 'fdd', 'cr'].forEach(prefix => {
     const notice = document.getElementById(`${prefix}-enterprise-notice`);
-    if (notice) notice.classList.toggle('hidden', mode !== 'enterprise');
+    if (notice) notice.classList.toggle('hidden', _scopedAccount || mode !== 'enterprise');
   });
 
   // Update button state (api key may no longer be required)
@@ -222,11 +230,33 @@ function _onAuthSuccess(user, savedKeys, savedProviders) {
   _savedProviders = new Set(savedProviders || Object.keys(_savedKeys));
   _updateSidebarUser(user);
   _updateSavedKeyBadges();
+  _applyFeatureScope(user);
   _hideAuthOverlay();
   // Reset platform page caches and refresh review badge for new session
   setTimeout(() => {
     if (typeof _platformPostAuth === 'function') _platformPostAuth();
   }, 200);
+}
+
+// Client-scoped demo accounts (e.g. DEMO) carry an `allowed_features` list of
+// nav data-page values. Empty/absent list = full access (every existing user).
+function _applyFeatureScope(user) {
+  const allowed = user.allowed_features || [];
+  document.querySelectorAll('.nav-item[data-page]').forEach(navEl => {
+    const page = navEl.getAttribute('data-page');
+    navEl.classList.toggle('hidden', allowed.length > 0 && !allowed.includes(page));
+  });
+
+  // Scoped accounts get no lite/enterprise toggle and no "managed by InfoBeans"
+  // banner — they just always run against the InfoBeans-managed provider.
+  _scopedAccount = allowed.length > 0;
+  const modeSwitcher = document.querySelector('.mode-switcher');
+  if (modeSwitcher) modeSwitcher.classList.toggle('hidden', _scopedAccount);
+  _applyPortalMode(_scopedAccount ? 'enterprise' : getPortalMode());
+
+  if (allowed.length > 0 && !allowed.includes(_currentPage)) {
+    _doNavigate(allowed[0]);
+  }
 }
 
 function _updateSidebarUser(user) {
@@ -521,8 +551,10 @@ function _setStep(id, state) {
 // ═══════════════════════════════════════════════════════════════════════
 
 let tgJobId = null;
+let _tgRetryJobId = null;  // job_id of the completed job whose failed chunks can be retried
 let tgPollInterval = null;
 let tgPollCount = 0;  // guard: auto-fail after MAX_POLL_CYCLES
+let tgLastProgressPct = -1;
 let tgElapsedInterval = null;
 let tgElapsedSecs = 0;
 let tgSelectedFiles = [];   // multi-file queue
@@ -781,6 +813,8 @@ async function tgProcessNextFile(apiKey) {
   formData.append('doc_type', document.getElementById('tg-doc-type').value);
   const tgWebhook = (document.getElementById('tg-webhook') || {}).value || '';
   if (tgWebhook.trim()) formData.append('notify_webhook', tgWebhook.trim());
+  const tgClientName = (document.getElementById('tg-client-name') || {}).value || '';
+  if (tgClientName.trim()) formData.append('client_name', tgClientName.trim());
 
   document.getElementById('tg-generate-btn').disabled = true;
   document.getElementById('tg-generate-btn-text').textContent =
@@ -825,12 +859,25 @@ function tgStartProgress(current, total, filename) {
   }, 1000);
 
   tgPollCount = 0;
+  tgLastProgressPct = -1;
+  _tgLastLogLen = 0;
+  _tgLastActivityAt = Date.now();
   tgPollInterval = setInterval(tgPoll, 2000);
 }
 
+let _tgLastLogLen = 0;
+let _tgLastActivityAt = 0;
+
 async function tgPoll() {
   if (!tgJobId) return;
-  if (++tgPollCount > MAX_POLL_CYCLES) {
+  tgPollCount++;
+  // Large documents can legitimately take many minutes (dozens of sequential
+  // LLM chunk calls) — a fixed poll-count cap treated "still working slowly"
+  // identically to "actually stalled". Instead: only declare a stall when the
+  // job's own log/progress hasn't moved for a long stretch of real time, and
+  // use the poll count only as an absolute upper bound far beyond that.
+  const stalledTooLong = (Date.now() - (_tgLastActivityAt || Date.now())) > 6 * 60 * 1000; // 6 min no activity
+  if (tgPollCount > MAX_POLL_CYCLES && (stalledTooLong || tgPollCount > 900)) {
     tgStopAll(); _showCards('tg', 'error');
     document.getElementById('tg-error-message').textContent = 'Job is taking too long and may have stalled. Please try again.';
     return;
@@ -842,6 +889,13 @@ async function tgPoll() {
       return;
     }
     const data = await res.json();
+    const logLen = (data.log || []).length;
+    if (logLen !== _tgLastLogLen || data.progress !== tgLastProgressPct) {
+      _tgLastActivityAt = Date.now();
+      _tgLastLogLen = logLen;
+      tgLastProgressPct = data.progress;
+    }
+    _tgRenderLog(data.log || []);
     tgUpdateProgress(data);
     if (data.status === JOB_STATUS.COMPLETE) {
       tgStopAll();
@@ -863,6 +917,47 @@ async function tgPoll() {
     _showCards('tg', 'error');
     document.getElementById('tg-error-message').textContent = 'Lost connection to server.';
   }
+}
+
+let _tgLogVisible = false;
+
+async function tgRetryFailed() {
+  if (!_tgRetryJobId) return;
+  const btn = document.getElementById('tg-retry-failed-btn');
+  if (btn) { btn.disabled = true; btn.textContent = 'Retrying...'; }
+  try {
+    const res = await _apiFetch(`/api/jobs/${_tgRetryJobId}/retry-failed`, { method: 'POST' });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || `Retry failed to start (${res.status})`);
+    tgJobId = data.job_id;
+    tgIsBatchMode = false;
+    tgSelectedFiles = [];
+    tgBatchIndex = 0;
+    tgStartProgress(1, 1, 'Retry: failed requirement groups');
+  } catch (err) {
+    if (btn) { btn.disabled = false; btn.textContent = '↺ Retry Failed Requirement Groups'; }
+    alert(err.message);
+  }
+}
+
+function tgLogToggle() {
+  _tgLogVisible = !_tgLogVisible;
+  const panel = document.getElementById('tg-log-panel');
+  const btn = document.getElementById('tg-log-toggle-btn');
+  if (panel) panel.classList.toggle('hidden', !_tgLogVisible);
+  if (btn) btn.textContent = _tgLogVisible ? '\u{1F4CB} Hide Live Log' : '\u{1F4CB} Show Live Log';
+}
+
+function _tgRenderLog(log) {
+  const panel = document.getElementById('tg-log-panel');
+  if (!panel || !_tgLogVisible) return;
+  const levelColor = { info: '#9ca3af', warning: '#fbbf24', error: '#f87171' };
+  panel.innerHTML = log.map(l => {
+    const t = new Date(l.ts * 1000).toLocaleTimeString();
+    const c = levelColor[l.level] || levelColor.info;
+    return `<div style="color:${c}">[${t}] ${_esc(l.message)}</div>`;
+  }).join('');
+  panel.scrollTop = panel.scrollHeight;
 }
 
 function tgUpdateProgress(data) {
@@ -899,6 +994,22 @@ function tgShowResults(data) {
   const detectedRelease = stats.detected_release || '';
   const subtitle = detectedRelease ? `${detectedModule} · ${detectedRelease} · Ready for download` : `${detectedModule} · Ready for download`;
   document.getElementById('tg-results-subtitle').textContent = subtitle;
+
+  const warnEl = document.getElementById('tg-partial-warning');
+  if (warnEl) {
+    const chunksFailed = stats.chunks_failed || 0;
+    const chunksAttempted = stats.chunks_attempted || 0;
+    if (chunksFailed && chunksAttempted) {
+      document.getElementById('tg-partial-warning-text').textContent =
+        `⚠ ${chunksFailed} of ${chunksAttempted} requirement group(s) failed during generation (provider rate limits or errors) and have no test cases. Check the Traceability Matrix for gaps.`;
+      warnEl.classList.remove('hidden');
+      _tgRetryJobId = data.job_id || tgJobId;
+      const retryBtn = document.getElementById('tg-retry-failed-btn');
+      if (retryBtn) retryBtn.classList.toggle('hidden', !(stats.failed_requirements || []).length);
+    } else {
+      warnEl.classList.add('hidden');
+    }
+  }
 
   const statCards = [
     { value: stats.scenarios_count || 0, label: 'Scenarios', color: '#1E3C78' },
@@ -960,6 +1071,83 @@ function tgResetToIdle() {
   const resultsEl = document.getElementById('tg-batch-results');
   if (resultsEl) resultsEl.classList.add('hidden');
   tgClearFile();
+}
+
+// ── Test Data Catalog ────────────────────────────────────────────────────────
+
+function tgCatalogToggle() {
+  const panel = document.getElementById('tg-catalog-panel');
+  if (!panel) return;
+  panel.classList.toggle('hidden');
+  if (!panel.classList.contains('hidden') && !document.getElementById('tg-catalog-rows').children.length) {
+    tgCatalogAddRow('Supplier', '');
+    tgCatalogAddRow('Business Unit', '');
+  }
+}
+
+function tgCatalogAddRow(field = '', values = '') {
+  const container = document.getElementById('tg-catalog-rows');
+  if (!container) return;
+  const row = document.createElement('div');
+  row.className = 'tg-catalog-row';
+  row.style.cssText = 'display:flex;gap:8px;margin-bottom:8px;align-items:center';
+  row.innerHTML = `
+    <input type="text" class="field-input tg-catalog-field" placeholder="Field name (e.g. Supplier)" value="${escapeHtml(field)}" style="flex:1">
+    <input type="text" class="field-input tg-catalog-values" placeholder="Comma-separated real values" value="${escapeHtml(values)}" style="flex:2">
+    <button class="btn-outline" style="font-size:12px;padding:6px 10px" onclick="this.parentElement.remove()">&#10005;</button>
+  `;
+  container.appendChild(row);
+}
+
+async function tgCatalogAutoLoad() {
+  const clientName = document.getElementById('tg-client-name').value.trim();
+  if (!clientName) return;
+  try {
+    const res = await _apiFetch(`/api/project-config/test-data-catalog?client_name=${encodeURIComponent(clientName)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    const catalog = data.catalog || {};
+    if (!Object.keys(catalog).length) return;
+    const container = document.getElementById('tg-catalog-rows');
+    if (container) container.innerHTML = '';
+    for (const [field, values] of Object.entries(catalog)) {
+      tgCatalogAddRow(field, (values || []).join(', '));
+    }
+    document.getElementById('tg-catalog-panel')?.classList.remove('hidden');
+    const status = document.getElementById('tg-catalog-status');
+    if (status) status.textContent = `Loaded existing catalog for ${clientName}`;
+  } catch (e) { /* non-fatal — client may not have a saved catalog yet */ }
+}
+
+function tgCatalogCollect() {
+  const catalog = {};
+  document.querySelectorAll('.tg-catalog-row').forEach(row => {
+    const field = row.querySelector('.tg-catalog-field').value.trim();
+    const values = row.querySelector('.tg-catalog-values').value.split(',').map(v => v.trim()).filter(Boolean);
+    if (field && values.length) catalog[field] = values;
+  });
+  return catalog;
+}
+
+async function tgCatalogSave() {
+  const clientName = document.getElementById('tg-client-name').value.trim();
+  const status = document.getElementById('tg-catalog-status');
+  if (!clientName) {
+    if (status) status.textContent = 'Enter a Client Name above first.';
+    return;
+  }
+  const catalog = tgCatalogCollect();
+  try {
+    const res = await _apiFetch('/api/project-config/test-data-catalog', {
+      method: 'POST',
+      body: JSON.stringify({ client_name: clientName, catalog }),
+    });
+    if (!res.ok) { if (status) status.textContent = 'Save failed.'; return; }
+    const data = await res.json();
+    if (status) status.textContent = `Saved — ${data.fields_saved} field(s) for ${clientName}`;
+  } catch (e) {
+    if (status) status.textContent = 'Save failed: ' + e.message;
+  }
 }
 
 // ── Scenario Builder ──────────────────────────────────────────────────────────
@@ -1388,6 +1576,8 @@ async function iaStartAnalysis() {
   }
   formData.append('oracle_release', document.getElementById('ia-oracle-release').value);
   formData.append('module', document.getElementById('ia-module').value);
+  const iaActiveModules = (document.getElementById('ia-active-modules') || {}).value || '';
+  if (iaActiveModules.trim()) formData.append('active_modules', iaActiveModules.trim());
 
   if (iaInputMode === 'paste') {
     const text = document.getElementById('ia-release-text').value.trim();
@@ -1822,7 +2012,7 @@ async function loadHistory() {
       const isRealFail  = isFailed && !isNoCases;
       const isRunning   = !isComplete && !isFailed;
       const typeLabel   = JOB_TYPE_LABELS[job.job_type] || job.job_type;
-      const typeBadge   = job.job_type === 'impact_analysis' ? 'badge-impact' : job.job_type === 'video_analysis' ? 'badge-video' : 'badge-testgen';
+      const typeBadge   = job.job_type === 'impact_analysis' ? 'badge-impact' : job.job_type === 'video_analysis' ? 'badge-video' : job.job_type === 'fdd_generation' ? 'badge-fdd' : 'badge-testgen';
       const statusClass = isComplete ? 'status-complete' : isNoCases ? 'status-nocases' : isFailed ? 'status-failed' : 'status-running';
       const statusText  = isComplete ? 'Complete' : isNoCases ? '0 Cases' : isFailed ? 'Failed' : job.status;
 
@@ -1836,7 +2026,9 @@ async function loadHistory() {
           statsHtml = `<div class="history-stats"><span>${s.test_cases_count || 0} test cases</span><span>${s.scenarios_count || 0} scenarios</span><span>${s.requirements_covered || 0} req. covered</span></div>`;
         } else if (job.job_type === 'video_analysis') {
           statsHtml = `<div class="history-stats"><span>${s.steps_count || 0} steps</span><span>${s.frames_analyzed || 0} frames</span><span>${s.oracle_module || ''}</span></div>`;
-        } else {
+        } else if (job.job_type === 'fdd_generation') {
+          statsHtml = `<div class="history-stats"><span>${s.functional_requirements_count || 0} requirements</span><span>${s.business_processes_count || 0} processes</span><span>${s.test_cases_count || 0} test cases</span></div>`;
+        } else if (job.job_type === 'impact_analysis') {
           statsHtml = `<div class="history-stats"><span>${s.total_impacted_modules || 0} modules</span><span>${s.high_severity_count || 0} high severity</span><span>Risk: ${s.overall_risk || '?'}</span></div>`;
         }
       }
@@ -1845,6 +2037,8 @@ async function loadHistory() {
       const dlHtml = isComplete ? `
         <div class="history-downloads">
           ${job.has_excel ? `<a href="/download/${job.job_id}?format=excel&token=${_authToken || ''}" class="dl-link">&#128229; Excel</a>` : ''}
+          ${job.has_word  ? `<a href="/download/${job.job_id}?format=word&token=${_authToken || ''}"  class="dl-link">&#128196; Word</a>` : ''}
+          ${job.has_pdf   ? `<a href="/download/${job.job_id}?format=pdf&token=${_authToken || ''}"   class="dl-link">&#128462; PDF</a>` : ''}
           ${job.has_json  ? `<a href="/download/${job.job_id}?format=json&token=${_authToken || ''}"  class="dl-link">{ } JSON</a>` : ''}
           ${job.job_type === 'test_generation' ? `<button class="btn-ghost" onclick="tcModalOpen('${job.job_id}', 0)">View Test Cases</button>` : ''}
         </div>` : '';
@@ -2434,6 +2628,201 @@ async function kbLoad() {
   } catch (e) {
     // KB load failure is non-fatal — silently ignore to avoid leaking error details
   }
+  kbReviewLoad();  // refresh pending-approval badge alongside entries
+}
+
+// ── Release-over-Release Diff ────────────────────────────────────────────────
+
+function releaseDiffToggle() {
+  const panel = document.getElementById('release-diff-panel');
+  if (!panel) return;
+  panel.classList.toggle('hidden');
+}
+
+async function releaseDiffRun() {
+  const from = document.getElementById('rd-from').value;
+  const to = document.getElementById('rd-to').value;
+  const out = document.getElementById('release-diff-results');
+  if (!out) return;
+  if (from === to) { out.innerHTML = '<div style="color:#dc2626;font-size:13px">Pick two different releases.</div>'; return; }
+  out.innerHTML = '<div style="color:#6b7280;font-size:13px">Comparing…</div>';
+  try {
+    const res = await _apiFetch(`/api/impact/release-diff?from_release=${from}&to_release=${to}`);
+    if (!res.ok) { out.innerHTML = '<div style="color:#dc2626;font-size:13px">Comparison failed.</div>'; return; }
+    const d = await res.json();
+    releaseDiffRender(d, out);
+  } catch (e) {
+    out.innerHTML = `<div style="color:#dc2626;font-size:13px">Comparison failed: ${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function releaseDiffRender(d, out) {
+  const notes = (d.notes || []).map(n => `<div class="field-hint" style="color:#b45309;background:#fffbeb;padding:8px;border-radius:4px;margin-bottom:8px">&#9888; ${escapeHtml(n)}</div>`).join('');
+  const vol = d.ingestion_volume || {};
+  const volRows = Object.keys(vol).map(rel => `
+    <tr><td>${escapeHtml(rel)}</td><td>${vol[rel].pages_fetched}</td><td>${vol[rel].chunks_created}</td><td>${vol[rel].kb_entries_saved}</td></tr>
+  `).join('');
+  const mc = d.module_coverage || {};
+  const newDocs = (mc.modules_with_new_documentation || []);
+  const droppedDocs = (mc.modules_no_longer_documented || []);
+  const ai = d.ai_agents || {};
+  const newAgents = ai[`new_agents_in_${d.release_b}`] || [];
+  const removedAgents = ai[`agents_removed_from_${d.release_a}`] || [];
+  const disc = d.discovered_agent_mentions || {};
+  const dep = d.deprecation_signal || {};
+
+  out.innerHTML = `
+    ${notes}
+    <div style="font-weight:600;font-size:14px;margin-bottom:6px">${escapeHtml(d.release_a)} &rarr; ${escapeHtml(d.release_b)}</div>
+    <div style="font-size:13px;color:#374151;margin-bottom:14px">${escapeHtml(d.summary || '')}</div>
+
+    <div class="field-label">Ingestion Volume</div>
+    <table class="data-table" style="margin-bottom:14px"><thead><tr><th>Release</th><th>Pages</th><th>Chunks</th><th>KB Entries</th></tr></thead><tbody>${volRows}</tbody></table>
+
+    <div class="field-label">Module Documentation Changes</div>
+    <div style="font-size:12px;margin-bottom:14px">
+      <div><strong>New in ${escapeHtml(d.release_b)}:</strong> ${newDocs.length ? escapeHtml(newDocs.join(', ')) : 'None'}</div>
+      ${droppedDocs.length ? `<div style="margin-top:4px"><strong>No longer documented:</strong> ${escapeHtml(droppedDocs.join(', '))}</div>` : ''}
+    </div>
+
+    <div class="field-label">AI Agents (curated registry)</div>
+    <div style="font-size:12px;margin-bottom:6px">
+      <div><strong>New in ${escapeHtml(d.release_b)}:</strong> ${newAgents.length ? escapeHtml(newAgents.map(a => a.agent_name).join(', ')) : 'None'}</div>
+      ${removedAgents.length ? `<div style="margin-top:4px"><strong>Removed from ${escapeHtml(d.release_a)}:</strong> ${escapeHtml(removedAgents.join(', '))}</div>` : ''}
+      ${ai.curated_registry_note ? `<div style="margin-top:4px;color:#9ca3af">${escapeHtml(ai.curated_registry_note)}</div>` : ''}
+    </div>
+
+    <div class="field-label">Discovered Agent Mentions (rough signal)</div>
+    <div style="font-size:12px;margin-bottom:6px">
+      ${escapeHtml(d.release_a)}: ${disc[d.release_a] ?? 0} &nbsp;&middot;&nbsp; ${escapeHtml(d.release_b)}: ${disc[d.release_b] ?? 0}
+      <div style="color:#9ca3af;margin-top:2px">${escapeHtml(disc.caveat || '')}</div>
+    </div>
+
+    <div class="field-label">Deprecation Signal</div>
+    <div style="font-size:12px">
+      ${escapeHtml(d.release_a)}: ${dep[d.release_a] ?? 0} flagged chunks &nbsp;&middot;&nbsp; ${escapeHtml(d.release_b)}: ${dep[d.release_b] ?? 0} flagged chunks
+      <div style="margin-top:2px">${escapeHtml(dep.interpretation || '')}</div>
+    </div>
+  `;
+}
+
+// ── SME Review Queue ─────────────────────────────────────────────────────────
+
+let kbReviewEntries = [];
+
+function kbReviewToggle() {
+  const panel = document.getElementById('kb-review-panel');
+  if (!panel) return;
+  panel.classList.toggle('hidden');
+  if (!panel.classList.contains('hidden')) kbReviewLoad();
+}
+
+async function kbReviewLoad() {
+  try {
+    const res = await _apiFetch('/api/kb/review-queue?include_cases=true');
+    if (!res.ok) {
+      // 403 = viewer role without approve permission — hide the button entirely
+      if (res.status === 403) {
+        const btn = document.getElementById('kb-review-toggle-btn');
+        if (btn) btn.style.display = 'none';
+      }
+      return;
+    }
+    kbReviewEntries = await res.json();
+    kbReviewRender();
+  } catch (e) { /* non-fatal */ }
+}
+
+function kbReviewRender() {
+  const badge = document.getElementById('kb-review-badge');
+  if (badge) {
+    badge.textContent = kbReviewEntries.length;
+    badge.style.display = kbReviewEntries.length ? 'inline-block' : 'none';
+  }
+  const list = document.getElementById('kb-review-list');
+  const empty = document.getElementById('kb-review-empty');
+  if (!list) return;
+  if (!kbReviewEntries.length) {
+    list.innerHTML = '';
+    if (empty) empty.classList.remove('hidden');
+    return;
+  }
+  if (empty) empty.classList.add('hidden');
+  list.innerHTML = kbReviewEntries.map((e, idx) => {
+    const cases = e.test_cases || [];
+    const caseRows = cases.map((tc, ci) => `
+      <label style="display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-bottom:1px solid #f1f1f4;cursor:pointer;font-size:12px">
+        <input type="checkbox" checked data-rq="${idx}" data-ci="${ci}" style="margin-top:2px">
+        <span>
+          <span style="font-weight:600;color:#2f2f39">${escapeHtml(tc.tc_name || '')}</span>
+          <span style="color:#6b7280"> &middot; ${escapeHtml(tc.test_type || '')} &middot; ${(tc.steps || []).length} steps</span>
+        </span>
+      </label>`).join('');
+    return `
+    <div class="card" style="margin-bottom:10px;border:1px solid #e5e5ea" id="kb-review-entry-${idx}">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div>
+          <span style="font-weight:600;font-size:13px;color:#2f2f39">${escapeHtml(e.module || 'Unknown module')}</span>
+          <span style="font-size:12px;color:#6b7280"> &middot; ${escapeHtml(e.release || '')} &middot; ${e.tc_count} cases
+          ${e.duplicates_skipped ? ` &middot; ${e.duplicates_skipped} duplicates auto-skipped` : ''}
+          ${e.source_filename ? ` &middot; ${escapeHtml(e.source_filename)}` : ''}</span>
+          <div style="font-size:11px;color:#9ca3af">${escapeHtml((e.created_at || '').slice(0, 16).replace('T', ' '))}</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-outline" style="font-size:12px" onclick="kbReviewExpand(${idx})">&#9662; Cases</button>
+          <button class="btn-primary" style="font-size:12px" onclick="kbReviewApprove(${idx})">&#10003; Approve Selected</button>
+          <button class="btn-outline" style="font-size:12px;color:#dc2626;border-color:#dc2626" onclick="kbReviewReject(${idx})">&#10005; Reject</button>
+        </div>
+      </div>
+      <div id="kb-review-cases-${idx}" class="hidden" style="margin-top:10px;max-height:320px;overflow-y:auto;border:1px solid #f1f1f4;border-radius:4px">
+        ${caseRows}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function kbReviewExpand(idx) {
+  const el = document.getElementById(`kb-review-cases-${idx}`);
+  if (el) el.classList.toggle('hidden');
+}
+
+async function kbReviewApprove(idx) {
+  const entry = kbReviewEntries[idx];
+  if (!entry) return;
+  const boxes = document.querySelectorAll(`input[data-rq="${idx}"]`);
+  const selected = [];
+  boxes.forEach(b => {
+    if (b.checked) {
+      const tc = (entry.test_cases || [])[parseInt(b.dataset.ci, 10)];
+      if (tc && tc.tc_name) selected.push(tc.tc_name);
+    }
+  });
+  if (!selected.length) { alert('Select at least one test case to approve.'); return; }
+  const notes = prompt(`Approving ${selected.length} of ${entry.tc_count} cases into the knowledge base.\nOptional review notes:`) ;
+  if (notes === null) return; // cancelled
+  try {
+    const res = await _apiFetch(`/api/kb/${entry.kb_id}/approve`, {
+      method: 'POST',
+      body: JSON.stringify({ notes: notes || '', approved_tc_names: selected }),
+    });
+    if (res.ok) { kbReviewLoad(); kbLoad(); }
+    else alert('Approval failed — check your permissions.');
+  } catch (e) { alert('Approval failed: ' + e.message); }
+}
+
+async function kbReviewReject(idx) {
+  const entry = kbReviewEntries[idx];
+  if (!entry) return;
+  const reason = prompt('Reject this batch? It will never enter the knowledge base.\nReason (optional):');
+  if (reason === null) return; // cancelled
+  try {
+    const res = await _apiFetch(`/api/kb/${entry.kb_id}/reject`, {
+      method: 'POST',
+      body: JSON.stringify({ reason: reason || '' }),
+    });
+    if (res.ok) kbReviewLoad();
+    else alert('Rejection failed — check your permissions.');
+  } catch (e) { alert('Rejection failed: ' + e.message); }
 }
 
 function kbRenderStats(stats, entries = []) {
@@ -2981,351 +3370,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (el) el.addEventListener('input', () => _saveWebhook(el.value));
   });
 });
-
-// ═══════════════════════════════════════════════════════
-// ENTERPRISE SECTION
-// ═══════════════════════════════════════════════════════
-
-let _entTgFile = null;
-let _entVcFile = null;
-let _entTgJobId = null;
-let _entIaJobId = null;
-let _entVcJobId = null;
-let _entTgPoll = null;
-let _entIaPoll = null;
-let _entVcPoll = null;
-let _entPollCounts = { tg: 0, ia: 0, vc: 0 };
-
-/** Helper: fetch + parse JSON, throw on non-ok response */
-async function _entApiFetch(url, options = {}) {
-  const res = await _apiFetch(url, options);
-  const data = await res.json();
-  if (!res.ok) throw new Error(data.detail || `Request failed (${res.status})`);
-  return data;
-}
-
-// ── Tab switching ──────────────────────────────────────
-
-function entSwitchTab(tab) {
-  document.querySelectorAll('.ent-tab').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.ent-section').forEach(s => s.classList.add('hidden'));
-  document.getElementById(`ent-tab-${tab}`).classList.add('active');
-  document.getElementById(`ent-section-${tab}`).classList.remove('hidden');
-}
-
-// ── Provider status check ──────────────────────────────
-
-async function entCheckProviders() {
-  try {
-    const res = await _entApiFetch('/enterprise/status');
-    const dot = document.querySelector('.ent-provider-dot');
-    const txt = document.getElementById('ent-provider-text');
-    if (res.available) {
-      dot.className = 'ent-provider-dot online';
-      const names = res.providers.map(p => p.charAt(0).toUpperCase() + p.slice(1));
-      txt.textContent = `AI Ready \u00b7 ${names.join(' \u203a ')}`;
-    } else {
-      dot.className = 'ent-provider-dot offline';
-      txt.textContent = 'No AI providers configured';
-    }
-  } catch (e) {
-    const txt = document.getElementById('ent-provider-text');
-    if (txt) txt.textContent = 'Status check failed';
-  }
-}
-
-// ── Test Generation ────────────────────────────────────
-
-function entTgFileSelected(input) {
-  if (input.files && input.files[0]) {
-    _entTgFile = input.files[0];
-    document.getElementById('ent-tg-file-name').textContent = _entTgFile.name;
-    document.getElementById('ent-tg-file-chip').classList.remove('hidden');
-    document.getElementById('ent-tg-drop-zone').classList.add('has-file');
-    document.getElementById('ent-tg-submit').disabled = false;
-  }
-}
-
-function entTgHandleDrop(e) {
-  e.preventDefault();
-  document.getElementById('ent-tg-drop-zone').classList.remove('drag-over');
-  const f = e.dataTransfer.files[0];
-  if (f) {
-    const input = document.getElementById('ent-tg-file');
-    const dt = new DataTransfer();
-    dt.items.add(f);
-    input.files = dt.files;
-    entTgFileSelected(input);
-  }
-}
-
-function entTgClearFile() {
-  _entTgFile = null;
-  document.getElementById('ent-tg-file').value = '';
-  document.getElementById('ent-tg-file-chip').classList.add('hidden');
-  document.getElementById('ent-tg-drop-zone').classList.remove('has-file');
-  document.getElementById('ent-tg-submit').disabled = true;
-}
-
-async function entTgSubmit() {
-  if (!_entTgFile) return;
-  const btn = document.getElementById('ent-tg-submit');
-  btn.disabled = true;
-  btn.textContent = 'Submitting...';
-
-  const fd = new FormData();
-  fd.append('file', _entTgFile);
-  fd.append('oracle_release', document.getElementById('ent-tg-release').value);
-  fd.append('module', document.getElementById('ent-tg-module').value);
-  fd.append('client_name', document.getElementById('ent-tg-client').value);
-
-  try {
-    const res = await _entApiFetch('/enterprise/generate', { method: 'POST', body: fd });
-    _entTgJobId = res.job_id;
-    entShowProgress('tg', 'Generating test cases...');
-    if (_entTgPoll) clearInterval(_entTgPoll);
-    _entPollCounts.tg = 0;
-    _entTgPoll = setInterval(() => entPollJob('tg', _entTgJobId), 2000);
-  } catch (e) {
-    entShowError('tg', e.message || 'Submission failed');
-    btn.disabled = false;
-    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Generate Test Cases';
-  }
-}
-
-// ── Impact Analysis ────────────────────────────────────
-
-function entIaFileSelected(input) {
-  if (input.files && input.files[0]) {
-    input.title = input.files[0].name;
-  }
-}
-
-async function entIaSubmit() {
-  const btn = document.getElementById('ent-ia-submit');
-  btn.disabled = true;
-  btn.textContent = 'Submitting...';
-
-  const fd = new FormData();
-  fd.append('oracle_release', document.getElementById('ent-ia-release').value);
-  fd.append('module', document.getElementById('ent-ia-module').value);
-  fd.append('release_text', document.getElementById('ent-ia-text').value);
-  const fileInput = document.getElementById('ent-ia-file');
-  if (fileInput.files && fileInput.files[0]) {
-    fd.append('file', fileInput.files[0]);
-  }
-
-  try {
-    const res = await _entApiFetch('/enterprise/impact', { method: 'POST', body: fd });
-    _entIaJobId = res.job_id;
-    entShowProgress('ia', 'Analysing release impact...');
-    if (_entIaPoll) clearInterval(_entIaPoll);
-    _entPollCounts.ia = 0;
-    _entIaPoll = setInterval(() => entPollJob('ia', _entIaJobId), 2000);
-  } catch (e) {
-    entShowError('ia', e.message || 'Submission failed');
-    btn.disabled = false;
-    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Analyse Release Impact';
-  }
-}
-
-// ── Video Capture ──────────────────────────────────────
-
-function entVcFileSelected(input) {
-  if (input.files && input.files[0]) {
-    _entVcFile = input.files[0];
-    document.getElementById('ent-vc-file-name').textContent = _entVcFile.name;
-    document.getElementById('ent-vc-file-chip').classList.remove('hidden');
-    document.getElementById('ent-vc-drop-zone').classList.add('has-file');
-    document.getElementById('ent-vc-submit').disabled = false;
-  }
-}
-
-function entVcHandleDrop(e) {
-  e.preventDefault();
-  document.getElementById('ent-vc-drop-zone').classList.remove('drag-over');
-  const f = e.dataTransfer.files[0];
-  if (f) {
-    const input = document.getElementById('ent-vc-file');
-    const dt = new DataTransfer();
-    dt.items.add(f);
-    input.files = dt.files;
-    entVcFileSelected(input);
-  }
-}
-
-function entVcClearFile() {
-  _entVcFile = null;
-  document.getElementById('ent-vc-file').value = '';
-  document.getElementById('ent-vc-file-chip').classList.add('hidden');
-  document.getElementById('ent-vc-drop-zone').classList.remove('has-file');
-  document.getElementById('ent-vc-submit').disabled = true;
-}
-
-async function entVcSubmit() {
-  if (!_entVcFile) return;
-  const btn = document.getElementById('ent-vc-submit');
-  btn.disabled = true;
-  btn.textContent = 'Uploading...';
-
-  const fd = new FormData();
-  fd.append('file', _entVcFile);
-  fd.append('frame_interval', document.getElementById('ent-vc-interval').value);
-  fd.append('max_frames', document.getElementById('ent-vc-maxframes').value);
-
-  try {
-    const res = await _entApiFetch('/enterprise/video', { method: 'POST', body: fd });
-    _entVcJobId = res.job_id;
-    entShowProgress('vc', 'Extracting test steps from video...');
-    if (_entVcPoll) clearInterval(_entVcPoll);
-    _entPollCounts.vc = 0;
-    _entVcPoll = setInterval(() => entPollJob('vc', _entVcJobId), 3000);
-  } catch (e) {
-    entShowError('vc', e.message || 'Submission failed');
-    btn.disabled = false;
-    btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Capture Test Steps';
-  }
-}
-
-// ── Polling & Results ──────────────────────────────────
-
-async function entPollJob(section, jobId) {
-  _entPollCounts[section] = (_entPollCounts[section] || 0) + 1;
-  if (_entPollCounts[section] > MAX_POLL_CYCLES) {
-    if (section === 'tg' && _entTgPoll) { clearInterval(_entTgPoll); _entTgPoll = null; }
-    if (section === 'ia' && _entIaPoll) { clearInterval(_entIaPoll); _entIaPoll = null; }
-    if (section === 'vc' && _entVcPoll) { clearInterval(_entVcPoll); _entVcPoll = null; }
-    entShowError(section, 'Job is taking too long and may have stalled. Please try again.');
-    entResetBtn(section);
-    return;
-  }
-  try {
-    const data = await _entApiFetch(`/status/${jobId}`);
-    const isComplete = data.status === 'complete';
-    const isFailed = data.status === 'failed';
-
-    if (!isComplete && !isFailed) {
-      entUpdateProgress(section, data.progress || 0, data.message || 'Working...');
-      return;
-    }
-
-    // Stop polling
-    if (section === 'tg' && _entTgPoll) { clearInterval(_entTgPoll); _entTgPoll = null; }
-    if (section === 'ia' && _entIaPoll) { clearInterval(_entIaPoll); _entIaPoll = null; }
-    if (section === 'vc' && _entVcPoll) { clearInterval(_entVcPoll); _entVcPoll = null; }
-
-    if (isFailed) {
-      const isNoCases = data.error === 'no_cases';
-      entShowError(section, isNoCases
-        ? '0 test cases generated. Try a document with clearer requirements.'
-        : (data.message || 'Job failed'));
-      entResetBtn(section);
-      return;
-    }
-
-    // Success
-    entShowResult(section, data);
-    entResetBtn(section);
-  } catch (e) {
-    // polling error — ignore, will retry
-  }
-}
-
-function entShowProgress(section, msg) {
-  const el = document.getElementById(`ent-${section}-result`);
-  el.innerHTML = `
-    <div class="ent-progress-wrap">
-      <div class="ent-spinner"></div>
-      <div class="ent-progress-msg" id="ent-${section}-prog-msg">${escapeHtml(msg)}</div>
-      <div class="ent-progress-bar-track"><div class="ent-progress-bar" id="ent-${section}-prog-bar" style="width:5%"></div></div>
-      <div class="ent-ai-working">Enterprise AI is working \u2022 Provider auto-selected \u2022 KB-enhanced</div>
-    </div>`;
-}
-
-function entUpdateProgress(section, pct, msg) {
-  const msgEl = document.getElementById(`ent-${section}-prog-msg`);
-  const barEl = document.getElementById(`ent-${section}-prog-bar`);
-  if (msgEl) msgEl.textContent = msg;
-  if (barEl) barEl.style.width = Math.max(5, pct) + '%';
-}
-
-function entShowError(section, msg) {
-  const el = document.getElementById(`ent-${section}-result`);
-  el.innerHTML = `<div class="ent-result-error"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg><p>${escapeHtml(msg)}</p></div>`;
-}
-
-function entResetBtn(section) {
-  const labels = {
-    tg: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg> Generate Test Cases', !!_entTgFile],
-    ia: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Analyse Release Impact', true],
-    vc: ['<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg> Capture Test Steps', !!_entVcFile],
-  };
-  const [html, enabled] = labels[section] || ['Submit', true];
-  const btn = document.getElementById(`ent-${section}-submit`);
-  if (btn) { btn.innerHTML = html; btn.disabled = !enabled; }
-}
-
-function entShowResult(section, data) {
-  const el = document.getElementById(`ent-${section}-result`);
-  const stats = data.stats || {};
-  const jobId = data.job_id;
-  const providerUsed = (data.params && data.params.enterprise_provider) || stats.enterprise_provider || 'AI';
-  const providerLabel = providerUsed.charAt(0).toUpperCase() + providerUsed.slice(1);
-
-  let statsHtml = '';
-  let downloadsHtml = '';
-
-  if (section === 'tg') {
-    statsHtml = `
-      <div class="ent-stat-grid">
-        <div class="ent-stat"><div class="ent-stat-val">${stats.test_cases_count || 0}</div><div class="ent-stat-lbl">Test Cases</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.scenarios_count || 0}</div><div class="ent-stat-lbl">Scenarios</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">Provider</div></div>
-      </div>`;
-    downloadsHtml = `
-      <div class="ent-downloads">
-        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
-        <a class="ent-dl-btn" href="/download/${jobId}?format=word">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg> Word</a>
-        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
-      </div>`;
-  } else if (section === 'ia') {
-    statsHtml = `
-      <div class="ent-stat-grid">
-        <div class="ent-stat"><div class="ent-stat-val">${stats.total_impacted_modules || 0}</div><div class="ent-stat-lbl">Modules</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.high_severity_count || 0}</div><div class="ent-stat-lbl">High Risk</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">Provider</div></div>
-      </div>`;
-    downloadsHtml = `
-      <div class="ent-downloads">
-        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
-        <a class="ent-dl-btn" href="/download/${jobId}?format=word">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/></svg> Word</a>
-        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
-      </div>`;
-  } else if (section === 'vc') {
-    statsHtml = `
-      <div class="ent-stat-grid">
-        <div class="ent-stat"><div class="ent-stat-val">${stats.steps_count || 0}</div><div class="ent-stat-lbl">Steps</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.frames_analyzed || 0}</div><div class="ent-stat-lbl">Frames</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${stats.elapsed_seconds || 0}s</div><div class="ent-stat-lbl">Time</div></div>
-        <div class="ent-stat"><div class="ent-stat-val">${providerLabel}</div><div class="ent-stat-lbl">Provider</div></div>
-      </div>`;
-    downloadsHtml = `
-      <div class="ent-downloads">
-        <a class="ent-dl-btn" href="/download/${jobId}?format=excel">&#8203;<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Excel</a>
-        <a class="ent-dl-btn secondary" href="/download/${jobId}?format=json">JSON</a>
-      </div>`;
-  }
-
-  el.innerHTML = `
-    <div class="ent-result-success">
-      <div class="ent-result-check">&#10003; Complete</div>
-      ${statsHtml}
-      ${stats.executive_summary ? `<div class="ent-summary">${escapeHtml(stats.executive_summary)}</div>` : ''}
-      ${downloadsHtml}
-    </div>`;
-}
 
 // ═══════════════════════════════════════════════════════════════════════
 // NEXT GEN ANALYSIS
@@ -4370,8 +4414,65 @@ function _fddShowResult(result, elapsedSecs) {
     if (el) el.textContent = formatElapsed(elapsedSecs);
   }
 
+  _fddRenderApprovalGate(result);
   fddSwitchTab('preview');
   fddUpdateButton();
+}
+
+// ── SME Approval Gate ────────────────────────────────────────────────────────
+
+function _fddRenderApprovalGate(result) {
+  let el = document.getElementById('fdd-approval-gate');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'fdd-approval-gate';
+    const banner = document.getElementById('fdd-result-banner');
+    banner?.parentNode?.insertBefore(el, banner.nextSibling);
+  }
+  const lowConf = result.low_confidence_sections || [];
+  const approved = !!result.sme_approved;
+
+  if (approved) {
+    el.innerHTML = `<div style="background:#dcfce7;color:#166534;padding:10px 14px;border-radius:4px;font-size:13px;margin:12px 0">
+      &#10003; Approved by ${escapeHtml(result.approved_by || 'SME')} on ${escapeHtml((result.approved_at || '').slice(0,10))}
+      ${result.approval_notes ? ' — ' + escapeHtml(result.approval_notes) : ''}
+    </div>`;
+    return;
+  }
+
+  const warn = lowConf.length ? `
+    <div style="color:#b45309;font-size:12px;margin-bottom:8px">
+      &#9888; ${lowConf.length} section(s) had sparse source material and need review before this goes to a client:
+      <strong>${escapeHtml(lowConf.join(', '))}</strong>
+    </div>` : `<div style="color:#6b7280;font-size:12px;margin-bottom:8px">All sections had sufficient source material. Still review before delivering to a client.</div>`;
+
+  el.innerHTML = `<div style="background:#fffbeb;border:1px solid #fde68a;padding:12px 14px;border-radius:4px;margin:12px 0">
+    ${warn}
+    <button class="btn-primary" style="font-size:12px" onclick="fddApprove()">&#10003; Mark Reviewed &amp; Approved</button>
+  </div>`;
+}
+
+async function fddApprove() {
+  if (!fddJobId) return;
+  const notes = prompt('Approving this FDD for delivery. Optional notes:');
+  if (notes === null) return;
+  try {
+    const res = await _apiFetch(`/api/fdd/${fddJobId}/approve`, {
+      method: 'POST',
+      body: JSON.stringify({ notes: notes || '' }),
+    });
+    if (!res.ok) { alert('Approval failed — check your permissions.'); return; }
+    const data = await res.json();
+    if (fddCurrentData) {
+      fddCurrentData.sme_approved = true;
+      fddCurrentData.approved_by = data.approved_by;
+      fddCurrentData.approved_at = new Date().toISOString();
+      fddCurrentData.approval_notes = notes || '';
+      _fddRenderApprovalGate(fddCurrentData);
+    }
+  } catch (e) {
+    alert('Approval failed: ' + e.message);
+  }
 }
 
 function fddSwitchTab(name) {
@@ -6454,6 +6555,9 @@ function _renderIntelModuleList(sevFilter) {
       const impactText  = m.impact_description || m.impact || m.description || '';
       const testingNote = m.testing_recommendation || m.testing_notes || '';
       const optIn       = m.opt_in_required || false;
+      const existingTests = m.existing_tests_affected || [];
+      const hasFeatureIds = (m.feature_ids || []).length > 0;
+      const testGap       = m.test_gap && hasFeatureIds;
 
       const changeItems = allChanges.map(c =>
         `<li style="margin-bottom:3px;color:${/breaking/i.test(c)?'#dc2626':'#374151'}">${_esc(c)}${/breaking/i.test(c)?' <span style="background:#fee2e2;color:#dc2626;border-radius:2px;font-size:9px;padding:0 4px;font-weight:700">BREAKING</span>':''}</li>`
@@ -6495,6 +6599,12 @@ function _renderIntelModuleList(sevFilter) {
             </div>` : ''}
           ${testingNote ? `<div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:3px;padding:6px 10px;font-size:11px;color:#0c4a6e;margin-top:4px">
             <strong>Testing Recommendation:</strong> ${_esc(testingNote)}</div>` : ''}
+          ${existingTests.length ? `<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:3px;padding:6px 10px;font-size:11px;color:#166534;margin-top:6px">
+            <strong>Existing Tests Affected (${existingTests.length}):</strong>
+            <ul style="margin:4px 0 0;padding-left:16px">${existingTests.map(t => `<li>${_esc(t.tc_name || '')}</li>`).join('')}</ul>
+          </div>` : (testGap ? `<div style="background:#fef2f2;border:1px solid #fecaca;border-radius:3px;padding:6px 10px;font-size:11px;color:#991b1b;margin-top:6px">
+            <strong>Test Gap:</strong> No existing test case is tagged to this feature — new coverage needed.
+          </div>` : '')}
         </div>
       </div>`;
     }).join('');

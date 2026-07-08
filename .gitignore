@@ -62,3 +62,6 @@ logs/
 # Exclude only the runtime log:
 agent_memory/*.log
 # agent_memory/agent_state.json  ← uncomment to exclude from git entirely
+
+# Server watchdog runtime log
+watchdog.log

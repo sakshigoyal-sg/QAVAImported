@@ -2,26 +2,73 @@
   "ingested_releases": {
     "26B": {
       "first_ingested_at": "2026-06-29T13:32:03Z",
-      "last_ingested_at": "2026-06-29T13:32:03Z",
-      "pages_fetched": 10,
-      "chunks_created": 0,
+      "last_ingested_at": "2026-07-07T18:54:58Z",
+      "pages_fetched": 15,
+      "chunks_created": 32,
+      "kb_entries_saved": 1,
+      "ai_agents_found": 28,
+      "url_hashes": [
+        "5faaedd47813a2b7",
+        "7c75152615c563d9",
+        "d32671d37a636910",
+        "2eaca92d47dd4c89",
+        "2d2f456b21dd4baa",
+        "d97209a3a32ec298",
+        "35a50efbca4b6837",
+        "caff5979e2988d0f",
+        "02e6b956f43587fe",
+        "4d3a3d338dd3ea76",
+        "94c41b0b7d7204bb",
+        "a19437efd5aaa2ec",
+        "89f2cce7899fcdb1",
+        "7f7e5ba5e89d85fd",
+        "4ac9c57b524f1ab0",
+        "caf1f91addc44853",
+        "9b8a30212a4dba24",
+        "1aebcb2a2659a795",
+        "1613f6ba9c2d7e47",
+        "3f0df4e09bf7a35a",
+        "120893da29b3b873",
+        "c079cd2b1aace9d1",
+        "952969d33de5112c",
+        "0b16b3ca47906bb1",
+        "daab8c318fbb9964",
+        "9edffb2565b71186"
+      ]
+    },
+    "26C": {
+      "first_ingested_at": "2026-07-04T03:00:28Z",
+      "last_ingested_at": "2026-07-04T03:00:28Z",
+      "pages_fetched": 8,
+      "chunks_created": 8,
       "kb_entries_saved": 5,
       "ai_agents_found": 2,
       "url_hashes": [
-        "4ac9c57b524f1ab0",
-        "c079cd2b1aace9d1",
-        "2eaca92d47dd4c89",
-        "952969d33de5112c",
-        "caff5979e2988d0f",
-        "2d2f456b21dd4baa",
-        "7c75152615c563d9",
-        "d32671d37a636910",
-        "7f7e5ba5e89d85fd",
-        "9b8a30212a4dba24"
+        "2e5887b66270c11e",
+        "25e345f33d1a9e69",
+        "37c9858f88b5e2ee",
+        "e11894bf84e6b87e",
+        "fd828735630a322d",
+        "c0d4672ececb6ce4",
+        "5cd0e85f12e3b63a",
+        "3a28b6b887d8581a"
+      ]
+    },
+    "TEST26C": {
+      "first_ingested_at": "2026-07-07T18:46:36Z",
+      "last_ingested_at": "2026-07-07T18:46:36Z",
+      "pages_fetched": 0,
+      "chunks_created": 0,
+      "kb_entries_saved": 0,
+      "ai_agents_found": 0,
+      "url_hashes": [
+        "e11894bf84e6b87e"
       ]
     }
   },
   "last_checked": {
-    "26B": "2026-06-29T13:32:03Z"
+    "26B": "2026-07-07T18:54:58Z",
+    "26C": "2026-07-04T03:00:28Z",
+    "TEST26C": "2026-07-07T18:46:36Z"
   }
 }

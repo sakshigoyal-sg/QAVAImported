@@ -1,0 +1,146 @@
+{
+  "kb_id": "19fb51b3-d0e0-4b9a-a509-0529ce154dd9",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Global Human Resources",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Hire-to-Retire"
+  },
+  "keywords": [
+    "global human resources",
+    "core hr",
+    "human resources",
+    "new hire",
+    "employee",
+    "worker",
+    "person",
+    "h2r",
+    "hcm"
+  ],
+  "summary": {
+    "test_cases_count": 3,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "GHR-001",
+      "tc_name": "Create New Hire Record with Employment Information",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Worker: Sarah Johnson, DOB: 1990-05-15, Job: Software Engineer, Grade: G5, Location: Chicago, Start: 2026-08-01",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as HR Specialist. Navigate to My Client Groups > New Person",
+          "navigation_path": "Navigator > My Client Groups > Person Management > Create Person",
+          "expected_result": "Create Person page opens"
+        },
+        {
+          "step": 2,
+          "action": "Enter Legal Name: Sarah Johnson, DOB: 15-May-1990, Gender: Female, National ID: SSN-123456789",
+          "navigation_path": "Personal Information",
+          "expected_result": "Personal details entered and validated"
+        },
+        {
+          "step": 3,
+          "action": "Add Employment: Person Type: Employee, Start Date: 01-Aug-2026, Legal Employer: Vision Corp, BU: US Operations",
+          "navigation_path": "Employment Information",
+          "expected_result": "Employment record created"
+        },
+        {
+          "step": 4,
+          "action": "Assign Job: Software Engineer, Grade: G5, Department: Engineering, Location: Chicago-IL",
+          "navigation_path": "Assignment section",
+          "expected_result": "Job assignment created \u2014 position confirmed"
+        },
+        {
+          "step": 5,
+          "action": "Submit for approval. HR Manager approves",
+          "navigation_path": "Submit > Approve",
+          "expected_result": "New hire record approved \u2014 Employee Number assigned: EMP-20260801-001"
+        },
+        {
+          "step": 6,
+          "action": "Verify worker appears in workforce directory with correct assignment",
+          "navigation_path": "Workforce Directory",
+          "expected_result": "Employee Sarah Johnson visible \u2014 status: Active"
+        }
+      ],
+      "expected_result": "Employee Sarah Johnson visible \u2014 status: Active"
+    },
+    {
+      "tc_id": "GHR-002",
+      "tc_name": "Process Employee Termination and End Assignment",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Employee: EMP-2024-0088, Last Working Day: 2026-07-31, Reason: Resignation",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate to My Client Groups > Person Management. Search for EMP-2024-0088",
+          "navigation_path": "Person Management",
+          "expected_result": "Employee record displayed"
+        },
+        {
+          "step": 2,
+          "action": "Select Terminate Employment. Enter Last Working Day: 31-Jul-2026, Termination Reason: Resignation",
+          "navigation_path": "Terminate Employment",
+          "expected_result": "Termination details entered"
+        },
+        {
+          "step": 3,
+          "action": "End date benefits, compensation, and all active assignments",
+          "navigation_path": "Cascaded changes",
+          "expected_result": "Benefits and compensation end-dated to 31-Jul-2026"
+        },
+        {
+          "step": 4,
+          "action": "Submit termination. Payroll notified for final pay calculation",
+          "navigation_path": "Submit",
+          "expected_result": "Termination processed \u2014 Payroll notified for final pay"
+        },
+        {
+          "step": 5,
+          "action": "Verify employee status changes to Inactive on 01-Aug-2026",
+          "navigation_path": "Person Management",
+          "expected_result": "Employee status: Inactive from 01-Aug-2026"
+        }
+      ],
+      "expected_result": "Employee status: Inactive from 01-Aug-2026"
+    },
+    {
+      "tc_id": "GHR-003",
+      "tc_name": "Create New Hire Record with Missing Mandatory National ID",
+      "test_type": "Negative",
+      "priority": "High",
+      "test_data": "Worker: James Brown, National ID: (blank), Start: 2026-08-01",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Navigate to Create Person. Enter personal details without National ID",
+          "navigation_path": "Create Person > Personal Details",
+          "expected_result": "Personal details entered \u2014 National ID field blank"
+        },
+        {
+          "step": 2,
+          "action": "Attempt to submit the record",
+          "navigation_path": "Submit",
+          "expected_result": "Validation error: National ID is mandatory for selected country. Record not saved"
+        }
+      ],
+      "expected_result": "Validation error: National ID is mandatory for selected country. Record not saved"
+    }
+  ]
+}

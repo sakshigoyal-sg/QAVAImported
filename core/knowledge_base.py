@@ -5,6 +5,7 @@ Storage: knowledge_base/{test_generation,impact_analysis}/*.json
 """
 import json
 import logging
+import re
 import uuid
 from datetime import datetime, timezone, timedelta
 
@@ -27,7 +28,51 @@ SUBDIR_TG = KB_DIR / "test_generation"
 SUBDIR_IA = KB_DIR / "impact_analysis"
 SUBDIR_VA = KB_DIR / "video_analysis"
 SUBDIR_TR = KB_DIR / "training"          # uploaded test cases / business processes
+SUBDIR_RQ = KB_DIR / "review_queue"      # pending SME approval — not yet live in KB
 MAX_EXAMPLES = 3
+
+def resolve_test_steps_file(module_name: str, steps_dir: Path):
+    """Find the pre-seeded knowledge_base/test_steps/{module}.json file for a
+    module name that came from free-text AI extraction, not a fixed dropdown.
+
+    The old call sites did an exact filename match only (module.replace(" ",
+    "_") + ".json"). The AI's extracted module string rarely matches the
+    canonical taxonomy name character-for-character ("Inventory" vs
+    "Inventory Management" vs "SCM - Inventory Management"), so a real,
+    fully-populated 100+ case library sits on disk and is silently skipped
+    every time the wording is even slightly off. This does exact match first,
+    then case-insensitive, then falls back to token-overlap against every
+    file actually present so a close variant still resolves.
+    """
+    if not module_name or module_name in ("AUTO", "Oracle Fusion", ""):
+        return None
+    if not steps_dir.exists():
+        return None
+
+    safe = module_name.replace("/", "-").replace(" ", "_")
+    exact = steps_dir / f"{safe}.json"
+    if exact.exists():
+        return exact
+
+    safe_lower = safe.lower()
+    candidates = list(steps_dir.glob("*.json"))
+    for f in candidates:
+        if f.stem.lower() == safe_lower:
+            return f
+
+    module_tokens = {w for w in re.findall(r"[a-z0-9]+", module_name.lower()) if len(w) > 2}
+    if not module_tokens:
+        return None
+    best, best_score = None, 0.0
+    for f in candidates:
+        file_tokens = {w for w in re.findall(r"[a-z0-9]+", f.stem.lower()) if len(w) > 2}
+        if not file_tokens:
+            continue
+        overlap = len(module_tokens & file_tokens) / max(1, min(len(module_tokens), len(file_tokens)))
+        if overlap > best_score:
+            best_score, best = overlap, f
+    return best if best_score >= 0.6 else None
+
 
 MODULE_KEYWORDS = {
     "procurement": ["procurement", "purchase order", "po", "supplier", "requisition", "receiving", "buyer", "sourcing", "contract", "blanket po", "purchase agreement"],
@@ -52,10 +97,13 @@ class KnowledgeBase:
         SUBDIR_IA.mkdir(parents=True, exist_ok=True)
         SUBDIR_TR.mkdir(parents=True, exist_ok=True)
         SUBDIR_VA.mkdir(parents=True, exist_ok=True)
+        SUBDIR_RQ.mkdir(parents=True, exist_ok=True)
 
     # ── Save ──────────────────────────────────────────────────────────────────
 
-    def save_test_generation(self, requirements: dict, test_data: dict, params: dict, job_stats: dict) -> str:
+    def _build_tg_entry(self, requirements: dict, test_data: dict, params: dict,
+                         job_stats: dict, tc_cap: int = 10) -> dict:
+        """Build a test_generation KB entry dict (shared by direct save and review queue)."""
         kb_id = str(uuid.uuid4())
         module = (requirements.get("module") or params.get("module") or "Other").strip()
         release = (requirements.get("release") or params.get("oracle_release") or "AUTO").strip()
@@ -73,6 +121,7 @@ class KnowledgeBase:
         keywords.discard("")
 
         all_tcs = test_data.get("test_cases", [])
+        self._tag_feature_ids(all_tcs, module)
 
         _now_iso = datetime.now(timezone.utc).isoformat()
         _expires = (datetime.now(timezone.utc) + timedelta(days=_KB_TTL_DAYS)).isoformat()
@@ -113,8 +162,36 @@ class KnowledgeBase:
                 "business_processes": requirements.get("business_processes", [])[:5],
                 "functional_requirements": requirements.get("functional_requirements", [])[:10],
             },
-            "test_cases": all_tcs[:10],
+            "test_cases": all_tcs[:tc_cap] if tc_cap else all_tcs,
         }
+        return entry
+
+    def _tag_feature_ids(self, test_cases: list, module: str) -> None:
+        """Best-effort tag each tc with existing taxonomy feature_ids (in place)
+        so release impact analysis can later find it by exact feature match.
+        Never creates new taxonomy entries here — only release ingestion does
+        that; test cases just match against what's already known."""
+        try:
+            from core.oracle_intelligence.feature_taxonomy import FeatureTaxonomy
+            taxonomy = FeatureTaxonomy()
+        except Exception:
+            return
+        for tc in test_cases:
+            if tc.get("feature_tags"):
+                continue
+            probe_text = " ".join(filter(None, [
+                tc.get("tc_name", ""), tc.get("l2_process", ""), tc.get("process_name", ""),
+            ]))
+            fid = taxonomy.match(module, probe_text)
+            tc["feature_tags"] = [fid] if fid else []
+
+    def _activate_tg_entry(self, entry: dict) -> str:
+        """Make a test_generation entry live: write to KB dir, seed KG, embed.
+        Called on direct save and on SME approval of a queued entry."""
+        kb_id   = entry["kb_id"]
+        module  = entry.get("meta", {}).get("module", "Other")
+        release = entry.get("meta", {}).get("oracle_release", "AUTO")
+        all_tcs = entry.get("test_cases", [])
 
         safe_module = module.replace(" ", "_")[:20]
         fname = SUBDIR_TG / f"kb_{kb_id[:8]}_{safe_module}_{release}.json"
@@ -124,8 +201,91 @@ class KnowledgeBase:
             return kb_id  # return id but skip file write
         fname.write_text(json.dumps(entry, indent=2, default=str))
         self._seed_kg(entry)
+        # Incrementally embed new TCs so the match engine sees them immediately.
+        # Skip KB_REUSED cases — they are already in the semantic index.
+        try:
+            from core.tc_semantic_index import upsert_tc_embeddings
+            fresh = [tc for tc in all_tcs if tc.get("source") != "KB_REUSED"]
+            upsert_tc_embeddings(fresh, module, release, kb_entry_id=kb_id)
+        except Exception as _emb_err:
+            logger.debug(f"KB incremental embedding skipped: {_emb_err}")
+        # Full-detail index for match-engine reuse
+        try:
+            import core.database as _db
+            _db.index_test_cases_sync(
+                kb_id, module, release,
+                entry.get("meta", {}).get("process_name", ""),
+                all_tcs, entry.get("meta", {}).get("source_filename", ""),
+            )
+        except Exception as _idx_err:
+            logger.debug(f"KB TC indexing skipped: {_idx_err}")
         logger.info(f"KB saved test_generation {kb_id[:8]} ({module}/{release})")
         return kb_id
+
+    def save_test_generation(self, requirements: dict, test_data: dict, params: dict, job_stats: dict) -> str:
+        """Direct save — bypasses SME review. Used for trusted sources
+        (verified imports, manual seeds). Generation jobs should use
+        queue_for_review() instead."""
+        entry = self._build_tg_entry(requirements, test_data, params, job_stats)
+        return self._activate_tg_entry(entry)
+
+    def dedup_test_cases(self, test_cases: list, module: str) -> tuple:
+        """Split TCs into (unique, duplicates) by semantic similarity against the
+        existing KB. A case matching an existing one at >= REUSE_THRESHOLD is a
+        duplicate and should not re-enter the knowledge base."""
+        unique, duplicates = [], []
+        for tc in test_cases:
+            tc_name = tc.get("tc_name", "")
+            if not tc_name or tc.get("source") == "KB_REUSED":
+                duplicates.append(tc)
+                continue
+            try:
+                from core.tc_semantic_index import semantic_tc_search
+                hits = semantic_tc_search(tc_name, limit=1, module=module or None,
+                                           min_similarity=self.REUSE_THRESHOLD)
+                if hits:
+                    tc["_duplicate_of"] = hits[0]["tc_name"]
+                    duplicates.append(tc)
+                    continue
+            except Exception:
+                pass
+            unique.append(tc)
+        return unique, duplicates
+
+    def queue_for_review(self, requirements: dict, test_data: dict, params: dict,
+                          job_stats: dict) -> dict:
+        """
+        Queue generated test cases for SME approval instead of writing them
+        straight into the live KB. Dedup runs first: cases that already exist
+        in the KB (semantic similarity >= REUSE_THRESHOLD) are dropped.
+
+        Returns {"kb_id": str, "queued": int, "duplicates_skipped": int}.
+        kb_id is "" when nothing new was worth queueing.
+        """
+        self.ensure_dirs()
+        all_tcs = test_data.get("test_cases", [])
+        module = (requirements.get("module") or params.get("module") or "Other").strip()
+
+        unique, duplicates = self.dedup_test_cases(list(all_tcs), module)
+        if not unique:
+            logger.info("[KB] Review queue: all %d cases were duplicates/reused — nothing queued",
+                        len(all_tcs))
+            return {"kb_id": "", "queued": 0, "duplicates_skipped": len(duplicates)}
+
+        queued_data = {**test_data, "test_cases": unique}
+        entry = self._build_tg_entry(requirements, queued_data, params, job_stats, tc_cap=0)
+        entry["source"] = "pending_review"
+        entry["review_status"] = "pending"
+        entry["duplicates_skipped"] = len(duplicates)
+
+        release = entry.get("meta", {}).get("oracle_release", "AUTO")
+        safe_module = module.replace(" ", "_")[:20]
+        fname = SUBDIR_RQ / f"rq_{entry['kb_id'][:8]}_{safe_module}_{release}.json"
+        fname.write_text(json.dumps(entry, indent=2, default=str))
+        logger.info("[KB] Review queue: %d cases queued for SME approval (%d duplicates skipped) — %s",
+                    len(unique), len(duplicates), entry["kb_id"][:8])
+        return {"kb_id": entry["kb_id"], "queued": len(unique),
+                "duplicates_skipped": len(duplicates)}
 
     def save_impact_analysis(self, impact_data: dict, params: dict, job_stats: dict) -> str:
         kb_id = str(uuid.uuid4())
@@ -321,6 +481,76 @@ class KnowledgeBase:
             logger.warning(f"KB TC retrieval failed: {e}")
             return []
 
+    # ── Match Engine (reuse / modify / generate decision) ───────────────────────
+
+    REUSE_THRESHOLD = 0.80
+    MODIFY_THRESHOLD = 0.40
+
+    def find_match_for_requirement(self, fr_description: str, module: str = "",
+                                    process_name: str = "") -> dict:
+        """
+        Decide whether an existing test case can cover a requirement before
+        calling AI at all.
+
+        Returns {"match_type": "reuse"|"modify"|"generate", "tc": dict|None, "score": float}
+          - "reuse":    score >= REUSE_THRESHOLD and full step detail was found —
+                        the case can be used as-is.
+          - "modify":   score >= MODIFY_THRESHOLD (or a keyword hit) — hand to AI
+                        as a concrete adaptation base instead of generating blind.
+          - "generate": nothing close enough was found — AI generates fresh, and
+                        the result is auto-saved back into the KB/KG afterward.
+        """
+        query = f"{process_name} {fr_description}".strip()
+        if not query:
+            return {"match_type": "generate", "tc": None, "score": 0.0}
+
+        mod_filter = module if module not in ("AUTO", "All", "Other", "") else None
+
+        try:
+            from core.tc_semantic_index import semantic_tc_search, get_index_stats
+            if get_index_stats().get("indexed_test_cases", 0) > 0:
+                hits = semantic_tc_search(query, limit=3, module=mod_filter,
+                                           min_similarity=self.MODIFY_THRESHOLD)
+                if hits:
+                    top = hits[0]
+                    import core.database as _db
+                    full = _db.get_full_tc_by_name_sync(top["tc_name"], top.get("module", module))
+                    score = top["score"]
+                    if score >= self.REUSE_THRESHOLD and full:
+                        return {"match_type": "reuse", "tc": full, "score": score}
+                    if score >= self.MODIFY_THRESHOLD:
+                        return {"match_type": "modify", "tc": full, "score": score}
+        except Exception as e:
+            logger.debug(f"find_match_for_requirement semantic search failed: {e}")
+
+        # Keyword fallback — full detail is already in the row.
+        # search_test_cases_sync widens to all modules when a module has <5 indexed
+        # TCs; for a match *decision* (not general retrieval) that's too loose —
+        # only accept a fallback hit if its module actually matches.
+        try:
+            import core.database as _db
+            rows = _db.search_test_cases_sync(query, module, limit=3)
+            for row in rows:
+                if not mod_filter or row.get("module", "") == mod_filter:
+                    return {"match_type": "modify", "tc": row, "score": 0.5}
+        except Exception as e:
+            logger.debug(f"find_match_for_requirement keyword fallback failed: {e}")
+
+        return {"match_type": "generate", "tc": None, "score": 0.0}
+
+    def find_matches_for_requirements(self, requirements: list, module: str = "",
+                                       process_name: str = "") -> dict:
+        """Batch version of find_match_for_requirement, keyed by FR id."""
+        matches = {}
+        for fr in requirements:
+            fr_id = fr.get("id", "")
+            if not fr_id:
+                continue
+            matches[fr_id] = self.find_match_for_requirement(
+                fr.get("description", ""), module, process_name
+            )
+        return matches
+
     # ── Management ────────────────────────────────────────────────────────────
 
     def list_entries(self, entry_type: str = None) -> list:
@@ -394,6 +624,7 @@ class KnowledgeBase:
         """Save an uploaded training file (test cases or business process doc) to KB."""
         kb_id = str(uuid.uuid4())
         safe_module = module.replace(" ", "_")[:20]
+        self._tag_feature_ids(test_cases, module)
         entry = {
             "kb_id": kb_id,
             "entry_type": "training",
@@ -439,6 +670,7 @@ class KnowledgeBase:
         oracle_release = analysis.get("oracle_release", "unknown")
         test_cases = analysis.get("test_cases", [])
         training_type = "test_cases" if test_cases else "business_process"
+        self._tag_feature_ids(test_cases, module)
         entry = {
             "kb_id": kb_id,
             "entry_type": "training",
@@ -517,47 +749,93 @@ class KnowledgeBase:
 
     # ── SME Review Workflow ────────────────────────────────────────────────────
 
-    def get_review_queue(self, project_id: str = "", role: str = "") -> list:
+    def get_review_queue(self, project_id: str = "", role: str = "",
+                          include_cases: bool = False) -> list:
         """
-        Return KB entries pending human review, ordered by confidence asc.
-        Filters by project_id if provided. Role-aware: project_admin+ only.
+        Return pending entries awaiting SME approval, newest first.
+        Pending entries live in knowledge_base/review_queue/ and are NOT part
+        of the live KB (not seeded to KG, not indexed, not matchable) until
+        approved. include_cases=True embeds the full test case list for review UI.
         """
         queue = []
-        for subdir in [SUBDIR_TG, SUBDIR_IA]:
-            if not subdir.exists():
-                continue
-            for f in subdir.glob("*.json"):
-                try:
-                    entry = json.loads(f.read_text())
-                    if entry.get("verified_by_human"):
-                        continue
-                    if project_id and entry.get("project_id") and entry.get("project_id") != project_id:
-                        continue
-                    queue.append({
-                        "kb_id":       entry.get("kb_id", ""),
-                        "entry_type":  entry.get("entry_type", ""),
-                        "module":      entry.get("meta", {}).get("module", ""),
-                        "release":     entry.get("oracle_version", ""),
-                        "confidence":  entry.get("confidence", 0.8),
-                        "created_at":  entry.get("created_at", ""),
-                        "source":      entry.get("source", ""),
-                        "tc_count":    entry.get("summary", {}).get("test_cases_count", 0),
-                    })
-                except Exception:
+        if not SUBDIR_RQ.exists():
+            return queue
+        for f in SUBDIR_RQ.glob("*.json"):
+            try:
+                entry = json.loads(f.read_text())
+                if entry.get("review_status") != "pending":
                     continue
-        queue.sort(key=lambda e: e["confidence"])
+                if project_id and entry.get("project_id") and entry.get("project_id") != project_id:
+                    continue
+                item = {
+                    "kb_id":       entry.get("kb_id", ""),
+                    "entry_type":  entry.get("entry_type", ""),
+                    "module":      entry.get("meta", {}).get("module", ""),
+                    "release":     entry.get("oracle_version", ""),
+                    "confidence":  entry.get("confidence", 0.8),
+                    "created_at":  entry.get("created_at", ""),
+                    "source":      entry.get("source", ""),
+                    "source_filename": entry.get("meta", {}).get("source_filename", ""),
+                    "tc_count":    len(entry.get("test_cases", [])),
+                    "duplicates_skipped": entry.get("duplicates_skipped", 0),
+                }
+                if include_cases:
+                    item["test_cases"] = entry.get("test_cases", [])
+                queue.append(item)
+            except Exception:
+                continue
+        queue.sort(key=lambda e: e.get("created_at", ""), reverse=True)
         return queue
 
-    def approve_entry(self, kb_id: str, reviewer_id: int, notes: str = "") -> bool:
+    def approve_entry(self, kb_id: str, reviewer_id: int, notes: str = "",
+                       approved_tc_names: list = None) -> bool:
         """
-        Approve a KB entry: set verified_by_human=True, boost confidence.
-        Writes audit log and updates KG confidence.
+        Approve an entry. For queued (pending) entries: promote into the live KB —
+        write to test_generation/, seed the KG, index full detail, embed for
+        matching. approved_tc_names lets the SME approve a subset of cases.
+        For already-live legacy entries: mark verified in place.
         """
         try:
             from core.audit import audit_log, AuditEvent
         except ImportError:
             audit_log = None  # type: ignore[assignment]
 
+        # ── Queued entry → promote to live KB ────────────────────────────────
+        if SUBDIR_RQ.exists():
+            for f in SUBDIR_RQ.glob("*.json"):
+                try:
+                    data = json.loads(f.read_text())
+                except Exception:
+                    continue
+                if data.get("kb_id") != kb_id:
+                    continue
+                if approved_tc_names:
+                    keep = set(approved_tc_names)
+                    data["test_cases"] = [tc for tc in data.get("test_cases", [])
+                                           if tc.get("tc_name") in keep]
+                if not data.get("test_cases"):
+                    logger.warning("KB approve %s: no test cases selected", kb_id[:8])
+                    return False
+                data["verified_by_human"] = True
+                data["review_status"] = "approved"
+                data["source"] = "sme_approved"
+                data["confidence"] = min(1.0, data.get("confidence", 0.8) + 0.1)
+                data["review_notes"] = notes
+                data["reviewed_by"]  = reviewer_id
+                data["reviewed_at"]  = datetime.now(timezone.utc).isoformat()
+                data["summary"]["test_cases_count"] = len(data["test_cases"])
+                self._activate_tg_entry(data)
+                f.unlink()  # remove from queue — now live in test_generation/
+                if audit_log:
+                    audit_log(AuditEvent.KB_APPROVE, user_id=reviewer_id,
+                              resource_id=kb_id,
+                              metadata={"notes": notes[:200],
+                                        "cases": len(data["test_cases"])})
+                logger.info("KB %s approved by reviewer %s — %d cases now live",
+                            kb_id[:8], reviewer_id, len(data["test_cases"]))
+                return True
+
+        # ── Legacy: already-live entry → mark verified in place ─────────────
         for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
             if not subdir.exists():
                 continue
@@ -583,14 +861,36 @@ class KnowledgeBase:
 
     def reject_entry(self, kb_id: str, reviewer_id: int, reason: str = "") -> bool:
         """
-        Reject a KB entry: lower confidence, mark rejected.
-        Does NOT delete the file — keeps it for audit trail with rejected flag.
+        Reject an entry. Queued entries are marked rejected in the queue dir
+        (kept for audit trail, excluded from listing, never enter the live KB).
+        Legacy live entries get confidence lowered in place.
         """
         try:
             from core.audit import audit_log, AuditEvent
         except ImportError:
             audit_log = None  # type: ignore[assignment]
 
+        # ── Queued entry → mark rejected, never activates ─────────────────────
+        if SUBDIR_RQ.exists():
+            for f in SUBDIR_RQ.glob("*.json"):
+                try:
+                    data = json.loads(f.read_text())
+                except Exception:
+                    continue
+                if data.get("kb_id") != kb_id:
+                    continue
+                data["review_status"] = "rejected"
+                data["reject_reason"] = reason
+                data["reviewed_by"]   = reviewer_id
+                data["reviewed_at"]   = datetime.now(timezone.utc).isoformat()
+                f.write_text(json.dumps(data, indent=2, default=str))
+                if audit_log:
+                    audit_log(AuditEvent.KB_REJECT, user_id=reviewer_id,
+                              resource_id=kb_id, metadata={"reason": reason[:200]})
+                logger.info("KB %s rejected by reviewer %s", kb_id[:8], reviewer_id)
+                return True
+
+        # ── Legacy: already-live entry ────────────────────────────────────────
         for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
             if not subdir.exists():
                 continue

@@ -93,6 +93,15 @@ def _h3_para(doc: Document, text: str):
     para.paragraph_format.space_after = Pt(4)
 
 
+def _dict_rows(raw: list) -> list:
+    """Filter a 'table' field to dict rows only. The LLM occasionally returns a plain
+    string list (e.g. just the insufficient-source-material text) instead of a list of
+    row dicts when a table is empty — confirmed live, this crashed the exporter on
+    `rt[0].keys()`. Non-dict entries are dropped; the caller's insufficient-text
+    fallback handles the now-empty case instead of a crash."""
+    return [r for r in (raw or []) if isinstance(r, dict)]
+
+
 def _body(doc: Document, text):
     if not str(text or "").strip():
         return
@@ -196,7 +205,7 @@ def _build_s1(doc, s1, today):
     _body(doc, s1.get("1.1", {}).get("content", _INSUFFICIENT))
 
     _h2_para(doc, "1.2  Version History")
-    vh = s1.get("1.2", {}).get("table") or [
+    vh = _dict_rows(s1.get("1.2", {}).get("table")) or [
         {"Version": "1.0", "Date": today, "Author": "Oracle AI Assistant", "Description": "Initial draft"}
     ]
     if vh:
@@ -212,6 +221,14 @@ def _build_s1(doc, s1, today):
     _bullets(doc, scope.get("in_scope") or [_INSUFFICIENT])
     _h3_para(doc, "Out of Scope")
     _bullets(doc, scope.get("out_of_scope") or ["To be determined"])
+
+    _h2_para(doc, "1.5  Session Participants")
+    sp = _dict_rows(s1.get("1.5", {}).get("table"))
+    if sp:
+        hdrs = list(sp[0].keys())
+        _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in sp])
+    else:
+        _body(doc, _INSUFFICIENT)
 
 
 def _build_s2(doc, s2):
@@ -237,7 +254,7 @@ def _build_s3(doc, s3):
         _body(doc, proc.get("description", ""))
 
         _h3_para(doc, f"{num}.2  Actors and Roles")
-        actors = proc.get("actors_table") or []
+        actors = _dict_rows(proc.get("actors_table"))
         if actors:
             hdrs = list(actors[0].keys())
             _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in actors])
@@ -245,8 +262,17 @@ def _build_s3(doc, s3):
         _h3_para(doc, f"{num}.3  Process Trigger")
         _body(doc, proc.get("trigger", ""))
 
-        _h3_para(doc, f"{num}.4  Process Steps")
-        _numbered(doc, proc.get("steps") or [])
+        # Flow Table only — it's a strict superset of the plain numbered "Process
+        # Steps" list (same steps, plus actor and decision/branch columns), so
+        # printing both was pure duplication.
+        flow = _dict_rows(proc.get("flow_table"))
+        if flow:
+            _h3_para(doc, f"{num}.4  Process Flow")
+            hdrs = list(flow[0].keys())
+            _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in flow])
+        else:
+            _h3_para(doc, f"{num}.4  Process Steps")
+            _numbered(doc, proc.get("steps") or [])
 
         _h3_para(doc, f"{num}.5  Expected Outcome")
         _body(doc, proc.get("expected_outcome", ""))
@@ -256,29 +282,27 @@ def _build_s3(doc, s3):
 
 
 def _build_s4(doc, s4):
-    _h2_para(doc, "4.1  Requirements Summary")
-    st = s4.get("summary_table") or []
-    if st:
-        hdrs = ["FR-ID", "Title", "Priority", "Status"]
-        _table(doc, hdrs, [
-            [r.get("FR-ID", r.get("fr_id", "")), r.get("Title", r.get("title", "")),
-             r.get("Priority", ""), r.get("Status", "")] for r in st
-        ])
-
+    # One dense table instead of a summary table PLUS a full expanded block per FR
+    # (the old per-FR blocks also had a literal "4.x" placeholder that never got a
+    # real number) — same content, no duplication, ~5-6 fewer pages for a
+    # typical 15-FR document. Full per-field detail still lives in the Excel export.
     reqs = s4.get("requirements") or []
-    for req in reqs:
-        _h2_para(doc, f"4.x  {req.get('id', '')}: {req.get('title', '')}")
-        _body(doc, req.get("description", ""))
-        _h3_para(doc, "Business Rule")
-        _body(doc, req.get("business_rule", ""))
-        _h3_para(doc, "Acceptance Criteria")
-        _bullets(doc, req.get("acceptance_criteria") or [])
-        if req.get("dependencies"):
-            _h3_para(doc, "Dependencies")
-            _bullets(doc, req["dependencies"])
-
     if not reqs:
         _body(doc, _INSUFFICIENT)
+        return
+    # Acceptance criteria dropped from this table (kept in the Excel export) —
+    # description + business rule is the narrative core; criteria are QA-oriented
+    # detail that duplicated space here without adding design-review value.
+    _table(doc, ["FR ID", "Title", "Description", "Business Rule", "Priority"], [
+        [
+            req.get("id", ""),
+            req.get("title", ""),
+            req.get("description", ""),
+            req.get("business_rule", ""),
+            req.get("priority", ""),
+        ]
+        for req in reqs
+    ])
 
 
 def _build_s5(doc, s5):
@@ -286,19 +310,20 @@ def _build_s5(doc, s5):
     _body(doc, s5.get("5.1", {}).get("content", _INSUFFICIENT))
 
     _h2_para(doc, "5.2  Configuration Decisions")
-    cfg = s5.get("5.2", {}).get("table") or []
+    cfg = _dict_rows(s5.get("5.2", {}).get("table"))
     if cfg:
         hdrs = list(cfg[0].keys())
         _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in cfg])
 
     _h2_para(doc, "5.3  Customizations and Extensions")
-    cust = s5.get("5.3", {}).get("table") or []
+    cust = _dict_rows(s5.get("5.3", {}).get("table"))
     if cust:
         hdrs = list(cust[0].keys())
         _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in cust])
 
     _h2_para(doc, "5.4  Integration Design")
-    for intg in (s5.get("5.4", {}).get("integrations") or []):
+    integrations = _dict_rows(s5.get("5.4", {}).get("integrations"))
+    for intg in integrations:
         _h3_para(doc, f"Integration: {intg.get('name', '')}")
         _table(doc, ["Attribute", "Value"], [
             ["Systems",     intg.get("systems", "")],
@@ -306,13 +331,13 @@ def _build_s5(doc, s5):
             ["Description", intg.get("description", "")],
             ["Frequency",   intg.get("frequency", "")],
         ])
-    if not (s5.get("5.4", {}).get("integrations")):
+    if not integrations:
         _body(doc, _INSUFFICIENT)
 
 
 def _build_s6(doc, s6):
     _h2_para(doc, "6.1  Master Data")
-    md = s6.get("6.1", {}).get("table") or []
+    md = _dict_rows(s6.get("6.1", {}).get("table"))
     if md:
         hdrs = list(md[0].keys())
         _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in md])
@@ -328,7 +353,7 @@ def _build_s6(doc, s6):
 
 def _build_s7(doc, s7):
     _h2_para(doc, "7.1  User Roles")
-    rt = s7.get("7.1", {}).get("table") or []
+    rt = _dict_rows(s7.get("7.1", {}).get("table"))
     if rt:
         hdrs = list(rt[0].keys())
         _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in rt])
@@ -339,40 +364,92 @@ def _build_s7(doc, s7):
     _bullets(doc, s7.get("7.2", {}).get("items") or [_INSUFFICIENT])
 
 
-def _build_s8(doc, test_cases):
+def _build_s11(doc, s11):
+    topics = _dict_rows(s11.get("topics"))
+    if not topics:
+        _body(doc, _INSUFFICIENT)
+        return
+    for t in topics:
+        _h2_para(doc, f"{t.get('number', '11.x')}  {t.get('topic', '')}")
+        _body(doc, t.get("description", ""))
+        ref = _dict_rows(t.get("reference_table"))
+        if ref:
+            hdrs = list(ref[0].keys())
+            _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in ref])
+
+
+def _build_s12(doc, s12):
+    rows = _dict_rows(s12.get("table"))
+    if rows:
+        hdrs = list(rows[0].keys())
+        _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in rows])
+    else:
+        _body(doc, s12.get("note") or _INSUFFICIENT)
+
+
+def _build_s13(doc, s13):
+    rows = _dict_rows(s13.get("table"))
+    if rows:
+        hdrs = list(rows[0].keys())
+        _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in rows])
+    else:
+        _body(doc, "No functional extensions identified from source material.")
+
+
+def _build_s8(doc, test_cases, note=""):
+    # One compact table instead of a full card (attribute table + preconditions +
+    # step table + result paragraph) per test case — full step-by-step detail for
+    # every test case, including the ones not shown here, lives in the Excel export.
     if not test_cases:
         _body(doc, "No test cases generated — functional requirements not found in source material.")
         return
-    for tc in test_cases:
-        _h2_para(doc, f"{tc.get('tc_id', 'TC-xxx')}:  {tc.get('title', '')}")
+    if note:
+        n = doc.add_paragraph()
+        r = n.add_run(note)
+        r.italic = True; r.font.size = Pt(9); r.font.color.rgb = _GRY
 
-        _table(doc, ["Attribute", "Value"], [
-            ["TC ID",         tc.get("tc_id", "")],
-            ["Title",         tc.get("title", "")],
-            ["Related FR",    tc.get("related_fr_id", "")],
-            ["Process Area",  tc.get("process_area", "")],
-            ["Test Type",     tc.get("test_type", "")],
-            ["Pass Criteria", tc.get("pass_criteria", "")],
-        ])
+    _table(doc, ["TC ID", "Title", "Related FR", "Process Area", "Expected Result"], [
+        [
+            tc.get("tc_id", ""),
+            tc.get("title", ""),
+            tc.get("related_fr_id", ""),
+            tc.get("process_area", ""),
+            tc.get("expected_result", ""),
+        ]
+        for tc in test_cases
+    ])
 
-        _h3_para(doc, "Preconditions")
-        _bullets(doc, tc.get("preconditions") or [])
 
-        _h3_para(doc, "Test Steps")
-        steps = tc.get("steps") or []
-        if steps:
-            _table(doc, ["Step", "Action", "Expected Result"], [
-                [str(s.get("step_no", "")), str(s.get("action", "")), str(s.get("expected_result", ""))]
-                for s in steps
-            ])
+def _build_rtm(doc, rtm):
+    if not rtm:
+        return
+    n = doc.add_paragraph()
+    r = n.add_run(
+        "Test Case IDs referenced below cover the full suite (all types); only "
+        "positive-path scenarios are printed in this document — see the Excel "
+        "workbook for full test case detail."
+    )
+    r.italic = True; r.font.size = Pt(9); r.font.color.rgb = _GRY
+    _h2_para(doc, f"8.1  Requirements Traceability Matrix — FR Coverage ({rtm.get('fr_coverage_pct', 0)}%)")
+    fr_rows = _dict_rows(rtm.get("fr_rows"))
+    if fr_rows:
+        hdrs = list(fr_rows[0].keys())
+        _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in fr_rows])
+    else:
+        _body(doc, "No functional requirements to trace.")
 
-        _h3_para(doc, "Overall Expected Result")
-        _body(doc, tc.get("expected_result", ""))
+    _h2_para(doc, f"8.2  Requirements Traceability Matrix — Business Process Coverage ({rtm.get('bp_coverage_pct', 0)}%)")
+    bp_rows = _dict_rows(rtm.get("bp_rows"))
+    if bp_rows:
+        hdrs = list(bp_rows[0].keys())
+        _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in bp_rows])
+    else:
+        _body(doc, "No business processes to trace.")
 
 
 def _build_s9(doc, s9):
     _h2_para(doc, "9.1  Open Points")
-    op = s9.get("9.1", {}).get("table") or []
+    op = _dict_rows(s9.get("9.1", {}).get("table"))
     if op:
         hdrs = list(op[0].keys())
         _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in op])
@@ -383,15 +460,23 @@ def _build_s9(doc, s9):
     _bullets(doc, s9.get("9.2", {}).get("items") or ["No assumptions identified."])
 
     _h2_para(doc, "9.3  Risks and Dependencies")
-    rd = s9.get("9.3", {}).get("table") or []
+    rd = _dict_rows(s9.get("9.3", {}).get("table"))
     if rd:
         hdrs = list(rd[0].keys())
         _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in rd])
 
+    _h2_para(doc, "9.4  Action Items and Next Steps")
+    ai = _dict_rows(s9.get("9.4", {}).get("table"))
+    if ai:
+        hdrs = list(ai[0].keys())
+        _table(doc, hdrs, [[r.get(h, "") for h in hdrs] for r in ai])
+    else:
+        _body(doc, "No action items identified from source material.")
+
 
 def _build_s10(doc, s10, source_files):
     _h2_para(doc, "10.1  Glossary")
-    gl = s10.get("10.1", {}).get("table") or []
+    gl = _dict_rows(s10.get("10.1", {}).get("table"))
     if gl:
         _table(doc, ["Term", "Definition"], [
             [r.get("Term", r.get("term", "")), r.get("Definition", r.get("definition", ""))]
@@ -424,8 +509,10 @@ def build_fdd_docx(fdd_data: dict, output_dir: str, job_id: str) -> str:
     project_name = fdd_data.get("project_name", "Oracle Fusion Cloud Implementation")
     today        = fdd_data.get("generated_date", datetime.now().strftime("%d %B %Y"))
     sections     = fdd_data.get("sections", {})
-    test_cases   = fdd_data.get("test_cases", [])
+    test_cases   = fdd_data.get("test_cases_doc", fdd_data.get("test_cases", []))
+    tc_note      = sections.get("8", {}).get("note", "")
     source_files = fdd_data.get("source_files", [])
+    rtm          = fdd_data.get("rtm", {})
 
     _header_footer(doc, project_name)
 
@@ -477,8 +564,18 @@ def build_fdd_docx(fdd_data: dict, output_dir: str, job_id: str) -> str:
     _h1_para(doc, "Section 7 — Security and Access")
     _build_s7(doc, sections.get("7", {}))
 
+    _h1_para(doc, "Section 11 — Key Design Considerations")
+    _build_s11(doc, sections.get("11", {}))
+
+    _h1_para(doc, f"Section 12 — {sections.get('12', {}).get('title', 'Reporting')}")
+    _build_s12(doc, sections.get("12", {}))
+
+    _h1_para(doc, "Section 13 — Potential Functional Extensions")
+    _build_s13(doc, sections.get("13", {}))
+
     _h1_para(doc, "Section 8 — Unit Test Cases")
-    _build_s8(doc, test_cases)
+    _build_s8(doc, test_cases, tc_note)
+    _build_rtm(doc, rtm)
 
     _h1_para(doc, "Section 9 — Open Points and Assumptions")
     _build_s9(doc, sections.get("9", {}))

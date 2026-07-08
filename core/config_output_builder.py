@@ -7,6 +7,7 @@ Oracle branding: Red #C50034, Blue #1E3C78
 from __future__ import annotations
 
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 from typing import Optional
@@ -378,7 +379,7 @@ def build_config_excel(
 
     # ── Save ──────────────────────────────────────────────────────────────────
     Path(output_dir).mkdir(parents=True, exist_ok=True)
-    module_safe = module.replace(" ","_").replace("/","_")
+    module_safe = re.sub(r"[^A-Za-z0-9_-]+", "_", module)[:40].strip("_")
     filename_out = f"ConfigReview_{module_safe}_{_timestamp()}.xlsx"
     out_path = os.path.join(output_dir, filename_out)
     wb.save(out_path)
@@ -617,7 +618,7 @@ def build_config_word(
 
     # Save
     Path(output_dir).mkdir(parents=True, exist_ok=True)
-    module_safe = module.replace(" ","_").replace("/","_")
+    module_safe = re.sub(r"[^A-Za-z0-9_-]+", "_", module)[:40].strip("_")
     filename_out = f"ConfigReview_{module_safe}_{_timestamp()}.docx"
     out_path = os.path.join(output_dir, filename_out)
     doc.save(out_path)

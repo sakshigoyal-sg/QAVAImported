@@ -277,37 +277,85 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
     # SHEET 4: Traceability Matrix
     # ─────────────────────────────────────────────────────────────────────────
     ws4 = wb.create_sheet("Traceability Matrix")
-    ws4.freeze_panes = "A2"
+    ws4.freeze_panes = "A4"
 
     tm_headers = ["Req. ID", "Requirement Description", "Process", "Acceptance Criteria",
                   "Scenario ID", "TC ID", "TC Name", "Test Type", "Priority", "Coverage"]
     tm_widths = {1: 12, 2: 45, 3: 22, 4: 45, 5: 13, 6: 13, 7: 35, 8: 13, 9: 10, 10: 16}
 
-    for col_idx, header in enumerate(tm_headers, 1):
-        hdr(ws4.cell(row=1, column=col_idx, value=header), fill=blue_fill)
-    ws4.row_dimensions[1].height = 28
-    set_col_widths(ws4, tm_widths)
-
     reqs = requirements.get("functional_requirements", [])
     req_map = {r.get("id", ""): r for r in reqs}
 
-    tm_row = 2
+    # Group TCs by requirement_id — an FR with no matching TC is a real
+    # coverage gap and must still appear (the previous TC-driven loop
+    # silently dropped uncovered FRs, hiding the exact thing a traceability
+    # matrix exists to surface).
+    tcs_by_req: dict = {}
     for tc in test_cases:
-        req_id = tc.get("requirement_id", "")
-        req = req_map.get(req_id, {})
+        tcs_by_req.setdefault(tc.get("requirement_id", ""), []).append(tc)
+
+    covered_count = sum(1 for r in reqs if tcs_by_req.get(r.get("id", "")))
+    gap_count = len(reqs) - covered_count
+    coverage_pct = round(covered_count / len(reqs) * 100) if reqs else 100
+
+    # Summary banner (rows 1-2), header row 3
+    ws4.cell(row=1, column=1,
+             value=f"Coverage: {covered_count}/{len(reqs)} requirements ({coverage_pct}%) "
+                   f"— {gap_count} gap(s)").font = Font(bold=True, size=12)
+    ws4.merge_cells(start_row=1, start_column=1, end_row=1, end_column=len(tm_headers))
+    ws4.row_dimensions[1].height = 22
+
+    for col_idx, header in enumerate(tm_headers, 1):
+        hdr(ws4.cell(row=3, column=col_idx, value=header), fill=blue_fill)
+    ws4.row_dimensions[3].height = 28
+    set_col_widths(ws4, tm_widths)
+
+    gap_fill = PatternFill("solid", fgColor="FFF3CD")
+
+    tm_row = 4
+    for req in reqs:
+        req_id = req.get("id", "")
+        matching_tcs = tcs_by_req.get(req_id, [])
+        if not matching_tcs:
+            # Real gap — no test case traces back to this requirement
+            fill = gap_fill
+            row_data = [req_id, req.get("description", ""), req.get("process_id", ""),
+                       req.get("acceptance_criteria", ""), "", "", "", "", "",
+                       "❌ GAP — no test case"]
+            for col_idx, val in enumerate(row_data, 1):
+                dat(ws4.cell(row=tm_row, column=col_idx, value=val), fill=fill)
+            ws4.row_dimensions[tm_row].height = 30
+            tm_row += 1
+            continue
+        for tc in matching_tcs:
+            fill = white_fill if tm_row % 2 == 0 else blue_alt_fill
+            row_data = [
+                req_id,
+                req.get("description", ""),
+                req.get("process_id", ""),
+                req.get("acceptance_criteria", ""),
+                tc.get("scenario_id", ""),
+                tc.get("tc_id", ""),
+                tc.get("tc_name", ""),
+                tc.get("test_type", ""),
+                tc.get("priority", ""),
+                "✅ Covered",
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                dat(ws4.cell(row=tm_row, column=col_idx, value=val), fill=fill)
+            ws4.row_dimensions[tm_row].height = 30
+            tm_row += 1
+
+    # TCs with a requirement_id that doesn't match any known FR (orphaned —
+    # e.g. custom/KB-reused cases) still get listed so nothing is silently lost.
+    orphan_tcs = [tc for tc in test_cases
+                  if tc.get("requirement_id", "") and tc.get("requirement_id", "") not in req_map]
+    for tc in orphan_tcs:
         fill = white_fill if tm_row % 2 == 0 else blue_alt_fill
-        row_data = [
-            req_id,
-            req.get("description", ""),
-            req.get("process_id", ""),
-            req.get("acceptance_criteria", ""),
-            tc.get("scenario_id", ""),
-            tc.get("tc_id", ""),
-            tc.get("tc_name", ""),
-            tc.get("test_type", ""),
-            tc.get("priority", ""),
-            "Covered",
-        ]
+        row_data = [tc.get("requirement_id", ""), "(requirement not found in extracted set)",
+                   "", "", tc.get("scenario_id", ""), tc.get("tc_id", ""),
+                   tc.get("tc_name", ""), tc.get("test_type", ""), tc.get("priority", ""),
+                   "⚠️ Orphaned TC"]
         for col_idx, val in enumerate(row_data, 1):
             dat(ws4.cell(row=tm_row, column=col_idx, value=val), fill=fill)
         ws4.row_dimensions[tm_row].height = 30
@@ -511,6 +559,11 @@ def build_word(requirements: dict, test_data: dict, params: dict, job_id: str, o
     _kv("Negative Tests", str(stats.get("negative_count", 0)))
     _kv("Boundary Tests", str(stats.get("boundary_count", 0)))
     _kv("Security Tests", str(stats.get("security_count", 0)))
+    _kv("Integration Tests", str(stats.get("integration_count", 0)))
+    if stats.get("reconciliation_count"):
+        _kv("Reconciliation Tests", str(stats["reconciliation_count"]))
+    if stats.get("resilience_count"):
+        _kv("Resilience Tests", str(stats["resilience_count"]))
 
     summary_text = requirements.get("summary", "")
     if summary_text:

@@ -162,6 +162,7 @@ class Job:
     stats: dict = field(default_factory=dict)
     params: dict = field(default_factory=dict)
     result: Optional[dict] = None
+    log: list = field(default_factory=list)  # timestamped step log — polled live by the UI
 
 
 JOB_STORE: dict[str, Job] = {}
@@ -189,10 +190,24 @@ class BatchJob:
 BATCH_JOB_STORE: dict[str, BatchJob] = {}
 
 
+_JOB_LOG_CAP = 200  # bounded so a stalled/looping job can't grow this unbounded
+
+
+def _job_log(job: Job, message: str, level: str = "info"):
+    """Append a timestamped line to the job's live log, polled by the UI
+    alongside progress — lets the user watch what's actually happening
+    (which provider, which chunk, what error) instead of guessing at a
+    stalled progress bar."""
+    job.log.append({"ts": time.time(), "level": level, "message": message})
+    if len(job.log) > _JOB_LOG_CAP:
+        del job.log[: len(job.log) - _JOB_LOG_CAP]
+
+
 def _update_job(job: Job, status: JobStatus, progress: int, message: str):
     job.status = status
     job.progress = progress
     job.message = message
+    _job_log(job, message)
     logger.info(f"[Job {job.job_id[:8]}] {progress}% — {message}")
 
 
@@ -345,8 +360,10 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
 
         # ── Step 4: Extract requirements ──
         _update_job(job, JobStatus.ANALYZING, 30, f"Analyzing document with {model}...")
+        _progress_cb = lambda msg: _job_log(job, msg)  # noqa: E731 — called from worker thread, list.append is GIL-safe
         requirements = await asyncio.to_thread(
-            extract_requirements, client, provider, model, parsed, params, project_config=project_cfg
+            extract_requirements, client, provider, model, parsed, params,
+            project_config=project_cfg, progress_cb=_progress_cb
         )
 
         req_count = len(requirements.get("functional_requirements", []))
@@ -380,55 +397,54 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         import json as _json
         from pathlib import Path as _Path
         _steps_dir = _Path(__file__).parent / "knowledge_base" / "test_steps"
-        _safe_mod = detected_module.replace("/", "-").replace(" ", "_") if detected_module and detected_module != "AUTO" else None
-        if _safe_mod:
-            _steps_file = _steps_dir / f"{_safe_mod}.json"
-            if _steps_file.exists():
-                try:
-                    _steps_data = _json.loads(_steps_file.read_text())
-                    for _tc_name, _step_info in _steps_data.items():
-                        if not isinstance(_step_info, dict): continue
-                        _steps_raw = _step_info.get("steps", [])
-                        _preconds  = _step_info.get("preconditions", [])
-                        _expected  = _step_info.get("expected_final_outcome", "")
-                        _test_data_raw = _step_info.get("test_data", {})
-                        # Keep steps as list of dicts for output_builder compatibility
-                        if isinstance(_steps_raw, list):
-                            _steps_out = [
-                                {"step_no": s.get("step_no", i+1),
-                                 "action": s.get("action", ""),
-                                 "navigation_path": s.get("navigation", s.get("navigation_path", "")),
-                                 "expected_result": s.get("expected_result", "")}
-                                if isinstance(s, dict)
-                                else {"step_no": i+1, "action": str(s), "expected_result": ""}
-                                for i, s in enumerate(_steps_raw)
-                            ]
-                        else:
-                            _steps_out = [{"step_no": 1, "action": str(_steps_raw), "expected_result": ""}]
-                        _precond_str = "; ".join(_preconds) if isinstance(_preconds, list) else str(_preconds)
-                        _test_data_str = "\n".join(f"{k}: {v}" for k,v in _test_data_raw.items() if v) if isinstance(_test_data_raw, dict) else str(_test_data_raw)
-                        kb_sourced_tcs.append({
-                            "tc_name":              _tc_name,
-                            "steps":                _steps_out,
-                            "preconditions":        _precond_str,
-                            "expected_result":      _expected,
-                            "test_data":            _test_data_str,
-                            "module":               detected_module,
-                            "sub_module":           _step_info.get("sub_module", ""),
-                            "test_type":            "Positive",
-                            "priority":             "Medium",
-                            "source":               "KB",
-                            "coverage_status":      "KB_VALIDATED",
-                            "oracle_release":       detected_release,
-                            "status":               "Not Executed",
-                            "actual_result":        "",
-                            "pillar":               "Functional",
-                            "client_specific":      "NO",
-                        })
-                    if kb_sourced_tcs:
-                        logger.info(f"[Job {job_id[:8]}] KB-first: loaded {len(kb_sourced_tcs)} pre-validated TCs for {detected_module}")
-                except Exception as _kbe:
-                    logger.warning(f"KB-first load failed: {_kbe}")
+        from core.knowledge_base import resolve_test_steps_file
+        _steps_file = resolve_test_steps_file(detected_module, _steps_dir)
+        if _steps_file:
+            try:
+                _steps_data = _json.loads(_steps_file.read_text())
+                for _tc_name, _step_info in _steps_data.items():
+                    if not isinstance(_step_info, dict): continue
+                    _steps_raw = _step_info.get("steps", [])
+                    _preconds  = _step_info.get("preconditions", [])
+                    _expected  = _step_info.get("expected_final_outcome", "")
+                    _test_data_raw = _step_info.get("test_data", {})
+                    # Keep steps as list of dicts for output_builder compatibility
+                    if isinstance(_steps_raw, list):
+                        _steps_out = [
+                            {"step_no": s.get("step_no", i+1),
+                             "action": s.get("action", ""),
+                             "navigation_path": s.get("navigation", s.get("navigation_path", "")),
+                             "expected_result": s.get("expected_result", "")}
+                            if isinstance(s, dict)
+                            else {"step_no": i+1, "action": str(s), "expected_result": ""}
+                            for i, s in enumerate(_steps_raw)
+                        ]
+                    else:
+                        _steps_out = [{"step_no": 1, "action": str(_steps_raw), "expected_result": ""}]
+                    _precond_str = "; ".join(_preconds) if isinstance(_preconds, list) else str(_preconds)
+                    _test_data_str = "\n".join(f"{k}: {v}" for k,v in _test_data_raw.items() if v) if isinstance(_test_data_raw, dict) else str(_test_data_raw)
+                    kb_sourced_tcs.append({
+                        "tc_name":              _tc_name,
+                        "steps":                _steps_out,
+                        "preconditions":        _precond_str,
+                        "expected_result":      _expected,
+                        "test_data":            _test_data_str,
+                        "module":               detected_module,
+                        "sub_module":           _step_info.get("sub_module", ""),
+                        "test_type":            "Positive",
+                        "priority":             "Medium",
+                        "source":               "KB",
+                        "coverage_status":      "KB_VALIDATED",
+                        "oracle_release":       detected_release,
+                        "status":               "Not Executed",
+                        "actual_result":        "",
+                        "pillar":               "Functional",
+                        "client_specific":      "NO",
+                    })
+                if kb_sourced_tcs:
+                    logger.info(f"[Job {job_id[:8]}] KB-first: loaded {len(kb_sourced_tcs)} pre-validated TCs for {detected_module} (matched {_steps_file.stem})")
+            except Exception as _kbe:
+                logger.warning(f"KB-first load failed: {_kbe}")
 
         # Per-TC retrieval: build query from FR descriptions
         try:
@@ -451,7 +467,8 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         try:
             test_data = await asyncio.to_thread(
                 generate_test_cases, client, provider, model, requirements, params,
-                kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg
+                kb_examples=kb_examples, similar_tcs=similar_tcs, project_config=project_cfg,
+                progress_cb=_progress_cb
             )
             ai_degraded = False
         except Exception as _gen_err:
@@ -494,10 +511,22 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
         # ── Guard: no test cases generated ──
         if tc_count == 0:
             elapsed = time.time() - start_time
+            # Distinguish "every extraction/generation call errored out"
+            # (provider outage, exhausted billing, rate-limit) from "the AI
+            # ran fine and genuinely found nothing" — these used to be
+            # reported identically as "no_cases", which made the enterprise
+            # cascade give up instead of retrying with the next provider,
+            # even though the document itself was never actually analyzed.
+            provider_outage = (
+                requirements.get("_extraction_all_failed")
+                or test_data.get("generation_stats", {}).get("_generation_all_failed")
+            )
             job.status = JobStatus.FAILED
             job.progress = 0
-            job.error = "no_cases"
+            job.error = "provider_error" if provider_outage else "no_cases"
             job.message = (
+                "The AI provider failed on every call for this document (outage, rate-limit, "
+                "or billing issue) — retrying with another provider." if provider_outage else
                 "0 test cases generated. The AI may have been unable to extract requirements "
                 "from this document. Try a different provider or check the document content."
             )
@@ -531,9 +560,27 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             asyncio.to_thread(build_word, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
         )
 
+        gen_stats = test_data.get("generation_stats", {})
+        chunks_failed = gen_stats.get("chunks_failed", 0)
+        chunks_attempted = gen_stats.get("chunks_attempted", 0)
+
         job.status = JobStatus.COMPLETE
         job.progress = 100
-        job.message = f"Complete! {sc_count} scenarios, {tc_count} test cases generated."
+        if chunks_failed and chunks_attempted:
+            # Some requirement groups never got a successful AI call (provider
+            # rate-limit, token-size cap, transient error) — tc_count is still
+            # > 0 so this isn't the "no_cases" failure path, but reporting a
+            # plain "Complete!" here would hide that real coverage is missing.
+            job.message = (
+                f"Completed with gaps: {tc_count} test cases generated, but "
+                f"{chunks_failed}/{chunks_attempted} requirement group(s) failed during "
+                f"generation (rate limits or provider errors) and have no test cases. "
+                f"Check the Traceability Matrix for uncovered requirements — consider "
+                f"re-running to fill the gaps."
+            )
+            _job_log(job, job.message, level="warning")
+        else:
+            job.message = f"Complete! {sc_count} scenarios, {tc_count} test cases generated."
         job.completed_at = time.time()
         job.output_excel_path = excel_path
         job.output_json_path = json_path
@@ -547,27 +594,18 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
             "detected_module": requirements.get("module", ""),
             "detected_release": requirements.get("release", ""),
         }
-        kb_entry_id = None
+        # SME review gate: new cases go to the approval queue, not straight into
+        # the live KB. Dedup runs inside queue_for_review — cases matching an
+        # existing KB case are dropped. KB entry/KG/index happen on approval.
         try:
-            kb_entry_id = await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            if rq.get("queued"):
+                job.stats["review_queued"] = rq["queued"]
+                job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
+                logger.info(f"[Job {job_id[:8]}] {rq['queued']} cases queued for SME review "
+                            f"({rq.get('duplicates_skipped', 0)} duplicates skipped)")
         except Exception as _kb_err:
-            logger.warning(f"[Job {job_id[:8]}] KB save skipped: {_kb_err}")
-        # Agent auto-training: index ALL quality TCs (not just the 10 saved to KB JSON)
-        if kb_entry_id:
-            try:
-                all_tcs = test_data.get("test_cases", [])
-                indexed = await asyncio.to_thread(
-                    _db.index_test_cases_sync,
-                    kb_entry_id,
-                    requirements.get("module", ""),
-                    requirements.get("release", ""),
-                    requirements.get("process_name", ""),
-                    all_tcs,
-                    params.get("filename", ""),
-                )
-                logger.info(f"[Job {job_id[:8]}] Agent auto-trained {indexed} quality TCs into KB index")
-            except Exception as _idx_err:
-                logger.warning(f"[Job {job_id[:8]}] Auto-index skipped: {_idx_err}")
+            logger.warning(f"[Job {job_id[:8]}] Review queue save skipped: {_kb_err}")
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(
@@ -831,6 +869,7 @@ async def _run_enterprise_cascade(
             job.error = None
             job.progress = 0
             job.message = f"Retrying with {provider}..."
+            _job_log(job, f"Trying provider {attempt + 1}/{len(providers)}: {provider}")
             logger.info(f"[{label} {job_id[:8]}] Trying provider {attempt + 1}/{len(providers)}: {provider}")
 
         await runner(provider, api_key, model)
@@ -839,13 +878,17 @@ async def _run_enterprise_cascade(
         if not job:
             return
         if job.status == JobStatus.COMPLETE:
+            _job_log(job, f"Succeeded with provider: {provider}")
             logger.info(f"[{label} {job_id[:8]}] Success with: {provider}")
             return
         if job.error == "no_cases":
+            _job_log(job, f"{provider} found no extractable content — not retrying other providers.", level="warning")
             logger.info(f"[{label} {job_id[:8]}] 0 cases from {provider} — not retrying")
             return
+        _job_log(job, f"Provider {provider} failed ({job.error}) — trying next provider...", level="warning")
         logger.warning(f"[{label} {job_id[:8]}] Provider {provider} failed (error={job.error!r}), trying next...")
 
+    _job_log(job, "All configured providers failed.", level="error")
     logger.error(f"[{label} {job_id[:8]}] All providers exhausted")
 
 
@@ -928,28 +971,61 @@ async def run_fdd_job(job_id: str, file_entries: list, params: dict, user_id: in
         _update_job(job, JobStatus.BUILDING, 92, "Building DOCX, PDF and Excel...")
         elapsed = time.time() - start_time
 
-        word_path, pdf_path, excel_path = await asyncio.gather(
+        # Each export format is independent — a single format failing (e.g. an
+        # optional dependency like reportlab missing) must not take down an
+        # otherwise-successful job when Word/Excel generation worked fine.
+        # return_exceptions=True + per-result handling keeps the job COMPLETE
+        # with whichever formats actually built, instead of raising and
+        # discarding a real FDD/test-case result over a PDF-only failure.
+        _export_names = ["Word", "PDF", "Excel"]
+        _export_results = await asyncio.gather(
             asyncio.to_thread(build_fdd_docx,  fdd_data, str(OUTPUT_DIR), job_id),
             asyncio.to_thread(build_fdd_pdf,   fdd_data, str(OUTPUT_DIR), job_id),
             asyncio.to_thread(build_fdd_excel, fdd_data, str(OUTPUT_DIR), job_id),
+            return_exceptions=True,
         )
+        word_path, pdf_path, excel_path = _export_results
+        for _name, _result in zip(_export_names, _export_results):
+            if isinstance(_result, Exception):
+                logger.warning(f"[FDD {job_id[:8]}] {_name} export failed (continuing without it): {_result}")
+        word_path  = None if isinstance(word_path, Exception) else word_path
+        pdf_path   = None if isinstance(pdf_path, Exception) else pdf_path
+        excel_path = None if isinstance(excel_path, Exception) else excel_path
 
         stats = fdd_data.get("stats", {})
+
+        # SME approval gate: surface which sections the model itself flagged
+        # low-confidence (sparse/absent source material) so a reviewer knows
+        # exactly what to check before the document goes to a client, rather
+        # than treating a synthetic FDD as finished the moment it downloads.
+        low_conf_sections = [
+            f"{sec_id}. {sec.get('title', '')}"
+            for sec_id, sec in fdd_data.get("sections", {}).items()
+            if isinstance(sec, dict) and sec.get("confidence") == "LOW"
+        ]
+        fdd_data["sme_approved"] = False
+        fdd_data["low_confidence_sections"] = low_conf_sections
+
         job.status             = JobStatus.COMPLETE
         job.progress           = 100
         job.message            = (
             f"Complete! {stats.get('functional_requirements_count', 0)} FRs, "
             f"{stats.get('test_cases_count', 0)} test cases, "
             f"{stats.get('source_files_count', 0)} source files."
+            + (f" — {len(low_conf_sections)} section(s) need SME review before finalizing."
+               if low_conf_sections else "")
         )
         job.completed_at       = time.time()
         job.output_word_path   = word_path
         job.output_pdf_path    = pdf_path
         job.output_excel_path  = excel_path
-        job.stats              = {**stats, "elapsed_seconds": round(elapsed, 1)}
+        job.stats              = {**stats, "elapsed_seconds": round(elapsed, 1),
+                                  "low_confidence_sections": low_conf_sections,
+                                  "sme_approved": False}
         job.result             = fdd_data
         await _db.upsert_job(job, user_id)
-        logger.info(f"[FDD {job_id[:8]}] Complete in {elapsed:.1f}s")
+        logger.info(f"[FDD {job_id[:8]}] Complete in {elapsed:.1f}s — "
+                    f"{len(low_conf_sections)} low-confidence section(s)")
 
     except Exception as exc:
         job.status  = JobStatus.FAILED
@@ -1202,6 +1278,21 @@ async def get_current_release():
     return {"current_release": CURRENT_RELEASE}
 
 
+@app.get("/api/impact/release-diff")
+async def get_release_diff(
+    from_release: str = "26B",
+    to_release: str = "26C",
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Compare two Oracle releases using only ingested data — module documentation
+    coverage, curated + discovered AI agents, and deprecation-keyword signal.
+    Never fabricates a comparison for a release with no ingested content.
+    """
+    from core.release_diff import compare_releases
+    return await asyncio.to_thread(compare_releases, from_release, to_release)
+
+
 # P0: Cost & rate telemetry endpoint
 @app.get("/api/cost-stats")
 async def cost_stats(_user=Depends(get_current_user)):
@@ -1294,7 +1385,12 @@ async def auth_login(req: LoginRequest):
     await _db.update_last_login(user["id"])
     token = create_access_token(user["id"], user["email"])
     saved_keys = await _db.get_api_keys_for_user(user["id"])
-    public_user = {"id": user["id"], "email": user["email"], "username": user["username"], "role": user.get("role", "user")}
+    public_user = {
+        "id": user["id"], "email": user["email"], "username": user["username"],
+        "role": user.get("role", "user"),
+        "client_name": user.get("client_name", ""),
+        "allowed_features": [f for f in (user.get("allowed_features") or "").split(",") if f],
+    }
     from core.audit import audit_log, AuditEvent
     audit_log(AuditEvent.LOGIN, user_id=user["id"], metadata={"email": user["email"]})
     return {
@@ -1314,6 +1410,8 @@ async def auth_me(current_user: dict = Depends(get_current_user)):
         "email":           current_user["email"],
         "username":        current_user["username"],
         "role":            current_user.get("role", "user"),
+        "client_name":     current_user.get("client_name", ""),
+        "allowed_features": [f for f in (current_user.get("allowed_features") or "").split(",") if f],
         "saved_keys":      _mask_saved_keys(saved_keys),
         "saved_providers": list(saved_keys.keys()),
     }
@@ -1430,6 +1528,7 @@ async def analyze_impact(
     release_text: str = Form(default=""),
     file: Optional[list[UploadFile]] = File(default=None),
     notify_webhook: str = Form(default=""),
+    active_modules: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
 ):
     api_key = await _resolve_api_key(api_key, provider, current_user["id"])
@@ -1476,6 +1575,7 @@ async def analyze_impact(
         "api_key": api_key.strip(),
         "model": model.strip() or None,
         "notify_webhook": notify_webhook.strip() or None,
+        "active_modules": active_modules.strip(),
         "user_id": current_user["id"],
     }
 
@@ -1618,6 +1718,7 @@ async def enterprise_impact(
     module: str = Form(default="All"),
     release_text: str = Form(default=""),
     file: Optional[list[UploadFile]] = File(default=None),
+    active_modules: str = Form(default=""),
     current_user: dict = Depends(get_current_user),
 ):
     if not is_enterprise_available():
@@ -1653,6 +1754,7 @@ async def enterprise_impact(
         "module": module,
         "user_id": current_user["id"],
         "enterprise": True,
+        "active_modules": active_modules.strip(),
     }
 
     job = Job(job_id=job_id, job_type=JobType.IMPACT_ANALYSIS, params=_safe_params(params))
@@ -1838,6 +1940,7 @@ async def get_status(job_id: str, current_user: dict = Depends(get_current_user)
         "error": job.error,
         "elapsed_seconds": elapsed,
         "stats": job.stats if job.status == JobStatus.COMPLETE else {},
+        "log": job.log[-_JOB_LOG_CAP:],
     }
     if job.status == JobStatus.COMPLETE and job.result is not None:
         resp["result"] = job.result
@@ -1858,6 +1961,120 @@ async def cancel_job(job_id: str, current_user: dict = Depends(get_current_user)
     job.message = "Cancelled by user."
     logger.info(f"[Job {job_id[:8]}] Cancelled by user {current_user.get('email', '?')}")
     return JSONResponse({"cancelled": True})
+
+
+@app.post("/api/jobs/{job_id}/retry-failed")
+async def retry_failed_chunks(
+    job_id: str,
+    background_tasks: BackgroundTasks,
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    Re-run generation for ONLY the requirement groups that failed in a prior
+    job (provider rate-limit, token-size cap, transient error) instead of
+    re-running the whole document and re-spending quota on FRs that already
+    succeeded. Requires the original job to have recorded failed_requirements
+    (see generate_test_cases()'s chunks_failed/failed_requirements stats).
+    """
+    orig = JOB_STORE.get(job_id)
+    if not orig:
+        raise HTTPException(404, "Original job not found.")
+    _assert_job_owner(orig, current_user)
+
+    failed_frs = (orig.stats or {}).get("failed_requirements") or []
+    if not failed_frs:
+        raise HTTPException(422, "This job has no recorded failed requirement groups to retry.")
+
+    new_job_id = str(uuid.uuid4())
+    retry_params = {
+        **{k: v for k, v in (orig.params or {}).items() if k != "api_key"},
+        "module": (orig.stats or {}).get("detected_module") or orig.params.get("module", "AUTO"),
+        "oracle_release": (orig.stats or {}).get("detected_release") or orig.params.get("oracle_release", "AUTO"),
+        "retry_of": job_id,
+    }
+    job = Job(job_id=new_job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(retry_params))
+    JOB_STORE[new_job_id] = job
+
+    background_tasks.add_task(run_retry_failed_job, new_job_id, failed_frs, retry_params, current_user["id"])
+
+    logger.info(f"[Job {new_job_id[:8]}] Retry-failed started for {len(failed_frs)} requirement group(s) from job {job_id[:8]}")
+    return JSONResponse(status_code=202, content={
+        "job_id": new_job_id, "status": "queued",
+        "message": f"Retrying {len(failed_frs)} failed requirement group(s) from job {job_id[:8]}.",
+    })
+
+
+async def run_retry_failed_job(job_id: str, failed_frs: list, params: dict, user_id: int = 0):
+    """Background runner for retry-failed-chunks — generates test cases for
+    exactly the FRs that failed previously, through the same provider
+    cascade as a normal job, producing its own downloadable output rather
+    than patching the original job's files in place."""
+    job = JOB_STORE[job_id]
+    start_time = time.time()
+    try:
+        _update_job(job, JobStatus.GENERATING, 10, f"Retrying {len(failed_frs)} failed requirement group(s)...")
+
+        requirements = {
+            "module": params.get("module", "AUTO"),
+            "release": params.get("oracle_release", "AUTO"),
+            "process_name": f"Retry of failed chunks from job {params.get('retry_of', '')[:8]}",
+            "business_processes": [],
+            "functional_requirements": failed_frs,
+        }
+
+        providers = get_enterprise_providers()
+        if not providers:
+            raise RuntimeError("No enterprise AI provider keys configured on the server.")
+
+        async def _runner(provider: str, api_key: str, model: str):
+            attempt_params = {**params, "provider": provider, "api_key": api_key, "model": model}
+            client = await asyncio.to_thread(create_ai_client, provider, api_key)
+            test_data = await asyncio.to_thread(
+                generate_test_cases, client, provider, model, requirements, attempt_params
+            )
+
+            tc_count = len(test_data.get("test_cases", []))
+            if tc_count == 0:
+                job.status = JobStatus.FAILED
+                job.error = ("provider_error" if test_data.get("generation_stats", {}).get("_generation_all_failed")
+                             else "no_cases")
+                job.message = "Retry produced no test cases with this provider."
+                return
+
+            elapsed = time.time() - start_time
+            excel_path, json_path, word_path = await asyncio.gather(
+                asyncio.to_thread(build_excel, requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
+                asyncio.to_thread(build_json, requirements, test_data, attempt_params, str(OUTPUT_DIR), elapsed),
+                asyncio.to_thread(build_word, requirements, test_data, attempt_params, job_id, str(OUTPUT_DIR)),
+            )
+            job.status = JobStatus.COMPLETE
+            job.progress = 100
+            job.message = f"Retry complete! {tc_count} test case(s) recovered."
+            job.completed_at = time.time()
+            job.output_excel_path = excel_path
+            job.output_json_path = json_path
+            job.output_word_path = word_path
+            job.stats = {
+                **test_data.get("generation_stats", {}),
+                "elapsed_seconds": round(elapsed, 1),
+                "retry_of": params.get("retry_of", ""),
+            }
+            try:
+                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, attempt_params, job.stats)
+                if rq.get("queued"):
+                    job.stats["review_queued"] = rq["queued"]
+            except Exception as _kb_err:
+                logger.warning(f"[Job {job_id[:8]}] Review queue save skipped: {_kb_err}")
+            await _db.upsert_job(job, user_id)
+
+        await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="Retry")
+
+    except Exception as e:
+        job.status = JobStatus.FAILED
+        job.error = _sanitize_error(str(e))
+        job.message = f"Retry failed: {_sanitize_error(str(e))}"
+        await _db.upsert_job(job, user_id)
+        logger.exception(f"[Job {job_id[:8]}] Retry failed: {e}")
 
 
 @app.get("/download/{job_id}")
@@ -1896,6 +2113,49 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
     )
 
 
+@app.post("/api/fdd/{job_id}/approve")
+async def approve_fdd(
+    job_id: str,
+    body: dict = {},
+    current_user: dict = Depends(get_current_user),
+):
+    """
+    SME sign-off on a generated FDD. Advisory, not a download block — a
+    reviewer typically needs to open the draft before approving it — but it
+    records who reviewed the document and surfaces any sections the model
+    itself flagged LOW-confidence, so approval means something specific
+    rather than "a file exists." Written to job.result and audit-logged.
+    """
+    from core.rbac import Permission, has_permission
+    if not has_permission(current_user, Permission.APPROVE_KB):
+        raise HTTPException(status_code=403, detail="Insufficient permissions to approve an FDD")
+
+    job = JOB_STORE.get(job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Job not found.")
+    _assert_job_owner(job, current_user)
+    if job.status != JobStatus.COMPLETE or not job.result:
+        raise HTTPException(status_code=400, detail="FDD job is not complete yet.")
+
+    job.result["sme_approved"] = True
+    job.result["approved_by"] = current_user.get("email", current_user.get("id"))
+    job.result["approved_at"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    job.result["approval_notes"] = (body or {}).get("notes", "")
+    job.stats = {**(job.stats or {}), "sme_approved": True}
+    await _db.upsert_job(job, current_user.get("id", 0))
+
+    try:
+        from core.audit import audit_log, AuditEvent
+        audit_log(AuditEvent.KB_APPROVE, user_id=current_user.get("id", 0),
+                  resource_id=job_id, metadata={"type": "fdd", "notes": (body or {}).get("notes", "")[:200]})
+    except Exception as e:
+        logger.debug(f"[FDD {job_id[:8]}] Audit log skipped: {e}")
+
+    logger.info(f"[FDD {job_id[:8]}] Approved by {current_user.get('email', '?')}")
+    return JSONResponse({"success": True, "job_id": job_id, "sme_approved": True,
+                         "low_confidence_sections": job.result.get("low_confidence_sections", [])})
+
+
 # ─── Job History ──────────────────────────────────────────────────────────────
 
 @app.get("/history")
@@ -1925,6 +2185,7 @@ async def get_history(
             "has_excel": bool(job.output_excel_path and os.path.exists(job.output_excel_path)),
             "has_json":  bool(job.output_json_path  and os.path.exists(job.output_json_path)),
             "has_word":  bool(job.output_word_path  and os.path.exists(job.output_word_path)),
+            "has_pdf":   bool(job.output_pdf_path    and os.path.exists(job.output_pdf_path)),
         }
         for job in JOB_STORE.values()
         if job.params.get("user_id") == user_id
@@ -1985,6 +2246,7 @@ async def agent_all_activity(
             "has_excel": bool(job.output_excel_path and os.path.exists(job.output_excel_path)),
             "has_json":  bool(job.output_json_path  and os.path.exists(job.output_json_path)),
             "has_word":  bool(job.output_word_path  and os.path.exists(job.output_word_path)),
+            "has_pdf":   bool(job.output_pdf_path    and os.path.exists(job.output_pdf_path)),
         }
 
     # Merge: DB records keyed by job_id, live overrides
@@ -2706,11 +2968,98 @@ async def test_oci_connection(body: OCITestRequest, current_user: dict = Depends
         return JSONResponse({"success": False, "error": str(e)})
 
 
+# ─── Per-Client Test Data Catalog ─────────────────────────────────────────────
+# Lets a project define real reference values (actual suppliers, BUs, employee
+# IDs, item numbers) so generation uses them instead of inventing generic
+# placeholders like "ABC Corp". Stored per client_name, auto-loaded by
+# build_client_config() wherever test generation already resolves a project config.
+
+@app.get("/api/project-config/test-data-catalog")
+async def get_test_data_catalog(client_name: str, current_user: dict = Depends(get_current_user)):
+    from core.project_config import load_test_data_catalog
+    if not client_name.strip():
+        raise HTTPException(422, "client_name is required")
+    return {"client_name": client_name, "catalog": load_test_data_catalog(client_name)}
+
+
+@app.post("/api/project-config/test-data-catalog")
+async def set_test_data_catalog(body: dict, current_user: dict = Depends(get_current_user)):
+    """
+    body: {"client_name": str, "catalog": {"Supplier": ["Acme Corp", ...], ...}}
+    Overwrites any existing catalog for this client_name.
+    """
+    from core.project_config import save_test_data_catalog
+    client_name = (body or {}).get("client_name", "").strip()
+    catalog = (body or {}).get("catalog", {})
+    if not client_name:
+        raise HTTPException(422, "client_name is required")
+    if not isinstance(catalog, dict):
+        raise HTTPException(422, "catalog must be an object of {field_name: [values]}")
+    try:
+        save_test_data_catalog(client_name, catalog)
+    except Exception as e:
+        raise HTTPException(400, str(e))
+    return {"success": True, "client_name": client_name,
+            "fields_saved": len({k: v for k, v in catalog.items() if v})}
+
+
+@app.delete("/api/project-config/test-data-catalog")
+async def remove_test_data_catalog(client_name: str, current_user: dict = Depends(get_current_user)):
+    from core.project_config import delete_test_data_catalog
+    if not client_name.strip():
+        raise HTTPException(422, "client_name is required")
+    deleted = delete_test_data_catalog(client_name)
+    return {"success": True, "deleted": deleted}
+
+
 # ─── Config Workbook Review ───────────────────────────────────────────────────
+
+def _build_config_diff_section(version_diff: dict, test_impact: dict) -> str:
+    """Markdown section appended to the config review report when a previous
+    workbook version was supplied — what changed, and which test scripts it puts at risk."""
+    lines = [
+        "\n\n## Version Comparison — Changes Since Last Sign-Off\n",
+        f"Comparing `{version_diff.get('old_filename','previous')}` -> `{version_diff.get('new_filename','current')}` "
+        f"&middot; Overall Risk: **{version_diff.get('overall_risk','LOW')}**\n",
+        f"| Added | Removed | Modified | Total |\n|---|---|---|---|\n"
+        f"| {version_diff.get('added_count',0)} | {version_diff.get('removed_count',0)} | "
+        f"{version_diff.get('modified_count',0)} | {version_diff.get('total_changes',0)} |\n",
+    ]
+    if version_diff.get("removed"):
+        lines.append("\n**Removed config items (CRITICAL — may break existing test scripts):**\n")
+        for i in version_diff["removed"][:10]:
+            lines.append(f"- `{i.get('parameter')}` (Sheet: {i.get('sheet')}) — was `{i.get('old_value')}`\n")
+    if version_diff.get("modified"):
+        lines.append("\n**Modified config items:**\n")
+        for i in version_diff["modified"][:10]:
+            lines.append(f"- `{i.get('parameter')}` (Sheet: {i.get('sheet')}): "
+                        f"`{i.get('old_value')}` -> `{i.get('new_value')}`\n")
+    if version_diff.get("added"):
+        lines.append("\n**New config items:**\n")
+        for i in version_diff["added"][:10]:
+            lines.append(f"- `{i.get('parameter')}` (Sheet: {i.get('sheet')}) = `{i.get('new_value')}`\n")
+
+    if test_impact:
+        lines.append(f"\n### Test Script Impact\n")
+        lines.append(f"- **Must retest:** {test_impact.get('must_retest_count',0)} script(s)\n")
+        lines.append(f"- **Should review:** {test_impact.get('should_review_count',0)} script(s)\n")
+        lines.append(f"- **Low impact:** {test_impact.get('low_impact_count',0)} script(s)\n")
+        if test_impact.get("must_retest"):
+            lines.append("\n**Must retest (high-risk / removed):**\n")
+            for i in test_impact["must_retest"][:10]:
+                areas = ", ".join(i.get("affected_test_areas", []))
+                lines.append(f"- `{i.get('config_parameter')}` — {i.get('test_action')} (areas: {areas})\n")
+        if test_impact.get("recommendations"):
+            lines.append("\n**Recommendations:**\n")
+            for r in test_impact["recommendations"]:
+                lines.append(f"- {r}\n")
+    return "".join(lines)
+
 
 @app.post("/api/review-config")
 async def review_config_workbook(
     file: UploadFile = File(...),
+    previous_file: Optional[UploadFile] = File(None),
     module: str = Form(default=""),
     oracle_release: str = Form(default=CURRENT_RELEASE),
     release_notes: str = Form(default=""),
@@ -2721,6 +3070,10 @@ async def review_config_workbook(
     Parse and review an Oracle Fusion config workbook.
     Returns completeness score, validation issues, impact analysis, and optionally
     generated test cases — all synchronously (no job queue needed).
+
+    If previous_file is supplied (an earlier signed-off version of the same
+    workbook), also runs ConfigDiffEngine: what changed since last sign-off,
+    and which existing test scripts that change puts at risk.
     """
     ext = Path(file.filename).suffix.lower()
     if ext not in (".xlsx", ".xls"):
@@ -2738,6 +3091,16 @@ async def review_config_workbook(
     with tempfile.NamedTemporaryFile(delete=False, suffix=ext) as tmp:
         tmp.write(contents)
         tmp_path = tmp.name
+
+    prev_tmp_path = None
+    if previous_file is not None and previous_file.filename:
+        prev_ext = Path(previous_file.filename).suffix.lower()
+        if prev_ext in (".xlsx", ".xls"):
+            prev_contents = await previous_file.read()
+            if prev_contents and len(prev_contents) / (1024 * 1024) <= MAX_FILE_SIZE_MB:
+                with tempfile.NamedTemporaryFile(delete=False, suffix=prev_ext) as ptmp:
+                    ptmp.write(prev_contents)
+                    prev_tmp_path = ptmp.name
 
     try:
         from agent.config_workbook_reviewer import ConfigWorkbookReviewer
@@ -2766,10 +3129,34 @@ async def review_config_workbook(
         if generate_tests.lower() in ("true", "1", "yes"):
             test_cases = await asyncio.to_thread(reviewer.generate_config_test_cases, workbook_data)
 
+        # Version diff — only when a previous workbook was supplied
+        version_diff, test_impact = None, None
+        if prev_tmp_path:
+            try:
+                prev_data = await asyncio.to_thread(reviewer.parse_workbook, prev_tmp_path)
+                if prev_data.get("success"):
+                    from agent.config_diff_engine import ConfigDiffEngine
+                    diff_engine = ConfigDiffEngine()
+                    version_diff = await asyncio.to_thread(
+                        diff_engine.diff_workbook_versions, prev_data, workbook_data
+                    )
+                    test_impact = await asyncio.to_thread(
+                        diff_engine.identify_test_script_impact, version_diff
+                    )
+                else:
+                    logger.warning("[ConfigReview] Previous workbook failed to parse: %s",
+                                   prev_data.get("error"))
+            except Exception as ex:
+                logger.warning("[ConfigReview] Version diff skipped: %s", ex)
+
         # Build markdown report
         report = await asyncio.to_thread(
             reviewer.build_config_report, workbook_data, validation, impact
         )
+        if version_diff:
+            report += await asyncio.to_thread(
+                _build_config_diff_section, version_diff, test_impact
+            )
 
         # Build Excel + Word output files
         import traceback as _tb
@@ -2815,6 +3202,8 @@ async def review_config_workbook(
             "word_file": Path(word_path).name if word_path else None,
             "excel_error": excel_error,
             "word_error": word_error,
+            "version_diff": version_diff,
+            "test_impact": test_impact,
         })
 
     except HTTPException:
@@ -2824,6 +3213,8 @@ async def review_config_workbook(
         raise HTTPException(500, f"Config review failed: {e}")
     finally:
         _cleanup_file(tmp_path)
+        if prev_tmp_path:
+            _cleanup_file(prev_tmp_path)
 
 
 @app.get("/api/config-download")
@@ -2888,12 +3279,54 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         module = params.get("module", "").strip() or "Oracle Fusion"
         oracle_release = params.get("oracle_release", "").strip() or CURRENT_RELEASE
         scenario_context = _build_scenario_context(params)
+        # Expand scenario into multiple FRs so the AI generates diverse, specific test cases.
+        # A single FR-001 = 5 near-identical variations; 3-5 FRs = rich, varied coverage.
+        objective   = params.get("objective", "").strip()
+        expected    = params.get("expected_result", "").strip()
+        user_steps  = params.get("test_steps", "").strip()
+        l1_val      = params.get("l1", "").strip()
+        l2_val      = params.get("l2", "").strip()
+        l3_val      = params.get("l3", "").strip()
+
+        _scenario_frs = []
+        if objective:
+            _scenario_frs.append({"id": "FR-001", "process_id": "BP-001",
+                "description": f"Happy path: {objective}",
+                "acceptance_criteria": expected or f"{module} transaction completes successfully",
+                "test_types_needed": ["Positive"]})
+        if expected:
+            _scenario_frs.append({"id": "FR-002", "process_id": "BP-001",
+                "description": f"Data validation and mandatory field enforcement for: {objective or module}",
+                "acceptance_criteria": "System enforces mandatory fields, rejects invalid values with specific Oracle error messages",
+                "test_types_needed": ["Negative"]})
+        if l2_val or l3_val:
+            _scenario_frs.append({"id": "FR-003", "process_id": "BP-001",
+                "description": f"Business rule and approval workflow validation for {l2_val or l3_val or module}",
+                "acceptance_criteria": "Approval routing correct, business rules enforced, status transitions verified",
+                "test_types_needed": ["Positive", "Negative"]})
+        if user_steps:
+            _scenario_frs.append({"id": "FR-004", "process_id": "BP-001",
+                "description": f"User-specified test scope: {user_steps[:200]}",
+                "acceptance_criteria": expected or "Steps execute as specified",
+                "test_types_needed": ["Positive", "Negative"]})
+        # Always ensure at least one FR
+        if not _scenario_frs:
+            _scenario_frs.append({"id": "FR-001", "process_id": "BP-001",
+                "description": f"{module} core functionality verification",
+                "acceptance_criteria": "Transaction completes and data is persisted correctly",
+                "test_types_needed": ["Positive", "Negative"]})
+
         requirements = {
             "module": module, "release": oracle_release,
-            "functional_requirements": [{"id": "FR-001", "process_id": "",
-                "description": params.get("objective", ""),
-                "acceptance_criteria": params.get("expected_result", "")}],
-            "business_processes": [], "_raw_text": scenario_context,
+            "process_name": l1_val or l2_val or module,
+            "functional_requirements": _scenario_frs,
+            "business_processes": [{"id": "BP-001", "name": l2_val or l1_val or objective or module,
+                "description": objective or f"{module} test scenario",
+                "roles": [params.get("user_role", "Functional User")],
+                "navigation_path": f"Navigator > {module}",
+                "workflow_steps": user_steps.split("\n") if user_steps else [],
+                "complexity": "Medium", "priority": "P1"}],
+            "_raw_text": scenario_context,
             "_doc_sections": [], "source": "scenario_builder",
         }
         _update_job(job, JobStatus.ANALYZING, 35, f"Analyzing scenario with {model}...")
@@ -2918,46 +3351,45 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         import json as _json_sc
         from pathlib import Path as _Path_sc
         _sc_steps_dir = _Path_sc(__file__).parent / "knowledge_base" / "test_steps"
-        _sc_safe_mod = module.replace("/", "-").replace(" ", "_") if module and module not in ("AUTO", "Oracle Fusion") else None
+        from core.knowledge_base import resolve_test_steps_file as _resolve_sc_steps_file
+        _sc_steps_file = _resolve_sc_steps_file(module, _sc_steps_dir)
         kb_scenario_tcs = []
-        if _sc_safe_mod:
-            _sc_steps_file = _sc_steps_dir / f"{_sc_safe_mod}.json"
-            if _sc_steps_file.exists():
-                try:
-                    _sc_steps_data = _json_sc.loads(_sc_steps_file.read_text())
-                    from datetime import date as _sc_date
-                    _sc_today = _sc_date.today().strftime("%Y-%m-%d")
-                    _sc_prefix = (module[:3]).upper()
-                    for _sc_i, (_sc_name, _sc_info) in enumerate(_sc_steps_data.items()):
-                        if not isinstance(_sc_info, dict): continue
-                        _sc_raw = _sc_info.get("steps", [])
-                        _sc_steps_out = [
-                            {"step_no": s.get("step_no", i+1), "action": s.get("action", ""),
-                             "navigation_path": s.get("navigation", s.get("navigation_path", "")),
-                             "expected_result": s.get("expected_result", "")}
-                            if isinstance(s, dict) else {"step_no": i+1, "action": str(s), "expected_result": ""}
-                            for i, s in enumerate(_sc_raw)
-                        ] if isinstance(_sc_raw, list) else [{"step_no": 1, "action": str(_sc_raw), "expected_result": ""}]
-                        _sc_preconds = _sc_info.get("preconditions", [])
-                        kb_scenario_tcs.append({
-                            "s_no": _sc_i + 1, "tc_id": f"{_sc_prefix}-SC-{_sc_i+1:03d}",
-                            "tc_name": _sc_name, "summary": _sc_name,
-                            "steps": _sc_steps_out,
-                            "preconditions": "; ".join(_sc_preconds) if isinstance(_sc_preconds, list) else str(_sc_preconds),
-                            "expected_result": _sc_info.get("expected_final_outcome", ""),
-                            "test_data": "\n".join(f"{k}: {v}" for k, v in _sc_info.get("test_data", {}).items()),
-                            "module": module, "sub_module": _sc_info.get("sub_module", ""),
-                            "test_type": "Positive", "priority": "Medium",
-                            "source": "KB", "coverage_status": "KB_VALIDATED",
-                            "oracle_release": oracle_release, "status": "Not Executed",
-                            "actual_result": "", "pillar": "Functional",
-                            "client_specific": "NO", "created_date": _sc_today,
-                            "l2_process": module, "tpl_applicable": "YES",
-                        })
-                    if kb_scenario_tcs:
-                        logger.info(f"[Job {job_id[:8]}] Scenario KB-first: loaded {len(kb_scenario_tcs)} steps for {module}")
-                except Exception as _sc_kbe:
-                    logger.warning(f"Scenario KB-first load failed: {_sc_kbe}")
+        if _sc_steps_file:
+            try:
+                _sc_steps_data = _json_sc.loads(_sc_steps_file.read_text())
+                from datetime import date as _sc_date
+                _sc_today = _sc_date.today().strftime("%Y-%m-%d")
+                _sc_prefix = (module[:3]).upper()
+                for _sc_i, (_sc_name, _sc_info) in enumerate(_sc_steps_data.items()):
+                    if not isinstance(_sc_info, dict): continue
+                    _sc_raw = _sc_info.get("steps", [])
+                    _sc_steps_out = [
+                        {"step_no": s.get("step_no", i+1), "action": s.get("action", ""),
+                         "navigation_path": s.get("navigation", s.get("navigation_path", "")),
+                         "expected_result": s.get("expected_result", "")}
+                        if isinstance(s, dict) else {"step_no": i+1, "action": str(s), "expected_result": ""}
+                        for i, s in enumerate(_sc_raw)
+                    ] if isinstance(_sc_raw, list) else [{"step_no": 1, "action": str(_sc_raw), "expected_result": ""}]
+                    _sc_preconds = _sc_info.get("preconditions", [])
+                    kb_scenario_tcs.append({
+                        "s_no": _sc_i + 1, "tc_id": f"{_sc_prefix}-SC-{_sc_i+1:03d}",
+                        "tc_name": _sc_name, "summary": _sc_name,
+                        "steps": _sc_steps_out,
+                        "preconditions": "; ".join(_sc_preconds) if isinstance(_sc_preconds, list) else str(_sc_preconds),
+                        "expected_result": _sc_info.get("expected_final_outcome", ""),
+                        "test_data": "\n".join(f"{k}: {v}" for k, v in _sc_info.get("test_data", {}).items()),
+                        "module": module, "sub_module": _sc_info.get("sub_module", ""),
+                        "test_type": "Positive", "priority": "Medium",
+                        "source": "KB", "coverage_status": "KB_VALIDATED",
+                        "oracle_release": oracle_release, "status": "Not Executed",
+                        "actual_result": "", "pillar": "Functional",
+                        "client_specific": "NO", "created_date": _sc_today,
+                        "l2_process": module, "tpl_applicable": "YES",
+                    })
+                if kb_scenario_tcs:
+                    logger.info(f"[Job {job_id[:8]}] Scenario KB-first: loaded {len(kb_scenario_tcs)} steps for {module} (matched {_sc_steps_file.stem})")
+            except Exception as _sc_kbe:
+                logger.warning(f"Scenario KB-first load failed: {_sc_kbe}")
 
         try:
             test_data = await asyncio.to_thread(
@@ -3016,22 +3448,16 @@ async def run_scenario_job(job_id: str, params: dict, user_id: int = 0):
         job.output_excel_path = excel_path; job.output_json_path = json_path; job.output_word_path = word_path
         job.stats = {**test_data.get("generation_stats", {}), "elapsed_seconds": round(elapsed, 1),
                      "detected_module": module, "source": "scenario_builder"}
-        kb_entry_id = None
+        # SME review gate: queue new cases for approval; dedup inside
         try:
-            kb_entry_id = await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            if rq.get("queued"):
+                job.stats["review_queued"] = rq["queued"]
+                job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
+                logger.info(f"[Job {job_id[:8]}] {rq['queued']} cases queued for SME review "
+                            f"({rq.get('duplicates_skipped', 0)} duplicates skipped)")
         except Exception as _kb_err:
-            logger.warning(f"KB save skipped: {_kb_err}")
-        if kb_entry_id:
-            try:
-                indexed = await asyncio.to_thread(
-                    _db.index_test_cases_sync, kb_entry_id,
-                    requirements.get("module", ""), requirements.get("release", ""),
-                    requirements.get("process_name", ""), test_data.get("test_cases", []),
-                    params.get("filename", ""),
-                )
-                logger.info(f"[Job {job_id[:8]}] Agent auto-trained {indexed} quality TCs")
-            except Exception as _idx_err:
-                logger.warning(f"Auto-index skipped: {_idx_err}")
+            logger.warning(f"Review queue save skipped: {_kb_err}")
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(f"[Job {job_id[:8]}] ✅ Scenario gen complete — {tc_count} test cases")
@@ -3141,22 +3567,16 @@ async def run_generation_from_release_job(job_id: str, params: dict, impact_cont
         job.output_excel_path = excel_path; job.output_json_path = json_path; job.output_word_path = word_path
         job.stats = {**test_data.get("generation_stats", {}), "elapsed_seconds": round(elapsed, 1),
                      "oracle_release": oracle_release, "detected_module": module, "source": "release_knowledge"}
-        kb_entry_id = None
+        # SME review gate: queue new cases for approval; dedup inside
         try:
-            kb_entry_id = await asyncio.to_thread(kb.save_test_generation, requirements, test_data, params, job.stats)
+            rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+            if rq.get("queued"):
+                job.stats["review_queued"] = rq["queued"]
+                job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
+                logger.info(f"[Job {job_id[:8]}] {rq['queued']} cases queued for SME review "
+                            f"({rq.get('duplicates_skipped', 0)} duplicates skipped)")
         except Exception as _kb_err:
-            logger.warning(f"KB save skipped: {_kb_err}")
-        if kb_entry_id:
-            try:
-                indexed = await asyncio.to_thread(
-                    _db.index_test_cases_sync, kb_entry_id,
-                    requirements.get("module", ""), requirements.get("release", ""),
-                    requirements.get("process_name", ""), test_data.get("test_cases", []),
-                    params.get("filename", ""),
-                )
-                logger.info(f"[Job {job_id[:8]}] Agent auto-trained {indexed} quality TCs")
-            except Exception as _idx_err:
-                logger.warning(f"Auto-index skipped: {_idx_err}")
+            logger.warning(f"Review queue save skipped: {_kb_err}")
         await _db.upsert_job(job, user_id)
         await _send_notifications(job, params)
         logger.info(f"[Job {job_id[:8]}] ✅ Release-knowledge gen complete — {tc_count} test cases")
@@ -4782,9 +5202,10 @@ async def intelligence_download(
     ws2.column_dimensions["D"].width = 48
     ws2.column_dimensions["E"].width = 36
     ws2.column_dimensions["F"].width = 10
+    ws2.column_dimensions["G"].width = 40
     ws2.freeze_panes = "A2"
 
-    COLS2 = ["Module", "Severity", "Changes / New Features", "Impact Description", "Testing Recommendation", "Opt-In"]
+    COLS2 = ["Module", "Severity", "Changes / New Features", "Impact Description", "Testing Recommendation", "Opt-In", "Existing Tests / Gap"]
     for ci, col in enumerate(COLS2, 1):
         c = ws2.cell(row=1, column=ci, value=col)
         c.font = _Fnt(bold=True, color="FFFFFF", size=10)
@@ -4807,6 +5228,14 @@ async def intelligence_download(
         if deprs:
             changes_text += "\n" + "\n".join(f"[DEPRECATED] {d}" for d in deprs)
 
+        existing_tests = m.get("existing_tests_affected", [])
+        if existing_tests:
+            tests_text = "\n".join(f"• {t.get('tc_name', '')}" for t in existing_tests[:8])
+        elif m.get("feature_ids"):
+            tests_text = "GAP — no existing test tagged to this feature"
+        else:
+            tests_text = "—"
+
         vals = [
             m.get("module", ""),
             m.get("severity", "Low"),
@@ -4814,6 +5243,7 @@ async def intelligence_download(
             m.get("impact_description", m.get("impact", m.get("description", ""))),
             m.get("testing_recommendation", m.get("testing_notes", "")),
             "Yes" if m.get("opt_in_required") else "No",
+            tests_text,
         ]
         max_lines = max(1, len(all_changes) + len(deprs))
         for ci, val in enumerate(vals, 1):
@@ -5507,17 +5937,21 @@ async def scenario_coverage_analysis(
 @app.get("/api/kb/review-queue")
 async def kb_review_queue(
     project_id: str = "",
+    include_cases: bool = False,
     current_user: dict = Depends(get_current_user),
 ):
     """
-    List KB entries pending human review, ordered by confidence ascending.
+    List generated entries awaiting SME approval (newest first). These are NOT
+    yet in the live KB — approval promotes them; rejection keeps them out.
+    include_cases=true returns the full test case list for the review UI.
     Requires project_admin or above.
     """
     from core.rbac import Permission, has_permission
     from core.knowledge_base import KnowledgeBase
     if not has_permission(current_user, Permission.APPROVE_KB):
         raise HTTPException(status_code=403, detail="Insufficient permissions to view review queue")
-    return KnowledgeBase().get_review_queue(project_id=project_id, role=current_user.get("role", ""))
+    return KnowledgeBase().get_review_queue(project_id=project_id, role=current_user.get("role", ""),
+                                            include_cases=include_cases)
 
 
 @app.post("/api/kb/{kb_id}/approve")
@@ -5526,7 +5960,9 @@ async def kb_approve(
     body: dict = {},
     current_user: dict = Depends(get_current_user),
 ):
-    """Approve a KB entry as human-verified. Requires project_admin+."""
+    """Approve a queued entry — promotes it into the live KB (KG seed, index,
+    embeddings). body.approved_tc_names (list) approves a subset of cases.
+    Requires project_admin+."""
     from core.rbac import Permission, has_permission
     from core.knowledge_base import KnowledgeBase
     if not has_permission(current_user, Permission.APPROVE_KB):
@@ -5534,6 +5970,7 @@ async def kb_approve(
     ok = KnowledgeBase().approve_entry(
         kb_id, reviewer_id=current_user["id"],
         notes=body.get("notes", "") if body else "",
+        approved_tc_names=body.get("approved_tc_names") if body else None,
     )
     if not ok:
         raise HTTPException(status_code=404, detail=f"KB entry '{kb_id}' not found")

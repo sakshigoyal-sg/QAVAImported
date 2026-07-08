@@ -1,0 +1,24 @@
+[
+  {
+    "agent_name": "S New Adopt Redwood Fusion Ai Ai Agent",
+    "module": "Finance",
+    "description": "Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood Fusion AI AI Agents All Books APIs & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26B Oracle Financi",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/release-guide/",
+    "discovered_from": "release_ingester"
+  },
+  {
+    "agent_name": "S New Adopt Redwood Fusion Ai Ai Agent",
+    "module": "Finance",
+    "description": "Search Help Center Home Get Started Cloud Readiness / What's New Adopt Redwood Fusion AI AI Agents All Books APIs, & Schema Videos Bite-Size Learning Top Tasks Use Implement Administer Configure and Extend Analyze and Report Secure Integrate Home Cloud Cloud Applications Financials 26C Oracle Financ",
+    "enablement": "Auto-enabled",
+    "config_required": "See Oracle Cloud Readiness for configuration steps",
+    "automation_conflict": "Validate against existing customisations and integrations",
+    "risk_level": "Medium",
+    "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+    "discovered_from": "release_ingester"
+  }
+]

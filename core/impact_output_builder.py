@@ -278,8 +278,13 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
     ws2 = wb.create_sheet("Impacted Modules")
     ws2.freeze_panes = "A2"
 
+    client_ctx = analysis.get("client_context", {})
+    has_client_context = bool(client_ctx.get("active_modules"))
     m_headers = ["Module Name", "Severity", "Impact Description", "Affected Features", "Effort", "Navigation Path"]
     m_widths = {1: 22, 2: 12, 3: 50, 4: 40, 5: 12, 6: 45}
+    if has_client_context:
+        m_headers.append("Client Relevant")
+        m_widths[7] = 16
     for col_idx, h in enumerate(m_headers, 1):
         hdr(ws2.cell(row=1, column=col_idx, value=h))
     ws2.row_dimensions[1].height = 28
@@ -298,6 +303,8 @@ def build_impact_excel(analysis: dict, params: dict, job_id: str, output_dir: st
                 mod.get("effort_estimate", ""),
                 mod.get("navigation_path", ""),
             ]
+            if has_client_context:
+                row_data.append("✅ Yes" if mod.get("client_relevant") else "— No")
             for col_idx, val in enumerate(row_data, 1):
                 cell = ws2.cell(row=row_idx, column=col_idx, value=val)
                 if col_idx == 2:  # Severity column — color coded

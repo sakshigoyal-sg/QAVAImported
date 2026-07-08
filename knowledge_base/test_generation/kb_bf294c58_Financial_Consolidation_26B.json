@@ -1,0 +1,82 @@
+{
+  "kb_id": "bf294c58-57b1-4e32-b69e-11b419532a97",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-02T17:50:40.193957+00:00",
+  "source": "manual",
+  "oracle_version": "26B",
+  "confidence": 0.92,
+  "verified_by_human": true,
+  "expires_at": "2027-07-02T17:50:40.193443+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Financial Consolidation",
+    "oracle_release": "26B",
+    "doc_type": "SIT",
+    "provider": "manual",
+    "model": "oracle-expert",
+    "source_filename": "",
+    "process_name": "Record-to-Report"
+  },
+  "keywords": [
+    "financial consolidation",
+    "consolidation",
+    "group reporting",
+    "elimination",
+    "minority interest",
+    "r2r",
+    "epm"
+  ],
+  "summary": {
+    "test_cases_count": 1,
+    "elapsed_seconds": 0,
+    "provider": "manual"
+  },
+  "test_cases": [
+    {
+      "tc_id": "FCON-001",
+      "tc_name": "Run Consolidation for Reporting Period",
+      "test_type": "Positive",
+      "priority": "Critical",
+      "test_data": "Consolidation Group: Vision Global, Period: Aug 2026, Entities: UK, US, APAC",
+      "steps": [
+        {
+          "step": 1,
+          "action": "Log in as Group Reporting Manager. Navigate to Financial Consolidation > Consolidation > Run Consolidation",
+          "navigation_path": "Navigator > Financials > Financial Consolidation",
+          "expected_result": "Consolidation page opens"
+        },
+        {
+          "step": 2,
+          "action": "Select Consolidation Hierarchy: Vision Global, Period: Aug-2026",
+          "navigation_path": "Consolidation setup",
+          "expected_result": "All subsidiary ledgers selected: UK, US, APAC"
+        },
+        {
+          "step": 3,
+          "action": "Run Translate Foreign Currencies \u2014 convert UK GBP and APAC currencies to USD",
+          "navigation_path": "Translate",
+          "expected_result": "Translation completed \u2014 exchange rates applied"
+        },
+        {
+          "step": 4,
+          "action": "Run Consolidation Journals \u2014 post eliminations and adjustments",
+          "navigation_path": "Consolidate > Post Eliminations",
+          "expected_result": "Elimination journals posted \u2014 intercompany balances removed"
+        },
+        {
+          "step": 5,
+          "action": "Review consolidated trial balance \u2014 verify net to zero eliminations",
+          "navigation_path": "Trial Balance",
+          "expected_result": "Consolidated trial balance balanced \u2014 no unexplained differences"
+        },
+        {
+          "step": 6,
+          "action": "Publish consolidated results. Mark period status: Consolidation Complete",
+          "navigation_path": "Publish",
+          "expected_result": "Consolidated financials available for reporting"
+        }
+      ],
+      "expected_result": "Consolidated financials available for reporting"
+    }
+  ]
+}
