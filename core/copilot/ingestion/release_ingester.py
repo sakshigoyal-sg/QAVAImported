@@ -28,81 +28,10 @@ logger = logging.getLogger(__name__)
 _STATE_FILE = Path(__file__).parent.parent.parent.parent / "data" / "release_ingestion_state.json"
 
 # ── Oracle Cloud Readiness URL catalogue ──────────────────────────────────────
-# Format: (label, module_code, url)
-# Oracle uses consistent URL patterns: /<product>/cloud/readiness/<release>/<module>/
-
-_RELEASE_SOURCES: dict[str, list[tuple]] = {
-    # 26B/26C use Oracle's Cloud Readiness "What's New" pages — the ONLY pattern
-    # that still serves real per-release feature text. The old
-    # /<product>/<release>/release-guide/ URLs all silently redirect to
-    # release-less landing pages now (confirmed live 2026-07-08: every catalogued
-    # URL 302'd to a generic index — the ingested "26B" KB content was actually
-    # current-release boilerplate). Pattern verified live:
-    #   docs.oracle.com/en/cloud/saas/readiness/<pillar>/<rel>/<module-slug>/index.html
-    # Unverified sibling-slug guesses are safe to include: the release-mismatch
-    # guard skips (never ingests) anything that redirects out of the release.
-    "26C": [
-        ("Financials 26C What's New",     "Finance",       "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/index.html"),
-        ("Self-Service Fin 26C What's New","Finance",      "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssfin26c/index.html"),
-        ("Projects 26C What's New",       "Projects",      "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/index.html"),
-        ("Risk Mgmt 26C What's New",      "Finance",       "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/risk26c/index.html"),
-        ("Inventory 26C What's New",      "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/inv26c/index.html"),
-        ("Procurement 26C What's New",    "Procurement",   "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/index.html"),
-        ("Maintenance 26C What's New",    "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/maint26c/index.html"),
-        ("Demand Mgmt 26C What's New",    "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/demand26c/index.html"),
-        ("Order Mgmt 26C What's New",     "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/om26c/index.html"),
-        ("Manufacturing 26C What's New",  "Manufacturing", "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/index.html"),
-        ("Payroll 26C What's New",        "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/index.html"),
-        ("Absence 26C What's New",        "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/amg-26c/index.html"),
-        ("Time & Labor 26C What's New",   "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/tila-26c/index.html"),
-        ("Recruiting 26C What's New",     "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/index.html"),
-        ("Global HR 26C What's New",      "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/ghr-26c/index.html"),
-    ],
-    "26B": [
-        ("Financials 26B What's New",     "Finance",       "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html"),
-        ("Projects 26B What's New",       "Projects",      "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/ppm26b/index.html"),
-        ("Inventory 26B What's New",      "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/index.html"),
-        ("Procurement 26B What's New",    "Procurement",   "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/index.html"),
-        ("Maintenance 26B What's New",    "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/maint26b/index.html"),
-        ("Order Mgmt 26B What's New",     "SCM",           "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/om26b/index.html"),
-        ("Manufacturing 26B What's New",  "Manufacturing", "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html"),
-        ("Payroll 26B What's New",        "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/payr-26b/index.html"),
-        ("Absence 26B What's New",        "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/amg-26b/index.html"),
-        ("Time & Labor 26B What's New",   "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/index.html"),
-        ("Recruiting 26B What's New",     "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/index.html"),
-        ("Global HR 26B What's New",      "HCM",           "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/ghr-26b/index.html"),
-    ],
-    "26A": [
-        ("Financials 26A Release Guide", "Finance",         "https://docs.oracle.com/en/cloud/saas/financials/26a/release-guide/"),
-        ("HCM 26A Release Guide",        "HCM",             "https://docs.oracle.com/en/cloud/saas/human-resources/26a/release-guide/"),
-        ("Procurement 26A Release Guide","Procurement",     "https://docs.oracle.com/en/cloud/saas/procurement/26a/release-guide/"),
-        ("SCM 26A Release Guide",        "SCM",             "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/release-guide/"),
-        ("Projects 26A Release Guide",   "Projects",        "https://docs.oracle.com/en/cloud/saas/project-portfolio-management/26a/release-guide/"),
-        ("Payables 26A Guide",           "Finance",         "https://docs.oracle.com/en/cloud/saas/financials/26a/"),
-        ("HCM 26A Docs",                 "HCM",             "https://docs.oracle.com/en/cloud/saas/human-resources/26a/"),
-        ("SCM 26A Docs",                 "SCM",             "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/"),
-        ("Manufacturing 26A Guide",      "Manufacturing",   "https://docs.oracle.com/en/cloud/saas/manufacturing-and-supply-chain-materials-management/26a/"),
-        ("CX Sales 26A Guide",           "CX",              "https://docs.oracle.com/en/cloud/saas/sales/26a/release-guide/"),
-    ],
-    "25D": [
-        ("Financials 25D Release Guide", "Finance",         "https://docs.oracle.com/en/cloud/saas/financials/25d/release-guide/"),
-        ("HCM 25D Release Guide",        "HCM",             "https://docs.oracle.com/en/cloud/saas/human-resources/25d/release-guide/"),
-        ("Procurement 25D Release Guide","Procurement",     "https://docs.oracle.com/en/cloud/saas/procurement/25d/release-guide/"),
-        ("SCM 25D Release Guide",        "SCM",             "https://docs.oracle.com/en/cloud/saas/supply-chain-management/25d/release-guide/"),
-        ("Projects 25D Release Guide",   "Projects",        "https://docs.oracle.com/en/cloud/saas/project-portfolio-management/25d/release-guide/"),
-        ("Financials 25D Docs",          "Finance",         "https://docs.oracle.com/en/cloud/saas/financials/25d/"),
-        ("HCM 25D Docs",                 "HCM",             "https://docs.oracle.com/en/cloud/saas/human-resources/25d/"),
-        ("SCM 25D Docs",                 "SCM",             "https://docs.oracle.com/en/cloud/saas/supply-chain-management/25d/"),
-        ("Manufacturing 25D Guide",      "Manufacturing",   "https://docs.oracle.com/en/cloud/saas/manufacturing-and-supply-chain-materials-management/25d/"),
-        ("CX Sales 25D Guide",           "CX",              "https://docs.oracle.com/en/cloud/saas/sales/25d/release-guide/"),
-    ],
-    "25C": [
-        ("Financials 25C Release Guide", "Finance",         "https://docs.oracle.com/en/cloud/saas/financials/25c/release-guide/"),
-        ("HCM 25C Release Guide",        "HCM",             "https://docs.oracle.com/en/cloud/saas/human-resources/25c/release-guide/"),
-        ("SCM 25C Release Guide",        "SCM",             "https://docs.oracle.com/en/cloud/saas/supply-chain-management/25c/release-guide/"),
-        ("Procurement 25C Release Guide","Procurement",     "https://docs.oracle.com/en/cloud/saas/procurement/25c/release-guide/"),
-    ],
-}
+# Crawl targets now live in the governed catalog (data/oracle_release_source_catalog.json,
+# managed via core/source_catalog.py) instead of a hardcoded dict here. Same real,
+# curl-verified URLs as before — see that file's _meta for the verification history
+# and the release-mismatch guard note (still enforced below in _ingest_one_page).
 
 _HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; OracleFusionResearch/1.0)",
@@ -342,7 +271,12 @@ def _url_hash(url: str) -> str:
 # it with a canonical feature_id via the taxonomy, and let release comparisons
 # do a deterministic set-diff against those records. Quality of this one-time
 # extraction matters more than the (cheap, frequent) diff step downstream, so
-# this always calls Claude directly rather than the general provider cascade.
+# Claude is PREFERRED — but when Anthropic is unavailable (no key, credits
+# exhausted, API error), fall back to the general provider cascade rather than
+# silently produce nothing: an ADR-028 E2E review found a full re-ingestion had
+# yielded zero structural data (so release comparison degraded to a thin
+# module-level text-diff) purely because credits were exhausted, and
+# "silently nothing" is a worse failure mode than cascade-quality output.
 
 _STRUCT_FEATURE_MODEL = "claude-opus-4-6"
 
@@ -358,16 +292,12 @@ Extract every distinct feature mentioned — do not merge unrelated features int
 If the page has no distinct features (e.g. it is a navigation/index page), return []."""
 
 
-def _extract_structured_features(text: str, module: str, release: str) -> list[dict]:
-    """Best-effort structured extraction via a direct Claude call. Returns []
-    on any failure (missing key, API error, bad JSON) — structural diffing
-    then falls back to the existing text-diff path, it never crashes."""
+def _struct_feature_call_anthropic(user_prompt: str) -> Optional[str]:
+    """Preferred path: direct Claude call. Returns raw text or None on any failure."""
     import os
-
     api_key = os.environ.get("ANTHROPIC_API_KEY", "")
-    if not api_key or not text.strip():
-        return []
-
+    if not api_key:
+        return None
     try:
         import anthropic
         client = anthropic.Anthropic(api_key=api_key, timeout=120.0)
@@ -375,9 +305,65 @@ def _extract_structured_features(text: str, module: str, release: str) -> list[d
             model=_STRUCT_FEATURE_MODEL,
             max_tokens=4096,
             system=_STRUCT_FEATURE_SYSTEM,
-            messages=[{"role": "user", "content": f"Module: {module}\nRelease: {release}\n\n{text[:6000]}"}],
+            messages=[{"role": "user", "content": user_prompt}],
         )
-        raw = response.content[0].text.strip()
+        return response.content[0].text
+    except Exception as exc:
+        logger.warning("[ReleaseIngester] Claude structured extraction unavailable (%s) — "
+                       "falling back to provider cascade", exc)
+        return None
+
+
+def _struct_feature_call_cascade(user_prompt: str) -> Optional[str]:
+    """Fallback: first working provider from the general cascade (skips anthropic,
+    already tried). Returns raw text or None."""
+    try:
+        from core.enterprise_provider import get_enterprise_providers
+        from core.test_generator import call_ai
+        import anthropic
+        from openai import OpenAI
+
+        for prov, key, model in get_enterprise_providers():
+            if prov in ("anthropic", "oci", "gemini"):
+                continue  # anthropic already tried; oci/gemini need bespoke clients
+            try:
+                base_urls = {
+                    "groq":       "https://api.groq.com/openai/v1",
+                    "openrouter": "https://openrouter.ai/api/v1",
+                    "togetherai": "https://api.together.xyz/v1",
+                    "cerebras":   "https://api.cerebras.ai/v1",
+                    "openai":     None,
+                }
+                if prov not in base_urls:
+                    continue
+                client = OpenAI(api_key=key, base_url=base_urls[prov]) if base_urls[prov] else OpenAI(api_key=key)
+                raw = call_ai(client, prov, model, _STRUCT_FEATURE_SYSTEM, user_prompt, max_tokens=4096)
+                if raw and raw.strip():
+                    logger.info("[ReleaseIngester] Structured extraction via cascade fallback: %s", prov)
+                    return raw
+            except Exception as exc:
+                logger.debug("[ReleaseIngester] Cascade provider %s failed: %s", prov, exc)
+                continue
+    except Exception as exc:
+        logger.debug("[ReleaseIngester] Cascade fallback unavailable: %s", exc)
+    return None
+
+
+def _extract_structured_features(text: str, module: str, release: str) -> list[dict]:
+    """Best-effort structured extraction — Claude preferred, provider cascade as
+    fallback. Returns [] only when every provider fails — structural diffing
+    then falls back to the existing text-diff path, it never crashes."""
+    if not text.strip():
+        return []
+
+    user_prompt = f"Module: {module}\nRelease: {release}\n\n{text[:6000]}"
+    raw = _struct_feature_call_anthropic(user_prompt)
+    if raw is None:
+        raw = _struct_feature_call_cascade(user_prompt)
+    if not raw:
+        return []
+
+    try:
         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw.strip())
         records = json.loads(raw)
         if not isinstance(records, list):
@@ -434,7 +420,8 @@ def ingest_release(oracle_release: str, force: bool = False) -> dict:
     Returns stats dict.
     """
     release_upper = oracle_release.strip().upper()
-    sources = _RELEASE_SOURCES.get(release_upper)
+    from core.source_catalog import SourceCatalog
+    sources = SourceCatalog().get_release_sources(release_upper)
     if not sources:
         return {"success": False, "error": f"No source URLs configured for release {release_upper}"}
 

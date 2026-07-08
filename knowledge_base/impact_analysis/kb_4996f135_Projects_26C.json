@@ -1,0 +1,452 @@
+{
+  "kb_id": "4996f135-697b-4586-8c3a-69900b9c6096",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-08T16:10:18.873607+00:00",
+  "oracle_version": "26C",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-01-04T16:10:18.873607+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "Projects",
+    "oracle_release": "26C",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 37
+  },
+  "keywords": [
+    "26c",
+    "projects",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "Projects",
+    "oracle_release": "26C",
+    "ai_agents_found": 37,
+    "content_chars": 11459,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Fusion Cloud Project Management 26C What's New. . What's New Update 26C G57013-05 Title and Copyright Information Oracle Fusion Cloud Project Management 26C What's New G57013-05 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 06 JUL 2026 Project Financial Control Agents Project Cost Exceptions Assistant Revised Access requirements. 19 JUN 2026 Project Financial Control Agents Project Contract Validation Assistant Revised Access requirements. 19 JUN 2026 Project Financial Control Agents Project Contract and Sales Order Reconciliation Assistant Revised Access requirements. 19 JUN 2026 Project Financial Control Agents Project Contract and Customer Purchase Order Reconciliation Assistant Revised Access requirements. 05 JUN 2026 Created initial document. The table includes a chronological listing of document changes.\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applications_help_ww_grp@oracle.com . Disclaimer The information contained in this document may include statements about Oracle's product development plans. Many factors can materially affect Oracle's product development plans and the nature and timing of future product releases. Accordingly, this Informat\n\nOptional Uptake of New Features (Opt In). . Optional Uptake of New Features (Opt In) Oracle Cloud Applications delivers new updates every quarter. This means every three months you'll receive new functionality to help you efficiently and effectively manage your business. Some features are delivered Enabled meaning they are immediately available to end users. Other features are delivered Disabled meaning you have to take action to make available. Features delivered Disabled can be activated for end users by stepping through the following instructions using the following privileges: Review Applications Offering (ASM_REVIEW_APPLICATIONS_OFFERINGS_PRIV) Configure Oracle Fusion Applications Offering (ASM_CONFIGURE_OFFERING_PRIV) Here\u2019s how you opt in to new features: Click Navigator > My Enterp\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are not delivered enabled. These features will need steps to use. You can choose if and when to enable them. Potential Setup: Features showing Potential Setup in Actions to Enable indicate that there is prerequisite or optional configuration to consider. This may change the feature's impact to your busin\n\nProject Change Order Initiation Assistant. . Leverage generative AI to create a change order from a project issue. For issues that need a change order, using the information available in the issue, the project manager can now create a change order effortlessly. With the ability to also extract and create detailed budget impacts automatically, the business process from when an issue is raised to creating a change order and then finally updating the project budget to reflect the new amounts can be performed with very minimal manual effort. Note: Previously available in Prompt Lab, the 24D Change Order Generation from Project Issue feature is now migrated to Fusion AI Agent Studio. These are the business benefits: Speeds issue resolution through change management, helping mitigate project ris\n\nProject Change Summary Generation Assistant. . Create a comprehensive summary of a project change order with a single click. The summary highlighting the impact of the change order on the project financials helps align stakeholders with project updates and eases approvals. The AI-generated summary can be easily edited and finalized, saving the project manager valuable time. Note: Previously available in Prompt Lab, the 25B Project Change Order Summary Generation feature is now migrated to Fusion AI Studio. The business benefits of this feature are as follows: Streamlines stakeholder alignment, accelerates approvals, and supports informed decision-making with a comprehensive AI-generated change order summary. Enables change order approvers and reviewers to quickly review summaries and take \n\nProject Proposal Generation Assistant. . Create a comprehensive project proposal that covers project objectives, scope, timeline, budget estimates, and staffing plans, using Oracle AI during project planning. Project managers can easily edit and finalize the proposal, saving time and improving efficiency. For example, when starting projects from advanced sales opportunities, use the project proposal to clearly communicate the project's goals, scope, and expected outcomes to stakeholders, securing the required funding and resources. Project managers can efficiently create detailed project proposals from the Project Management work area through the action panel under Manage Project Proposals , reducing manual effort and improving accuracy. As part of the proposal generation, quickly review t\n\nProject Cost Adjustment Assistant. . Perform project cost transfer adjustments for individual transactions using natural language prompts. Transfer costs across projects, tasks, awards, and funding sources, and adjust attributes such as cost type and project role. Prompt templates, in-context transaction search, additional inquiries, and built-in validation help improve accuracy and streamline the adjustment process. Use the Project Cost Adjustment Assistant to: Transfer project costs to a different project or task and, where applicable, to a different award and funding source. Update key transaction attributes, such as project role and cost type. Find transactions within a single project using supported filters, such as business unit, transaction date, cost type, or document details, and \n\nProject Cost Exceptions Assistant. . Identify and analyze unprocessed project cost exceptions using natural language requests. The assistant streamlines exception investigation and resolution by summarizing and categorizing exceptions and proposing resolution options for each type of exception. The assistant helps project accountants work more efficiently when investigating project cost exceptions by making it easier to locate relevant exception transactions and review the context needed for follow-up action. For example, users can request cost exceptions based on many filterable attributes, such as business unit, transaction source, project, cost organization, cost type, and others. The assistant summarizes exceptions matching your filter criteria into meaningful categories, such as Proje\n\nProject Contract Bill Transactions Assistant. . Helps users find, review, and summarize bill transactions through a guided conversational experience, enabling faster billing review and decision-making. Use the Project Contract Bill Transactions Assistant to: Find and review bill transactions by project, contract, status, or date range. Summarize bill transactions by status for a project or contract. Users can enter a supported request directly in natural language or use guided prompt formats as shown below: Show bill transactions in [Status] for Project: [Project Name/Number] . Summarize bill transactions in [Status] for Contract: [Contract Name/Number] . Show bill transactions between \"[mm/dd/yyyy]\" and \"[mm/dd/yyyy]\" . What\u2019s the total amount to bill for Project: [Project Name/Number] . \n\nProject Capitalization Analyst. . Investigate project capitalization issues through a guided, conversational experience. Project accountants can review pending capitalization costs for a project, narrow large result sets by business dimensions such as transaction source, task, or expenditure type, and diagnose why selected project cost transactions didn\u2019t generate asset lines. When affected costs are already known, users can provide transaction numbers directly and ask why those costs didn\u2019t capitalize. Users can start the investigation in either of these ways: Ask to review pending capitalization costs for a project. Provide up to 50 transaction numbers and ask why those costs didn\u2019t capitalize. For project-based review, the analyst works with one selected project at a time. If the projec\n\nProject Contract Invoicing Assistant. . The Project Contract Invoicing Assistant enables you to search and review invoices by business unit, customer, contract number, and status. It also allows you to process invoices to Released status after review and create cancel credit invoices for original standard invoices. The assistant provides a guided experience to streamline invoice processing and improve operational efficiency. Example Flow As a Project Billing Specialist, Elena wants to use the Project Contract Invoicing Assistant to efficiently review, process, approve, release, and correct project contract invoices through a conversational and guided experience, enabling faster, more accurate billing operations with reduced manual effort. Worked Example 1: Reviewing Invoices and Filtering \n\nProject Contract Validation Assistant. . Validate project contracts by checking delivered and custom validation rules, providing resolution details, and enabling corrective action using the Project Contract Validation Assistant . When no validation issues are found, it can also submit the contract for approval. This helps accelerate contract authoring and achieve faster invoicing and revenue recognition. Note: Due to the subjective nature of contract validations, this assistant is delivered as a template that you can tailor to meet your specific business process needs. After you create an agent from the preconfigured template, users can access the assistant through the Agent Explore page. Please refer to the link for more details. Worked Example 1: Validating a contract using the assistant\n\nProject Contract and Sales Order Reconciliation Assistant. . Reconcile project contracts with attached sales orders by comparing key attributes and identifying mismatches so corrective action can be taken. This automated reconciliation helps reduce contract approval cycles, accelerate funding, and achieve faster invoicing and revenue recognition. The assistant performs the following reconciliations between project contracts and attached sales order or ordering documents to ensure that: a) The scanned, signed ordering document uploaded to the contract must include signatures from both the customer and the supplier. b) The currency specified on the ordering document matches the currency defined on the contract. c) The payment terms on the ordering document matches the payment terms configure",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "Agents Project Cost Exceptions Assistant",
+      "module": "Projects",
+      "description": "s document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 06 JUL 2026 Project Financial Control Agents Project Cost Exceptions Assistant Revised Access requirements. 19 JUN 2026 Project Financial ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74461.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Agents Project Contract Validation Assistant",
+      "module": "Projects",
+      "description": "ear in the following table: Date Module Feature Notes 06 JUL 2026 Project Financial Control Agents Project Cost Exceptions Assistant Revised Access requirements. 19 JUN 2026 Project Financial Control Agents Project Contract Validation Assistant Revised Access requirements. 19 JUN 2026 Project Financ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74461.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Sales Order Reconciliation Assistant",
+      "module": "Projects",
+      "description": "Access requirements. 19 JUN 2026 Project Financial Control Agents Project Contract Validation Assistant Revised Access requirements. 19 JUN 2026 Project Financial Control Agents Project Contract and Sales Order Reconciliation Assistant Revised Access requirements. 19 JUN 2026 Project Financial Contr",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74461.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Customer Purchase Order Reconciliation Assistant",
+      "module": "Projects",
+      "description": ". 19 JUN 2026 Project Financial Control Agents Project Contract and Sales Order Reconciliation Assistant Revised Access requirements. 19 JUN 2026 Project Financial Control Agents Project Contract and Customer Purchase Order Reconciliation Assistant Revised Access requirements. 05 JUN 2026 Created in",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74461.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Performance Agents Program Performance Advisor",
+      "module": "Projects",
+      "description": "p Required Project Financial Control Agents Project Cost Exceptions Assistant None Setup Required Project Management Common Data Extraction Using Read-Only Replicated Data None Setup Required Project Performance Agents Program Performance Advisor None Setup Required Project Performance Agents Progra",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Revenue Event Creation Assistant",
+      "module": "Projects",
+      "description": "l Labor Commitment Reporting in OTBI Small scale None Planning, Scheduling, and Forecasting Milestone Approval History Small scale Potential Setup Project Financial Control Agents Project Billing and Revenue Event Creation Assistant None Setup Required Project Financial Control Agents Project Capita",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Contract Bill Transactions Assistant",
+      "module": "Projects",
+      "description": "ol Agents Project Billing and Revenue Event Creation Assistant None Setup Required Project Financial Control Agents Project Capitalization Analyst None Setup Required Project Financial Control Agents Project Contract Bill Transactions Assistant None Setup Required Project Financial Control Agents Pr",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Agents Project Contract Invoicing Assistant",
+      "module": "Projects",
+      "description": "Financial Control Agents Project Capitalization Analyst None Setup Required Project Financial Control Agents Project Contract Bill Transactions Assistant None Setup Required Project Financial Control Agents Project Contract Invoicing Assistant None Setup Required Project Financial Control Agents Pro",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Agents Project Contract Validation Assistant",
+      "module": "Projects",
+      "description": "ial Control Agents Project Contract Bill Transactions Assistant None Setup Required Project Financial Control Agents Project Contract Invoicing Assistant None Setup Required Project Financial Control Agents Project Contract Validation Assistant None Setup Required Project Financial Control Agents Pr",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Customer Purchase Order Reconciliation Assistant",
+      "module": "Projects",
+      "description": "oject Contract Invoicing Assistant None Setup Required Project Financial Control Agents Project Contract Validation Assistant None Setup Required Project Financial Control Agents Project Contract and Customer Purchase Order Reconciliation Assistant None Setup Required Project Financial Control Agent",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Sales Order Reconciliation Assistant",
+      "module": "Projects",
+      "description": "nt None Setup Required Project Financial Control Agents Project Contract and Customer Purchase Order Reconciliation Assistant None Setup Required Project Financial Control Agents Project Contract and Sales Order Reconciliation Assistant None Setup Required Project Financial Control Agents Project Co",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Agents Project Cost Adjustment Assistant",
+      "module": "Projects",
+      "description": "er Purchase Order Reconciliation Assistant None Setup Required Project Financial Control Agents Project Contract and Sales Order Reconciliation Assistant None Setup Required Project Financial Control Agents Project Cost Adjustment Assistant None Setup Required Project Financial Control Agents Projec",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Agents Project Cost Exceptions Assistant",
+      "module": "Projects",
+      "description": "l Agents Project Contract and Sales Order Reconciliation Assistant None Setup Required Project Financial Control Agents Project Cost Adjustment Assistant None Setup Required Project Financial Control Agents Project Cost Exceptions Assistant None Setup Required Project Management Common Data Extracti",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Change Order Initiation Assistant",
+      "module": "Projects",
+      "description": "one Setup Required Project Performance Agents Program Performance Advisor None Setup Required Project Performance Agents Program Progress Summary Generator None Setup Required Project Planning Agents Project Change Order Initiation Assistant None Opt In plus Setup Project Planning Agents Project Cha",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Change Summary Generation Assistant",
+      "module": "Projects",
+      "description": "ired Project Performance Agents Program Progress Summary Generator None Setup Required Project Planning Agents Project Change Order Initiation Assistant None Opt In plus Setup Project Planning Agents Project Change Summary Generation Assistant None Opt In plus Setup Project Planning Agents Project P",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Agents Project Proposal Generation Assistant",
+      "module": "Projects",
+      "description": "ed Project Planning Agents Project Change Order Initiation Assistant None Opt In plus Setup Project Planning Agents Project Change Summary Generation Assistant None Opt In plus Setup Project Planning Agents Project Proposal Generation Assistant None Opt In plus Setup",
+      "enablement": "Opt-in Required",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-t74463.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Fusion Ai Agent",
+      "module": "Projects",
+      "description": "et to reflect the new amounts can be performed with very minimal manual effort. Note: Previously available in Prompt Lab, the 24D Change Order Generation from Project Issue feature is now migrated to Fusion AI Agent Studio. These are the business benefits: Speeds issue resolution through change mana",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49453.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Change Order Initiation Assistant",
+      "module": "Projects",
+      "description": "riginal release of this capability, see the 24D What\u2019s New topic, Change Order Generation from Project Issue . Access requirements To use this feature, you need the following duty role and privilege: Project Change Order Initiation Assistant ( ORA_PRJ_PJE_CHANGE_ORDER_INITIATION_ASSISTANT_TEAM) duty",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49453.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Change Summary Generation Assistant",
+      "module": "Projects",
+      "description": "t's New topic, Project Change Order Summary Generation Access requirements To use this feature, you need the following privilege and duty role: Manage Project Changes (PJE_MANAGE_PROJECT_CHANGE_PRIV) Project Change Summary Generation Assistant (ORA_PJE_PROJECT_CHANGE_SUMMARY_GENERATION_ASSISTANT_DUT",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49454.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Proposal Generation Assistant",
+      "module": "Projects",
+      "description": "this feature, you need the following functional, data, and duty privileges: Manage Project Proposal (PJF_MANAGE_PROJECT_PROPOSAL_PRIV) Manage Project Proposal Data (PJF_MANAGE_PROJECT_PROPOSAL_DATA ) Project Proposal Generation Assistant (ORA_PJF_PROJECT_PROPOSAL_GENERATION_ASSISTANT_DUTY) If you us",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49461.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "adjustment status, including success or failure. Here's the demo of these capabilities: Steps to enable and configure Project Cost Adjustment Assistant role is needed to use the assistant within the AI Agent Studio. Refer to the Access Requirements section for details. Tips and considerations Keep t",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49293.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Cost Adjustment Assistant",
+      "module": "Projects",
+      "description": "such as cost type and project role. Prompt templates, in-context transaction search, additional inquiries, and built-in validation help improve accuracy and streamline the adjustment process. Use the Project Cost Adjustment Assistant to: Transfer project costs to a different project or task and, whe",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49293.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Groups Project Cost Adjustment Assistant",
+      "module": "Projects",
+      "description": "le GMS_AWARD_HEADERS_B for business units based on Grants Management Award security as defined in the Manage Data Access for Users page. Actions: View Award Data Role Hierarchy > Roles and Permission Groups Project Cost Adjustment Assistant (ORA_PJC_PROJECT_COST_ADJUSTMENT_ASSISTANT_DUTY) Project Co",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49293.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "elying only on rigid page filters and fixed groupings. Here's a demo of these capabilities: Steps to enable and configure Project Cost Exceptions Assistant role is needed use the assistant within the AI Agent Studio. Refer to the Access Requirements section for details. Tips and considerations The a",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49313.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Cost Exceptions Assistant",
+      "module": "Projects",
+      "description": "ed unprocessed project cost transactions for one of her business units before downstream activities, such as billing and revenue recognition. She navigates to the Agent Explore area and initiates the Project Cost Exceptions Assistant. She requests to see all unprocessed project cost exceptions for t",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49313.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Groups Project Cost Exceptions Assistant",
+      "module": "Projects",
+      "description": "le GMS_AWARD_HEADERS_B for business units based on Grants Management Award security as defined in the Manage Data Access for Users Page. Actions: View Award Data Role Hierarchy > Roles and Permission Groups Project Cost Exceptions Assistant (ORA_PJC_PROJECT_COST_EXCEPTION_ASSISTANT_DUTY) Project Cos",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49313.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "cle analysis by helping users quickly identify transactions that need review. Steps to enable and configure Project Contract Bill Transactions Assistant role is needed to use the assistant within the AI Agent Studio. Refer to the Access Requirements section for details. Tips and considerations Keep ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49249.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Contract Bill Transactions Assistant",
+      "module": "Projects",
+      "description": "Helps users find, review, and summarize bill transactions through a guided conversational experience, enabling faster billing review and decision-making. Use the Project Contract Bill Transactions Assistant to: Find and review bill transactions by project, contract, status, or date range. Summarize ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49249.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "ntifying transactions that were already capitalized. Here's the demo of these capabilities: Steps to enable and configure Project Capitalization Analyst role is needed to use the assistant within the AI Agent Studio. Refer to the Access Requirements section for details. Tips and considerations Keep ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49359.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "diting action only on standard invoices in Accepted status. Currently only English is supported as an input language. Key resources Explore AI Agents for Oracle Fusion Cloud Applications How do I use AI Agent Studio? Access requirements Use the following steps to provide users access to the Project ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49379.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Contract Invoicing Assistant",
+      "module": "Projects",
+      "description": "The Project Contract Invoicing Assistant enables you to search and review invoices by business unit, customer, contract number, and status. It also allows you to process invoices to Released status after review and create cancel credit invoices for original standard invoices. The assistant provides",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49379.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agents Using Preconfigured Agent",
+      "module": "Projects",
+      "description": "e and configure The Project Contract Validation Assistant is a preconfigured template. You need to create your own agent using the preconfigured template. To learn how to set up AI agents, see Create AI Agents Using Preconfigured Agent Team Templates . Please refer to the Access Requirements section",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49387.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "urchase orders. Verify that the funded amount on the associated project matches the contract line amount. The above custom validations are delivered disabled. To enable these validations: Navigate to AI Agent Studio -> Agent Teams -> Search for the agent name in the Published list -> Open the agent ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49387.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Project Contract Validation Assistant",
+      "module": "Projects",
+      "description": "Validate project contracts by checking delivered and custom validation rules, providing resolution details, and enabling corrective action using the Project Contract Validation Assistant . When no validation issues are found, it can also submit the contract for approval. This helps accelerate contra",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49387.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agents Using Preconfigured Agent",
+      "module": "Projects",
+      "description": "Project Contract and Sales Order Reconciliation Assistant is a preconfigured template. You need to create your own agent using the preconfigured template. To learn how to set up AI agents, see Create AI Agents Using Preconfigured Agent Team Templates . Please refer to the Access Requirements section",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49390.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "Projects",
+      "description": "the assistant informs the user that reconciliation cannot be performed because the required document(s) are missing. Key resources Explore AI Agents for Oracle Fusion Cloud Applications How do I use AI Agent Studio? Access requirements To access the Project Contract and Sales Order Reconciliation As",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49390.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Sales Order Reconciliation Assistant",
+      "module": "Projects",
+      "description": "sts through automation. Improves accuracy and compliance between orders and contract terms. Speeds up contract authoring and approval processes. Steps to enable and configure The Project Contract and Sales Order Reconciliation Assistant is a preconfigured template. You need to create your own agent ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/26C-ppm-wn-f49390.htm",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "Projects",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26C What's New for Projects \u2014 see release_notes_text for details",
+      "oracle_release": "26C"
+    }
+  ]
+}

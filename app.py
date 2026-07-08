@@ -39,6 +39,7 @@ from typing import Literal
 
 import core.database as _db
 from core.auth import get_current_user, hash_password, verify_password, create_access_token
+from core.rbac import Permission, require_permission
 from core.settings import settings
 
 from core.document_parser import parse_document
@@ -4173,16 +4174,12 @@ async def copilot_admin_stats(current_user: dict = Depends(get_current_user)):
 @app.post("/api/copilot/admin/ingest/trigger")
 async def copilot_admin_trigger_ingestion(
     run_type: str = "full",
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
 ):
     """
     Manually trigger YouTube + Oracle docs ingestion.
     run_type: 'full' or 'incremental'.
-    Requires admin or super_admin role.
     """
-    user_role = current_user.get("role", "user")
-    if user_role not in ("admin", "super_admin"):
-        raise HTTPException(403, "Admin access required to trigger ingestion")
     if run_type not in ("full", "incremental", "product_docs", "release"):
         raise HTTPException(400, "run_type must be 'full', 'incremental', 'product_docs', or 'release'")
     try:
@@ -4202,17 +4199,13 @@ async def copilot_admin_trigger_ingestion(
 async def copilot_ingest_product_docs(
     pillar: str = "",
     guide: str = "",
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
 ):
     """
     Trigger Oracle product documentation ingestion in the background.
     Crawls Using/Implementing guides for all ~75 priority guides across 7 pillars.
     Optional filters: pillar (e.g. 'HCM', 'Financials', 'SCM') or guide code (e.g. 'faugl').
-    Requires admin or super_admin role.
     """
-    user_role = current_user.get("role", "user")
-    if user_role not in ("admin", "super_admin"):
-        raise HTTPException(403, "Admin access required")
     try:
         import threading
         from core.copilot.ingestion.oracle_product_docs_ingester import (
@@ -4267,12 +4260,9 @@ async def copilot_admin_ingest_status(current_user: dict = Depends(get_current_u
 @app.get("/api/copilot/admin/ingest/logs")
 async def copilot_admin_ingest_logs(
     limit: int = 20,
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
 ):
     """Return recent ingestion run logs."""
-    user_role = current_user.get("role", "user")
-    if user_role not in ("admin", "super_admin"):
-        raise HTTPException(403, "Admin access required")
     return await _db.get_ingestion_logs(limit=min(limit, 100))
 
 
@@ -4280,7 +4270,7 @@ async def copilot_admin_ingest_logs(
 async def release_ingestion_trigger(
     oracle_release: str = Form(default="26B"),
     force: bool = Form(default=False),
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
 ):
     """
     Trigger background ingestion of Oracle Cloud Readiness pages for a release.
@@ -4404,12 +4394,9 @@ async def copilot_admin_sources(
     limit: int = 100,
     module: Optional[str] = None,
     status: Optional[str] = None,
-    current_user: dict = Depends(get_current_user),
+    current_user: dict = Depends(require_permission(Permission.MANAGE_INGESTION)),
 ):
     """List ingested knowledge sources with optional filters."""
-    user_role = current_user.get("role", "user")
-    if user_role not in ("admin", "super_admin"):
-        raise HTTPException(403, "Admin access required")
     return await _db.get_knowledge_sources(limit=min(limit, 500), module=module, status=status)
 
 

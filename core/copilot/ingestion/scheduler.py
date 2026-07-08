@@ -19,6 +19,7 @@ CRON_FULL          = os.environ.get("INGESTION_CRON_FULL",          "0 2 * * 0")
 CRON_INCREMENTAL   = os.environ.get("INGESTION_CRON_INCREMENTAL",   "0 3 * * *")   # Daily 3am
 CRON_RELEASE_CHECK = os.environ.get("INGESTION_CRON_RELEASE_CHECK", "0 6 * * 1")   # Monday 6am
 CRON_PRODUCT_DOCS  = os.environ.get("INGESTION_CRON_PRODUCT_DOCS",  "0 4 * * 0")   # Sunday 4am
+CRON_SOURCE_VERIFY = os.environ.get("INGESTION_CRON_SOURCE_VERIFY", "0 7 * * 1")   # Monday 7am
 
 # Releases to auto-ingest — add new releases here as Oracle publishes them
 # 26C included ahead of GA (~Aug 2026): the weekly check retries until Oracle
@@ -175,6 +176,72 @@ def run_product_docs_ingestion_job(pillar_filter: str = "") -> dict:
         _product_docs_running = False
 
 
+_source_verify_running: bool = False
+
+
+def run_source_verification_job() -> dict:
+    """
+    Weekly governance sweep: re-check every approved/active source in
+    data/oracle_source_catalog.json (S01-S12) is still live. A source that
+    starts returning 404 is auto-flagged (SourceCatalog.verify_url() demotes
+    it to 'deprecated') instead of silently staying 'approved' with a stale
+    root_url until someone happens to notice — the same class of drift
+    ADR-004 found for release_ingester.py's old /release-guide/ URLs, except
+    now caught automatically instead of by accident months later.
+    """
+    global _source_verify_running
+    if _source_verify_running:
+        logger.info("[Scheduler] Source verification already running — skipping")
+        return {"skipped": True, "reason": "already_running"}
+    _source_verify_running = True
+    start = time.time()
+    stats = {"checked": 0, "newly_deprecated": 0, "errors": 0}
+    try:
+        from core.source_catalog import SourceCatalog
+        catalog = SourceCatalog()
+        targets = catalog.list_sources(status="approved") + catalog.list_sources(status="active")
+        logger.info("[Scheduler] Starting source verification sweep — %d sources", len(targets))
+        for src in targets:
+            try:
+                result = catalog.verify_url(src["source_id"])
+                stats["checked"] += 1
+                if result.get("http_status") == 404:
+                    stats["newly_deprecated"] += 1
+                    logger.warning("[Scheduler] Source %s (%s) now returns 404 — auto-deprecated",
+                                    src["source_id"], src["root_url"])
+            except Exception as e:
+                stats["errors"] += 1
+                logger.warning("[Scheduler] verify_url failed for %s: %s", src.get("source_id"), e)
+
+        duration = time.time() - start
+        stats["duration_seconds"] = duration
+        try:
+            loop = asyncio.new_event_loop()
+            from core.database import log_ingestion_run
+            loop.run_until_complete(log_ingestion_run(
+                run_type="source_verification",
+                sources_found=stats["checked"],
+                sources_ingested=stats["checked"] - stats["newly_deprecated"],
+                chunks_created=0,
+                redwood_items=0,
+                errors=stats["errors"] + stats["newly_deprecated"],
+                duration_seconds=duration,
+                summary=stats,
+            ))
+            loop.close()
+        except Exception as e:
+            logger.warning("[Scheduler] Could not log source verification run: %s", e)
+
+        logger.info("[Scheduler] Source verification complete in %.0fs — %d checked, %d newly deprecated, %d errors",
+                    duration, stats["checked"], stats["newly_deprecated"], stats["errors"])
+        return stats
+    except Exception as e:
+        logger.error("[Scheduler] Source verification sweep failed: %s", e)
+        return {"success": False, "error": str(e)}
+    finally:
+        _source_verify_running = False
+
+
 def start_scheduler() -> BackgroundScheduler:
     """
     Start the APScheduler with ingestion jobs.
@@ -241,10 +308,21 @@ def start_scheduler() -> BackgroundScheduler:
         misfire_grace_time=7200,
     )
 
+    # Weekly source-catalog verification sweep (Monday 7am UTC, after the
+    # release check runs) — re-checks every approved/active source is still live.
+    _scheduler.add_job(
+        run_source_verification_job,
+        trigger=CronTrigger.from_crontab(CRON_SOURCE_VERIFY),
+        id="source_verification",
+        replace_existing=True,
+        max_instances=1,
+        misfire_grace_time=3600,
+    )
+
     _scheduler.start()
     logger.info(
-        "Ingestion scheduler started — full: '%s', incremental: '%s', release_check: '%s'",
-        CRON_FULL, CRON_INCREMENTAL, CRON_RELEASE_CHECK,
+        "Ingestion scheduler started — full: '%s', incremental: '%s', release_check: '%s', source_verify: '%s'",
+        CRON_FULL, CRON_INCREMENTAL, CRON_RELEASE_CHECK, CRON_SOURCE_VERIFY,
     )
 
     # On startup: ingest any releases not yet done (non-blocking)
@@ -357,6 +435,17 @@ def trigger_manual(run_type: str = "full", oracle_release: str = "26B") -> bool:
             kwargs={"pillar_filter": oracle_release},  # repurpose arg as pillar filter
             daemon=True,
             name="product_docs_ingestion",
+        )
+        t.start()
+        return True
+
+    if run_type == "source_verify":
+        if _source_verify_running:
+            return False
+        t = threading.Thread(
+            target=run_source_verification_job,
+            daemon=True,
+            name="source_verification",
         )
         t.start()
         return True

@@ -365,7 +365,7 @@ Return ONLY this exact JSON structure (no markdown):
         return call_ai(client, provider, model, CONSOLIDATION_SYSTEM_PROMPT, user_prompt, max_tokens=6000)
 
     raw = _call_with_retry(_call)
-    return _parse_json_with_recovery(raw, client, provider, model, CONSOLIDATION_SYSTEM_PROMPT, max_tokens=6000)
+    return _parse_json_with_recovery(raw, client, provider, model, CONSOLIDATION_SYSTEM_PROMPT, max_tokens=6000, user_prompt=user_prompt)
 
 
 def analyze_video(

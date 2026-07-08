@@ -1,0 +1,414 @@
+{
+  "_meta": {
+    "description": "Category 9 (S07 Oracle GitHub) discovery record \u2014 per the governance rule 'do not ingest every Oracle repository', this file evaluates every repo found under the github.com/topics/oraclefusionapps discovery root, and records whether each is worth ingesting.",
+    "discovery_root": "https://github.com/topics/oraclefusionapps",
+    "discovery_method": "GitHub Search API: q=topic:oraclefusionapps, verified live 2026-07-08. 20 repos found, all real (not fabricated).",
+    "total_count": 20,
+    "should_ingest_count": 12,
+    "scoring_method": "quality_score = min(stars*4,40) + (20 if not archived) + (15 if has description) + (15 if updated>=2025, 8 if updated>=2024) + (10 if >2 topics), capped at 100. should_ingest = oracle_official AND quality_score>=35 AND has description.",
+    "last_reviewed": "2026-07-08",
+    "note_on_user_supplied_urls": "Two roots given in the original request did not resolve: github.com/oracle-samples/oracle-integration-samples (404) and github.com/oracle/vbcs-samples (404). Neither exists under those exact names. This topic-based discovery root was used instead and found the real equivalents, ranked #1 and #4 below."
+  },
+  "repositories": [
+    {
+      "repository_name": "oracle-samples/cloud-asset-fusion-serverless-vbcs-sample",
+      "owner": "oracle-samples",
+      "html_url": "https://github.com/oracle-samples/cloud-asset-fusion-serverless-vbcs-sample",
+      "stars": 17,
+      "last_updated": "2026-05-07",
+      "archived": false,
+      "oracle_official": true,
+      "description": "Sample application showing how to create a SaaS extension using Oracle serverless services",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": true,
+      "sample_apps": true,
+      "quality_score": 100,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle-samples/sample-serverless-saas-erp-dataload",
+      "owner": "oracle-samples",
+      "html_url": "https://github.com/oracle-samples/sample-serverless-saas-erp-dataload",
+      "stars": 13,
+      "last_updated": "2026-04-10",
+      "archived": false,
+      "oracle_official": true,
+      "description": "Sample code demonstrating how you can use Oracle Cloud Infrastructure serverless components to load data into Oracle Fusion ERP",
+      "modules_covered": [
+        "ERP/Finance"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": true,
+      "sample_apps": true,
+      "quality_score": 100,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle-samples/cloud-asset-hcm-dataloading-using-java-samples",
+      "owner": "oracle-samples",
+      "html_url": "https://github.com/oracle-samples/cloud-asset-hcm-dataloading-using-java-samples",
+      "stars": 11,
+      "last_updated": "2025-06-23",
+      "archived": false,
+      "oracle_official": true,
+      "description": "HCM Data Loading Sample using JAVA",
+      "modules_covered": [
+        "HCM"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": true,
+      "sample_apps": true,
+      "quality_score": 100,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle-samples/vbcs-oic-fs-identity-propagation-sample",
+      "owner": "oracle-samples",
+      "html_url": "https://github.com/oracle-samples/vbcs-oic-fs-identity-propagation-sample",
+      "stars": 8,
+      "last_updated": "2026-04-10",
+      "archived": false,
+      "oracle_official": true,
+      "description": "Working end-to-end example of user identity propagation from Visual Builder through Integration Cloud to Fusion Applications and back.",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": true,
+      "sample_apps": true,
+      "quality_score": 92,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-integration-oic-parkinglotpattern-sample",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-integration-oic-parkinglotpattern-sample",
+      "stars": 9,
+      "last_updated": "2025-09-01",
+      "archived": true,
+      "oracle_official": true,
+      "description": "Integration patterns for resiliency and robust error handling using Oracle Integration Cloud",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": true,
+      "sample_apps": true,
+      "quality_score": 76,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-oda-agent-handover",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-oda-agent-handover",
+      "stars": 10,
+      "last_updated": "2024-10-08",
+      "archived": true,
+      "oracle_official": true,
+      "description": "Integrating Oracle Digital Assistant (ODA) with an Agent System",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": true,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 73,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-hcm-dataloading-using-soacs-samples",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-hcm-dataloading-using-soacs-samples",
+      "stars": 8,
+      "last_updated": "2025-04-07",
+      "archived": true,
+      "oracle_official": true,
+      "description": "This sample shows how to load complex data into Oracle HCM using Java",
+      "modules_covered": [
+        "HCM"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": true,
+      "sample_apps": true,
+      "quality_score": 72,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-erp-dataloading-using-java",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-erp-dataloading-using-java",
+      "stars": 7,
+      "last_updated": "2024-12-05",
+      "archived": true,
+      "oracle_official": true,
+      "description": "Java Code sample for loading bulk data into Oracle ERP cloud",
+      "modules_covered": [
+        "ERP/Finance"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": true,
+      "sample_apps": true,
+      "quality_score": 61,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "Jay-reddy-adv/Employee-Absence-Trends-by-Department-and-Business-Unit---OTBI",
+      "owner": "Jay-reddy-adv",
+      "html_url": "https://github.com/Jay-reddy-adv/Employee-Absence-Trends-by-Department-and-Business-Unit---OTBI",
+      "stars": 0,
+      "last_updated": "2025-07-31",
+      "archived": false,
+      "oracle_official": false,
+      "description": "This OTBI report provides a department-wise breakdown of employee absences across multiple Business Units and Organizations over time. It is designed to help HR and workforce planning teams identify trends and monitor employee absence counts, year-over-year, for each department.",
+      "modules_covered": [
+        "HCM"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 60,
+      "should_ingest": false,
+      "ingest_rationale": "Archived and/or undocumented and/or third-party \u2014 low confidence signal, do not auto-ingest."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-oda-recruitmentbot",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-oda-recruitmentbot",
+      "stars": 3,
+      "last_updated": "2024-03-10",
+      "archived": true,
+      "oracle_official": true,
+      "description": "Sample Recruitment Bot for Oracle Digital Assistant",
+      "modules_covered": [
+        "HCM"
+      ],
+      "ai": true,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 45,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-digital-assistant-smalltalk-bot",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-digital-assistant-smalltalk-bot",
+      "stars": 3,
+      "last_updated": "2024-06-03",
+      "archived": true,
+      "oracle_official": true,
+      "description": "Oracle Digital Assistant Smalltalk Bot and Dialog Flow Custom Component.",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": true,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 45,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle-samples/fusion-cloudnative-360-sample",
+      "owner": "oracle-samples",
+      "html_url": "https://github.com/oracle-samples/fusion-cloudnative-360-sample",
+      "stars": 0,
+      "last_updated": "2023-09-22",
+      "archived": false,
+      "oracle_official": true,
+      "description": "Sample showing how Oracle Cloud Functions can be used to process Oracle CX Sales data",
+      "modules_covered": [
+        "CX"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": true,
+      "sample_apps": true,
+      "quality_score": 45,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-fusion-jcs-extension-with-idcs",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-fusion-jcs-extension-with-idcs",
+      "stars": 1,
+      "last_updated": "2025-07-13",
+      "archived": true,
+      "oracle_official": true,
+      "description": "Sample app to demonstrate SSO between JCS and Oracle Fusion Applications",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 44,
+      "should_ingest": true,
+      "ingest_rationale": "Oracle A-Team official sample, documented, recent enough to reflect current patterns."
+    },
+    {
+      "repository_name": "oracle-samples/bicc-extract-logs-server-sample",
+      "owner": "oracle-samples",
+      "html_url": "https://github.com/oracle-samples/bicc-extract-logs-server-sample",
+      "stars": 1,
+      "last_updated": "2026-05-13",
+      "archived": false,
+      "oracle_official": true,
+      "description": "",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 39,
+      "should_ingest": false,
+      "ingest_rationale": "Archived and/or undocumented and/or third-party \u2014 low confidence signal, do not auto-ingest."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-oci-msfailovercluster",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-oci-msfailovercluster",
+      "stars": 2,
+      "last_updated": "2023-09-22",
+      "archived": true,
+      "oracle_official": true,
+      "description": "Windows Failover Server Clustering on OCI",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 33,
+      "should_ingest": false,
+      "ingest_rationale": "Archived and/or undocumented and/or third-party \u2014 low confidence signal, do not auto-ingest."
+    },
+    {
+      "repository_name": "oracle-samples/hcm-onboarding-photo-sample",
+      "owner": "oracle-samples",
+      "html_url": "https://github.com/oracle-samples/hcm-onboarding-photo-sample",
+      "stars": 0,
+      "last_updated": "2023-09-22",
+      "archived": false,
+      "oracle_official": true,
+      "description": "",
+      "modules_covered": [
+        "HCM"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 20,
+      "should_ingest": false,
+      "ingest_rationale": "Archived and/or undocumented and/or third-party \u2014 low confidence signal, do not auto-ingest."
+    },
+    {
+      "repository_name": "oracle-samples/oci-streaming-datasync-sample",
+      "owner": "oracle-samples",
+      "html_url": "https://github.com/oracle-samples/oci-streaming-datasync-sample",
+      "stars": 0,
+      "last_updated": "2023-10-16",
+      "archived": false,
+      "oracle_official": true,
+      "description": "",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 20,
+      "should_ingest": false,
+      "ingest_rationale": "Archived and/or undocumented and/or third-party \u2014 low confidence signal, do not auto-ingest."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-fusion-unifiedtasklist-sample",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-fusion-unifiedtasklist-sample",
+      "stars": 0,
+      "last_updated": "2023-09-22",
+      "archived": true,
+      "oracle_official": true,
+      "description": "Sample showing how you can create a unified tasklist using VBCS and oracle saas services",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": false,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 15,
+      "should_ingest": false,
+      "ingest_rationale": "Archived and/or undocumented and/or third-party \u2014 low confidence signal, do not auto-ingest."
+    },
+    {
+      "repository_name": "oracle/cloud-asset-ics-agentkeystore-scripts",
+      "owner": "oracle",
+      "html_url": "https://github.com/oracle/cloud-asset-ics-agentkeystore-scripts",
+      "stars": 2,
+      "last_updated": "2023-09-22",
+      "archived": true,
+      "oracle_official": true,
+      "description": "",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": true,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 8,
+      "should_ingest": false,
+      "ingest_rationale": "Archived and/or undocumented and/or third-party \u2014 low confidence signal, do not auto-ingest."
+    },
+    {
+      "repository_name": "oracle-samples/project-task-risk-with-nlp-sample",
+      "owner": "oracle-samples",
+      "html_url": "https://github.com/oracle-samples/project-task-risk-with-nlp-sample",
+      "stars": 0,
+      "last_updated": "2024-01-22",
+      "archived": true,
+      "oracle_official": true,
+      "description": "",
+      "modules_covered": [
+        "Cross-pillar / Platform"
+      ],
+      "ai": true,
+      "redwood": false,
+      "apis": false,
+      "sample_apps": true,
+      "quality_score": 8,
+      "should_ingest": false,
+      "ingest_rationale": "Archived and/or undocumented and/or third-party \u2014 low confidence signal, do not auto-ingest."
+    }
+  ]
+}

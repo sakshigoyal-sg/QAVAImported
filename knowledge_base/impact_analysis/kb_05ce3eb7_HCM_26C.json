@@ -1,0 +1,199 @@
+{
+  "kb_id": "05ce3eb7-ca91-4442-afde-3745567d37ed",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-08T16:10:18.886739+00:00",
+  "oracle_version": "26C",
+  "confidence": 0.75,
+  "verified_by_human": false,
+  "expires_at": "2027-01-04T16:10:18.886739+00:00",
+  "usage_count": 0,
+  "source": "release_ingester",
+  "meta": {
+    "module": "HCM",
+    "oracle_release": "26C",
+    "source": "oracle_cloud_readiness",
+    "auto_ingested": true,
+    "ai_agents_found": 14
+  },
+  "keywords": [
+    "26c",
+    "hcm",
+    "what's new",
+    "release notes",
+    "oracle cloud readiness",
+    "new feature"
+  ],
+  "summary": {
+    "module": "HCM",
+    "oracle_release": "26C",
+    "ai_agents_found": 14,
+    "content_chars": 12000,
+    "source": "oracle_cloud_readiness"
+  },
+  "release_notes_text": "Oracle Fusion Cloud Payroll 26C What's New. . What's New Update 26C G56862-06 Title and Copyright Information Oracle Fusion Cloud Payroll 26C What's New G56862-06 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 25 JUNE 2026 Payroll for Canada Dynamic Federal and Provincial Tax Exemption Delivered new feature in July maintenance pack 25 JUNE 2026 Payroll for Mexico Global Uptake: Retroactive Overpayment and Recovery for Absence Elements Updated document. Revised feature description 25 JUNE 2026 Payroll fo\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applica\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are n\n\nPayroll for the United Kingdom. . Payroll for the United Kingdom Payroll for Oracle Human Capital Management for the United Kingdom supports country specific features and functions for the United Kingdom. It enables users to follow the United Kingdom's business practices and comply with its statutory requirements.\n\nPayments based on ISO 20022 standard. . Use the ISO 20022 (version 2019) payment template to generate International EFT payment files for employees working abroad. The template is enabled through the existing Make EFT process. Payroll has updated ISO 20022 (2019) compliant template for International EFT payments in UK. When you run Make EFT process (My Client Groups > Payroll > Submit a Flow), the output file format is determined by the Payment Type or Report Category mapping: Standard EFT - BAC\n\nP45 Document Type in Document of Record (DoR). . Publishing P45 documents to an employee's document of record reduces reliance on paper distribution and centralizes access for leavers and payroll staff, improving record availability and traceability. This is important for payroll administrators and human resources teams who need reliable distribution options and auditable delivery methods. Delivery preferences replace the previous output destination for P45s and control whether P45s are produced\n\nLGPS Stringer Days. . With the LGPS Stringer Days which apply during a period of sickness, you can: Configure Stringer Days as a vacation-like accrual absence plan and generic absence type, Identify the absence type with the UK Stringer Days legislative grouping, Enable concurrent entitlement, Process Stringer Days payments through payroll during a sickness absence. A new seeded ORA_HRX_GB_STRINGER_DAYS certificate supports pausing statutory sick pay at the case level and occupational sick pay a\n\nReal Time Information - Encryption for Security Compliance. . The latest encryption method has been adopted to protect RTI authentication details. Oracle supports both existing and enhanced encryption methods, enabling customers to use the latest standards for secure RTI data processing. Enhances data protection through the adoption of the latest encryption methods for RTI processing. Steps to enable and configure You need to run the feature upgrade process to update all existing records. To do \n\nRedwood Enabled by Default for UK Payroll. . Enhance the user experience by letting users directly access Pension Enrollment and New Starter Declaration Redwood-enabled HCM pages where the Redwood profile option is turned on by default in 26C. This table shows the Redwood pages where the profile option will be enabled by default from update 26C onward: Redwood Profile Options Redwood Page Profile Option Code First Release of Redwood Page Pension Enrollment ORA_HRX_GB_VBCS_ESS_BP 24A New Starter \n\nDownload Payslips Enhancement . . The Download Payslips flow is enhanced to provide flexible submission options, enabling organizations to control how payslip access is secured. You can now choose to run the flow either as a System Elevated User or as a Logged-in User : System elevated user: Any user with access to the flow can run it No additional data-level security is enforced Logged-in user: Users can only access payslips they are authorized to view Data security is enforced based on the ass\n\nAudit Functionality for Costing Setup Pages. . You can record and retrieve audit information for the creation, update, and deletion of Oracle HCM Cloud business objects, whether changes are made individually or through bulk upload. The audit functionality tracks changes across multiple costing setup levels, including payroll, element eligibility, department, location, job, position, payroll relationship, assignment, payroll relationship element, payroll assignment element, element entry, and pay\n\nConsolidated Costing Configuration View on Redwood Costing Setup Pages. . You can now view costing segment enablement details directly on the Redwood costing setup pages. This enhancement shows which costing segments are enabled at each costing level, helping you quickly determine where specific segments are available for data entry. Where applicable, the pages also display debit and credit settings for element classifications. Each costing page shows only the segment details relevant to that co\n\nRedwood Experience for Payroll Setup Pages. . The following Payroll setup pages are now available in the Redwood user experience: Element Classifications Consolidation Group Payment Methods Preferences Oracle Search for HCM is now integrated within these setup pages. Get the most out of the new Redwood user experience with its modern design and enhanced usability. Steps to enable and configure You don't need to do anything to enable this feature. Tips and considerations All required profile opti\n\nRedwood Experience: Personal Payment Methods Enhancement. . You can now update the account holder\u2019s name in a bank account even after the account has been used in a payment process. You can edit the account holder\u2019s name and save the changes, while all other fields remain disabled after payments are processed. This enhancement is available in both the self-service and professional user experiences. This enhancement ensures that payments do not fail due to differences in the account holder's name\n\nOracle Fusion Cloud Absence Management 26C What's New. . What's New Update 26C G56870-03 Title and Copyright Information Oracle Fusion Cloud Absence Management 26C What's New G56870-03 Copyright \u00a9 2026, Oracle and/or its affiliates.\n\nRevision History. . Revision History This document will continue to evolve as existing sections change and new information is added. All updates appear in the following table: Date Module Feature Notes 05 JUN 2026 Created initial document. The table includes a chronological listing of document changes.\n\nOverview. . Overview Have an idea? We're here and we're listening. If you have a suggestion on how to make our cloud services even better then go ahead and tell us. There are several ways to submit your ideas, for example, through the Ideas Lab on Oracle Customer Connect. Wherever you see this icon before the feature name it means we delivered one of your ideas. Give us feedback We welcome your comments and suggestions to improve the content. Please send us your feedback at oracle_fusion_applica\n\nFeature Summary. . Feature Summary Impact to Existing Processes Definitions Large scale: These features have a higher potential impact on users due to their complex designs. Focus your acceptance testing on these features. Small scale: These features have minimal impact on users and typically involve minor changes to fields, validations, or programs. Report: These features have minimal impact on users and include new or modified, Oracle-delivered, ready-to-run reports. None: These features are n\n\nAbsence Management. . Absence Management Oracle Absence Management is a configurable and flexible global solution that enables organizations to manage absences of their workforce. The framework provides ability to define both complex and diverse absence plans. It integrates with the Oracle Cloud Global Payroll and Time and Labor products and provides dedicated work areas for the roles of Administrator and Employees. Simplified user interface is provided for employees\u2019 absence data entry.\n\nAdditional Extensibility for Redwood Add Absence. . You can now use Visual Builder studios to further extend the Redwood absence entry page. With this release, you can: Add guided journeys to any region on the page, including new support for Other Details, Legislative Information, and Additional Information. Conditionally display guided journeys depending on the user's role - worker, manager, or administrator. For example, you can provide guided journeys to workers, but omit them when a manager \n\nUse VB Studio to Restrict Access to Past and Future Assignments. . Absence Management enables users to record absences for past assignments that concluded within the last year, as well as, for all active future assignments. You can now further refine these options using two new page properties in the Visual Builder Studio. Page Property Description Future Assignment Flag If you set this property value to N, the application restricts workers from entering absences for future assignments. Assignme\n\nDisplay Unpaid Break when Absence is Entered on the Timecard. . Previously, we introduced a feature in 26B to display unpaid break on the absence Redwood pages when the break is automatically deducted from the absence duration. This wasn't supported for absences that were entered on the time card and later viewed in Absence Management. Now with the new enhancement, the unpaid break is displayed for the absences entered on the time card as well. Whenever, the application deducts an unpaid break, \n\nPrevent Withdrawal of Previously Approved Absences. . Previously, if an employee edited and resubmitted an already approved absence, the status changed to Awaiting Approval status and the employee could withdraw the absence without the manager's approval. To prevent this, the withdraw option is now hidden for approved absences that have been edited and are now in the \"Awaiting Approval\" status. Now when you enable approval processing for absences, any change made by the employee to the approved \n\nOptional Reason for Discretionary Disbursements. . You can now configure absence plans to mandate reason selection when disbursing balances. You can define your list of acceptable reasons using the new ANC_DISBURSEMENT_REASONS lookup code. You need to attach these reasons to the specific absence plan in the Discretionary Disbursements section of the setup page. Once the reasons are linked to the plan, users need to select a reason whenever they enter or upload disbursement transactions through H\n\nCompensatory Time Interface Enhancements. . Two new enhancements to the compensatory time integration are being introduced in this release. Entry-Level Approval Support for Payroll Users Previously, when the Update Compensatory Plan Balance option on the Absence Management Job Configuration page was set to On timecard approval, any compensatory time earned\u2014whether entered directly on the time ca",
+  "ai_agents_discovered": [
+    {
+      "agent_name": "Payroll Run Analyst Ai Agent",
+      "module": "HCM",
+      "description": "2026 Payroll for the United States GLOBAL UPTAKE: RETROACTIVE OVERPAYMENT AND RECOVERY FOR TIMECARD AND ABSENCE ELEMENTS Delivered new feature in July maintenance pack 25 JUNE 2026 Payroll for Canada Payroll Run Analyst AI Agent Enhanced to Support the Tax Calculation Statement Updated document. Rev",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/26C-payroll-wn-t73839.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Payroll Run Analyst Ai Agent",
+      "module": "HCM",
+      "description": "scale None Global Payroll Redwood Experience for Payroll Setup Pages Larger scale None Payroll for Bahrain Unemployment Insurance for Employees Working in Bahrain Small scale None Payroll for Canada Payroll Run Analyst AI Agent Enhanced to Support the Tax Calculation Statement None Setup Required Pa",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/26C-payroll-wn-t73841.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Sourcing Efforts Using Ai Agent",
+      "module": "HCM",
+      "description": "Feature Impact to Existing Processes Action to Enable Activity Centers Activity Centers: Automatically Launch AI Agents from Activities None Setup Required Activity Centers Activity Centers: Initiate Sourcing Efforts Using AI Agent None Setup Required Activity Centers Recruiting Activity Center: Mes",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-t73782.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Required Candidate Experience Workflow Agent",
+      "module": "HCM",
+      "description": "for Discontinuation in 27A Small scale Potential Setup Candidate Experience New Blocks Added to Talent Community Sign-Up None Setup Required Candidate Experience Smart Search Enhancements None Setup Required Candidate Experience Workflow Agent to Power AI Assist in External Candidate Experience None",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-t73782.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Populate Questionnaires Using Ai Agent",
+      "module": "HCM",
+      "description": "s None Setup Required Candidate Experience Workflow Agent to Power AI Assist in External Candidate Experience None Setup Required Candidate Interviews Redwood Experience: Create Interview Summary and Populate Questionnaires Using AI Agent None Setup Required Candidate Interviews Redwood Experience: ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-t73782.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Interview Resources Using Ai Agent",
+      "module": "HCM",
+      "description": "ition Flow None Setup Required Redwood Experience Redwood Experience: Display Relationship Between Interviews and Feedback Requests None Setup Required Redwood Experience Redwood Experience: Generate Interview Resources Using AI Agent None Setup Required Redwood Experience Redwood Experience: Genera",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-t73782.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Posting Description Using Ai Agent",
+      "module": "HCM",
+      "description": "ack Requests None Setup Required Redwood Experience Redwood Experience: Generate Interview Resources Using AI Agent None Setup Required Redwood Experience Redwood Experience: Generate Job Requisition Posting Description Using AI Agent None Setup Required Redwood Experience Redwood Experience: Job Ap",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-t73782.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Email Attachments Using Ai Agent",
+      "module": "HCM",
+      "description": "s in Candidate Pool Reports Small scale None Two-Way Candidate Messaging Redwood Experience: Candidate Outreach None Setup Required Two-Way Candidate Messaging Redwood Experience: Categorize and Save Email Attachments Using AI Agent None Setup Required Two-Way Candidate Messaging Enhanced Candidate ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-t73782.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "HCM",
+      "description": "replaces deprecated Prompt Lab prompts while preserving the same content-generation and regeneration experience for supported fields. These agents are included by default and are customizable through AI Agent Studio: Generating intelligent asset element in job details page. Agent Team Code: ORA_CARE",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-f44462.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Fai Genai Agent",
+      "module": "HCM",
+      "description": "Recruiting Administration (IRC_MANAGE_RECRUITING_ADMINISTRATION_PRIV) privilege Recruiting Manager role who has access to data security and privileges to access all Recruiting data and REST services FAI GenAI Agent Runtime Duty (ORA_DR_FAI_GENERATIVE_AI_AGENT_RUNTIME_DUTY) role",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-f44037.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agent",
+      "module": "HCM",
+      "description": "Use an AI Agent to initiate sourcing efforts when requisition activities in the Activity Center are generated. This agent is built specifically to be deployed into recruiting activities in the Activity Center. Here's how it works: A new agent template is available in AI Agent Studio: Recruiting Sour",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-f46559.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Recruiting Sourcing Activity Center Agent",
+      "module": "HCM",
+      "description": "ity Center are generated. This agent is built specifically to be deployed into recruiting activities in the Activity Center. Here's how it works: A new agent template is available in AI Agent Studio: Recruiting Sourcing Activity Center Agent Template . The Recruiting Sourcing Activity Center Agent w",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-f46559.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Automatically Launch Ai Agent",
+      "module": "HCM",
+      "description": "ically enabling candidate sourcing activities such as creating campaigns or candidate pools. Steps to enable and configure For information on entering the agent code and running the ESS job, refer to Automatically Launch AI Agent from Activities Tips and considerations The agent is only invoked for ",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-f46559.htm",
+      "discovered_from": "release_ingester"
+    },
+    {
+      "agent_name": "Ai Agents Using Preconfigured Agent",
+      "module": "HCM",
+      "description": "r to Automatically Launch AI Agent from Activities Tips and considerations The agent is only invoked for requisitions that are not in draft phase and that's state is not posted . Key resources Create AI Agents Using Preconfigured Agent Team Templates Explore AI Agents for Oracle Fusion Cloud Applica",
+      "enablement": "Auto-enabled",
+      "config_required": "See Oracle Cloud Readiness for configuration steps",
+      "automation_conflict": "Validate against existing customisations and integrations",
+      "risk_level": "Medium",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/26C-recruiting-wn-f46559.htm",
+      "discovered_from": "release_ingester"
+    }
+  ],
+  "impacted_modules": [
+    {
+      "module_name": "HCM",
+      "overall_impact": "Review Required",
+      "severity": "Medium",
+      "summary": "Oracle 26C What's New for HCM \u2014 see release_notes_text for details",
+      "oracle_release": "26C"
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+{
+  "_meta": {
+    "description": "Release-specific S08 (Oracle Release Intelligence) crawl targets, relocated out of core/copilot/ingestion/release_ingester.py's hardcoded _RELEASE_SOURCES dict so the catalog is the single source of truth. release_ingester.ingest_release() now loads this file via core/source_catalog.py's get_release_sources(). URLs are UNCHANGED from the prior hardcoded version \u2014 this is a relocation, not a re-discovery.",
+    "schema_version": "1.0",
+    "last_reviewed": "2026-07-08",
+    "status_note": "26B/26C entries are status='approved' \u2014 curl-verified live 2026-07-08 using the readiness/<pillar>/<release>/<slug>/index.html pattern. 26A/25D/25C entries are status='deprecated' \u2014 they use the old /release-guide/ pattern which Oracle now 302-redirects off-release for. They are KEPT (not deleted) because release_ingester.py's own release-mismatch guard already safely no-ops any redirect that lands outside the requested release, so no behavior regresses by keeping them queryable; ingest_release() does not filter by status today."
+  },
+  "releases": {
+    "26C": [
+      {
+        "source_id": "ORA-REL-26C-01",
+        "label": "Financials 26C What's New",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-02",
+        "label": "Self-Service Fin 26C What's New",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ssfin26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-03",
+        "label": "Projects 26C What's New",
+        "module": "Projects",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/ppm26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-04",
+        "label": "Risk Mgmt 26C What's New",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/risk26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-05",
+        "label": "Inventory 26C What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/inv26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-06",
+        "label": "Procurement 26C What's New",
+        "module": "Procurement",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/proc26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-07",
+        "label": "Maintenance 26C What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/maint26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-08",
+        "label": "Demand Mgmt 26C What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/demand26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-09",
+        "label": "Order Mgmt 26C What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/om26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-10",
+        "label": "Manufacturing 26C What's New",
+        "module": "Manufacturing",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26c/mfg26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-11",
+        "label": "Payroll 26C What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-12",
+        "label": "Absence 26C What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/amg-26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-13",
+        "label": "Time & Labor 26C What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/tila-26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-14",
+        "label": "Recruiting 26C What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/recr-26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26C-15",
+        "label": "Global HR 26C What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/ghr-26c/index.html",
+        "release": "26C",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      }
+    ],
+    "26B": [
+      {
+        "source_id": "ORA-REL-26B-01",
+        "label": "Financials 26B What's New",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/fins26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-02",
+        "label": "Projects 26B What's New",
+        "module": "Projects",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26b/ppm26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-03",
+        "label": "Inventory 26B What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/inv26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-04",
+        "label": "Procurement 26B What's New",
+        "module": "Procurement",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/proc26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-05",
+        "label": "Maintenance 26B What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/maint26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-06",
+        "label": "Order Mgmt 26B What's New",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/om26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-07",
+        "label": "Manufacturing 26B What's New",
+        "module": "Manufacturing",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/scm/26b/mfg26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-08",
+        "label": "Payroll 26B What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/payr-26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-09",
+        "label": "Absence 26B What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/amg-26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-10",
+        "label": "Time & Labor 26B What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/tila-26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-11",
+        "label": "Recruiting 26B What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/recr-26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26B-12",
+        "label": "Global HR 26B What's New",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/26b/ghr-26b/index.html",
+        "release": "26B",
+        "status": "approved",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      }
+    ],
+    "26A": [
+      {
+        "source_id": "ORA-REL-26A-01",
+        "label": "Financials 26A Release Guide",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26a/release-guide/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26A-02",
+        "label": "HCM 26A Release Guide",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/26a/release-guide/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26A-03",
+        "label": "Procurement 26A Release Guide",
+        "module": "Procurement",
+        "url": "https://docs.oracle.com/en/cloud/saas/procurement/26a/release-guide/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26A-04",
+        "label": "SCM 26A Release Guide",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/release-guide/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26A-05",
+        "label": "Projects 26A Release Guide",
+        "module": "Projects",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-portfolio-management/26a/release-guide/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26A-06",
+        "label": "Payables 26A Guide",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/26a/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26A-07",
+        "label": "HCM 26A Docs",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/26a/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26A-08",
+        "label": "SCM 26A Docs",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/26a/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26A-09",
+        "label": "Manufacturing 26A Guide",
+        "module": "Manufacturing",
+        "url": "https://docs.oracle.com/en/cloud/saas/manufacturing-and-supply-chain-materials-management/26a/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-26A-10",
+        "label": "CX Sales 26A Guide",
+        "module": "CX",
+        "url": "https://docs.oracle.com/en/cloud/saas/sales/26a/release-guide/",
+        "release": "26A",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      }
+    ],
+    "25D": [
+      {
+        "source_id": "ORA-REL-25D-01",
+        "label": "Financials 25D Release Guide",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/25d/release-guide/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25D-02",
+        "label": "HCM 25D Release Guide",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/25d/release-guide/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25D-03",
+        "label": "Procurement 25D Release Guide",
+        "module": "Procurement",
+        "url": "https://docs.oracle.com/en/cloud/saas/procurement/25d/release-guide/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25D-04",
+        "label": "SCM 25D Release Guide",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/25d/release-guide/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25D-05",
+        "label": "Projects 25D Release Guide",
+        "module": "Projects",
+        "url": "https://docs.oracle.com/en/cloud/saas/project-portfolio-management/25d/release-guide/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25D-06",
+        "label": "Financials 25D Docs",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/25d/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25D-07",
+        "label": "HCM 25D Docs",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/25d/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25D-08",
+        "label": "SCM 25D Docs",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/25d/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25D-09",
+        "label": "Manufacturing 25D Guide",
+        "module": "Manufacturing",
+        "url": "https://docs.oracle.com/en/cloud/saas/manufacturing-and-supply-chain-materials-management/25d/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25D-10",
+        "label": "CX Sales 25D Guide",
+        "module": "CX",
+        "url": "https://docs.oracle.com/en/cloud/saas/sales/25d/release-guide/",
+        "release": "25D",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      }
+    ],
+    "25C": [
+      {
+        "source_id": "ORA-REL-25C-01",
+        "label": "Financials 25C Release Guide",
+        "module": "Finance",
+        "url": "https://docs.oracle.com/en/cloud/saas/financials/25c/release-guide/",
+        "release": "25C",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25C-02",
+        "label": "HCM 25C Release Guide",
+        "module": "HCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/human-resources/25c/release-guide/",
+        "release": "25C",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25C-03",
+        "label": "SCM 25C Release Guide",
+        "module": "SCM",
+        "url": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/25c/release-guide/",
+        "release": "25C",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      },
+      {
+        "source_id": "ORA-REL-25C-04",
+        "label": "Procurement 25C Release Guide",
+        "module": "Procurement",
+        "url": "https://docs.oracle.com/en/cloud/saas/procurement/25c/release-guide/",
+        "release": "25C",
+        "status": "deprecated",
+        "authority_level": "primary",
+        "last_reviewed": "2026-07-08"
+      }
+    ]
+  }
+}

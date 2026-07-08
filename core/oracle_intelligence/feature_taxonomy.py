@@ -50,10 +50,23 @@ def _tokens(text: str) -> set:
 
 
 def _overlap_score(a: set, b: set) -> float:
+    """Jaccard similarity (intersection / union).
+
+    Was intersection/min(len), which merged genuinely different features that
+    share only a generic prefix: 'AI Agentic App: Cost Accounting Close
+    Workspace' vs 'AI Agentic App: Warehouse Operations Workspace' scored
+    exactly 0.6 on {agentic, app, workspace} alone and collapsed into one
+    feature_id, silently corrupting release set-diffs (confirmed in real 26B
+    data, plus 'Project Proposal Generation Assistant' absorbed into 'Project
+    Change Order Initiation Assistant'). Jaccard penalizes the non-shared
+    distinctive tokens — the same true-alias cases still merge ('Invoice
+    Approval' vs 'Invoice Approval Rules' = 0.67 ≥ 0.6) while the false
+    merges drop well below threshold (warehouse-vs-cost-accounting = 0.375).
+    """
     if not a or not b:
         return 0.0
     inter = len(a & b)
-    return inter / max(1, min(len(a), len(b)))
+    return inter / max(1, len(a | b))
 
 
 class FeatureTaxonomy:

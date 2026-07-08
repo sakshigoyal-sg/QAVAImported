@@ -381,8 +381,19 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
             return {"test_cases": parsed}
         raise ValueError(f"[{source}] Expected a JSON object, got {type(parsed).__name__}")
 
+    # OpenAI-compatible providers can return message.content=None on a
+    # technically-successful call (observed live: Cerebras under 429-storm
+    # load) — _call_with_retry only retries on raised errors, so a None
+    # slips through and crashed on .strip() here. Treat an empty response
+    # exactly like unparseable JSON: fall into the recovery call below.
+    if raw is None or not raw.strip():
+        logger.warning("AI returned an empty response. Attempting one recovery call...")
+        raw = ""
+
     clean = _strip_json_fences(raw)
     try:
+        if not clean:
+            raise json.JSONDecodeError("empty AI response", "", 0)
         return _ensure_dict(json.loads(clean), "initial-parse")
     except json.JSONDecodeError as e:
         # Try to repair truncated JSON (common when response hits token limit)
@@ -777,7 +788,7 @@ Return ONLY this exact JSON structure (no other text, no markdown):
         return call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=4000)
 
     raw = _call_with_retry(_call)
-    return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=4000)
+    return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=4000, user_prompt=user_prompt)
 
 
 # ─── Call 2: Test Case Generation ─────────────────────────────────────────────
@@ -1374,7 +1385,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             _chunks_attempted += 1
             try:
                 raw = _call_with_retry(_call)
-                result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192)
+                result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt)
             except Exception as e:
                 logger.warning(f"[TestGen] Section '{sec_name}' failed: {e}. Skipping.")
                 _chunks_failed += 1
@@ -1396,7 +1407,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 try:
                     def _topup(up=topup_prompt, sp=system_prompt):
                         return call_ai(client, provider, model, sp, up, max_tokens=8192)
-                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192)
+                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt)
                     tcs += tr.get("test_cases", [])
                 except Exception as e:
                     logger.warning(f"[TestGen] Top-up for '{sec_name}' failed: {e}")
@@ -1494,7 +1505,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             _chunks_attempted += 1
             try:
                 raw = _call_with_retry(_call)
-                chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192)
+                chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt)
             except Exception as e:
                 logger.warning(f"[TestGen] Chunk {idx+1} failed: {e}. Skipping.")
                 _chunks_failed += 1
@@ -1524,7 +1535,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 try:
                     def _topup(up=topup_prompt, sp=system_prompt):
                         return call_ai(client, provider, model, sp, up, max_tokens=8192)
-                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192)
+                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt)
                     chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
                     chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
                     logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
@@ -1709,7 +1720,7 @@ Return ONLY this JSON (no markdown):
         def _call():
             return call_ai(client, provider, model, system_prompt, prompt, max_tokens=8192)
         raw = _call_with_retry(_call)
-        result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192)
+        result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=prompt)
         tcs = result.get("test_cases", [])
         for tc in tcs:
             tc["test_type"] = "Custom Design Decision"

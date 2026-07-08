@@ -12,9 +12,9 @@ exists and how it's used by `core/knowledge_service.py`.
 | Tier | What | Rule |
 |---|---|---|
 | Tier 1 | Official Oracle documentation (`docs.oracle.com`) | Always preferred; authoritative |
-| Tier 2 | Official Oracle GitHub (`github.com/oracle`, `github.com/oracle-samples`) | Only Oracle-owned repos, never forks or community repos. None currently ingested — see "Not yet used" below. |
+| Tier 2 | Official Oracle GitHub (`github.com/oracle`, `github.com/oracle-samples`) | Only Oracle-owned repos, never forks or community repos. **Reopened 2026-07-08 (ADR-021, supersedes ADR-005)** — restricted to the 12 pre-vetted repos in `data/oracle_github_discovery.json` with `should_ingest: true`. Discovery used `github.com/topics/oraclefusionapps` once, offline, to build that fixed list; ingestion itself only ever re-fetches those 12 named repos, never re-runs a live GitHub search. |
 | Tier 3 | Project data — `data/oracle_taxonomy.json`, `data/fdd_role_report_catalog.json`, `data/entity_registry.json` (future), real client uploads (FDDs, config workbooks, transcripts) | Validation + structural backbone. Never the origin of a new entity or catalog entry — see each file's own `_meta.extension_policy` |
-| Tier 4 | MOS, Customer Connect, Oracle blogs, GitHub search, community repos | Excluded. Not approved for any feature today. |
+| Tier 4 | MOS, Customer Connect, Oracle blogs, GitHub search (as a live/general discovery mechanism), community repos, forks | Excluded. Not approved for any feature today. Tier 2's fixed 12-repo list is not an exception to this — it was discovery-once, ingest-fixed, never a live search at ingestion time. |
 
 **Oracle Help Center search is not a source** — it's navigation only. Nothing may scrape or
 ingest search-result pages; only pages reached by following links that originate *from within*
@@ -32,11 +32,20 @@ function, not a standalone script) on 5 cron jobs:
 | 1 | `release_ingester.py` | `docs.oracle.com/en/cloud/saas/readiness/<pillar>/<release>/<module-slug>/index.html` — narrow, curated list (~15 modules/release) | `CRON_RELEASE_CHECK` (weekly) | Per-release "What's New" for the current + prior release, auto-detects new Oracle releases |
 | 2 | `oracle_readiness_ingester.py` | Same base pattern, broad crawl — 193 module/release combos already ingested (25C–26C) | `CRON_FULL` (weekly, via `run_full_ingestion`) | Comprehensive readiness coverage across pillars this session found and fixed the wiring for (ADR-017) |
 | 3 | `oracle_product_docs_ingester.py` | `docs.oracle.com/en/cloud/saas/<product-family>/` — general (non-release-specific) product documentation, 1,241 KB entries | `CRON_PRODUCT_DOCS` (weekly) | Structural/setup documentation, not "what's new" |
-| 4 | `oracle_doc_scraper.py` | `docs.oracle.com/en/cloud/saas/{financials,human-resources,procurement,supply-chain-management}/` — 4 product-family roots | `CRON_FULL` (weekly, via `run_full_ingestion`) | Broader doc-chapter scraping, feeds `knowledge_base/oracle_docs/` |
+| 4 | `oracle_doc_scraper.py` | `docs.oracle.com/en/cloud/saas/{financials,human-resources,procurement,supply-chain-management,project-management,sales,service,applications-common}/` — 8 approved-pillar doc roots (ADR-022, expanded from 4; sourced from `data/oracle_module_source_catalog.json` via `core/source_catalog.py`, not hardcoded) | `CRON_FULL` (weekly, via `run_full_ingestion`) | Broader doc-chapter scraping, feeds `knowledge_base/oracle_docs/`. Also fixed in ADR-022: a dead `normalize_text` import had been silently crashing every scheduled run before this change |
 | 5 | `youtube_ingester.py` | `youtube.com` — searches for videos from priority channels (`oracle`, `oracle university`, `oracle cloud`, `oracle learning`, `oracle cxo`) | `CRON_FULL` (weekly) + `CRON_INCREMENTAL` (daily, 5 queries max) | Transcript-based knowledge from Oracle's own video content — the only non-`docs.oracle.com` source in active use |
+| 6 | `github_ingester.py` | `github.com/oracle/*`, `github.com/oracle-samples/*` — fixed list of 12 repos in `data/oracle_github_discovery.json` (`should_ingest: true` only) | manual trigger today (not yet on a cron; add one only once Phase 2/3 test generation actually consumes this content) | README + top-level source files from Oracle A-Team sample repos (HCM/ERP data-loading, OIC integration error-handling, VBCS extensibility, ODA chatbot samples) — Tier 2, `authority_level: secondary`, never overrides Tier 1 `docs.oracle.com` content |
 
-**All 5 respect the Tier 1/Tier 4 boundary above** — every pipeline targets `docs.oracle.com` or
-Oracle's own YouTube presence, nothing hits MOS, Customer Connect, blogs, or community sources.
+There is also a **7th, non-content job**: `run_source_verification_job()` (ADR-023) — a weekly
+sweep (Monday 7am UTC) that re-checks every `approved`/`active` source in
+`data/oracle_source_catalog.json` is still live, auto-demoting anything that starts 404ing to
+`deprecated`. This governs the catalog itself, not a content pipeline — it doesn't ingest
+anything, it just keeps the "verified live" claim in `_meta` honest over time.
+
+**All 6 content pipelines respect the Tier boundaries above** — pipelines 1-5 target `docs.oracle.com` or Oracle's own
+YouTube presence; pipeline 6 (new, ADR-021) targets only the 12 named, pre-vetted Oracle-owned
+GitHub repos — nothing hits MOS, Customer Connect, blogs, community repos, or a live GitHub search
+at ingestion time.
 
 ## Verified root sources — currently ingested
 
@@ -84,9 +93,9 @@ needed" rule.
 
 | Priority | Source | Needed by | Status |
 |---|---|---|---|
-| P0 | Oracle SaaS Setup & Maintenance / Applications Common docs — `docs.oracle.com/en/cloud/saas/applications-common/` (versioned) | Phase 2 — Config Workbook Reviewer (field-requirement grounding) | Not added. Verify current versioned URL live before adding — do not hardcode from memory. |
+| P0 | Oracle SaaS Setup & Maintenance / Applications Common docs — `docs.oracle.com/en/cloud/saas/applications-common/` | Phase 2 — Config Workbook Reviewer (field-requirement grounding) | **Done (ADR-022).** Now the `Platform` pillar's `doc_root` in `data/oracle_module_source_catalog.json`, actively crawled by `oracle_doc_scraper.py`. Live-verified 2026-07-08. |
 | P1 | Oracle REST API docs, per module/release — e.g. `.../financials/25d/farfa/`, `.../supply-chain-and-manufacturing/26b/fasrp/` | Phase 3 — Test Case Generator (schema-level test detail) | Not added. No single stable root — needs a small resolver: given module + release, look up current path under `docs.oracle.com/en/cloud/saas/<module>/<release>/`. Do not build the resolver until Phase 3 actually needs it. |
-| P2 | `github.com/oracle-samples/vbcs-samples` (Redwood UI patterns) | Phase 2/3 — UI-aware test generation | Not added. Confirmed via live GitHub research this session: no other Oracle-owned repo on GitHub had usable Fusion SaaS content (`oracle/skills`'s `fusion/` dir is an empty placeholder; `oracle/extend-scm-workflows-sample` is a 3-file BPEL sample). |
+| P2 | `github.com/oracle-samples/vbcs-samples` (Redwood UI patterns) | Phase 2/3 — UI-aware test generation | **Correction (ADR-021):** this exact repo name is dead (404) — no such repo exists. The real VBCS extensibility sample is `oracle-samples/cloud-asset-fusion-serverless-vbcs-sample`, now Tier 2-approved and in the 12-repo ingest list. |
 
 **Not yet verified, lower priority — confirm exact URL only when a feature actually needs it:**
 Oracle Architecture Center, Oracle Learn, Oracle University, Oracle LiveLabs.

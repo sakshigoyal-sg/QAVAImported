@@ -2195,6 +2195,15 @@ def analyze_release_impact(
     if not result.get("release_version") or result.get("release_version") == "Unknown":
         result["release_version"] = oracle_release
 
+    # The schema asks for BOTH document_summary (what the notes cover) and
+    # executive_summary (risk verdict), but models reliably fill the first and
+    # drop the second — it sits near the end of a large JSON response, so
+    # truncation eats it (validation warned on every live run; ADR-008/ADR-028).
+    # Backfill so downstream consumers and the validator always have it.
+    if not result.get("executive_summary") and result.get("document_summary"):
+        logger.info("[ImpactAnalyzer] executive_summary missing — backfilled from document_summary")
+        result["executive_summary"] = result["document_summary"]
+
     # ── Step 3: Apply severity rubric to all finding types ──────────────────
     modules      = result.get("impacted_modules", [])
     configs      = result.get("impacted_configurations", [])

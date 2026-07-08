@@ -24,17 +24,18 @@ class Permission(str, Enum):
     CREATE_KB      = "create_kb"
     APPROVE_KB     = "approve_kb"
     DELETE_KB      = "delete_kb"
-    VIEW_AUDIT     = "view_audit"
-    MANAGE_USERS   = "manage_users"
-    MANAGE_PLUGINS = "manage_plugins"
-    ADMIN          = "admin"   # super-permission: bypasses all checks
+    VIEW_AUDIT        = "view_audit"
+    MANAGE_USERS      = "manage_users"
+    MANAGE_PLUGINS    = "manage_plugins"
+    MANAGE_INGESTION  = "manage_ingestion"  # trigger/view ingestion runs, view ingested sources
+    ADMIN             = "admin"   # super-permission: bypasses all checks
 
 
 _VIEWER:        Set[Permission] = {Permission.VIEW_JOBS, Permission.VIEW_KB}
 _ANALYST:       Set[Permission] = _VIEWER | {Permission.CREATE_JOB, Permission.CREATE_KB}
 _PROJECT_ADMIN: Set[Permission] = _ANALYST | {Permission.APPROVE_KB, Permission.DELETE_KB,
                                                Permission.MANAGE_USERS, Permission.MANAGE_PLUGINS}
-_ORG_ADMIN:     Set[Permission] = _PROJECT_ADMIN | {Permission.VIEW_AUDIT}
+_ORG_ADMIN:     Set[Permission] = _PROJECT_ADMIN | {Permission.VIEW_AUDIT, Permission.MANAGE_INGESTION}
 _SUPER_ADMIN:   Set[Permission] = {Permission.ADMIN}
 
 _ROLE_PERMISSIONS: dict = {

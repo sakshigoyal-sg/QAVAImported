@@ -11,12 +11,16 @@ import httpx
 logger = logging.getLogger(__name__)
 
 # ── Oracle doc seed URLs ───────────────────────────────────────────────────────
-DOC_SEEDS = [
-    ("Financials", "GL",  "https://docs.oracle.com/en/cloud/saas/financials/"),
-    ("HCM",        "HCM", "https://docs.oracle.com/en/cloud/saas/human-resources/"),
-    ("Procurement","PO",  "https://docs.oracle.com/en/cloud/saas/procurement/"),
-    ("SCM",        "SCM", "https://docs.oracle.com/en/cloud/saas/supply-chain-management/"),
-]
+# Sourced from the governed catalog (data/oracle_module_source_catalog.json via
+# core/source_catalog.py) instead of a hardcoded list — see ADR-022 in
+# docs/DECISIONS.md. This expands coverage from the old 4 pillars (Financials,
+# HCM, Procurement, SCM) to all 8 approved pillars (adds Projects, Manufacturing,
+# CX, Platform) and fixes module_code values to match the rest of the platform's
+# taxonomy (was "GL"/"PO", now "Finance"/"Procurement" — consistent with
+# release_ingester.py and data/oracle_modules.json's pillar keys).
+def _load_doc_seeds() -> list[tuple]:
+    from core.source_catalog import SourceCatalog
+    return SourceCatalog().get_doc_seeds()
 
 # Respect rate limits
 REQUEST_DELAY  = 1.5   # seconds between requests
@@ -91,6 +95,15 @@ def _extract_text(html: str, url: str) -> Optional[dict]:
         return None
 
 
+# Oracle's generic cross-reference/glossary redirect mechanism — same domain as
+# real doc content, but resolves to unrelated products (confirmed live: one
+# Financials TOC page linked a /pls/topic/lookup URL that redirected to
+# "Intelligent Advisor", another to CX Commerce) and 404s after the redirect
+# lands. These were never real content pages; a live 8-pillar run picked up
+# 66 avoidable errors this way before this filter existed.
+_NON_CONTENT_LINK = re.compile(r"/pls/topic/lookup|\.pdf$|\.zip$|mailto:|javascript:", re.I)
+
+
 def _find_doc_links(html: str, base_url: str) -> list[str]:
     """
     Extract Oracle doc page links from an index/TOC page.
@@ -106,9 +119,12 @@ def _find_doc_links(html: str, base_url: str) -> list[str]:
             href = a["href"]
             full = urljoin(base_url, href)
             p    = urlparse(full)
-            # Only same domain, no anchors, no query strings
+            # Only same domain, no anchors, no query strings, no known
+            # non-content link patterns (glossary lookups, files, etc.)
             if (p.netloc == base.netloc
                     and not p.fragment
+                    and not p.query
+                    and not _NON_CONTENT_LINK.search(full)
                     and p.path != base.path
                     and full not in links
                     and len(links) < MAX_PAGES_PER_SEED):
@@ -123,7 +139,7 @@ def run_oracle_doc_ingestion() -> dict:
     Scrape Oracle official docs, chunk, embed, and store.
     Returns summary stats dict.
     """
-    from core.copilot.embeddings import chunk_text, embed_texts, normalize_text as _norm
+    from core.copilot.embeddings import chunk_text, embed_texts
     from core.copilot.vector_store import upsert_chunks, COLLECTION_ORACLE, url_hash as make_hash
 
     start  = time.time()
@@ -139,7 +155,7 @@ def run_oracle_doc_ingestion() -> dict:
         already_ingested = set()
 
     with httpx.Client(timeout=REQUEST_TIMEOUT) as client:
-        for module_name, module_code, seed_url in DOC_SEEDS:
+        for module_name, module_code, seed_url in _load_doc_seeds():
             logger.info("Scraping Oracle docs: %s (%s)", module_name, seed_url)
             # Fetch seed/index page
             seed_html = _fetch_page(seed_url, client)

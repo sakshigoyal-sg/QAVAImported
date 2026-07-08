@@ -1,0 +1,767 @@
+{
+  "_meta": {
+    "description": "Governed catalog of external Oracle knowledge sources for this platform's ingestion pipelines. Every source below is a verified, real, live URL (checked via HTTP request on the date in 'last_reviewed') \u2014 not a guess. Sources are grouped into 12 categories (S01-S12), each requiring its own discovery and approval workflow before a crawler is pointed at it.",
+    "schema_version": "1.0",
+    "created": "2026-07-08",
+    "last_reviewed": "2026-07-08",
+    "verification_method": "curl -L -A 'Mozilla/5.0' <url>, HTTP 200/3xx-resolved-to-200 = verified live. 403 = server exists but blocks non-browser requests (WAF) \u2014 flagged, not discarded. 404 = confirmed dead, excluded.",
+    "extension_policy": "Do NOT add a source record from general/training knowledge alone. A URL only enters this catalog after a live HTTP check confirms it resolves, or after a human explicitly supplies and confirms it. An unverified guess here reintroduces the exact hallucination risk this catalog exists to prevent (see data/fdd_role_report_catalog.json for the precedent).",
+    "standard_record_fields": [
+      "source_id",
+      "name",
+      "category",
+      "root_url",
+      "owner",
+      "authority_level",
+      "priority",
+      "authentication",
+      "crawler",
+      "parser",
+      "update_frequency",
+      "estimated_pages",
+      "expected_entity_types",
+      "expected_relationships",
+      "supported_modules",
+      "supported_features",
+      "versioning",
+      "incremental_updates",
+      "status",
+      "approval_date",
+      "last_reviewed",
+      "verified"
+    ],
+    "status_values": [
+      "draft",
+      "pending_approval",
+      "approved",
+      "active",
+      "deprecated",
+      "gated"
+    ],
+    "authority_level_values": [
+      "primary",
+      "secondary",
+      "tertiary",
+      "customer"
+    ]
+  },
+  "categories": {
+    "S01": {
+      "name": "Oracle Product Documentation",
+      "concept": "Official Oracle SaaS/Cloud documentation \u2014 the highest-authority source for business processes, setup, security, and reports.",
+      "priority": "P0",
+      "crawl_rules": {
+        "recursive": true,
+        "allowed_domains": [
+          "docs.oracle.com"
+        ],
+        "max_depth": "unlimited",
+        "ignore": [
+          "marketing",
+          "licensing",
+          "footer",
+          "cookie",
+          "privacy",
+          "support pages"
+        ],
+        "extract": [
+          "Business Processes",
+          "Business Objects",
+          "Modules",
+          "Configuration",
+          "Navigation",
+          "Setup Tasks",
+          "Security",
+          "Reports",
+          "AI references",
+          "Redwood references"
+        ]
+      },
+      "sources": [
+        {
+          "source_id": "ORA-001",
+          "name": "Oracle SaaS Documentation (root)",
+          "category": "S01",
+          "root_url": "https://docs.oracle.com/en/cloud/saas/",
+          "owner": "Oracle Corporation",
+          "authority_level": "primary",
+          "priority": "P0",
+          "authentication": "none",
+          "crawler": "core/copilot/ingestion/oracle_doc_scraper.py (extend for recursive crawl)",
+          "parser": "BeautifulSoup + document_parser.py",
+          "update_frequency": "continuous (Oracle updates docs per quarterly release)",
+          "estimated_pages": "10000+",
+          "expected_entity_types": [
+            "Module",
+            "BusinessProcess",
+            "SetupTask",
+            "Report",
+            "SecurityRole"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO",
+            "REQUIRES",
+            "TESTS"
+          ],
+          "supported_modules": "all (root fans out to every pillar)",
+          "supported_features": [
+            "configuration",
+            "navigation",
+            "security",
+            "reporting"
+          ],
+          "versioning": "not versioned by URL (always current release)",
+          "incremental_updates": true,
+          "status": "approved",
+          "approval_date": "2026-07-08",
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        },
+        {
+          "source_id": "ORA-002",
+          "name": "Oracle Applications Common",
+          "category": "S01",
+          "root_url": "https://docs.oracle.com/en/cloud/saas/applications-common/",
+          "owner": "Oracle Corporation",
+          "authority_level": "primary",
+          "priority": "P0",
+          "authentication": "none",
+          "crawler": "core/copilot/ingestion/oracle_doc_scraper.py",
+          "parser": "BeautifulSoup + document_parser.py",
+          "update_frequency": "continuous",
+          "estimated_pages": "500-1000",
+          "expected_entity_types": [
+            "SetupTask",
+            "SecurityRole",
+            "CommonConfiguration"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO",
+            "REQUIRES"
+          ],
+          "supported_modules": "all (shared/common setup)",
+          "supported_features": [
+            "configuration",
+            "security",
+            "navigation"
+          ],
+          "versioning": "not versioned by URL",
+          "incremental_updates": true,
+          "status": "approved",
+          "approval_date": "2026-07-08",
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        },
+        {
+          "source_id": "ORA-003",
+          "name": "Oracle Cloud Documentation Home",
+          "category": "S01",
+          "root_url": "https://docs.oracle.com/en/cloud/",
+          "owner": "Oracle Corporation",
+          "authority_level": "primary",
+          "priority": "P0",
+          "authentication": "none",
+          "crawler": "core/copilot/ingestion/oracle_doc_scraper.py",
+          "parser": "BeautifulSoup + document_parser.py",
+          "update_frequency": "continuous",
+          "estimated_pages": "50000+ (spans SaaS, PaaS, IaaS)",
+          "expected_entity_types": [
+            "Module",
+            "Product"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO"
+          ],
+          "supported_modules": "all",
+          "supported_features": [
+            "navigation (index only \u2014 do not crawl full depth from this root, use as a link map)"
+          ],
+          "versioning": "not versioned by URL",
+          "incremental_updates": true,
+          "status": "approved",
+          "approval_date": "2026-07-08",
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        }
+      ]
+    },
+    "S02": {
+      "name": "Oracle REST APIs",
+      "concept": "Oracle SaaS REST API reference documentation \u2014 resources, operations, payloads, business object schemas.",
+      "priority": "P1",
+      "sources": [
+        {
+          "source_id": "ORA-010",
+          "name": "Oracle SaaS API Documentation Index",
+          "category": "S02",
+          "root_url": "https://docs.oracle.com/en/cloud/saas/index.html",
+          "owner": "Oracle Corporation",
+          "authority_level": "primary",
+          "priority": "P1",
+          "authentication": "none",
+          "crawler": "not yet built \u2014 extend oracle_doc_scraper.py with an API-reference-aware parser",
+          "parser": "not yet built (needs REST API HTML table parser: Resources/Operations/Payloads)",
+          "update_frequency": "quarterly (tied to release cadence)",
+          "estimated_pages": "unknown \u2014 pending discovery crawl",
+          "expected_entity_types": [
+            "APIResource",
+            "Operation",
+            "Payload",
+            "BusinessObject"
+          ],
+          "expected_relationships": [
+            "HAS_CHILD_RESOURCE",
+            "REQUIRES"
+          ],
+          "supported_modules": "all",
+          "supported_features": [
+            "REST API resources",
+            "operations",
+            "payloads",
+            "schemas"
+          ],
+          "versioning": "per-release API versions embedded in payload docs",
+          "incremental_updates": true,
+          "status": "pending_approval",
+          "approval_date": null,
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        }
+      ]
+    },
+    "S03": {
+      "name": "Oracle AI",
+      "concept": "Oracle Fusion AI capabilities, OCI Generative AI service documentation. AI agent detection for impact_analyzer.py's KNOWN_AI_AGENTS_BY_RELEASE fallback should be cross-checked against this category.",
+      "priority": "P0",
+      "sources": [
+        {
+          "source_id": "ORA-020",
+          "name": "Oracle Fusion AI",
+          "category": "S03",
+          "root_url": "https://docs.oracle.com/en/cloud/saas/fusion-ai/",
+          "owner": "Oracle Corporation",
+          "authority_level": "primary",
+          "priority": "P0",
+          "authentication": "none",
+          "crawler": "core/copilot/ingestion/oracle_doc_scraper.py",
+          "parser": "document_parser.py",
+          "update_frequency": "continuous, spikes at quarterly release",
+          "estimated_pages": "100-300",
+          "expected_entity_types": [
+            "AIFeature",
+            "AIAgent",
+            "AIWorkflow"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO",
+            "TRIGGERS"
+          ],
+          "supported_modules": "cross-pillar",
+          "supported_features": [
+            "AI Features",
+            "AI Agents",
+            "AI Workflows",
+            "AI Release Notes"
+          ],
+          "versioning": "not versioned by URL",
+          "incremental_updates": true,
+          "status": "approved",
+          "approval_date": "2026-07-08",
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        },
+        {
+          "source_id": "ORA-021",
+          "name": "OCI Generative AI Service",
+          "category": "S03",
+          "root_url": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/home.htm",
+          "owner": "Oracle Corporation",
+          "authority_level": "primary",
+          "priority": "P2",
+          "authentication": "none",
+          "crawler": "not yet built",
+          "parser": "not yet built",
+          "update_frequency": "continuous",
+          "estimated_pages": "50-150",
+          "expected_entity_types": [
+            "AIService",
+            "PromptPattern"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO"
+          ],
+          "supported_modules": "platform-level, not module-specific",
+          "supported_features": [
+            "AI Services",
+            "Prompt Patterns"
+          ],
+          "versioning": "not versioned by URL",
+          "incremental_updates": true,
+          "status": "draft",
+          "approval_date": null,
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        }
+      ],
+      "notes": "The user-supplied root 'https://docs.oracle.com/en-us/iaas/Content/artificial-intelligence/home.htm' returned HTTP 404 on live check \u2014 excluded. OCI's actual AI landing page structure uses /Content/generative-ai/home.htm and /Content/ai-services/ subpaths; ORA-021 is the verified replacement."
+    },
+    "S04": {
+      "name": "Oracle Redwood (UI Design System)",
+      "concept": "Redwood is Oracle's design system, not a standalone documentation site. No dedicated crawlable root was found during verification.",
+      "priority": "P2",
+      "sources": [],
+      "notes": "Redwood UI references appear embedded inside S01 product documentation pages (page-transform/UX callouts), not as a separate site. Rather than fabricate a root URL, this category is intentionally left as an EXTRACTION FACET of S01 (see S01 crawl_rules.extract: 'Redwood references') until a dedicated Oracle Redwood documentation domain is confirmed live. Do not populate this list without a verified URL."
+    },
+    "S05": {
+      "name": "Oracle Integration",
+      "concept": "Oracle Integration Cloud (OIC) product documentation and integration-pattern samples.",
+      "priority": "P1",
+      "sources": [
+        {
+          "source_id": "ORA-030",
+          "name": "Oracle Integration Cloud Documentation",
+          "category": "S05",
+          "root_url": "https://docs.oracle.com/en/cloud/paas/application-integration/",
+          "owner": "Oracle Corporation",
+          "authority_level": "primary",
+          "priority": "P1",
+          "authentication": "none",
+          "crawler": "not yet built",
+          "parser": "not yet built",
+          "update_frequency": "continuous",
+          "estimated_pages": "1000+",
+          "expected_entity_types": [
+            "IntegrationPattern",
+            "Connector",
+            "Adapter"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO",
+            "REQUIRES"
+          ],
+          "supported_modules": "cross-pillar (integration layer)",
+          "supported_features": [
+            "Integration Points",
+            "connectors",
+            "adapters"
+          ],
+          "versioning": "not versioned by URL",
+          "incremental_updates": true,
+          "status": "draft",
+          "approval_date": null,
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        }
+      ],
+      "notes": "The user-supplied 'Oracle Integration Samples' root (github.com/oracle-samples/oracle-integration-samples) returned HTTP 404 \u2014 no repo with that exact name exists. See S07 for the real, verified integration-pattern sample repos discovered via GitHub search (oracle/cloud-asset-integration-oic-parkinglotpattern-sample, oracle-samples/vbcs-oic-fs-identity-propagation-sample)."
+    },
+    "S06": {
+      "name": "Oracle Learning",
+      "concept": "Oracle Learn (functional/implementation guides) and Oracle University (certification curriculum).",
+      "priority": "P2",
+      "sources": [
+        {
+          "source_id": "ORA-040",
+          "name": "Oracle Learn",
+          "category": "S06",
+          "root_url": "https://docs.oracle.com/learn/",
+          "owner": "Oracle Corporation",
+          "authority_level": "secondary",
+          "priority": "P2",
+          "authentication": "none",
+          "crawler": "not yet built",
+          "parser": "not yet built",
+          "update_frequency": "periodic",
+          "estimated_pages": "500-2000",
+          "expected_entity_types": [
+            "LearningPath",
+            "ImplementationGuide"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO"
+          ],
+          "supported_modules": "cross-pillar",
+          "supported_features": [
+            "Learning Paths",
+            "Functional Topics",
+            "Implementation Guides"
+          ],
+          "versioning": "not versioned by URL",
+          "incremental_updates": true,
+          "status": "draft",
+          "approval_date": null,
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        },
+        {
+          "source_id": "ORA-041",
+          "name": "Oracle University",
+          "category": "S06",
+          "root_url": "https://learn.oracle.com/",
+          "owner": "Oracle Corporation",
+          "authority_level": "secondary",
+          "priority": "P3",
+          "authentication": "none (certification content itself is gated behind login)",
+          "crawler": "not yet built",
+          "parser": "not yet built",
+          "update_frequency": "periodic",
+          "estimated_pages": "unknown",
+          "expected_entity_types": [
+            "Certification",
+            "Curriculum"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO"
+          ],
+          "supported_modules": "cross-pillar",
+          "supported_features": [
+            "Certification Structure",
+            "Oracle Curriculum",
+            "Product Coverage"
+          ],
+          "versioning": "not versioned by URL",
+          "incremental_updates": false,
+          "status": "draft",
+          "approval_date": null,
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        }
+      ]
+    },
+    "S07": {
+      "name": "Oracle GitHub",
+      "concept": "Curated, discovered-not-blanket-ingested GitHub repositories that contribute real Oracle Fusion implementation knowledge. See data/oracle_github_discovery.json for the full per-repo evaluation record (Repository Name, Owner, Stars, Oracle Official?, Modules Covered, AI?, Redwood?, APIs?, Sample Apps?, Quality Score, Should Ingest?).",
+      "priority": "P2",
+      "discovery_roots": [
+        {
+          "name": "Oracle GitHub Organization",
+          "url": "https://github.com/oracle",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        },
+        {
+          "name": "Oracle Samples",
+          "url": "https://github.com/oracle-samples",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        },
+        {
+          "name": "Oracle Fusion Topic",
+          "url": "https://github.com/topics/oraclefusionapps",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          },
+          "note": "Best single discovery root found \u2014 20 real repos tagged, see oracle_github_discovery.json"
+        }
+      ],
+      "notes": "The user-supplied 'Oracle Integration Samples' (oracle-samples/oracle-integration-samples) and 'Oracle Visual Builder Samples' (oracle/vbcs-samples) root URLs both returned HTTP 404 on live check \u2014 neither repo exists under those exact names. The corrected, verified equivalents are oracle-samples/cloud-asset-fusion-serverless-vbcs-sample (VBCS) and oracle/cloud-asset-integration-oic-parkinglotpattern-sample + oracle-samples/vbcs-oic-fs-identity-propagation-sample (integration), all captured in oracle_github_discovery.json."
+    },
+    "S08": {
+      "name": "Oracle Release Intelligence",
+      "concept": "Oracle Cloud Readiness 'What's New' pages \u2014 the live source already wired into core/copilot/ingestion/release_ingester.py this session (replacing the dead /release-guide/ URL pattern).",
+      "priority": "P0",
+      "sources": [
+        {
+          "source_id": "ORA-050",
+          "name": "Oracle Cloud Readiness (root)",
+          "category": "S08",
+          "root_url": "https://docs.oracle.com/en/cloud/saas/readiness/",
+          "owner": "Oracle Corporation",
+          "authority_level": "primary",
+          "priority": "P0",
+          "authentication": "none",
+          "crawler": "core/copilot/ingestion/release_ingester.py (already implemented: bounded BFS, release-mismatch guard)",
+          "parser": "BeautifulSoup + document_parser.py",
+          "update_frequency": "quarterly (26A/26B/26C release cadence)",
+          "estimated_pages": "per-pillar per-release, ~15-30 pages each (see _MAX_PAGES_PER_SOURCE)",
+          "expected_entity_types": [
+            "Release",
+            "Feature",
+            "ConfigurationChange",
+            "Deprecation"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO",
+            "DEPRECATED_BY",
+            "AFFECTED_BY"
+          ],
+          "supported_modules": "all (per-pillar readiness sub-paths)",
+          "supported_features": [
+            "Releases",
+            "Features",
+            "Changed Configuration",
+            "Deprecated Features",
+            "Migration Notes",
+            "Business Impact",
+            "Testing Impact"
+          ],
+          "versioning": "release slug embedded in URL path (e.g. /scm/26b/inv26b/)",
+          "incremental_updates": true,
+          "status": "active",
+          "approval_date": "2026-07-08",
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        }
+      ],
+      "notes": "Per-pillar readiness roots (erp/scm/hcm/epm/cx/ppm) are cataloged in data/oracle_module_source_catalog.json since they're module-specific, not generic."
+    },
+    "S09": {
+      "name": "Oracle Architecture Center",
+      "concept": "Reference architectures, integration patterns, HA/security/networking guidance.",
+      "priority": "P2",
+      "sources": [
+        {
+          "source_id": "ORA-060",
+          "name": "Oracle Architecture Center",
+          "category": "S09",
+          "root_url": "https://docs.oracle.com/en/solutions/",
+          "owner": "Oracle Corporation",
+          "authority_level": "secondary",
+          "priority": "P2",
+          "authentication": "none",
+          "crawler": "not yet built",
+          "parser": "not yet built",
+          "update_frequency": "periodic",
+          "estimated_pages": "500-1500",
+          "expected_entity_types": [
+            "ReferenceArchitecture",
+            "IntegrationPattern"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO"
+          ],
+          "supported_modules": "cross-pillar",
+          "supported_features": [
+            "Reference Architectures",
+            "Integration Patterns",
+            "HA",
+            "Security",
+            "Networking"
+          ],
+          "versioning": "not versioned by URL",
+          "incremental_updates": true,
+          "status": "draft",
+          "approval_date": null,
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        }
+      ]
+    },
+    "S10": {
+      "name": "Oracle Events",
+      "concept": "CloudWorld, AI World, and other Oracle events \u2014 product announcement source, low structural value but useful for roadmap/announcement signal.",
+      "priority": "P3",
+      "sources": [
+        {
+          "source_id": "ORA-070",
+          "name": "Oracle Events",
+          "category": "S10",
+          "root_url": "https://www.oracle.com/events/",
+          "owner": "Oracle Corporation",
+          "authority_level": "tertiary",
+          "priority": "P3",
+          "authentication": "none",
+          "crawler": "not yet built",
+          "parser": "not yet built",
+          "update_frequency": "event-driven (irregular)",
+          "estimated_pages": "unknown",
+          "expected_entity_types": [
+            "Announcement",
+            "Session"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO"
+          ],
+          "supported_modules": "cross-pillar",
+          "supported_features": [
+            "AI World",
+            "CloudWorld",
+            "Functional sessions",
+            "Product announcements"
+          ],
+          "versioning": "not versioned",
+          "incremental_updates": true,
+          "status": "draft",
+          "approval_date": null,
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 200,
+            "checked_at": "2026-07-08"
+          }
+        }
+      ]
+    },
+    "S11": {
+      "name": "Oracle Customer Community",
+      "concept": "Customer Connect and Oracle Blogs. Lower authority \u2014 never override documentation (S01/S08) findings with community content.",
+      "priority": "P3",
+      "sources": [
+        {
+          "source_id": "ORA-080",
+          "name": "Oracle Customer Connect",
+          "category": "S11",
+          "root_url": "https://community.oracle.com/customerconnect/",
+          "owner": "Oracle Corporation",
+          "authority_level": "tertiary",
+          "priority": "P3",
+          "authentication": "gated (returns HTTP 403 to non-browser requests \u2014 WAF/bot-protection, not dead)",
+          "crawler": "not yet built \u2014 requires a browser-rendered fetch (e.g. headless browser), plain curl/requests is blocked",
+          "parser": "not yet built",
+          "update_frequency": "continuous (user-generated)",
+          "estimated_pages": "unknown",
+          "expected_entity_types": [
+            "ForumPost",
+            "Discussion"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO"
+          ],
+          "supported_modules": "cross-pillar",
+          "supported_features": [
+            "community discussion"
+          ],
+          "versioning": "not versioned",
+          "incremental_updates": true,
+          "status": "gated",
+          "approval_date": null,
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 403,
+            "checked_at": "2026-07-08",
+            "note": "server is live; blocks curl/bot user-agents"
+          }
+        },
+        {
+          "source_id": "ORA-081",
+          "name": "Oracle Blogs",
+          "category": "S11",
+          "root_url": "https://blogs.oracle.com/",
+          "owner": "Oracle Corporation",
+          "authority_level": "tertiary",
+          "priority": "P3",
+          "authentication": "gated (returns HTTP 403 to non-browser requests)",
+          "crawler": "not yet built \u2014 requires a browser-rendered fetch",
+          "parser": "not yet built",
+          "update_frequency": "continuous",
+          "estimated_pages": "unknown",
+          "expected_entity_types": [
+            "BlogPost"
+          ],
+          "expected_relationships": [
+            "BELONGS_TO"
+          ],
+          "supported_modules": "cross-pillar",
+          "supported_features": [
+            "product commentary",
+            "announcements"
+          ],
+          "versioning": "not versioned",
+          "incremental_updates": true,
+          "status": "gated",
+          "approval_date": null,
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": 403,
+            "checked_at": "2026-07-08",
+            "note": "server is live; blocks curl/bot user-agents"
+          }
+        }
+      ],
+      "notes": "Governance rule: content from this category must never override or contradict S01 (official docs) or S08 (release readiness) findings \u2014 always secondary corroboration only."
+    },
+    "S12": {
+      "name": "Internal Customer Knowledge",
+      "concept": "This platform's own competitive advantage \u2014 FDDs, config workbooks, test cases, automation scripts, release validation reports, defect trends, performance reports, implementation lessons learned. Not a web crawl target; sourced from user uploads and this platform's own knowledge_base/.",
+      "priority": "P0",
+      "sources": [
+        {
+          "source_id": "ORA-090",
+          "name": "Internal Knowledge Base (this platform)",
+          "category": "S12",
+          "root_url": "local:knowledge_base/",
+          "owner": "InfoBeans / client engagements",
+          "authority_level": "customer",
+          "priority": "P0",
+          "authentication": "internal (RBAC-gated per project when Phase 0 RBAC lands)",
+          "crawler": "n/a \u2014 populated by core/knowledge_base.py save_*() functions from job outputs",
+          "parser": "n/a \u2014 structured JSON at write time",
+          "update_frequency": "continuous (every job run)",
+          "estimated_pages": "n/a (entry-counted, not page-counted)",
+          "expected_entity_types": [
+            "FDD",
+            "ConfigWorkbook",
+            "TestCase",
+            "AutomationScript",
+            "ValidationReport",
+            "DefectTrend",
+            "LessonLearned"
+          ],
+          "expected_relationships": [
+            "TESTS",
+            "AFFECTED_BY",
+            "BELONGS_TO"
+          ],
+          "supported_modules": "all (whatever the client has engaged on)",
+          "supported_features": [
+            "FDDs",
+            "Configuration Workbooks",
+            "Test Cases",
+            "Automation Scripts",
+            "Release Validation Reports",
+            "Defect Trends",
+            "Performance Reports",
+            "Implementation Lessons Learned"
+          ],
+          "versioning": "kb_id + created_at + oracle_release fields (see CLAUDE.md KB Entry Schema)",
+          "incremental_updates": true,
+          "status": "active",
+          "approval_date": "2026-07-08",
+          "last_reviewed": "2026-07-08",
+          "verified": {
+            "http_status": null,
+            "checked_at": "2026-07-08"
+          }
+        }
+      ],
+      "notes": "Must always be normalized into the same ontology as Oracle documentation (same EntityType/Relation vocabulary as core/knowledge_graph/), but every entity from this category must retain an authority_level='customer' tag so it's never confused with or silently promoted over Oracle-official (primary) sources."
+    }
+  }
+}

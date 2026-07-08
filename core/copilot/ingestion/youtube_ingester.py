@@ -176,14 +176,20 @@ def get_transcript(video_id: str) -> Optional[str]:
     try:
         from youtube_transcript_api import YouTubeTranscriptApi, NoTranscriptFound, TranscriptsDisabled
         try:
-            transcript_list = YouTubeTranscriptApi.list_transcripts(video_id)
+            # v1.x made list_transcripts an instance method (list()) instead of a
+            # classmethod, and fetch() now returns a FetchedTranscript object
+            # instead of a plain list of dicts — this silently broke every single
+            # video in the pipeline (confirmed live: 48/48 videos failed here,
+            # all misleadingly counted as "no_transcript" instead of surfacing
+            # as the library-incompatibility error it actually was).
+            transcript_list = YouTubeTranscriptApi().list(video_id)
             # Prefer manual English transcript
             try:
                 transcript = transcript_list.find_manually_created_transcript(["en", "en-US", "en-GB"])
             except NoTranscriptFound:
                 # Fall back to auto-generated
                 transcript = transcript_list.find_generated_transcript(["en", "en-US"])
-            data = transcript.fetch()
+            data = transcript.fetch().to_raw_data()
             # Join entries, strip timestamps
             text = " ".join(entry.get("text", "") for entry in data)
             # Remove filler and clean

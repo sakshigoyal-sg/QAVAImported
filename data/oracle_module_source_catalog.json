@@ -1,0 +1,236 @@
+{
+  "_meta": {
+    "description": "Module-specific source catalogs, one per pillar in data/oracle_modules.json's taxonomy (Finance, HCM, SCM, Procurement, Projects, Manufacturing, CX). Each pillar gets its own documentation root + release-readiness root, both curl-verified live on the date below. This lets every new Oracle module be onboarded systematically with a concrete checklist of what should already be discovered/indexed.",
+    "aligned_to": "data/oracle_modules.json pillar keys",
+    "last_reviewed": "2026-07-08",
+    "verification_method": "curl -L -A 'Mozilla/5.0' <url>, HTTP 200 required to appear here.",
+    "extension_policy": "Same as data/oracle_source_catalog.json \u2014 never add a module doc root without a live verification. If a pillar's slug is unknown, mark doc_root as null with a note rather than guessing.",
+    "known_gap": "EPM (Enterprise Performance Management) and PPM are real Oracle pillars with verified readiness roots (readiness/epm/, readiness/ppm/) but are NOT yet a pillar in this platform's oracle_modules.json taxonomy. Recorded here for completeness so onboarding EPM/PPM later is a lookup, not new research.",
+    "doc_roots_added": "2026-07-08: added machine-readable doc_roots array (list) alongside the human-readable doc_root string, so core/copilot/ingestion/oracle_doc_scraper.py can consume this file directly instead of a hardcoded seed list."
+  },
+  "pillars": {
+    "Finance": {
+      "canonical_name": "ERP / Financials (mapped from this platform's 'Finance' pillar)",
+      "doc_root": "https://docs.oracle.com/en/cloud/saas/financials/",
+      "readiness_root": "https://docs.oracle.com/en/cloud/saas/readiness/erp/",
+      "verified": {
+        "doc_root_status": 200,
+        "readiness_root_status": 200,
+        "checked_at": "2026-07-08"
+      },
+      "ai_capabilities_root": "https://docs.oracle.com/en/cloud/saas/fusion-ai/ (cross-pillar, filter for Financials)",
+      "github_samples": [
+        "oracle/cloud-asset-erp-dataloading-using-java",
+        "oracle-samples/sample-serverless-saas-erp-dataload"
+      ],
+      "supported_business_objects": [
+        "General Ledger",
+        "Payables",
+        "Receivables",
+        "Fixed Assets",
+        "Cash Management",
+        "Tax",
+        "Intercompany"
+      ],
+      "status": "approved",
+      "doc_roots": [
+        "https://docs.oracle.com/en/cloud/saas/financials/"
+      ]
+    },
+    "SCM": {
+      "canonical_name": "Supply Chain Management",
+      "doc_root": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/",
+      "readiness_root": "https://docs.oracle.com/en/cloud/saas/readiness/scm/",
+      "verified": {
+        "doc_root_status": 200,
+        "readiness_root_status": 200,
+        "checked_at": "2026-07-08"
+      },
+      "ai_capabilities_root": "https://docs.oracle.com/en/cloud/saas/fusion-ai/ (cross-pillar, filter for SCM)",
+      "github_samples": [],
+      "supported_business_objects": [
+        "Inventory Management",
+        "Order Management",
+        "Manufacturing",
+        "Product Management",
+        "Logistics",
+        "Maintenance"
+      ],
+      "status": "approved",
+      "note": "Already the deepest-integrated pillar in this platform \u2014 release_ingester.py's _RELEASE_SOURCES for 26B/26C were live-verified this session against readiness/scm/ sub-paths.",
+      "doc_roots": [
+        "https://docs.oracle.com/en/cloud/saas/supply-chain-management/"
+      ]
+    },
+    "Procurement": {
+      "canonical_name": "Procurement",
+      "doc_root": "https://docs.oracle.com/en/cloud/saas/procurement/",
+      "readiness_root": "https://docs.oracle.com/en/cloud/saas/readiness/erp/ (Procurement is grouped under the ERP readiness pillar, not a separate one)",
+      "verified": {
+        "doc_root_status": 200,
+        "readiness_root_status": 200,
+        "checked_at": "2026-07-08"
+      },
+      "ai_capabilities_root": "https://docs.oracle.com/en/cloud/saas/fusion-ai/ (cross-pillar, filter for Procurement)",
+      "github_samples": [],
+      "supported_business_objects": [
+        "Purchasing",
+        "Supplier Management",
+        "Sourcing",
+        "Procurement Contracts"
+      ],
+      "status": "approved",
+      "doc_roots": [
+        "https://docs.oracle.com/en/cloud/saas/procurement/"
+      ]
+    },
+    "HCM": {
+      "canonical_name": "Human Capital Management",
+      "doc_root": "https://docs.oracle.com/en/cloud/saas/human-resources/",
+      "readiness_root": "https://docs.oracle.com/en/cloud/saas/readiness/hcm/",
+      "verified": {
+        "doc_root_status": 200,
+        "readiness_root_status": 200,
+        "checked_at": "2026-07-08"
+      },
+      "ai_capabilities_root": "https://docs.oracle.com/en/cloud/saas/fusion-ai/ (cross-pillar, filter for HCM)",
+      "github_samples": [
+        "oracle-samples/cloud-asset-hcm-dataloading-using-java-samples",
+        "oracle/cloud-asset-hcm-dataloading-using-soacs-samples",
+        "oracle/cloud-asset-oda-recruitmentbot",
+        "oracle-samples/hcm-onboarding-photo-sample"
+      ],
+      "supported_business_objects": [
+        "Global Human Resources",
+        "Payroll",
+        "Absence Management",
+        "Time and Labor",
+        "Recruiting",
+        "Benefits",
+        "Compensation",
+        "Talent Management"
+      ],
+      "status": "approved",
+      "note": "docs.oracle.com/en/cloud/saas/talent-management/ (HTTP 200) is a related but separate doc root worth adding when Talent-specific work starts.",
+      "doc_roots": [
+        "https://docs.oracle.com/en/cloud/saas/human-resources/"
+      ]
+    },
+    "Projects": {
+      "canonical_name": "Project Portfolio Management (PPM)",
+      "doc_root": "https://docs.oracle.com/en/cloud/saas/project-management/",
+      "readiness_root": "https://docs.oracle.com/en/cloud/saas/readiness/ppm/",
+      "verified": {
+        "doc_root_status": 200,
+        "readiness_root_status": 200,
+        "checked_at": "2026-07-08"
+      },
+      "ai_capabilities_root": "https://docs.oracle.com/en/cloud/saas/fusion-ai/ (cross-pillar, filter for Projects)",
+      "github_samples": [
+        "oracle-samples/project-task-risk-with-nlp-sample"
+      ],
+      "supported_business_objects": [
+        "Project Costing",
+        "Project Billing",
+        "Project Management",
+        "Grants Management"
+      ],
+      "status": "approved",
+      "doc_roots": [
+        "https://docs.oracle.com/en/cloud/saas/project-management/"
+      ]
+    },
+    "Manufacturing": {
+      "canonical_name": "Manufacturing (mapped under SCM's readiness pillar)",
+      "doc_root": "https://docs.oracle.com/en/cloud/saas/supply-chain-management/ (Manufacturing docs live within the SCM doc tree)",
+      "readiness_root": "https://docs.oracle.com/en/cloud/saas/readiness/scm/",
+      "verified": {
+        "doc_root_status": 200,
+        "readiness_root_status": 200,
+        "checked_at": "2026-07-08"
+      },
+      "ai_capabilities_root": "https://docs.oracle.com/en/cloud/saas/fusion-ai/",
+      "github_samples": [],
+      "supported_business_objects": [
+        "Manufacturing Execution",
+        "Quality Management",
+        "Contract Manufacturing"
+      ],
+      "status": "approved",
+      "doc_roots": [
+        "https://docs.oracle.com/en/cloud/saas/supply-chain-management/"
+      ]
+    },
+    "CX": {
+      "canonical_name": "Customer Experience",
+      "doc_root": "https://docs.oracle.com/en/cloud/saas/sales/ (Sales) / https://docs.oracle.com/en/cloud/saas/service/ (Service)",
+      "readiness_root": "https://docs.oracle.com/en/cloud/saas/readiness/cx/",
+      "verified": {
+        "doc_root_status": 200,
+        "readiness_root_status": 200,
+        "checked_at": "2026-07-08"
+      },
+      "ai_capabilities_root": "https://docs.oracle.com/en/cloud/saas/fusion-ai/ (cross-pillar, filter for CX)",
+      "github_samples": [
+        "oracle-samples/fusion-cloudnative-360-sample"
+      ],
+      "supported_business_objects": [
+        "Sales",
+        "Service",
+        "Marketing",
+        "CPQ"
+      ],
+      "status": "approved",
+      "note": "CX has two separate doc roots (Sales, Service) rather than one unified root \u2014 both verified live.",
+      "doc_roots": [
+        "https://docs.oracle.com/en/cloud/saas/sales/",
+        "https://docs.oracle.com/en/cloud/saas/service/"
+      ]
+    },
+    "Platform": {
+      "canonical_name": "Cross-pillar platform capabilities (this platform's own 'Platform' bucket)",
+      "doc_root": "https://docs.oracle.com/en/cloud/saas/applications-common/",
+      "readiness_root": "https://docs.oracle.com/en/cloud/saas/readiness/ (root \u2014 platform changes span all pillars)",
+      "verified": {
+        "doc_root_status": 200,
+        "readiness_root_status": 200,
+        "checked_at": "2026-07-08"
+      },
+      "ai_capabilities_root": "https://docs.oracle.com/en/cloud/saas/fusion-ai/",
+      "github_samples": [],
+      "supported_business_objects": [
+        "Security",
+        "Common Setup",
+        "Redwood UX",
+        "Reporting Infrastructure"
+      ],
+      "status": "approved",
+      "doc_roots": [
+        "https://docs.oracle.com/en/cloud/saas/applications-common/"
+      ]
+    },
+    "EPM": {
+      "canonical_name": "Enterprise Performance Management (not yet a platform pillar \u2014 recorded for future onboarding)",
+      "doc_root": "https://docs.oracle.com/en/cloud/saas/planning-budgeting-cloud/",
+      "readiness_root": "https://docs.oracle.com/en/cloud/saas/readiness/epm/",
+      "verified": {
+        "doc_root_status": 200,
+        "readiness_root_status": 200,
+        "checked_at": "2026-07-08"
+      },
+      "ai_capabilities_root": "https://docs.oracle.com/en/cloud/saas/fusion-ai/",
+      "github_samples": [],
+      "supported_business_objects": [
+        "Planning",
+        "Budgeting",
+        "Financial Consolidation",
+        "Account Reconciliation"
+      ],
+      "status": "not_onboarded",
+      "note": "Excluded from data/oracle_modules.json today. Onboard by adding an 'EPM' key there first, then flip status to 'approved' here.",
+      "doc_roots": [
+        "https://docs.oracle.com/en/cloud/saas/planning-budgeting-cloud/"
+      ]
+    }
+  }
+}
