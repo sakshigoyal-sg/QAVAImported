@@ -1011,6 +1011,28 @@ function tgShowResults(data) {
     }
   }
 
+  // Knowledge-grounding badge — honest signal for whether this generation
+  // was backed by real ingested Oracle documentation vs. training knowledge
+  // alone. Backend has produced this stat since the knowledge-layer Phase 3
+  // work; this is the first UI surface for it.
+  const groundEl = document.getElementById('tg-grounding-badge');
+  if (groundEl) {
+    if (stats.knowledge_grounded) {
+      groundEl.style.background = '#f0fdf4';
+      groundEl.style.border = '1px solid #bbf7d0';
+      groundEl.style.color = '#166534';
+      groundEl.innerHTML = `&#10003; Grounded in ${stats.knowledge_chunks_used || 0} retrieved Oracle documentation excerpt(s)` +
+        (stats.knowledge_canonical_module ? ` for <strong>${escapeHtml(stats.knowledge_canonical_module)}</strong>` : '');
+      groundEl.classList.remove('hidden');
+    } else {
+      groundEl.style.background = '#fffbeb';
+      groundEl.style.border = '1px solid #fde68a';
+      groundEl.style.color = '#92400e';
+      groundEl.innerHTML = `No ingested Oracle documentation matched this module/query — generated from model training knowledge alone.`;
+      groundEl.classList.remove('hidden');
+    }
+  }
+
   const statCards = [
     { value: stats.scenarios_count || 0, label: 'Scenarios', color: '#1E3C78' },
     { value: stats.test_cases_count || 0, label: 'Test Cases', color: '#C50034' },
@@ -3901,6 +3923,29 @@ function _crShowResults(data, elapsedSecs) {
     issuesBox.classList.add('hidden');
   }
 
+  // Field-check coverage honesty flag (knowledge-layer Phase 2) — makes the
+  // difference between "verified clean" and "never checked" visible instead
+  // of both looking identical, which was the whole point of adding the flag.
+  const covEl = document.getElementById('cr-coverage-badge');
+  if (covEl) {
+    const cov = v.field_check_coverage;
+    if (cov === 'verified') {
+      covEl.style.cssText = 'background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:4px;padding:6px 12px;margin-bottom:10px;font-size:11px';
+      covEl.innerHTML = '&#10003; Every module in this workbook was checked against a verified mandatory-field catalog.';
+      covEl.classList.remove('hidden');
+    } else if (cov === 'partial') {
+      covEl.style.cssText = 'background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:4px;padding:6px 12px;margin-bottom:10px;font-size:11px';
+      covEl.innerHTML = `&#9888; Not fully verified — no field catalog entry for: ${escapeHtml((v.field_catalog_unmatched_modules || []).join(', '))}. Those sheets were NOT checked for completeness.`;
+      covEl.classList.remove('hidden');
+    } else if (cov === 'unverified') {
+      covEl.style.cssText = 'background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:4px;padding:6px 12px;margin-bottom:10px;font-size:11px';
+      covEl.innerHTML = '&#10007; No module in this workbook matched a verified field catalog — completeness score above is not a reliable signal.';
+      covEl.classList.remove('hidden');
+    } else {
+      covEl.classList.add('hidden');
+    }
+  }
+
   // High-risk TBD items
   const hrItems = v.high_risk_tbd_items || [];
   const hrBox = document.getElementById('cr-highrisk-box');
@@ -3930,6 +3975,16 @@ function _crShowResults(data, elapsedSecs) {
       ${impact.high_risk_count||0} high-priority areas
       ${rn ? ' &nbsp;·&nbsp; <span style="color:#0ea5e9">📋 Release notes applied</span>' : ''}
     </div>`;
+
+    // Cross-feature signal (knowledge-layer Phase 4b) — surfaces a real
+    // Release Impact Analyzer finding for this module, if one was saved.
+    // Backend has produced impact.cross_feature_banner since that phase;
+    // this is the first UI surface for it.
+    if (impact.cross_feature_banner) {
+      html += `<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:6px;padding:8px 12px;margin-bottom:12px;font-size:11px;color:#1e40af">
+        &#128225; ${escapeHtml(impact.cross_feature_banner)}
+      </div>`;
+    }
 
     // Impacted areas grouped cards
     const areas = impact.impacted_areas || [];

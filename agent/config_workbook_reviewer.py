@@ -5,6 +5,7 @@ from Oracle Fusion configuration workbooks (Excel format).
 
 from __future__ import annotations
 
+import json
 import logging
 import re
 import time
@@ -14,73 +15,36 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 # ── Mandatory config fields per Oracle module ──────────────────────────────────
+# Sourced from data/config_field_catalog.json (see its _meta for provenance —
+# these were empirically tuned against real client workbooks processed by
+# this project, not extracted from a single verified Oracle document). Was
+# previously hardcoded inline here; externalized so it follows the same
+# verified-catalog pattern as data/fdd_role_report_catalog.json (see
+# docs/KNOWLEDGE_SOURCES.md, ADR-009 in docs/DECISIONS.md).
 
-MANDATORY_FIELDS: dict[str, list[str]] = {
-    # P2P was one bucket covering both Procurement and Payables config —
-    # an AP-only workbook (invoice matching, payment terms) got penalized
-    # for missing "Procurement BU"/"Requisitioning BU", fields it has no
-    # reason to contain. Split so each is only judged against its own scope.
-    "Procurement": [
-        "Business Unit", "Supplier", "Approval Hierarchy",
-        "Matching Policy", "Procurement BU", "Requisitioning BU",
-    ],
-    "Payables": [
-        "Business Unit", "Supplier", "Payment Terms",
-        "Invoice Match Option", "Payment Method",
-    ],
-    # O2C mixed Order Management config (Order Type, Shipping Rules) with
-    # Receivables/Pricing config (Payment Method, Price List, Revenue
-    # Category) — verified empirically: an Order-Management-only workbook
-    # was dinged for missing Revenue Category, and vice versa.
-    "Order Management": [
-        "Business Unit", "Customer", "Order Type", "Shipping Rules",
-    ],
-    "Receivables": [
-        "Business Unit", "Customer", "Payment Method",
-        "Price List", "Revenue Category",
-    ],
-    # HCM mixed Core HR workforce structures (Grade, Department, Job,
-    # Position, Location) with Payroll — a Payroll-only workbook was
-    # dinged for missing 5 Core-HR-foundation fields it has no reason to
-    # redeclare (they're set up once, upstream, before payroll config).
-    "Core HR": [
-        "Business Unit", "Legal Entity", "Grade",
-        "Department", "Location", "Job", "Position",
-    ],
-    "Payroll": [
-        "Business Unit", "Legal Entity", "Payroll",
-    ],
-    # SCM mixed Inventory Management (Subinventory, Locator, Picking Rules)
-    # with Manufacturing (BOM/routing territory, not in the original list
-    # but scored into this bucket via MODULE_SIGNALS) — a Manufacturing-only
-    # workbook scored 81 with 6 fields missing, all Inventory-specific.
-    "Inventory Management": [
-        "Organization", "Subinventory", "UOM", "Costing Method",
-        "Locator", "Picking Rules",
-    ],
-    "Manufacturing": [
-        "Organization", "Item Category", "Costing Method",
-    ],
-    # Cost Accounting and Absence Management deliberately have no mandatory-field
-    # list yet — real workbooks for these areas are often authored as structured
-    # data tables (cost org mappings, absence plan matrices) rather than
-    # parameter/value rows, and guessing plausible-sounding field names without
-    # verifying them against real workbook shapes just reproduces the same
-    # false-positive-missing-field bug this fix was meant to close. Leave empty
-    # (no mandatory check fires) until confirmed against real examples.
-    "Finance": [
-        "Ledger", "Legal Entity", "Chart of Accounts", "Calendar",
-        "Currency", "Accounting Period", "Journal Source",
-    ],
-    "OIC": [
-        "Connection URL", "Authentication", "Endpoint", "Timeout",
-        "Retry Policy", "Error Notification", "Tracking Fields",
-    ],
-    "Security": [
-        "Role Name", "Privilege", "Data Security Policy",
-        "Business Unit Access", "Segregation of Duties",
-    ],
-}
+_CONFIG_FIELD_CATALOG_PATH = Path(__file__).resolve().parent.parent / "data" / "config_field_catalog.json"
+_config_field_catalog: dict | None = None
+
+
+def _load_config_field_catalog() -> dict:
+    global _config_field_catalog
+    if _config_field_catalog is None:
+        try:
+            with open(_CONFIG_FIELD_CATALOG_PATH, "r", encoding="utf-8") as f:
+                _config_field_catalog = json.load(f).get("modules", {})
+        except Exception as e:
+            logger.warning("[ConfigReviewer] Could not load config_field_catalog.json: %s", e)
+            _config_field_catalog = {}
+    return _config_field_catalog
+
+
+def _mandatory_fields_map() -> dict[str, list[str]]:
+    """Legacy flat shape ({module: [fields]}) derived from the catalog, for
+    call sites that don't need the catalog's provenance/note metadata."""
+    return {mod: entry.get("fields", []) for mod, entry in _load_config_field_catalog().items()}
+
+
+MANDATORY_FIELDS: dict[str, list[str]] = _mandatory_fields_map()
 
 # ── Signal keywords for detecting a sheet's Oracle module ──────────────────────
 
@@ -378,11 +342,21 @@ class ConfigWorkbookReviewer:
         for i in items:
             items_by_module[i.get("module", module)].append(i)
 
+        # Phase 2 of the knowledge-layer plan (.claude/plans/crystalline-drifting-sloth.md):
+        # a module absent from MANDATORY_FIELDS reads as "nothing missing" —
+        # that's silent, not honest. Track which modules actually had a
+        # catalog entry to check against vs. which were skipped entirely, so
+        # a caller (UI) can distinguish "verified clean" from "never checked."
+        catalog = _mandatory_fields_map()
         missing: list[str] = []
+        checked_modules: list[str] = []
+        unchecked_modules: list[str] = []
         for mod, mod_items in items_by_module.items():
-            mandatory = MANDATORY_FIELDS.get(mod, [])
+            mandatory = catalog.get(mod, [])
             if not mandatory:
+                unchecked_modules.append(mod)
                 continue
+            checked_modules.append(mod)
             configured = {i["parameter"].lower() for i in mod_items if i.get("parameter")}
             mod_missing = [f for f in mandatory if not any(f.lower() in c for c in configured)]
             if len(items_by_module) > 1:
@@ -413,6 +387,11 @@ class ConfigWorkbookReviewer:
             )
         if tbd_items:
             issues.append(f"{len(tbd_items)} total TBD item(s) — {len(high_risk_tbd)} high-risk")
+        if unchecked_modules:
+            issues.append(
+                f"No mandatory-field catalog entry for: {', '.join(unchecked_modules)} — "
+                f"completeness NOT verified for these sheets, not confirmed clean"
+            )
 
         return {
             "module": module,
@@ -425,12 +404,15 @@ class ConfigWorkbookReviewer:
             "tbd_items": [{"parameter": i["parameter"], "sheet": i["sheet"]} for i in tbd_items],  # uncapped — a completeness report must show every open item, not just the first 20
             "high_risk_tbd_items": [{"parameter": i["parameter"], "sheet": i["sheet"]} for i in high_risk_tbd],
             "issues": issues,
+            "field_catalog_matched_modules": checked_modules,
+            "field_catalog_unmatched_modules": unchecked_modules,
+            "field_check_coverage": "verified" if not unchecked_modules else "partial" if checked_modules else "unverified",
             "status": "PASS" if score >= 80 else "WARNING" if score >= 60 else "FAIL",
         }
 
     # ── 3. Analyze Release Impact ──────────────────────────────────────────────
 
-    def analyze_release_impact(self, workbook_data: dict, release_notes: str = "") -> dict:
+    def analyze_release_impact(self, workbook_data: dict, release_notes: str = "", oracle_release: str = "") -> dict:
         """
         Derive impacted business process areas from the config workbook content.
 
@@ -766,6 +748,20 @@ class ConfigWorkbookReviewer:
 
         risk_level = "HIGH" if high_count >= 3 else "MEDIUM" if impacted_areas else "LOW"
 
+        # ── Cross-feature signal (Phase 4b of the knowledge-layer plan) ───────
+        # If Release Impact Analyzer already flagged this module as High/Critical
+        # severity for a release, surface it here — the two features previously
+        # had no way to reference each other's findings since neither resolved
+        # module names against a shared vocabulary until Phases 1-3 of this plan.
+        cross_feature_signals: list = []
+        cross_feature_banner = ""
+        try:
+            from core.cross_feature_signals import get_pending_high_severity_changes, format_banner
+            cross_feature_signals = get_pending_high_severity_changes(module, release=oracle_release)
+            cross_feature_banner = format_banner(cross_feature_signals)
+        except Exception as e:
+            logger.debug("[ConfigReviewer] Cross-feature signal lookup unavailable: %s", e)
+
         return {
             "module":                 module,
             "overall_risk_level":     risk_level,
@@ -777,6 +773,8 @@ class ConfigWorkbookReviewer:
             "release_touched":        release_touched,
             "release_notes_provided": bool(release_notes.strip()),
             "recommendations":        recommendations,
+            "cross_feature_signals":  cross_feature_signals,
+            "cross_feature_banner":   cross_feature_banner,
         }
 
     # ── 4. Generate Config Test Cases ─────────────────────────────────────────

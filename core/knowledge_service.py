@@ -1,0 +1,404 @@
+"""
+Knowledge Service — shared grounding facade for the four portal features
+(Release Impact Analyzer, Test Case Generator, Config Workbook Reviewer,
+FDD Generator).
+
+One job: give every feature a single call to get grounded Oracle context,
+instead of each feature doing its own retrieval (or none). See
+.claude/plans/crystalline-drifting-sloth.md for why this exists and
+docs/KNOWLEDGE_SOURCES.md for what it's allowed to draw from.
+
+Priority order (mirrors docs/KNOWLEDGE_SOURCES.md's tie-break rule):
+  1. data/oracle_taxonomy.json + data/entity_registry.json — canonical
+     process/module name resolution. No feature invents a name; it resolves
+     here first.
+  2. core/copilot ChromaDB (hybrid_retriever) — semantic chunks with a real
+     source URL per chunk, carried through as provenance.
+  3. Verified static catalogs (data/fdd_role_report_catalog.json and future
+     siblings) — each governed by its own _meta.extension_policy guardrail.
+  4. core/knowledge_base.py few-shot examples — lowest priority, weakest
+     grounding (flat-file keyword scoring, not semantic).
+
+Does NOT replace core/copilot/rag/query_engine.py — Copilot chat keeps its
+own richer pipeline (reranking, query rewriting, intent classification).
+This is a narrower facade built on the same underlying vector_store for the
+four non-chat features.
+"""
+from __future__ import annotations
+
+import json
+import logging
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Optional
+
+logger = logging.getLogger(__name__)
+
+_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+_TAXONOMY_PATH = _DATA_DIR / "oracle_taxonomy.json"
+_ENTITY_REGISTRY_PATH = _DATA_DIR / "entity_registry.json"
+
+_taxonomy_cache: Optional[dict] = None
+_entity_registry_cache: Optional[dict] = None
+
+
+# ─── Provenance & result types ───────────────────────────────────────────────
+
+@dataclass
+class ProvenanceRecord:
+    """One grounded claim and where it came from. Kept even when empty, so
+    Phase 4b (cross-feature reasoning) and 4c (Copilot integration) — both of
+    which join on provenance, not raw text — have something to build on."""
+    source: str            # "taxonomy" | "chromadb" | "catalog:<name>" | "kb_fewshot" | "none"
+    detail: str             # e.g. matched taxonomy path, source URL, catalog module key
+    confidence: float = 0.0  # 0.0-1.0; 0.0 for unverified/no-match
+
+
+@dataclass
+class GroundedContext:
+    feature: str
+    module: str
+    release: Optional[str]
+    query: str
+
+    canonical_module: Optional[str] = None       # resolved against entity_registry.json
+    canonical_pillar: Optional[str] = None        # e.g. "Financials", "SCM"
+    taxonomy_matches: list = field(default_factory=list)  # matched process names from oracle_taxonomy.json
+
+    chunks: list = field(default_factory=list)     # ChromaDB hits with source URL
+    catalog_entry: Optional[dict] = None            # verified static catalog match, if any
+    catalog_source: Optional[str] = None
+
+    kg_related: list = field(default_factory=list)   # related entities from core/knowledge_graph
+    kb_examples: list = field(default_factory=list)  # lowest-priority few-shot
+
+    provenance: list = field(default_factory=list)   # list[ProvenanceRecord]
+    grounded: bool = False                             # True if anything above taxonomy/kb_fewshot was found
+
+    def to_prompt_context(self, max_chars: int = 4000) -> str:
+        """Render as plain text suitable for injecting into an LLM prompt."""
+        parts = []
+        if self.canonical_module:
+            parts.append(f"Canonical Oracle module: {self.canonical_module} (pillar: {self.canonical_pillar})")
+        if self.taxonomy_matches:
+            parts.append("Matched BPM taxonomy processes: " + "; ".join(self.taxonomy_matches[:5]))
+        if self.catalog_entry:
+            parts.append(f"Verified catalog match ({self.catalog_source}): "
+                          f"{json.dumps(self.catalog_entry)[:800]}")
+        if self.chunks:
+            parts.append("Retrieved Oracle documentation excerpts:")
+            for c in self.chunks[:5]:
+                url = (c.get("metadata") or {}).get("url", "")
+                text = (c.get("text") or "")[:400]
+                parts.append(f"- [{url}] {text}")
+        if self.kg_related:
+            parts.append("Related entities from this project's knowledge graph (test cases, "
+                          "processes, prior changes already linked to this module):")
+            for e in self.kg_related[:8]:
+                parts.append(f"- [{e.get('type')}] {e.get('name')}")
+        if not self.grounded and self.kb_examples:
+            parts.append("(No verified Oracle source matched — falling back to prior examples, unverified:)")
+            for ex in self.kb_examples[:3]:
+                parts.append(f"- {json.dumps(ex)[:300]}")
+        text = "\n".join(parts)
+        return text[:max_chars]
+
+
+# ─── Taxonomy / entity registry resolution ───────────────────────────────────
+
+def _load_taxonomy() -> dict:
+    global _taxonomy_cache
+    if _taxonomy_cache is None:
+        try:
+            with open(_TAXONOMY_PATH, "r", encoding="utf-8") as f:
+                _taxonomy_cache = json.load(f)
+        except Exception as e:
+            logger.warning("[KnowledgeService] Could not load oracle_taxonomy.json: %s", e)
+            _taxonomy_cache = {}
+    return _taxonomy_cache
+
+
+def _load_entity_registry() -> dict:
+    global _entity_registry_cache
+    if _entity_registry_cache is None:
+        try:
+            with open(_ENTITY_REGISTRY_PATH, "r", encoding="utf-8") as f:
+                _entity_registry_cache = json.load(f)
+        except Exception as e:
+            logger.warning("[KnowledgeService] Could not load entity_registry.json: %s", e)
+            _entity_registry_cache = {"modules": {}, "entity_types": []}
+    return _entity_registry_cache
+
+
+def resolve_module(module: str) -> tuple[Optional[str], Optional[str]]:
+    """Case-insensitive exact/substring match against entity_registry.json's
+    module list. Returns (canonical_module, pillar) or (None, None).
+
+    Callers frequently pass a PILLAR name (e.g. "Financials", "SCM", "HCM")
+    rather than a fine-grained module ("General Ledger") — this is the actual
+    hint several features pass as their "module" param (see ADR-008: Impact
+    Analyzer's module_hint failed to resolve "Financials" for exactly this
+    reason). Check pillar names first so that case resolves too, before
+    falling through to fine-grained module matching."""
+    if not module:
+        return None, None
+    registry = _load_entity_registry()
+    modules = registry.get("modules", {})
+    m = module.strip().lower()
+
+    pillars = {p.lower() for p in modules.values()}
+    if m in pillars:
+        for canonical, pillar in modules.items():
+            if pillar.lower() == m:
+                return pillar, pillar  # pillar-level hint: canonical == pillar itself
+
+    for canonical, pillar in modules.items():
+        if m == canonical.lower():
+            return canonical, pillar
+    for canonical, pillar in modules.items():
+        cl = canonical.lower()
+        if m in cl or cl in m:
+            return canonical, pillar
+    return None, None
+
+
+_TAXONOMY_STOPWORDS = {
+    "management", "and", "the", "of", "cloud", "common", "process", "processes",
+    "oracle", "fusion", "system", "general", "overview", "support",
+}
+
+
+def resolve_taxonomy_processes(query: str, limit: int = 5) -> list:
+    """Keyword match against oracle_taxonomy.json's L1/L2 process names.
+    Cheap substring scoring — this is a name-resolution aid, not semantic
+    search (ChromaDB handles semantic matching separately).
+
+    Filters generic words ("Management", "Process") out of the overlap
+    check — without this, "Inventory Management" matched "Lease Management"
+    and "Product Lifecycle Management" on the word "Management" alone,
+    a false positive found live while building Phase 3 gate fixtures."""
+    if not query:
+        return []
+    taxonomy = _load_taxonomy()
+    q_words = set(w for w in query.lower().split() if len(w) > 3 and w not in _TAXONOMY_STOPWORDS)
+    if not q_words:
+        return []
+    hits = []
+    for pillar_name, pillar in taxonomy.items():
+        for l1_name, l2s in (pillar.get("l1s") or {}).items():
+            l1_words = set(w for w in l1_name.lower().split() if w not in _TAXONOMY_STOPWORDS)
+            overlap = len(q_words & l1_words)
+            if overlap > 0:
+                hits.append((overlap, f"{pillar_name} > {l1_name}"))
+    hits.sort(key=lambda x: -x[0])
+    return [h[1] for h in hits[:limit]]
+
+
+# ─── ChromaDB semantic retrieval ─────────────────────────────────────────────
+
+_ORACLE_DOCS_KB_DIR: Optional[Path] = None
+
+
+def _resolve_chapter_url(source_tag: str) -> str:
+    """Some ingested chunks in COLLECTION_ORACLE carry a thin metadata schema
+    (no 'url' field — just 'source': 'docs:kb_<id8>_...', from
+    oracle_product_docs_ingester.py). The real page URL survives in the
+    source-of-truth KB entry (knowledge_base/oracle_docs/kb_<id8>_*.json ->
+    meta.chapter_url). Shared here (moved out of
+    core/impact_analyzer.py::_resolve_chapter_url, which had the only copy)
+    so every feature using this facade gets full citation coverage, not
+    just Impact Analyzer — without this, chunks from this ingestion
+    pipeline silently lost their provenance in every other feature."""
+    global _ORACLE_DOCS_KB_DIR
+    if not source_tag or not source_tag.startswith("docs:kb_"):
+        return ""
+    kb_id8 = source_tag[len("docs:kb_"):].split("_")[0]
+    if _ORACLE_DOCS_KB_DIR is None:
+        _ORACLE_DOCS_KB_DIR = Path(__file__).resolve().parent.parent / "knowledge_base" / "oracle_docs"
+    try:
+        for f in _ORACLE_DOCS_KB_DIR.glob(f"kb_{kb_id8}_*.json"):
+            data = json.loads(f.read_text())
+            return data.get("meta", {}).get("chapter_url") or data.get("chapter_url", "")
+    except Exception:
+        pass
+    return ""
+
+
+def _semantic_retrieve(query: str, n_results: int = 5) -> list:
+    """Query core/copilot's ChromaDB via the hybrid retriever. Returns []
+    (never raises) if embeddings/vector store are unavailable — matches the
+    existing fail-open pattern in impact_analyzer.py::_ground_citations_from_kb.
+
+    Backfills metadata['url'] via _resolve_chapter_url() when a chunk's
+    source ingestion pipeline didn't embed a direct URL — without this,
+    downstream provenance/citation logic (which only trusts metadata['url'])
+    silently drops these chunks' source entirely."""
+    if not query or len(query.strip()) < 10:
+        return []
+    try:
+        from core.copilot.embeddings import embed_single, embeddings_available
+        from core.copilot.vector_store import get_collection, COLLECTION_ORACLE
+        if not embeddings_available():
+            return []
+        if get_collection(COLLECTION_ORACLE).count() == 0:
+            return []
+        from core.copilot.rag.hybrid_retriever import retrieve
+        qvec = embed_single(query)
+        hits = retrieve(qvec, query, n_results=n_results)
+        for h in hits:
+            meta = h.setdefault("metadata", {}) or {}
+            if not meta.get("url") and meta.get("source"):
+                resolved = _resolve_chapter_url(meta["source"])
+                if resolved:
+                    meta["url"] = resolved
+        return hits
+    except Exception as e:
+        logger.debug("[KnowledgeService] Semantic retrieval unavailable: %s", e)
+        return []
+
+
+# ─── Knowledge Graph ──────────────────────────────────────────────────────────
+# core/knowledge_graph/graph.py is a real, wired, SQLite-backed entity/edge
+# graph (module/process/test_case/change/etc, 11 relation types) — but it
+# predates this facade and was never connected to it (found live during the
+# ACCEPTANCE_CHECKLIST.md review: knowledge_service.py never imported it).
+# This is a read-only, best-effort query — never creates entities/edges here,
+# that's still the ingestion/save-time responsibility of knowledge_base.py's
+# existing _seed_kg() call.
+
+def _query_knowledge_graph(canonical_module: str, project_id: str = "") -> list:
+    """Find KG entities linked to a module — test cases, prior changes, and
+    processes already recorded via BELONGS_TO/TESTS/AFFECTED_BY edges. Fails
+    open (returns []) if the KG tables don't exist yet or the module has no
+    node — never raises, this is a supplementary signal like everything else
+    in this facade."""
+    if not canonical_module:
+        return []
+    try:
+        from core.knowledge_graph.graph import KnowledgeGraph
+        from core.knowledge_graph.entity_types import EntityType
+        from core.knowledge_graph.relations import Relation
+        kg = KnowledgeGraph()
+        matches = kg.find_entities(EntityType.MODULE, name_contains=canonical_module,
+                                    project_id=project_id, limit=1)
+        if not matches:
+            return []
+        module_id = matches[0]["id"]
+        related = kg.traverse(module_id, Relation.BELONGS_TO, direction="incoming", depth=1)
+        related += kg.traverse(module_id, Relation.AFFECTED_BY, direction="incoming", depth=1)
+        return related[:15]
+    except Exception as e:
+        logger.debug("[KnowledgeService] Knowledge graph query unavailable: %s", e)
+        return []
+
+
+# ─── Verified static catalogs ─────────────────────────────────────────────────
+
+_catalog_registry = {
+    "fdd_role_report_catalog": _DATA_DIR / "fdd_role_report_catalog.json",
+}
+_catalog_cache: dict = {}
+
+
+def _load_catalog(name: str) -> dict:
+    if name not in _catalog_cache:
+        path = _catalog_registry.get(name)
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                _catalog_cache[name] = json.load(f)
+        except Exception:
+            _catalog_cache[name] = {}
+    return _catalog_cache[name]
+
+
+def lookup_catalog(catalog_name: str, module: str) -> Optional[dict]:
+    """Case-insensitive exact/substring match against a verified catalog's
+    module keys — same pattern as generators/fdd_generator.py::_lookup_module_catalog."""
+    if not module or catalog_name not in _catalog_registry:
+        return None
+    catalog = _load_catalog(catalog_name)
+    m = module.strip().lower()
+    for key, entry in catalog.items():
+        if key.startswith("_"):
+            continue
+        kl = key.lower()
+        if m == kl or m in kl or kl in m:
+            return entry
+    return None
+
+
+# ─── Main entry point ─────────────────────────────────────────────────────────
+
+def get_context(
+    feature: str,
+    module: str,
+    query: str,
+    release: Optional[str] = None,
+    catalog_name: Optional[str] = None,
+    n_chunks: int = 5,
+    kb_examples: Optional[list] = None,
+) -> GroundedContext:
+    """
+    Build a GroundedContext for one generation call.
+
+    feature: "impact_analysis" | "test_generation" | "config_review" | "fdd"
+    module: raw module name as the feature knows it (resolved against
+            entity_registry.json — does not need to already be canonical)
+    query: free text used for both taxonomy keyword matching and ChromaDB
+           semantic search
+    catalog_name: optional key into the verified-catalog registry (e.g.
+                  "fdd_role_report_catalog") to also check
+    kb_examples: pre-fetched few-shot examples from knowledge_base.py, passed
+                 in by the caller (this module does not import
+                 KnowledgeBase directly to avoid a circular/heavy dependency
+                 for features that don't need it)
+    """
+    ctx = GroundedContext(feature=feature, module=module, release=release, query=query)
+    provenance: list = []
+
+    canonical_module, pillar = resolve_module(module)
+    ctx.canonical_module = canonical_module
+    ctx.canonical_pillar = pillar
+    if canonical_module:
+        provenance.append(ProvenanceRecord(
+            source="taxonomy", detail=f"entity_registry: {canonical_module} -> {pillar}", confidence=1.0
+        ))
+
+    ctx.taxonomy_matches = resolve_taxonomy_processes(query or module)
+    for match in ctx.taxonomy_matches:
+        provenance.append(ProvenanceRecord(source="taxonomy", detail=match, confidence=0.7))
+
+    chunks = _semantic_retrieve(query, n_results=n_chunks)
+    ctx.chunks = chunks
+    for c in chunks:
+        url = (c.get("metadata") or {}).get("url", "")
+        if url:
+            provenance.append(ProvenanceRecord(source="chromadb", detail=url, confidence=1.0 - min(c.get("distance", 0.5), 0.9)))
+
+    if catalog_name:
+        entry = lookup_catalog(catalog_name, canonical_module or module)
+        if entry:
+            ctx.catalog_entry = entry
+            ctx.catalog_source = catalog_name
+            provenance.append(ProvenanceRecord(source=f"catalog:{catalog_name}", detail=canonical_module or module, confidence=1.0))
+
+    kg_related = _query_knowledge_graph(canonical_module or module)
+    ctx.kg_related = kg_related
+    for e in kg_related:
+        provenance.append(ProvenanceRecord(
+            source="knowledge_graph", detail=f"{e.get('type')}:{e.get('name')}", confidence=0.9
+        ))
+
+    if kb_examples:
+        ctx.kb_examples = kb_examples
+        if not chunks and not ctx.catalog_entry:
+            provenance.append(ProvenanceRecord(source="kb_fewshot", detail=f"{len(kb_examples)} examples", confidence=0.3))
+
+    ctx.provenance = provenance
+    ctx.grounded = bool(chunks or ctx.catalog_entry or kg_related)
+
+    logger.info(
+        "[KnowledgeService] feature=%s module=%s -> canonical=%s chunks=%d catalog=%s grounded=%s",
+        feature, module, canonical_module, len(chunks), bool(ctx.catalog_entry), ctx.grounded,
+    )
+    return ctx

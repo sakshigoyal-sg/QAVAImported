@@ -107,68 +107,23 @@ ORACLE_PILLAR_MASTER = {
 # ─── Master Oracle Module List (for coverage gap diffing) ────────────────────
 # BUG 2 FIX: diff against THIS list, not against detected modules.
 # Never output "All covered" unless all canonical modules appear in output.
+#
+# Sourced from data/entity_registry.json — the shared canonical module→pillar
+# map every knowledge-layer feature resolves against (see
+# core/knowledge_service.py, docs/KNOWLEDGE_SOURCES.md). This used to be a
+# hardcoded dict duplicated only here; now it's the one place it's defined.
 
-ORACLE_CANONICAL_MODULES = {
-    # ERP / Financials
-    "General Ledger":              "Financials",
-    "Payables":                    "Financials",
-    "Receivables":                 "Financials",
-    "Fixed Assets":                "Financials",
-    "Cash Management":             "Financials",
-    "Treasury":                    "Financials",
-    "Expenses":                    "Financials",
-    "Tax":                         "Financials",
-    "Intercompany":                "Financials",
-    "Lease Accounting":            "Financials",
-    "Revenue Management":          "Financials",
-    "Collections":                 "Financials",
-    "Joint Ventures":              "Financials",
-    # Procurement
-    "Purchasing":                  "Procurement",
-    "Sourcing":                    "Procurement",
-    "Supplier Management":         "Procurement",
-    "Self-Service Procurement":    "Procurement",
-    "Contracts":                   "Procurement",
-    # HCM
-    "Core HR":                     "HCM",
-    "Payroll":                     "HCM",
-    "Benefits":                    "HCM",
-    "Absence Management":          "HCM",
-    "Talent Management":           "HCM",
-    "Recruiting":                  "HCM",
-    "Learning":                    "HCM",
-    "Workforce Management":        "HCM",
-    "Compensation":                "HCM",
-    # SCM
-    "Inventory Management":        "SCM",
-    "Order Management":            "SCM",
-    "Manufacturing":               "SCM",
-    "Cost Management":             "SCM",
-    "Warehouse Management":        "SCM",
-    "Shipping":                    "SCM",
-    # Projects
-    "Project Management":          "Projects",
-    "Project Billing":             "Projects",
-    "Project Costing":             "Projects",
-    "Grants Management":           "Projects",
-    # EPM
-    "Planning":                    "EPM",
-    "Financial Consolidation":     "EPM",
-    "Account Reconciliation":      "EPM",
-    # CX / Customer Experience
-    "Sales":                       "CX",
-    "Service":                     "CX",
-    "Marketing":                   "CX",
-    # Platform
-    "Security Console":            "Platform",
-    "OTBI":                        "Platform",
-    "BI Publisher":                "Platform",
-    "REST APIs":                   "Platform",
-    "FBDI":                        "Platform",
-    "OIC":                         "Platform",
-    "Redwood UI":                  "Platform",
-    "Scheduled Processes":         "Platform",
-}
+def _load_canonical_modules() -> dict:
+    try:
+        registry_path = Path(__file__).resolve().parent.parent / "data" / "entity_registry.json"
+        with open(registry_path, "r", encoding="utf-8") as f:
+            return json.load(f).get("modules", {})
+    except Exception:
+        logger.warning("[ImpactAnalyzer] Could not load data/entity_registry.json — module coverage diffing disabled")
+        return {}
+
+
+ORACLE_CANONICAL_MODULES = _load_canonical_modules()
 
 # ─── AI/Agentic Feature Detection ────────────────────────────────────────────
 # BUG 1 FIX: Expanded keyword list — catch "touchless", "autonomous", short "ai" etc.
@@ -1419,7 +1374,11 @@ _GROUND_MIN_SIMILARITY_XMOD = 0.68  # bar when it doesn't — cross-module hits 
                                      # much stronger to trust, since a generic UI/Redwood
                                      # screenshot page can land ~0.5 similarity against
                                      # almost any finding purely on shared boilerplate wording
-_ORACLE_DOCS_KB_DIR = None  # lazy-resolved — see _resolve_chapter_url
+# _resolve_chapter_url moved to core/knowledge_service.py (Phase 4a
+# consolidation, docs/DECISIONS.md ADR-012) — this was the only copy until
+# Phase 3 needed the same fallback for Test Case Generator/FDD Generator and
+# duplicated it there. Import the shared one instead of keeping two copies.
+from .knowledge_service import _resolve_chapter_url
 _MODULE_STOPWORDS = {"management", "and", "cloud", "the", "of", "common"}
 
 
@@ -1436,30 +1395,6 @@ def _modules_agree(finding_module: str, hit_module: str) -> bool:
     if not a or not b:
         return True  # can't compare — don't penalize missing metadata
     return bool(a & b)
-
-
-def _resolve_chapter_url(source_tag: str) -> str:
-    """
-    Some ingested chunks in COLLECTION_ORACLE were embedded with a thin
-    metadata schema (no 'url' field — just 'source': 'docs:kb_<id8>_...').
-    The real page URL survives in the source-of-truth KB entry
-    (knowledge_base/oracle_docs/kb_<id8>_*.json -> meta.chapter_url).
-    This resolves that pointer back to the real URL. Cheap glob, called
-    only on near-misses so it doesn't matter that it's not indexed.
-    """
-    global _ORACLE_DOCS_KB_DIR
-    if not source_tag.startswith("docs:kb_"):
-        return ""
-    kb_id8 = source_tag[len("docs:kb_"):].split("_")[0]
-    if _ORACLE_DOCS_KB_DIR is None:
-        _ORACLE_DOCS_KB_DIR = Path(__file__).parent.parent / "knowledge_base" / "oracle_docs"
-    try:
-        for f in _ORACLE_DOCS_KB_DIR.glob(f"kb_{kb_id8}_*.json"):
-            data = json.loads(f.read_text())
-            return data.get("meta", {}).get("chapter_url") or data.get("chapter_url", "")
-    except Exception:
-        pass
-    return ""
 
 
 def _ground_citations_from_kb(items: list, oracle_release: str) -> int:
@@ -2182,11 +2117,34 @@ def analyze_release_impact(
     if release_themes:
         hint_block += f"\n\nDETECTED RELEASE THEMES: {', '.join(release_themes)}"
 
+    # ── Knowledge Service grounding (Phase 1 of the knowledge-layer plan) ──
+    # Previously: when no release_text was pasted, the analysis fell back
+    # entirely to LLM training knowledge with zero grounding. Now: query the
+    # already-ingested Oracle readiness content (core/copilot ChromaDB) for
+    # this module/release and inject real, cited excerpts. If release_text
+    # WAS pasted, still query — retrieved chunks supplement rather than
+    # replace it, since the pasted text may be partial.
+    grounded_block = ""
+    grounded_ctx = None
+    try:
+        from core.knowledge_service import get_context as _kg_get_context
+        grounded_ctx = _kg_get_context(
+            feature="impact_analysis",
+            module=module_hint,
+            query=f"Oracle Fusion {oracle_release} {module_hint} new features changes",
+            release=oracle_release,
+        )
+        if grounded_ctx.grounded:
+            grounded_block = "\n\nGROUNDED CONTEXT (from ingested Oracle documentation — prefer over training knowledge where they conflict):\n" + grounded_ctx.to_prompt_context(max_chars=3000)
+    except Exception as e:
+        logger.debug("[ImpactAnalyzer] KnowledgeService grounding unavailable: %s", e)
+
     content_block = (
         f"\nRELEASE NOTES (primary source — prioritise over training knowledge):\n---\n{truncated}\n---"
         if has_content
         else f"\nNOTE: No release notes provided. Use full training knowledge of Oracle Fusion {oracle_release}."
     )
+    content_block += grounded_block
 
     kb_block = _build_impact_kb_context(kb_examples or [])
     system_prompt = _build_system_prompt(ORACLE_PILLAR_MASTER)
@@ -2226,7 +2184,12 @@ def analyze_release_impact(
         return _effective_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=6000)
 
     raw = _call_with_retry(_call)
-    result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=6000)
+    # ADR-002 fix (docs/DECISIONS.md): pass user_prompt so a failed-parse
+    # recovery call resends full original context instead of a generic
+    # "fix your JSON" prompt — without it, recovery can silently return a
+    # technically-valid-but-empty object (confirmed live: missing
+    # executive_summary in Phase 0 baseline fixtures).
+    result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=6000, user_prompt=user_prompt)
 
     # Propagate detected release version if LLM missed it
     if not result.get("release_version") or result.get("release_version") == "Unknown":
@@ -2378,6 +2341,13 @@ def analyze_release_impact(
         "ai_capabilities_count":   len(result.get("ai_capabilities", [])),
         "opt_in_required_count":   len(result.get("opt_in_tracker", [])),
         "redwood_changes_count":   len(result.get("redwood_impacts", [])),
+        # Phase 1 of the knowledge-layer plan (.claude/plans/crystalline-drifting-sloth.md):
+        # honest flag for whether this analysis was actually grounded in ingested
+        # Oracle documentation vs. LLM training knowledge alone — mirrors the
+        # module_catalog_matched pattern in generators/fdd_generator.py.
+        "knowledge_grounded":       bool(grounded_ctx and grounded_ctx.grounded),
+        "knowledge_chunks_used":    len(grounded_ctx.chunks) if grounded_ctx else 0,
+        "knowledge_canonical_module": grounded_ctx.canonical_module if grounded_ctx else None,
     }
 
     # Recalculate overall risk from calibrated severity distribution

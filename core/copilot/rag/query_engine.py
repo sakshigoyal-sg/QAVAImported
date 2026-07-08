@@ -569,6 +569,24 @@ def answer_query(
             "Please answer based on your training knowledge of Oracle Fusion Cloud."
         )
 
+    # 6b. Cross-feature signal (Phase 4c of the knowledge-layer plan,
+    # .claude/plans/crystalline-drifting-sloth.md) — purely additive
+    # groundwork: if Release Impact Analyzer already flagged this module as
+    # High/Critical severity, surface that alongside the retrieved chunks so
+    # Copilot can answer questions spanning what the other three features
+    # already grounded (Phases 1-3), without duplicating the RAG stack or
+    # touching the existing retrieval path above. Fails silently — this is
+    # a supplementary signal, never a required dependency for Copilot to work.
+    if module and module != "GENERAL":
+        try:
+            from core.cross_feature_signals import get_pending_high_severity_changes, format_banner
+            _signals = get_pending_high_severity_changes(module)
+            _banner = format_banner(_signals)
+            if _banner:
+                context += f"\n\nCROSS-FEATURE SIGNAL (from Release Impact Analyzer): {_banner}"
+        except Exception as e:
+            logger.debug("Cross-feature signal lookup unavailable for copilot: %s", e)
+
     # 7. Build prompts (inject Redwood specifics when available)
     system_prompt    = build_system_prompt(role=role, module=module, ui_type=ui_type, intent=intent)
     redwood_block    = _extract_redwood_specifics(chunks) if rag_active else ""

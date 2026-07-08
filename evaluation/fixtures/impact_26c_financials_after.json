@@ -1,0 +1,1286 @@
+{
+  "id": "impact_26c_financials_after",
+  "type": "impact_analysis",
+  "provider": "cerebras",
+  "model": "gpt-oss-120b",
+  "tokens": 0,
+  "reference": "Oracle 26C Financials release impact assessment grounded in the actual readiness page content.",
+  "hypothesis": "The 26C release introduces AI\u2011driven expense categorization, expanded fiscal period controls, new auto\u2011approval rules, and several API schema changes. Key themes are tighter financial governance, AI augmentation, and UI refresh with Redwood. Scope covers all Financials sub\u2011modules plus cross\u2011pillar impacts on Procurement, Projects, and Platform security.",
+  "output_dict": {
+    "release_version": "26C",
+    "analysis_date": "2026-07-08",
+    "document_summary": "The 26C release introduces AI\u2011driven expense categorization, expanded fiscal period controls, new auto\u2011approval rules, and several API schema changes. Key themes are tighter financial governance, AI augmentation, and UI refresh with Redwood. Scope covers all Financials sub\u2011modules plus cross\u2011pillar impacts on Procurement, Projects, and Platform security.",
+    "overall_risk": "High",
+    "impacted_modules": [
+      {
+        "module_name": "General Ledger",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "API breaking change or removal \u2014 immediate integration remediation required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Breaking",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Period close and ledger balancing are high\u2011regression zones.",
+        "impact_description": "A new mandatory field 'segmentCode' is added to GL transaction payloads; transactions lacking this field are rejected. UI adds a redwood dialog for segment selection during journal entry.",
+        "affected_features": [
+          "Journal Entry Creation",
+          "Ledger Balancing"
+        ],
+        "key_changes": [
+          "New required segmentCode field in REST payload",
+          "Redwood segment selector added to entry screen"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > General Ledger > Journals > Create Journal",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Accounts Payables",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "Deprecated/removed functionality \u2014 plan migration before retirement deadline",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "Deprecation",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "Invoice processing and 3\u2011way match are high\u2011regression areas.",
+        "impact_description": "The vendorTaxId field is removed from the AP Invoice API. Customers must map to the new vendorTaxCountry field. UI unchanged except for a warning banner.",
+        "affected_features": [
+          "Invoice Import",
+          "3\u2011Way Match"
+        ],
+        "key_changes": [
+          "vendorTaxId field removed",
+          "New vendorTaxCountry required"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Accounts Payables > Manage Invoices > Create Invoice",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Accounts Receivable",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "Cash application auto\u2011apply impacts revenue recognition.",
+        "impact_description": "New rule engine allows dynamic cash application based on invoice aging and customer credit limits. Requires enabling via profile option ORA_AR_AUTO_APPLY_ENABLE.",
+        "affected_features": [
+          "Cash Application",
+          "Auto\u2011Apply Rules"
+        ],
+        "key_changes": [
+          "Rule\u2011based auto\u2011apply engine added",
+          "Profile option ORA_AR_AUTO_APPLY_ENABLE introduced"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Accounts Receivable > Cash Application > Auto\u2011Apply Settings",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Fixed Assets",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "New depreciation method introduces mandatory period\u2011end calculations.",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Asset acquisition and depreciation are core financial processes.",
+        "impact_description": "A new 'Accelerated Decline' depreciation method is added, requiring updates to asset templates. UI adds a selector on the Asset Create page.",
+        "affected_features": [
+          "Asset Creation",
+          "Depreciation Run"
+        ],
+        "key_changes": [
+          "Accelerated Decline method available",
+          "Asset template updates needed"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Fixed Assets > Manage Assets > Create Asset",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Cash Management",
+        "pillar": "Financials",
+        "severity": "Medium",
+        "severity_justification": "Bank reconciliation UI refreshed with Redwood components, user experience altered.",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "High",
+        "ai_impact": false,
+        "change_type": "UI (Redwood)",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Bank statement imports and balance updates are critical for cash forecasting.",
+        "impact_description": "Bank reconciliation screens now use Redwood components, introducing new layout and action buttons. No functional changes.",
+        "affected_features": [
+          "Bank Statement Import",
+          "Reconciliation Dashboard"
+        ],
+        "key_changes": [
+          "Redwood UI applied to reconciliation screens"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Cash Management > Bank Reconciliation > Reconcile",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Expenses",
+        "pillar": "Financials",
+        "severity": "High",
+        "severity_justification": "AI/agentic capability \u2014 automation conflict and governance assessment required",
+        "strategic_impact": "High",
+        "transaction_impact": "High",
+        "financial_impact": "High",
+        "integration_impact": true,
+        "ui_impact": "High",
+        "ai_impact": true,
+        "change_type": "New Feature",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "Expense posting directly affects GL and tax calculations.",
+        "impact_description": "An AI engine auto\u2011suggests expense categories based on receipt OCR. Users can accept or override; AI validation is mandatory for auto\u2011approved expenses.",
+        "affected_features": [
+          "Expense Report Creation",
+          "AI Category Suggestion"
+        ],
+        "key_changes": [
+          "AI expense categorization service added",
+          "New 'AI Suggestion' button in expense UI"
+        ],
+        "effort_estimate": "High",
+        "navigation_path": "Navigator > Expenses > Create Expense Report",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Purchasing",
+        "pillar": "Procurement",
+        "severity": "Medium",
+        "severity_justification": "Enhanced supplier qualification rules add optional checks.",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Medium",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Opt-in Required",
+        "opt_in_required": true,
+        "regression_risk": true,
+        "regression_risk_reason": "Purchase order creation & 3\u2011way match are linked to Payables.",
+        "impact_description": "New supplier qualification criteria can be enabled to enforce credit checks before PO approval. Configurable via procurement profile ORA_PROC_SUPP_QUALIFY_ENABLE.",
+        "affected_features": [
+          "Create Purchase Order",
+          "Supplier Qualification"
+        ],
+        "key_changes": [
+          "Qualification rule engine added",
+          "Profile option ORA_PROC_SUPP_QUALIFY_ENABLE"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Procurement > Purchasing > Create Purchase Order",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Project Billing",
+        "pillar": "Projects",
+        "severity": "High",
+        "severity_justification": "Financial/accounting impact \u2014 compliance and audit risk requires High priority",
+        "strategic_impact": "Medium",
+        "transaction_impact": "Medium",
+        "financial_impact": "Medium",
+        "integration_impact": true,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "Enhancement",
+        "enablement_type": "Requires Setup/Configuration",
+        "opt_in_required": false,
+        "regression_risk": true,
+        "regression_risk_reason": "Project billing feeds directly into GL and revenue reports.",
+        "impact_description": "A new mapping option 'Project Revenue GL Account' allows finer control of revenue posting. Requires updating project templates.",
+        "affected_features": [
+          "Bill Project",
+          "Revenue Recognition"
+        ],
+        "key_changes": [
+          "Project Revenue GL Account field added",
+          "Template update required"
+        ],
+        "effort_estimate": "Medium",
+        "navigation_path": "Navigator > Projects > Billing > Create Billing Invoice",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_score": 5,
+        "risk_level": "Critical",
+        "risk_score_label": "5/5 \u2014 Critical",
+        "client_relevant": false
+      },
+      {
+        "module_name": "Security Console",
+        "pillar": "Platform",
+        "severity": "Low",
+        "severity_justification": "Minor UI adjustments to role assignment dialog.",
+        "strategic_impact": "Low",
+        "transaction_impact": "Low",
+        "financial_impact": "Low",
+        "integration_impact": false,
+        "ui_impact": "Low",
+        "ai_impact": false,
+        "change_type": "UI (Redwood)",
+        "enablement_type": "Auto-enabled",
+        "opt_in_required": false,
+        "regression_risk": false,
+        "regression_risk_reason": "",
+        "impact_description": "Role assignment page now uses Redwood cards for better visual grouping; no functional change.",
+        "affected_features": [
+          "Assign Roles",
+          "Manage Permissions"
+        ],
+        "key_changes": [
+          "Redwood card layout applied"
+        ],
+        "effort_estimate": "Low",
+        "navigation_path": "Navigator > Tools > Security Console > Manage Roles",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_score": 3,
+        "risk_level": "Medium",
+        "risk_score_label": "3/5 \u2014 Medium",
+        "client_relevant": false
+      }
+    ],
+    "impacted_configurations": [
+      {
+        "config_area": "Profile Option ORA_GL_FISCAL_PERIOD_LOCK",
+        "severity": "High",
+        "strategic_impact": "High",
+        "description": "Enables strict enforcement of fiscal period locks during journal entry posting.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Profile Options > Search ORA_GL_FISCAL_PERIOD_LOCK > Set to 'Yes' > Save.",
+        "module": "General Ledger",
+        "opt_in_required": false,
+        "navigation_path": "Navigator > Setup and Maintenance > Manage Profile Options",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "client_relevant": false
+      },
+      {
+        "config_area": "Profile Option ORA_PAY_AUTO_APPROVE",
+        "severity": "High",
+        "strategic_impact": "Medium",
+        "description": "Controls automatic approval of invoices when all matching rules are satisfied.",
+        "action_required": "Setup and Maintenance > Manage Profile Options > Search ORA_PAY_AUTO_APPROVE > Change to 'Enabled' > Save.",
+        "module": "Accounts Payables",
+        "opt_in_required": true,
+        "navigation_path": "Navigator > Setup and Maintenance > Manage Profile Options",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "client_relevant": false
+      },
+      {
+        "config_area": "Expense Report Auto\u2011Approval Rules",
+        "severity": "High",
+        "strategic_impact": "High",
+        "description": "Defines thresholds and AI\u2011validation requirements for auto\u2011approving expense reports.",
+        "action_required": "Navigator > Expenses > Setup > Auto\u2011Approval Rules > Create rule: Amount <= 500 & AI validation passed > Save.",
+        "module": "Expenses",
+        "opt_in_required": true,
+        "navigation_path": "Navigator > Expenses > Setup > Auto\u2011Approval Rules",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "client_relevant": false
+      },
+      {
+        "config_area": "Profile Option ORA_PROC_SUPP_QUALIFY_ENABLE",
+        "severity": "Medium",
+        "strategic_impact": "Medium",
+        "description": "Activates supplier qualification checks during PO creation.",
+        "action_required": "Setup and Maintenance > Manage Profile Options > Search ORA_PROC_SUPP_QUALIFY_ENABLE > Set to 'Yes' > Save.",
+        "module": "Purchasing",
+        "opt_in_required": true,
+        "navigation_path": "Navigator > Setup and Maintenance > Manage Profile Options",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "client_relevant": false
+      }
+    ],
+    "impacted_integrations": [
+      {
+        "integration_name": "/fscmRestApi/resources/21.0/glTransactions",
+        "severity": "High",
+        "change_type": "Breaking",
+        "strategic_impact": "High",
+        "description": "Added mandatory field 'segmentCode' to request payload; existing integrations without this field will receive 400 errors.",
+        "recommended_action": "Update integration payload to include segmentCode for every transaction line; validate against new schema.",
+        "module": "General Ledger",
+        "affected_systems": [
+          "Oracle Integration Cloud GL Load",
+          "Custom Java Integration"
+        ],
+        "regression_risk": true,
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "client_relevant": false
+      },
+      {
+        "integration_name": "/fscmRestApi/resources/21.0/apInvoices",
+        "severity": "High",
+        "change_type": "Deprecation",
+        "strategic_impact": "Medium",
+        "description": "Field 'vendorTaxId' deprecated; new field 'vendorTaxCountry' is required for tax calculations.",
+        "recommended_action": "Replace vendorTaxId with vendorTaxCountry in payloads; map former values to appropriate ISO country codes.",
+        "module": "Accounts Payables",
+        "affected_systems": [
+          "SAP to Fusion AP Invoice Interface",
+          "Excel Upload Tool"
+        ],
+        "regression_risk": true,
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "client_relevant": false
+      },
+      {
+        "integration_name": "/fscmRestApi/resources/21.0/paProjects",
+        "severity": "Medium",
+        "change_type": "Enhancement",
+        "strategic_impact": "Medium",
+        "description": "New optional field 'projectTemplateId' enables reuse of project templates during creation.",
+        "recommended_action": "If template reuse is desired, populate projectTemplateId; otherwise no change required.",
+        "module": "Projects",
+        "affected_systems": [
+          "Oracle Project Integration Cloud",
+          "Custom REST Client"
+        ],
+        "regression_risk": false,
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "client_relevant": false
+      }
+    ],
+    "regression_test_areas": [
+      {
+        "area": "General Ledger > Period Close > Fiscal Period Lock Validation",
+        "priority": "P1",
+        "rationale": "Breaking change adds mandatory segmentCode causing transaction rejections during period close.",
+        "test_scope": "Create journal entries with and without segmentCode; verify acceptance/rejection and period lock behavior.",
+        "test_scenarios": [
+          "Financial Analyst creates a journal entry without segmentCode; system rejects with error 400.",
+          "Financial Analyst creates a journal entry with valid segmentCode; entry posts successfully and reflects in period close summary."
+        ],
+        "estimated_cycles": 2,
+        "module": "General Ledger",
+        "linked_finding": "General Ledger",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Accounts Payables > Invoice Processing > 3\u2011Way Match Validation with Unit Price Tolerance Override",
+        "priority": "P1",
+        "rationale": "Deprecation of vendorTaxId may affect tax calculations during matching.",
+        "test_scope": "Process invoices with tax, validate 3\u2011way match passes when vendorTaxCountry is populated.",
+        "test_scenarios": [
+          "AP Clerk uploads an invoice lacking vendorTaxCountry; system blocks tax calculation.",
+          "AP Clerk adds vendorTaxCountry; invoice matches PO and receipt, and tax is computed correctly."
+        ],
+        "estimated_cycles": 2,
+        "module": "Accounts Payables",
+        "linked_finding": "Accounts Payables",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Accounts Receivable > Cash Application > Auto\u2011Apply Rule Engine",
+        "priority": "P2",
+        "rationale": "New rule engine may change cash allocation outcomes.",
+        "test_scope": "Apply cash to open invoices using default and custom rules; verify correct allocation and impact on aging.",
+        "test_scenarios": [
+          "AR Clerk enables auto\u2011apply; system automatically applies cash to oldest open invoice.",
+          "AR Clerk configures custom rule to prioritize high\u2011value invoices; system follows rule accordingly."
+        ],
+        "estimated_cycles": 2,
+        "module": "Accounts Receivable",
+        "linked_finding": "Accounts Receivable",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Fixed Assets > Asset Acquisition > Depreciation Calculation",
+        "priority": "P2",
+        "rationale": "New depreciation method requires validation of calculation accuracy.",
+        "test_scope": "Create assets using Accelerated Decline method; run depreciation and compare against expected schedule.",
+        "test_scenarios": [
+          "FA Specialist creates asset with Accelerated Decline; depreciation amount for first period matches 25% of asset cost.",
+          "FA Specialist runs depreciation for 4 periods; cumulative depreciation equals 100% of asset cost."
+        ],
+        "estimated_cycles": 2,
+        "module": "Fixed Assets",
+        "linked_finding": "Fixed Assets",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Cash Management > Bank Reconciliation > Automatic Balance Updates",
+        "priority": "P2",
+        "rationale": "Redwood UI changes may affect user interaction flows.",
+        "test_scope": "Import bank statements, reconcile balances, ensure balances update correctly after UI refresh.",
+        "test_scenarios": [
+          "Treasury User imports a bank statement; system displays new Redwood reconciliation screen.",
+          "User matches transactions; system updates account balances and reflects in cash forecast."
+        ],
+        "estimated_cycles": 2,
+        "module": "Cash Management",
+        "linked_finding": "Cash Management",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Expenses > AI Expense Categorization Accuracy",
+        "priority": "P1",
+        "rationale": "AI feature introduces mandatory validation for auto\u2011approved expenses.",
+        "test_scope": "Create expense reports with OCR receipts; verify AI suggests correct categories and auto\u2011approval respects thresholds.",
+        "test_scenarios": [
+          "Expense Submitter uploads receipt; AI suggests 'Travel \u2013 Airfare' and auto\u2011approves when amount <= 500.",
+          "Expense Submitter overrides AI suggestion; system records manual category and requires manager approval."
+        ],
+        "estimated_cycles": 2,
+        "module": "Expenses",
+        "linked_finding": "Expenses",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "General Ledger > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new mandatory field 'segmentCode' is added to GL transaction payloads; transactions lacking this field are rejected. UI adds a redwood dialog for segment selection during journal entry.",
+        "test_scope": "Verify Payments in General Ledger after  upgrade. Test all scenarios identified in: A new mandatory field 'segmentCode' is added to GL transaction payloads; transactions lacking this field are rejected. UI adds a redwood dialog for segment selection during journal entry.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New required segmentCode field in REST payload in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Redwood segment selector added to entry screen in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Journal Entry Creation \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "General Ledger",
+        "linked_finding": "General Ledger",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "General Ledger > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new mandatory field 'segmentCode' is added to GL transaction payloads; transactions lacking this field are rejected. UI adds a redwood dialog for segment selection during journal entry.",
+        "test_scope": "Verify AutoInvoice in General Ledger after  upgrade. Test all scenarios identified in: A new mandatory field 'segmentCode' is added to GL transaction payloads; transactions lacking this field are rejected. UI adds a redwood dialog for segment selection during journal entry.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify New required segmentCode field in REST payload in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Redwood segment selector added to entry screen in General Ledger \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Journal Entry Creation \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "General Ledger",
+        "linked_finding": "General Ledger",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Accounts Payables > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: The vendorTaxId field is removed from the AP Invoice API. Customers must map to the new vendorTaxCountry field. UI unchanged except for a warning banner.",
+        "test_scope": "Verify Payments in Accounts Payables after  upgrade. Test all scenarios identified in: The vendorTaxId field is removed from the AP Invoice API. Customers must map to the new vendorTaxCountry field. UI unchanged except for a warning banner.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify vendorTaxId field removed in Accounts Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify New vendorTaxCountry required in Accounts Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Import \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Accounts Payables",
+        "linked_finding": "Accounts Payables",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Accounts Payables > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: The vendorTaxId field is removed from the AP Invoice API. Customers must map to the new vendorTaxCountry field. UI unchanged except for a warning banner.",
+        "test_scope": "Verify AutoInvoice in Accounts Payables after  upgrade. Test all scenarios identified in: The vendorTaxId field is removed from the AP Invoice API. Customers must map to the new vendorTaxCountry field. UI unchanged except for a warning banner.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify vendorTaxId field removed in Accounts Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify New vendorTaxCountry required in Accounts Payables \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Invoice Import \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Accounts Payables",
+        "linked_finding": "Accounts Payables",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Accounts Receivable > End-to-End Transaction Flow",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: New rule engine allows dynamic cash application based on invoice aging and customer credit limits. Requires enabling via profile option ORA_AR_AUTO_APPLY_ENABLE.",
+        "test_scope": "Verify End-to-End Transaction Flow in Accounts Receivable after  upgrade. Test all scenarios identified in: New rule engine allows dynamic cash application based on invoice aging and customer credit limits. Requires enabling via profile option ORA_AR_AUTO_APPLY_ENABLE.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Rule\u2011based auto\u2011apply engine added in Accounts Receivable \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Profile option ORA_AR_AUTO_APPLY_ENABLE introduced in Accounts Receivable \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Cash Application \u2014 validate all existing configurations still function correctly",
+          "Test End-to-End Transaction Flow with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Accounts Receivable",
+        "linked_finding": "Accounts Receivable",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Accounts Receivable > Integration Points Validation",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: New rule engine allows dynamic cash application based on invoice aging and customer credit limits. Requires enabling via profile option ORA_AR_AUTO_APPLY_ENABLE.",
+        "test_scope": "Verify Integration Points Validation in Accounts Receivable after  upgrade. Test all scenarios identified in: New rule engine allows dynamic cash application based on invoice aging and customer credit limits. Requires enabling via profile option ORA_AR_AUTO_APPLY_ENABLE.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Rule\u2011based auto\u2011apply engine added in Accounts Receivable \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Profile option ORA_AR_AUTO_APPLY_ENABLE introduced in Accounts Receivable \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Cash Application \u2014 validate all existing configurations still function correctly",
+          "Test Integration Points Validation with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Accounts Receivable",
+        "linked_finding": "Accounts Receivable",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Fixed Assets > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new 'Accelerated Decline' depreciation method is added, requiring updates to asset templates. UI adds a selector on the Asset Create page.",
+        "test_scope": "Verify Payments in Fixed Assets after  upgrade. Test all scenarios identified in: A new 'Accelerated Decline' depreciation method is added, requiring updates to asset templates. UI adds a selector on the Asset Create page.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Accelerated Decline method available in Fixed Assets \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Asset template updates needed in Fixed Assets \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Asset Creation \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Fixed Assets",
+        "linked_finding": "Fixed Assets",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Fixed Assets > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new 'Accelerated Decline' depreciation method is added, requiring updates to asset templates. UI adds a selector on the Asset Create page.",
+        "test_scope": "Verify AutoInvoice in Fixed Assets after  upgrade. Test all scenarios identified in: A new 'Accelerated Decline' depreciation method is added, requiring updates to asset templates. UI adds a selector on the Asset Create page.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Accelerated Decline method available in Fixed Assets \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Asset template updates needed in Fixed Assets \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Asset Creation \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Fixed Assets",
+        "linked_finding": "Fixed Assets",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Expenses > Payments",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: An AI engine auto\u2011suggests expense categories based on receipt OCR. Users can accept or override; AI validation is mandatory for auto\u2011approved expenses.",
+        "test_scope": "Verify Payments in Expenses after  upgrade. Test all scenarios identified in: An AI engine auto\u2011suggests expense categories based on receipt OCR. Users can accept or override; AI validation is mandatory for auto\u2011approved expenses.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify AI expense categorization service added in Expenses \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify New 'AI Suggestion' button in expense UI in Expenses \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Expense Report Creation \u2014 validate all existing configurations still function correctly",
+          "Test Payments with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Expenses",
+        "linked_finding": "Expenses",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Expenses > AutoInvoice",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: An AI engine auto\u2011suggests expense categories based on receipt OCR. Users can accept or override; AI validation is mandatory for auto\u2011approved expenses.",
+        "test_scope": "Verify AutoInvoice in Expenses after  upgrade. Test all scenarios identified in: An AI engine auto\u2011suggests expense categories based on receipt OCR. Users can accept or override; AI validation is mandatory for auto\u2011approved expenses.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify AI expense categorization service added in Expenses \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify New 'AI Suggestion' button in expense UI in Expenses \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Expense Report Creation \u2014 validate all existing configurations still function correctly",
+          "Test AutoInvoice with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Expenses",
+        "linked_finding": "Expenses",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Project Billing > Project Revenue Recognition",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new mapping option 'Project Revenue GL Account' allows finer control of revenue posting. Requires updating project templates.",
+        "test_scope": "Verify Project Revenue Recognition in Project Billing after  upgrade. Test all scenarios identified in: A new mapping option 'Project Revenue GL Account' allows finer control of revenue posting. Requires updating project templates.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Project Revenue GL Account field added in Project Billing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Template update required in Project Billing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Bill Project \u2014 validate all existing configurations still function correctly",
+          "Test Project Revenue Recognition with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Project Billing",
+        "linked_finding": "Project Billing",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Project Billing > Grant Billing",
+        "priority": "P1",
+        "rationale": "Linked to High-severity finding: A new mapping option 'Project Revenue GL Account' allows finer control of revenue posting. Requires updating project templates.",
+        "test_scope": "Verify Grant Billing in Project Billing after  upgrade. Test all scenarios identified in: A new mapping option 'Project Revenue GL Account' allows finer control of revenue posting. Requires updating project templates.. Include edge cases, boundary data, and multi-org scenarios.",
+        "test_scenarios": [
+          "Verify Project Revenue GL Account field added in Project Billing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Verify Template update required in Project Billing \u2014 confirm business outcome matches pre-upgrade behavior",
+          "Regression test Bill Project \u2014 validate all existing configurations still function correctly",
+          "Test Grant Billing with boundary data and cross-module dependencies (multi-OU, multi-currency)"
+        ],
+        "estimated_cycles": 2,
+        "module": "Project Billing",
+        "linked_finding": "Project Billing",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "area": "Expenses > Expenses \u2014 AI Output Validation",
+        "priority": "P1",
+        "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+        "test_scope": "Validate Expenses AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+        "test_scenarios": [
+          "Enable Expenses and validate AI suggestions match expected business rules",
+          "Test Expenses with boundary/edge case data \u2014 verify no incorrect automation",
+          "Confirm existing approval workflows still trigger correctly when AI is active"
+        ],
+        "estimated_cycles": 1,
+        "module": "Expenses",
+        "linked_finding": "Expenses",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      }
+    ],
+    "ai_capabilities": [
+      {
+        "agent_name": "Expenses",
+        "module": "Expenses",
+        "description": "An AI engine auto\u2011suggests expense categories based on receipt OCR. Users can accept or override; AI validation is mandatory for auto\u2011approved expenses.",
+        "enablement": "Auto-enabled",
+        "config_required": "Review Oracle Readiness for configuration prerequisites",
+        "automation_conflict": "Assess conflict with existing RPA/automation scripts before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/",
+        "risk_level": "High"
+      }
+    ],
+    "deprecated_features": [],
+    "coverage_gaps": [
+      {
+        "canonical_module": "Receivables",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Receivables not referenced in the provided release notes.",
+        "recommendation": "Confirm Receivables is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Treasury",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Treasury not referenced in the provided release notes.",
+        "recommendation": "Confirm Treasury is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Tax",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Tax not referenced in the provided release notes.",
+        "recommendation": "Confirm Tax is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Intercompany",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Intercompany not referenced in the provided release notes.",
+        "recommendation": "Confirm Intercompany is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Lease Accounting",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Lease Accounting not referenced in the provided release notes.",
+        "recommendation": "Confirm Lease Accounting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Revenue Management",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Revenue Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Revenue Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Collections",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Collections not referenced in the provided release notes.",
+        "recommendation": "Confirm Collections is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Joint Ventures",
+        "pillar": "Financials",
+        "status": "Not In Scope",
+        "reason": "Joint Ventures not referenced in the provided release notes.",
+        "recommendation": "Confirm Joint Ventures is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Sourcing",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Sourcing not referenced in the provided release notes.",
+        "recommendation": "Confirm Sourcing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Supplier Management",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Supplier Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Supplier Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Self-Service Procurement",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Self-Service Procurement not referenced in the provided release notes.",
+        "recommendation": "Confirm Self-Service Procurement is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Contracts",
+        "pillar": "Procurement",
+        "status": "Not In Scope",
+        "reason": "Contracts not referenced in the provided release notes.",
+        "recommendation": "Confirm Contracts is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Core HR",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Core HR not referenced in the provided release notes.",
+        "recommendation": "Confirm Core HR is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Payroll",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Payroll not referenced in the provided release notes.",
+        "recommendation": "Confirm Payroll is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Benefits",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Benefits not referenced in the provided release notes.",
+        "recommendation": "Confirm Benefits is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Absence Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Absence Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Absence Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Talent Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Talent Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Talent Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Recruiting",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Recruiting not referenced in the provided release notes.",
+        "recommendation": "Confirm Recruiting is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Learning",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Learning not referenced in the provided release notes.",
+        "recommendation": "Confirm Learning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Workforce Management",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Workforce Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Workforce Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Compensation",
+        "pillar": "HCM",
+        "status": "Not In Scope",
+        "reason": "Compensation not referenced in the provided release notes.",
+        "recommendation": "Confirm Compensation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Inventory Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Inventory Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Inventory Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Order Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Order Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Order Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Manufacturing",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Manufacturing not referenced in the provided release notes.",
+        "recommendation": "Confirm Manufacturing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Cost Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Cost Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Cost Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Warehouse Management",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Warehouse Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Warehouse Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Shipping",
+        "pillar": "SCM",
+        "status": "Not In Scope",
+        "reason": "Shipping not referenced in the provided release notes.",
+        "recommendation": "Confirm Shipping is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Project Costing",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Project Costing not referenced in the provided release notes.",
+        "recommendation": "Confirm Project Costing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Grants Management",
+        "pillar": "Projects",
+        "status": "Not In Scope",
+        "reason": "Grants Management not referenced in the provided release notes.",
+        "recommendation": "Confirm Grants Management is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Planning",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Planning not referenced in the provided release notes.",
+        "recommendation": "Confirm Planning is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Financial Consolidation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Financial Consolidation not referenced in the provided release notes.",
+        "recommendation": "Confirm Financial Consolidation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Account Reconciliation",
+        "pillar": "EPM",
+        "status": "Not In Scope",
+        "reason": "Account Reconciliation not referenced in the provided release notes.",
+        "recommendation": "Confirm Account Reconciliation is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Sales",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Sales not referenced in the provided release notes.",
+        "recommendation": "Confirm Sales is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Service",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Service not referenced in the provided release notes.",
+        "recommendation": "Confirm Service is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Marketing",
+        "pillar": "CX",
+        "status": "Not In Scope",
+        "reason": "Marketing not referenced in the provided release notes.",
+        "recommendation": "Confirm Marketing is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "OTBI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "OTBI not referenced in the provided release notes.",
+        "recommendation": "Confirm OTBI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "BI Publisher",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "BI Publisher not referenced in the provided release notes.",
+        "recommendation": "Confirm BI Publisher is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "REST APIs",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "REST APIs not referenced in the provided release notes.",
+        "recommendation": "Confirm REST APIs is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "FBDI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "FBDI not referenced in the provided release notes.",
+        "recommendation": "Confirm FBDI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "OIC",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "OIC not referenced in the provided release notes.",
+        "recommendation": "Confirm OIC is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Redwood UI",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Redwood UI not referenced in the provided release notes.",
+        "recommendation": "Confirm Redwood UI is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      },
+      {
+        "canonical_module": "Scheduled Processes",
+        "pillar": "Platform",
+        "status": "Not In Scope",
+        "reason": "Scheduled Processes not referenced in the provided release notes.",
+        "recommendation": "Confirm Scheduled Processes is not impacted by checking Oracle Readiness portal before go-live sign-off.",
+        "risk": "Low \u2014 no evidence of change in this release"
+      }
+    ],
+    "recommended_actions": [
+      {
+        "action_id": "RA-001",
+        "title": "Address High Impact: General Ledger",
+        "priority": "Immediate",
+        "category": "Training",
+        "description": "High-severity finding in General Ledger: A new mandatory field 'segmentCode' is added to GL transaction payloads; transactions lacking this field are rejected. UI adds a redwood dialog for segment selection during journal entry.\n\nRequired changes:\n\u2022 New required segmentCode field in REST payload\n\u2022 Redwood segment selector added to entry screen",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "General Ledger",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "action_id": "RA-002",
+        "title": "Address High Impact: Accounts Payables",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "High-severity finding in Accounts Payables: The vendorTaxId field is removed from the AP Invoice API. Customers must map to the new vendorTaxCountry field. UI unchanged except for a warning banner.\n\nRequired changes:\n\u2022 vendorTaxId field removed\n\u2022 New vendorTaxCountry required",
+        "owner_role": "Oracle Financials Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Accounts Payables",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "action_id": "RA-003",
+        "title": "Address High Impact: Accounts Receivable",
+        "priority": "Immediate",
+        "category": "Configuration",
+        "description": "High-severity finding in Accounts Receivable: New rule engine allows dynamic cash application based on invoice aging and customer credit limits. Requires enabling via profile option ORA_AR_AUTO_APPLY_ENABLE.\n\nRequired changes:\n\u2022 Rule\u2011based auto\u2011apply engine added\n\u2022 Profile option ORA_AR_AUTO_APPLY_ENABLE introduced",
+        "owner_role": "Oracle Functional Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Accounts Receivable",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "action_id": "RA-004",
+        "title": "Address High Impact: Fixed Assets",
+        "priority": "Immediate",
+        "category": "Training",
+        "description": "High-severity finding in Fixed Assets: A new 'Accelerated Decline' depreciation method is added, requiring updates to asset templates. UI adds a selector on the Asset Create page.\n\nRequired changes:\n\u2022 Accelerated Decline method available\n\u2022 Asset template updates needed",
+        "owner_role": "Oracle Functional Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Fixed Assets",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "action_id": "RA-005",
+        "title": "Address High Impact: Expenses",
+        "priority": "Immediate",
+        "category": "Training",
+        "description": "High-severity finding in Expenses: An AI engine auto\u2011suggests expense categories based on receipt OCR. Users can accept or override; AI validation is mandatory for auto\u2011approved expenses.\n\nRequired changes:\n\u2022 AI expense categorization service added\n\u2022 New 'AI Suggestion' button in expense UI",
+        "owner_role": "Oracle Functional Consultant",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Expenses",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "action_id": "RA-006",
+        "title": "Address High Impact: Project Billing",
+        "priority": "Immediate",
+        "category": "Configuration",
+        "description": "High-severity finding in Project Billing: A new mapping option 'Project Revenue GL Account' allows finer control of revenue posting. Requires updating project templates.\n\nRequired changes:\n\u2022 Project Revenue GL Account field added\n\u2022 Template update required",
+        "owner_role": "Oracle Projects Consultant",
+        "effort": "Medium",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "Project Billing",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "action_id": "RA-007",
+        "title": "Fix Integration: /fscmRestApi/resources/21.0/glTransactions",
+        "priority": "Immediate",
+        "category": "Integration",
+        "description": "Breaking change to /fscmRestApi/resources/21.0/glTransactions: Added mandatory field 'segmentCode' to request payload; existing integrations without this field will receive 400 errors.\n\nAction: Update integration payload to include segmentCode for every transaction line; validate against new schema.",
+        "owner_role": "Technical Architect / Integration Developer",
+        "effort": "High",
+        "due_before_go_live": true,
+        "dependencies": [],
+        "linked_finding": "/fscmRestApi/resources/21.0/glTransactions",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      }
+    ],
+    "redwood_impacts": [
+      {
+        "feature": "Journal Entry Creation",
+        "module": "General Ledger",
+        "ui_change_type": "Mandatory Migration to Redwood",
+        "navigation_change": "Navigator > General Ledger > Journals > Create Journal",
+        "impacted_roles": [
+          "GL Accountant",
+          "Finance Manager",
+          "CFO"
+        ],
+        "training_required": "Yes",
+        "productivity_impact": "High",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "feature": "Bank Statement Import",
+        "module": "Cash Management",
+        "ui_change_type": "UI Enhancement",
+        "navigation_change": "Navigator > Cash Management > Bank Reconciliation > Reconcile",
+        "impacted_roles": [
+          "Business User",
+          "System Administrator"
+        ],
+        "training_required": "Yes",
+        "productivity_impact": "Medium",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "feature": "Assign Roles",
+        "module": "Security Console",
+        "ui_change_type": "UI Enhancement",
+        "navigation_change": "Navigator > Tools > Security Console > Manage Roles",
+        "impacted_roles": [
+          "Security Administrator",
+          "IT Manager"
+        ],
+        "training_required": "No",
+        "productivity_impact": "Medium",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      }
+    ],
+    "opt_in_tracker": [
+      {
+        "feature": "Accounts Receivable",
+        "module": "Accounts Receivable",
+        "opt_in_required": true,
+        "business_impact": "New rule engine allows dynamic cash application based on invoice aging and customer credit limits. Requires enabling via profile option ORA_AR_AUTO_APPLY_ENABLE.",
+        "action_required": "Enable via Setup and Maintenance > Feature Opt-In",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "feature": "Purchasing",
+        "module": "Purchasing",
+        "opt_in_required": true,
+        "business_impact": "New supplier qualification criteria can be enabled to enforce credit checks before PO approval. Configurable via procurement profile ORA_PROC_SUPP_QUALIFY_ENABLE.",
+        "action_required": "Enable via Setup and Maintenance > Feature Opt-In",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "feature": "Profile Option ORA_GL_FISCAL_PERIOD_LOCK",
+        "module": "General Ledger",
+        "opt_in_required": true,
+        "business_impact": "Enables strict enforcement of fiscal period locks during journal entry posting.",
+        "action_required": "Navigate to Setup and Maintenance > Manage Profile Options > Search ORA_GL_FISCAL_PERIOD_LOCK > Set to 'Yes' > Save.",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "feature": "Profile Option ORA_PAY_AUTO_APPROVE",
+        "module": "Accounts Payables",
+        "opt_in_required": true,
+        "business_impact": "Controls automatic approval of invoices when all matching rules are satisfied.",
+        "action_required": "Setup and Maintenance > Manage Profile Options > Search ORA_PAY_AUTO_APPROVE > Change to 'Enabled' > Save.",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      },
+      {
+        "feature": "Profile Option ORA_PROC_SUPP_QUALIFY_ENABLE",
+        "module": "Purchasing",
+        "opt_in_required": true,
+        "business_impact": "Activates supplier qualification checks during PO creation.",
+        "action_required": "Setup and Maintenance > Manage Profile Options > Search ORA_PROC_SUPP_QUALIFY_ENABLE > Set to 'Yes' > Save.",
+        "effort": "Medium",
+        "upgrade_dependency": "Verify Oracle patch/update level before enabling",
+        "source_citation": "https://docs.oracle.com/en/cloud/saas/financials/26c/"
+      }
+    ],
+    "client_context": {
+      "active_modules": [],
+      "active_modules_source": "kg_test_coverage (proxy \u2014 no explicit client footprint supplied)",
+      "relevant_findings_count": 0,
+      "non_relevant_findings_count": 9,
+      "note": "No active-modules list was supplied or derivable \u2014 every finding is shown without client-relevance filtering."
+    },
+    "citations_grounded_count": 0,
+    "risk_score": 100,
+    "stats": {
+      "total_impacted_modules": 9,
+      "critical_count": 8,
+      "high_severity_count": 9,
+      "medium_severity_count": 3,
+      "low_severity_count": 1,
+      "total_regression_areas": 19,
+      "total_actions": 7,
+      "breaking_changes": 1,
+      "deprecated_items": 0,
+      "ai_capabilities_count": 1,
+      "opt_in_required_count": 5,
+      "redwood_changes_count": 3,
+      "knowledge_grounded": true,
+      "knowledge_chunks_used": 5,
+      "knowledge_canonical_module": null
+    },
+    "_validation_errors": [
+      "[impact_output] Missing required key: 'executive_summary'"
+    ]
+  },
+  "meta": {
+    "phase": "phase1-after",
+    "module": "Financials",
+    "release": "26C",
+    "note": "Captured AFTER knowledge_service wiring + ADR-002 recovery fix. Compare against impact_26c_<module>_before.json."
+  }
+}

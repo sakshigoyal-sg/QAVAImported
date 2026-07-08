@@ -414,3 +414,39 @@ docker compose up -d            # all three
 **Validation never crashes** — `validate_*` functions always return `ValidationResult`, never raise. Failures are logged and surfaced in result as `_validation_errors`.
 
 **Redis is best-effort** — JSON is always the source of truth. Redis failure is silent. JSON persistence is never skipped.
+
+## Knowledge Layer — Non-Goals & Operating Rules
+
+Full plan: `.claude/plans/crystalline-drifting-sloth.md`. Full source list:
+[`docs/KNOWLEDGE_SOURCES.md`](docs/KNOWLEDGE_SOURCES.md). Decision log:
+[`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+**Non-goals — explicitly out of scope unless raised and approved:**
+- No general-purpose "Oracle Intelligence Platform" — every capability must trace to one of
+  the four portal features (FDD Generator, Test Case Generator, Config Workbook Reviewer,
+  Release Impact Analyzer) or the future-capability watchlist in the plan.
+- No new vector DB collections, no new graph database — reuse the ChromaDB collections that
+  already exist under `core/copilot/vector_store.py`.
+- No chatbot, no generic document explorer, no "ask anything about Oracle" search box.
+- No ingestion from any source outside `docs/KNOWLEDGE_SOURCES.md`, ever, regardless of how
+  relevant it looks. Oracle Help Center search is navigation only, never a source.
+- No feature redesign — knowledge-layer work only adds grounding to existing flows.
+
+**Operating rules:**
+1. Ingest only from `docs/KNOWLEDGE_SOURCES.md`'s approved tier table. No new root source
+   without logging the decision in `docs/DECISIONS.md` first.
+2. Never invent entity or process names — resolve against `data/oracle_taxonomy.json` first;
+   new entity types not covered by it go in `data/entity_registry.json`, not inline.
+3. Any static verified catalog (pattern: `data/fdd_role_report_catalog.json`) must carry a
+   `_meta.extension_policy` and never be populated from general/training LLM knowledge —
+   only from a confirmed real Oracle document.
+4. Build only the smallest pipeline that closes the current feature's knowledge gap. Shared
+   assets (`core/knowledge_service.py`, `oracle_taxonomy.json`, `entity_registry.json`) are the
+   exception — build those correctly and reusably since every feature depends on them.
+5. Every non-trivial architectural decision gets a row in `docs/DECISIONS.md`, including the
+   reasoning and alternatives considered — not just the outcome.
+6. One feature at a time, per the plan's phase order. Do not redesign other features while
+   working a phase.
+7. No phase is done without a before/after comparison on `evaluation/` fixtures (accuracy,
+   hallucination score, citation/provenance coverage, token cost) — see the plan's
+   Verification section.

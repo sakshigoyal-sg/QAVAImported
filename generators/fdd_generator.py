@@ -1088,7 +1088,31 @@ def generate_fdd(
     # is correctly empty for a discovery conversation that never names end-user
     # personas) with the real, verified catalog when the module is covered.
     primary_module = synthesis.get("primary_module", "")
-    catalog_entry = _lookup_module_catalog(primary_module)
+    # Phase 3 of the knowledge-layer plan (.claude/plans/crystalline-drifting-sloth.md):
+    # route the catalog lookup through the shared knowledge_service facade
+    # instead of the FDD-local _lookup_module_catalog — same catalog file,
+    # same exact/substring match logic (verbatim, see _lookup_module_catalog
+    # docstring), but now also gets the pillar-vs-module resolution fix from
+    # ADR-008 for free, and returns ChromaDB chunks alongside the catalog
+    # lookup in one call. The verified-catalog anti-hallucination guarantee
+    # is UNCHANGED: catalog_entry still only comes from
+    # data/fdd_role_report_catalog.json's manually-verified entries — retrieved
+    # chunks are never used to populate roles/reports tables, only surfaced
+    # as informational references when no verified entry exists (see the
+    # "no catalog" branch below).
+    try:
+        from core.knowledge_service import get_context as _kg_get_context
+        _grounded = _kg_get_context(
+            feature="fdd",
+            module=primary_module,
+            query=f"Oracle Fusion {primary_module} security roles reports",
+            catalog_name="fdd_role_report_catalog",
+        )
+        catalog_entry = _grounded.catalog_entry
+    except Exception as e:
+        logger.debug("[FDDGenerator] KnowledgeService unavailable, falling back to local catalog lookup: %s", e)
+        _grounded = None
+        catalog_entry = _lookup_module_catalog(primary_module)
     if catalog_entry:
         sections.setdefault("7", {"title": "Security and Access", "confidence": "LOW"})
         sections["7"]["7.1"] = {"title": "User Roles", "table": catalog_entry.get("roles", [])}
@@ -1100,15 +1124,24 @@ def generate_fdd(
             "table": catalog_entry.get("reports", []),
         }
     else:
+        note = (
+            f"No verified standard-report catalog entry for module "
+            f"'{primary_module or 'unknown'}' yet — see data/fdd_role_report_catalog.json "
+            f"to add one from a verified source."
+        )
+        if _grounded and _grounded.chunks:
+            refs = [c.get("metadata", {}).get("url", "") for c in _grounded.chunks if c.get("metadata", {}).get("url")]
+            if refs:
+                note += (
+                    " Related Oracle documentation found for this module (NOT verified as this "
+                    "module's canonical role/report catalog — for reviewer reference only): "
+                    + "; ".join(refs[:3])
+                )
         sections["12"] = {
             "title": "Reporting",
             "confidence": "LOW",
             "table": [],
-            "note": (
-                f"No verified standard-report catalog entry for module "
-                f"'{primary_module or 'unknown'}' yet — see data/fdd_role_report_catalog.json "
-                f"to add one from a verified source."
-            ),
+            "note": note,
         }
 
     # ── Stage 3b: Generate test cases (FRs, integrations, and process exceptions —

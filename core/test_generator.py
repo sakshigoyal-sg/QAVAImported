@@ -362,16 +362,35 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
     to reconstruct from and returns a technically-valid-but-empty object that silently
     passes json.loads() (confirmed live: this wiped out an entire FDD synthesis pass).
     """
+    def _ensure_dict(parsed, source: str):
+        """json.loads() happily returns a list/str/int if that's what the
+        model emitted — the -> dict return type here was never actually
+        enforced. Callers (e.g. test_generator.py's chunk loop) call
+        .get("test_cases", []) on the result assuming a dict, and crash with
+        an unhandled AttributeError one or more lines past this function's
+        own try/except when a top-level array comes back instead. Caught
+        live during Phase-3-knowledge-layer verification testing. Wrap a
+        bare list as {"test_cases": [...]} — the one schema shape actually
+        seen in practice from this failure mode — and raise for anything
+        else so it surfaces as a normal, catchable parse failure instead of
+        a downstream crash."""
+        if isinstance(parsed, dict):
+            return parsed
+        if isinstance(parsed, list):
+            logger.warning(f"[{source}] Model returned a top-level JSON array instead of an object — wrapping as {{'test_cases': [...]}}")
+            return {"test_cases": parsed}
+        raise ValueError(f"[{source}] Expected a JSON object, got {type(parsed).__name__}")
+
     clean = _strip_json_fences(raw)
     try:
-        return json.loads(clean)
+        return _ensure_dict(json.loads(clean), "initial-parse")
     except json.JSONDecodeError as e:
         # Try to repair truncated JSON (common when response hits token limit)
         if "Unterminated" in str(e) or "Expecting" in str(e):
             logger.warning(f"JSON truncated ({e}). Attempting repair...")
             try:
                 repaired = _repair_truncated_json(clean)
-                result = json.loads(repaired)
+                result = _ensure_dict(json.loads(repaired), "repair")
                 logger.info("Truncated JSON repaired successfully.")
                 return result
             except Exception:
@@ -388,7 +407,7 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
                 "Return ONLY the JSON object matching the schema. No markdown, no explanation, no code fences."
             )
         raw2 = call_ai(client, provider, model, system_prompt, recovery_prompt, max_tokens=max_tokens)
-        return json.loads(_strip_json_fences(raw2))
+        return _ensure_dict(json.loads(_strip_json_fences(raw2)), "recovery-call")
 
 
 def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> str:
@@ -1232,6 +1251,28 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
 
     if match_context_block:
         kb_block = kb_block + match_context_block
+
+    # ── Knowledge Service grounding (Phase 3 of the knowledge-layer plan) ──
+    # Previously: the only external grounding here was the flat-file KB
+    # few-shot store (weak, keyword-scored) — no semantic retrieval of real
+    # ingested Oracle documentation at all. Supplement (not replace) the
+    # existing kb_block with real, cited excerpts when available.
+    # _grounded initialized before the try so the stats block below can
+    # safely reference it even if the import/call fails.
+    _grounded = None
+    try:
+        from .knowledge_service import get_context as _kg_get_context
+        _grounded = _kg_get_context(
+            feature="test_generation",
+            module=detected_module,
+            query=f"Oracle Fusion {detected_release} {detected_module} {requirements.get('process_name', '')}",
+            release=detected_release,
+        )
+        if _grounded.grounded:
+            kb_block = kb_block + "\n\nGROUNDED CONTEXT (from ingested Oracle documentation):\n" + _grounded.to_prompt_context(max_chars=2000)
+    except Exception as e:
+        logger.debug(f"[TestGen] KnowledgeService grounding unavailable: {e}")
+
     context_block = cfg.context_block
     if cfg.test_data_catalog:
         from .project_config import build_catalog_prompt_block
@@ -1613,6 +1654,13 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         # bloat the job record — 60 FRs is already several times more than
         # a realistic single retry batch would need.
         "failed_requirements": _failed_frs[:60],
+        # Phase 3 of the knowledge-layer plan — honest flag for whether this
+        # generation was grounded in ingested Oracle documentation, mirroring
+        # the same stat already surfaced by Impact Analyzer/FDD Generator.
+        # Was previously computed but never exposed to the caller/UI.
+        "knowledge_grounded":       bool(_grounded and _grounded.grounded),
+        "knowledge_chunks_used":    len(_grounded.chunks) if _grounded else 0,
+        "knowledge_canonical_module": _grounded.canonical_module if _grounded else None,
     }
 
     result = {

@@ -1,0 +1,110 @@
+# Knowledge Sources — Frozen List
+
+This is the single source-of-truth list of where the platform is allowed to pull Oracle
+knowledge from. No feature, agent, or ingestion job may add a new root source outside this
+table without logging the decision in [`docs/DECISIONS.md`](DECISIONS.md) first.
+
+See [`knowledge-layer-plan`](../.claude/plans/crystalline-drifting-sloth.md) for why this file
+exists and how it's used by `core/knowledge_service.py`.
+
+## Source tiers
+
+| Tier | What | Rule |
+|---|---|---|
+| Tier 1 | Official Oracle documentation (`docs.oracle.com`) | Always preferred; authoritative |
+| Tier 2 | Official Oracle GitHub (`github.com/oracle`, `github.com/oracle-samples`) | Only Oracle-owned repos, never forks or community repos. None currently ingested — see "Not yet used" below. |
+| Tier 3 | Project data — `data/oracle_taxonomy.json`, `data/fdd_role_report_catalog.json`, `data/entity_registry.json` (future), real client uploads (FDDs, config workbooks, transcripts) | Validation + structural backbone. Never the origin of a new entity or catalog entry — see each file's own `_meta.extension_policy` |
+| Tier 4 | MOS, Customer Connect, Oracle blogs, GitHub search, community repos | Excluded. Not approved for any feature today. |
+
+**Oracle Help Center search is not a source** — it's navigation only. Nothing may scrape or
+ingest search-result pages; only pages reached by following links that originate *from within*
+an already-approved `docs.oracle.com` page.
+
+## All active ingestion pipelines (corrected 2026-07-08 — this file previously only documented
+## pipeline #1 below; 4 real, scheduled pipelines were undocumented until this pass)
+
+There are **5 real ingestion pipelines**, all wired into `core/copilot/ingestion/scheduler.py`
+(real APScheduler, running inside the FastAPI app lifespan — verified via `app.py`'s `lifespan()`
+function, not a standalone script) on 5 cron jobs:
+
+| # | Pipeline | Hits | Cron | What it's for |
+|---|---|---|---|---|
+| 1 | `release_ingester.py` | `docs.oracle.com/en/cloud/saas/readiness/<pillar>/<release>/<module-slug>/index.html` — narrow, curated list (~15 modules/release) | `CRON_RELEASE_CHECK` (weekly) | Per-release "What's New" for the current + prior release, auto-detects new Oracle releases |
+| 2 | `oracle_readiness_ingester.py` | Same base pattern, broad crawl — 193 module/release combos already ingested (25C–26C) | `CRON_FULL` (weekly, via `run_full_ingestion`) | Comprehensive readiness coverage across pillars this session found and fixed the wiring for (ADR-017) |
+| 3 | `oracle_product_docs_ingester.py` | `docs.oracle.com/en/cloud/saas/<product-family>/` — general (non-release-specific) product documentation, 1,241 KB entries | `CRON_PRODUCT_DOCS` (weekly) | Structural/setup documentation, not "what's new" |
+| 4 | `oracle_doc_scraper.py` | `docs.oracle.com/en/cloud/saas/{financials,human-resources,procurement,supply-chain-management}/` — 4 product-family roots | `CRON_FULL` (weekly, via `run_full_ingestion`) | Broader doc-chapter scraping, feeds `knowledge_base/oracle_docs/` |
+| 5 | `youtube_ingester.py` | `youtube.com` — searches for videos from priority channels (`oracle`, `oracle university`, `oracle cloud`, `oracle learning`, `oracle cxo`) | `CRON_FULL` (weekly) + `CRON_INCREMENTAL` (daily, 5 queries max) | Transcript-based knowledge from Oracle's own video content — the only non-`docs.oracle.com` source in active use |
+
+**All 5 respect the Tier 1/Tier 4 boundary above** — every pipeline targets `docs.oracle.com` or
+Oracle's own YouTube presence, nothing hits MOS, Customer Connect, blogs, or community sources.
+
+## Verified root sources — currently ingested
+
+Source: `core/copilot/ingestion/release_ingester.py::_RELEASE_SOURCES`
+
+### 26C / 26B — live, verified 2026-07-08
+
+Pattern: `docs.oracle.com/en/cloud/saas/readiness/<pillar>/<release>/<module-slug>/index.html`
+— the only URL pattern that still serves real per-release feature text (the older
+`/release-guide/` pattern silently 302-redirects to release-less landing pages).
+
+| Module | Pillar | 26C | 26B |
+|---|---|---|---|
+| Financials | erp | ✅ `fins26c` | ✅ `fins26b` |
+| Self-Service Fin | erp | ✅ `ssfin26c` | — |
+| Projects | erp | ✅ `ppm26c` | ✅ `ppm26b` |
+| Risk Mgmt | erp | ✅ `risk26c` | — |
+| Inventory | scm | ✅ `inv26c` | ✅ `inv26b` |
+| Procurement | scm | ✅ `proc26c` | ✅ `proc26b` |
+| Maintenance | scm | ✅ `maint26c` | ✅ `maint26b` |
+| Demand Mgmt | scm | ✅ `demand26c` | — |
+| Order Mgmt | scm | ✅ `om26c` | ✅ `om26b` |
+| Manufacturing | scm | ✅ `mfg26c` | ✅ `mfg26b` |
+| Payroll | hcm | ✅ `payr-26c` | ✅ `payr-26b` |
+| Absence | hcm | ✅ `amg-26c` | ✅ `amg-26b` |
+| Time & Labor | hcm | ✅ `tila-26c` | ✅ `tila-26b` |
+| Recruiting | hcm | ✅ `recr-26c` | ✅ `recr-26b` |
+| Global HR | hcm | ✅ `ghr-26c` | ✅ `ghr-26b` |
+
+Some of the above (mainly SCM/HCM sibling slugs on 26B) are **unverified sibling-slug guesses**
+— pattern-matched from confirmed siblings, not individually curl-checked. This is safe: the
+ingester's release-mismatch guard skips (never ingests) anything whose final URL doesn't
+contain the requested release slug, so a wrong guess just yields zero pages, not silently wrong
+content.
+
+### 26A / 25D / 25C — dead pattern, deprioritized
+
+`_RELEASE_SOURCES["26A"|"25D"|"25C"]` still use the old `/<product>/<release>/release-guide/`
+pattern, confirmed dead (redirects to release-less landing pages). **Do not treat these as
+verified sources.** Fix only when a phase of the knowledge-layer plan actually needs an older
+release — do not proactively fix as part of general cleanup, per the plan's "smallest pipeline
+needed" rule.
+
+## Sources needed by later phases (not yet added — verify before adding)
+
+| Priority | Source | Needed by | Status |
+|---|---|---|---|
+| P0 | Oracle SaaS Setup & Maintenance / Applications Common docs — `docs.oracle.com/en/cloud/saas/applications-common/` (versioned) | Phase 2 — Config Workbook Reviewer (field-requirement grounding) | Not added. Verify current versioned URL live before adding — do not hardcode from memory. |
+| P1 | Oracle REST API docs, per module/release — e.g. `.../financials/25d/farfa/`, `.../supply-chain-and-manufacturing/26b/fasrp/` | Phase 3 — Test Case Generator (schema-level test detail) | Not added. No single stable root — needs a small resolver: given module + release, look up current path under `docs.oracle.com/en/cloud/saas/<module>/<release>/`. Do not build the resolver until Phase 3 actually needs it. |
+| P2 | `github.com/oracle-samples/vbcs-samples` (Redwood UI patterns) | Phase 2/3 — UI-aware test generation | Not added. Confirmed via live GitHub research this session: no other Oracle-owned repo on GitHub had usable Fusion SaaS content (`oracle/skills`'s `fusion/` dir is an empty placeholder; `oracle/extend-scm-workflows-sample` is a 3-file BPEL sample). |
+
+**Not yet verified, lower priority — confirm exact URL only when a feature actually needs it:**
+Oracle Architecture Center, Oracle Learn, Oracle University, Oracle LiveLabs.
+
+## Source priority when two sources disagree
+
+1. Oracle SaaS documentation (Tier 1)
+2. Oracle REST API documentation, matching release (Tier 1, once added)
+3. Oracle Readiness / What's New (Tier 1)
+4. Official Oracle GitHub (Tier 2, once added)
+5. Project data — `oracle_taxonomy.json`, verified catalogs, client uploads (Tier 3)
+
+A GitHub sample or a client upload never overrides official Oracle documentation.
+
+## Adding a new source
+
+1. Confirm the exact live URL — do not add from memory or pattern-guessing beyond the
+   sibling-slug tolerance already noted above (which is safe only because of the
+   release-mismatch guard).
+2. Log the addition in `docs/DECISIONS.md` before merging.
+3. Add the row to this file in the same change.
