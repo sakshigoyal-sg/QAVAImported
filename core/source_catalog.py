@@ -171,10 +171,16 @@ class SourceCatalog:
         _save(SOURCE_CATALOG_PATH, self._catalog)
         return True
 
-    def verify_url(self, source_id: str, timeout: int = 10) -> dict:
+    def verify_url(self, source_id: str, timeout: int = 10, save: bool = True) -> dict:
         """Live HTTP check against root_url. Updates the 'verified' block in place.
         A source that starts returning 404 is automatically flagged (status set to
-        'deprecated') rather than silently left approved with a stale root_url."""
+        'deprecated') rather than silently left approved with a stale root_url.
+
+        `save=False` skips the disk write — used by verify_all() to batch a full
+        sweep into one write instead of one full-catalog rewrite per source
+        (code-review finding, 2026-07-09: the weekly verification sweep was
+        doing an O(N) full-file serialize+write per source for what should be
+        one write after the loop)."""
         src = self._find_mutable(source_id)
         if not src:
             raise ValueError(f"Unknown source_id: {source_id}")
@@ -197,8 +203,25 @@ class SourceCatalog:
             src["status"] = "deprecated"
             src["deprecation_reason"] = "Automatic: verify_url() got HTTP 404 on a previously approved source."
 
-        _save(SOURCE_CATALOG_PATH, self._catalog)
+        if save:
+            _save(SOURCE_CATALOG_PATH, self._catalog)
         return src["verified"]
+
+    def verify_all(self, source_ids: List[str], timeout: int = 10) -> dict:
+        """Batched verify_url() — checks every source_id, mutating in memory,
+        and writes the catalog to disk exactly once at the end instead of once
+        per source. Returns {"checked": [...], "newly_deprecated": [...]}."""
+        checked, newly_deprecated = [], []
+        for source_id in source_ids:
+            try:
+                result = self.verify_url(source_id, timeout=timeout, save=False)
+                checked.append(source_id)
+                if result.get("http_status") == 404:
+                    newly_deprecated.append(source_id)
+            except ValueError:
+                continue
+        _save(SOURCE_CATALOG_PATH, self._catalog)
+        return {"checked": checked, "newly_deprecated": newly_deprecated}
 
     def _find_mutable(self, source_id: str) -> Optional[dict]:
         for cat in self._catalog["categories"].values():

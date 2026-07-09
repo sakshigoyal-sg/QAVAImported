@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import json
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Optional
@@ -368,7 +369,19 @@ def get_context(
     for match in ctx.taxonomy_matches:
         provenance.append(ProvenanceRecord(source="taxonomy", detail=match, confidence=0.7))
 
-    chunks = _semantic_retrieve(query, n_results=n_chunks)
+    # _semantic_retrieve (embed + ChromaDB) and _query_knowledge_graph (SQLite
+    # KG traversal) are independent I/O calls with no shared state — running
+    # them concurrently instead of back-to-back shaves the slower of the two
+    # off every generation call's critical path instead of adding both in
+    # sequence (performance finding, 2026-07-09). Both already fail open
+    # (return [] on any error), so a thread raising is not expected, but
+    # future.result() would surface it exactly like a direct call would.
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        chunks_future = pool.submit(_semantic_retrieve, query, n_chunks)
+        kg_future = pool.submit(_query_knowledge_graph, canonical_module or module)
+        chunks = chunks_future.result()
+        kg_related = kg_future.result()
+
     ctx.chunks = chunks
     for c in chunks:
         url = (c.get("metadata") or {}).get("url", "")
@@ -382,7 +395,6 @@ def get_context(
             ctx.catalog_source = catalog_name
             provenance.append(ProvenanceRecord(source=f"catalog:{catalog_name}", detail=canonical_module or module, confidence=1.0))
 
-    kg_related = _query_knowledge_graph(canonical_module or module)
     ctx.kg_related = kg_related
     for e in kg_related:
         provenance.append(ProvenanceRecord(

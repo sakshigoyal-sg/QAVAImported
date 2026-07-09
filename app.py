@@ -886,6 +886,8 @@ async def _run_enterprise_cascade(
             _job_log(job, f"{provider} found no extractable content — not retrying other providers.", level="warning")
             logger.info(f"[{label} {job_id[:8]}] 0 cases from {provider} — not retrying")
             return
+        from core.enterprise_provider import mark_provider_failure
+        mark_provider_failure(provider, job.error or "")
         _job_log(job, f"Provider {provider} failed ({job.error}) — trying next provider...", level="warning")
         logger.warning(f"[{label} {job_id[:8]}] Provider {provider} failed (error={job.error!r}), trying next...")
 

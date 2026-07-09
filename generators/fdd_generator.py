@@ -847,7 +847,7 @@ def generate_test_cases_section(client, provider: str, model: str, synthesis: di
                 lambda: call_ai(client, provider, model, _TC_SYSTEM, user_prompt, max_tokens=8000),
                 retries=2,
             )
-            result = _parse_json_with_recovery(raw, client, provider, model, _TC_SYSTEM, max_tokens=8000, user_prompt=user_prompt)
+            result = _parse_json_with_recovery(raw, client, provider, model, _TC_SYSTEM, max_tokens=8000, user_prompt=user_prompt, list_wrap_key="test_cases")
             batch_cases = result if isinstance(result, list) else result.get("test_cases", [])
             all_test_cases.extend(batch_cases)
         except Exception as exc:
@@ -908,7 +908,7 @@ def generate_integration_test_cases(client, provider: str, model: str, synthesis
             retries=2,
         )
         result = _parse_json_with_recovery(raw, client, provider, model, _INTEGRATION_TC_SYSTEM,
-                                            max_tokens=8000, user_prompt=user_prompt)
+                                            max_tokens=8000, user_prompt=user_prompt, list_wrap_key="test_cases")
         return result if isinstance(result, list) else result.get("test_cases", [])
     except Exception as exc:
         logger.warning(f"Integration test case generation failed (non-fatal): {exc}")
@@ -966,7 +966,7 @@ def generate_exception_test_cases(client, provider: str, model: str, synthesis: 
             retries=2,
         )
         result = _parse_json_with_recovery(raw, client, provider, model, _EXCEPTION_TC_SYSTEM,
-                                            max_tokens=8000, user_prompt=user_prompt)
+                                            max_tokens=8000, user_prompt=user_prompt, list_wrap_key="test_cases")
         return result if isinstance(result, list) else result.get("test_cases", [])
     except Exception as exc:
         logger.warning(f"Exception test case generation failed (non-fatal): {exc}")

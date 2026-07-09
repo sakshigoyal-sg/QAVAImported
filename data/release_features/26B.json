@@ -1,0 +1,350 @@
+{
+  "SCM": [
+    {
+      "feature_name": "AI Agentic App: Cost Accounting Close Workspace",
+      "change_type": "enhanced",
+      "description": "The AI Agentic App has revised its description and tips and considerations for the Cost Accounting Close Workspace, which may impact user experience and testing.",
+      "opt_in_required": false,
+      "feature_id": "scm::ai_agentic_app_cost_accounting_close_workspace"
+    },
+    {
+      "feature_name": "AI Agentic App: Warehouse Operations Workspace",
+      "change_type": "enhanced",
+      "description": "The steps to enable the AI Agentic App's Warehouse Operations Workspace have been revised, which may require re-testing of the feature.",
+      "opt_in_required": false,
+      "feature_id": "scm::ai_agentic_app_warehouse_operations_workspace"
+    },
+    {
+      "feature_name": "Redwood: Export All Search Results",
+      "change_type": "new",
+      "description": "The Redwood feature now allows for exporting all search results, providing users with more flexibility in managing their data.",
+      "opt_in_required": false,
+      "feature_id": "scm::redwood_export_all_search_results"
+    },
+    {
+      "feature_name": "AI Agent: Configuration Advisor",
+      "change_type": "new",
+      "description": "The AI Agent: Configuration Advisor helps users identify the optimal configuration for a configured item, delivering faster and more accurate configuration recommendations.",
+      "opt_in_required": true,
+      "feature_id": "scm::ai_agent_configuration_advisor"
+    },
+    {
+      "feature_name": "Redwood: Manage Configured Items and Review Their Structures",
+      "change_type": "new",
+      "description": "The Redwood feature allows users to view and manage configured items, including their sales and complete structures, and update item descriptions using generative AI.",
+      "opt_in_required": true,
+      "feature_id": "scm::redwood_manage_configured_items_and_review_their_structures"
+    },
+    {
+      "feature_name": "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+      "change_type": "new",
+      "description": "The redesigned landing page for Supply Chain Orchestration provides users with a centralized location to manage supply requests and navigate to key tasks.",
+      "opt_in_required": true,
+      "feature_id": "scm::redwood_enable_supply_chain_orchestration_s_redesigned_landing_page"
+    },
+    {
+      "feature_name": "Supply Chain Orchestration for Contract Manufacturing",
+      "change_type": "new",
+      "description": "Supply Chain Orchestration now supports contract manufacturing for process manufacturing, allowing for more efficient tracking and control of supply requests.",
+      "opt_in_required": true,
+      "feature_id": "scm::supply_chain_orchestration_for_contract_manufacturing"
+    },
+    {
+      "feature_name": "AI Agent: B2B Message Converter",
+      "change_type": "enhanced",
+      "description": "The AI Agent: B2B Message Converter has been enhanced with new features, including upload and download capabilities, to streamline the conversion of B2B messages.",
+      "opt_in_required": true,
+      "feature_id": "scm::ai_agent_b2b_message_converter"
+    },
+    {
+      "feature_name": "Redwood: Define Processing Rules for B2B Messages",
+      "change_type": "new",
+      "description": "The Redwood feature allows users to set up message processing rules to automatically modify inbound messages, providing increased flexibility and reduced development overhead.",
+      "opt_in_required": true,
+      "feature_id": "scm::redwood_define_processing_rules_for_b2b_messages"
+    },
+    {
+      "feature_name": "Redwood: Receive an Order from Oracle Configure, Price, Quote (CPQ)",
+      "change_type": "new",
+      "description": "The Redwood feature now allows users to receive quote messages from Oracle CPQ and transform them into the appropriate payload format for order ingestion.",
+      "opt_in_required": true,
+      "feature_id": "scm::redwood_receive_an_order_from_oracle_configure_price_quote_cpq"
+    }
+  ],
+  "Finance": [
+    {
+      "feature_name": "B2B Message Converter AI Agent",
+      "change_type": "new",
+      "description": "Streamline the conversion of B2B messages into industry-standard formats with upload and download capabilities. This feature allows users to perform a complete sequence of messaging conversion steps within the AI Agent Studio chat interface.",
+      "opt_in_required": false,
+      "feature_id": "finance::b2b_message_converter_ai_agent"
+    },
+    {
+      "feature_name": "Redwood B2B Message Processing Rules",
+      "change_type": "new",
+      "description": "Set up message processing rules to automatically modify inbound messages to meet enterprise-specific collaboration requirements without complex development. This feature increases flexibility and reduces development overhead.",
+      "opt_in_required": true,
+      "feature_id": "finance::redwood_b2b_message_processing_rules"
+    },
+    {
+      "feature_name": "Redwood Oracle CPQ Integration",
+      "change_type": "new",
+      "description": "Receive quote messages from Oracle CPQ and transform them into the appropriate payload format required by Fusion Order Management for order ingestion. This feature streamlines the quote-to-order process and reduces manual effort.",
+      "opt_in_required": true,
+      "feature_id": "finance::redwood_oracle_cpq_integration"
+    },
+    {
+      "feature_name": "Redwood Collaboration Messaging Configuration",
+      "change_type": "new",
+      "description": "Configure parameter values that control how Collaboration Messaging processes outbound messages using a Redwood page.",
+      "opt_in_required": true,
+      "feature_id": "finance::redwood_collaboration_messaging_configuration"
+    },
+    {
+      "feature_name": "Standalone Selling Price Repository Population Using a REST API",
+      "change_type": "enhanced",
+      "description": "Revised key resources for populating the Standalone Selling Price Repository using a REST API.",
+      "opt_in_required": false,
+      "feature_id": "finance::standalone_selling_price_repository_population_using_a_rest_api"
+    },
+    {
+      "feature_name": "Automated Revenue Recognition for Sales Invoices with Prepayment Applications",
+      "change_type": "enhanced",
+      "description": "Revised key resources for automated revenue recognition for sales invoices with prepayment applications.",
+      "opt_in_required": false,
+      "feature_id": "finance::automated_revenue_recognition_for_sales_invoices_with_prepayment_applications"
+    },
+    {
+      "feature_name": "Legislative Updates for Fiscal Document Generation Layout supporting Brazil VAT Reform",
+      "change_type": "enhanced",
+      "description": "Revised key resources for legislative updates to support Brazil VAT reform.",
+      "opt_in_required": false,
+      "feature_id": "finance::legislative_updates_for_fiscal_document_generation_layout_supporting_brazil_vat_reform"
+    },
+    {
+      "feature_name": "E-Reporting for France",
+      "change_type": "enhanced",
+      "description": "Revised key resources for e-reporting in France.",
+      "opt_in_required": false,
+      "feature_id": "finance::e_reporting_for_france"
+    },
+    {
+      "feature_name": "Japanese Corporate Tax Schedule 16 Reports Compliance",
+      "change_type": "enhanced",
+      "description": "Revised key resources for Japanese corporate tax schedule 16 reports compliance.",
+      "opt_in_required": false,
+      "feature_id": "finance::japanese_corporate_tax_schedule_16_reports_compliance"
+    }
+  ],
+  "Projects": [
+    {
+      "feature_name": "Action History for Bill Transactions",
+      "change_type": "new",
+      "description": "A new user experience provides a detailed, chronological audit trail of all actions associated with bill transactions, making it easier to understand why transactions are in their current state or why specific actions have failed. This feature allows users to analyze bill transaction actions holistically, by user or action status.",
+      "opt_in_required": false,
+      "feature_id": "projects::action_history_for_bill_transactions"
+    },
+    {
+      "feature_name": "Invoice Grouping Rules",
+      "change_type": "new",
+      "description": "Define simple, reusable rules to group transactions into invoices based on combinations of common attributes, such as project and top task, allowing for more control over billing and alignment with customer preferences.",
+      "opt_in_required": false,
+      "feature_id": "projects::invoice_grouping_rules"
+    },
+    {
+      "feature_name": "Bill Transaction Creation on Cost Import",
+      "change_type": "enhanced",
+      "description": "For customers opted in to this feature, bill transactions are now automatically created for complex funding scenarios, such as when costs are funded by multiple contract lines or contracts, providing a complete and real-time view of amounts to be billed.",
+      "opt_in_required": true,
+      "feature_id": "projects::bill_transaction_creation_on_cost_import"
+    },
+    {
+      "feature_name": "Labor Costing by Project Role",
+      "change_type": "new",
+      "description": "Cost project labor hours using project role-based rates, enabling precise cost tracking and margin analysis by aligning actual labor costs with project roles used in planning and billing.",
+      "opt_in_required": false,
+      "feature_id": "projects::labor_costing_by_project_role"
+    },
+    {
+      "feature_name": "Alternate Labels for Home with Ask Oracle",
+      "change_type": "removed",
+      "description": "The Alternate Labels for Home with Ask Oracle feature has been removed, and its functionality is no longer available.",
+      "opt_in_required": false,
+      "feature_id": "projects::alternate_labels_for_home_with_ask_oracle"
+    }
+  ],
+  "HCM": [
+    {
+      "feature_name": "Generate Run Balance Enhancements",
+      "change_type": "enhanced",
+      "description": "The Generate Run Balances and Automate Generate Run Balances flows now allow submission for all dimensions of a single balance and make the Dimension Name parameter optional when a single balance is chosen, improving flexibility and efficiency of payroll calculations.",
+      "opt_in_required": false,
+      "feature_id": "hcm::generate_run_balance_enhancements"
+    },
+    {
+      "feature_name": "Control Access To Payroll Flow Corrective Actions Using Security",
+      "change_type": "new",
+      "description": "Administrators can grant an aggregate privilege to designated users to perform corrective actions on payroll flow tasks they did not initiate, reducing the need for individual group ownership configuration and speeding up corrective operations.",
+      "opt_in_required": false,
+      "feature_id": "hcm::control_access_to_payroll_flow_corrective_actions_using_security"
+    },
+    {
+      "feature_name": "Payroll Encumbrance and Liquidation",
+      "change_type": "new",
+      "description": "Introduces the ability to reserve funds for estimated payroll expenses before processing, providing better budget control, financial visibility, and alignment between workforce planning and finance.",
+      "opt_in_required": false,
+      "feature_id": "hcm::payroll_encumbrance_and_liquidation"
+    },
+    {
+      "feature_name": "View Costing Results for Transfer to Subledger Accounting and Reverse Transfer to Subledger Accounting Using Redwood",
+      "change_type": "new",
+      "description": "Adds a Redwood results page where users can directly view the outcomes of Transfer to Subledger Accounting and its reverse process, consolidating payroll costing information in one place.",
+      "opt_in_required": false,
+      "feature_id": "hcm::view_costing_results_for_transfer_to_subledger_accounting_and_reverse_transfer_to_subledger_accounting_using_redwood"
+    },
+    {
+      "feature_name": "Maximum Zero Cap for Payroll Deductions",
+      "change_type": "enhanced",
+      "description": "Allows a zero value in the Maximum Amount field for voluntary and pretax deductions to act as an absolute cap, preventing collection and recording any excess as arrears for new deduction elements.",
+      "opt_in_required": false,
+      "feature_id": "hcm::maximum_zero_cap_for_payroll_deductions"
+    },
+    {
+      "feature_name": "Automatic Final Close of Offer Assignments",
+      "change_type": "new",
+      "description": "When an offer assignment is end\u2011dated, the system automatically sets the Final Close Date and Last Standard Process Date to the termination date, ensuring payroll data aligns with workforce status.",
+      "opt_in_required": false,
+      "feature_id": "hcm::automatic_final_close_of_offer_assignments"
+    },
+    {
+      "feature_name": "Redwood Earnings and Deductions Page",
+      "change_type": "new",
+      "description": "Provides a single interface for administrators to review and manage all employee earnings and deductions, supporting date\u2011range or single\u2011date views and summarizing key details for quick identification.",
+      "opt_in_required": false,
+      "feature_id": "hcm::redwood_earnings_and_deductions_page"
+    },
+    {
+      "feature_name": "Redwood QuickPay and QuickPay Cycle Flows",
+      "change_type": "new",
+      "description": "Introduces QuickPay flows that enable rapid submission and management of payroll calculations for an individual employee, with edit capabilities on the Redwood Earnings and Deductions page and two pattern options for processing.",
+      "opt_in_required": false,
+      "feature_id": "hcm::redwood_quickpay_and_quickpay_cycle_flows"
+    },
+    {
+      "feature_name": "Redwood Flow Checklist - Rollback All Action",
+      "change_type": "enhanced",
+      "description": "The Rollback All action is now enabled only when the signed\u2011in user has permission to rollback at least one eligible task in the flow, improving security and preventing unauthorized rollbacks.",
+      "opt_in_required": false,
+      "feature_id": "hcm::redwood_flow_checklist_rollback_all_action"
+    }
+  ],
+  "Procurement": [
+    {
+      "feature_name": "Redwood: Register Suppliers with Trusted Data from Moody's",
+      "change_type": "new",
+      "description": "Added feature to register suppliers with trusted data from Moody's, which can help improve the accuracy of supplier information and reduce the risk of fraud.",
+      "opt_in_required": false,
+      "feature_id": "procurement::redwood_register_suppliers_with_trusted_data_from_moody_s"
+    },
+    {
+      "feature_name": "Redwood: Set Up Purchasing",
+      "change_type": "enhanced",
+      "description": "Moved feature from Purchasing to Common Procurement, which can help streamline the purchasing process and improve user experience.",
+      "opt_in_required": false,
+      "feature_id": "procurement::redwood_set_up_purchasing"
+    },
+    {
+      "feature_name": "Integrate and Extend Procurement Using REST Resources",
+      "change_type": "enhanced",
+      "description": "Revised description of the feature to integrate and extend procurement using REST resources, which can help improve the flexibility and customizability of the procurement process.",
+      "opt_in_required": false,
+      "feature_id": "procurement::integrate_and_extend_procurement_using_rest_resources"
+    },
+    {
+      "feature_name": "AI Agent: Research Suppliers with AI",
+      "change_type": "enhanced",
+      "description": "Revised entire feature to research suppliers with AI, which can help improve the efficiency and effectiveness of the supplier research process.",
+      "opt_in_required": false,
+      "feature_id": "procurement::ai_agent_research_suppliers_with_ai"
+    },
+    {
+      "feature_name": "AI Agentic App: Sourcing Command Center",
+      "change_type": "enhanced",
+      "description": "Revised steps to enable and access the Sourcing Command Center, which can help improve the user experience and streamline the sourcing process.",
+      "opt_in_required": true,
+      "feature_id": "procurement::ai_agentic_app_sourcing_command_center"
+    },
+    {
+      "feature_name": "Author Contract Terms with AI Powered Word Add-In",
+      "change_type": "new",
+      "description": "Added feature to author contract terms with AI powered Word add-in, which can help improve the efficiency and accuracy of the contract authoring process.",
+      "opt_in_required": false,
+      "feature_id": "procurement::author_contract_terms_with_ai_powered_word_add_in"
+    },
+    {
+      "feature_name": "AI Agent: Configuration Advisor",
+      "change_type": "new",
+      "description": "Added feature to use an AI agent to help identify the optimal configuration for a configured item, which can help improve the efficiency and accuracy of the configuration process.",
+      "opt_in_required": true,
+      "feature_id": "procurement::ai_agent_configuration_advisor"
+    },
+    {
+      "feature_name": "Redwood: Manage Configured Items and Review Their Structures",
+      "change_type": "new",
+      "description": "Added feature to manage configured items and review their structures, which can help improve the efficiency and accuracy of the configuration process.",
+      "opt_in_required": true,
+      "feature_id": "procurement::redwood_manage_configured_items_and_review_their_structures"
+    },
+    {
+      "feature_name": "Redwood: Enable Supply Chain Orchestration's Redesigned Landing Page",
+      "change_type": "new",
+      "description": "Added feature to enable Supply Chain Orchestration's redesigned landing page, which can help improve the user experience and streamline the supply chain management process.",
+      "opt_in_required": true,
+      "feature_id": "procurement::redwood_enable_supply_chain_orchestration_s_redesigned_landing_page"
+    }
+  ],
+  "Manufacturing": [
+    {
+      "feature_name": "Inherit Phantom Operations in Parent Assembly Work Order",
+      "change_type": "enhanced",
+      "description": "Phantom operations are now inherited from parent assemblies to child work orders, improving visibility and planning. Updated tips and considerations guide users on the behavior.",
+      "opt_in_required": false,
+      "feature_id": "manufacturing::inherit_phantom_operations_in_parent_assembly_work_order"
+    },
+    {
+      "feature_name": "Redwood: Complete an Item Multiple Times in a Discrete Manufacturing Work Order",
+      "change_type": "enhanced",
+      "description": "Allows the same item to be completed multiple times within a discrete manufacturing work order. Feature category changed to Opt\u2011In and steps to enable are provided.",
+      "opt_in_required": true,
+      "feature_id": "manufacturing::redwood_complete_an_item_multiple_times_in_a_discrete_manufacturing_work_order"
+    },
+    {
+      "feature_name": "AI Agentic App: Production Shift Operations Workspace",
+      "change_type": "new",
+      "description": "Introduces an AI\u2011driven assistant for managing production shift operations within the workspace, enhancing decision support. Available as a new feature in update 26B.",
+      "opt_in_required": false,
+      "feature_id": "manufacturing::ai_agentic_app_production_shift_operations_workspace"
+    },
+    {
+      "feature_name": "Redwood: Manage Configured Items and Review Their Structures",
+      "change_type": "new",
+      "description": "Provides a redesigned page to view and manage configured items, including sales and complete structures, with generative AI for description updates. Feature must be enabled via the Opt\u2011In UI.",
+      "opt_in_required": true,
+      "feature_id": "manufacturing::redwood_manage_configured_items_and_review_their_structures"
+    },
+    {
+      "feature_name": "Redwood: Enable Supply Chain Orchestration Redesigned Landing Page",
+      "change_type": "new",
+      "description": "Adds a refreshed landing page for Supply Chain Orchestration, giving quick access to supply requests and related actions. Improves navigation and monitoring of supply activities.",
+      "opt_in_required": false,
+      "feature_id": "manufacturing::redwood_enable_supply_chain_orchestration_redesigned_landing_page"
+    },
+    {
+      "feature_name": "AI Agent: Configuration Advisor",
+      "change_type": "new",
+      "description": "An AI agent that suggests optimal configurations for items based on input criteria, helping CSRs deliver faster, accurate recommendations. Available as a new capability in this release.",
+      "opt_in_required": false,
+      "feature_id": "manufacturing::ai_agent_configuration_advisor"
+    }
+  ]
+}

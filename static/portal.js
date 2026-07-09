@@ -841,6 +841,10 @@ function tgStartProgress(current, total, filename) {
   tgElapsedSecs = 0;
   _showCards('tg', 'progress');
   ['tg-pstep-parsing','tg-pstep-analyzing','tg-pstep-generating','tg-pstep-building'].forEach(id => _setStep(id, null));
+  const tgBar = document.getElementById('tg-progress-bar');
+  if (tgBar) tgBar.style.width = '0%';
+  const tgPctEl = document.getElementById('tg-progress-pct');
+  if (tgPctEl) tgPctEl.textContent = '0%';
 
   // Update card title to show batch info (no inline elapsed — it has its own element)
   const cardTitle = document.querySelector('#tg-progress-state .card-title');
@@ -1635,6 +1639,10 @@ function iaStartProgress() {
   iaElapsedSecs = 0;
   _showCards('ia', 'progress');
   ['ia-pstep-analyzing','ia-pstep-generating','ia-pstep-building'].forEach(id => _setStep(id, null));
+  const iaBar = document.getElementById('ia-progress-bar');
+  if (iaBar) iaBar.style.width = '0%';
+  const iaPctEl = document.getElementById('ia-progress-pct');
+  if (iaPctEl) iaPctEl.textContent = '0%';
 
   iaElapsedInterval = setInterval(() => {
     iaElapsedSecs++;
@@ -2433,6 +2441,10 @@ function vcStartProgress() {
   vcElapsedSecs = 0;
   _showCards('vc', 'progress');
   ['vc-pstep-extracting','vc-pstep-analyzing','vc-pstep-consolidating','vc-pstep-building'].forEach(id => _setStep(id, null));
+  const vcBar = document.getElementById('vc-progress-bar');
+  if (vcBar) vcBar.style.width = '0%';
+  const vcPctEl = document.getElementById('vc-progress-pct');
+  if (vcPctEl) vcPctEl.textContent = '0%';
   vcElapsedInterval = setInterval(() => {
     vcElapsedSecs++;
     const el = document.getElementById('vc-elapsed');

@@ -316,27 +316,23 @@ def _struct_feature_call_anthropic(user_prompt: str) -> Optional[str]:
 
 def _struct_feature_call_cascade(user_prompt: str) -> Optional[str]:
     """Fallback: first working provider from the general cascade (skips anthropic,
-    already tried). Returns raw text or None."""
+    already tried). Returns raw text or None.
+
+    Uses core/test_generator.py's create_ai_client() — the same client factory
+    every other provider call in the codebase goes through — instead of a
+    private base_urls mapping. That private copy (code-review finding,
+    2026-07-09) omitted the default_headers create_ai_client sends for
+    openrouter, and would have silently drifted from the canonical mapping on
+    the next provider endpoint change."""
     try:
         from core.enterprise_provider import get_enterprise_providers
-        from core.test_generator import call_ai
-        import anthropic
-        from openai import OpenAI
+        from core.test_generator import call_ai, create_ai_client
 
         for prov, key, model in get_enterprise_providers():
             if prov in ("anthropic", "oci", "gemini"):
-                continue  # anthropic already tried; oci/gemini need bespoke clients
+                continue  # anthropic already tried; oci/gemini need bespoke clients/prompts
             try:
-                base_urls = {
-                    "groq":       "https://api.groq.com/openai/v1",
-                    "openrouter": "https://openrouter.ai/api/v1",
-                    "togetherai": "https://api.together.xyz/v1",
-                    "cerebras":   "https://api.cerebras.ai/v1",
-                    "openai":     None,
-                }
-                if prov not in base_urls:
-                    continue
-                client = OpenAI(api_key=key, base_url=base_urls[prov]) if base_urls[prov] else OpenAI(api_key=key)
+                client = create_ai_client(prov, key)
                 raw = call_ai(client, prov, model, _STRUCT_FEATURE_SYSTEM, user_prompt, max_tokens=4096)
                 if raw and raw.strip():
                     logger.info("[ReleaseIngester] Structured extraction via cascade fallback: %s", prov)

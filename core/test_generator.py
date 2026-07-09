@@ -4,8 +4,11 @@ Supports Anthropic, OpenAI, Oracle GenAI (OCI), and other LLM providers dynamica
 """
 
 import json
+import os
+import random
 import time
 import logging
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Callable
 
@@ -27,6 +30,83 @@ except ImportError:
     _DEBATE_AVAILABLE = False
 
 logger = logging.getLogger(__name__)
+
+# Bounded fan-out for independent per-chunk LLM calls in generate_test_cases()'s
+# two chunking loops. 4 keeps a typical 3-8 chunk job well within provider RPM
+# limits while still giving a real speedup over fully serial; reduced to 2 when
+# debate mode is on since that adds its own internal per-chunk ThreadPoolExecutor
+# fan-out across providers (core/debate_engine.py::get_debate_caller) that nests
+# with this one. Groq/Cerebras never use this — see _TIGHT_TPM_PROVIDERS inside
+# generate_test_cases(): their ~12,000 TPM cap has no token-aware limiter
+# anywhere in this codebase (core/cost_tracker.py only counts requests, not
+# tokens, and isn't wired into this loop), so concurrent chunks would multiply
+# effective TPM against a cap that's already been hit twice historically
+# (non-retryable 413s, worked around via static chunk-size shrinking — see
+# CHUNK_SIZE below). Those providers keep today's exact sequential behavior.
+_CHUNK_CONCURRENCY = int(os.environ.get("TESTGEN_CHUNK_CONCURRENCY", "4"))
+
+_TIGHT_TPM_PROVIDERS = {"groq", "cerebras"}
+
+
+def _effective_chunk_concurrency() -> int:
+    debate_on = os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes")
+    return 2 if debate_on else _CHUNK_CONCURRENCY
+
+
+def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model: str,
+                                  system_prompt: str, user_prompt: str, max_tokens: int,
+                                  allow_tight_tpm: bool) -> str:
+    """Try the chunk's primary provider first; if it's exhausted (not just a
+    transient blip _call_with_retry can already fix), fall through to the next
+    available enterprise provider instead of dropping the whole chunk.
+
+    Incident (2026-07-09): Gemini's free tier caps at 20 requests/day and
+    Groq's free tier caps at 100,000 tokens/day — both real, both hit mid-job
+    on real runs. Once exhausted, every remaining chunk logged
+    "Chunk N failed: 429 ... Skipping" and was silently dropped, degrading a
+    148-test-case job by ~15 chunks with no fallback attempted. This closes
+    that gap at the chunk level (the existing app.py cascade only picks one
+    provider for the whole job up front).
+
+    allow_tight_tpm=False (used under concurrent dispatch) excludes
+    Groq/Cerebras from the fallback pool so a burst of same-moment chunk
+    failures can't fan out concurrent calls against their TPM-capped free
+    tier — mirrors the _TIGHT_TPM_PROVIDERS exclusion already used for the
+    outer dispatch decision.
+    """
+    from .enterprise_provider import get_enterprise_providers, mark_provider_failure, is_provider_circuit_broken
+
+    tried = {provider.lower()}
+    last_err = None
+
+    if not is_provider_circuit_broken(provider):
+        try:
+            return _call_with_retry(lambda: call_fn(client, provider, model, system_prompt, user_prompt, max_tokens=max_tokens))
+        except Exception as primary_err:
+            mark_provider_failure(provider, str(primary_err))
+            last_err = primary_err
+    else:
+        logger.info(f"[TestGen] {provider} already circuit-broken this job — skipping straight to fallback")
+
+    for fb_provider, fb_key, fb_model in get_enterprise_providers():
+        fb_lower = fb_provider.lower()
+        if fb_lower in tried or (not allow_tight_tpm and fb_lower in _TIGHT_TPM_PROVIDERS):
+            continue
+        tried.add(fb_lower)
+        try:
+            fb_client = create_ai_client(fb_provider, fb_key)
+        except Exception as e:
+            logger.warning(f"[TestGen] Chunk fallback: could not build client for {fb_provider}: {e}")
+            continue
+        logger.info(f"[TestGen] Chunk fallback: {provider} exhausted, retrying with {fb_provider}...")
+        try:
+            return _call_with_retry(lambda: call_fn(fb_client, fb_provider, fb_model, system_prompt, user_prompt, max_tokens=max_tokens))
+        except Exception as fb_err:
+            mark_provider_failure(fb_provider, str(fb_err))
+            last_err = fb_err
+            continue
+
+    raise last_err or RuntimeError(f"No fallback provider available ({provider} circuit-broken, none configured)")
 
 # ─── Oracle Module Context — loaded from data/oracle_modules.json ───────────
 
@@ -277,7 +357,19 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
                 {"role": "user", "content": user_prompt},
             ],
         )
-        return response.choices[0].message.content
+        content = response.choices[0].message.content
+        if content is None:
+            # OpenAI-compatible providers can return a technically-successful
+            # response with content=None (observed live: Cerebras under
+            # 429-storm load; also possible on a tool-call-only or
+            # content-filtered completion). Raising here — instead of
+            # returning None — means every caller gets one consistent,
+            # catchable failure mode instead of each one needing its own
+            # None-guard before using the string (a direct caller crashed on
+            # this exact case: core/scenario_builder.py's re.search(raw)).
+            finish_reason = getattr(response.choices[0], "finish_reason", "unknown")
+            raise RuntimeError(f"{provider} returned empty content (finish_reason={finish_reason})")
+        return content
 
     elif provider == "oci":
         oci_config = client["__oci_config__"]
@@ -353,7 +445,7 @@ def _repair_truncated_json(text: str) -> str:
 
 
 def _parse_json_with_recovery(raw: str, client, provider: str, model: str, system_prompt: str, max_tokens: int,
-                               user_prompt: str = None) -> dict:
+                               user_prompt: str = None, list_wrap_key: str = None) -> dict:
     """Parse JSON from AI response, with truncation repair and one recovery attempt.
 
     `user_prompt`, if given, is the original prompt (schema + source material) and is
@@ -361,24 +453,32 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
     "fix your JSON" instruction with no schema or source data, so the model has nothing
     to reconstruct from and returns a technically-valid-but-empty object that silently
     passes json.loads() (confirmed live: this wiped out an entire FDD synthesis pass).
+
+    `list_wrap_key`, if given, names the schema key a bare top-level JSON array should
+    be wrapped under (e.g. "test_cases") — pass this ONLY when a bare array is a
+    genuinely plausible response shape for this call's schema. Leaving it None means an
+    unexpected array raises and triggers the recovery call, instead of silently
+    succeeding with every other schema key defaulted to empty (confirmed live: an
+    impact-analysis call that got a bare array back used to silently wrap as
+    {"test_cases": [...]}, so impacted_modules/executive_summary/etc all came back
+    empty with no error and no recovery attempt — code-review finding, 2026-07-09).
     """
     def _ensure_dict(parsed, source: str):
         """json.loads() happily returns a list/str/int if that's what the
         model emitted — the -> dict return type here was never actually
-        enforced. Callers (e.g. test_generator.py's chunk loop) call
-        .get("test_cases", []) on the result assuming a dict, and crash with
-        an unhandled AttributeError one or more lines past this function's
-        own try/except when a top-level array comes back instead. Caught
-        live during Phase-3-knowledge-layer verification testing. Wrap a
-        bare list as {"test_cases": [...]} — the one schema shape actually
-        seen in practice from this failure mode — and raise for anything
-        else so it surfaces as a normal, catchable parse failure instead of
-        a downstream crash."""
+        enforced. Callers call .get(...) on the result assuming a dict, and
+        crash with an unhandled AttributeError one or more lines past this
+        function's own try/except when a top-level array comes back instead.
+        Wrap a bare list under list_wrap_key when the caller says that shape
+        is plausible for its schema; raise for anything else (including a
+        list when no list_wrap_key was given) so it surfaces as a normal,
+        catchable parse failure — and triggers the recovery call — instead
+        of a downstream crash or a silently wrong-shaped success."""
         if isinstance(parsed, dict):
             return parsed
-        if isinstance(parsed, list):
-            logger.warning(f"[{source}] Model returned a top-level JSON array instead of an object — wrapping as {{'test_cases': [...]}}")
-            return {"test_cases": parsed}
+        if isinstance(parsed, list) and list_wrap_key:
+            logger.warning(f"[{source}] Model returned a top-level JSON array instead of an object — wrapping as {{'{list_wrap_key}': [...]}}")
+            return {list_wrap_key: parsed}
         raise ValueError(f"[{source}] Expected a JSON object, got {type(parsed).__name__}")
 
     # OpenAI-compatible providers can return message.content=None on a
@@ -395,9 +495,11 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
         if not clean:
             raise json.JSONDecodeError("empty AI response", "", 0)
         return _ensure_dict(json.loads(clean), "initial-parse")
-    except json.JSONDecodeError as e:
-        # Try to repair truncated JSON (common when response hits token limit)
-        if "Unterminated" in str(e) or "Expecting" in str(e):
+    except (json.JSONDecodeError, ValueError) as e:
+        # Truncation repair only makes sense for a genuine parse error, not a
+        # correctly-parsed-but-wrong-shape response (a ValueError from
+        # _ensure_dict) — either way, fall through to the recovery call below.
+        if isinstance(e, json.JSONDecodeError) and ("Unterminated" in str(e) or "Expecting" in str(e)):
             logger.warning(f"JSON truncated ({e}). Attempting repair...")
             try:
                 repaired = _repair_truncated_json(clean)
@@ -406,7 +508,7 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
                 return result
             except Exception:
                 pass
-        logger.warning("JSON parse failed. Attempting one recovery call...")
+        logger.warning(f"JSON parse failed ({e}). Attempting one recovery call...")
         if user_prompt:
             recovery_prompt = (
                 user_prompt + "\n\nYour previous response to this exact prompt was not valid JSON. "
@@ -422,7 +524,13 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
 
 
 def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> str:
-    """Retry wrapper with exponential backoff."""
+    """Retry wrapper with exponential backoff.
+
+    Jitter (±20-30%) is applied unconditionally, not just under concurrency
+    — harmless for a single serial call, and it's what keeps multiple
+    concurrent chunk workers (see _CHUNK_CONCURRENCY) from retrying in
+    lockstep against the same fixed [5, 15, 45] schedule after a shared
+    rate-limit event."""
     if backoff is None:
         backoff = [5, 15, 45]
     last_error = None
@@ -433,8 +541,8 @@ def _call_with_retry(fn: Callable, retries: int = 3, backoff: list = None) -> st
             last_error = e
             err_str = str(e).lower()
             if "rate_limit" in err_str or "429" in err_str or "503" in err_str:
-                wait = backoff[min(attempt, len(backoff) - 1)]
-                logger.warning(f"Rate limit / server error on attempt {attempt + 1}. Retrying in {wait}s...")
+                wait = backoff[min(attempt, len(backoff) - 1)] * random.uniform(0.8, 1.3)
+                logger.warning(f"Rate limit / server error on attempt {attempt + 1}. Retrying in {wait:.1f}s...")
                 time.sleep(wait)
             else:
                 raise
@@ -1294,7 +1402,6 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
     # size gets a hard, non-retryable 413 (the retry loop can't help; the
     # request itself is the problem). Providers with tight per-minute token
     # ceilings get smaller chunks so requests actually fit.
-    _TIGHT_TPM_PROVIDERS = {"groq", "cerebras"}
     CHUNK_SIZE = 2 if provider.lower() in _TIGHT_TPM_PROVIDERS else 3
 
     all_test_cases: list = []
@@ -1347,14 +1454,17 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             else:
                 expanded_sections.append(sec)
 
-        for sec in expanded_sections:
+        def _process_section(sec: dict) -> dict:
+            """Generate test cases for one document section. Returns a result
+            dict instead of mutating shared state directly — safe to call from
+            a worker thread. See _CHUNK_CONCURRENCY dispatch below; this same
+            function is also called directly (no thread pool) for
+            _TIGHT_TPM_PROVIDERS, so there is exactly one implementation of
+            this logic regardless of dispatch mode."""
             sec_name = sec.get("section_name", "")
             sec_content = sec.get("content", "")
             l2 = sec.get("l2_process", sec_name)
-            if not sec_content.strip():
-                continue
 
-            # Build a minimal requirements dict from section content
             sec_reqs = {
                 "module": detected_module,
                 "oracle_release": detected_release,
@@ -1366,7 +1476,13 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 ],
             }
 
-            tc_id_start = len(all_test_cases) + len(custom_tcs) + 1
+            # tc_id_start only seeds the *suggested* TC-ID text inside the
+            # prompt — every case gets renumbered sequentially once the whole
+            # function completes (see the tc_id assignment loop below), so a
+            # static per-worker value is safe here instead of reading the
+            # (concurrently-mutated, if this runs in a pool) shared
+            # all_test_cases length.
+            tc_id_start = 1
             user_prompt = _build_chunk_prompt(
                 detected_module, detected_release, sec_reqs,
                 tc_id_start, module_prefix, kb_block,
@@ -1379,20 +1495,19 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             if progress_cb:
                 progress_cb(f"Generating test cases for section '{sec_name}'...")
 
-            def _call(up=user_prompt, sp=system_prompt):
-                return call_ai(client, provider, model, sp, up, max_tokens=8192)
-
-            _chunks_attempted += 1
             try:
-                raw = _call_with_retry(_call)
-                result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt)
+                raw = _call_with_provider_fallback(
+                    call_ai, client, provider, model, system_prompt, user_prompt,
+                    max_tokens=8192, allow_tight_tpm=not _section_concurrent_ok,
+                )
+                result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
             except Exception as e:
-                logger.warning(f"[TestGen] Section '{sec_name}' failed: {e}. Skipping.")
-                _chunks_failed += 1
-                _failed_frs.extend(sec_reqs["functional_requirements"])
-                continue
+                logger.warning(f"[TestGen] Section '{sec_name}' failed on all providers: {e}. Skipping.")
+                return {"ok": False, "tcs": [], "scenarios": [], "sec_name": sec_name,
+                        "failed_frs": sec_reqs["functional_requirements"]}
 
             tcs = result.get("test_cases", [])
+            failed_frs: list = []
 
             # Top-up if fewer than mandate count
             mandate_count = len(test_type_mandate) if test_type_mandate else 5
@@ -1407,17 +1522,17 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 try:
                     def _topup(up=topup_prompt, sp=system_prompt):
                         return call_ai(client, provider, model, sp, up, max_tokens=8192)
-                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt)
+                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
                     tcs += tr.get("test_cases", [])
                 except Exception as e:
                     logger.warning(f"[TestGen] Top-up for '{sec_name}' failed: {e}")
                     # Partial failure: the section produced SOME cases but the top-up
                     # for the shortfall died. Without this, these FRs were invisible
                     # to the retry-failed endpoint (the outer except never fired), so
-                    # under-covered sections could never be retried. Not counted in
-                    # _chunks_failed — the chunk didn't wholly fail.
+                    # under-covered sections could never be retried. Not counted as a
+                    # hard failure — the chunk didn't wholly fail.
                     if len(tcs) < mandate_count:
-                        _failed_frs.extend(sec_reqs["functional_requirements"])
+                        failed_frs.extend(sec_reqs["functional_requirements"])
 
             for tc in tcs:
                 tc.setdefault("created_date", today)
@@ -1431,11 +1546,54 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 tc.setdefault("client_specific", "NO")
                 tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
                 tc.setdefault("coverage_status", "OK")
-                all_test_cases.append(tc)
 
-            all_scenarios.extend(result.get("test_scenarios", []))
-            if tcs:
-                sections_covered.add(sec_name)
+            return {"ok": True, "tcs": tcs, "scenarios": result.get("test_scenarios", []),
+                    "sec_name": sec_name, "failed_frs": failed_frs}
+
+        # Empty-content sections were `continue`d (never attempted) in the
+        # original loop — filter them out before dispatch so they're excluded
+        # from _chunks_attempted exactly as before.
+        _section_work_items = [sec for sec in expanded_sections if sec.get("content", "").strip()]
+        _section_concurrent_ok = provider.lower() not in _TIGHT_TPM_PROVIDERS
+
+        if _section_concurrent_ok and len(_section_work_items) > 1:
+            _max_workers = min(len(_section_work_items), _effective_chunk_concurrency())
+            with ThreadPoolExecutor(max_workers=_max_workers) as pool:
+                _futures = {pool.submit(_process_section, item): idx
+                            for idx, item in enumerate(_section_work_items)}
+                section_results = [None] * len(_section_work_items)
+                for fut in as_completed(_futures):
+                    idx = _futures[fut]
+                    try:
+                        section_results[idx] = fut.result()
+                    except Exception as e:
+                        # Belt-and-suspenders: _process_section already catches its
+                        # own exceptions and returns ok=False, but mirror
+                        # debate_engine.py's per-future isolation in case of a
+                        # truly unexpected error (e.g. a bug in the worker itself)
+                        # so one bad future never kills the rest of the batch.
+                        logger.warning(f"[TestGen] Section worker raised unexpectedly: {e}")
+                        section_results[idx] = {
+                            "ok": False, "tcs": [], "scenarios": [],
+                            "sec_name": _section_work_items[idx].get("section_name", ""),
+                            "failed_frs": [],
+                        }
+        else:
+            # Sequential fallback — used for Groq/Cerebras (TPM-capped) and for
+            # jobs with 0-1 sections where a thread pool has nothing to gain.
+            # Calls the exact same worker function as the concurrent path.
+            section_results = [_process_section(item) for item in _section_work_items]
+
+        for outcome in section_results:
+            _chunks_attempted += 1
+            if not outcome["ok"]:
+                _chunks_failed += 1
+            _failed_frs.extend(outcome["failed_frs"])
+            for tc in outcome["tcs"]:
+                all_test_cases.append(tc)
+            all_scenarios.extend(outcome["scenarios"])
+            if outcome["tcs"]:
+                sections_covered.add(outcome["sec_name"])
 
     else:
         # ── FR-based chunking (original behaviour) ─────────────────────────
@@ -1463,8 +1621,16 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
 
         logger.info(f"[TestGen] FR-based multi-pass: {len(chunks)} chunk(s) for {len(all_frs)} FRs")
 
-        for idx, chunk in enumerate(chunks):
-            tc_id_start = len(all_test_cases) + len(custom_tcs) + 1
+        def _process_fr_chunk(idx: int, chunk: dict) -> dict:
+            """Generate test cases for one FR chunk. Returns a result dict
+            instead of mutating shared state directly — same rationale and
+            dispatch pattern as _process_section above."""
+            # Cosmetic-only suggested TC-ID seed for the prompt text (see the
+            # identical note in _process_section) — index-spaced so numbers
+            # don't visually collide across chunks in the prompt, but nothing
+            # downstream depends on this being accurate; real IDs are assigned
+            # sequentially after the whole function completes.
+            tc_id_start = 1 + idx * 100
             sec_name = chunk.get("section_name", "")
             chunk_reqs = {
                 **{k: v for k, v in requirements.items() if k not in ("functional_requirements", "business_processes", "_raw_text", "_doc_sections")},
@@ -1475,7 +1641,8 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 # Integration cases, the document's own explicit test
                 # scenarios, and named variant families are mandated once
                 # (first chunk) — repeating them in every chunk would
-                # generate duplicates.
+                # generate duplicates. Index-based, not output-based, so this
+                # stays correct regardless of dispatch order under concurrency.
                 chunk_reqs.pop("integrations", None)
                 chunk_reqs.pop("explicit_test_scenarios", None)
                 chunk_reqs.pop("variant_families", None)
@@ -1494,23 +1661,25 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             # Debate-aware call: when ENABLE_DEBATE_MODE=true, runs parallel
             # generation + cross-critique + synthesis across providers.
             # Falls back to plain call_ai when debate is off or unavailable.
-            _chunk_call_ai = (
-                _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=8192)
-                if _DEBATE_AVAILABLE else call_ai
-            )
-
-            def _call(up=user_prompt, sp=system_prompt):
-                return _chunk_call_ai(client, provider, model, sp, up, max_tokens=8192)
-
-            _chunks_attempted += 1
+            # Note: this is its own internal ThreadPoolExecutor fan-out
+            # (core/debate_engine.py) that nests with this function's own
+            # dispatch — see _effective_chunk_concurrency's debate-mode note.
+            # Debate mode already fans out across providers internally (parallel
+            # generation + cross-critique) so it gets its own resilience; only
+            # the plain path gets the sequential provider-fallback wrapper.
             try:
-                raw = _call_with_retry(_call)
-                chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt)
+                if _DEBATE_AVAILABLE and os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes"):
+                    _chunk_call_ai = _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=8192)
+                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192))
+                else:
+                    raw = _call_with_provider_fallback(
+                        call_ai, client, provider, model, system_prompt, user_prompt,
+                        max_tokens=8192, allow_tight_tpm=not _fr_concurrent_ok,
+                    )
+                chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
             except Exception as e:
-                logger.warning(f"[TestGen] Chunk {idx+1} failed: {e}. Skipping.")
-                _chunks_failed += 1
-                _failed_frs.extend(chunk["functional_requirements"])
-                continue
+                logger.warning(f"[TestGen] Chunk {idx+1} failed on all providers: {e}. Skipping.")
+                return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": chunk["functional_requirements"]}
 
             types_per_fr = len(test_type_mandate) if test_type_mandate else 5
             # Reused FRs get one fewer case (Positive comes from the KB, not AI)
@@ -1520,6 +1689,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
             ) if not test_type_mandate else 0
             expected = len(chunk["functional_requirements"]) * types_per_fr - reused_in_chunk
             got = len(chunk_result.get("test_cases", []))
+            failed_frs: list = []
             if got < expected:
                 logger.info(f"[TestGen] Chunk {idx+1} got {got}/{expected} — top-up")
                 covered = {tc.get("requirement_id", "") for tc in chunk_result.get("test_cases", [])}
@@ -1535,7 +1705,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 try:
                     def _topup(up=topup_prompt, sp=system_prompt):
                         return call_ai(client, provider, model, sp, up, max_tokens=8192)
-                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt)
+                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
                     chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
                     chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
                     logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
@@ -1543,9 +1713,8 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     logger.warning(f"[TestGen] Top-up failed: {e}")
                     # Partial failure: `missing` is exactly the FRs the initial call
                     # left uncovered — record them so the retry-failed endpoint can
-                    # regenerate just those. Previously this path logged and moved on,
-                    # leaving under-covered FRs permanently invisible to retry.
-                    _failed_frs.extend(missing)
+                    # regenerate just those.
+                    failed_frs.extend(missing)
 
             for tc in chunk_result.get("test_cases", []):
                 tc.setdefault("created_date", today)
@@ -1559,8 +1728,37 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 tc.setdefault("client_specific", "NO")
                 tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
                 tc.setdefault("coverage_status", "OK")
+
+            return {"ok": True, "tcs": chunk_result.get("test_cases", []),
+                    "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
+
+        _fr_concurrent_ok = provider.lower() not in _TIGHT_TPM_PROVIDERS
+        if _fr_concurrent_ok and len(chunks) > 1:
+            _max_workers = min(len(chunks), _effective_chunk_concurrency())
+            with ThreadPoolExecutor(max_workers=_max_workers) as pool:
+                _futures = {pool.submit(_process_fr_chunk, idx, chunk): idx
+                            for idx, chunk in enumerate(chunks)}
+                chunk_results = [None] * len(chunks)
+                for fut in as_completed(_futures):
+                    idx = _futures[fut]
+                    try:
+                        chunk_results[idx] = fut.result()
+                    except Exception as e:
+                        logger.warning(f"[TestGen] FR chunk worker raised unexpectedly: {e}")
+                        chunk_results[idx] = {"ok": False, "tcs": [], "scenarios": [], "failed_frs": []}
+        else:
+            # Sequential fallback — Groq/Cerebras (TPM-capped) and single-chunk
+            # jobs. Calls the exact same worker function as the concurrent path.
+            chunk_results = [_process_fr_chunk(idx, chunk) for idx, chunk in enumerate(chunks)]
+
+        for outcome in chunk_results:
+            _chunks_attempted += 1
+            if not outcome["ok"]:
+                _chunks_failed += 1
+            _failed_frs.extend(outcome["failed_frs"])
+            for tc in outcome["tcs"]:
                 all_test_cases.append(tc)
-            all_scenarios.extend(chunk_result.get("test_scenarios", []))
+            all_scenarios.extend(outcome["scenarios"])
 
     # ── Auto-synthesize scenarios if AI returned none ─────────────────────
     # The test-case prompt focuses the model on TCs; scenarios are often skipped.
@@ -1720,7 +1918,7 @@ Return ONLY this JSON (no markdown):
         def _call():
             return call_ai(client, provider, model, system_prompt, prompt, max_tokens=8192)
         raw = _call_with_retry(_call)
-        result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=prompt)
+        result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=prompt, list_wrap_key="test_cases")
         tcs = result.get("test_cases", [])
         for tc in tcs:
             tc["test_type"] = "Custom Design Decision"

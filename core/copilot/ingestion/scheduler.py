@@ -201,17 +201,16 @@ def run_source_verification_job() -> dict:
         catalog = SourceCatalog()
         targets = catalog.list_sources(status="approved") + catalog.list_sources(status="active")
         logger.info("[Scheduler] Starting source verification sweep — %d sources", len(targets))
-        for src in targets:
-            try:
-                result = catalog.verify_url(src["source_id"])
-                stats["checked"] += 1
-                if result.get("http_status") == 404:
-                    stats["newly_deprecated"] += 1
-                    logger.warning("[Scheduler] Source %s (%s) now returns 404 — auto-deprecated",
-                                    src["source_id"], src["root_url"])
-            except Exception as e:
-                stats["errors"] += 1
-                logger.warning("[Scheduler] verify_url failed for %s: %s", src.get("source_id"), e)
+        # verify_all() batches this into one catalog write at the end instead
+        # of one full-file rewrite per source (code-review finding, 2026-07-09).
+        result = catalog.verify_all([src["source_id"] for src in targets])
+        stats["checked"] = len(result["checked"])
+        stats["newly_deprecated"] = len(result["newly_deprecated"])
+        stats["errors"] = len(targets) - len(result["checked"])
+        for source_id in result["newly_deprecated"]:
+            src = catalog.get_source(source_id)
+            logger.warning("[Scheduler] Source %s (%s) now returns 404 — auto-deprecated",
+                            source_id, src["root_url"] if src else "?")
 
         duration = time.time() - start
         stats["duration_seconds"] = duration

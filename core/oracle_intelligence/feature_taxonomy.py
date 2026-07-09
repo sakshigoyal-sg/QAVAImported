@@ -69,6 +69,26 @@ def _overlap_score(a: set, b: set) -> float:
     return inter / max(1, len(a | b))
 
 
+def _containment_score(text_tokens: set, candidate_tokens: set) -> float:
+    """Asymmetric: what fraction of candidate_tokens' distinctive vocabulary
+    is covered by text_tokens. This is the right metric for match() — a long
+    free-text probe (e.g. a test case name + process fields) against a short,
+    specific feature name — where Jaccard wrongly sinks a real match below
+    threshold. Code-review regression (2026-07-09): _overlap_score's switch
+    to Jaccard was correct for register()'s short-name-vs-short-name dedup,
+    but match() reuses the same function for a structurally different
+    comparison. Worked example: an 8-token probe whose 3 shared words are
+    the ENTIRE distinctive vocabulary of a 5-token candidate scored 0.3 under
+    Jaccard (3/10, sunk by the probe's other 5 unrelated tokens) — below the
+    0.5 default threshold — versus 0.6 (3/5) under containment, correctly
+    reflecting that the candidate feature is fully described within the probe.
+    """
+    if not text_tokens or not candidate_tokens:
+        return 0.0
+    inter = len(text_tokens & candidate_tokens)
+    return inter / len(candidate_tokens)
+
+
 class FeatureTaxonomy:
     """Loads the taxonomy once per process; writes are locked + atomic."""
 
@@ -151,7 +171,7 @@ class FeatureTaxonomy:
             candidate_tokens = _tokens(entry["canonical_name"]) | {
                 t for alias in entry.get("aliases", []) for t in _tokens(alias)
             }
-            score = _overlap_score(text_tokens, candidate_tokens)
+            score = _containment_score(text_tokens, candidate_tokens)
             if score > best_score:
                 best_score = score
                 best = entry

@@ -22,9 +22,22 @@ and decide what to do with the result themselves.
 from __future__ import annotations
 
 import logging
+import time
 from typing import Optional
 
 logger = logging.getLogger(__name__)
+
+# Every call re-read and re-parsed the entire impact_analysis KB directory
+# from disk (80+ files today, append-only growth) — this is called on every
+# Config Workbook Reviewer run and every module-scoped Copilot query, with no
+# caching anywhere in the path (code-review finding, 2026-07-09). The KB is
+# append-only within a session, so a short TTL cache keyed by the same
+# (module, release) lookup this function already does is safe: a fresh impact
+# analysis becomes visible to this signal within _CACHE_TTL_SECONDS instead of
+# instantly, which is an acceptable tradeoff for a supplementary cross-feature
+# hint, not a required dependency.
+_CACHE_TTL_SECONDS = 120
+_entries_cache: dict = {}  # (lookup_module, release) -> (entries, cached_at)
 
 
 def get_pending_high_severity_changes(module: str, release: Optional[str] = None, max_results: int = 3) -> list:
@@ -49,12 +62,18 @@ def get_pending_high_severity_changes(module: str, release: Optional[str] = None
     canonical_module, _pillar = resolve_module(module)
     lookup_module = canonical_module or module
 
-    try:
-        kb = KnowledgeBase()
-        entries = kb.retrieve_impact_examples(lookup_module, release or "")
-    except Exception as e:
-        logger.debug("[CrossFeatureSignals] KB lookup failed: %s", e)
-        return []
+    cache_key = (lookup_module, release or "")
+    cached = _entries_cache.get(cache_key)
+    if cached and (time.time() - cached[1]) < _CACHE_TTL_SECONDS:
+        entries = cached[0]
+    else:
+        try:
+            kb = KnowledgeBase()
+            entries = kb.retrieve_impact_examples(lookup_module, release or "")
+            _entries_cache[cache_key] = (entries, time.time())
+        except Exception as e:
+            logger.debug("[CrossFeatureSignals] KB lookup failed: %s", e)
+            return []
 
     signals = []
     for entry in entries:
