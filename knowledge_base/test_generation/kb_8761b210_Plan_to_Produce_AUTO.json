@@ -1,0 +1,419 @@
+{
+  "kb_id": "8761b210",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:47:37.634659",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:47:37.634659",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "source_filename": "Plan to Produce — Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce — Coverage Gap Closure"
+  },
+  "keywords": [
+    "plan to produce",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Plan to Produce.",
+  "requirements": {
+    "process_name": "Plan to Produce — Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Production > Execute Production > Execute Production Subcontracting"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Production > Execute Production > Close Production"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Production > Manage Production Costs > Define Manufacturing Costs"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Production > Manage Production Costs > Collect Production Costs"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Production > Manage Production Costs > Collect Project Costs"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Production > Analyze Production > Analyze Production Performance"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Execute Subcontracting Production",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid production order exists",
+        "Subcontracting setup is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Execute Production Subcontracting",
+          "navigation_path": "Navigator > Production > Execute Production > Execute Production Subcontracting",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select production order",
+          "navigation_path": "",
+          "ui_element": "Production Order search",
+          "test_data": "Valid production order number",
+          "expected_result": "Production order details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter subcontracting details",
+          "navigation_path": "",
+          "ui_element": "Subcontractor field",
+          "test_data": "Valid subcontractor details",
+          "expected_result": "Subcontracting details saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit subcontracting request",
+          "navigation_path": "",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Subcontracting request submitted successfully"
+        }
+      ],
+      "expected_final_outcome": "Subcontracting production executed successfully",
+      "tc_id": "GAP-8761-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Execute Production > Execute Production Subcontracting",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Execute Production > Execute Production Subcontracting"
+      ]
+    },
+    {
+      "tc_name": "Close Production",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid production order exists",
+        "Production is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Close Production",
+          "navigation_path": "Navigator > Production > Execute Production > Close Production",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select production order",
+          "navigation_path": "",
+          "ui_element": "Production Order search",
+          "test_data": "Valid production order number",
+          "expected_result": "Production order details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Confirm close production",
+          "navigation_path": "",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Production closed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify production status",
+          "navigation_path": "",
+          "ui_element": "Production status field",
+          "test_data": "",
+          "expected_result": "Production status updated to 'Closed'"
+        }
+      ],
+      "expected_final_outcome": "Production closed successfully",
+      "tc_id": "GAP-8761-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Execute Production > Close Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Execute Production > Close Production"
+      ]
+    },
+    {
+      "tc_name": "Define Manufacturing Costs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid cost component exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Manufacturing Costs",
+          "navigation_path": "Navigator > Production > Manage Production Costs > Define Manufacturing Costs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Create cost component",
+          "navigation_path": "",
+          "ui_element": "Cost component field",
+          "test_data": "Valid cost component details",
+          "expected_result": "Cost component created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter cost details",
+          "navigation_path": "",
+          "ui_element": "Cost field",
+          "test_data": "Valid cost details",
+          "expected_result": "Cost details saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify cost component",
+          "navigation_path": "",
+          "ui_element": "Cost component search",
+          "test_data": "",
+          "expected_result": "Cost component displayed"
+        }
+      ],
+      "expected_final_outcome": "Manufacturing costs defined successfully",
+      "tc_id": "GAP-8761-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production Costs > Define Manufacturing Costs",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production Costs > Define Manufacturing Costs"
+      ]
+    },
+    {
+      "tc_name": "Collect Production Costs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid production order exists",
+        "Cost collection setup is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Collect Production Costs",
+          "navigation_path": "Navigator > Production > Manage Production Costs > Collect Production Costs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select production order",
+          "navigation_path": "",
+          "ui_element": "Production Order search",
+          "test_data": "Valid production order number",
+          "expected_result": "Production order details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Collect costs",
+          "navigation_path": "",
+          "ui_element": "Collect costs button",
+          "test_data": "",
+          "expected_result": "Costs collected successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify cost collection",
+          "navigation_path": "",
+          "ui_element": "Cost collection status field",
+          "test_data": "",
+          "expected_result": "Cost collection status updated"
+        }
+      ],
+      "expected_final_outcome": "Production costs collected successfully",
+      "tc_id": "GAP-8761-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production Costs > Collect Production Costs",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production Costs > Collect Production Costs"
+      ]
+    },
+    {
+      "tc_name": "Collect Project Costs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "Cost collection setup is complete"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Collect Project Costs",
+          "navigation_path": "Navigator > Production > Manage Production Costs > Collect Project Costs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project search",
+          "test_data": "Valid project details",
+          "expected_result": "Project details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Collect costs",
+          "navigation_path": "",
+          "ui_element": "Collect costs button",
+          "test_data": "",
+          "expected_result": "Costs collected successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify cost collection",
+          "navigation_path": "",
+          "ui_element": "Cost collection status field",
+          "test_data": "",
+          "expected_result": "Cost collection status updated"
+        }
+      ],
+      "expected_final_outcome": "Project costs collected successfully",
+      "tc_id": "GAP-8761-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production Costs > Collect Project Costs",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production Costs > Collect Project Costs"
+      ]
+    },
+    {
+      "tc_name": "Analyze Production Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid login credentials",
+        "Production data available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Production Performance page",
+          "navigation_path": "Navigator > Production > Analyze Production > Analyze Production Performance",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a production line",
+          "navigation_path": null,
+          "ui_element": "Production Line dropdown",
+          "test_data": "sample production line",
+          "expected_result": "Production line selected"
+        },
+        {
+          "step_no": 4,
+          "action": "View production performance metrics",
+          "navigation_path": null,
+          "ui_element": "Production Performance Metrics table",
+          "test_data": null,
+          "expected_result": "Metrics displayed correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Drill down into detailed performance data",
+          "navigation_path": null,
+          "ui_element": "Drill down link",
+          "test_data": null,
+          "expected_result": "Detailed data displayed"
+        }
+      ],
+      "expected_final_outcome": "Production performance analysis completed successfully",
+      "tc_id": "GAP-8761-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Analyze Production > Analyze Production Performance",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Analyze Production > Analyze Production Performance"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "kb_id": "9f792711",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:46:12.018776",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:46:12.018776",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.1-8b-instant",
+    "source_filename": "Order to Cash — Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash — Coverage Gap Closure"
+  },
+  "keywords": [
+    "order to cash",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Order to Cash.",
+  "requirements": {
+    "process_name": "Order to Cash — Coverage Gap Closure",
+    "module": "Order to Cash",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "/transportation-management/analytics/analytics"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "View Analyze Transportation Management Page",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must be logged in and have access to Transportation Management and Analytics functionality"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Access the Oracle Fusion Cloud Login Page",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is redirected to the application dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transportation Management",
+          "navigation_path": "Navigation > Trading Structure > Transportation Management",
+          "ui_element": "Transportation Management menu item",
+          "test_data": "",
+          "expected_result": "User is redirected to the Transportation Management overview page"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Analyze",
+          "navigation_path": "Transportation > Analyze",
+          "ui_element": "Analyze menu item",
+          "test_data": "",
+          "expected_result": "User is redirected to the Analyze dashboard"
+        },
+        {
+          "step_no": 4,
+          "action": "Click on an item in the Analyze dashboard (e.g., 'Analytics')",
+          "navigation_path": "/transportation-management/analytics/analytics",
+          "ui_element": "Analytics menu item",
+          "test_data": "",
+          "expected_result": "User is redirected to the Analyze Transportation Management page"
+        }
+      ],
+      "expected_final_outcome": "The Analyze Transportation Management page is displayed, showing relevant data and analytics",
+      "tc_id": "GAP-9f79-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "/transportation-management/analytics/analytics",
+      "taxonomy_l3": [
+        "Order to Cash > /transportation-management/analytics/analytics"
+      ]
+    }
+  ]
+}

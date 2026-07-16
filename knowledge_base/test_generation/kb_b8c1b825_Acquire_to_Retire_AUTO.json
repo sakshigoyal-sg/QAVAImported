@@ -1,0 +1,1703 @@
+{
+  "kb_id": "b8c1b825",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:36:31.556214",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:36:31.556214",
+  "usage_count": 0,
+  "meta": {
+    "module": "Acquire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "Acquire to Retire — Bulk Coverage Gap Closure",
+    "process_name": "Acquire to Retire — Coverage Gap Closure"
+  },
+  "keywords": [
+    "acquire to retire",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Acquire to Retire.",
+  "requirements": {
+    "process_name": "Acquire to Retire — Coverage Gap Closure",
+    "module": "Acquire to Retire",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Asset Lifecycle Management > Utilize Assets > Impair Assets"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Asset Lifecycle Management > Utilize Assets > Manage IT Assets"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Asset Lifecycle Management > Maintain Assets > Forecast Maintenance Requirements"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Asset Lifecycle Management > Maintain Assets > Establish Preventive Maintenance Schedule"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Asset Lifecycle Management > Maintain Assets > Establish Condition Based Maintenance Requirements"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Asset Lifecycle Management > Maintain Assets > Request Non-Scheduled Maintenance"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Asset Lifecycle Management > Maintain Assets > Schedule Maintenance and Repair"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Asset Lifecycle Management > Maintain Assets > Manage Asset Warranties"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Asset Lifecycle Management > Manage Customer Asset Information > Process Customer Asset Transactions"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Asset Lifecycle Management > Retire Assets > Initiate Asset Retirement"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Asset Lifecycle Management > Retire Assets > Record Asset Reinstatement"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Lease Management > Manage Leased Assets > Manage Lease Lifecycle"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Lease Management > Manage Leased Assets > Manage Lease Payments"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Lease Management > Manage Leased Assets > Process Lease Payments and Accruals"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify Test and Accept Asset Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is created",
+        "Asset is deployed"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the deployed asset",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Test and accept the asset",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Test and Accept button",
+          "test_data": "None",
+          "expected_result": "Asset is tested and accepted successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify asset status",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Asset Status field",
+          "test_data": "None",
+          "expected_result": "Asset status is updated to 'In Service'"
+        }
+      ],
+      "expected_final_outcome": "Asset is successfully tested and accepted",
+      "tc_id": "GAP-b8c1-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
+      ]
+    },
+    {
+      "tc_name": "Verify Manage Asset Deployment Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new asset deployment",
+          "navigation_path": "Navigator > Asset Management > Asset Deployments",
+          "ui_element": "Create button",
+          "test_data": "deployment details",
+          "expected_result": "New asset deployment is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign asset to deployment",
+          "navigation_path": "Navigator > Asset Management > Asset Deployments",
+          "ui_element": "Assign Asset button",
+          "test_data": "asset name",
+          "expected_result": "Asset is assigned to deployment successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify deployment status",
+          "navigation_path": "Navigator > Asset Management > Asset Deployments",
+          "ui_element": "Deployment Status field",
+          "test_data": "None",
+          "expected_result": "Deployment status is updated"
+        }
+      ],
+      "expected_final_outcome": "Asset deployment is successfully managed",
+      "tc_id": "GAP-b8c1-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment"
+      ]
+    },
+    {
+      "tc_name": "Verify Manage Asset Records Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is deployed"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the deployed asset",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update asset record",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Edit button",
+          "test_data": "updated asset details",
+          "expected_result": "Asset record is updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify updated asset record",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Asset Details page",
+          "test_data": "None",
+          "expected_result": "Updated asset record is reflected"
+        }
+      ],
+      "expected_final_outcome": "Asset record is successfully managed",
+      "tc_id": "GAP-b8c1-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Utilize Assets > Manage Asset Records",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      ]
+    },
+    {
+      "tc_name": "Verify Depreciate Assets Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is deployed and in service"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the deployed asset",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Run depreciation process",
+          "navigation_path": "Navigator > Asset Management > Depreciation",
+          "ui_element": "Run button",
+          "test_data": "None",
+          "expected_result": "Depreciation process is run successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify asset depreciation",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Asset Details page",
+          "test_data": "None",
+          "expected_result": "Asset depreciation is reflected in the asset record"
+        }
+      ],
+      "expected_final_outcome": "Asset is successfully depreciated",
+      "tc_id": "GAP-b8c1-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Utilize Assets > Depreciate Assets",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
+      ]
+    },
+    {
+      "tc_name": "Verify Impair Assets Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is deployed and in service"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Asset Management Dashboard",
+          "ui_element": "Asset Management Dashboard",
+          "test_data": "None",
+          "expected_result": "Asset Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the deployed asset",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Impair the asset",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Impair button",
+          "test_data": "impairment details",
+          "expected_result": "Asset is impaired successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify asset impairment",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Asset Details page",
+          "test_data": "None",
+          "expected_result": "Asset impairment is reflected in the asset record"
+        }
+      ],
+      "expected_final_outcome": "Asset is successfully impaired",
+      "tc_id": "GAP-b8c1-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Utilize Assets > Impair Assets",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Impair Assets"
+      ]
+    },
+    {
+      "tc_name": "Reconcile Asset Activities",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Management",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Assets link",
+          "test_data": "",
+          "expected_result": "Asset Management page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an asset",
+          "navigation_path": "Navigator > Asset Management > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset details page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Reconcile asset activities",
+          "navigation_path": "Navigator > Asset Management > Asset Activities",
+          "ui_element": "Reconcile button",
+          "test_data": "",
+          "expected_result": "Asset activities are reconciled successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify reconciliation result",
+          "navigation_path": "Navigator > Asset Management > Asset Activities",
+          "ui_element": "Reconciliation status",
+          "test_data": "",
+          "expected_result": "Reconciliation status is updated"
+        }
+      ],
+      "expected_final_outcome": "Asset activities are successfully reconciled and the status is updated",
+      "tc_id": "GAP-b8c1-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      ]
+    },
+    {
+      "tc_name": "Manage IT Assets",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "IT asset data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to IT Asset Management",
+          "navigation_path": "Navigator > Asset Management > IT Assets",
+          "ui_element": "IT Assets link",
+          "test_data": "",
+          "expected_result": "IT Asset Management page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new IT asset",
+          "navigation_path": "Navigator > Asset Management > IT Assets",
+          "ui_element": "Create button",
+          "test_data": "IT asset details",
+          "expected_result": "New IT asset is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign the IT asset to an employee",
+          "navigation_path": "Navigator > Asset Management > IT Assets",
+          "ui_element": "Assign button",
+          "test_data": "employee name",
+          "expected_result": "IT asset is assigned to the employee"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify IT asset assignment",
+          "navigation_path": "Navigator > Asset Management > IT Assets",
+          "ui_element": "Assignment status",
+          "test_data": "",
+          "expected_result": "IT asset is assigned to the employee"
+        }
+      ],
+      "expected_final_outcome": "IT asset is successfully created, assigned to an employee, and the assignment status is updated",
+      "tc_id": "GAP-b8c1-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Utilize Assets > Manage IT Assets",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Manage IT Assets"
+      ]
+    },
+    {
+      "tc_name": "Forecast Maintenance Requirements",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Maintenance",
+          "navigation_path": "Navigator > Maintenance > Forecast Maintenance",
+          "ui_element": "Forecast Maintenance link",
+          "test_data": "",
+          "expected_result": "Forecast Maintenance page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Select an asset to forecast maintenance",
+          "navigation_path": "Navigator > Maintenance > Forecast Maintenance",
+          "ui_element": "Asset selection field",
+          "test_data": "asset name",
+          "expected_result": "Asset details page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Run the forecast maintenance report",
+          "navigation_path": "Navigator > Maintenance > Forecast Maintenance",
+          "ui_element": "Run Report button",
+          "test_data": "",
+          "expected_result": "Forecast maintenance report is generated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify forecast maintenance requirements",
+          "navigation_path": "Navigator > Maintenance > Forecast Maintenance",
+          "ui_element": "Forecast maintenance requirements",
+          "test_data": "",
+          "expected_result": "Forecast maintenance requirements are displayed"
+        }
+      ],
+      "expected_final_outcome": "Forecast maintenance requirements are successfully generated and displayed",
+      "tc_id": "GAP-b8c1-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Forecast Maintenance Requirements",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Forecast Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Establish Service Level Agreements",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Maintenance",
+          "navigation_path": "Navigator > Maintenance > Service Level Agreements",
+          "ui_element": "Service Level Agreements link",
+          "test_data": "",
+          "expected_result": "Service Level Agreements page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new service level agreement",
+          "navigation_path": "Navigator > Maintenance > Service Level Agreements",
+          "ui_element": "Create button",
+          "test_data": "SLA details",
+          "expected_result": "New SLA is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign the SLA to an asset",
+          "navigation_path": "Navigator > Maintenance > Service Level Agreements",
+          "ui_element": "Assign button",
+          "test_data": "asset name",
+          "expected_result": "SLA is assigned to the asset"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify SLA assignment",
+          "navigation_path": "Navigator > Maintenance > Service Level Agreements",
+          "ui_element": "Assignment status",
+          "test_data": "",
+          "expected_result": "SLA is assigned to the asset"
+        }
+      ],
+      "expected_final_outcome": "Service level agreement is successfully created, assigned to an asset, and the assignment status is updated",
+      "tc_id": "GAP-b8c1-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      ]
+    },
+    {
+      "tc_name": "Establish Preventive Maintenance Schedule",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Maintenance",
+          "navigation_path": "Navigator > Maintenance > Preventive Maintenance",
+          "ui_element": "Preventive Maintenance link",
+          "test_data": "",
+          "expected_result": "Preventive Maintenance page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new preventive maintenance schedule",
+          "navigation_path": "Navigator > Maintenance > Preventive Maintenance",
+          "ui_element": "Create button",
+          "test_data": "schedule details",
+          "expected_result": "New schedule is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign the schedule to an asset",
+          "navigation_path": "Navigator > Maintenance > Preventive Maintenance",
+          "ui_element": "Assign button",
+          "test_data": "asset name",
+          "expected_result": "Schedule is assigned to the asset"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify schedule assignment",
+          "navigation_path": "Navigator > Maintenance > Preventive Maintenance",
+          "ui_element": "Assignment status",
+          "test_data": "",
+          "expected_result": "Schedule is assigned to the asset"
+        }
+      ],
+      "expected_final_outcome": "Preventive maintenance schedule is successfully created, assigned to an asset, and the assignment status is updated",
+      "tc_id": "GAP-b8c1-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Establish Preventive Maintenance Schedule",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Preventive Maintenance Schedule"
+      ]
+    },
+    {
+      "tc_name": "CBM Requirement Setup",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is created",
+        "Maintenance schedules are defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Maintenance page",
+          "navigation_path": "Navigator > Maintenance > Assets",
+          "ui_element": "Assets table",
+          "test_data": "asset name",
+          "expected_result": "Asset details are displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the asset",
+          "navigation_path": "Navigator > Maintenance > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset is found"
+        },
+        {
+          "step_no": 4,
+          "action": "Establish CBM requirement",
+          "navigation_path": "Navigator > Maintenance > Assets > Asset Details > Maintenance Requirements",
+          "ui_element": "Add CBM Requirement button",
+          "test_data": "CBM requirement details",
+          "expected_result": "CBM requirement is established"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify CBM requirement",
+          "navigation_path": "Navigator > Maintenance > Assets > Asset Details > Maintenance Requirements",
+          "ui_element": "CBM Requirements table",
+          "test_data": "CBM requirement details",
+          "expected_result": "CBM requirement is displayed"
+        }
+      ],
+      "expected_final_outcome": "Condition Based Maintenance requirement is successfully established for the asset",
+      "tc_id": "GAP-b8c1-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Establish Condition Based Maintenance Requirements",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Establish Condition Based Maintenance Requirements"
+      ]
+    },
+    {
+      "tc_name": "Non-Scheduled Maintenance Request",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is created",
+        "Maintenance personnel are defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Maintenance page",
+          "navigation_path": "Navigator > Maintenance > Assets",
+          "ui_element": "Assets table",
+          "test_data": "asset name",
+          "expected_result": "Asset details are displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the asset",
+          "navigation_path": "Navigator > Maintenance > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset is found"
+        },
+        {
+          "step_no": 4,
+          "action": "Request non-scheduled maintenance",
+          "navigation_path": "Navigator > Maintenance > Assets > Asset Details > Maintenance Requests",
+          "ui_element": "Create Maintenance Request button",
+          "test_data": "maintenance request details",
+          "expected_result": "Maintenance request is created"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify maintenance request",
+          "navigation_path": "Navigator > Maintenance > Assets > Asset Details > Maintenance Requests",
+          "ui_element": "Maintenance Requests table",
+          "test_data": "maintenance request details",
+          "expected_result": "Maintenance request is displayed"
+        }
+      ],
+      "expected_final_outcome": "Non-scheduled maintenance request is successfully created for the asset",
+      "tc_id": "GAP-b8c1-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Request Non-Scheduled Maintenance",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Request Non-Scheduled Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Resource Pool and Schedule Management",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Resource pools and schedules are defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Resource Pools page",
+          "navigation_path": "Navigator > Maintenance > Resource Pools",
+          "ui_element": "Resource Pools table",
+          "test_data": "resource pool name",
+          "expected_result": "Resource pool details are displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the resource pool",
+          "navigation_path": "Navigator > Maintenance > Resource Pools",
+          "ui_element": "Search field",
+          "test_data": "resource pool name",
+          "expected_result": "Resource pool is found"
+        },
+        {
+          "step_no": 4,
+          "action": "Update resource pool schedule",
+          "navigation_path": "Navigator > Maintenance > Resource Pools > Resource Pool Details > Schedule",
+          "ui_element": "Update Schedule button",
+          "test_data": "schedule details",
+          "expected_result": "Schedule is updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify resource pool schedule",
+          "navigation_path": "Navigator > Maintenance > Resource Pools > Resource Pool Details > Schedule",
+          "ui_element": "Schedule table",
+          "test_data": "schedule details",
+          "expected_result": "Schedule is displayed"
+        }
+      ],
+      "expected_final_outcome": "Resource pool and schedule are successfully managed",
+      "tc_id": "GAP-b8c1-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Resource Pools and Schedules"
+      ]
+    },
+    {
+      "tc_name": "Maintenance and Repair Scheduling",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is created",
+        "Maintenance schedules are defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Maintenance page",
+          "navigation_path": "Navigator > Maintenance > Assets",
+          "ui_element": "Assets table",
+          "test_data": "asset name",
+          "expected_result": "Asset details are displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the asset",
+          "navigation_path": "Navigator > Maintenance > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset is found"
+        },
+        {
+          "step_no": 4,
+          "action": "Schedule maintenance and repair",
+          "navigation_path": "Navigator > Maintenance > Assets > Asset Details > Maintenance Schedules",
+          "ui_element": "Create Maintenance Schedule button",
+          "test_data": "maintenance schedule details",
+          "expected_result": "Maintenance schedule is created"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify maintenance schedule",
+          "navigation_path": "Navigator > Maintenance > Assets > Asset Details > Maintenance Schedules",
+          "ui_element": "Maintenance Schedules table",
+          "test_data": "maintenance schedule details",
+          "expected_result": "Maintenance schedule is displayed"
+        }
+      ],
+      "expected_final_outcome": "Maintenance and repair are successfully scheduled for the asset",
+      "tc_id": "GAP-b8c1-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Schedule Maintenance and Repair",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Schedule Maintenance and Repair"
+      ]
+    },
+    {
+      "tc_name": "Maintenance Work Order Management",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Maintenance work orders are created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Maintenance Work Orders page",
+          "navigation_path": "Navigator > Maintenance > Work Orders",
+          "ui_element": "Work Orders table",
+          "test_data": "work order number",
+          "expected_result": "Work order details are displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the work order",
+          "navigation_path": "Navigator > Maintenance > Work Orders",
+          "ui_element": "Search field",
+          "test_data": "work order number",
+          "expected_result": "Work order is found"
+        },
+        {
+          "step_no": 4,
+          "action": "Update work order status",
+          "navigation_path": "Navigator > Maintenance > Work Orders > Work Order Details > Status",
+          "ui_element": "Update Status button",
+          "test_data": "status details",
+          "expected_result": "Status is updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify work order status",
+          "navigation_path": "Navigator > Maintenance > Work Orders > Work Order Details > Status",
+          "ui_element": "Status field",
+          "test_data": "status details",
+          "expected_result": "Status is displayed"
+        }
+      ],
+      "expected_final_outcome": "Maintenance work order is successfully managed",
+      "tc_id": "GAP-b8c1-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders"
+      ]
+    },
+    {
+      "tc_name": "Create Contract Maintenance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is created",
+        "Contract is created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Lifecycle Management",
+          "navigation_path": "Navigator > Asset Lifecycle Management",
+          "ui_element": "Asset Lifecycle Management link",
+          "test_data": "none",
+          "expected_result": "Asset Lifecycle Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for asset",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create contract maintenance",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Assets > Contract Maintenance",
+          "ui_element": "Create button",
+          "test_data": "contract details",
+          "expected_result": "Contract maintenance created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify contract maintenance",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Assets > Contract Maintenance",
+          "ui_element": "Contract maintenance details",
+          "test_data": "none",
+          "expected_result": "Contract maintenance details displayed"
+        }
+      ],
+      "expected_final_outcome": "Contract maintenance is created and verified successfully",
+      "tc_id": "GAP-b8c1-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Contract Maintenance"
+      ]
+    },
+    {
+      "tc_name": "Create Asset Warranty",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is created",
+        "Warranty details are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Lifecycle Management",
+          "navigation_path": "Navigator > Asset Lifecycle Management",
+          "ui_element": "Asset Lifecycle Management link",
+          "test_data": "none",
+          "expected_result": "Asset Lifecycle Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for asset",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create asset warranty",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Assets > Warranties",
+          "ui_element": "Create button",
+          "test_data": "warranty details",
+          "expected_result": "Asset warranty created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify asset warranty",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Assets > Warranties",
+          "ui_element": "Warranty details",
+          "test_data": "none",
+          "expected_result": "Warranty details displayed"
+        }
+      ],
+      "expected_final_outcome": "Asset warranty is created and verified successfully",
+      "tc_id": "GAP-b8c1-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Manage Asset Warranties",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Asset Warranties"
+      ]
+    },
+    {
+      "tc_name": "Create Maintenance Record",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset is created",
+        "Maintenance details are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Lifecycle Management",
+          "navigation_path": "Navigator > Asset Lifecycle Management",
+          "ui_element": "Asset Lifecycle Management link",
+          "test_data": "none",
+          "expected_result": "Asset Lifecycle Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for asset",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Assets",
+          "ui_element": "Search field",
+          "test_data": "asset name",
+          "expected_result": "Asset details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create maintenance record",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Assets > Maintenance Records",
+          "ui_element": "Create button",
+          "test_data": "maintenance details",
+          "expected_result": "Maintenance record created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify maintenance record",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Assets > Maintenance Records",
+          "ui_element": "Maintenance record details",
+          "test_data": "none",
+          "expected_result": "Maintenance record details displayed"
+        }
+      ],
+      "expected_final_outcome": "Maintenance record is created and verified successfully",
+      "tc_id": "GAP-b8c1-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Records"
+      ]
+    },
+    {
+      "tc_name": "Create Customer Asset Transaction",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Customer asset is created",
+        "Transaction details are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Lifecycle Management",
+          "navigation_path": "Navigator > Asset Lifecycle Management",
+          "ui_element": "Asset Lifecycle Management link",
+          "test_data": "none",
+          "expected_result": "Asset Lifecycle Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for customer asset",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Customer Assets",
+          "ui_element": "Search field",
+          "test_data": "customer asset name",
+          "expected_result": "Customer asset details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create customer asset transaction",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Customer Assets > Transactions",
+          "ui_element": "Create button",
+          "test_data": "transaction details",
+          "expected_result": "Customer asset transaction created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify customer asset transaction",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Customer Assets > Transactions",
+          "ui_element": "Transaction details",
+          "test_data": "none",
+          "expected_result": "Transaction details displayed"
+        }
+      ],
+      "expected_final_outcome": "Customer asset transaction is created and verified successfully",
+      "tc_id": "GAP-b8c1-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Manage Customer Asset Information > Process Customer Asset Transactions",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Process Customer Asset Transactions"
+      ]
+    },
+    {
+      "tc_name": "Create Customer Asset Meter",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Customer asset is created",
+        "Meter details are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Lifecycle Management",
+          "navigation_path": "Navigator > Asset Lifecycle Management",
+          "ui_element": "Asset Lifecycle Management link",
+          "test_data": "none",
+          "expected_result": "Asset Lifecycle Management page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for customer asset",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Customer Assets",
+          "ui_element": "Search field",
+          "test_data": "customer asset name",
+          "expected_result": "Customer asset details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create customer asset meter",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Customer Assets > Meters",
+          "ui_element": "Create button",
+          "test_data": "meter details",
+          "expected_result": "Customer asset meter created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify customer asset meter",
+          "navigation_path": "Navigator > Asset Lifecycle Management > Customer Assets > Meters",
+          "ui_element": "Meter details",
+          "test_data": "none",
+          "expected_result": "Meter details displayed"
+        }
+      ],
+      "expected_final_outcome": "Customer asset meter is created and verified successfully",
+      "tc_id": "GAP-b8c1-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Manage Customer Asset Meter Information"
+      ]
+    },
+    {
+      "tc_name": "Analyze Asset Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Lifecycle Management dashboard",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management",
+          "ui_element": "Asset Lifecycle Management link",
+          "test_data": "none",
+          "expected_result": "Asset Lifecycle Management dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Analyze Asset Lifecycle Management",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Analyze Asset Lifecycle Management",
+          "ui_element": "Analyze Asset Lifecycle Management link",
+          "test_data": "none",
+          "expected_result": "Analyze Asset Lifecycle Management page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select performance analysis options",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Analyze Asset Lifecycle Management",
+          "ui_element": "Performance analysis options",
+          "test_data": "select available options",
+          "expected_result": "Performance analysis results are displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify performance analysis results",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Analyze Asset Lifecycle Management",
+          "ui_element": "Performance analysis results table",
+          "test_data": "none",
+          "expected_result": "Performance analysis results are accurate"
+        }
+      ],
+      "expected_final_outcome": "Asset lifecycle management performance is analyzed successfully",
+      "tc_id": "GAP-b8c1-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Analyze Asset Lifecycle Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Initiate Asset Retirement",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Lifecycle Management dashboard",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management",
+          "ui_element": "Asset Lifecycle Management link",
+          "test_data": "none",
+          "expected_result": "Asset Lifecycle Management dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Retire Assets",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Retire Assets",
+          "ui_element": "Retire Assets link",
+          "test_data": "none",
+          "expected_result": "Retire Assets page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Initiate asset retirement",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Retire Assets",
+          "ui_element": "Initiate Retirement button",
+          "test_data": "select asset to retire",
+          "expected_result": "Asset retirement is initiated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify asset retirement status",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Retire Assets",
+          "ui_element": "Asset retirement status",
+          "test_data": "none",
+          "expected_result": "Asset retirement status is updated"
+        }
+      ],
+      "expected_final_outcome": "Asset retirement is initiated successfully",
+      "tc_id": "GAP-b8c1-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Retire Assets > Initiate Asset Retirement",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Initiate Asset Retirement"
+      ]
+    },
+    {
+      "tc_name": "Record Asset Reinstatement",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Asset data is available",
+        "User has necessary permissions",
+        "Asset is retired"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Asset Lifecycle Management dashboard",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management",
+          "ui_element": "Asset Lifecycle Management link",
+          "test_data": "none",
+          "expected_result": "Asset Lifecycle Management dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Retire Assets",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Retire Assets",
+          "ui_element": "Retire Assets link",
+          "test_data": "none",
+          "expected_result": "Retire Assets page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Record asset reinstatement",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Retire Assets",
+          "ui_element": "Reinstate Asset button",
+          "test_data": "select retired asset",
+          "expected_result": "Asset reinstatement is recorded successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify asset reinstatement status",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Retire Assets",
+          "ui_element": "Asset reinstatement status",
+          "test_data": "none",
+          "expected_result": "Asset reinstatement status is updated"
+        }
+      ],
+      "expected_final_outcome": "Asset reinstatement is recorded successfully",
+      "tc_id": "GAP-b8c1-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Asset Lifecycle Management > Retire Assets > Record Asset Reinstatement",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Record Asset Reinstatement"
+      ]
+    },
+    {
+      "tc_name": "Manage Lease Lifecycle",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Lease data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Lease Management dashboard",
+          "navigation_path": "Navigator > Lease Management > Lease Management",
+          "ui_element": "Lease Management link",
+          "test_data": "none",
+          "expected_result": "Lease Management dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Manage Leased Assets",
+          "navigation_path": "Navigator > Lease Management > Lease Management > Manage Leased Assets",
+          "ui_element": "Manage Leased Assets link",
+          "test_data": "none",
+          "expected_result": "Manage Leased Assets page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Manage lease lifecycle",
+          "navigation_path": "Navigator > Lease Management > Lease Management > Manage Leased Assets",
+          "ui_element": "Lease lifecycle management options",
+          "test_data": "select available options",
+          "expected_result": "Lease lifecycle is managed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify lease lifecycle status",
+          "navigation_path": "Navigator > Lease Management > Lease Management > Manage Leased Assets",
+          "ui_element": "Lease lifecycle status",
+          "test_data": "none",
+          "expected_result": "Lease lifecycle status is updated"
+        }
+      ],
+      "expected_final_outcome": "Lease lifecycle is managed successfully",
+      "tc_id": "GAP-b8c1-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Lease Management > Manage Leased Assets > Manage Lease Lifecycle",
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Lifecycle"
+      ]
+    },
+    {
+      "tc_name": "Manage Lease Payments",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Lease data is available",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Lease Management dashboard",
+          "navigation_path": "Navigator > Lease Management > Lease Management",
+          "ui_element": "Lease Management link",
+          "test_data": "none",
+          "expected_result": "Lease Management dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Manage Leased Assets",
+          "navigation_path": "Navigator > Lease Management > Lease Management > Manage Leased Assets",
+          "ui_element": "Manage Leased Assets link",
+          "test_data": "none",
+          "expected_result": "Manage Leased Assets page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Manage lease payments",
+          "navigation_path": "Navigator > Lease Management > Lease Management > Manage Leased Assets > Manage Lease Payments",
+          "ui_element": "Lease payment management options",
+          "test_data": "select available options",
+          "expected_result": "Lease payments are managed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify lease payment status",
+          "navigation_path": "Navigator > Lease Management > Lease Management > Manage Leased Assets > Manage Lease Payments",
+          "ui_element": "Lease payment status",
+          "test_data": "none",
+          "expected_result": "Lease payment status is updated"
+        }
+      ],
+      "expected_final_outcome": "Lease payments are managed successfully",
+      "tc_id": "GAP-b8c1-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Lease Management > Manage Leased Assets > Manage Lease Payments",
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Manage Lease Payments"
+      ]
+    },
+    {
+      "tc_name": "Process Lease Payment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Lease agreement is created",
+        "Lease payment schedule is defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login is successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Lease Management dashboard",
+          "navigation_path": "Navigator > Lease Management > Manage Leased Assets",
+          "ui_element": "Manage Leased Assets link",
+          "test_data": "none",
+          "expected_result": "Lease Management dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for lease agreement",
+          "navigation_path": "Navigator > Lease Management > Manage Leased Assets",
+          "ui_element": "Search field",
+          "test_data": "lease agreement number",
+          "expected_result": "Lease agreement is found"
+        },
+        {
+          "step_no": 4,
+          "action": "Process lease payment",
+          "navigation_path": "Navigator > Lease Management > Manage Leased Assets > Process Lease Payments and Accruals",
+          "ui_element": "Process Payment button",
+          "test_data": "payment date and amount",
+          "expected_result": "Lease payment is processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify lease payment status",
+          "navigation_path": "Navigator > Lease Management > Manage Leased Assets > Process Lease Payments and Accruals",
+          "ui_element": "Payment Status field",
+          "test_data": "none",
+          "expected_result": "Payment status is updated to 'Paid'"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify accounting entry",
+          "navigation_path": "Navigator > Financials > General Ledger > Journals",
+          "ui_element": "Journal Entry field",
+          "test_data": "none",
+          "expected_result": "Accounting entry is created for lease payment"
+        }
+      ],
+      "expected_final_outcome": "Lease payment is processed successfully and accounting entry is created",
+      "tc_id": "GAP-b8c1-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Lease Management > Manage Leased Assets > Process Lease Payments and Accruals",
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Process Lease Payments and Accruals"
+      ]
+    }
+  ]
+}

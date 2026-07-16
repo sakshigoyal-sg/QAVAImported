@@ -1,0 +1,676 @@
+{
+  "kb_id": "dc672ed1",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:42:26.210938",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:42:26.210938",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "Plan to Produce — Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce — Coverage Gap Closure"
+  },
+  "keywords": [
+    "plan to produce",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Plan to Produce.",
+  "requirements": {
+    "process_name": "Plan to Produce — Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Order Promising > Promise Orders"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Setups"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Materials"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Production > Manage Production > Manage Discrete Production"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Production > Manage Production > Manage Lot Based Production"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Production > Manage Production > Optimize and Manage Process Based Production"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Production > Manage Production > Process Supply Orders"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Production > Manage Production > Manage Supply Orders"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Promise Order with Available Inventory",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Inventory available for order item",
+        "Order promising enabled"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Promise Orders page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Order Promising > Promise Orders",
+          "ui_element": "Promise Orders button",
+          "test_data": "select order to promise",
+          "expected_result": "Promise Orders page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select order to promise",
+          "navigation_path": "Promise Orders page",
+          "ui_element": "Order selector",
+          "test_data": "select available order",
+          "expected_result": "Order details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Promise order",
+          "navigation_path": "Promise Orders page",
+          "ui_element": "Promise button",
+          "test_data": "confirm promise order",
+          "expected_result": "Order promised successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify promised order",
+          "navigation_path": "Promise Orders page",
+          "ui_element": "Order status",
+          "test_data": "check order status",
+          "expected_result": "Order status updated to 'Promised'"
+        }
+      ],
+      "expected_final_outcome": "Order successfully promised with available inventory",
+      "tc_id": "GAP-dc67-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Supply Chain Planning > Manage Order Promising > Promise Orders",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Promise Orders"
+      ]
+    },
+    {
+      "tc_name": "Generate Supply Chain Planning Intelligence Report",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Supply chain planning data available",
+        "Analytics enabled"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Generate Supply Chain Planning Intelligence page",
+          "navigation_path": "Navigator > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+          "ui_element": "Generate Intelligence button",
+          "test_data": "select intelligence type",
+          "expected_result": "Generate Intelligence page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select intelligence type",
+          "navigation_path": "Generate Supply Chain Planning Intelligence page",
+          "ui_element": "Intelligence type selector",
+          "test_data": "select report type",
+          "expected_result": "Report options displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Generate intelligence report",
+          "navigation_path": "Generate Supply Chain Planning Intelligence page",
+          "ui_element": "Generate button",
+          "test_data": "confirm report generation",
+          "expected_result": "Report generated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify generated report",
+          "navigation_path": "Generate Supply Chain Planning Intelligence page",
+          "ui_element": "Report preview",
+          "test_data": "check report contents",
+          "expected_result": "Report contains expected data"
+        }
+      ],
+      "expected_final_outcome": "Supply chain planning intelligence report generated successfully",
+      "tc_id": "GAP-dc67-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Create and Resolve Quality Event",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Quality management enabled",
+        "User has quality manager role"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Quality Events page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events",
+          "ui_element": "Create Quality Event button",
+          "test_data": "click create button",
+          "expected_result": "Create Quality Event page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create quality event",
+          "navigation_path": "Create Quality Event page",
+          "ui_element": "Event details fields",
+          "test_data": "enter event details",
+          "expected_result": "Quality event created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Resolve quality event",
+          "navigation_path": "Manage Quality Events page",
+          "ui_element": "Resolve button",
+          "test_data": "confirm event resolution",
+          "expected_result": "Quality event resolved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify resolved quality event",
+          "navigation_path": "Manage Quality Events page",
+          "ui_element": "Event status",
+          "test_data": "check event status",
+          "expected_result": "Event status updated to 'Resolved'"
+        }
+      ],
+      "expected_final_outcome": "Quality event created and resolved successfully",
+      "tc_id": "GAP-dc67-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events"
+      ]
+    },
+    {
+      "tc_name": "Create Manufacturing Setup",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Manufacturing environment enabled",
+        "User has manufacturing administrator role"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Manufacturing Setups page",
+          "navigation_path": "Navigator > Production > Define Manufacturing Environment > Define Manufacturing Setups",
+          "ui_element": "Create Setup button",
+          "test_data": "click create button",
+          "expected_result": "Create Setup page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter setup details",
+          "navigation_path": "Create Setup page",
+          "ui_element": "Setup details fields",
+          "test_data": "enter setup details",
+          "expected_result": "Setup details saved successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add equipment to setup",
+          "navigation_path": "Create Setup page",
+          "ui_element": "Add Equipment button",
+          "test_data": "select equipment",
+          "expected_result": "Equipment added to setup"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify created setup",
+          "navigation_path": "Define Manufacturing Setups page",
+          "ui_element": "Setup list",
+          "test_data": "check setup details",
+          "expected_result": "Setup created and listed successfully"
+        }
+      ],
+      "expected_final_outcome": "Manufacturing setup created successfully",
+      "tc_id": "GAP-dc67-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Define Manufacturing Environment > Define Manufacturing Setups",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Setups"
+      ]
+    },
+    {
+      "tc_name": "Create Manufacturing Material",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Manufacturing environment enabled",
+        "User has manufacturing administrator role"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Manufacturing Materials page",
+          "navigation_path": "Navigator > Production > Define Manufacturing Environment > Define Manufacturing Materials",
+          "ui_element": "Create Material button",
+          "test_data": "click create button",
+          "expected_result": "Create Material page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter material details",
+          "navigation_path": "Create Material page",
+          "ui_element": "Material details fields",
+          "test_data": "enter material details",
+          "expected_result": "Material details saved successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add material specification",
+          "navigation_path": "Create Material page",
+          "ui_element": "Add Specification button",
+          "test_data": "select specification",
+          "expected_result": "Specification added to material"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify created material",
+          "navigation_path": "Define Manufacturing Materials page",
+          "ui_element": "Material list",
+          "test_data": "check material details",
+          "expected_result": "Material created and listed successfully"
+        }
+      ],
+      "expected_final_outcome": "Manufacturing material created successfully",
+      "tc_id": "GAP-dc67-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Define Manufacturing Environment > Define Manufacturing Materials",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Define Manufacturing Environment > Define Manufacturing Materials"
+      ]
+    },
+    {
+      "tc_name": "Create Discrete Production Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Discrete production setup is complete",
+        "Production manager role is assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login to the home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Discrete Production",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Discrete Production",
+          "ui_element": "Manage Discrete Production link",
+          "test_data": "None",
+          "expected_result": "Manage Discrete Production page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new production order",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Discrete Production",
+          "ui_element": "Create Production Order button",
+          "test_data": "Order type: Discrete, Item: Sample Item",
+          "expected_result": "Production order is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify production order details",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Discrete Production",
+          "ui_element": "Production Order Details page",
+          "test_data": "Order type, Item, Quantity",
+          "expected_result": "Production order details are accurately displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the production order",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Discrete Production",
+          "ui_element": "Submit button",
+          "test_data": "None",
+          "expected_result": "Production order is submitted successfully"
+        }
+      ],
+      "expected_final_outcome": "Discrete production order is created, verified, and submitted successfully",
+      "tc_id": "GAP-dc67-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production > Manage Discrete Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production > Manage Discrete Production"
+      ]
+    },
+    {
+      "tc_name": "Manage Lot Based Production Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Lot based production setup is complete",
+        "Production manager role is assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login to the home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Lot Based Production",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Lot Based Production",
+          "ui_element": "Manage Lot Based Production link",
+          "test_data": "None",
+          "expected_result": "Manage Lot Based Production page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new lot based production order",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Lot Based Production",
+          "ui_element": "Create Production Order button",
+          "test_data": "Order type: Lot Based, Item: Sample Item",
+          "expected_result": "Lot based production order is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify lot based production order details",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Lot Based Production",
+          "ui_element": "Production Order Details page",
+          "test_data": "Order type, Item, Quantity, Lot Number",
+          "expected_result": "Lot based production order details are accurately displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the lot based production order",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Lot Based Production",
+          "ui_element": "Submit button",
+          "test_data": "None",
+          "expected_result": "Lot based production order is submitted successfully"
+        }
+      ],
+      "expected_final_outcome": "Lot based production order is created, verified, and submitted successfully",
+      "tc_id": "GAP-dc67-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production > Manage Lot Based Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production > Manage Lot Based Production"
+      ]
+    },
+    {
+      "tc_name": "Optimize Process Based Production Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Process based production setup is complete",
+        "Production manager role is assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login to the home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Optimize and Manage Process Based Production",
+          "navigation_path": "Navigator > Production > Manage Production > Optimize and Manage Process Based Production",
+          "ui_element": "Optimize and Manage Process Based Production link",
+          "test_data": "None",
+          "expected_result": "Optimize and Manage Process Based Production page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new process based production order",
+          "navigation_path": "Navigator > Production > Manage Production > Optimize and Manage Process Based Production",
+          "ui_element": "Create Production Order button",
+          "test_data": "Order type: Process Based, Item: Sample Item",
+          "expected_result": "Process based production order is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Optimize the process based production order",
+          "navigation_path": "Navigator > Production > Manage Production > Optimize and Manage Process Based Production",
+          "ui_element": "Optimize button",
+          "test_data": "Optimization criteria",
+          "expected_result": "Process based production order is optimized successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify optimized process based production order details",
+          "navigation_path": "Navigator > Production > Manage Production > Optimize and Manage Process Based Production",
+          "ui_element": "Production Order Details page",
+          "test_data": "Order type, Item, Quantity, Optimization results",
+          "expected_result": "Optimized process based production order details are accurately displayed"
+        }
+      ],
+      "expected_final_outcome": "Process based production order is created, optimized, and verified successfully",
+      "tc_id": "GAP-dc67-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production > Optimize and Manage Process Based Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production > Optimize and Manage Process Based Production"
+      ]
+    },
+    {
+      "tc_name": "Process Supply Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Supply order setup is complete",
+        "Production manager role is assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login to the home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Process Supply Orders",
+          "navigation_path": "Navigator > Production > Manage Production > Process Supply Orders",
+          "ui_element": "Process Supply Orders link",
+          "test_data": "None",
+          "expected_result": "Process Supply Orders page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new supply order",
+          "navigation_path": "Navigator > Production > Manage Production > Process Supply Orders",
+          "ui_element": "Create Supply Order button",
+          "test_data": "Order type: Supply Order, Item: Sample Item",
+          "expected_result": "Supply order is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Process the supply order",
+          "navigation_path": "Navigator > Production > Manage Production > Process Supply Orders",
+          "ui_element": "Process button",
+          "test_data": "Processing criteria",
+          "expected_result": "Supply order is processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify processed supply order details",
+          "navigation_path": "Navigator > Production > Manage Production > Process Supply Orders",
+          "ui_element": "Supply Order Details page",
+          "test_data": "Order type, Item, Quantity, Processing results",
+          "expected_result": "Processed supply order details are accurately displayed"
+        }
+      ],
+      "expected_final_outcome": "Supply order is created, processed, and verified successfully",
+      "tc_id": "GAP-dc67-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production > Process Supply Orders",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production > Process Supply Orders"
+      ]
+    },
+    {
+      "tc_name": "Manage Supply Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Supply order setup is complete",
+        "Production manager role is assigned"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login to the home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Supply Orders",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Supply Orders",
+          "ui_element": "Manage Supply Orders link",
+          "test_data": "None",
+          "expected_result": "Manage Supply Orders page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new supply order",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Supply Orders",
+          "ui_element": "Create Supply Order button",
+          "test_data": "Order type: Supply Order, Item: Sample Item",
+          "expected_result": "Supply order is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify supply order details",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Supply Orders",
+          "ui_element": "Supply Order Details page",
+          "test_data": "Order type, Item, Quantity",
+          "expected_result": "Supply order details are accurately displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Approve the supply order",
+          "navigation_path": "Navigator > Production > Manage Production > Manage Supply Orders",
+          "ui_element": "Approve button",
+          "test_data": "None",
+          "expected_result": "Supply order is approved successfully"
+        }
+      ],
+      "expected_final_outcome": "Supply order is created, verified, and approved successfully",
+      "tc_id": "GAP-dc67-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production > Manage Supply Orders",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production > Manage Supply Orders"
+      ]
+    }
+  ]
+}

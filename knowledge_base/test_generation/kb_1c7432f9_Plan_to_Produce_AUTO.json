@@ -1,0 +1,604 @@
+{
+  "kb_id": "1c7432f9",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:46:45.159580",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:46:45.159580",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.1-8b-instant",
+    "source_filename": "Plan to Produce — Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce — Coverage Gap Closure"
+  },
+  "keywords": [
+    "plan to produce",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Plan to Produce.",
+  "requirements": {
+    "process_name": "Plan to Produce — Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Production > Execute Production > Execute Discrete Production"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Production > Execute Production > Execute Operation Outsourcing"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Production > Execute Production > Execute Lot Based Production"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Production > Execute Production > Execute Process Based Production"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Production > Execute Production > Execute Flow Based Production"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Production > Manage Production Quality > Establish Manufacturing Quality Requirements"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Production > Manage Production Quality > Collect Manufacturing Quality Data"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Production > Manage Production Quality > Manage Outside Processing Quality"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Production > Manage Production Quality > Take Action Based on Quality Results"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Production > Analyze Production > Generate Production Intelligence"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Execute Discrete Production with Sample Material",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Production Manager'",
+        "Discrete Production process is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password",
+          "test_data": "sample username/password",
+          "expected_result": "Login successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Discrete Production",
+          "navigation_path": "Production > Execute Production",
+          "ui_element": "Menu",
+          "test_data": "",
+          "expected_result": "Navigate to Execute Production page"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Discrete Production",
+          "navigation_path": "Production > Execute Production > Execute Discrete Production",
+          "ui_element": "Dropdown/Process Code",
+          "test_data": "sample process code",
+          "expected_result": "Navigate to Discrete Production page"
+        },
+        {
+          "step_no": 4,
+          "action": "Set Material",
+          "navigation_path": "Material Details",
+          "ui_element": "Material Code",
+          "test_data": "sample material code",
+          "expected_result": "Material details updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Execute Production",
+          "navigation_path": "Execute Button",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Production executed successfully"
+        }
+      ],
+      "expected_final_outcome": "Discrete Production executed successfully with sample material",
+      "tc_id": "GAP-1c74-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Execute Production > Execute Discrete Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Execute Production > Execute Discrete Production"
+      ]
+    },
+    {
+      "tc_name": "Execute Operation Outsourcing by Outsourcing Operation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Production Manager'",
+        "Operation Outsourcing process is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password",
+          "test_data": "sample username/password",
+          "expected_result": "Login successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Execute Production",
+          "navigation_path": "Production > Execute Production > Execute Production Summary > Operation Outsourcing",
+          "ui_element": "Menu",
+          "test_data": "",
+          "expected_result": "Navigate to Execute Production page"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Operation for Outsourcing",
+          "navigation_path": "Operation/Work Order/Work Center",
+          "ui_element": "Dropdown/Work Center/Organization",
+          "test_data": "sample work order/work center",
+          "expected_result": "Operation selected for outsourcing"
+        },
+        {
+          "step_no": 4,
+          "action": "Select Outsourced Operation",
+          "navigation_path": "Outsourced Operations",
+          "ui_element": "Dropdown/Outsourced Operation",
+          "test_data": "sample outsourced operation",
+          "expected_result": "Outsourced operation selected"
+        },
+        {
+          "step_no": 5,
+          "action": "Execute Operation Outsourcing",
+          "navigation_path": "Execute Button",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Operation Outsourcing executed successfully"
+        }
+      ],
+      "expected_final_outcome": "Operation Outsourcing executed successfully",
+      "tc_id": "GAP-1c74-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Execute Production > Execute Operation Outsourcing",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Execute Production > Execute Operation Outsourcing"
+      ]
+    },
+    {
+      "tc_name": "Execute Lot Based Production with Sample Material",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Production Manager'",
+        "Lot Based Production process is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password",
+          "test_data": "sample username/password",
+          "expected_result": "Login successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Lot Based Production",
+          "navigation_path": "Production > Execute Production > Execute Lot Based Production",
+          "ui_element": "Menu",
+          "test_data": "",
+          "expected_result": "Navigate to Lot Based Production page"
+        },
+        {
+          "step_no": 3,
+          "action": "Set Material",
+          "navigation_path": "Material Details",
+          "ui_element": "Material Code",
+          "test_data": "sample material code",
+          "expected_result": "Material details updated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Define Lot",
+          "navigation_path": "Lot Definition",
+          "ui_element": "Lot Code",
+          "test_data": "sample lot code",
+          "expected_result": "Lot defined successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Execute Production",
+          "navigation_path": "Execute Button",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Lot Based Production executed successfully"
+        }
+      ],
+      "expected_final_outcome": "Lot Based Production executed successfully with sample material",
+      "tc_id": "GAP-1c74-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Execute Production > Execute Lot Based Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Execute Production > Execute Lot Based Production"
+      ]
+    },
+    {
+      "tc_name": "Execute Process Based Production with Sample Material",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Production Manager'",
+        "Process Based Production process is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password",
+          "test_data": "sample username/password",
+          "expected_result": "Login successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Process Based Production",
+          "navigation_path": "Production > Execute Production > Execute Process Based Production",
+          "ui_element": "Menu",
+          "test_data": "",
+          "expected_result": "Navigate to Process Based Production page"
+        },
+        {
+          "step_no": 3,
+          "action": "Set Material",
+          "navigation_path": "Material Details",
+          "ui_element": "Material Code",
+          "test_data": "sample material code",
+          "expected_result": "Material details updated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Define Process",
+          "navigation_path": "Process Definition",
+          "ui_element": "Process Code",
+          "test_data": "sample process code",
+          "expected_result": "Process defined successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Execute Production",
+          "navigation_path": "Execute Button",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Process Based Production executed successfully"
+        }
+      ],
+      "expected_final_outcome": "Process Based Production executed successfully with sample material",
+      "tc_id": "GAP-1c74-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Execute Production > Execute Process Based Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Execute Production > Execute Process Based Production"
+      ]
+    },
+    {
+      "tc_name": "Execute Flow Based Production with Sample Material",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Production Manager'",
+        "Flow Based Production process is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password",
+          "test_data": "sample username/password",
+          "expected_result": "Login successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Flow Based Production",
+          "navigation_path": "Production > Execute Production > Execute Flow Based Production",
+          "ui_element": "Menu",
+          "test_data": "",
+          "expected_result": "Navigate to Flow Based Production page"
+        },
+        {
+          "step_no": 3,
+          "action": "Set Material",
+          "navigation_path": "Material Details",
+          "ui_element": "Material Code",
+          "test_data": "sample material code",
+          "expected_result": "Material details updated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Define Flow",
+          "navigation_path": "Flow Definition",
+          "ui_element": "Flow Code",
+          "test_data": "sample flow code",
+          "expected_result": "Flow defined successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Execute Production",
+          "navigation_path": "Execute Button",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Flow Based Production executed successfully"
+        }
+      ],
+      "expected_final_outcome": "Flow Based Production executed successfully with sample material",
+      "tc_id": "GAP-1c74-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Execute Production > Execute Flow Based Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Execute Production > Execute Flow Based Production"
+      ]
+    },
+    {
+      "tc_name": "Establish Manufacturing Quality Requirements Positive Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must have access to Production > Manage Production Quality > Establish Manufacturing Quality Requirements",
+        "A valid manufacturing process must exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password fields",
+          "test_data": "sample user credentials",
+          "expected_result": "User is logged in"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Established Manufacturing Quality Requirements page",
+          "navigation_path": "Production > Manage Production Quality > Established Manufacturing Quality Requirements",
+          "ui_element": "Navigate to Established Manufacturing Quality Requirements button",
+          "test_data": "none",
+          "expected_result": "User is on Established Manufacturing Quality Requirements page"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on Add Quality Requirement",
+          "navigation_path": "Production > Manage Production Quality > Established Manufacturing Quality Requirements",
+          "ui_element": "Add Quality Requirement button",
+          "test_data": "quality requirement name",
+          "expected_result": "New quality requirement is added"
+        }
+      ],
+      "expected_final_outcome": "New quality requirement is added and user is on Established Manufacturing Quality Requirements page",
+      "tc_id": "GAP-1c74-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production Quality > Establish Manufacturing Quality Requirements",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production Quality > Establish Manufacturing Quality Requirements"
+      ]
+    },
+    {
+      "tc_name": "Collect Manufacturing Quality Data Positive Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must have access to Production > Manage Production Quality > Collect Manufacturing Quality Data",
+        "A valid manufacturing process must exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password fields",
+          "test_data": "sample user credentials",
+          "expected_result": "User is logged in"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Collect Manufacturing Quality Data page",
+          "navigation_path": "Production > Manage Production Quality > Collect Manufacturing Quality Data",
+          "ui_element": "Navigate to Collect Manufacturing Quality Data button",
+          "test_data": "none",
+          "expected_result": "User is on Collect Manufacturing Quality Data page"
+        },
+        {
+          "step_no": 3,
+          "action": "Add a new quality data point",
+          "navigation_path": "Production > Manage Production Quality > Collect Manufacturing Quality Data",
+          "ui_element": "Add Quality Data button",
+          "test_data": "quality data name",
+          "expected_result": "New quality data point is added"
+        }
+      ],
+      "expected_final_outcome": "New quality data point is added and user is on Collect Manufacturing Quality Data page",
+      "tc_id": "GAP-1c74-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production Quality > Collect Manufacturing Quality Data",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production Quality > Collect Manufacturing Quality Data"
+      ]
+    },
+    {
+      "tc_name": "Manage Outside Processing Quality Positive Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must have access to Production > Manage Production Quality > Manage Outside Processing Quality",
+        "A valid manufacturing process must exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password fields",
+          "test_data": "sample user credentials",
+          "expected_result": "User is logged in"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Outside Processing Quality page",
+          "navigation_path": "Production > Manage Production Quality > Manage Outside Processing Quality",
+          "ui_element": "Navigate to Manage Outside Processing Quality button",
+          "test_data": "none",
+          "expected_result": "User is on Manage Outside Processing Quality page"
+        },
+        {
+          "step_no": 3,
+          "action": "Add a new outside process",
+          "navigation_path": "Production > Manage Production Quality > Manage Outside Processing Quality",
+          "ui_element": "Add Outside Process button",
+          "test_data": "outside process name",
+          "expected_result": "New outside process is added"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign a quality plan to outside process",
+          "navigation_path": "Production > Manage Production Quality > Manage Outside Processing Quality",
+          "ui_element": "Assign Quality Plan button",
+          "test_data": "quality plan name",
+          "expected_result": "Quality plan is assigned to outside process"
+        }
+      ],
+      "expected_final_outcome": "New outside process is added and quality plan is assigned to outside process",
+      "tc_id": "GAP-1c74-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production Quality > Manage Outside Processing Quality",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production Quality > Manage Outside Processing Quality"
+      ]
+    },
+    {
+      "tc_name": "Take Action Based on Quality Results Positive Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must have access to Production > Manage Production Quality > Take Action Based on Quality Results",
+        "Quality results must exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password fields",
+          "test_data": "sample user credentials",
+          "expected_result": "User is logged in"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Take Action Based on Quality Results page",
+          "navigation_path": "Production > Manage Production Quality > Take Action Based on Quality Results",
+          "ui_element": "Navigate to Take Action Based on Quality Results button",
+          "test_data": "none",
+          "expected_result": "User is on Take Action Based on Quality Results page"
+        },
+        {
+          "step_no": 3,
+          "action": "Take an action on quality result",
+          "navigation_path": "Production > Manage Production Quality > Take Action Based on Quality Results",
+          "ui_element": "Take Action button",
+          "test_data": "action name",
+          "expected_result": "Action is taken on quality result"
+        }
+      ],
+      "expected_final_outcome": "Action is taken on quality result and user is on Take Action Based on Quality Results page",
+      "tc_id": "GAP-1c74-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Manage Production Quality > Take Action Based on Quality Results",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Manage Production Quality > Take Action Based on Quality Results"
+      ]
+    },
+    {
+      "tc_name": "Generate Production Intelligence Positive Test",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must have access to Production > Analyze Production > Generate Production Intelligence",
+        "Production data must exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password fields",
+          "test_data": "sample user credentials",
+          "expected_result": "User is logged in"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Generate Production Intelligence page",
+          "navigation_path": "Production > Analyze Production > Generate Production Intelligence",
+          "ui_element": "Navigate to Generate Production Intelligence button",
+          "test_data": "none",
+          "expected_result": "User is on Generate Production Intelligence page"
+        },
+        {
+          "step_no": 3,
+          "action": "Select production data to analyze",
+          "navigation_path": "Production > Analyze Production > Generate Production Intelligence",
+          "ui_element": "Select Production Data button",
+          "test_data": "production data name",
+          "expected_result": "Production data is selected"
+        }
+      ],
+      "expected_final_outcome": "Production data is selected and user is on Generate Production Intelligence page",
+      "tc_id": "GAP-1c74-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Production > Analyze Production > Generate Production Intelligence",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Analyze Production > Generate Production Intelligence"
+      ]
+    }
+  ]
+}

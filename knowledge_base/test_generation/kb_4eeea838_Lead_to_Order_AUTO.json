@@ -1,0 +1,1704 @@
+{
+  "kb_id": "4eeea838",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:40:00.883311",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:40:00.883311",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.3-70b-versatile",
+    "source_filename": "Lead to Order — Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order — Coverage Gap Closure"
+  },
+  "keywords": [
+    "lead to order",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Lead to Order.",
+  "requirements": {
+    "process_name": "Lead to Order — Coverage Gap Closure",
+    "module": "Lead to Order",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Manage Seller Negotiations > Evaluate Seller Negotiation"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Manage Incentive Compensation > Manage Incentive Disputes"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Analyze Sales > Analyze Sales Performance"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Manage Subscriptions > Create Subscription"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Manage Subscriptions > Validate and Approve Subscription"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Manage Subscriptions > Activate Subscription"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Manage Subscriptions > Amend Subscription"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Manage Subscriptions > Renew Subscription"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Manage Subscriptions > Update Subscription Usage"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Manage Subscriptions > Terminate Subscription"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Sales > Acquire Trading Community Information > Purchase Trading Community Information"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Sales > Manage Trading Community Information > Manage Person Information"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Sales > Manage Trading Community Information > Manage Organization Information"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Sales > Manage Trading Community Information > Manage Group Information"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Sales > Manage Trading Community Information > Manage Hierarchy Information"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Sales > Manage Trading Community Information > Manage Customer Account Information"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Sales > Manage Trading Community Information > Manage Location Information"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Sales > Manage Trading Community Information > Purge Trading Community Information"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Sales > Manage Trading Community Data Quality > Cleanse Trading Community Information"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Sales > Analyze Trading Community Information > Analyze Data Quality"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Sales > Manage Enterprise Resource Information > Manage Resource Information"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Sales > Manage Enterprise Resource Information > Manage Resource Organization Information"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Sales > Manage Enterprise Resource Information > Manage Resource Team Information"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Sales > Manage Enterprise Resource Information > Manage Group Membership"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Sales > Manage Trading Community Policies > Manage Compliance"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Evaluate Seller Negotiation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Seller negotiation exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Seller Negotiations",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations",
+          "ui_element": "Seller Negotiations table",
+          "test_data": "None",
+          "expected_result": "Seller Negotiations table is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a seller negotiation",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations",
+          "ui_element": "Seller Negotiation ID field",
+          "test_data": "Existing seller negotiation ID",
+          "expected_result": "Seller negotiation details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Evaluate the seller negotiation",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations",
+          "ui_element": "Evaluate button",
+          "test_data": "None",
+          "expected_result": "Evaluation result is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify evaluation result",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations",
+          "ui_element": "Evaluation result message",
+          "test_data": "None",
+          "expected_result": "Evaluation result is successfully displayed"
+        }
+      ],
+      "expected_final_outcome": "The seller negotiation is successfully evaluated",
+      "tc_id": "GAP-4eee-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Seller Negotiations > Evaluate Seller Negotiation",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Seller Negotiations > Evaluate Seller Negotiation"
+      ]
+    },
+    {
+      "tc_name": "Resolve Incentive Dispute",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Incentive dispute exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Incentive Disputes",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Manage Incentive Disputes",
+          "ui_element": "Incentive Disputes table",
+          "test_data": "None",
+          "expected_result": "Incentive Disputes table is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select an incentive dispute",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Manage Incentive Disputes",
+          "ui_element": "Incentive Dispute ID field",
+          "test_data": "Existing incentive dispute ID",
+          "expected_result": "Incentive dispute details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Resolve the incentive dispute",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Manage Incentive Disputes",
+          "ui_element": "Resolve button",
+          "test_data": "None",
+          "expected_result": "Dispute resolution result is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify dispute resolution result",
+          "navigation_path": "Navigator > Sales > Manage Incentive Compensation > Manage Incentive Disputes",
+          "ui_element": "Dispute resolution result message",
+          "test_data": "None",
+          "expected_result": "Incentive dispute is successfully resolved"
+        }
+      ],
+      "expected_final_outcome": "The incentive dispute is successfully resolved",
+      "tc_id": "GAP-4eee-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Incentive Compensation > Manage Incentive Disputes",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Incentive Compensation > Manage Incentive Disputes"
+      ]
+    },
+    {
+      "tc_name": "Analyze Sales Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Sales data exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales Performance Analysis",
+          "navigation_path": "Navigator > Sales > Analyze Sales > Analyze Sales Performance",
+          "ui_element": "Sales Performance dashboard",
+          "test_data": "None",
+          "expected_result": "Sales Performance dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a sales performance metric",
+          "navigation_path": "Navigator > Sales > Analyze Sales > Analyze Sales Performance",
+          "ui_element": "Metric selection dropdown",
+          "test_data": "Existing sales performance metric",
+          "expected_result": "Selected metric is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Analyze sales performance",
+          "navigation_path": "Navigator > Sales > Analyze Sales > Analyze Sales Performance",
+          "ui_element": "Analyze button",
+          "test_data": "None",
+          "expected_result": "Sales performance analysis result is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify analysis result",
+          "navigation_path": "Navigator > Sales > Analyze Sales > Analyze Sales Performance",
+          "ui_element": "Analysis result message",
+          "test_data": "None",
+          "expected_result": "Sales performance is successfully analyzed"
+        }
+      ],
+      "expected_final_outcome": "The sales performance is successfully analyzed",
+      "tc_id": "GAP-4eee-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Analyze Sales > Analyze Sales Performance",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Analyze Sales > Analyze Sales Performance"
+      ]
+    },
+    {
+      "tc_name": "Create New Subscription",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Customer exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Subscription Management",
+          "navigation_path": "Navigator > Sales > Manage Subscriptions",
+          "ui_element": "Subscriptions table",
+          "test_data": "None",
+          "expected_result": "Subscriptions table is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new subscription",
+          "navigation_path": "Navigator > Sales > Manage Subscriptions",
+          "ui_element": "Create Subscription button",
+          "test_data": "None",
+          "expected_result": "Create Subscription page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter subscription details",
+          "navigation_path": "Navigator > Sales > Manage Subscriptions",
+          "ui_element": "Subscription details form",
+          "test_data": "Valid subscription details",
+          "expected_result": "Subscription details are saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify subscription creation result",
+          "navigation_path": "Navigator > Sales > Manage Subscriptions",
+          "ui_element": "Subscription creation result message",
+          "test_data": "None",
+          "expected_result": "Subscription is successfully created"
+        }
+      ],
+      "expected_final_outcome": "The new subscription is successfully created",
+      "tc_id": "GAP-4eee-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Subscriptions > Create Subscription",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Create Subscription"
+      ]
+    },
+    {
+      "tc_name": "Validate and Approve Subscription",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Subscription exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Subscription Management",
+          "navigation_path": "Navigator > Sales > Manage Subscriptions",
+          "ui_element": "Subscriptions table",
+          "test_data": "None",
+          "expected_result": "Subscriptions table is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a subscription for validation",
+          "navigation_path": "Navigator > Sales > Manage Subscriptions",
+          "ui_element": "Subscription ID field",
+          "test_data": "Existing subscription ID",
+          "expected_result": "Subscription details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Validate the subscription",
+          "navigation_path": "Navigator > Sales > Manage Subscriptions",
+          "ui_element": "Validate button",
+          "test_data": "None",
+          "expected_result": "Validation result is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Approve the validated subscription",
+          "navigation_path": "Navigator > Sales > Manage Subscriptions",
+          "ui_element": "Approve button",
+          "test_data": "None",
+          "expected_result": "Subscription is successfully approved"
+        }
+      ],
+      "expected_final_outcome": "The subscription is successfully validated and approved",
+      "tc_id": "GAP-4eee-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Subscriptions > Validate and Approve Subscription",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Validate and Approve Subscription"
+      ]
+    },
+    {
+      "tc_name": "Activate Existing Subscription",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Subscription is created and in inactive state",
+        "User has necessary permissions to activate subscription"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Subscriptions page",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscriptions link",
+          "test_data": "none",
+          "expected_result": "Manage Subscriptions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the subscription",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Search field",
+          "test_data": "subscription name",
+          "expected_result": "Subscription details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Activate the subscription",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Activate button",
+          "test_data": "none",
+          "expected_result": "Subscription is activated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the subscription status",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscription status field",
+          "test_data": "none",
+          "expected_result": "Subscription status is updated to active"
+        }
+      ],
+      "expected_final_outcome": "Subscription is activated successfully and status is updated",
+      "tc_id": "GAP-4eee-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Subscriptions > Activate Subscription",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Activate Subscription"
+      ]
+    },
+    {
+      "tc_name": "Amend Existing Subscription",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Subscription is created and in active state",
+        "User has necessary permissions to amend subscription"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Subscriptions page",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscriptions link",
+          "test_data": "none",
+          "expected_result": "Manage Subscriptions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the subscription",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Search field",
+          "test_data": "subscription name",
+          "expected_result": "Subscription details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Amend the subscription",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Amend button",
+          "test_data": "updated subscription details",
+          "expected_result": "Subscription amendment page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the amended subscription details",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscription details fields",
+          "test_data": "none",
+          "expected_result": "Subscription details are updated successfully"
+        }
+      ],
+      "expected_final_outcome": "Subscription is amended successfully and details are updated",
+      "tc_id": "GAP-4eee-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Subscriptions > Amend Subscription",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Amend Subscription"
+      ]
+    },
+    {
+      "tc_name": "Renew Existing Subscription",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Subscription is created and in active state",
+        "User has necessary permissions to renew subscription",
+        "Renewal period is defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Subscriptions page",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscriptions link",
+          "test_data": "none",
+          "expected_result": "Manage Subscriptions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the subscription",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Search field",
+          "test_data": "subscription name",
+          "expected_result": "Subscription details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Initiate renewal process",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Renew button",
+          "test_data": "none",
+          "expected_result": "Renewal process is initiated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the renewed subscription details",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscription details fields",
+          "test_data": "none",
+          "expected_result": "Subscription is renewed successfully and details are updated"
+        }
+      ],
+      "expected_final_outcome": "Subscription is renewed successfully and details are updated",
+      "tc_id": "GAP-4eee-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Subscriptions > Renew Subscription",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Renew Subscription"
+      ]
+    },
+    {
+      "tc_name": "Update Subscription Usage",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Subscription is created and in active state",
+        "User has necessary permissions to update subscription usage"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Subscriptions page",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscriptions link",
+          "test_data": "none",
+          "expected_result": "Manage Subscriptions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the subscription",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Search field",
+          "test_data": "subscription name",
+          "expected_result": "Subscription details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update subscription usage",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Update Usage button",
+          "test_data": "updated usage details",
+          "expected_result": "Subscription usage page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the updated subscription usage",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscription usage fields",
+          "test_data": "none",
+          "expected_result": "Subscription usage is updated successfully"
+        }
+      ],
+      "expected_final_outcome": "Subscription usage is updated successfully",
+      "tc_id": "GAP-4eee-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Subscriptions > Update Subscription Usage",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Update Subscription Usage"
+      ]
+    },
+    {
+      "tc_name": "Terminate Existing Subscription",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Subscription is created and in active state",
+        "User has necessary permissions to terminate subscription"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Subscriptions page",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscriptions link",
+          "test_data": "none",
+          "expected_result": "Manage Subscriptions page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the subscription",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Search field",
+          "test_data": "subscription name",
+          "expected_result": "Subscription details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Terminate the subscription",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Terminate button",
+          "test_data": "none",
+          "expected_result": "Subscription termination page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the terminated subscription status",
+          "navigation_path": "Navigator > Sales > Subscriptions",
+          "ui_element": "Subscription status field",
+          "test_data": "none",
+          "expected_result": "Subscription is terminated successfully and status is updated"
+        }
+      ],
+      "expected_final_outcome": "Subscription is terminated successfully and status is updated",
+      "tc_id": "GAP-4eee-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Subscriptions > Terminate Subscription",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Subscriptions > Terminate Subscription"
+      ]
+    },
+    {
+      "tc_name": "Purchase Trading Community Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales work area",
+          "navigation_path": "Navigator > Sales > Sales Work Area",
+          "ui_element": "Sales Work Area link",
+          "test_data": "",
+          "expected_result": "Sales work area page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for trading community",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange",
+          "ui_element": "Search button",
+          "test_data": "sample trading community name",
+          "expected_result": "Search results displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Purchase trading community information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange",
+          "ui_element": "Purchase button",
+          "test_data": "",
+          "expected_result": "Confirmation of purchase"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify purchased information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange",
+          "ui_element": "View button",
+          "test_data": "",
+          "expected_result": "Purchased information displayed"
+        }
+      ],
+      "expected_final_outcome": "Trading community information is successfully purchased and displayed",
+      "tc_id": "GAP-4eee-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Acquire Trading Community Information > Purchase Trading Community Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Acquire Trading Community Information > Purchase Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Manage Person Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales work area",
+          "navigation_path": "Navigator > Sales > Sales Work Area",
+          "ui_element": "Sales Work Area link",
+          "test_data": "",
+          "expected_result": "Sales work area page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new person",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Persons",
+          "ui_element": "Create button",
+          "test_data": "sample person details",
+          "expected_result": "New person created"
+        },
+        {
+          "step_no": 4,
+          "action": "Update person information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Persons",
+          "ui_element": "Edit button",
+          "test_data": "updated sample person details",
+          "expected_result": "Person information updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify person information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Persons",
+          "ui_element": "View button",
+          "test_data": "",
+          "expected_result": "Updated person information displayed"
+        }
+      ],
+      "expected_final_outcome": "Person information is successfully managed and updated",
+      "tc_id": "GAP-4eee-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Information > Manage Person Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Person Information"
+      ]
+    },
+    {
+      "tc_name": "Manage Organization Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales work area",
+          "navigation_path": "Navigator > Sales > Sales Work Area",
+          "ui_element": "Sales Work Area link",
+          "test_data": "",
+          "expected_result": "Sales work area page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new organization",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Organizations",
+          "ui_element": "Create button",
+          "test_data": "sample organization details",
+          "expected_result": "New organization created"
+        },
+        {
+          "step_no": 4,
+          "action": "Update organization information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Organizations",
+          "ui_element": "Edit button",
+          "test_data": "updated sample organization details",
+          "expected_result": "Organization information updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify organization information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Organizations",
+          "ui_element": "View button",
+          "test_data": "",
+          "expected_result": "Updated organization information displayed"
+        }
+      ],
+      "expected_final_outcome": "Organization information is successfully managed and updated",
+      "tc_id": "GAP-4eee-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Information > Manage Organization Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Organization Information"
+      ]
+    },
+    {
+      "tc_name": "Manage Group Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales work area",
+          "navigation_path": "Navigator > Sales > Sales Work Area",
+          "ui_element": "Sales Work Area link",
+          "test_data": "",
+          "expected_result": "Sales work area page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new group",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Groups",
+          "ui_element": "Create button",
+          "test_data": "sample group details",
+          "expected_result": "New group created"
+        },
+        {
+          "step_no": 4,
+          "action": "Update group information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Groups",
+          "ui_element": "Edit button",
+          "test_data": "updated sample group details",
+          "expected_result": "Group information updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify group information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Groups",
+          "ui_element": "View button",
+          "test_data": "",
+          "expected_result": "Updated group information displayed"
+        }
+      ],
+      "expected_final_outcome": "Group information is successfully managed and updated",
+      "tc_id": "GAP-4eee-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Information > Manage Group Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Group Information"
+      ]
+    },
+    {
+      "tc_name": "Manage Hierarchy Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Sales work area",
+          "navigation_path": "Navigator > Sales > Sales Work Area",
+          "ui_element": "Sales Work Area link",
+          "test_data": "",
+          "expected_result": "Sales work area page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new hierarchy",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Hierarchies",
+          "ui_element": "Create button",
+          "test_data": "sample hierarchy details",
+          "expected_result": "New hierarchy created"
+        },
+        {
+          "step_no": 4,
+          "action": "Update hierarchy information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Hierarchies",
+          "ui_element": "Edit button",
+          "test_data": "updated sample hierarchy details",
+          "expected_result": "Hierarchy information updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify hierarchy information",
+          "navigation_path": "Navigator > Sales > Trading Community Data Exchange > Hierarchies",
+          "ui_element": "View button",
+          "test_data": "",
+          "expected_result": "Updated hierarchy information displayed"
+        }
+      ],
+      "expected_final_outcome": "Hierarchy information is successfully managed and updated",
+      "tc_id": "GAP-4eee-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Information > Manage Hierarchy Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Hierarchy Information"
+      ]
+    },
+    {
+      "tc_name": "Create and Update Customer Account",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Account Information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Customer Account Information",
+          "ui_element": "Manage Customer Account Information link",
+          "test_data": "None",
+          "expected_result": "Manage Customer Account Information page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new customer account",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Customer Account Information",
+          "ui_element": "Create button",
+          "test_data": "sample customer data",
+          "expected_result": "New customer account created"
+        },
+        {
+          "step_no": 4,
+          "action": "Update customer account information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Customer Account Information",
+          "ui_element": "Edit button",
+          "test_data": "updated customer data",
+          "expected_result": "Customer account information updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify updated customer account information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Customer Account Information",
+          "ui_element": "Customer account information fields",
+          "test_data": "None",
+          "expected_result": "Updated customer account information displayed"
+        }
+      ],
+      "expected_final_outcome": "Customer account information is created and updated successfully",
+      "tc_id": "GAP-4eee-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Information > Manage Customer Account Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Customer Account Information"
+      ]
+    },
+    {
+      "tc_name": "Create and Update Location Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Location Information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Location Information",
+          "ui_element": "Manage Location Information link",
+          "test_data": "None",
+          "expected_result": "Manage Location Information page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new location",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Location Information",
+          "ui_element": "Create button",
+          "test_data": "sample location data",
+          "expected_result": "New location created"
+        },
+        {
+          "step_no": 4,
+          "action": "Update location information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Location Information",
+          "ui_element": "Edit button",
+          "test_data": "updated location data",
+          "expected_result": "Location information updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify updated location information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Location Information",
+          "ui_element": "Location information fields",
+          "test_data": "None",
+          "expected_result": "Updated location information displayed"
+        }
+      ],
+      "expected_final_outcome": "Location information is created and updated successfully",
+      "tc_id": "GAP-4eee-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Information > Manage Location Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Manage Location Information"
+      ]
+    },
+    {
+      "tc_name": "Purge Trading Community Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module",
+        "Existing trading community information"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Purge Trading Community Information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Purge Trading Community Information",
+          "ui_element": "Purge Trading Community Information link",
+          "test_data": "None",
+          "expected_result": "Purge Trading Community Information page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select trading community information to purge",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Purge Trading Community Information",
+          "ui_element": "Select checkbox",
+          "test_data": "sample trading community information",
+          "expected_result": "Trading community information selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Purge selected trading community information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Purge Trading Community Information",
+          "ui_element": "Purge button",
+          "test_data": "None",
+          "expected_result": "Trading community information purged"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify purged trading community information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Customer Account Information",
+          "ui_element": "Customer account information fields",
+          "test_data": "None",
+          "expected_result": "Purged trading community information no longer displayed"
+        }
+      ],
+      "expected_final_outcome": "Trading community information is purged successfully",
+      "tc_id": "GAP-4eee-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Information > Purge Trading Community Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Information > Purge Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Cleanse Trading Community Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module",
+        "Existing trading community information"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Cleanse Trading Community Information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Data Quality > Cleanse Trading Community Information",
+          "ui_element": "Cleanse Trading Community Information link",
+          "test_data": "None",
+          "expected_result": "Cleanse Trading Community Information page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select trading community information to cleanse",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Data Quality > Cleanse Trading Community Information",
+          "ui_element": "Select checkbox",
+          "test_data": "sample trading community information",
+          "expected_result": "Trading community information selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Cleanse selected trading community information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Data Quality > Cleanse Trading Community Information",
+          "ui_element": "Cleanse button",
+          "test_data": "None",
+          "expected_result": "Trading community information cleansed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify cleansed trading community information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Customer Account Information",
+          "ui_element": "Customer account information fields",
+          "test_data": "None",
+          "expected_result": "Cleansed trading community information displayed"
+        }
+      ],
+      "expected_final_outcome": "Trading community information is cleansed successfully",
+      "tc_id": "GAP-4eee-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Data Quality > Cleanse Trading Community Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Cleanse Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Resolve Duplicate Trading Community Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid user credentials",
+        "Access to Sales module",
+        "Existing duplicate trading community information"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Resolve Duplicate Trading Community Information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information",
+          "ui_element": "Resolve Duplicate Trading Community Information link",
+          "test_data": "None",
+          "expected_result": "Resolve Duplicate Trading Community Information page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select duplicate trading community information to resolve",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information",
+          "ui_element": "Select checkbox",
+          "test_data": "sample duplicate trading community information",
+          "expected_result": "Duplicate trading community information selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Resolve selected duplicate trading community information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information",
+          "ui_element": "Resolve button",
+          "test_data": "None",
+          "expected_result": "Duplicate trading community information resolved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify resolved duplicate trading community information",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Information > Manage Customer Account Information",
+          "ui_element": "Customer account information fields",
+          "test_data": "None",
+          "expected_result": "Resolved duplicate trading community information displayed"
+        }
+      ],
+      "expected_final_outcome": "Duplicate trading community information is resolved successfully",
+      "tc_id": "GAP-4eee-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Data Quality > Resolve Duplicate Trading Community Information"
+      ]
+    },
+    {
+      "tc_name": "Analyze Data Quality Report",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Customer data is available",
+        "Data quality metrics are defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Sales dashboard",
+          "navigation_path": "Navigator > Sales > Dashboard",
+          "ui_element": "Sales Dashboard link",
+          "test_data": "None",
+          "expected_result": "Sales dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access the Analyze Trading Community Information page",
+          "navigation_path": "Navigator > Sales > Analyze Trading Community Information",
+          "ui_element": "Analyze Trading Community Information link",
+          "test_data": "None",
+          "expected_result": "Analyze Trading Community Information page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Run the Analyze Data Quality report",
+          "navigation_path": "Navigator > Sales > Analyze Trading Community Information > Analyze Data Quality",
+          "ui_element": "Analyze Data Quality button",
+          "test_data": "Select a customer and data quality metrics",
+          "expected_result": "Data quality report is generated"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the report results",
+          "navigation_path": "Navigator > Sales > Analyze Trading Community Information > Analyze Data Quality",
+          "ui_element": "Data quality report table",
+          "test_data": "Verify data quality metrics and customer information",
+          "expected_result": "Report results match the expected data quality metrics and customer information"
+        }
+      ],
+      "expected_final_outcome": "Data quality report is generated successfully with accurate customer information",
+      "tc_id": "GAP-4eee-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Analyze Trading Community Information > Analyze Data Quality",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Analyze Trading Community Information > Analyze Data Quality"
+      ]
+    },
+    {
+      "tc_name": "Create and Verify Resource Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Resource information template is available",
+        "Resource manager has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Sales dashboard",
+          "navigation_path": "Navigator > Sales > Dashboard",
+          "ui_element": "Sales Dashboard link",
+          "test_data": "None",
+          "expected_result": "Sales dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access the Manage Enterprise Resource Information page",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information",
+          "ui_element": "Manage Enterprise Resource Information link",
+          "test_data": "None",
+          "expected_result": "Manage Enterprise Resource Information page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new resource information record",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information > Manage Resource Information",
+          "ui_element": "Create Resource Information button",
+          "test_data": "Enter resource information details",
+          "expected_result": "New resource information record is created"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the created resource information record",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information > Manage Resource Information",
+          "ui_element": "Resource Information table",
+          "test_data": "Verify resource information details",
+          "expected_result": "Created resource information record is displayed with accurate details"
+        }
+      ],
+      "expected_final_outcome": "Resource information record is created and verified successfully",
+      "tc_id": "GAP-4eee-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Enterprise Resource Information > Manage Resource Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Information"
+      ]
+    },
+    {
+      "tc_name": "Create and Verify Resource Organization Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Organization information template is available",
+        "Resource manager has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Sales dashboard",
+          "navigation_path": "Navigator > Sales > Dashboard",
+          "ui_element": "Sales Dashboard link",
+          "test_data": "None",
+          "expected_result": "Sales dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access the Manage Enterprise Resource Information page",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information",
+          "ui_element": "Manage Enterprise Resource Information link",
+          "test_data": "None",
+          "expected_result": "Manage Enterprise Resource Information page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new resource organization information record",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information > Manage Resource Organization Information",
+          "ui_element": "Create Resource Organization Information button",
+          "test_data": "Enter organization information details",
+          "expected_result": "New resource organization information record is created"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the created resource organization information record",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information > Manage Resource Organization Information",
+          "ui_element": "Resource Organization Information table",
+          "test_data": "Verify organization information details",
+          "expected_result": "Created resource organization information record is displayed with accurate details"
+        }
+      ],
+      "expected_final_outcome": "Resource organization information record is created and verified successfully",
+      "tc_id": "GAP-4eee-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Enterprise Resource Information > Manage Resource Organization Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Organization Information"
+      ]
+    },
+    {
+      "tc_name": "Create and Verify Resource Team Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Team information template is available",
+        "Resource manager has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Sales dashboard",
+          "navigation_path": "Navigator > Sales > Dashboard",
+          "ui_element": "Sales Dashboard link",
+          "test_data": "None",
+          "expected_result": "Sales dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access the Manage Enterprise Resource Information page",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information",
+          "ui_element": "Manage Enterprise Resource Information link",
+          "test_data": "None",
+          "expected_result": "Manage Enterprise Resource Information page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new resource team information record",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information > Manage Resource Team Information",
+          "ui_element": "Create Resource Team Information button",
+          "test_data": "Enter team information details",
+          "expected_result": "New resource team information record is created"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the created resource team information record",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information > Manage Resource Team Information",
+          "ui_element": "Resource Team Information table",
+          "test_data": "Verify team information details",
+          "expected_result": "Created resource team information record is displayed with accurate details"
+        }
+      ],
+      "expected_final_outcome": "Resource team information record is created and verified successfully",
+      "tc_id": "GAP-4eee-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Enterprise Resource Information > Manage Resource Team Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Resource Team Information"
+      ]
+    },
+    {
+      "tc_name": "Create and Verify Group Membership",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Group membership template is available",
+        "Resource manager has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Sales dashboard",
+          "navigation_path": "Navigator > Sales > Dashboard",
+          "ui_element": "Sales Dashboard link",
+          "test_data": "None",
+          "expected_result": "Sales dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access the Manage Enterprise Resource Information page",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information",
+          "ui_element": "Manage Enterprise Resource Information link",
+          "test_data": "None",
+          "expected_result": "Manage Enterprise Resource Information page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new group membership record",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information > Manage Group Membership",
+          "ui_element": "Create Group Membership button",
+          "test_data": "Enter group membership details",
+          "expected_result": "New group membership record is created"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the created group membership record",
+          "navigation_path": "Navigator > Sales > Manage Enterprise Resource Information > Manage Group Membership",
+          "ui_element": "Group Membership table",
+          "test_data": "Verify group membership details",
+          "expected_result": "Created group membership record is displayed with accurate details"
+        }
+      ],
+      "expected_final_outcome": "Group membership record is created and verified successfully",
+      "tc_id": "GAP-4eee-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Enterprise Resource Information > Manage Group Membership",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Enterprise Resource Information > Manage Group Membership"
+      ]
+    },
+    {
+      "tc_name": "Verify Compliance Policy Creation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Compliance policy type exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login to the home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Trading Community Policies",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Policies",
+          "ui_element": "Manage Trading Community Policies link",
+          "test_data": "None",
+          "expected_result": "Manage Trading Community Policies page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new compliance policy",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Policies > Manage Compliance",
+          "ui_element": "Create button",
+          "test_data": "Compliance policy name and description",
+          "expected_result": "New compliance policy is created"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify compliance policy details",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Policies > Manage Compliance",
+          "ui_element": "Compliance policy details section",
+          "test_data": "Compliance policy name and description",
+          "expected_result": "Compliance policy details are displayed correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and close the compliance policy",
+          "navigation_path": "Navigator > Sales > Manage Trading Community Policies > Manage Compliance",
+          "ui_element": "Save and Close button",
+          "test_data": "None",
+          "expected_result": "Compliance policy is saved and closed successfully"
+        }
+      ],
+      "expected_final_outcome": "Compliance policy is successfully created and verified",
+      "tc_id": "GAP-4eee-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Sales > Manage Trading Community Policies > Manage Compliance",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Trading Community Policies > Manage Compliance"
+      ]
+    }
+  ]
+}
