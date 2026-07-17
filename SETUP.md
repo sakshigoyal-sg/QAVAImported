@@ -4,12 +4,18 @@
 
 ---
 
+## Before You Start
+
+You need **GitLab access** to clone this repo. Contact your InfoBeans project lead to be added to the `inb-client-demo` group on `git.creatingwow.in`. Once added, use your InfoBeans GitLab username and password (or a personal access token) when prompted during the clone step.
+
+---
+
 ## Prerequisites
 
-| Requirement | Minimum version | Check |
+| Requirement | Minimum version | How to install |
 |---|---|---|
-| Python | 3.9 | `python3 --version` (Mac) / `python --version` (Windows) |
-| Git | any | `git --version` |
+| Python | 3.9+ | See below |
+| Git | any | macOS: `brew install git` · Windows: https://git-scm.com/download/win |
 
 ### Install Python
 
@@ -25,7 +31,7 @@ brew install python@3.11
 **Windows**
 1. Download the installer from https://python.org/downloads
 2. Run the installer — **check "Add Python to PATH"** before clicking Install
-3. Open a new Command Prompt and verify: `python --version`
+3. Open a **new** Command Prompt and verify: `python --version`
 
 ---
 
@@ -36,6 +42,8 @@ brew install python@3.11
 git clone https://git.creatingwow.in/inb-client-demo/erp-ai-testing.git
 cd erp-ai-testing
 ```
+
+Git will prompt for your GitLab username and password. If your organisation uses two-factor authentication, generate a **personal access token** at `https://git.creatingwow.in/-/profile/personal_access_tokens` (scope: `read_repository`) and use that as the password.
 
 ---
 
@@ -88,22 +96,32 @@ copy .env.example .env
 Copy-Item .env.example .env
 ```
 
-Open `.env` in any text editor and fill in the required values:
+Open `.env` in any text editor (Notepad on Windows, TextEdit/VS Code on Mac) and fill in the required values:
 
 ```
-# Required — change this to any random string (used to sign JWTs)
+# Required — paste any long random string here (used to sign login tokens)
 SECRET_KEY=your-secret-key-change-this
 
-# Required — at least one AI provider key
+# Required — at least one AI provider key (you only need one)
 ANTHROPIC_API_KEY=sk-ant-...       # https://console.anthropic.com
 OPENAI_API_KEY=sk-...              # https://platform.openai.com
 GROQ_API_KEY=gsk_...               # https://console.groq.com  (free tier available)
 GOOGLE_API_KEY=AIza...             # https://aistudio.google.com
 
-# Optional — leave defaults for everything else
+# Optional — leave all other values at their defaults
 ```
 
-> **You only need one AI provider key to run the portal.** Groq has a free tier and works well for most use cases.
+**Generating a SECRET_KEY** — run this once and paste the output into `.env`:
+
+```bash
+# Mac / Linux
+python3 -c "import secrets; print(secrets.token_hex(32))"
+
+# Windows
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+> **You only need one AI provider key to run the portal.** Groq has a free tier and works well for most use cases — sign up at https://console.groq.com and copy the key.
 
 ---
 

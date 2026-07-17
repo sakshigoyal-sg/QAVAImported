@@ -41,6 +41,9 @@ data/*.db-shm
 data/*.db-wal
 data/*.db.*
 
+# ChromaDB — runtime vector store (rebuilt on demand, not committed)
+chroma_db/
+
 # Knowledge base (auto-generated — commit to persist training data across deploys)
 # Uncomment the next line to exclude from git (useful if KB is large or frequently rebuilt):
 # knowledge_base/
