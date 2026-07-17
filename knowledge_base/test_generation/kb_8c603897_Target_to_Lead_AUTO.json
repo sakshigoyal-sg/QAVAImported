@@ -1,0 +1,270 @@
+{
+  "kb_id": "8c603897-49bc-4b42-978b-d783f8df1e17",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:28:38.432565+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:28:38.432609+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "campaigns",
+    "define",
+    "develop",
+    "l3_gap_closure",
+    "marketing",
+    "strategy,",
+    "tactical",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Approve Campaigns and Budget Requests"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Develop Tactical Campaigns > Define Segmentation Strategy"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Approve Marketing Campaign Budget Request",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User with Marketing Manager role is created and has login credentials",
+        "A campaign budget request in 'Submitted' status exists (e.g., Campaign ID: CAM-00123)",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: marketing_mgr, password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion landing page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and go to the campaign approval work area",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Approvals",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Campaign Approvals work area is displayed with a list of pending requests"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific campaign budget request",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Approvals",
+          "ui_element": "Search field, Search button",
+          "test_data": "Campaign ID: CAM-00123",
+          "expected_result": "The campaign request record appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the campaign request details",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Approvals > Results",
+          "ui_element": "Campaign ID hyperlink",
+          "test_data": "",
+          "expected_result": "Campaign Details page loads showing request information, budget amount, and status 'Submitted'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the 'Review and Approve' action",
+          "navigation_path": "Campaign Details > Actions",
+          "ui_element": "Review and Approve button",
+          "test_data": "",
+          "expected_result": "Approve dialog box opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter approval comments",
+          "navigation_path": "Approve Dialog",
+          "ui_element": "Comments text area",
+          "test_data": "Approved for Q3 launch",
+          "expected_result": "Comments are entered"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Approve' button",
+          "navigation_path": "Approve Dialog",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "System processes the approval"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the campaign request status",
+          "navigation_path": "Campaign Details",
+          "ui_element": "Status field",
+          "test_data": "",
+          "expected_result": "Status changes to 'Approved' and budget amount is reflected in the approved budget column"
+        },
+        {
+          "step_no": 9,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "The campaign budget request is successfully approved, status is updated to 'Approved', and the approved budget is recorded in the system",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Approve Campaigns and Budget Requests",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Approve Campaigns and Budget Requests"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Tactical Campaign Calendar Entry",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Marketing Manager role with access to Campaign Management",
+        "Tactical campaign \"Summer Promo 2024\" already defined in Marketing > Develop Tactical Campaigns",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user; Password: ********",
+          "expected_result": "Dashboard loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Campaign Calendar page",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Calendar",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Campaign Calendar page is displayed with a list view of existing calendar entries"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the New button to start a new calendar entry",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Calendar",
+          "ui_element": "New button (icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "New Calendar Entry dialog/ page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required calendar entry details",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Calendar > New Calendar Entry",
+          "ui_element": "Campaign Name field, Description field, Start Date picker, End Date picker",
+          "test_data": "Campaign Name: Summer Promo 2024; Description: Q3 promotional campaign; Start Date: 2024-07-01; End Date: 2024-09-30",
+          "expected_result": "All entered values are reflected in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the associated tactical campaign",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Calendar > New Calendar Entry",
+          "ui_element": "Tactical Campaign lookup field",
+          "test_data": "Lookup value: Summer Promo 2024",
+          "expected_result": "Tactical campaign \"Summer Promo 2024\" is selected and displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Set the calendar entry recurrence (optional)",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Calendar > New Calendar Entry",
+          "ui_element": "Recurrence dropdown, Frequency field",
+          "test_data": "Recurrence: None (single occurrence)",
+          "expected_result": "Recurrence option is saved as 'None'"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the new calendar entry",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Calendar > New Calendar Entry",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Calendar entry is saved and user is returned to the Campaign Calendar list"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the newly created entry appears in the calendar list",
+          "navigation_path": "Navigator > Marketing > Campaign Management > Campaign Calendar",
+          "ui_element": "Calendar entries grid",
+          "test_data": "",
+          "expected_result": "A row with Campaign Name \"Summer Promo 2024\" and dates 2024-07-01 to 2024-09-30 is visible"
+        }
+      ],
+      "expected_final_outcome": "The tactical campaign \"Summer Promo 2024\" is successfully added to the Campaign Calendar with correct dates and appears in the calendar view",
+      "tc_id": "GAP-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Establish Campaign Calendar",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Establish Campaign Calendar"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

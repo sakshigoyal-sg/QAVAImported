@@ -71,7 +71,11 @@
           "expected_result": "Asset created and posted \u2014 ASSET-26B-0440. Accounting entry: Dr Asset Cost, Cr Asset Clearing"
         }
       ],
-      "expected_result": "Asset created and posted \u2014 ASSET-26B-0440. Accounting entry: Dr Asset Cost, Cr Asset Clearing"
+      "expected_result": "Asset created and posted \u2014 ASSET-26B-0440. Accounting entry: Dr Asset Cost, Cr Asset Clearing",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
     },
     {
       "tc_id": "FA-002",
@@ -105,7 +109,11 @@
           "expected_result": "GL journal posted \u2014 Dr Depreciation Expense 200, Cr Accumulated Depreciation 200"
         }
       ],
-      "expected_result": "GL journal posted \u2014 Dr Depreciation Expense 200, Cr Accumulated Depreciation 200"
+      "expected_result": "GL journal posted \u2014 Dr Depreciation Expense 200, Cr Accumulated Depreciation 200",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Establish Asset Budget"
+      ]
     },
     {
       "tc_id": "FA-003",
@@ -133,7 +141,11 @@
           "expected_result": "Retirement processed \u2014 GL entries: Dr Cash 500, Dr Loss on Disposal 1900, Cr Asset Cost, Cr Accumulated Depreciation"
         }
       ],
-      "expected_result": "Retirement processed \u2014 GL entries: Dr Cash 500, Dr Loss on Disposal 1900, Cr Asset Cost, Cr Accumulated Depreciation"
+      "expected_result": "Retirement processed \u2014 GL entries: Dr Cash 500, Dr Loss on Disposal 1900, Cr Asset Cost, Cr Accumulated Depreciation",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Dispose of Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements"
+      ]
     }
   ]
 }

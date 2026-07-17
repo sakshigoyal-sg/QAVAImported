@@ -1,0 +1,509 @@
+{
+  "kb_id": "16795abb-bc22-4530-9b56-56686a609887",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T04:45:37.374429+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T04:45:37.374450+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "campaigns",
+    "define",
+    "develop",
+    "l3_gap_closure",
+    "marketing",
+    "strategy,",
+    "tactical",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 5,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 5,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Develop Tactical Campaigns > Approve Marketing Content"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Develop Tactical Campaigns > Implement Marketing Content"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Develop Tactical Campaigns > Design Marketing Campaigns"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Develop Tactical Campaigns > Forecast Campaign Expenses and Request Budget"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Marketing Strategy with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Marketing Manager role",
+        "User has access to the Marketing functional area",
+        "No existing strategy with the same name in the current fiscal year"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_mgr, Password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Define Marketing Strategy page",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy",
+          "ui_element": "Define Marketing Strategy tile",
+          "test_data": "",
+          "expected_result": "Define Marketing Strategy work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new strategy",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Strategy form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required strategy details",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy > New Strategy Form",
+          "ui_element": "Strategy Name field, Fiscal Year dropdown, Budget Amount field, Description textarea",
+          "test_data": "Strategy Name: Q3_Product_Launch, Fiscal Year: 2025, Budget Amount: 150000, Description: Launch campaign for new product line",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Save button to persist the strategy",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy > New Strategy Form",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears stating \u2018Marketing Strategy saved successfully\u2019 and the form closes"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created strategy in the strategy list",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy",
+          "ui_element": "Search bar, Strategy Name column",
+          "test_data": "Search term: Q3_Product_Launch",
+          "expected_result": "The newly created strategy appears in the result set with correct fiscal year and budget amount"
+        }
+      ],
+      "expected_final_outcome": "Marketing strategy 'Q3_Product_Launch' is created, saved, and visible in the strategy list with accurate details",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Enterprise Contact Strategy - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role with access to Marketing Planning",
+        "User is logged out of Oracle Fusion Cloud",
+        "Required reference data (Contact Types, Segments) are already active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid Marketing Manager credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username / Password fields, Sign In button",
+          "test_data": "username: marketing_user; password: ********",
+          "expected_result": "Dashboard loads and the Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Enterprise Contact Strategy definition page",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Define Enterprise Contact Strategy",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Define Enterprise Contact Strategy' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new contact strategy",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Define Enterprise Contact Strategy",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "A blank 'Create Enterprise Contact Strategy' form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory fields for the new strategy",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Define Enterprise Contact Strategy > Create Form",
+          "ui_element": "Contact Strategy Name field, Description field, Contact Type drop\u2011down, Target Segment drop\u2011down, Budget Allocation input",
+          "test_data": "Contact Strategy Name: \"Q3_Lead_Engagement\"; Description: \"Strategy for Q3 lead nurturing\"; Contact Type: \"Email\"; Target Segment: \"Enterprise Prospects\"; Budget Allocation: 15000",
+          "expected_result": "All entered values are accepted and displayed in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the 'Effective Date' and 'Expiration Date' using the calendar picker",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Define Enterprise Contact Strategy > Create Form",
+          "ui_element": "Effective Date field, Expiration Date field",
+          "test_data": "Effective Date: 2026-10-01; Expiration Date: 2027-03-31",
+          "expected_result": "Date values are populated correctly without validation errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Check the 'Active' toggle to enable the strategy",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Define Enterprise Contact Strategy > Create Form",
+          "ui_element": "\"Active\" toggle switch",
+          "test_data": "Active: true",
+          "expected_result": "Toggle switches to 'On'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Save and Close' button",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Define Enterprise Contact Strategy > Create Form",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "The new Enterprise Contact Strategy is saved, a success toast message appears ('Enterprise Contact Strategy created successfully'), and the user is returned to the strategy list page"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the newly created strategy appears in the strategy list with correct details",
+          "navigation_path": "Navigator > Marketing > Marketing Planning > Define Enterprise Contact Strategy",
+          "ui_element": "Strategy list grid (rows/columns)",
+          "test_data": "",
+          "expected_result": "A row showing 'Q3_Lead_Engagement' with Contact Type 'Email', Segment 'Enterprise Prospects', Budget '15,000', Status 'Active' is present"
+        }
+      ],
+      "expected_final_outcome": "Enterprise Contact Strategy 'Q3_Lead_Engagement' is successfully created, active, and displayed in the strategy list with all entered attributes correctly saved",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Marketing Plan - Q3 Product Launch",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role with access to Marketing module",
+        "Marketing functional setup (marketing channels, budgets) is completed",
+        "User is logged out of any previous Fusion sessions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Define Marketing Plans page",
+          "navigation_path": "Navigator > Marketing > Marketing Plans > Define Marketing Plans",
+          "ui_element": "Define Marketing Plans link",
+          "test_data": "",
+          "expected_result": "Define Marketing Plans landing page is displayed with a list of existing plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new marketing plan",
+          "navigation_path": "Define Marketing Plans > Create Marketing Plan",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Marketing Plan form opens in Draft mode"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required plan information",
+          "navigation_path": "Create Marketing Plan Form",
+          "ui_element": "Plan Name field, Start Date field, End Date field, Budget Amount field, Target Audience field",
+          "test_data": "Plan Name: Q3_Product_Launch, Start Date: 2024-07-01, End Date: 2024-09-30, Budget Amount: 50000, Target Audience: Existing Customers",
+          "expected_result": "All entered values are accepted and displayed correctly in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the marketing plan as a draft",
+          "navigation_path": "Create Marketing Plan Form",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Marketing plan is saved with status 'Draft' and appears in the Define Marketing Plans list"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the newly created plan and submit it for approval",
+          "navigation_path": "Define Marketing Plans > Action > Submit for Approval",
+          "ui_element": "Checkbox next to plan name, Submit for Approval button",
+          "test_data": "",
+          "expected_result": "Plan status changes to 'Submitted', approval workflow is triggered, and an approval notification is generated"
+        }
+      ],
+      "expected_final_outcome": "The marketing plan 'Q3_Product_Launch' is successfully defined, saved as a draft, and submitted for approval with all entered data persisted correctly and the approval process initiated.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Partner Business Plan - Marketing Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Marketing Manager role with access to Marketing > Define Marketing Strategy, Plan and Budget",
+        "At least one partner record exists in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_mgr, Password: ********",
+          "expected_result": "Landing page displays the Navigator bar and home dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Partner Business Plans work area",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Partner Business Plans page loads with a list of existing plans and a 'Create' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new partner business plan",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Partner Business Plan form opens in a dialog"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required plan details",
+          "navigation_path": "Create Partner Business Plan dialog",
+          "ui_element": "Plan Name field, Partner dropdown, Fiscal Year field, Budget Amount field, Description textarea",
+          "test_data": "Plan Name: Q3 Partner Growth Plan, Partner: Acme Corp, Fiscal Year: 2026, Budget Amount: 150000, Description: 'Quarterly growth initiatives'",
+          "expected_result": "All fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the plan as a draft",
+          "navigation_path": "Create Partner Business Plan dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears stating 'Partner Business Plan saved as Draft' and the form closes"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created plan appears in the list with status 'Draft'",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans",
+          "ui_element": "Partner Business Plans table",
+          "test_data": "",
+          "expected_result": "The plan 'Q3 Partner Growth Plan' is listed with Partner 'Acme Corp', Fiscal Year '2026', Budget '150,000', and Status 'Draft'"
+        }
+      ],
+      "expected_final_outcome": "Partner Business Plan is successfully created, saved as Draft, and visible in the Partner Business Plans list with correct details",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create End-to-End Customer Experience Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role with access to Marketing > Define Marketing Strategy",
+        "Customer Segments and Product Catalog are loaded in the system",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username & Password fields, Sign In button",
+          "test_data": "Username: marketing_manager, Password: ******",
+          "expected_result": "Dashboard loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Define End-to-End Customer Experience Strategy page",
+          "navigation_path": "Navigator > Marketing > Marketing Strategy > End-to-End Customer Experience > Define Strategy",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Define Strategy landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new strategy",
+          "navigation_path": "Navigator > Marketing > Marketing Strategy > End-to-End Customer Experience > Define Strategy",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Strategy entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique strategy name",
+          "navigation_path": "Create Strategy Form",
+          "ui_element": "Strategy Name field",
+          "test_data": "CX Strategy AutoTest",
+          "expected_result": "Strategy Name is populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Select a predefined customer journey",
+          "navigation_path": "Create Strategy Form",
+          "ui_element": "Customer Journey dropdown",
+          "test_data": "Awareness > Consideration > Purchase > Post-Purchase",
+          "expected_result": "Selected journey is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Add touchpoints for each stage of the journey",
+          "navigation_path": "Create Strategy Form > Touchpoints section",
+          "ui_element": "Add Touchpoint button, Touchpoint Type dropdown, Description field",
+          "test_data": [
+            {
+              "stage": "Awareness",
+              "type": "Digital Ad",
+              "description": "Display campaign on social media"
+            },
+            {
+              "stage": "Consideration",
+              "type": "Webinar",
+              "description": "Live product demo"
+            },
+            {
+              "stage": "Purchase",
+              "type": "E\u2011commerce Checkout",
+              "description": "Optimized checkout flow"
+            },
+            {
+              "stage": "Post\u2011Purchase",
+              "type": "Email Follow\u2011up",
+              "description": "Thank\u2011you and cross\u2011sell email"
+            }
+          ],
+          "expected_result": "All four touchpoints are listed under the Touchpoints grid"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter the total budget for the strategy",
+          "navigation_path": "Create Strategy Form",
+          "ui_element": "Budget field",
+          "test_data": "100000",
+          "expected_result": "Budget value is accepted and displayed as $100,000.00"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Activate' to finalize the strategy",
+          "navigation_path": "Create Strategy Form",
+          "ui_element": "Save and Activate button",
+          "test_data": "",
+          "expected_result": "Strategy is saved, status changes to 'Active', and a confirmation toast appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that a confirmation message appears",
+          "navigation_path": "Create Strategy Form",
+          "ui_element": "Confirmation toast",
+          "test_data": "",
+          "expected_result": "Toast reads 'Strategy CX Strategy AutoTest has been successfully created and activated.'"
+        },
+        {
+          "step_no": 10,
+          "action": "Return to the strategy list and confirm the new strategy appears with correct details",
+          "navigation_path": "Navigator > Marketing > Marketing Strategy > End-to-End Customer Experience > Define Strategy",
+          "ui_element": "Strategy list grid",
+          "test_data": "",
+          "expected_result": "Row with Strategy Name 'CX Strategy AutoTest', Status 'Active', Budget '$100,000.00' is visible"
+        }
+      ],
+      "expected_final_outcome": "End-to-End Customer Experience Strategy 'CX Strategy AutoTest' is created, activated, and correctly displayed in the strategy list with all entered data.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -71,7 +71,11 @@
           "expected_result": "Salary element entry created with 7500 monthly"
         }
       ],
-      "expected_result": "Salary element entry created with 7500 monthly"
+      "expected_result": "Salary element entry created with 7500 monthly",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Hire to Retire > Employee Lifecycle > Plan Workforce Deployment > Manage Grades (Grades, Grade Ladders, Grade Rates)"
+      ]
     },
     {
       "tc_id": "COMP-002",
@@ -105,7 +109,11 @@
           "expected_result": "Element entry updated \u2014 change effective from next period"
         }
       ],
-      "expected_result": "Element entry updated \u2014 change effective from next period"
+      "expected_result": "Element entry updated \u2014 change effective from next period",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
     }
   ]
 }

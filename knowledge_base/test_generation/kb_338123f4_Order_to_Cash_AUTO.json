@@ -1,0 +1,167 @@
+{
+  "kb_id": "338123f4-633f-4e63-a8a2-34b1f3181203",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:32:25.276697+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:32:25.276723+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "l3_gap_closure",
+    "logistics",
+    "manage",
+    "management",
+    "materials",
+    "order to cash",
+    "transportation"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Process and Confirm Shipments"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Plan and Manage Shipments and Loads"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Communicate Shipping Messages and Updates with Trading Partners"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Manage International Trade Orders and Shipments"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Materials Management and Logistics > Analyze Materials Management and Logistics > Analyze Materials Management and Logistics Performance"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Put Away Manufacturing Finished Goods - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Value-Added Services Manager role",
+        "Manufacturing finished goods receipt (e.g., RCPT12345) exists with available quantity >= 100",
+        "Inventory organization and item definitions are active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: vads_user, Password: ********",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Put Away Manufacturing Finished Goods task",
+          "navigation_path": "Navigator > Materials Management > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
+          "ui_element": "Navigator menu item \"Put Away Manufacturing Finished Goods\"",
+          "test_data": "N/A",
+          "expected_result": "Put Away Manufacturing Finished Goods landing page appears"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the receipt number of the manufactured goods",
+          "navigation_path": "Put Away Manufacturing Finished Goods > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Receipt Number: RCPT12345",
+          "expected_result": "The receipt with number RCPT12345 is listed in the results"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the receipt line to put away",
+          "navigation_path": "Search Results",
+          "ui_element": "Checkbox next to the receipt line for Item FINISHED_GOOD_A",
+          "test_data": "Select line where Item = FINISHED_GOOD_A",
+          "expected_result": "The line is highlighted and ready for quantity entry"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the quantity to put away",
+          "navigation_path": "Put Away Manufacturing Finished Goods > Quantity Entry",
+          "ui_element": "Quantity field",
+          "test_data": "Quantity: 100",
+          "expected_result": "Quantity field accepts the value 100"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the \"Put Away\" button to confirm the transaction",
+          "navigation_path": "Put Away Manufacturing Finished Goods > Action Bar",
+          "ui_element": "\"Put Away\" button",
+          "test_data": "N/A",
+          "expected_result": "System processes the put\u2011away and displays a confirmation message"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the status of the receipt line and inventory update",
+          "navigation_path": "Put Away Manufacturing Finished Goods > Search",
+          "ui_element": "Status column, On\u2011hand quantity field",
+          "test_data": "Receipt Number: RCPT12345",
+          "expected_result": "Status changes to \"Put Away\" and on\u2011hand inventory for FINISHED_GOOD_A increases by 100"
+        }
+      ],
+      "expected_final_outcome": "Manufacturing finished goods are successfully put away, inventory on\u2011hand is updated, and the receipt status reflects \"Put Away\"",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Value-Added Services > Put Away Manufacturing Finished Goods"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

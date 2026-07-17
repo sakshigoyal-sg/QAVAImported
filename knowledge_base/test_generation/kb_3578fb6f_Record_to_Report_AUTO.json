@@ -1,0 +1,556 @@
+{
+  "kb_id": "3578fb6f-6fe0-4c0c-addb-6909a5539780",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:50:52.362932+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:50:52.362965+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "capture",
+    "control",
+    "direct",
+    "financial",
+    "indirect",
+    "l3_gap_closure",
+    "manage",
+    "record to report",
+    "transactions"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 4,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 4,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Capture Transactions > Record Allocations and Periodic Entries"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Manage Direct Taxes > Book to Tax Adjustments"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Manage Direct Taxes > Calculate Deferred Tax"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Manage Direct Taxes > Manage Tax Filing"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Manage Indirect Taxes > Manage External Taxable Transactions"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Manage Indirect Taxes > Prepare Transaction Tax Reports"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Edit Standard Journal Entry - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has General Ledger Manager role and login credentials",
+        "Primary Ledger, Chart of Accounts, and Accounting Period (Oct-2026) are already configured",
+        "Navigator access to General Accounting > Journals"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: gledger_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Journals page",
+          "navigation_path": "Navigator > General Accounting > Journals > Manage Journals",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Journals landing page is displayed with a list of existing journals"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button",
+          "navigation_path": "Navigator > General Accounting > Journals > Manage Journals",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Journal dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter journal header information and save as Draft",
+          "navigation_path": "Navigator > General Accounting > Journals > Create Journal",
+          "ui_element": "Journal Name field, Description field, Ledger drop\u2011down, Accounting Period drop\u2011down, Currency field, Save button",
+          "test_data": "Journal Name: TC_Journal_001; Description: Test Journal for R2R; Ledger: Primary Ledger; Accounting Period: Oct\u20112026; Currency: USD",
+          "expected_result": "Journal is created with status 'Draft' and appears in the journal list"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a journal line",
+          "navigation_path": "Navigator > General Accounting > Journals > Create Journal > Lines",
+          "ui_element": "Add Line button, Account field, Debit Amount field, Description field",
+          "test_data": "Account: 720000 - Marketing Expense; Debit Amount: 5,000.00; Description: Marketing expense for October",
+          "expected_result": "Journal line is added to the grid and total debit amount equals 5,000.00"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save' to persist the journal",
+          "navigation_path": "Navigator > General Accounting > Journals > Create Journal",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Success toast 'Journal saved successfully' appears and the journal remains in Draft status"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created journal in the list and verify its status",
+          "navigation_path": "Navigator > General Accounting > Journals > Manage Journals",
+          "ui_element": "Search bar, Status column",
+          "test_data": "Journal Name: TC_Journal_001",
+          "expected_result": "Journal appears with Status = Draft"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the journal and click 'Edit'",
+          "navigation_path": "Navigator > General Accounting > Journals > Manage Journals",
+          "ui_element": "Checkbox next to journal, Edit button (pencil icon)",
+          "test_data": "",
+          "expected_result": "Edit Journal screen opens with existing header and line details"
+        },
+        {
+          "step_no": 9,
+          "action": "Modify the debit amount of the existing line from 5,000.00 to 6,000.00",
+          "navigation_path": "Navigator > General Accounting > Journals > Edit Journal > Lines",
+          "ui_element": "Debit Amount cell for the line",
+          "test_data": "New Debit Amount: 6,000.00",
+          "expected_result": "Line amount updates to 6,000.00 and total debit reflects the change"
+        },
+        {
+          "step_no": 10,
+          "action": "Add an additional credit line to balance the journal",
+          "navigation_path": "Navigator > General Accounting > Journals > Edit Journal > Lines",
+          "ui_element": "Add Line button, Account field, Credit Amount field, Description field",
+          "test_data": "Account: 100000 - Cash; Credit Amount: 6,000.00; Description: Cash entry for marketing expense",
+          "expected_result": "Credit line appears and total debits equal total credits (6,000.00 each)"
+        },
+        {
+          "step_no": 11,
+          "action": "Click 'Save' to apply the edits",
+          "navigation_path": "Navigator > General Accounting > Journals > Edit Journal",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Success toast 'Journal updated successfully' appears; journal remains in Draft status"
+        },
+        {
+          "step_no": 12,
+          "action": "Re\u2011open the journal from the list to confirm edited values",
+          "navigation_path": "Navigator > General Accounting > Journals > Manage Journals",
+          "ui_element": "Search bar, Open (journal name link)",
+          "test_data": "Journal Name: TC_Journal_001",
+          "expected_result": "Journal shows debit line of 6,000.00 and matching credit line of 6,000.00"
+        },
+        {
+          "step_no": 13,
+          "action": "Post the journal",
+          "navigation_path": "Navigator > General Accounting > Journals > Manage Journals",
+          "ui_element": "Select journal checkbox, Post button (arrow icon)",
+          "test_data": "",
+          "expected_result": "Confirmation dialog appears; after confirming, a success toast 'Journal posted successfully' is displayed"
+        },
+        {
+          "step_no": 14,
+          "action": "Search for the journal again and verify its status is Posted",
+          "navigation_path": "Navigator > General Accounting > Journals > Manage Journals",
+          "ui_element": "Search bar, Status column",
+          "test_data": "Journal Name: TC_Journal_001",
+          "expected_result": "Journal appears with Status = Posted"
+        }
+      ],
+      "expected_final_outcome": "Standard journal entry is created, edited, and posted successfully; all ledger balances reflect the posted amounts",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Financial Control > Capture Transactions > Record and Edit Standard Journal Entries",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Post Allocation and Periodic Entry",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with General Ledger Manager duty",
+        "Source journal entry exists with posted status (e.g., JRN-10001)",
+        "Period is open for posting"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: gl_manager, Password: ******",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Access the Allocate Journal function",
+          "navigation_path": "Navigator > General Ledger > Journals > Allocate Journal",
+          "ui_element": "Navigator menu item 'Allocate Journal'",
+          "test_data": "",
+          "expected_result": "Allocate Journal page is displayed with 'Create Allocation' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate a new allocation",
+          "navigation_path": "Navigator > General Ledger > Journals > Allocate Journal",
+          "ui_element": "Create Allocation button",
+          "test_data": "",
+          "expected_result": "Allocation creation form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter allocation header information",
+          "navigation_path": "Allocate Journal > Create Allocation",
+          "ui_element": "Allocation Name field, Allocation Date field, Source Journal dropdown",
+          "test_data": "Allocation Name: TEST_ALLOC_001, Allocation Date: 2024-07-31, Source Journal: JRN-10001",
+          "expected_result": "Header fields accept input without errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Select source journal lines to allocate",
+          "navigation_path": "Allocate Journal > Create Allocation > Source Lines",
+          "ui_element": "Source Lines grid, checkbox for each line",
+          "test_data": "Select all lines of journal JRN-10001",
+          "expected_result": "Selected lines are highlighted and appear in Allocation Lines section"
+        },
+        {
+          "step_no": 6,
+          "action": "Define allocation percentages for each line",
+          "navigation_path": "Allocate Journal > Create Allocation > Allocation Lines",
+          "ui_element": "Allocation Percentage column in grid",
+          "test_data": "Line 1: 60%, Line 2: 40%",
+          "expected_result": "Percentages are accepted and total equals 100%"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate the allocation",
+          "navigation_path": "Allocate Journal > Create Allocation",
+          "ui_element": "Validate button",
+          "test_data": "",
+          "expected_result": "System validates allocation, displays 'Validation successful' message"
+        },
+        {
+          "step_no": 8,
+          "action": "Post the allocation journal",
+          "navigation_path": "Allocate Journal > Create Allocation",
+          "ui_element": "Post button",
+          "test_data": "",
+          "expected_result": "Allocation journal is posted, status changes to 'Posted', and confirmation message appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify allocation journal appears in Journal Entries list",
+          "navigation_path": "Navigator > General Ledger > Journals > Manage Journals",
+          "ui_element": "Search field, Journal list",
+          "test_data": "Search for Allocation Name: TEST_ALLOC_001",
+          "expected_result": "Posted allocation journal is found with status 'Posted'"
+        },
+        {
+          "step_no": 10,
+          "action": "Run a trial balance report for the period to confirm allocation impact",
+          "navigation_path": "Navigator > General Ledger > Reports > Trial Balance",
+          "ui_element": "Period field, Run Report button",
+          "test_data": "Period: July 2024",
+          "expected_result": "Trial balance reflects allocated amounts, displaying debit and credit totals consistent with allocation"
+        }
+      ],
+      "expected_final_outcome": "Allocation journal and periodic entry are successfully created and posted, balances reflect allocated amounts, and no errors are reported",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Financial Control > Capture Transactions > Record Allocations and Periodic Entries",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Record Allocations and Periodic Entries"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Return to Accrual Amount - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Financial Analyst role",
+        "Tax return with ID TR12345 exists and is in 'Open' status",
+        "User is logged out",
+        "Test data prepared: Tax Return ID = TR12345, New Accrual Amount = 5000.00"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "username: finance_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Direct Taxes task",
+          "navigation_path": "Navigator > Financial Close > Manage Direct Taxes",
+          "ui_element": "Manage Direct Taxes tile",
+          "test_data": "",
+          "expected_result": "Manage Direct Taxes landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Return to Accruals work area",
+          "navigation_path": "Task Panel > Return to Accruals",
+          "ui_element": "Return to Accruals link",
+          "test_data": "",
+          "expected_result": "Return to Accruals work area appears with a list of tax returns"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the specific tax return",
+          "navigation_path": "Return to Accruals > Search",
+          "ui_element": "Search field / Search button",
+          "test_data": "Tax Return ID: TR12345",
+          "expected_result": "Tax Return TR12345 is listed in the search results"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the tax return record",
+          "navigation_path": "Search Results > Row",
+          "ui_element": "Tax Return ID hyperlink",
+          "test_data": "",
+          "expected_result": "Tax Return details page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Update the Return to Accrual amount",
+          "navigation_path": "Tax Return Details > Amounts",
+          "ui_element": "Return to Accrual Amount field",
+          "test_data": "New Amount: 5000.00",
+          "expected_result": "Field shows the entered amount 5000.00"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the changes",
+          "navigation_path": "Tax Return Details > Page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Confirmation toast 'Return to Accrual amount updated successfully' appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the update in the audit history",
+          "navigation_path": "Tax Return Details > Audit History",
+          "ui_element": "Audit Trail tab",
+          "test_data": "",
+          "expected_result": "Audit shows the new amount 5000.00 with correct user and timestamp"
+        }
+      ],
+      "expected_final_outcome": "Return to Accrual amount is updated successfully and the new amount is reflected in subsequent tax reporting runs",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Cost Estimate - Q2 2025",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Cost Management Analyst' role assigned in Oracle Fusion Cloud.",
+        "At least one Cost Center and one Cost Element (e.g., Labor) are configured and active.",
+        "Login credentials for a user capable of both creating and submitting cost estimates are available."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field",
+          "test_data": "cost_analyst_user",
+          "expected_result": "User is authenticated and the Fusion homepage is displayed."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Cost Estimates.",
+          "navigation_path": "Navigator > Cost Management > Cost Management > Manage Cost Estimates",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "The 'Manage Cost Estimates' page is opened showing the list of existing estimates."
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate creation of a new cost estimate.",
+          "navigation_path": "Navigator > Cost Management > Cost Management > Manage Cost Estimates",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "The 'Create Cost Estimate' entry page appears."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required header information.",
+          "navigation_path": "Create Cost Estimate page",
+          "ui_element": "Estimate Name field",
+          "test_data": "Q2_2025_Estimate",
+          "expected_result": "Estimate Name is populated."
+        },
+        {
+          "step_no": 5,
+          "action": "Enter remaining header fields.",
+          "navigation_path": "Create Cost Estimate page",
+          "ui_element": "Description field",
+          "test_data": "Quarter 2 2025 cost estimate for the Marketing cost center.",
+          "expected_result": "Description is saved."
+        },
+        {
+          "step_no": 6,
+          "action": "Select Cost Center.",
+          "navigation_path": "Create Cost Estimate page",
+          "ui_element": "Cost Center lookup",
+          "test_data": "Marketing_CC_01",
+          "expected_result": "Cost Center 'Marketing_CC_01' is selected."
+        },
+        {
+          "step_no": 7,
+          "action": "Set Effective Date.",
+          "navigation_path": "Create Cost Estimate page",
+          "ui_element": "Effective Date field",
+          "test_data": "2025-04-01",
+          "expected_result": "Effective Date is set to 01\u2011Apr\u20112025."
+        },
+        {
+          "step_no": 8,
+          "action": "Choose Currency.",
+          "navigation_path": "Create Cost Estimate page",
+          "ui_element": "Currency dropdown",
+          "test_data": "USD",
+          "expected_result": "Currency 'USD' is selected."
+        },
+        {
+          "step_no": 9,
+          "action": "Add a cost line for Labor.",
+          "navigation_path": "Create Cost Estimate page > Lines tab",
+          "ui_element": "Add Line button",
+          "test_data": "",
+          "expected_result": "A new line row appears in the Lines grid."
+        },
+        {
+          "step_no": 10,
+          "action": "Specify Cost Element.",
+          "navigation_path": "Create Cost Estimate page > Lines tab",
+          "ui_element": "Cost Element lookup",
+          "test_data": "Labor",
+          "expected_result": "Cost Element 'Labor' is populated for the line."
+        },
+        {
+          "step_no": 11,
+          "action": "Enter Amount for the line.",
+          "navigation_path": "Create Cost Estimate page > Lines tab",
+          "ui_element": "Amount field",
+          "test_data": "50000",
+          "expected_result": "Amount '50,000' is entered."
+        },
+        {
+          "step_no": 12,
+          "action": "Save the cost estimate as Draft.",
+          "navigation_path": "Create Cost Estimate page",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Cost estimate is saved; status 'Draft' is displayed and the user returns to the Manage Cost Estimates list."
+        },
+        {
+          "step_no": 13,
+          "action": "Verify the new estimate appears in the list with Draft status.",
+          "navigation_path": "Navigator > Cost Management > Cost Management > Manage Cost Estimates",
+          "ui_element": "Search field",
+          "test_data": "Q2_2025_Estimate",
+          "expected_result": "The record 'Q2_2025_Estimate' is found and shows status 'Draft'."
+        },
+        {
+          "step_no": 14,
+          "action": "Select the newly created estimate and submit it for approval.",
+          "navigation_path": "Navigator > Cost Management > Cost Management > Manage Cost Estimates",
+          "ui_element": "Submit for Approval button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog for submission appears."
+        },
+        {
+          "step_no": 15,
+          "action": "Confirm the submission.",
+          "navigation_path": "Submit Confirmation dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "The estimate status changes to 'Pending Approval' and a success message is displayed."
+        }
+      ],
+      "expected_final_outcome": "The cost estimate 'Q2_2025_Estimate' is created, saved as Draft, successfully submitted, and its status updates to 'Pending Approval' (ready for approval).",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Financial Control > Manage Cost and Profit Planning > Manage Cost Estimates",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost and Profit Planning > Manage Cost Estimates"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

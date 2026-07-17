@@ -1,0 +1,1164 @@
+{
+  "kb_id": "1427a7da",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:50:27.514592",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:50:27.514592",
+  "usage_count": 0,
+  "meta": {
+    "module": "Risk and Compliance",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "llama-3.1-8b-instant",
+    "source_filename": "Risk and Compliance — Bulk Coverage Gap Closure",
+    "process_name": "Risk and Compliance — Coverage Gap Closure"
+  },
+  "keywords": [
+    "risk and compliance",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Risk and Compliance.",
+  "requirements": {
+    "process_name": "Risk and Compliance — Coverage Gap Closure",
+    "module": "Risk and Compliance",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Manage Risks and Controls > Identify and Manage Business Risk"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Manage Risks and Controls > Establish Internal Control Program"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Manage Risks and Controls > Establish Business Process Controls"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Manage Risks and Controls > Create and Monitor Application Access Controls"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Manage Risks and Controls > Create and Monitor Transaction Controls"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Manage Risks and Controls > Create and Monitor Application Configuration Controls"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Manage Risks and Controls > Manage User Access Certification"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Manage Risks and Controls > Manage Internal Risks, Controls and Processes"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Manage Risks and Controls > Manage IT Internal Risks, Controls and Processes"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Manage Risks and Controls > Assess and Adjust Business Process Controls"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Manage Risks and Controls > Review and Evaluate Internal Controls"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Manage Risks and Controls > Assess Effectiveness of Internal Controls"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Manage Risks and Controls > Conduct Independent Audit and Review of Internal Controls"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Manage Risks and Controls > Attest to Financial Statements and Internal Controls"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Manage Risks and Controls > Monitor Internal Controls"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Manage Risks and Controls > Certify Financial Statements and Internal Controls > Review and certify financial statements and internal controls"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Manage Regulatory Compliance > Analyze Regulatory Compliance Requirements > Analyze regulatory compliance requirements"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Manage Regulatory Compliance > Establish Regulatory Compliance Processes > Establish regulatory compliance processes"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Manage Regulatory Compliance > Manage Signature-Based Approval > Create and manage signature-based approval process"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Manage Regulatory Compliance > Audit Regulatory Compliance > Audit regulatory compliance"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Identify Business Risk - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has access to Manage Risks and Controls module",
+        "Data is available in Identify and Manage Business Risk page"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Oracle Fusion Cloud username and password fields",
+          "test_data": "sample username and password",
+          "expected_result": "Successful login with auto-redirect to Manage Risks and Controls page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Identify and Manage Business Risk page",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Identify and Manage Business Risk",
+          "ui_element": "Page title",
+          "test_data": "blank",
+          "expected_result": "Identify and Manage Business Risk page is displayed correctly"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for a business risk",
+          "navigation_path": "Identify and Manage Business Risk page search",
+          "ui_element": "Risk search field",
+          "test_data": "sample business risk name",
+          "expected_result": "Risk list is filtered correctly"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new business risk",
+          "navigation_path": "Identify and Manage Business Risk page new button",
+          "ui_element": "New risk button",
+          "test_data": "blank",
+          "expected_result": "New risk page is displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "New risk is successfully created",
+      "tc_id": "GAP-1427-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Identify and Manage Business Risk",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Identify and Manage Business Risk"
+      ]
+    },
+    {
+      "tc_name": "Establish Internal Control Program - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has access to Manage Risks and Controls module",
+        "Internal Control Program data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Oracle Fusion Cloud username and password fields",
+          "test_data": "sample username and password",
+          "expected_result": "Successful login with auto-redirect to Manage Risks and Controls page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Establish Internal Control Program page",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Establish Internal Control Program",
+          "ui_element": "Page title",
+          "test_data": "blank",
+          "expected_result": "Establish Internal Control Program page is displayed correctly"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new internal control",
+          "navigation_path": "Establish Internal Control Program page new button",
+          "ui_element": "New internal control button",
+          "test_data": "blank",
+          "expected_result": "New internal control page is displayed correctly"
+        },
+        {
+          "step_no": 4,
+          "action": "Save new internal control",
+          "navigation_path": "Establish Internal Control Program page save button",
+          "ui_element": "Save button",
+          "test_data": "blank",
+          "expected_result": "Internal control is successfully created"
+        }
+      ],
+      "expected_final_outcome": "New internal control is successfully created",
+      "tc_id": "GAP-1427-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Establish Internal Control Program",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Establish Internal Control Program"
+      ]
+    },
+    {
+      "tc_name": "Establish Business Process Control - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has access to Manage Risks and Controls module",
+        "Business Process Controls data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Oracle Fusion Cloud username and password fields",
+          "test_data": "sample username and password",
+          "expected_result": "Successful login with auto-redirect to Manage Risks and Controls page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Establish Business Process Controls page",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Establish Business Process Controls",
+          "ui_element": "Page title",
+          "test_data": "blank",
+          "expected_result": "Establish Business Process Controls page is displayed correctly"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new business process control",
+          "navigation_path": "Establish Business Process Controls page new button",
+          "ui_element": "New business process control button",
+          "test_data": "blank",
+          "expected_result": "New business process control page is displayed correctly"
+        },
+        {
+          "step_no": 4,
+          "action": "Save new business process control",
+          "navigation_path": "Establish Business Process Controls page save button",
+          "ui_element": "Save button",
+          "test_data": "blank",
+          "expected_result": "Business process control is successfully created"
+        }
+      ],
+      "expected_final_outcome": "New business process control is successfully created",
+      "tc_id": "GAP-1427-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Establish Business Process Controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Establish Business Process Controls"
+      ]
+    },
+    {
+      "tc_name": "Create and Monitor Application Access Control - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has access to Manage Risks and Controls module",
+        "Application Access Controls data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Oracle Fusion Cloud username and password fields",
+          "test_data": "sample username and password",
+          "expected_result": "Successful login with auto-redirect to Manage Risks and Controls page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Create and Monitor Application Access Controls page",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls",
+          "ui_element": "Page title",
+          "test_data": "blank",
+          "expected_result": "Create and Monitor Application Access Controls page is displayed correctly"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new application access control",
+          "navigation_path": "Create and Monitor Application Access Controls page new button",
+          "ui_element": "New application access control button",
+          "test_data": "blank",
+          "expected_result": "New application access control page is displayed correctly"
+        },
+        {
+          "step_no": 4,
+          "action": "Save new application access control",
+          "navigation_path": "Create and Monitor Application Access Controls page save button",
+          "ui_element": "Save button",
+          "test_data": "blank",
+          "expected_result": "Application access control is successfully created"
+        }
+      ],
+      "expected_final_outcome": "New application access control is successfully created",
+      "tc_id": "GAP-1427-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Create and Monitor Application Access Controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Create and Monitor Application Access Controls"
+      ]
+    },
+    {
+      "tc_name": "Create and Monitor Transaction Control - Positive",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has access to Manage Risks and Controls module",
+        "Transaction Controls data is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Oracle Fusion Cloud username and password fields",
+          "test_data": "sample username and password",
+          "expected_result": "Successful login with auto-redirect to Manage Risks and Controls page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Create and Monitor Transaction Controls page",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Create and Monitor Transaction Controls",
+          "ui_element": "Page title",
+          "test_data": "blank",
+          "expected_result": "Create and Monitor Transaction Controls page is displayed correctly"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new transaction control",
+          "navigation_path": "Create and Monitor Transaction Controls page new button",
+          "ui_element": "New transaction control button",
+          "test_data": "blank",
+          "expected_result": "New transaction control page is displayed correctly"
+        },
+        {
+          "step_no": 4,
+          "action": "Save new transaction control",
+          "navigation_path": "Create and Monitor Transaction Controls page save button",
+          "ui_element": "Save button",
+          "test_data": "blank",
+          "expected_result": "Transaction control is successfully created"
+        }
+      ],
+      "expected_final_outcome": "New transaction control is successfully created",
+      "tc_id": "GAP-1427-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Create and Monitor Transaction Controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Create and Monitor Transaction Controls"
+      ]
+    },
+    {
+      "tc_name": "User Access Certification",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must have a valid account, Role: Risk and Compliance, with Manage Risks and Controls permission and one or more employees with access to the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password Fields",
+          "test_data": "demo_user/demo_password",
+          "expected_result": "Access to Oracle Fusion Cloud dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Risks and Controls",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls",
+          "ui_element": "Button/Filter name",
+          "test_data": "none",
+          "expected_result": "Dashboard for Manage Risks and Controls"
+        },
+        {
+          "step_no": 3,
+          "action": "Start User Access Certification process",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Manage User Access Certification",
+          "ui_element": "Button/Field name",
+          "test_data": "sample employee ID",
+          "expected_result": "User Access Certification process started"
+        }
+      ],
+      "expected_final_outcome": "User Access Certification process is initiated, and user can view and manage certification status of employees",
+      "tc_id": "GAP-1427-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Manage User Access Certification",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Manage User Access Certification"
+      ]
+    },
+    {
+      "tc_name": "Manage Internal Risks",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must have a valid account, Role: Risk and Compliance, with Manage Risks and Controls permission"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password Fields",
+          "test_data": "demo_user/demo_password",
+          "expected_result": "Access to Oracle Fusion Cloud dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Risks and Controls",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls",
+          "ui_element": "Button/Filter name",
+          "test_data": "none",
+          "expected_result": "Dashboard for Manage Risks and Controls"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new Internal Risk",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Manage Internal Risks, Controls and Processes",
+          "ui_element": "Button/Field name",
+          "test_data": "sample risk name and description",
+          "expected_result": "New Internal Risk created"
+        },
+        {
+          "step_no": 4,
+          "action": "Assess and Monitor Internal Risk",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Manage Internal Risks, Controls and Processes",
+          "ui_element": "Button/Field name",
+          "test_data": "none",
+          "expected_result": "Internal Risk is saved and user can view and assess its status"
+        }
+      ],
+      "expected_final_outcome": "New Internal Risk is created and managed within the system",
+      "tc_id": "GAP-1427-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Manage Internal Risks, Controls and Processes",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Manage Internal Risks, Controls and Processes"
+      ]
+    },
+    {
+      "tc_name": "Manage IT Internal Risk",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must have a valid account, Role: Risk and Compliance, with Manage Risks and Controls permission"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password Fields",
+          "test_data": "demo_user/demo_password",
+          "expected_result": "Access to Oracle Fusion Cloud dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Risks and Controls",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls",
+          "ui_element": "Button/Filter name",
+          "test_data": "none",
+          "expected_result": "Dashboard for Manage Risks and Controls"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new IT Internal Risk",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Manage IT Internal Risks, Controls and Processes",
+          "ui_element": "Button/Field name",
+          "test_data": "sample risk name and description",
+          "expected_result": "New IT Internal Risk created"
+        }
+      ],
+      "expected_final_outcome": "New IT Internal Risk is saved in the system and user can view and manage its status",
+      "tc_id": "GAP-1427-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Manage IT Internal Risks, Controls and Processes",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Manage IT Internal Risks, Controls and Processes"
+      ]
+    },
+    {
+      "tc_name": "Assess Business Process Controls",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must have a valid account, Role: Risk and Compliance, with Manage Risks and Controls permission"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password Fields",
+          "test_data": "demo_user/demo_password",
+          "expected_result": "Access to Oracle Fusion Cloud dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Risks and Controls",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls",
+          "ui_element": "Button/Filter name",
+          "test_data": "none",
+          "expected_result": "Dashboard for Manage Risks and Controls"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Business Process to Assess",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Assess and Adjust Business Process Controls",
+          "ui_element": "Dropdown list",
+          "test_data": "sample business process name",
+          "expected_result": "Business Process selected for assessment"
+        },
+        {
+          "step_no": 4,
+          "action": "Assess Business Process Controls",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Assess and Adjust Business Process Controls",
+          "ui_element": "Button/Field name",
+          "test_data": "none",
+          "expected_result": "Business Process Controls are assessed and saved in the system"
+        }
+      ],
+      "expected_final_outcome": "Business Process Controls are assessed, and user can view and manage its status within the system",
+      "tc_id": "GAP-1427-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Assess and Adjust Business Process Controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Assess and Adjust Business Process Controls"
+      ]
+    },
+    {
+      "tc_name": "Review and Evaluate Internal Controls - New Control",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in with necessary privileges",
+        "Control exists in database"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Click on Login Button",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username Field",
+          "test_data": "sample username",
+          "expected_result": "Login page displays"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter Credentials and Click Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Password Field",
+          "test_data": "sample password",
+          "expected_result": "Dashboard displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Risks and Controls",
+          "navigation_path": "Setup and Maintenance > Risk and Compliance > Manage Risks and Controls",
+          "ui_element": "Risk and Compliance Link",
+          "test_data": "",
+          "expected_result": "Manage Risks and Controls dashboard displays"
+        },
+        {
+          "step_no": 4,
+          "action": "Click on Review and Evaluate Internal Controls",
+          "navigation_path": "Manage Risks and Controls > Review and Evaluate Internal Controls",
+          "ui_element": "Control Link",
+          "test_data": "",
+          "expected_result": "Review and Evaluate Internal Controls page displays"
+        },
+        {
+          "step_no": 5,
+          "action": "Create New Control",
+          "navigation_path": "Review and Evaluate Internal Controls > Create New Control",
+          "ui_element": "Create Control Button",
+          "test_data": "sample control name",
+          "expected_result": "Control created successfully and displayed on page"
+        }
+      ],
+      "expected_final_outcome": "New Control created successfully in Review and Evaluate Internal Controls",
+      "tc_id": "GAP-1427-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Review and Evaluate Internal Controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Review and Evaluate Internal Controls"
+      ]
+    },
+    {
+      "tc_name": "Assess Effectiveness of Internal Controls - Evaluate Control",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in with necessary privileges",
+        "Control exists in database"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Click on Login Button",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username Field",
+          "test_data": "sample username",
+          "expected_result": "Login page displays"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter Credentials and Click Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Password Field",
+          "test_data": "sample password",
+          "expected_result": "Dashboard displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Risks and Controls",
+          "navigation_path": "Setup and Maintenance > Risk and Compliance > Manage Risks and Controls",
+          "ui_element": "Risk and Compliance Link",
+          "test_data": "",
+          "expected_result": "Manage Risks and Controls dashboard displays"
+        },
+        {
+          "step_no": 4,
+          "action": "Click on Review and Evaluate Internal Controls",
+          "navigation_path": "Manage Risks and Controls > Review and Evaluate Internal Controls",
+          "ui_element": "Control Link",
+          "test_data": "",
+          "expected_result": "Review and Evaluate Internal Controls page displays"
+        },
+        {
+          "step_no": 5,
+          "action": "Click on Asses Control Effectiveness",
+          "navigation_path": "Review and Evaluate Internal Controls > Assess Effectiveness of Internal Controls",
+          "ui_element": "Evaluate Control Button",
+          "test_data": "sample evaluation comments",
+          "expected_result": "Assessment comments saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Control assessment comments saved successfully in Assess Effectiveness of Internal Controls",
+      "tc_id": "GAP-1427-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Assess Effectiveness of Internal Controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Assess Effectiveness of Internal Controls"
+      ]
+    },
+    {
+      "tc_name": "Conduct Independent Audit and Review of Internal Controls - Start Audit",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in with necessary privileges",
+        "Control exists in database"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Click on Login Button",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username Field",
+          "test_data": "sample username",
+          "expected_result": "Login page displays"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter Credentials and Click Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Password Field",
+          "test_data": "sample password",
+          "expected_result": "Dashboard displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Risks and Controls",
+          "navigation_path": "Setup and Maintenance > Risk and Compliance > Manage Risks and Controls",
+          "ui_element": "Risk and Compliance Link",
+          "test_data": "",
+          "expected_result": "Manage Risks and Controls dashboard displays"
+        },
+        {
+          "step_no": 4,
+          "action": "Click on Conduct Independent Audit",
+          "navigation_path": "Manage Risks and Controls > Conduct Independent Audit and Review of Internal Controls",
+          "ui_element": "Audit Button",
+          "test_data": "",
+          "expected_result": "Audit dashboard displays"
+        },
+        {
+          "step_no": 5,
+          "action": "Click on Start New Audit",
+          "navigation_path": "Conduct Independent Audit and Review of Internal Controls > Start New Audit",
+          "ui_element": "Create Audit Button",
+          "test_data": "sample audit name",
+          "expected_result": "Audit started successfully and displayed on dashboard"
+        }
+      ],
+      "expected_final_outcome": "New audit started successfully in Conduct Independent Audit and Review of Internal Controls",
+      "tc_id": "GAP-1427-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Conduct Independent Audit and Review of Internal Controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Conduct Independent Audit and Review of Internal Controls"
+      ]
+    },
+    {
+      "tc_name": "Attest to Financial Statements and Internal Controls - Finalize Attestation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in with necessary privileges",
+        "Attestation exists in database"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Click on Login Button",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username Field",
+          "test_data": "sample username",
+          "expected_result": "Login page displays"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter Credentials and Click Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Password Field",
+          "test_data": "sample password",
+          "expected_result": "Dashboard displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Risks and Controls",
+          "navigation_path": "Setup and Maintenance > Risk and Compliance > Manage Risks and Controls",
+          "ui_element": "Risk and Compliance Link",
+          "test_data": "",
+          "expected_result": "Manage Risks and Controls dashboard displays"
+        },
+        {
+          "step_no": 4,
+          "action": "Click on Attest Financial Statements",
+          "navigation_path": "Manage Risks and Controls > Attest to Financial Statements and Internal Controls",
+          "ui_element": "Attest Button",
+          "test_data": "",
+          "expected_result": "Attestation dashboard displays"
+        },
+        {
+          "step_no": 5,
+          "action": "Click on Finalize Attestation",
+          "navigation_path": "Attest to Financial Statements and Internal Controls > Finalize Attestation",
+          "ui_element": "Finalize Button",
+          "test_data": "",
+          "expected_result": "Attestation finalized successfully and displayed on dashboard"
+        }
+      ],
+      "expected_final_outcome": "Financial statement and internal control attestation finalized successfully in Attest to Financial Statements and Internal Controls",
+      "tc_id": "GAP-1427-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Attest to Financial Statements and Internal Controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Attest to Financial Statements and Internal Controls"
+      ]
+    },
+    {
+      "tc_name": "Monitor Internal Controls - New Control Monitor",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged in with necessary privileges",
+        "Control exists in database"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Click on Login Button",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username Field",
+          "test_data": "sample username",
+          "expected_result": "Login page displays"
+        },
+        {
+          "step_no": 2,
+          "action": "Enter Credentials and Click Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Password Field",
+          "test_data": "sample password",
+          "expected_result": "Dashboard displays"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Risks and Controls",
+          "navigation_path": "Setup and Maintenance > Risk and Compliance > Manage Risks and Controls",
+          "ui_element": "Risk and Compliance Link",
+          "test_data": "",
+          "expected_result": "Manage Risks and Controls dashboard displays"
+        },
+        {
+          "step_no": 4,
+          "action": "Click on Monitor Internal Controls",
+          "navigation_path": "Manage Risks and Controls > Monitor Internal Controls",
+          "ui_element": "Monitor Button",
+          "test_data": "",
+          "expected_result": "Monitoring dashboard displays"
+        },
+        {
+          "step_no": 5,
+          "action": "Click on Create New Monitor",
+          "navigation_path": "Monitor Internal Controls > Create New Monitor",
+          "ui_element": "Create Monitor Button",
+          "test_data": "sample monitor name",
+          "expected_result": "Monitor created successfully and displayed on dashboard"
+        }
+      ],
+      "expected_final_outcome": "New internal control monitor created successfully in Monitor Internal Controls",
+      "tc_id": "GAP-1427-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Monitor Internal Controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Monitor Internal Controls"
+      ]
+    },
+    {
+      "tc_name": "Certify Financial Statements and Internal Controls",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must be assigned the 'Risk and Compliance Administrator' role",
+        "Financial statements and internal controls data must be available in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login without errors"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Risk and Compliance module",
+          "navigation_path": "Risk and Compliance > Overview",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Risk and Compliance overview page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the financial statements and internal controls to be certified",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls > Search financial statements and internal controls",
+          "ui_element": "Search field",
+          "test_data": "Financial statement name",
+          "expected_result": "Search results displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the financial statements and internal controls to be certified",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls > Select financial statements and internal controls",
+          "ui_element": "Checkbox",
+          "test_data": "",
+          "expected_result": "Selected financial statements and internal controls displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Certify the financial statements and internal controls",
+          "navigation_path": "Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls > Certify financial statements and internal controls",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Certification successful without errors"
+        }
+      ],
+      "expected_final_outcome": "Financial statements and internal controls successfully certified",
+      "tc_id": "GAP-1427-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Risks and Controls > Certify Financial Statements and Internal Controls > Review and certify financial statements and internal controls",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Risks and Controls > Certify Financial Statements and Internal Controls > Review and certify financial statements and internal controls"
+      ]
+    },
+    {
+      "tc_name": "Analyze Regulatory Compliance Requirements",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must be assigned the 'Risk and Compliance Administrator' role",
+        "Regulatory compliance requirements data must be available in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login without errors"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Risk and Compliance module",
+          "navigation_path": "Risk and Compliance > Overview",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Risk and Compliance overview page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the regulatory compliance requirements to analyze",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Analyze Regulatory Compliance Requirements > Search regulatory compliance requirements",
+          "ui_element": "Search field",
+          "test_data": "Regulatory compliance requirement name",
+          "expected_result": "Search results displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the regulatory compliance requirements to analyze",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Analyze Regulatory Compliance Requirements > Select regulatory compliance requirements",
+          "ui_element": "Checkbox",
+          "test_data": "",
+          "expected_result": "Selected regulatory compliance requirements displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Analyze the regulatory compliance requirements",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Analyze Regulatory Compliance Requirements > Analyze regulatory compliance requirements",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Analysis successful without errors"
+        }
+      ],
+      "expected_final_outcome": "Regulatory compliance requirements successfully analyzed",
+      "tc_id": "GAP-1427-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Regulatory Compliance > Analyze Regulatory Compliance Requirements > Analyze regulatory compliance requirements",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Regulatory Compliance > Analyze Regulatory Compliance Requirements > Analyze regulatory compliance requirements"
+      ]
+    },
+    {
+      "tc_name": "Establish Regulatory Compliance Processes",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must be assigned the 'Risk and Compliance Administrator' role",
+        "Regulatory compliance processes data must be available in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login without errors"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Risk and Compliance module",
+          "navigation_path": "Risk and Compliance > Overview",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Risk and Compliance overview page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the regulatory compliance processes to establish",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Establish Regulatory Compliance Processes > Search regulatory compliance processes",
+          "ui_element": "Search field",
+          "test_data": "Regulatory compliance process name",
+          "expected_result": "Search results displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the regulatory compliance processes to establish",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Establish Regulatory Compliance Processes > Select regulatory compliance processes",
+          "ui_element": "Checkbox",
+          "test_data": "",
+          "expected_result": "Selected regulatory compliance processes displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Establish the regulatory compliance processes",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Establish Regulatory Compliance Processes > Establish regulatory compliance processes",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Establishment successful without errors"
+        }
+      ],
+      "expected_final_outcome": "Regulatory compliance processes successfully established",
+      "tc_id": "GAP-1427-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Regulatory Compliance > Establish Regulatory Compliance Processes > Establish regulatory compliance processes",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Regulatory Compliance > Establish Regulatory Compliance Processes > Establish regulatory compliance processes"
+      ]
+    },
+    {
+      "tc_name": "Manage Signature-Based Approval",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must be assigned the 'Risk and Compliance Administrator' role",
+        "Signatures and approval processes data must be available in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login without errors"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Risk and Compliance module",
+          "navigation_path": "Risk and Compliance > Overview",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Risk and Compliance overview page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the signatures and approval processes to manage",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Manage Signature-Based Approval > Search signatures and approval processes",
+          "ui_element": "Search field",
+          "test_data": "Signature name",
+          "expected_result": "Search results displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the signatures and approval processes to manage",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Manage Signature-Based Approval > Select signatures and approval processes",
+          "ui_element": "Checkbox",
+          "test_data": "",
+          "expected_result": "Selected signatures and approval processes displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Create and manage the signature-based approval process",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Manage Signature-Based Approval > Create and manage signature-based approval process",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Creation and management successful without errors"
+        }
+      ],
+      "expected_final_outcome": "Signatures and approval processes successfully managed",
+      "tc_id": "GAP-1427-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Regulatory Compliance > Manage Signature-Based Approval > Create and manage signature-based approval process",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Regulatory Compliance > Manage Signature-Based Approval > Create and manage signature-based approval process"
+      ]
+    },
+    {
+      "tc_name": "Audit Regulatory Compliance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User must be assigned the 'Risk and Compliance Administrator' role",
+        "Regulatory compliance data must be available in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Successful login without errors"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Risk and Compliance module",
+          "navigation_path": "Risk and Compliance > Overview",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Risk and Compliance overview page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the regulatory compliance to audit",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Audit Regulatory Compliance > Search regulatory compliance",
+          "ui_element": "Search field",
+          "test_data": "Regulatory compliance name",
+          "expected_result": "Search results displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the regulatory compliance to audit",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Audit Regulatory Compliance > Select regulatory compliance",
+          "ui_element": "Checkbox",
+          "test_data": "",
+          "expected_result": "Selected regulatory compliance displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Audit the regulatory compliance",
+          "navigation_path": "Risk and Compliance > Manage Regulatory Compliance > Audit Regulatory Compliance > Audit regulatory compliance",
+          "ui_element": "Button",
+          "test_data": "",
+          "expected_result": "Audit successful without errors"
+        }
+      ],
+      "expected_final_outcome": "Regulatory compliance successfully audited",
+      "tc_id": "GAP-1427-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Manage Regulatory Compliance > Audit Regulatory Compliance > Audit regulatory compliance",
+      "taxonomy_l3": [
+        "Risk and Compliance > Manage Regulatory Compliance > Audit Regulatory Compliance > Audit regulatory compliance"
+      ]
+    }
+  ]
+}

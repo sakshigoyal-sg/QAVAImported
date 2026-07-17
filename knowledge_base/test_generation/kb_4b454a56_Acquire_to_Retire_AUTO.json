@@ -1,0 +1,301 @@
+{
+  "kb_id": "4b454a56-3691-43ee-a31f-8bd053f63264",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T00:56:36.970093+00:00",
+  "source": "sme_approved",
+  "oracle_version": "AUTO",
+  "confidence": 0.9,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T00:56:36.970098+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Acquire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "e2e_flow_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Acquire to Retire \u2014 End-to-End Flows",
+    "process_name": "Acquire to Retire \u2014 End-to-End Flows"
+  },
+  "keywords": [
+    "acquire",
+    "acquire to retire",
+    "auto",
+    "e2e_flow_closure",
+    "end-to-end",
+    "flow"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 2,
+    "elapsed_seconds": 16.4,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Acquire to Retire \u2014 End-to-End Flows",
+    "module": "Acquire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "E2E-1",
+        "description": "End-to-end flow #1 for Acquire to Retire"
+      },
+      {
+        "id": "E2E-2",
+        "description": "End-to-end flow #2 for Acquire to Retire"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "E2E: Capital Asset Request to Deployment and Capitalization",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "User 'Asset_Requestor' is set up with appropriate roles to initiate asset acquisition requests.",
+        "User 'Asset_Approver' is set up with appropriate roles to approve asset acquisition requests.",
+        "User 'Asset_Accountant' is set up with appropriate roles to record and capitalize assets.",
+        "Fixed Assets configurations (asset books, categories, depreciation methods) are complete.",
+        "Procurement business unit and supplier are configured for asset acquisition."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud as 'Asset_Requestor'.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "Username: Asset_Requestor, Password: <password>",
+          "expected_result": "Successfully logged in to Oracle Fusion Cloud."
+        },
+        {
+          "step_no": 2,
+          "action": "Initiate an Asset Acquisition Request for a new piece of machinery.",
+          "navigation_path": "Navigator > Assets > Assets > Create Acquisition Request",
+          "ui_element": "Description, Category, Justification, Estimated Cost fields",
+          "test_data": "Description: New Production Line Machine, Category: Machinery, Justification: Capacity Expansion, Estimated Cost: 150000 USD",
+          "expected_result": "Asset acquisition request is created and submitted for approval."
+        },
+        {
+          "step_no": 3,
+          "action": "Login to Oracle Fusion Cloud as 'Asset_Approver'.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "Username: Asset_Approver, Password: <password>",
+          "expected_result": "Successfully logged in to Oracle Fusion Cloud."
+        },
+        {
+          "step_no": 4,
+          "action": "Review and approve the pending Asset Acquisition Request.",
+          "navigation_path": "Navigator > Home > Worklist",
+          "ui_element": "Approve button for the 'New Production Line Machine' request",
+          "test_data": "Approval Comments: Approved per capital plan.",
+          "expected_result": "Asset acquisition request is approved, and status changes to 'Approved'."
+        },
+        {
+          "step_no": 5,
+          "action": "Login to Oracle Fusion Cloud as 'Asset_Requestor' (or Procurement user with access).",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields",
+          "test_data": "Username: Asset_Requestor, Password: <password>",
+          "expected_result": "Successfully logged in to Oracle Fusion Cloud."
+        },
+        {
+          "step_no": 6,
+          "action": "Initiate Asset Acquisition by creating a Purchase Order based on the approved request.",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Create Order",
+          "ui_element": "Requisition Number field (or search for approved requisition)",
+          "test_data": "Associate to approved request for 'New Production Line Machine', Supplier: TechMachinery Inc.",
+          "expected_result": "Purchase Order is created and submitted to supplier. PO number is generated."
+        },
+        {
+          "step_no": 7,
+          "action": "Receive and Accept Asset (simulate receipt in Fusion).",
+          "navigation_path": "Navigator > Inventory > Receipts > Create Receipt",
+          "ui_element": "PO Number field, Receive button",
+          "test_data": "PO Number: <PO_number_from_step_6>, Quantity: 1",
+          "expected_result": "Asset is received into inventory and a receiving transaction is recorded. PO status updated."
+        },
+        {
+          "step_no": 8,
+          "action": "Record Asset Acquisition details in Fixed Assets.",
+          "navigation_path": "Navigator > Assets > Assets > Add Asset",
+          "ui_element": "Asset Number, Description, Category, Cost, Date Placed in Service fields",
+          "test_data": "Description: New Production Line Machine, Asset Category: MACHINERY, Cost: 150000, Date Placed In Service: <current_date>",
+          "expected_result": "Asset record is created in Fixed Assets with preliminary acquisition details. Status is 'New'."
+        },
+        {
+          "step_no": 9,
+          "action": "Assign the new asset to a custodian and location.",
+          "navigation_path": "Navigator > Assets > Assets > Manage Assets > Search for 'New Production Line Machine' > Actions > Update Asset",
+          "ui_element": "Custodian, Location fields",
+          "test_data": "Custodian: John Doe, Location: Factory Floor A, Building 1",
+          "expected_result": "Asset assignment and location details are updated in the asset record."
+        },
+        {
+          "step_no": 10,
+          "action": "Capitalize the asset, triggering depreciation calculation.",
+          "navigation_path": "Navigator > Assets > Assets > Manage Assets > Search for 'New Production Line Machine' > Actions > Capitalize",
+          "ui_element": "Capitalize button",
+          "test_data": "Book: CORPORATE, Date Placed in Service: <current_date>",
+          "expected_result": "Asset status changes to 'Capitalized', and depreciation information (e.g., depreciation method, life) is populated based on category defaults. Asset appears in the Capitalized Assets inquiry."
+        }
+      ],
+      "expected_final_outcome": "A new capital asset is successfully requested, approved, acquired through a purchase order, received, recorded in Fixed Assets, assigned to a custodian, and capitalized, ready for depreciation processing.",
+      "l3_processes_covered": [
+        "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request",
+        "Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
+        "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
+        "Asset Lifecycle Management > Acquire Assets > Receive and Accept Asset",
+        "Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Asset Lifecycle Management > Utilize Assets > Capitalize Assets"
+      ],
+      "integration_touchpoints_used": "none",
+      "tc_id": "E2E-001",
+      "scenario_id": "E2E-1",
+      "requirement_id": "E2E-1",
+      "l2_process": "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request, Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request, Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Receive and Accept Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets"
+      ],
+      "flow_type": "e2e",
+      "source": "e2e_flow_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "E2E: Capital Asset Acquisition, Deployment, and Initial Capitalization",
+      "test_type": "Positive",
+      "priority": "P1",
+      "preconditions": [
+        "User 'ASSET_MANAGER' exists with appropriate roles for Asset Management, Procurement, and Project Portfolio Management.",
+        "Chart of Accounts, Calendars, and Accounting Periods are defined and open.",
+        "Asset Categories, Locations, and Books are configured.",
+        "Requisitioning BU, Procurement BU, and Legal Entities are set up."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username/Password fields",
+          "test_data": "Username: ASSET_MANAGER, Password: <password>",
+          "expected_result": "User is logged in and lands on the Welcome Dashboard."
+        },
+        {
+          "step_no": 2,
+          "action": "Initiate an Asset Acquisition Request for a new server",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Requisition",
+          "ui_element": "Requisition Lines section",
+          "test_data": "Item: Server X100, Quantity: 1, Category: IT Hardware, Requested Delivery Date: <future date>, Destination Type: Inventory",
+          "expected_result": "Requisition line is added to the cart."
+        },
+        {
+          "step_no": 3,
+          "action": "Submit the requisition for approval, specifying it's a capital item.",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Requisition (View Cart and Checkout)",
+          "ui_element": "Checkout page, Additional Information section",
+          "test_data": "Requisition Name: New Server for Project Alpha, Project Number: PRJ_ALPHA (if applicable), Expenditure Type: Capital Asset Acquisition",
+          "expected_result": "Requisition is submitted and enters the approval workflow."
+        },
+        {
+          "step_no": 4,
+          "action": "Approve the Asset Acquisition Request (assuming ASSET_MANAGER has approval rights or another user approves)",
+          "navigation_path": "Navigator > Tools > Worklist",
+          "ui_element": "Requisition approval notification",
+          "test_data": "Action: Approve",
+          "expected_result": "Requisition status changes to 'Approved'."
+        },
+        {
+          "step_no": 5,
+          "action": "Create a Purchase Order from the approved requisition",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Create Purchase Order",
+          "ui_element": "Requisition Line selection",
+          "test_data": "Select the approved requisition line for Server X100, Supplier: TechGear Solutions",
+          "expected_result": "Purchase Order is created and submitted to supplier."
+        },
+        {
+          "step_no": 6,
+          "action": "Receive and accept the acquired asset into inventory",
+          "navigation_path": "Navigator > Inventory Management > Receipts > Receive Expected Shipments",
+          "ui_element": "Receipt header and lines",
+          "test_data": "PO Number: <PO generated in step 5>, Quantity: 1, LPN: <generate new>, Destination Type: Inventory, Subinventory: IT_ASSETS",
+          "expected_result": "Asset is recorded as received in inventory. Inventory transaction created."
+        },
+        {
+          "step_no": 7,
+          "action": "Record the Asset Acquisition in Fixed Assets",
+          "navigation_path": "Navigator > Assets > Assets > Add Asset",
+          "ui_element": "Add Asset page",
+          "test_data": "Asset Number: SYS_SERVER_001, Description: Server X100 for Project Alpha, Asset Category: IT Hardware - Servers, Cost: <PO_Price>, Date Placed in Service: <today's date>, Accounting Book: Corporate Book",
+          "expected_result": "New asset is added to the Asset Register in 'New' status."
+        },
+        {
+          "step_no": 8,
+          "action": "Assign the newly acquired asset to a custodian",
+          "navigation_path": "Navigator > Assets > Assets > Manage Assets",
+          "ui_element": "Asset Details > Assignments tab",
+          "test_data": "Search for Asset Number: SYS_SERVER_001, Add Assignment: Employee Name: John Doe, Location: Data Center 1",
+          "expected_result": "Asset assignment is recorded. Asset status is updated to 'In Service'."
+        },
+        {
+          "step_no": 9,
+          "action": "Run the Post Mass Additions process to capitalize the asset",
+          "navigation_path": "Navigator > Assets > Assets > Prepare Source Lines",
+          "ui_element": "Actions > Post Mass Additions",
+          "test_data": "Book: Corporate Book, Run Type: All",
+          "expected_result": "Mass Additions lines are processed, and the asset is capitalized. Depreciation calculation begins based on asset configuration."
+        },
+        {
+          "step_no": 10,
+          "action": "Verify asset capitalization and financial attributes",
+          "navigation_path": "Navigator > Assets > Assets > Inquire Assets",
+          "ui_element": "Asset inquiry details, Financial Details tab",
+          "test_data": "Search for Asset Number: SYS_SERVER_001",
+          "expected_result": "Asset status is 'Capitalized', Cost and Date Placed in Service are correct, and depreciation rules are applied."
+        }
+      ],
+      "expected_final_outcome": "A new capital asset (server) is successfully acquired, received, recorded in Oracle Fixed Assets, assigned to a custodian, and capitalized, with all associated financial attributes correctly set up.",
+      "l3_processes_covered": [
+        "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request",
+        "Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
+        "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
+        "Asset Lifecycle Management > Acquire Assets > Receive and Accept Asset",
+        "Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Asset Lifecycle Management > Utilize Assets > Capitalize Assets"
+      ],
+      "integration_touchpoints_used": "none",
+      "tc_id": "E2E-002",
+      "scenario_id": "E2E-2",
+      "requirement_id": "E2E-2",
+      "l2_process": "Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request, Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request, Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Approve Asset Acquisition Request",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Initiate Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Receive and Accept Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Assign Asset to Custodian",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Capitalize Assets"
+      ],
+      "flow_type": "e2e",
+      "source": "e2e_flow_closure",
+      "feature_tags": []
+    }
+  ],
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-07-15T01:51:02.109286+00:00"
+}

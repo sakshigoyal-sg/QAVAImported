@@ -120,7 +120,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage Claim Reimbursements",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      ]
     },
     {
       "s_no": 2,
@@ -193,7 +197,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
+      ]
     },
     {
       "s_no": 3,
@@ -266,7 +274,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Analyze Sales Compensation Incentive Plans",
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
+      ]
     },
     {
       "s_no": 4,
@@ -339,7 +351,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
     },
     {
       "s_no": 5,
@@ -412,7 +428,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work",
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Field Service Performance"
+      ]
     },
     {
       "s_no": 6,
@@ -473,7 +493,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Manage Maintenance Work Orders",
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work"
+      ]
     },
     {
       "s_no": 7,
@@ -540,7 +564,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Base Pay",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      ]
     },
     {
       "s_no": 8,
@@ -613,7 +641,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Skills and Knowledge > Manage Super User Network",
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      ]
     },
     {
       "s_no": 9,
@@ -674,7 +706,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Forecast Asset Requirements",
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      ]
     },
     {
       "s_no": 10,
@@ -747,7 +783,11 @@
       "client_specific": "NO",
       "created_date": "2026-07-01",
       "l2_process": "Order Management",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Define Maintainable Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset"
+      ]
     }
   ]
 }

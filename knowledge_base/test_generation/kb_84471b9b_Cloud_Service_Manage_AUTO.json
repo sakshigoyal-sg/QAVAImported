@@ -1,0 +1,185 @@
+{
+  "kb_id": "84471b9b-b897-4cf4-a862-a057642d7c64",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:13:15.213025+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:13:15.213056+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cloud Service Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Cloud Service Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "administer",
+    "auto",
+    "cloud",
+    "cloud service management",
+    "establish",
+    "governance",
+    "l3_gap_closure",
+    "manage",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure",
+    "module": "Cloud Service Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Communicate to Governance Board"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Prioritise and Update OCA Services Roadmap",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to Cloud Service Management functional role with access to Service Governance",
+        "OCA services (e.g., Service ID SVC001 and SVC002) already exist in the Cloud Service Portfolio",
+        "Test data prepared with desired priority values (High, Medium)",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@company.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to OCA Services Roadmap page",
+          "navigation_path": "Navigator > Cloud Service Management > Service Governance > Cloud Service Portfolio > OCA Services Roadmap",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "OCA Services Roadmap page loads displaying the list of OCA services with current roadmap entries"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Prioritise Services' button",
+          "navigation_path": "Navigator > Cloud Service Management > Service Governance > Cloud Service Portfolio > OCA Services Roadmap",
+          "ui_element": "Prioritise Services button",
+          "test_data": "",
+          "expected_result": "Prioritisation modal dialog opens showing a selectable list of OCA services"
+        },
+        {
+          "step_no": 4,
+          "action": "Select Service ID SVC001 from the list",
+          "navigation_path": "Prioritise Services Dialog",
+          "ui_element": "Service selection checkbox next to SVC001",
+          "test_data": "",
+          "expected_result": "SVC001 is highlighted/checked in the selection grid"
+        },
+        {
+          "step_no": 5,
+          "action": "Set priority for Service ID SVC001 to 'High'",
+          "navigation_path": "Prioritise Services Dialog",
+          "ui_element": "Priority dropdown for SVC001",
+          "test_data": "High",
+          "expected_result": "Priority value 'High' is displayed for SVC001"
+        },
+        {
+          "step_no": 6,
+          "action": "Select Service ID SVC002 from the list",
+          "navigation_path": "Prioritise Services Dialog",
+          "ui_element": "Service selection checkbox next to SVC002",
+          "test_data": "",
+          "expected_result": "SVC002 is highlighted/checked in the selection grid"
+        },
+        {
+          "step_no": 7,
+          "action": "Set priority for Service ID SVC002 to 'Medium'",
+          "navigation_path": "Prioritise Services Dialog",
+          "ui_element": "Priority dropdown for SVC002",
+          "test_data": "Medium",
+          "expected_result": "Priority value 'Medium' is displayed for SVC002"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Update Roadmap' button in the dialog",
+          "navigation_path": "Prioritise Services Dialog",
+          "ui_element": "Update Roadmap button",
+          "test_data": "",
+          "expected_result": "Dialog closes and a confirmation toast 'Roadmap updated successfully' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Refresh the OCA Services Roadmap page",
+          "navigation_path": "Navigator > Cloud Service Management > Service Governance > Cloud Service Portfolio > OCA Services Roadmap",
+          "ui_element": "Refresh icon/button",
+          "test_data": "",
+          "expected_result": "The roadmap list reflects the new priorities: SVC001 shows 'High', SVC002 shows 'Medium'"
+        }
+      ],
+      "expected_final_outcome": "OCA Services Roadmap is updated with the specified priority levels for the selected services and the changes persist after page refresh",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

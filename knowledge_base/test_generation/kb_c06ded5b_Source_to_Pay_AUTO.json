@@ -1,0 +1,194 @@
+{
+  "kb_id": "c06ded5b-8b79-4a34-a1f4-8b0e2496d575",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:48:38.758476+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:48:38.758522+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "cards",
+    "invoices",
+    "l3_gap_closure",
+    "manage",
+    "payables",
+    "payments",
+    "procurement",
+    "purchasing",
+    "source to pay"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
+    "module": "Source to Pay",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Purchasing > Manage Procurement Cards > Process Procurement Card Transactions"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Payables > Manage Invoices > Submit Invoices"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Payables > Manage Invoices > Receive and Process Invoices"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Payables > Manage Invoices > Audit Invoices"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Payables > Manage Invoices > Record Accounting for Invoices"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Payables > Manage Invoices > Process Invoices for Rebate Claims"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Payables > Manage Payments > Prepare and Record Payments"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Payables > Manage Payments > Process Payment Files"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Payables > Manage Payments > Record Accounting for Payments"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify Procurement Card Transaction - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Procurement Card Administrator role",
+        "Procurement card 1234-5678-9012-3456 is active",
+        "At least one pending transaction exists for the card within the test date range",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field; Password field; Sign In button",
+          "test_data": "Username: proc_admin_user; Password: ProcAdmin#123",
+          "expected_result": "User is authenticated and the Fusion Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Procurement Cards",
+          "navigation_path": "Navigator > Purchasing > Procurement Cards > Manage Procurement Cards",
+          "ui_element": "Manage Procurement Cards link",
+          "test_data": "",
+          "expected_result": "Manage Procurement Cards page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific procurement card",
+          "navigation_path": "Manage Procurement Cards page",
+          "ui_element": "Card Number search field; Search button",
+          "test_data": "Card Number: 1234-5678-9012-3456",
+          "expected_result": "Card record appears in the search results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the card details",
+          "navigation_path": "Search results > Card Number hyperlink",
+          "ui_element": "Card Number hyperlink",
+          "test_data": "",
+          "expected_result": "Card Details page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Transactions tab",
+          "navigation_path": "Card Details page > Transactions tab",
+          "ui_element": "Transactions tab",
+          "test_data": "",
+          "expected_result": "List of card transactions is shown"
+        },
+        {
+          "step_no": 6,
+          "action": "Apply filter to locate the pending transaction",
+          "navigation_path": "Transactions tab > Filter panel",
+          "ui_element": "Date From field; Date To field; Merchant field; Apply Filters button",
+          "test_data": "Date From: 2024-06-01; Date To: 2024-06-30; Merchant: Office Depot",
+          "expected_result": "Filtered results display the pending transaction matching the criteria"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate transaction details",
+          "navigation_path": "Filtered Transactions list",
+          "ui_element": "Amount column; Merchant column; Status column",
+          "test_data": "Amount: $150.00; Merchant: Office Depot; Status: Pending",
+          "expected_result": "Transaction row shows $150.00, Office Depot, and Pending status"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Verify for the transaction",
+          "navigation_path": "Filtered Transactions list > Action column > Verify button",
+          "ui_element": "Verify button",
+          "test_data": "",
+          "expected_result": "Success toast appears confirming verification and status changes to Verified"
+        },
+        {
+          "step_no": 9,
+          "action": "Confirm that the transaction status is Updated",
+          "navigation_path": "Filtered Transactions list",
+          "ui_element": "Status column",
+          "test_data": "",
+          "expected_result": "Status column now shows Verified for the transaction"
+        },
+        {
+          "step_no": 10,
+          "action": "Sign out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "The selected procurement card transaction is successfully verified, its status changes to Verified, and the system reflects the updated status without errors",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Procurement Cards > Verify Procurement Card Transactions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

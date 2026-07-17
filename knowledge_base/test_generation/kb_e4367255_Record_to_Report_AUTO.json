@@ -1,0 +1,232 @@
+{
+  "kb_id": "e4367255-33d5-4036-b237-6f2c4f2f72da",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:34:10.122721+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:34:10.122766+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounting",
+    "auto",
+    "close",
+    "consolidation",
+    "control",
+    "financial",
+    "l3_gap_closure",
+    "record to report",
+    "reporting"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Close Accounting Period > Revalue Account Balances"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Close Accounting Period > Translate Multiple Currency Balances"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Close Accounting Period > Reconcile Accounts"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Close Accounting Period > Close Ledgers"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Prepare Close Tasks"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Monitor Close Process"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > End\u00a0Close Process"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Consolidation and Reporting > Consolidate Financial Information > Pre-Consolidation Close Preparations"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Consolidation and Reporting > Consolidate Financial Information > Manage Eliminations"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Consolidation and Reporting > Consolidate Financial Information > Validate Financial Consolidations"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Close Ledger for Accounting Period 2023-12",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Financial Close Manager' duty assigned",
+        "Ledger US-GL is defined and active",
+        "Accounting period 2023-12 is open and marked as Ready for Close",
+        "All transactions for period 2023-12 are posted and no pending journals exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: finance_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator icon visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Close Ledger task",
+          "navigation_path": "Navigator > Financial Close > Close Accounting Period > Close Ledger",
+          "ui_element": "Task: Close Ledger link",
+          "test_data": "",
+          "expected_result": "The 'Close Ledger' page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the ledger and accounting period to close",
+          "navigation_path": "Navigator > Financial Close > Close Accounting Period > Close Ledger",
+          "ui_element": "Ledger dropdown, Accounting Period field",
+          "test_data": "Ledger: US-GL, Accounting Period: 2023-12",
+          "expected_result": "Ledger and period values are populated in the respective fields"
+        },
+        {
+          "step_no": 4,
+          "action": "Submit the close request",
+          "navigation_path": "Navigator > Financial Close > Close Accounting Period > Close Ledger",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears stating the ledger will be closed for the selected period"
+        },
+        {
+          "step_no": 5,
+          "action": "Confirm the submission",
+          "navigation_path": "Navigator > Financial Close > Close Accounting Period > Close Ledger",
+          "ui_element": "OK button on confirmation dialog",
+          "test_data": "",
+          "expected_result": "The close request is queued; a success message displays with a Job ID (e.g., \u2018CloseLedgerJob_00123\u2019) and status \u2018Submitted\u2019"
+        },
+        {
+          "step_no": 6,
+          "action": "Monitor the job until completion",
+          "navigation_path": "Navigator > Tools > Scheduler > Job Activity",
+          "ui_element": "Search field, Job ID column, Status column",
+          "test_data": "Job ID: CloseLedgerJob_00123",
+          "expected_result": "Job status changes to \u2018Succeeded\u2019 with no errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate that the ledger period is closed",
+          "navigation_path": "Navigator > General Ledger > Ledger Balances > Ledger Balances",
+          "ui_element": "Ledger selector, Period selector, Status column",
+          "test_data": "Ledger: US-GL, Period: 2023-12",
+          "expected_result": "The period status for ledger US-GL shows \u2018Closed\u2019"
+        }
+      ],
+      "expected_final_outcome": "Ledger US-GL is successfully closed for accounting period 2023-12, and the close job completes without errors",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Financial Control > Close Accounting Period > Close Ledgers",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Close Accounting Period > Close Ledgers"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create In-House Bank and Verify Listing",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Cash Management Super User role",
+        "User is logged out of the application",
+        "Legal Entity ABC Corp exists in the system",
+        "No existing In-House Bank with Bank ID 'IHB001'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: cash_user, Password: ********",
+          "expected_result": "Dashboard loads and Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage In-House Banking page",
+          "navigation_path": "Navigator > Cash Management > Manage Cash > Manage In-House Banking",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage In-House Banking landing page is displayed with list of existing in\u2011house banks"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new In-House Bank",
+          "navigation_path": "Navigator > Cash Management > Manage Cash > Manage In-House Banking",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create In-House Bank page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required bank details and save",
+          "navigation_path": "Create In-House Bank",
+          "ui_element": "Bank ID field, Bank Name field, Legal Entity lookup, Currency dropdown, Status radio buttons, Save button",
+          "test_data": "Bank ID: IHB001, Bank Name: Test In\u2011House Bank, Legal Entity: ABC Corp, Currency: USD, Status: Active",
+          "expected_result": "System displays a confirmation toast 'In\u2011House Bank IHB001 created successfully' and returns to the list page"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created In\u2011House Bank in the list",
+          "navigation_path": "Navigator > Cash Management > Manage Cash > Manage In-House Banking",
+          "ui_element": "Search box on the list page",
+          "test_data": "Search term: IHB001",
+          "expected_result": "The record with Bank ID IHB001 appears with correct details (Bank Name, Legal Entity, Currency, Status)"
+        }
+      ],
+      "expected_final_outcome": "In\u2011House Bank IHB001 is created without errors and is visible in the Manage In\u2011House Banking list with all entered attributes correctly stored",
+      "tc_id": "GAP-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "l2_process": "Cash and Treasury Management > Manage Cash > Manage In-House Banking",
+      "taxonomy_l3": [
+        "Record to Report > Cash and Treasury Management > Manage Cash > Manage In-House Banking"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

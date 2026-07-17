@@ -1,0 +1,295 @@
+{
+  "kb_id": "abf92454-50c7-4544-9648-2da0cd8ef853",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:23:04.875014+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:23:04.875067+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounting",
+    "auto",
+    "close",
+    "consolidation",
+    "control",
+    "financial",
+    "l3_gap_closure",
+    "record to report",
+    "reporting"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Close Accounting Period > Manage Corporate Close Process"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Close Accounting Period > Revalue Account Balances"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Close Accounting Period > Translate Multiple Currency Balances"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Close Accounting Period > Reconcile Accounts"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Close Accounting Period > Close Ledgers"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Prepare Close Tasks"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > Monitor Close Process"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Consolidation and Reporting > Financial Close Orchestration > End\u00a0Close Process"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Consolidation and Reporting > Consolidate Financial Information > Pre-Consolidation Close Preparations"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Consolidation and Reporting > Consolidate Financial Information > Manage Financial Data Collection"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Execute Corporate Close for Fiscal Year 2025 Period 12",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the Finance Super User role assigned",
+        "Period 12 of Fiscal Year 2025 is in 'Open' status and all required period close tasks are completed",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: finance_super_user, password: ******",
+          "expected_result": "User is authenticated and landing on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Corporate Close Processes task",
+          "navigation_path": "Navigator > Financials > Close Accounting Period > Manage Corporate Close Processes",
+          "ui_element": "Task tile \"Manage Corporate Close Processes\"",
+          "test_data": "",
+          "expected_result": "The Manage Corporate Close Processes page is displayed with a list of existing close processes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new corporate close process",
+          "navigation_path": "Navigator > Financials > Close Accounting Period > Manage Corporate Close Processes > Create Corporate Close Process",
+          "ui_element": "\"Create\" button on the toolbar",
+          "test_data": "",
+          "expected_result": "The Create Corporate Close Process page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required close information",
+          "navigation_path": "Create Corporate Close Process page",
+          "ui_element": "Fiscal Year dropdown, Period dropdown, Close Type field, Description field",
+          "test_data": "Fiscal Year: 2025; Period: 12; Close Type: \"Standard Close\"; Description: \"Year\u2011end close for FY2025\"",
+          "expected_result": "All mandatory fields are populated and no validation errors are shown"
+        },
+        {
+          "step_no": 5,
+          "action": "Add the close calendar and assign the close responsibility",
+          "navigation_path": "Create Corporate Close Process page > Close Calendar tab",
+          "ui_element": "\"Add Calendar\" button, Calendar selector, Responsibility dropdown",
+          "test_data": "Calendar: \"FY2025 Calendar\"; Responsibility: \"Finance Manager\"",
+          "expected_result": "Selected calendar and responsibility are reflected in the Close Calendar section"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the corporate close process",
+          "navigation_path": "Create Corporate Close Process page",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "The new corporate close process appears in the Manage Corporate Close Processes list with status \"Pending\""
+        },
+        {
+          "step_no": 7,
+          "action": "Select the newly created close process and click 'Submit for Approval'",
+          "navigation_path": "Navigator > Financials > Close Accounting Period > Manage Corporate Close Processes",
+          "ui_element": "Checkbox for the created record, \"Submit for Approval\" button",
+          "test_data": "",
+          "expected_result": "Process status changes to \"Submitted\" and an approval task is generated"
+        },
+        {
+          "step_no": 8,
+          "action": "As an approver, open the approval task and click 'Approve'",
+          "navigation_path": "Navigator > Approvals > Tasks > Approve Corporate Close Process",
+          "ui_element": "Task list entry for the corporate close, \"Approve\" button",
+          "test_data": "",
+          "expected_result": "Task status changes to \"Approved\" and the corporate close process status updates to \"Approved\""
+        },
+        {
+          "step_no": 9,
+          "action": "Open the approved corporate close process and click 'Run Close'",
+          "navigation_path": "Navigator > Financials > Close Accounting Period > Manage Corporate Close Processes > Run Corporate Close",
+          "ui_element": "\"Run Close\" button",
+          "test_data": "",
+          "expected_result": "A processing dialog appears and, upon completion, a success message \"Corporate close completed successfully\" is displayed"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify that Period 12 of Fiscal Year 2025 is now in 'Closed' status",
+          "navigation_path": "Navigator > Financials > Close Accounting Period > Manage Periods",
+          "ui_element": "Period grid, Status column",
+          "test_data": "Fiscal Year: 2025; Period: 12",
+          "expected_result": "The status for FY2025 Period 12 shows \"Closed\""
+        }
+      ],
+      "expected_final_outcome": "Corporate close process is created, approved, executed, and the accounting period status changes to Closed without errors",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Financial Control > Close Accounting Period > Manage Corporate Close Process",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Close Accounting Period > Manage Corporate Close Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Run Foreign Currency Translation Set",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Consolidation Manager role and is authorized to access Financial Consolidation and Reporting",
+        "Source currency USD and target currency EUR are configured in the Currency Management setup",
+        "Financial consolidation data for the fiscal period is already loaded",
+        "Foreign Currency Translation feature is enabled in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Username: fcr_manager, Password: ********",
+          "expected_result": "User successfully logs in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Foreign Currency Translations",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Foreign Currency Translations",
+          "ui_element": "Navigation link",
+          "test_data": "-",
+          "expected_result": "Manage Foreign Currency Translations page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Foreign Currency Translations",
+          "ui_element": "Create button",
+          "test_data": "-",
+          "expected_result": "Create Translation Set dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter translation set details",
+          "navigation_path": "Create Translation Set dialog",
+          "ui_element": "Translation Set Name field, Source Currency dropdown, Target Currency dropdown, Effective Date picker",
+          "test_data": "Translation Set Name: USD_to_EUR_Q2_2026; Source Currency: USD; Target Currency: EUR; Effective Date: 30/06/2026",
+          "expected_result": "All fields accept input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Add Translation Rate' link",
+          "navigation_path": "Create Translation Set dialog",
+          "ui_element": "Add Translation Rate button",
+          "test_data": "-",
+          "expected_result": "A new row for translation rate entry appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter translation rate details",
+          "navigation_path": "Create Translation Set dialog",
+          "ui_element": "Rate Type dropdown, Rate field, Valid From date picker",
+          "test_data": "Rate Type: Spot; Rate: 0.92; Valid From: 01/04/2026",
+          "expected_result": "Rate details are saved in the row and displayed correctly"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the translation set",
+          "navigation_path": "Create Translation Set dialog",
+          "ui_element": "Save button",
+          "test_data": "-",
+          "expected_result": "Translation set is saved and appears in the list with status 'Active'"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the newly created translation set and click 'Run Translation'",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Foreign Currency Translations",
+          "ui_element": "Checkbox next to translation set, Run Translation button",
+          "test_data": "-",
+          "expected_result": "Run Translation confirmation dialog appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Confirm the run",
+          "navigation_path": "Run Translation confirmation dialog",
+          "ui_element": "Confirm button",
+          "test_data": "-",
+          "expected_result": "Translation job is submitted and a job ID is displayed in the Job Monitor"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify translation results",
+          "navigation_path": "Navigator > Financial Consolidation and Reporting > Consolidate Financial Information > Translation Results",
+          "ui_element": "Search field, Result grid",
+          "test_data": "Filter by Translation Set Name: USD_to_EUR_Q2_2026",
+          "expected_result": "Translated balances are displayed; amounts reflect the 0.92 conversion rate from USD to EUR for the selected period"
+        }
+      ],
+      "expected_final_outcome": "Foreign currency translation set is created, executed successfully, and resulting translated financial data matches the defined conversion rate",
+      "tc_id": "GAP-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "l2_process": "Financial Consolidation and Reporting > Consolidate Financial Information > Manage Foreign Currency Translations",
+      "taxonomy_l3": [
+        "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Manage Foreign Currency Translations"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

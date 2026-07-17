@@ -1,0 +1,159 @@
+{
+  "kb_id": "16df3b6e-4ea0-4bde-a095-4eed062edd5b",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T10:02:10.762929+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T10:02:10.762970+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Lifecycle Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Product Lifecycle Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "administer",
+    "auto",
+    "l3_gap_closure",
+    "manage",
+    "management",
+    "product",
+    "product lifecycle management"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure",
+    "module": "Product Lifecycle Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Product Management > Administer Product Master Data > Manage Reference Data"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Product Management > Administer Product Master Data > Manage Product Data Tools"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Product Management > Manage Product Innovation > Manage Product Ideas"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Product Management > Manage Product Innovation > Manage Product Requirements"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Product Management > Manage Product Development > Manage Development Items"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Product Management > Manage Product Development > Manage Third Party Collaboration"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Product Management > Manage Product Development > Manage Product Documents & Designs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Product Management > Manage Product Development > Manage Design Structures"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Product using Manage Product Data Tools",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the Product Manager role assigned",
+        "User is logged out of Oracle Fusion Cloud",
+        "Product Master Data is enabled in the environment",
+        "Required product attributes (Product Line, Effective Dates) are configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: prod_manager_user, Password: ********",
+          "expected_result": "User is authenticated and the Home page (Fusion Landing Page) is displayed."
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator, select Product Management, then Product Management, then Manage Product Data Tools.",
+          "navigation_path": "Navigator > Product Management > Product Management > Manage Product Data Tools",
+          "ui_element": "Navigator menu, Manage Product Data Tools link",
+          "test_data": "N/A",
+          "expected_result": "Manage Product Data Tools page loads with tabs for Create, Update, Validate, and Import."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button on the Create tab.",
+          "navigation_path": "Navigator > Product Management > Product Management > Manage Product Data Tools > Create Tab",
+          "ui_element": "Create button (plus icon) on the Create tab",
+          "test_data": "N/A",
+          "expected_result": "Create Product dialog appears."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required product master data: Product Number, Product Name, Product Line, Description, Effective Start Date, Effective End Date.",
+          "navigation_path": "Create Product dialog",
+          "ui_element": "Product Number field, Product Name field, Product Line dropdown, Description field, Effective Start Date calendar, Effective End Date calendar, Save button",
+          "test_data": "Product Number: TEST001, Product Name: Test Product, Product Line: LineA, Description: Automated test product, Effective Start Date: today, Effective End Date: 31-Dec-2099",
+          "expected_result": "All fields accept the input and display no validation errors."
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Save button.",
+          "navigation_path": "Create Product dialog",
+          "ui_element": "Save button",
+          "test_data": "N/A",
+          "expected_result": "Success message 'Product created successfully' is shown and the dialog closes."
+        },
+        {
+          "step_no": 6,
+          "action": "Navigate to Product Catalog, search for the newly created product using its Product Number.",
+          "navigation_path": "Navigator > Product Management > Product Catalog > Search",
+          "ui_element": "Search field, Search button, Result grid",
+          "test_data": "Search term: TEST001",
+          "expected_result": "Product TEST001 appears in the result grid with details matching the data entered in step 4."
+        }
+      ],
+      "expected_final_outcome": "A new product record (TEST001) is created successfully and is visible in the Product Catalog with accurate master data.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Product Management > Administer Product Master Data > Manage Product Data Tools",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Administer Product Master Data > Manage Product Data Tools"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

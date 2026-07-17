@@ -1,0 +1,742 @@
+{
+  "kb_id": "e47b9364-c245-44f4-a648-a79444b9bd15",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:14:03.414645+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:14:03.414660+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "applicant",
+    "auto",
+    "candidate",
+    "create",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "source"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Source Candidates"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Manage Candidates"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Manage Candidate Pools"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Manage Recruitment Campaigns"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Applicant Lifecycle > Manage Candidate Experience > Search Jobs"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Applicant Lifecycle > Manage Candidate Experience > Refer Jobs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Manage Job Requisition",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the necessary roles and permissions to create and manage job requisitions",
+        "At least one job function and job title are already defined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": " Successful login to the application"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Workforce Management work area",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management",
+          "ui_element": "Workforce Management work area",
+          "test_data": "None",
+          "expected_result": "Workforce Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new job requisition",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Manage Job Requisitions and Profiles > Manage Job Requisitions",
+          "ui_element": "Create Job Requisition button",
+          "test_data": "Requisition title, job function, job title, hiring manager, etc.",
+          "expected_result": "New job requisition is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add job requisition details",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Manage Job Requisitions and Profiles > Manage Job Requisitions",
+          "ui_element": "Job Requisition fields (e.g. job description, requirements, etc.)",
+          "test_data": "Job requisition details (e.g. job description, requirements, etc.)",
+          "expected_result": "Job requisition details are saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the job requisition for approval",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Manage Job Requisitions and Profiles > Manage Job Requisitions",
+          "ui_element": "Submit for Approval button",
+          "test_data": "None",
+          "expected_result": "Job requisition is submitted for approval successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Approve the job requisition",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Manage Job Requisitions and Profiles > Manage Job Requisitions",
+          "ui_element": "Approve button",
+          "test_data": "None",
+          "expected_result": "Job requisition is approved successfully"
+        },
+        {
+          "step_no": 7,
+          "action": "Post the job requisition to the career site",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Manage Job Requisitions and Profiles > Manage Job Requisitions",
+          "ui_element": "Post to Career Site button",
+          "test_data": "None",
+          "expected_result": "Job requisition is posted to the career site successfully"
+        }
+      ],
+      "expected_final_outcome": "Job requisition is created, approved, and posted to the career site successfully",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Manage Job Requisition Lifecycle"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Source Candidates",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the necessary roles and permissions to access the recruitment module",
+        "A job requisition is created and approved"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Recruitment module",
+          "navigation_path": "Navigator > Recruiting > Recruiting Home",
+          "ui_element": "Recruiting Home page",
+          "test_data": "None",
+          "expected_result": "Recruiting Home page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for a job requisition",
+          "navigation_path": "Navigator > Recruiting > Job Requisitions",
+          "ui_element": "Job Requisitions search page",
+          "test_data": "Job requisition name or ID",
+          "expected_result": "Job requisition details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new candidate source",
+          "navigation_path": "Navigator > Recruiting > Candidate Sources",
+          "ui_element": "Create Candidate Source button",
+          "test_data": "Source name, description, and other relevant details",
+          "expected_result": "New candidate source is created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Associate the candidate source with the job requisition",
+          "navigation_path": "Navigator > Recruiting > Job Requisitions > [Job Requisition ID] > Candidates > Source Candidates",
+          "ui_element": "Associate Candidate Source button",
+          "test_data": "Candidate source name",
+          "expected_result": "Candidate source is associated with the job requisition"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the candidate source is displayed on the job requisition page",
+          "navigation_path": "Navigator > Recruiting > Job Requisitions > [Job Requisition ID] > Candidates > Source Candidates",
+          "ui_element": "Source Candidates table",
+          "test_data": "None",
+          "expected_result": "Candidate source is displayed in the Source Candidates table"
+        }
+      ],
+      "expected_final_outcome": "A candidate source is successfully created and associated with a job requisition, allowing recruiters to manage candidates from various sources",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Source Candidates",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Source Candidates"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Candidate Application",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the necessary role to manage candidates",
+        "Existing job opening",
+        "Applicant has applied for the job"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Candidate Management page",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Candidates",
+          "ui_element": "Search and Filter options",
+          "test_data": "Existing applicant's name or application ID",
+          "expected_result": "Applicant's details displayed in the search results"
+        },
+        {
+          "step_no": 3,
+          "action": "Update the candidate's application status",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Candidates",
+          "ui_element": "Update Status button",
+          "test_data": "New application status (e.g., 'Interview Scheduled')",
+          "expected_result": "Candidate's application status updated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign the candidate to a recruiter",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Candidates",
+          "ui_element": "Assign to Recruiter button",
+          "test_data": "Recruiter's name or ID",
+          "expected_result": "Candidate assigned to the recruiter successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the candidate's updated details",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Candidates",
+          "ui_element": "Candidate Details page",
+          "test_data": "Updated application status and recruiter assignment",
+          "expected_result": "Candidate's details updated correctly, including application status and recruiter assignment"
+        }
+      ],
+      "expected_final_outcome": "The candidate's application is successfully managed, including status update and recruiter assignment, and the changes are reflected in the candidate's details page.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Manage Candidates",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Candidates"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Candidate Pools",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the necessary roles and permissions to manage candidate pools",
+        "Candidate pools and job openings are already created in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "User is logged in successfully and navigated to the home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Candidate Pools",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Manage Candidate Pools",
+          "ui_element": "Candidate Pools table",
+          "test_data": "Existing candidate pool name",
+          "expected_result": "Candidate pools table is displayed with the existing candidate pool names"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new candidate pool",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Manage Candidate Pools",
+          "ui_element": "Create button",
+          "test_data": "New candidate pool name, description, and job opening",
+          "expected_result": "New candidate pool is created successfully and displayed in the candidate pools table"
+        },
+        {
+          "step_no": 4,
+          "action": "Add candidates to the new candidate pool",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Manage Candidate Pools",
+          "ui_element": "Add Candidates button",
+          "test_data": "Existing candidate names or IDs",
+          "expected_result": "Candidates are added successfully to the new candidate pool"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify candidate pool details",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Manage Candidate Pools",
+          "ui_element": "Candidate Pool details page",
+          "test_data": "New candidate pool name",
+          "expected_result": "Candidate pool details are displayed correctly, including the job opening and added candidates"
+        }
+      ],
+      "expected_final_outcome": "Candidate pool is created and managed successfully, with candidates added and details verified",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Manage Candidate Pools",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Candidate Pools"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Manage Recruitment Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Recruitment campaign setup privileges",
+        "At least one job posting"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to Oracle Fusion Cloud"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Recruitment Campaigns",
+          "navigation_path": "Navigator > Talent Management > Recruiting > Recruitment Campaigns",
+          "ui_element": "Recruitment Campaigns work area",
+          "test_data": "None",
+          "expected_result": "Recruitment Campaigns work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new Recruitment Campaign",
+          "navigation_path": "Navigator > Talent Management > Recruiting > Recruitment Campaigns",
+          "ui_element": "Create button",
+          "test_data": "Campaign name, description, and job posting",
+          "expected_result": "New recruitment campaign is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add a recruitment agency to the campaign",
+          "navigation_path": "Navigator > Talent Management > Recruiting > Recruitment Campaigns",
+          "ui_element": "Agencies table",
+          "test_data": "Agency name and contact information",
+          "expected_result": "Recruitment agency is added to the campaign successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Publish the recruitment campaign",
+          "navigation_path": "Navigator > Talent Management > Recruiting > Recruitment Campaigns",
+          "ui_element": "Publish button",
+          "test_data": "None",
+          "expected_result": "Recruitment campaign is published successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify campaign details",
+          "navigation_path": "Navigator > Talent Management > Recruiting > Recruitment Campaigns",
+          "ui_element": "Campaign details page",
+          "test_data": "None",
+          "expected_result": "Campaign details are accurate and up-to-date"
+        }
+      ],
+      "expected_final_outcome": "A recruitment campaign is created, managed, and published successfully",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Manage Recruitment Campaigns",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Recruitment Campaigns"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Manage Agency Sourcing",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Specialist role, Agency Sourcing feature enabled, at least one agency exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "valid username and password",
+          "expected_result": "Successful login to the home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Agency Sourcing page",
+          "navigation_path": "Navigator > Talent Management > Sourcing > Agency Sourcing",
+          "ui_element": "Agency Sourcing work area",
+          "test_data": "None",
+          "expected_result": "Agency Sourcing work area displayed with a list of agencies"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new agency",
+          "navigation_path": "Navigator > Talent Management > Sourcing > Agency Sourcing",
+          "ui_element": "Create Agency button",
+          "test_data": "Agency name, contact information, and other relevant details",
+          "expected_result": "New agency created successfully and added to the list"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign a job requisition to the agency",
+          "navigation_path": "Navigator > Talent Management > Sourcing > Agency Sourcing",
+          "ui_element": "Assign Job Requisition button",
+          "test_data": "Job requisition number, agency name",
+          "expected_result": "Job requisition assigned to the agency and displayed in the agency's job requisitions list"
+        },
+        {
+          "step_no": 5,
+          "action": "Manage agency responses",
+          "navigation_path": "Navigator > Talent Management > Sourcing > Agency Sourcing",
+          "ui_element": "Manage Responses button",
+          "test_data": "Agency name, job requisition number",
+          "expected_result": "List of responses from the agency displayed, with options to review and manage the responses"
+        }
+      ],
+      "expected_final_outcome": "Agency sourcing is successfully created and managed, with the ability to assign job requisitions and manage responses from agencies",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Source and Manage Candidates > Manage Agency Sourcing"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Career Sites",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Login credentials for a user with recruiting manager role",
+        "At least one career site already configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid login credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid recruiting manager username and password",
+          "expected_result": "Login successful, dashboard page displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Career Sites page",
+          "navigation_path": "Navigator > Recruiting > Career Sites > Manage Career Sites",
+          "ui_element": "Manage Career Sites link",
+          "test_data": "None",
+          "expected_result": "Manage Career Sites page displayed with list of configured career sites"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for a specific career site",
+          "navigation_path": "Navigator > Recruiting > Career Sites > Manage Career Sites",
+          "ui_element": "Search field",
+          "test_data": "Name of an existing career site",
+          "expected_result": "Career site details displayed in search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Edit career site details",
+          "navigation_path": "Navigator > Recruiting > Career Sites > Manage Career Sites",
+          "ui_element": "Edit button",
+          "test_data": "Updated career site description",
+          "expected_result": "Career site details updated successfully, confirmation message displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Activate a career site",
+          "navigation_path": "Navigator > Recruiting > Career Sites > Manage Career Sites",
+          "ui_element": "Activate button",
+          "test_data": "None",
+          "expected_result": "Career site activated successfully, status updated to Active"
+        }
+      ],
+      "expected_final_outcome": "Career site is successfully edited and activated, and changes are reflected on the Manage Career Sites page",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Manage Career Sites"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Search Jobs by Keyword and Location",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has a valid Oracle Fusion Cloud login credentials",
+        "Job openings are available in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login is successful and user is redirected to the homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Career page",
+          "navigation_path": "Navigator > Talent Management > Career",
+          "ui_element": "Career page link",
+          "test_data": "None",
+          "expected_result": "Career page is displayed with search options"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter keyword and location in the search fields",
+          "navigation_path": "Navigator > Talent Management > Career > Search Jobs",
+          "ui_element": "Keyword and Location fields",
+          "test_data": "Software Engineer, New York",
+          "expected_result": "Search results are displayed with job openings matching the keyword and location"
+        },
+        {
+          "step_no": 4,
+          "action": "Apply filters to refine search results",
+          "navigation_path": "Navigator > Talent Management > Career > Search Jobs",
+          "ui_element": "Filters (Job Type, Industry, etc.)",
+          "test_data": "Full-time, Technology",
+          "expected_result": "Search results are refined and updated based on the applied filters"
+        },
+        {
+          "step_no": 5,
+          "action": "Select a job opening to view details",
+          "navigation_path": "Navigator > Talent Management > Career > Search Jobs",
+          "ui_element": "Job opening link",
+          "test_data": "Select a job opening from the search results",
+          "expected_result": "Job details page is displayed with job description, requirements, and application link"
+        }
+      ],
+      "expected_final_outcome": "Candidate is able to successfully search for jobs by keyword and location, apply filters, and view job details",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Applicant Lifecycle > Manage Candidate Experience > Search Jobs",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Search Jobs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Refer a Job to a Contact",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "A job requisition is created and posted internally",
+        "A user with recruiting manager role is created",
+        "A candidate record is created",
+        "A contact is added to the candidate record"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid recruiting manager username and password",
+          "expected_result": "Recruiting manager dashboard is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Candidate Management page",
+          "navigation_path": "Navigator > Talent Management > Candidate Management",
+          "ui_element": "Candidate Management work area",
+          "test_data": "None",
+          "expected_result": "Candidate Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for a candidate",
+          "navigation_path": "Navigator > Talent Management > Candidate Management",
+          "ui_element": "Search candidate field",
+          "test_data": "Existing candidate name",
+          "expected_result": "Candidate details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Refer a job to a contact",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Manage Candidate Experience > Refer Jobs",
+          "ui_element": "Refer Jobs button",
+          "test_data": "Existing job requisition and contact name",
+          "expected_result": "Refer job to contact page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the referral",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Manage Candidate Experience > Refer Jobs",
+          "ui_element": "Submit button",
+          "test_data": "Valid referral details",
+          "expected_result": "Referral is submitted successfully and a confirmation message is displayed"
+        }
+      ],
+      "expected_final_outcome": "A job is successfully referred to a contact",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Applicant Lifecycle > Manage Candidate Experience > Refer Jobs",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Refer Jobs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Candidate Job Application Lifecycle",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HCM Data is initialized with job openings and candidate information",
+        "User has required privileges to manage candidate applications"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to Oracle Fusion Cloud"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Candidate Management",
+          "navigation_path": "Navigator > Talent Management > Candidate Management",
+          "ui_element": "Candidate Management Workarea",
+          "test_data": "None",
+          "expected_result": "Candidate Management Workarea is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for a candidate",
+          "navigation_path": "Navigator > Talent Management > Candidate Management",
+          "ui_element": "Search Candidates section",
+          "test_data": "Existing candidate name or ID",
+          "expected_result": "Candidate details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "View candidate job applications",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Candidate Details > Job Applications",
+          "ui_element": "Job Applications table",
+          "test_data": "None",
+          "expected_result": "List of job applications for the candidate is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Update the status of a job application",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Candidate Details > Job Applications",
+          "ui_element": "Update Status button",
+          "test_data": "New status (e.g. 'Interview Scheduled')",
+          "expected_result": "Job application status is updated successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify updated job application status",
+          "navigation_path": "Navigator > Talent Management > Candidate Management > Candidate Details > Job Applications",
+          "ui_element": "Job Applications table",
+          "test_data": "None",
+          "expected_result": "Updated job application status is reflected in the Job Applications table"
+        }
+      ],
+      "expected_final_outcome": "The candidate job application lifecycle is managed successfully, with the ability to update the status of job applications",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Candidate Job Applications"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

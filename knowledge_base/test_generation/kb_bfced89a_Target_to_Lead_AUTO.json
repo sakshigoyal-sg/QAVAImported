@@ -1,0 +1,191 @@
+{
+  "kb_id": "bfced89a-9684-445e-8a37-a66cb919e0ab",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:34:28.673023+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:34:28.673051+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "campaigns",
+    "define",
+    "develop",
+    "l3_gap_closure",
+    "marketing",
+    "strategy,",
+    "tactical",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Plan and Source Marketing Collateral"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define End-to-End Customer Experience Strategy"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Advertising Strategy"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Develop Tactical Campaigns > Define Segmentation Strategy"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Develop Tactical Campaigns > Define Communication Strategy"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Segmentation Strategy for Tactical Campaign",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Cloud role with access to Tactical Campaigns",
+        "A tactical campaign draft exists in Marketing > Develop Tactical Campaigns"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: marketing_user, Password: SecurePass123!",
+          "expected_result": "User is authenticated and lands on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Tactical Campaign",
+          "navigation_path": "Navigator > Marketing > Develop Tactical Campaigns > Tactical Campaigns > My Draft Campaigns",
+          "ui_element": "Campaign list tile",
+          "test_data": "Campaign Name: Q3_Product_Launch",
+          "expected_result": "The draft campaign details page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Segmentation Strategy tab",
+          "navigation_path": "Campaign Details > Segmentation Strategy",
+          "ui_element": "Segmentation Strategy tab",
+          "test_data": "",
+          "expected_result": "Segmentation Strategy section opens with option to define criteria"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Create New Segmentation'",
+          "navigation_path": "Campaign Details > Segmentation Strategy",
+          "ui_element": "Create New Segmentation button",
+          "test_data": "",
+          "expected_result": "Segmentation Builder modal appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a demographic filter",
+          "navigation_path": "Segmentation Builder Modal",
+          "ui_element": "Add Filter dropdown",
+          "test_data": "Filter: Age, Operator: >=, Value: 25",
+          "expected_result": "Filter row is added showing Age >= 25"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a geographic filter",
+          "navigation_path": "Segmentation Builder Modal",
+          "ui_element": "Add Filter dropdown",
+          "test_data": "Filter: Country, Operator: is, Value: United States",
+          "expected_result": "Filter row is added showing Country is United States"
+        },
+        {
+          "step_no": 7,
+          "action": "Add a behavioral filter using purchase history",
+          "navigation_path": "Segmentation Builder Modal",
+          "ui_element": "Add Filter dropdown",
+          "test_data": "Filter: Purchase Frequency, Operator: >, Value: 3",
+          "expected_result": "Filter row is added showing Purchase Frequency > 3"
+        },
+        {
+          "step_no": 8,
+          "action": "Preview the segment count",
+          "navigation_path": "Segmentation Builder Modal",
+          "ui_element": "Preview button",
+          "test_data": "",
+          "expected_result": "Preview pane displays estimated segment size (e.g., 12,345 contacts)"
+        },
+        {
+          "step_no": 9,
+          "action": "Save the segmentation strategy",
+          "navigation_path": "Segmentation Builder Modal",
+          "ui_element": "Save button",
+          "test_data": "Segmentation Name: Q3_Target_Audience",
+          "expected_result": "Segmentation is saved and appears in the Segmentation Strategy list with status 'Active'"
+        },
+        {
+          "step_no": 10,
+          "action": "Validate that the segmentation is attached to the campaign",
+          "navigation_path": "Navigator > Marketing > Develop Tactical Campaigns > Tactical Campaigns > My Draft Campaigns > Q3_Product_Launch > Segmentation Strategy",
+          "ui_element": "Segmentation list",
+          "test_data": "",
+          "expected_result": "The newly created segmentation 'Q3_Target_Audience' is listed and selectable for campaign execution"
+        }
+      ],
+      "expected_final_outcome": "Segmentation strategy is successfully defined, saved, and linked to the tactical campaign, enabling downstream targeting activities",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Marketing > Develop Tactical Campaigns > Define Segmentation Strategy",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Develop Tactical Campaigns > Define Segmentation Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

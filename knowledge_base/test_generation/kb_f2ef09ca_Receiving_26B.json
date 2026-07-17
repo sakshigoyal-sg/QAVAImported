@@ -69,7 +69,11 @@
           "expected_result": "Invoice hold 'Quantity Ordered' cleared \u2014 invoice ready for payment"
         }
       ],
-      "expected_result": "Invoice hold 'Quantity Ordered' cleared \u2014 invoice ready for payment"
+      "expected_result": "Invoice hold 'Quantity Ordered' cleared \u2014 invoice ready for payment",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
     },
     {
       "tc_id": "RECV-002",
@@ -103,7 +107,11 @@
           "expected_result": "Second receipt RCV-26B-0112 created \u2014 PO fully received"
         }
       ],
-      "expected_result": "Second receipt RCV-26B-0112 created \u2014 PO fully received"
+      "expected_result": "Second receipt RCV-26B-0112 created \u2014 PO fully received",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Receive and Accept Asset",
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease"
+      ]
     },
     {
       "tc_id": "RECV-003",
@@ -131,7 +139,11 @@
           "expected_result": "Receipt blocked or warning issued per PO over-receipt tolerance rule"
         }
       ],
-      "expected_result": "Receipt blocked or warning issued per PO over-receipt tolerance rule"
+      "expected_result": "Receipt blocked or warning issued per PO over-receipt tolerance rule",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
     }
   ]
 }

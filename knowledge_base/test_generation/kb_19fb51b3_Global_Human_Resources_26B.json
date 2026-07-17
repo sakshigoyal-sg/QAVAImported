@@ -78,7 +78,11 @@
           "expected_result": "Employee Sarah Johnson visible \u2014 status: Active"
         }
       ],
-      "expected_result": "Employee Sarah Johnson visible \u2014 status: Active"
+      "expected_result": "Employee Sarah Johnson visible \u2014 status: Active",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Revenue > Reconcile Revenue with Billing Information",
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition"
+      ]
     },
     {
       "tc_id": "GHR-002",
@@ -118,7 +122,11 @@
           "expected_result": "Employee status: Inactive from 01-Aug-2026"
         }
       ],
-      "expected_result": "Employee status: Inactive from 01-Aug-2026"
+      "expected_result": "Employee status: Inactive from 01-Aug-2026",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Track Asset Assignment and Location",
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee"
+      ]
     },
     {
       "tc_id": "GHR-003",
@@ -140,7 +148,11 @@
           "expected_result": "Validation error: National ID is mandatory for selected country. Record not saved"
         }
       ],
-      "expected_result": "Validation error: National ID is mandatory for selected country. Record not saved"
+      "expected_result": "Validation error: National ID is mandatory for selected country. Record not saved",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Acquire Assets > Record Asset Acquisition",
+        "Acquire to Retire > Asset Lifecycle Management > Retire Assets > Record Asset Retirement"
+      ]
     }
   ]
 }

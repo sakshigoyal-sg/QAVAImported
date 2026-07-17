@@ -64,7 +64,11 @@
           "expected_result": "Intercompany invoice created \u2014 AP invoice generated in Vision Corp US for approval"
         }
       ],
-      "expected_result": "Intercompany invoice created \u2014 AP invoice generated in Vision Corp US for approval"
+      "expected_result": "Intercompany invoice created \u2014 AP invoice generated in Vision Corp US for approval",
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
     },
     {
       "tc_id": "IC-002",
@@ -92,7 +96,11 @@
           "expected_result": "Elimination entries posted \u2014 Dr IC Payable, Cr IC Receivable \u2014 net to zero in consolidation"
         }
       ],
-      "expected_result": "Elimination entries posted \u2014 Dr IC Payable, Cr IC Receivable \u2014 net to zero in consolidation"
+      "expected_result": "Elimination entries posted \u2014 Dr IC Payable, Cr IC Receivable \u2014 net to zero in consolidation",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Record to Report > Financial Consolidation and Reporting > Consolidate Financial Information > Reconcile Intercompany"
+      ]
     }
   ]
 }

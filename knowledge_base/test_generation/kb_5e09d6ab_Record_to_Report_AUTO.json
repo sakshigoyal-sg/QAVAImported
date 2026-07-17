@@ -1,0 +1,247 @@
+{
+  "kb_id": "5e09d6ab-bdd2-458e-ac98-e087d10fe2a4",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:21:48.648476+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:21:48.648521+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "capture",
+    "control",
+    "direct",
+    "financial",
+    "l3_gap_closure",
+    "manage",
+    "record to report",
+    "transactions"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Capture Transactions > Record and Edit Standard Journal Entries"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Capture Transactions > Record Allocations and Periodic Entries"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Capture Transactions > Manage Intercompany Transactions"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Capture Transactions > Approve Journals"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Manage Direct Taxes > Tax Reporting Preparations"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Manage Direct Taxes > Update Return to Accrual Amounts"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Manage Direct Taxes > Book to Tax Adjustments"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Manage Direct Taxes > Calculate Deferred Tax"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Manage Direct Taxes > Calculate and Reconcile Effective Tax Rate (ETR)"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Direct Tax Report for FY2024 Q1",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Tax Manager role and access to Financial Management > Tax functional area",
+        "Direct tax setup (tax codes, jurisdictions, tax rates) already defined in the system",
+        "Open fiscal period FY2024 Q1 is active",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: tax_manager_user, password: SecurePass123!",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Tax Reporting Preparations page",
+          "navigation_path": "Navigator > Financial Management > Tax > Manage Direct Taxes > Tax Reporting Preparations",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Tax Reporting Preparations landing page is displayed with a list of existing tax reports"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new tax report",
+          "navigation_path": "Navigator > Financial Management > Tax > Manage Direct Taxes > Tax Reporting Preparations",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "The 'Create Tax Report' dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required tax report details",
+          "navigation_path": "Create Tax Report dialog",
+          "ui_element": "Tax Year drop\u2011down, Period drop\u2011down, Tax Code field, Jurisdiction field, Taxable Amount field, Tax Amount field",
+          "test_data": "Tax Year: 2024, Period: Q1, Tax Code: FED-INC, Jurisdiction: United States, Taxable Amount: 500000, Tax Amount: 15000",
+          "expected_result": "All fields accept the input and display the entered values without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Validate' button to run system calculations",
+          "navigation_path": "Create Tax Report dialog",
+          "ui_element": "Validate button on the dialog toolbar",
+          "test_data": "",
+          "expected_result": "System calculates tax amount, displays a confirmation message 'Validation successful' and enables the Submit button"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Submit' button to submit the tax report for approval",
+          "navigation_path": "Create Tax Report dialog",
+          "ui_element": "Submit button on the dialog toolbar",
+          "test_data": "",
+          "expected_result": "A submission confirmation popup appears; after confirming, the dialog closes and the new tax report appears in the list with status 'Submitted'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created tax report and verify its status",
+          "navigation_path": "Navigator > Financial Management > Tax > Manage Direct Taxes > Tax Reporting Preparations",
+          "ui_element": "Search bar and results grid",
+          "test_data": "Search criteria: Tax Year=2024, Period=Q1, Tax Code=FED-INC",
+          "expected_result": "The report is found; the Status column shows 'Submitted' and the amount fields match the entered data"
+        }
+      ],
+      "expected_final_outcome": "The direct tax report for FY2024 Q1 is created, validated, submitted, and appears in the Tax Reporting Preparations list with status 'Submitted', confirming successful end\u2011to\u2011end processing",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Financial Control > Manage Direct Taxes > Tax Reporting Preparations",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Tax Reporting Preparations"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify a New Transaction Tax",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Tax Administrator' role assigned",
+        "Tax Jurisdiction and Tax Type are already set up in the system",
+        "Oracle Fusion Cloud environment is accessible and user is logged out"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: taxadmin_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Transaction Taxes page",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Manage Transaction Taxes",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Transaction Taxes landing page is displayed with list of existing taxes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new transaction tax",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Manage Transaction Taxes",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Transaction Tax entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required tax details",
+          "navigation_path": "Create Transaction Tax page",
+          "ui_element": "Tax Type dropdown, Tax Rate field, Effective Date field, Description field, Add button",
+          "test_data": "Tax Type: Sales Tax, Tax Rate: 8.25, Effective Date: 2024-01-01, Description: Q1 2024 Sales Tax",
+          "expected_result": "All fields accept the entered values without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Add' button to add the tax record",
+          "navigation_path": "Create Transaction Tax page",
+          "ui_element": "Add button",
+          "test_data": "",
+          "expected_result": "Tax record is added to the pending list and the 'Save and Close' button becomes active"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' to persist the new tax",
+          "navigation_path": "Create Transaction Tax page",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Confirmation message 'Transaction Tax created successfully' appears and user returns to the Manage Transaction Taxes list page"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created tax using the description",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Manage Transaction Taxes",
+          "ui_element": "Search box, Filter dropdown",
+          "test_data": "Search term: Q1 2024 Sales Tax",
+          "expected_result": "The newly created tax record appears in the search results with correct details"
+        }
+      ],
+      "expected_final_outcome": "A new transaction tax is successfully created, saved, and visible in the Manage Transaction Taxes list with accurate data",
+      "tc_id": "GAP-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "l2_process": "Financial Control > Manage Indirect Taxes > Manage Transaction Taxes",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > Manage Transaction Taxes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

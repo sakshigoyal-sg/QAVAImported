@@ -1,0 +1,158 @@
+{
+  "kb_id": "3ebc3c8e-e76d-4f03-9030-b8902cba4e2e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:16:08.455186+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:16:08.455217+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Demand Planning > Maintain Demand Planning Process"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Demand Planning > Manage Demand Planning Inputs"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Demand Planning > Manage Demand Plans"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Demand Planning > Analyze Demand Plan"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Supply Planning Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Supply Chain Planning Manager' assigned",
+        "User is logged out of Oracle Fusion Cloud",
+        "Planning version 'FY2025' is already active in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username & Password fields, Sign In button",
+          "test_data": "Username: planning_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Maintain Supply Planning Process",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Maintain Supply Planning Process screen is displayed with a list of existing processes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+          "ui_element": "Create button (Plus icon)",
+          "test_data": "",
+          "expected_result": "A new 'Create Supply Planning Process' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required details for the new process",
+          "navigation_path": "Create Supply Planning Process Dialog",
+          "ui_element": "Process Name field, Planning Version dropdown, Horizon (days) field, Planning Options tab",
+          "test_data": "Process Name: AutoSupply2025, Planning Version: FY2025, Horizon: 30, Planning Options: Default",
+          "expected_result": "All entered values are accepted and displayed in the corresponding fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new supply planning process",
+          "navigation_path": "Create Supply Planning Process Dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Process is saved, a success toast message 'Supply Planning Process created successfully' appears, and the dialog closes"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created process appears in the list",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+          "ui_element": "Search field, Result grid",
+          "test_data": "Search term: AutoSupply2025",
+          "expected_result": "The grid shows the new process with correct name, version FY2025, horizon 30 days, and status 'Active'"
+        }
+      ],
+      "expected_final_outcome": "A new supply planning process 'AutoSupply2025' is successfully created, saved, and listed with the correct attributes, ready to be used in supply chain planning runs.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Maintain Supply Planning Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

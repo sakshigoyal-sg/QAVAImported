@@ -1,0 +1,208 @@
+{
+  "kb_id": "3c7315f3-850e-4e1f-9d0e-b13205a7f641",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:35:01.460128+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:35:01.460166+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "contracts",
+    "customer",
+    "l3_gap_closure",
+    "lead to order",
+    "leads",
+    "manage",
+    "pursue",
+    "sales"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Pursue Leads and Opportunities > Manage Sales Revenue"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Pursue Leads and Opportunities > Manage Sales Competitive Information"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Pursue Leads and Opportunities > Leverage Sales References"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Pursue Leads and Opportunities > Connect Marketing & Sales Funnel"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Pursue Leads and Opportunities > Realize Nurture Programs"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Pursue Leads and Opportunities > Realize Retargeting Programs"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Pursue Leads and Opportunities > Track Live Lead Behavior"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Pursue Leads and Opportunities > Handover Marketing Qualified Leads to Sales"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Manage Customer Contracts > Approve Customer Contract"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Lead and Activate Nurture Program",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Fusion Cloud Sales role with access to Leads and Nurture Programs",
+        "No existing lead with email testlead@example.com",
+        "Nurture Program template \"Standard Nurture\" is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@company.com, Password: ********",
+          "expected_result": "User lands on Fusion Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Leads work area",
+          "navigation_path": "Navigator > Sales > Leads > Leads",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Leads page opens displaying list of existing leads"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to add a new lead",
+          "navigation_path": "Navigator > Sales > Leads > Leads",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Lead form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter lead details and save",
+          "navigation_path": "Navigator > Sales > Leads > Leads > Create Lead",
+          "ui_element": "Lead Name, Email, Phone, Company fields; Save button",
+          "test_data": "Lead Name: Test Lead, Email: testlead@example.com, Phone: 555-0100, Company: Acme Corp",
+          "expected_result": "Lead is saved and appears in the Leads list with status \"New\""
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the newly created lead appears with correct status",
+          "navigation_path": "Navigator > Sales > Leads > Leads",
+          "ui_element": "Leads grid row for \"Test Lead\"",
+          "test_data": "",
+          "expected_result": "Lead row shows Status = \"New\""
+        },
+        {
+          "step_no": 6,
+          "action": "Navigate to Nurture Programs work area",
+          "navigation_path": "Navigator > Sales > Nurture Programs > Nurture Programs",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Nurture Programs page opens showing existing programs"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the \"Create\" button to define a new nurture program",
+          "navigation_path": "Navigator > Sales > Nurture Programs > Nurture Programs",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Nurture Program form opens"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter program details and define target criteria",
+          "navigation_path": "Navigator > Sales > Nurture Programs > Nurture Programs > Create Nurture Program",
+          "ui_element": "Program Name field, Description field, Target Criteria section, Save button",
+          "test_data": "Program Name: Test Nurture Program, Description: Automated nurture for new leads, Target Criteria: Lead Status = \"New\"",
+          "expected_result": "Program is saved and appears in the Nurture Programs list with status \"Draft\""
+        },
+        {
+          "step_no": 9,
+          "action": "Add the previously created lead to the program",
+          "navigation_path": "Navigator > Sales > Nurture Programs > Nurture Programs > Test Nurture Program > Manage Leads",
+          "ui_element": "Add Leads button, Search box, Select checkbox, Add button",
+          "test_data": "Search for \"Test Lead\" and select the lead",
+          "expected_result": "Lead is listed under program participants with status \"Pending\""
+        },
+        {
+          "step_no": 10,
+          "action": "Activate the nurture program",
+          "navigation_path": "Navigator > Sales > Nurture Programs > Nurture Programs > Test Nurture Program",
+          "ui_element": "Activate button, Confirmation dialog",
+          "test_data": "",
+          "expected_result": "Program status changes to \"Active\" and a confirmation toast reads \"Program activated successfully\""
+        },
+        {
+          "step_no": 11,
+          "action": "Verify the lead status has changed to reflect program participation",
+          "navigation_path": "Navigator > Sales > Leads > Leads",
+          "ui_element": "Leads grid row for \"Test Lead\"",
+          "test_data": "",
+          "expected_result": "Lead row now shows Status = \"In Nurture Program\""
+        },
+        {
+          "step_no": 12,
+          "action": "Validate that the active nurture program appears on the dashboard with correct participant count",
+          "navigation_path": "Navigator > Sales > Nurture Programs > Nurture Programs",
+          "ui_element": "Programs grid row for \"Test Nurture Program\"",
+          "test_data": "",
+          "expected_result": "Program row shows Status = \"Active\" and Participants = 1"
+        }
+      ],
+      "expected_final_outcome": "Lead is successfully created, added to a newly created nurture program, the program is activated, and the lead status updates to \"In Nurture Program\" confirming end\u2011to\u2011end functionality of the Realize Nurture Programs process",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Sales > Pursue Leads and Opportunities > Realize Nurture Programs",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Realize Nurture Programs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

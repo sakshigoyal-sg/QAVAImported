@@ -1,0 +1,1024 @@
+{
+  "kb_id": "18b94476-fc04-40f1-8679-9003af8f0d70",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:25:55.469925+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:25:55.469975+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "control",
+    "cost",
+    "direct",
+    "financial",
+    "indirect",
+    "l3_gap_closure",
+    "manage",
+    "receipt",
+    "record to report"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 14,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 14,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Manage Direct Taxes > Book to Tax Adjustments"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Manage Direct Taxes > Calculate Deferred Tax"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Manage Direct Taxes > Manage Tax Filing"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Manage Indirect Taxes > Manage External Taxable Transactions"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Manage Indirect Taxes > Prepare Transaction Tax Reports"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Manage Indirect Taxes > Prepare Withholding Tax Reports"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Manage Cost and Profit Planning > Analyze Product Costs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Manage Receipt Accounting > Record Receipt Accounting"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Book Direct Tax Adjustment - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Finance Manager role and access to Financial Control > Manage Direct Taxes",
+        "Valid Tax Code (e.g., \"TX001\") is already defined in the system",
+        "Tax Ledger and Tax Reporting setup are active",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter user credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: finance_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the tax adjustment function",
+          "navigation_path": "Navigator > Financials > Tax Management > Manage Direct Taxes > Book to Tax Adjustments",
+          "ui_element": "Navigator search box, Manage Direct Taxes tile, Book to Tax Adjustments link",
+          "test_data": "",
+          "expected_result": "The 'Book to Tax Adjustments' page is displayed with the list of existing adjustments"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new tax adjustment",
+          "navigation_path": "Navigator > Financials > Tax Management > Manage Direct Taxes > Book to Tax Adjustments",
+          "ui_element": "Create button (icon) on the Adjustments page",
+          "test_data": "",
+          "expected_result": "A new 'Create Tax Adjustment' dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required adjustment details",
+          "navigation_path": "Create Tax Adjustment Dialog",
+          "ui_element": "Tax Code dropdown, Adjustment Amount field, Effective Date picker, Reason text box",
+          "test_data": "Tax Code: TX001, Adjustment Amount: 1500.00, Effective Date: 2024-07-01, Reason: Year\u2011end correction",
+          "expected_result": "All fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the adjustment as a draft",
+          "navigation_path": "Create Tax Adjustment Dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The adjustment appears in the adjustments list with Status = 'Draft'"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the newly created draft adjustment and click 'Submit for Posting'",
+          "navigation_path": "Navigator > Financials > Tax Management > Manage Direct Taxes > Book to Tax Adjustments",
+          "ui_element": "Checkbox next to the draft record, Submit for Posting button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Tax adjustment submitted for posting' is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the adjustment status changes to 'Posted' and the amount is reflected in the tax ledger",
+          "navigation_path": "Navigator > Financials > Tax Management > Manage Direct Taxes > Book to Tax Adjustments",
+          "ui_element": "Status column, Amount column, Tax Ledger view link",
+          "test_data": "",
+          "expected_result": "The record shows Status = 'Posted', Adjustment Amount = 1500.00, and the tax ledger balance is updated accordingly"
+        }
+      ],
+      "expected_final_outcome": "Direct tax adjustment is successfully posted, the system reflects the correct adjustment amount in the tax ledger, and the adjustment appears in the adjustments list with status 'Posted'",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Financial Control > Manage Direct Taxes > Book to Tax Adjustments",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Book to Tax Adjustments"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Calculate Deferred Tax for FY2024 Q1",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Financial Analyst role",
+        "Tax master data for US Federal regime is loaded",
+        "Fiscal calendar for FY2024 is configured and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "username: finance_user; password: ********",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Calculate Deferred Tax page",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Calculate Deferred Tax",
+          "ui_element": "Menu item",
+          "test_data": null,
+          "expected_result": "Calculate Deferred Tax work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Initiate a new deferred tax calculation",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Calculate Deferred Tax",
+          "ui_element": "Create button",
+          "test_data": null,
+          "expected_result": "New Deferred Tax Calculation page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique calculation name",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Create Deferred Tax Calculation",
+          "ui_element": "Calculation Name field",
+          "test_data": "DT2024Q1",
+          "expected_result": "Calculation Name is accepted"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the tax regime",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Create Deferred Tax Calculation",
+          "ui_element": "Tax Regime dropdown",
+          "test_data": "US Federal",
+          "expected_result": "US Federal regime is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the tax year",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Create Deferred Tax Calculation",
+          "ui_element": "Tax Year field",
+          "test_data": "2024",
+          "expected_result": "Tax Year 2024 is accepted"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the calculation period",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Create Deferred Tax Calculation",
+          "ui_element": "Period dropdown",
+          "test_data": "Q1",
+          "expected_result": "Period Q1 is selected"
+        },
+        {
+          "step_no": 8,
+          "action": "Choose the calculation method",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Create Deferred Tax Calculation",
+          "ui_element": "Calculation Method dropdown",
+          "test_data": "Deferred Tax Method",
+          "expected_result": "Deferred Tax Method is selected"
+        },
+        {
+          "step_no": 9,
+          "action": "Run the deferred tax calculation",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Create Deferred Tax Calculation",
+          "ui_element": "Run button",
+          "test_data": null,
+          "expected_result": "Calculation job is submitted and processing starts"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify calculation status is Completed",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Deferred Tax Calculations",
+          "ui_element": "Status column in calculations list",
+          "test_data": null,
+          "expected_result": "Status for DT2024Q1 shows Completed"
+        },
+        {
+          "step_no": 11,
+          "action": "Open calculation details and validate tax amount",
+          "navigation_path": "Navigator > Financial Management > Financial Control > Manage Direct Taxes > Deferred Tax Calculations > DT2024Q1",
+          "ui_element": "Result link / Tax Amount field",
+          "test_data": null,
+          "expected_result": "Tax Amount displayed is $5,000 as expected"
+        },
+        {
+          "step_no": 12,
+          "action": "Sign out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "Sign Out option",
+          "test_data": null,
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "Deferred tax calculation completes successfully and displays the correct tax amount of $5,000 for FY2024 Q1.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Financial Control > Manage Direct Taxes > Calculate Deferred Tax",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Calculate Deferred Tax"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create, Approve and Run Consolidated Tax Provision for FY2025 Q1",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Tax Administrator and Approver roles",
+        "Tax periods (FY2025 Q1) are defined and open",
+        "Relevant tax codes and rates are configured",
+        "Chart of Accounts and accounting rules are set up",
+        "No existing draft tax provision for FY2025 Q1"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Username: tax_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Consolidated Tax Provision work area",
+          "navigation_path": "Navigator > Financials > Tax Management > Direct Taxes > Manage Consolidated Tax Provision",
+          "ui_element": "Navigation menu",
+          "test_data": "",
+          "expected_result": "Consolidated Tax Provision work area loads with the list of existing provisions"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button",
+          "navigation_path": "Navigator > Financials > Tax Management > Direct Taxes > Manage Consolidated Tax Provision",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Tax Provision entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the appropriate tax period",
+          "navigation_path": "Navigator > Financials > Tax Management > Direct Taxes > Manage Consolidated Tax Provision > Create Tax Provision",
+          "ui_element": "Tax Period field (lookup)",
+          "test_data": "FY2025 Q1",
+          "expected_result": "Tax Period is set to FY2025 Q1"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the tax provision amount",
+          "navigation_path": "Navigator > Financials > Tax Management > Direct Taxes > Manage Consolidated Tax Provision > Create Tax Provision",
+          "ui_element": "Tax Provision Amount field",
+          "test_data": "50000",
+          "expected_result": "Amount 50000 is captured"
+        },
+        {
+          "step_no": 6,
+          "action": "Provide a description for the provision",
+          "navigation_path": "Navigator > Financials > Tax Management > Direct Taxes > Manage Consolidated Tax Provision > Create Tax Provision",
+          "ui_element": "Description field",
+          "test_data": "Quarterly provision for FY2025 Q1",
+          "expected_result": "Description is saved"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Save",
+          "navigation_path": "Navigator > Financials > Tax Management > Direct Taxes > Manage Consolidated Tax Provision > Create Tax Provision",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Tax provision record is saved with status = Draft"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Submit for Approval",
+          "navigation_path": "Navigator > Financials > Tax Management > Direct Taxes > Manage Consolidated Tax Provision > Draft Provision",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Status changes to Submitted and a workflow task is generated"
+        },
+        {
+          "step_no": 9,
+          "action": "Open the approval task and click Approve",
+          "navigation_path": "Navigator > Approvals > Tasks",
+          "ui_element": "Task entry for the submitted tax provision, Approve button",
+          "test_data": "",
+          "expected_result": "Status changes to Approved"
+        },
+        {
+          "step_no": 10,
+          "action": "Run the tax provision to generate journal entries",
+          "navigation_path": "Navigator > Financials > Tax Management > Direct Taxes > Manage Consolidated Tax Provision > Approved Provision",
+          "ui_element": "Run Provision button",
+          "test_data": "",
+          "expected_result": "Provision processing completes and related journal entries are posted"
+        }
+      ],
+      "expected_final_outcome": "Consolidated tax provision for FY2025 Q1 is created, approved, and executed successfully, with correct journal entries posted and the provision status set to Completed",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Manage Consolidated Tax Provision"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Direct Tax Filing",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Tax Administrator role",
+        "Direct Tax configuration (tax code, tax regime) is active",
+        "Fiscal calendar for the filing year is defined",
+        "Required tax data (taxable amount) is posted in the ledger"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: tax.admin@example.com | Password: ****",
+          "expected_result": "Home page loads and Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Tax Filing work area",
+          "navigation_path": "Navigator > Financials > Tax Management > Manage Direct Taxes > Manage Tax Filing",
+          "ui_element": "Manage Tax Filing link",
+          "test_data": "",
+          "expected_result": "Manage Tax Filing page displays with list of existing filings"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new tax filing",
+          "navigation_path": "Navigator > Financials > Tax Management > Manage Direct Taxes > Manage Tax Filing",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Tax Filing page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required filing information and save",
+          "navigation_path": "Navigator > Financials > Tax Management > Manage Direct Taxes > Manage Tax Filing > Create Tax Filing",
+          "ui_element": "Tax Year field, Tax Period field, Tax Type dropdown, Filing Status dropdown, Filing Date picker, Tax Amount field, Description field, Save button",
+          "test_data": "Tax Year: 2025 | Tax Period: Q4 | Tax Type: Corporate Income Tax | Filing Status: Draft | Filing Date: 2025-04-15 | Tax Amount: 150,000.00 | Description: Year\u2011end filing",
+          "expected_result": "Record is saved and appears in the filing list with status 'Draft'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the newly created filing and click 'Submit'",
+          "navigation_path": "Navigator > Financials > Tax Management > Manage Direct Taxes > Manage Tax Filing",
+          "ui_element": "Checkbox next to the filing row, Submit button",
+          "test_data": "",
+          "expected_result": "Filing status changes to 'Submitted' and a confirmation message 'Tax filing submitted successfully' is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the filing details",
+          "navigation_path": "Navigator > Financials > Tax Management > Manage Direct Taxes > Manage Tax Filing",
+          "ui_element": "Search bar, Filing details pane",
+          "test_data": "Search criteria: Tax Year=2025, Tax Type=Corporate Income Tax",
+          "expected_result": "The submitted filing appears with correct values and status 'Submitted'"
+        }
+      ],
+      "expected_final_outcome": "A direct tax filing is created and successfully submitted, appearing in the Manage Tax Filing list with status 'Submitted' and all entered data correctly recorded.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Financial Control > Manage Direct Taxes > Manage Tax Filing",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Direct Taxes > Manage Tax Filing"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Post External Taxable Transaction",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to the 'Financial Analyst' role with access to Tax Management",
+        "Indirect tax configuration (tax codes, rates) already defined in the system",
+        "External tax data source integrated and reachable",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: finance.analyst@example.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage External Taxable Transactions page",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Manage External Taxable Transactions",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage External Taxable Transactions landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new external taxable transaction",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Manage External Taxable Transactions",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create External Taxable Transaction dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter transaction details",
+          "navigation_path": "Create External Taxable Transaction Dialog",
+          "ui_element": "Transaction ID field, Transaction Date field, Amount field, Tax Code dropdown, External System Reference field",
+          "test_data": "Transaction ID: EXT-2023-001, Transaction Date: 2023-07-01, Amount: 1500.00, Tax Code: TX01 - Standard VAT, External System Reference: ERP-INV-7890",
+          "expected_result": "All fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Validate' button to run tax calculation",
+          "navigation_path": "Create External Taxable Transaction Dialog",
+          "ui_element": "Validate button",
+          "test_data": "",
+          "expected_result": "System calculates tax (e.g., Tax Amount: 150.00) and displays it in the Tax Amount field"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Save and Close' button to persist the transaction",
+          "navigation_path": "Create External Taxable Transaction Dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Transaction is saved, dialog closes, and the new record appears in the transaction list with status 'Pending'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created transaction using the Transaction ID",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Manage External Taxable Transactions",
+          "ui_element": "Search field, Search button",
+          "test_data": "Transaction ID: EXT-2023-001",
+          "expected_result": "The transaction row is displayed in the results grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the transaction row and click the 'Post' action",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Manage External Taxable Transactions",
+          "ui_element": "Transaction row checkbox, Post button",
+          "test_data": "",
+          "expected_result": "System prompts for confirmation; upon confirming, the status changes to 'Posted' and a success message is shown"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the posted transaction appears in the tax reporting reports",
+          "navigation_path": "Navigator > Tax Management > Tax Reporting > Tax Summary Report",
+          "ui_element": "Report filter fields, Run Report button",
+          "test_data": "Date Range: 2023-07-01 to 2023-07-31, Tax Code: TX01",
+          "expected_result": "Report includes the transaction amount of 1500.00 and tax amount of 150.00"
+        }
+      ],
+      "expected_final_outcome": "External taxable transaction is created, validated, posted successfully, and is reflected correctly in tax reporting",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Financial Control > Manage Indirect Taxes > Manage External Taxable Transactions",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > Manage External Taxable Transactions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Calculate Transaction Taxes - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has been assigned the 'Tax Analyst' role in Oracle Fusion Cloud",
+        "At least one posted transaction exists with a valid Tax Code (e.g., TXN12345)",
+        "Indirect tax configuration (tax rates, tax regimes) is active and valid"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: tax_analyst, Password: ********",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Calculate Transaction Taxes page",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "Calculate Transaction Taxes page is displayed with search criteria fields"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter Transaction ID and initiate search",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes",
+          "ui_element": "Transaction ID search field, Go button",
+          "test_data": "Transaction ID: TXN12345",
+          "expected_result": "Transaction record appears in the results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the transaction row",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes",
+          "ui_element": "Result grid row checkbox",
+          "test_data": "",
+          "expected_result": "Row is highlighted and marked as selected"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Calculate Tax' button",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes",
+          "ui_element": "Calculate Tax button",
+          "test_data": "",
+          "expected_result": "System starts tax calculation and shows a processing indicator"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify calculation status and tax amount",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes",
+          "ui_element": "Status column, Tax Amount column in the results grid",
+          "test_data": "",
+          "expected_result": "Status column shows 'Calculated' and Tax Amount column displays the expected amount (e.g., $150.00)"
+        },
+        {
+          "step_no": 7,
+          "action": "Open Tax Details for the transaction",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes",
+          "ui_element": "Details icon/link on the selected row",
+          "test_data": "",
+          "expected_result": "Tax Details dialog opens showing line\u2011level tax breakdown and tax rule applied"
+        },
+        {
+          "step_no": 8,
+          "action": "Close the Tax Details dialog",
+          "navigation_path": "Navigator > Financials > Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes",
+          "ui_element": "Close button on the dialog",
+          "test_data": "",
+          "expected_result": "Dialog closes and focus returns to the transaction list"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout of the application",
+          "navigation_path": "User menu > Sign Out",
+          "ui_element": "User icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "The transaction tax is successfully calculated, status updates to 'Calculated', the correct tax amount is shown, and tax details can be reviewed without errors",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > Calculate Transaction Taxes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Generate Transaction Tax Report for US Sales Tax Q2 2024",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Tax Manager role with duty 'Manage Indirect Taxes'",
+        "At least one transaction posted with tax details for US Sales Tax",
+        "Tax Regime 'US Sales Tax' configured and active",
+        "Current system date is within Q2 2024"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "User ID field / Password field / Sign In button",
+          "test_data": "User ID: tax_manager_user, Password: *****",
+          "expected_result": "User is authenticated and landing on Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator",
+          "navigation_path": "Home > Navigator",
+          "ui_element": "Navigator icon (hamburger menu)",
+          "test_data": "",
+          "expected_result": "Navigator pane expands showing available functional areas"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the Tax Management functional area",
+          "navigation_path": "Navigator > Tax Management",
+          "ui_element": "Tax Management tile",
+          "test_data": "",
+          "expected_result": "Tax Management landing page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Navigate to Prepare Transaction Tax Reports",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Prepare Transaction Tax Reports",
+          "ui_element": "Prepare Transaction Tax Reports link",
+          "test_data": "",
+          "expected_result": "Prepare Transaction Tax Reports page opens with filter section"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the appropriate Tax Regime",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Prepare Transaction Tax Reports",
+          "ui_element": "Tax Regime dropdown",
+          "test_data": "US Sales Tax",
+          "expected_result": "Tax Regime is set to 'US Sales Tax'"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the Reporting Period",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Prepare Transaction Tax Reports",
+          "ui_element": "Reporting Period field (calendar picker)",
+          "test_data": "Q2 2024 (01-Jul-2024 to 30-Sep-2024)",
+          "expected_result": "Reporting Period reflects Q2 2024"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the Generate Report button",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Prepare Transaction Tax Reports",
+          "ui_element": "Generate Report button",
+          "test_data": "",
+          "expected_result": "Report generation process starts and a progress indicator appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the report appears in the Results grid with status 'Completed'",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Prepare Transaction Tax Reports",
+          "ui_element": "Results grid \u2013 Report Status column",
+          "test_data": "",
+          "expected_result": "A row is listed for the newly generated report with Status = Completed"
+        },
+        {
+          "step_no": 9,
+          "action": "Open the generated report and download it as PDF",
+          "navigation_path": "Navigator > Tax Management > Manage Indirect Taxes > Prepare Transaction Tax Reports",
+          "ui_element": "Download (PDF) link/icon in the Actions column",
+          "test_data": "",
+          "expected_result": "PDF file downloads successfully and opens showing transaction tax details for the selected period"
+        }
+      ],
+      "expected_final_outcome": "Transaction tax report for US Sales Tax for Q2 2024 is generated, appears with status Completed, and is downloadable as a PDF without errors",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Financial Control > Manage Indirect Taxes > Prepare Transaction Tax Reports",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > Prepare Transaction Tax Reports"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Product Costs - Verify Standard Cost Retrieval",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to role: Cost Management Analyst",
+        "Product P1001 with active Standard costing version exists",
+        "Cost version 'Standard' is released and effective for cost date 01-JAN-2024",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: cost_analyst; Password: ********",
+          "expected_result": "User is authenticated and lands on Home page with Navigator available"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Cost Management work area",
+          "navigation_path": "Navigator > Cost Management > Cost Management",
+          "ui_element": "Cost Management tile",
+          "test_data": "",
+          "expected_result": "Cost Management landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the task \"Analyze Product Costs\"",
+          "navigation_path": "Navigator > Cost Management > Cost Management > Analyze Product Costs",
+          "ui_element": "Analyze Product Costs link",
+          "test_data": "",
+          "expected_result": "Analyze Product Costs page with filter panel is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter filter criteria for analysis",
+          "navigation_path": "Navigator > Cost Management > Cost Management > Analyze Product Costs",
+          "ui_element": "Product field, Costing Version field, Cost Date field, Business Unit field",
+          "test_data": "Product: P1001; Costing Version: Standard; Cost Date: 01-JAN-2024; Business Unit: BU01",
+          "expected_result": "All entered values are accepted and displayed in the filter panel"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the \"Run\" button to execute the analysis",
+          "navigation_path": "Navigator > Cost Management > Cost Management > Analyze Product Costs",
+          "ui_element": "Run button",
+          "test_data": "",
+          "expected_result": "The system processes the request and displays a result grid with product cost rows"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate the cost details returned in the result grid",
+          "navigation_path": "Navigator > Cost Management > Cost Management > Analyze Product Costs",
+          "ui_element": "Result grid columns: Product, Costing Version, Cost Date, Standard Cost, Unit of Measure",
+          "test_data": "",
+          "expected_result": "Row for Product P1001 shows Standard Cost = 45.00 (as per master data) and other columns populated correctly"
+        },
+        {
+          "step_no": 7,
+          "action": "Export the analysis result to Excel",
+          "navigation_path": "Navigator > Cost Management > Cost Management > Analyze Product Costs",
+          "ui_element": "Export icon > Export to Excel",
+          "test_data": "",
+          "expected_result": "An Excel file named \"ProductCostAnalysis_*.xlsx\" is downloaded containing the same data shown in the grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon > Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "Product cost analysis runs successfully for product P1001 using the Standard costing version, displaying correct cost figures and allowing successful export of the results",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Financial Control > Manage Cost and Profit Planning > Analyze Product Costs",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost and Profit Planning > Analyze Product Costs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Record Receipt Accounting - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Financial Analyst' role and has access to Financial Control functions",
+        "A receipt exists in the system with status 'Approved' (e.g., Receipt Number = RCV12345)",
+        "The accounting period for the receipt date is open",
+        "All required supplier invoice and purchase order data are posted and matched"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: financial.analyst@example.com; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator icon visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Receipts",
+          "navigation_path": "Navigator > Financials > Receivable Management > Manage Receipts",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Receipts' landing page is displayed with the search panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific receipt",
+          "navigation_path": "Navigator > Financials > Receivable Management > Manage Receipts",
+          "ui_element": "Search field > Receipt Number, Search button",
+          "test_data": "Receipt Number = RCV12345",
+          "expected_result": "The receipt RCV12345 appears in the result grid with status 'Approved'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the receipt record",
+          "navigation_path": "Navigator > Financials > Receivable Management > Manage Receipts",
+          "ui_element": "Result grid > Receipt link (RCV12345)",
+          "test_data": "",
+          "expected_result": "Receipt Detail page loads showing receipt lines and header information"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate Record Receipt Accounting",
+          "navigation_path": "Navigator > Financials > Receivable Management > Manage Receipts > Receipt Detail",
+          "ui_element": "Actions menu > Record Accounting button",
+          "test_data": "",
+          "expected_result": "The 'Record Receipt Accounting' dialog/page opens displaying generated accounting entries"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify generated accounting entries",
+          "navigation_path": "Navigator > Financials > Receivable Management > Manage Receipts > Record Receipt Accounting",
+          "ui_element": "Accounting Lines table",
+          "test_data": "",
+          "expected_result": "All accounting lines are displayed with correct Debit/Credit amounts, distribution accounts, and segment values matching the receipt lines"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the accounting",
+          "navigation_path": "Navigator > Financials > Receivable Management > Manage Receipts > Record Receipt Accounting",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Receipt accounting was successfully recorded.' appears and the page returns to the receipt detail view"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate receipt status change",
+          "navigation_path": "Navigator > Financials > Receivable Management > Manage Receipts",
+          "ui_element": "Result grid > Status column",
+          "test_data": "Search again for Receipt Number = RCV12345",
+          "expected_result": "Receipt status is now displayed as 'Accounted'"
+        },
+        {
+          "step_no": 9,
+          "action": "Confirm journal entry creation",
+          "navigation_path": "Navigator > General Ledger > Journals > Search",
+          "ui_element": "Search field > Journal Source = 'Receipt Accounting', Journal Name containing RCV12345",
+          "test_data": "",
+          "expected_result": "One or more journal entries associated with RCV12345 are listed; opening the journal shows the same lines as displayed in step 6"
+        }
+      ],
+      "expected_final_outcome": "Receipt RCV12345 is successfully accounted; its status changes to 'Accounted' and corresponding journal entries are created in General Ledger with accurate amounts and account distributions",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Financial Control > Manage Receipt Accounting > Record Receipt Accounting",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Receipt Accounting > Record Receipt Accounting"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Review Receipt Accounting - Verify Correct Posting",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to role: Financials Manager",
+        "User has read access to Manage Receipt Accounting",
+        "At least one receipt accounting record is posted and pending review",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: fin_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Manage Receipt Accounting",
+          "navigation_path": "Navigator > Financials > General Ledger > Manage Receipt Accounting",
+          "ui_element": "Navigator icon, Manage Receipt Accounting link",
+          "test_data": "",
+          "expected_result": "Manage Receipt Accounting landing page is displayed with search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter receipt number and click Search",
+          "navigation_path": "Navigator > Financials > General Ledger > Manage Receipt Accounting",
+          "ui_element": "Receipt Number field, Search button",
+          "test_data": "Receipt Number: REC-001234",
+          "expected_result": "Search results list shows the receipt with status 'Posted - Pending Review'"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the receipt line to open the Receipt Accounting details page",
+          "navigation_path": "Navigator > Financials > General Ledger > Manage Receipt Accounting > Receipt Details",
+          "ui_element": "Receipt line hyperlink",
+          "test_data": "",
+          "expected_result": "Receipt Accounting Details page opens displaying header information and accounting lines"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the 'Review' tab to view accounting entries",
+          "navigation_path": "Navigator > Financials > General Ledger > Manage Receipt Accounting > Receipt Details > Review",
+          "ui_element": "Review tab",
+          "test_data": "",
+          "expected_result": "Accounting entries grid is displayed with columns: Account, Debit, Credit, Description"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify that the accounting entries match the expected journal (e.g., Debit to Expense account, Credit to Cash account)",
+          "navigation_path": "Navigator > Financials > General Ledger > Manage Receipt Accounting > Receipt Details > Review",
+          "ui_element": "Accounting entries grid rows",
+          "test_data": "Expected Debit: 10,000 to Expense Account 6200; Expected Credit: 10,000 to Cash Account 1010",
+          "expected_result": "All displayed entries exactly match the expected amounts and accounts"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Mark as Reviewed' button",
+          "navigation_path": "Navigator > Financials > General Ledger > Manage Receipt Accounting > Receipt Details > Review",
+          "ui_element": "Mark as Reviewed button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears; upon confirming, the receipt status changes to 'Reviewed'"
+        },
+        {
+          "step_no": 8,
+          "action": "Refresh the page and validate the receipt status",
+          "navigation_path": "Navigator > Financials > General Ledger > Manage Receipt Accounting",
+          "ui_element": "Status column in search results",
+          "test_data": "",
+          "expected_result": "Receipt now shows status 'Reviewed' and no further review actions are available"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "The receipt accounting record is successfully reviewed, all accounting entries are verified as correct, receipt status updates to 'Reviewed', and no errors occur during the process",
+      "tc_id": "GAP-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "l2_process": "Financial Control > Manage Receipt Accounting > Review Receipt Accounting",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Receipt Accounting > Review Receipt Accounting"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

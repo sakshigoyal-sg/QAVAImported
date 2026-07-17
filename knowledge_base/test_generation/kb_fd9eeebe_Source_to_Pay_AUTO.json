@@ -1,0 +1,175 @@
+{
+  "kb_id": "fd9eeebe-fa54-4388-be40-8846898f19f0",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:25:11.627447+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:25:11.627476+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "agreements",
+    "auto",
+    "l3_gap_closure",
+    "manage",
+    "negotiations",
+    "source to pay",
+    "sourcing",
+    "supplier"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
+    "module": "Source to Pay",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sourcing > Manage Supplier Negotiations > Determine Sourcing Requirements"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sourcing > Manage Supplier Negotiations > Create Negotiation"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sourcing > Manage Supplier Negotiations > Approve Negotiation"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sourcing > Manage Supplier Negotiations > Capture Supplier Response"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sourcing > Manage Supplier Negotiations > Manage Negotiation Lifecycle"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sourcing > Manage Supplier Negotiations > Evaluate Negotiation"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sourcing > Manage Supplier Negotiations > Amend Negotiation"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sourcing > Manage Supplier Negotiations > Approve Award"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sourcing > Manage Supplier Negotiations > Award Negotiation"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sourcing > Manage Supplier Agreements > Approve Supplier Agreement"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Approve Supplier Agreement - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Supplier Agreement Approver' role",
+        "Supplier agreement exists in 'Pending Approval' status",
+        "User has valid credentials for Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: approver_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Manage Supplier Agreements",
+          "navigation_path": "Navigator > Sourcing > Manage Supplier Agreements > Supplier Agreements",
+          "ui_element": "Navigator menu, Supplier Agreements link",
+          "test_data": "",
+          "expected_result": "The 'Supplier Agreements' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the pending supplier agreement",
+          "navigation_path": "Supplier Agreements landing page",
+          "ui_element": "Search bar, Filter dropdown (Status), Search button",
+          "test_data": "Agreement ID: SA-2023-00123, Status: Pending Approval",
+          "expected_result": "The agreement appears in the search results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the supplier agreement record",
+          "navigation_path": "Search results list",
+          "ui_element": "Agreement ID link",
+          "test_data": "",
+          "expected_result": "Supplier Agreement detail page opens in view mode"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Approve' button",
+          "navigation_path": "Supplier Agreement detail page",
+          "ui_element": "Approve button (primary action)",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears prompting for approval confirmation"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm approval in the dialog",
+          "navigation_path": "Approval confirmation dialog",
+          "ui_element": "Confirm button, Cancel button",
+          "test_data": "",
+          "expected_result": "The dialog closes and a processing indicator appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the agreement status changes to 'Approved'",
+          "navigation_path": "Supplier Agreement detail page",
+          "ui_element": "Status field/value",
+          "test_data": "",
+          "expected_result": "Status displays 'Approved' and a success toast message 'Supplier Agreement approved successfully' appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Log out of the application",
+          "navigation_path": "Navigator > User Icon > Sign Out",
+          "ui_element": "User icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "The pending supplier agreement is approved successfully, its status updates to 'Approved', and the approver receives a confirmation message",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Sourcing > Manage Supplier Agreements > Approve Supplier Agreement",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Agreements > Approve Supplier Agreement"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

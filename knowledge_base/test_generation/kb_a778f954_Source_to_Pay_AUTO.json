@@ -1,0 +1,183 @@
+{
+  "kb_id": "a778f954-35f9-478b-9c49-019fdc83a6a1",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:30:53.741801+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:30:53.741830+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "agreements",
+    "auto",
+    "l3_gap_closure",
+    "manage",
+    "negotiations",
+    "source to pay",
+    "sourcing",
+    "supplier"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
+    "module": "Source to Pay",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sourcing > Manage Supplier Negotiations > Determine Sourcing Requirements"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sourcing > Manage Supplier Negotiations > Create Negotiation"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sourcing > Manage Supplier Negotiations > Approve Negotiation"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sourcing > Manage Supplier Negotiations > Capture Supplier Response"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sourcing > Manage Supplier Negotiations > Manage Negotiation Lifecycle"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sourcing > Manage Supplier Negotiations > Evaluate Negotiation"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sourcing > Manage Supplier Negotiations > Amend Negotiation"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sourcing > Manage Supplier Negotiations > Approve Award"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sourcing > Manage Supplier Agreements > Dispatch Supplier Agreement"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sourcing > Manage Supplier Agreements > Manage Supplier Agreement Lifecycle"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Approve Award for Supplier Negotiation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with role 'Procurement Manager' and permission 'Approve Award'",
+        "A Supplier Negotiation exists with status 'Award Pending' and a created award line",
+        "Negotiation ID known (e.g., NEG-001234)"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: procurement_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Supplier Negotiations page",
+          "navigation_path": "Navigator > Sourcing > Strategic Sourcing > Manage Supplier Negotiations",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Supplier Negotiations page is displayed with search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific negotiation using its ID",
+          "navigation_path": "Manage Supplier Negotiations > Search",
+          "ui_element": "Negotiation ID field, Search button",
+          "test_data": "Negotiation ID: NEG-001234",
+          "expected_result": "The negotiation record NEG-001234 appears in the results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the negotiation record",
+          "navigation_path": "Search Results > Negotiation ID NEG-001234",
+          "ui_element": "Negotiation ID hyperlink",
+          "test_data": "",
+          "expected_result": "Negotiation detail page opens showing Overview, Awards, etc."
+        },
+        {
+          "step_no": 5,
+          "action": "Navigate to the Awards tab",
+          "navigation_path": "Negotiation Detail Page > Tabs > Awards",
+          "ui_element": "Awards tab",
+          "test_data": "",
+          "expected_result": "Awards tab displays the award line(s) with status 'Pending Approval'"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the award line to approve",
+          "navigation_path": "Awards Tab > Award Line Grid",
+          "ui_element": "Checkbox next to award line",
+          "test_data": "Award Line: 001",
+          "expected_result": "Award line is highlighted/selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the Approve button",
+          "navigation_path": "Awards Tab > Action Bar",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears asking to confirm approval"
+        },
+        {
+          "step_no": 8,
+          "action": "Confirm approval in the dialog",
+          "navigation_path": "Approve Confirmation Dialog",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "The system processes the approval and closes the dialog"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the award line status",
+          "navigation_path": "Awards Tab > Award Line Grid",
+          "ui_element": "Status column for selected award line",
+          "test_data": "",
+          "expected_result": "Status changes to 'Approved' and the approval date/time is populated"
+        }
+      ],
+      "expected_final_outcome": "The selected award line is successfully approved, its status updates to 'Approved', and the negotiation reflects the approved award",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Sourcing > Manage Supplier Negotiations > Approve Award",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Negotiations > Approve Award"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

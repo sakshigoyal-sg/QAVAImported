@@ -1,0 +1,204 @@
+{
+  "kb_id": "127b336c-8f1b-46f1-9897-46f1d35ea072",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:18:57.329292+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:18:57.329333+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "define",
+    "l3_gap_closure",
+    "marketing",
+    "strategy,",
+    "target to lead"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Enterprise Contact Strategy"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define High-Level Objectives and Initiatives and Establish Budgets"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Approve Campaigns and Budget Requests"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Calendar"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Establish Marketing Measurement Criteria"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Plans"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Marketing Campaigns"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Define Marketing Strategy, Plan and Budget > Define Partner Business Plans"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create High-Level Segment and Contact Planning Rule",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the Marketing Manager role assigned",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing.manager@example.com; Password: ********",
+          "expected_result": "User is authenticated and landing page (Home) is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Marketing work area",
+          "navigation_path": "Home > Navigator",
+          "ui_element": "Navigator menu > Marketing",
+          "test_data": "",
+          "expected_result": "Marketing work area home page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Define Marketing Strategy, Plan and Budget",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget",
+          "ui_element": "Menu item: Define Marketing Strategy, Plan and Budget",
+          "test_data": "",
+          "expected_result": "Page showing options for strategy definition is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select 'Establish High-Level Segments and Contact Planning Rules' link",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules",
+          "ui_element": "Link/button: Establish High-Level Segments and Contact Planning Rules",
+          "test_data": "",
+          "expected_result": "High-Level Segments workspace is opened showing existing segments list"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create New Segment' button",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules > Segments List",
+          "ui_element": "Button: Create New Segment",
+          "test_data": "",
+          "expected_result": "New Segment form is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter segment details and define criteria",
+          "navigation_path": "Segment Creation Form",
+          "ui_element": "Fields: Segment Name, Description, Criteria Builder",
+          "test_data": "Segment Name: North America High Revenue; Description: Customers in NA with revenue > $50K; Criteria: Geography = 'North America' AND Revenue > 50000",
+          "expected_result": "All entered values appear in the form without validation errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the new segment",
+          "navigation_path": "Segment Creation Form",
+          "ui_element": "Button: Save",
+          "test_data": "",
+          "expected_result": "Success message 'Segment saved successfully' appears and the segment is listed in the Segments grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Select the newly created segment and click 'Add Planning Rule' button",
+          "navigation_path": "Segments List > Selected Row",
+          "ui_element": "Button: Add Planning Rule",
+          "test_data": "",
+          "expected_result": "Contact Planning Rule form is displayed for the selected segment"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter planning rule details",
+          "navigation_path": "Contact Planning Rule Form",
+          "ui_element": "Fields: Rule Name, Rule Type, Frequency, Rule Criteria",
+          "test_data": "Rule Name: Weekly Contact; Rule Type: Contact Frequency; Frequency: Weekly; Rule Criteria: None (applies to all segment members)",
+          "expected_result": "Entered data is accepted; no validation errors"
+        },
+        {
+          "step_no": 10,
+          "action": "Save the planning rule",
+          "navigation_path": "Contact Planning Rule Form",
+          "ui_element": "Button: Save",
+          "test_data": "",
+          "expected_result": "Success message 'Planning rule saved successfully' appears and the rule is listed under the segment"
+        },
+        {
+          "step_no": 11,
+          "action": "Activate the segment by clicking 'Activate' toggle",
+          "navigation_path": "Segments List > Selected Row",
+          "ui_element": "Toggle Switch: Activate",
+          "test_data": "",
+          "expected_result": "Segment status changes to 'Active' and a confirmation toast 'Segment activated' is shown"
+        },
+        {
+          "step_no": 12,
+          "action": "Verify that the segment appears in the Active Segments view with the associated planning rule",
+          "navigation_path": "Navigator > Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules > Active Segments Tab",
+          "ui_element": "Grid columns: Segment Name, Status, Planning Rules",
+          "test_data": "",
+          "expected_result": "The newly created segment 'North America High Revenue' is listed with status 'Active' and displays the 'Weekly Contact' planning rule"
+        }
+      ],
+      "expected_final_outcome": "High-level segment 'North America High Revenue' and its 'Weekly Contact' planning rule are created, saved, activated, and visible in the active segments list, ready for downstream marketing execution.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Define Marketing Strategy, Plan and Budget > Establish High-Level Segments and Contact Planning Rules"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

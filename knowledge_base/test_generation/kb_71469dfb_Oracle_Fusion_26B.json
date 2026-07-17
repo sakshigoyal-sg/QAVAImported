@@ -340,7 +340,11 @@
       "l2_process": "Sales Orders",
       "client_specific": "NO",
       "tpl_applicable": "NO",
-      "coverage_status": "OK"
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Lead to Order > Sales > Analyze Sales > Generate Sales Intelligence"
+      ]
     },
     {
       "s_no": 3,
@@ -430,7 +434,11 @@
       "l2_process": "Sales Orders",
       "client_specific": "NO",
       "tpl_applicable": "NO",
-      "coverage_status": "OK"
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
     },
     {
       "s_no": 4,
@@ -550,7 +558,11 @@
       "l2_process": "Sales Orders",
       "client_specific": "NO",
       "tpl_applicable": "NO",
-      "coverage_status": "OK"
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
     },
     {
       "s_no": 5,
@@ -622,7 +634,11 @@
       "l2_process": "Sales Orders",
       "client_specific": "NO",
       "tpl_applicable": "NO",
-      "coverage_status": "OK"
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Operations > Manage Sales System/User Access",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders"
+      ]
     },
     {
       "s_no": 6,
@@ -725,7 +741,11 @@
       "l2_process": "Sales Orders",
       "client_specific": "NO",
       "tpl_applicable": "NO",
-      "coverage_status": "OK"
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
     },
     {
       "s_no": 7,
@@ -837,7 +857,11 @@
       "l2_process": "Sales Orders",
       "client_specific": "NO",
       "tpl_applicable": "NO",
-      "coverage_status": "OK"
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract"
+      ]
     },
     {
       "s_no": 8,
@@ -976,7 +1000,11 @@
       "l2_process": "Sales Orders",
       "client_specific": "NO",
       "tpl_applicable": "NO",
-      "coverage_status": "OK"
+      "coverage_status": "OK",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      ]
     }
   ]
 }

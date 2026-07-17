@@ -239,7 +239,11 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Approve/ Reject Business Case",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Approve/ Reject Change Request"
+      ]
     },
     {
       "s_no": 9,
@@ -377,7 +381,11 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Configure Customer Asset"
+      ]
     },
     {
       "s_no": 12,
@@ -489,7 +497,11 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
     },
     {
       "s_no": 13,
@@ -616,7 +628,11 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
     },
     {
       "s_no": 14,
@@ -745,7 +761,11 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Create Sales Orders",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
+      ]
     },
     {
       "s_no": 15,
@@ -818,7 +838,11 @@
       "client_specific": "NO",
       "tpl_applicable": "NO",
       "coverage_status": "OK",
-      "feature_tags": []
+      "feature_tags": [],
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Secure Cloud Applications and Data > Manage Access",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation"
+      ]
     }
   ],
   "review_status": "approved",

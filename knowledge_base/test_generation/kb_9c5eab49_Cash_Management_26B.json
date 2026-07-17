@@ -75,7 +75,11 @@
           "expected_result": "Statement status: Reconciled. Period ready to close"
         }
       ],
-      "expected_result": "Statement status: Reconciled. Period ready to close"
+      "expected_result": "Statement status: Reconciled. Period ready to close",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage On-Cycle Payroll Pre-Processing > Perform Pre-Payroll Processes"
+      ]
     },
     {
       "tc_id": "CM-002",
@@ -103,7 +107,11 @@
           "expected_result": "Transaction matched \u2014 reconciliation complete"
         }
       ],
-      "expected_result": "Transaction matched \u2014 reconciliation complete"
+      "expected_result": "Transaction matched \u2014 reconciliation complete",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Process Bank Deposits",
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Collect Order Promising Reference and Transaction Data"
+      ]
     }
   ]
 }

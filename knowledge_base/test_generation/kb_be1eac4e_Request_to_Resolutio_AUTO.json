@@ -1,0 +1,292 @@
+{
+  "kb_id": "be1eac4e-1555-4340-bd16-d5edbd3ef2c9",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:26:39.797046+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:26:39.797076+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Request to Resolution",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Request to Resolution \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "customer",
+    "deliver",
+    "l3_gap_closure",
+    "manage",
+    "request to resolution",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure",
+    "module": "Request to Resolution",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Customer Service > Manage Customer Self-Service Users > Maintain Account"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Customer Service > Manage Customer Self-Service Users > Define Service Coverage Template"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Customer Service > Deliver Customer Care > Facilitate Live Chat"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Customer Service > Deliver Customer Care > Customer Self Service Activity"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Customer Service > Deliver Customer Care > Raise Service Request"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Customer Service > Deliver Customer Care > Maintain Customer Contact Information"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Customer Service > Deliver Customer Care > Review Customer Service Request"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Customer Service > Deliver Customer Care > Diagnose Incident"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Verify Self-Service User Registration with Default Authentication",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Administrator role with permission to manage Customer Self-Service Users",
+        "Customer record for whom the self\u2011service user will be created already exists in the system",
+        "Test data for new user is prepared (User ID, Email, Temporary Password)"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with Administrator credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "admin_user / AdminPassword123",
+          "expected_result": "Landing page (Home) is displayed and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Registration, Authentication and Login page",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The \"Manage Registration, Authentication and Login\" page is displayed listing existing self\u2011service users"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to start a new registration",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login",
+          "ui_element": "Create button (primary action) at the top of the page",
+          "test_data": "",
+          "expected_result": "A new Registration form dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory user details",
+          "navigation_path": "Create Registration Dialog",
+          "ui_element": "User ID field, Email Address field, First Name field, Last Name field",
+          "test_data": "User ID: TESTUSER01, Email: testuser01@example.com, First Name: Test, Last Name: User",
+          "expected_result": "All entered values are accepted and displayed in their respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Set authentication method to \"Password\" and provide a temporary password",
+          "navigation_path": "Create Registration Dialog > Authentication Section",
+          "ui_element": "Authentication Method dropdown, Temporary Password field, Confirm Password field",
+          "test_data": "Authentication Method: Password, Temporary Password: TempPass#2024, Confirm Password: TempPass#2024",
+          "expected_result": "Password fields accept the input and the dropdown shows \"Password\" as selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Enable the user for login",
+          "navigation_path": "Create Registration Dialog > Login Settings",
+          "ui_element": "Login Enabled toggle switch",
+          "test_data": "Toggle set to ON",
+          "expected_result": "Login Enabled toggle shows as ON (green) indicating the user will be allowed to log in"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the registration",
+          "navigation_path": "Create Registration Dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears \"Registration saved successfully\" and the new user appears in the list with status \"Pending Activation\""
+        },
+        {
+          "step_no": 8,
+          "action": "Activate the user by clicking the activation icon",
+          "navigation_path": "Manage Registration, Authentication and Login page > Action column of TESTUSER01 row",
+          "ui_element": "Activate (green check) icon",
+          "test_data": "",
+          "expected_result": "User status changes to \"Active\" and a toast confirms \"User activated\""
+        },
+        {
+          "step_no": 9,
+          "action": "Log out of Administrator account",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon (top right), Sign Out button",
+          "test_data": "",
+          "expected_result": "Login page is displayed"
+        },
+        {
+          "step_no": 10,
+          "action": "Log in using the newly created self\u2011service user credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "TESTUSER01 / TempPass#2024",
+          "expected_result": "User is authenticated and redirected to the Self\u2011Service Home page"
+        }
+      ],
+      "expected_final_outcome": "The new self\u2011service user is successfully registered, activated, and can log in to the Oracle Fusion Cloud Self\u2011Service portal using the temporary password",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Resolve Customer Service Activity",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned role 'Customer Service Representative' in Fusion Cloud",
+        "Customer record with Customer Number CUST001 exists",
+        "Activity Type 'Complaint' is active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: cs_rep_user, Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the appropriate work area",
+          "navigation_path": "Navigator > Deliver Customer Care > Manage Customer Service Activities",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Customer Service Activities page loads with list view"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new activity",
+          "navigation_path": "Navigator > Deliver Customer Care > Manage Customer Service Activities",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "New Customer Service Activity entry form is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory fields: Activity Type, Customer, Subject, Description",
+          "navigation_path": "Navigator > Deliver Customer Care > Manage Customer Service Activities > Create Activity",
+          "ui_element": "Activity Type dropdown, Customer lookup, Subject text box, Description text area",
+          "test_data": "Activity Type: Complaint, Customer: CUST001, Subject: 'Late delivery', Description: 'Customer reports delivery delay of order #12345'",
+          "expected_result": "All entered values are accepted and displayed in the form"
+        },
+        {
+          "step_no": 5,
+          "action": "Set the 'Status' field to 'Open' and click 'Save and Close'",
+          "navigation_path": "Navigator > Deliver Customer Care > Manage Customer Service Activities > Create Activity",
+          "ui_element": "Status dropdown, Save and Close button",
+          "test_data": "Status: Open",
+          "expected_result": "Activity record is saved, user returns to the list view showing the new activity with status Open"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created activity using the Subject filter",
+          "navigation_path": "Navigator > Deliver Customer Care > Manage Customer Service Activities",
+          "ui_element": "Search bar, Filter panel",
+          "test_data": "Subject contains 'Late delivery'",
+          "expected_result": "The activity appears in the results with correct details"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the activity record by clicking its Subject link",
+          "navigation_path": "Navigator > Deliver Customer Care > Manage Customer Service Activities",
+          "ui_element": "Subject hyperlink",
+          "test_data": "",
+          "expected_result": "Activity detail page is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Update the Status to 'Resolved' and enter a Resolution Note",
+          "navigation_path": "Navigator > Deliver Customer Care > Manage Customer Service Activities > Activity Details",
+          "ui_element": "Status dropdown, Resolution Notes text area, Save button",
+          "test_data": "Status: Resolved, Resolution Notes: 'Apologized to customer and provided next-day delivery waiver'",
+          "expected_result": "Status changes to Resolved and notes are saved without error"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Submit' to finalize the resolution",
+          "navigation_path": "Navigator > Deliver Customer Care > Manage Customer Service Activities > Activity Details",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Activity is marked as Completed and removed from the Open activities list"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify that the activity no longer appears in the Open status filter and appears under 'Resolved' filter",
+          "navigation_path": "Navigator > Deliver Customer Care > Manage Customer Service Activities",
+          "ui_element": "Status filter dropdown, Results grid",
+          "test_data": "Status filter: Resolved",
+          "expected_result": "The activity is listed with status Resolved and the Resolution Notes are visible"
+        }
+      ],
+      "expected_final_outcome": "Customer Service Activity is successfully created, resolved, and recorded with correct status and resolution details, demonstrating end-to-end functionality of the Manage Customer Service Activities process",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Customer Service > Deliver Customer Care > Manage Customer Service Activities",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Manage Customer Service Activities"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

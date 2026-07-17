@@ -76,7 +76,11 @@
           "expected_result": "Requisition status changes to Approved"
         }
       ],
-      "expected_result": "Requisition status changes to Approved"
+      "expected_result": "Requisition status changes to Approved",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Requisitions > Create Requisition",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order"
+      ]
     },
     {
       "tc_id": "PURCH-002",
@@ -128,7 +132,11 @@
           "expected_result": "PO status: Open. PO number assigned (e.g. PO-26B-0042)"
         }
       ],
-      "expected_result": "PO status: Open. PO number assigned (e.g. PO-26B-0042)"
+      "expected_result": "PO status: Open. PO number assigned (e.g. PO-26B-0042)",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Requisitions > Create Requisition"
+      ]
     },
     {
       "tc_id": "PURCH-003",
@@ -156,7 +164,11 @@
           "expected_result": "Save fails \u2014 validation error displayed. PO not created"
         }
       ],
-      "expected_result": "Save fails \u2014 validation error displayed. PO not created"
+      "expected_result": "Save fails \u2014 validation error displayed. PO not created",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
     }
   ]
 }

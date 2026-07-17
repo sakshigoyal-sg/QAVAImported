@@ -1,0 +1,169 @@
+{
+  "kb_id": "f9561b5d-23f5-459e-9df1-5b018a5db8de",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:29:10.653747+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:29:10.653769+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "benefits",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "rewards",
+    "total",
+    "wellness"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Rewards Lifecycle > Manage Total Compensation > View Total Compensation Statements"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent/Participation Certification W/O Suspension"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Employee Wellness Activities"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Process Life Event - Add Dependent for New Hire",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role assigned",
+        "Employee record exists for the new hire (Employee ID: 12345)",
+        "Dependent eligibility criteria are met (e.g., age, relationship)",
+        "Benefits eligibility for the employee is active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: HR_Manager, password: ********",
+          "expected_result": "User successfully logs in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Benefits Administration workspace",
+          "navigation_path": "Navigator > Benefits > Manage Benefits",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Benefits workspace loads with the default landing page"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Process Life Events page",
+          "navigation_path": "Navigator > Benefits > Manage Benefits > Process Life Events",
+          "ui_element": "Process Life Events link",
+          "test_data": "",
+          "expected_result": "Life Events page is displayed showing the list of pending events"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Create button and select 'Add Dependent' event type",
+          "navigation_path": "Process Life Events > List > Create",
+          "ui_element": "Create button, Event Type dropdown",
+          "test_data": "Event Type: Add Dependent",
+          "expected_result": "Add Dependent form opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter dependent details",
+          "navigation_path": "Add Dependent Form",
+          "ui_element": "First Name field, Last Name field, Relationship dropdown, Date of Birth picker",
+          "test_data": "First Name: John, Last Name: Doe, Relationship: Son, Date of Birth: 01/01/2025",
+          "expected_result": "All fields accept the input and validation passes"
+        },
+        {
+          "step_no": 6,
+          "action": "Submit the life event",
+          "navigation_path": "Add Dependent Form",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Life event is submitted and appears in the pending list with status 'Submitted'"
+        },
+        {
+          "step_no": 7,
+          "action": "Log out, then log in as Benefits Approver and approve the submitted event",
+          "navigation_path": "Navigator > Benefits > Approve Life Events",
+          "ui_element": "Approve button on the selected event row",
+          "test_data": "username: Benefits_Approver, password: ********",
+          "expected_result": "Event status changes to 'Approved' and the dependent is added to the employee's benefits coverage"
+        }
+      ],
+      "expected_final_outcome": "The new dependent is successfully added to the employee's benefits plan, and the life event completes with an Approved status",
+      "tc_id": "GAP-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Processing Life Events",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Processing Life Events"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

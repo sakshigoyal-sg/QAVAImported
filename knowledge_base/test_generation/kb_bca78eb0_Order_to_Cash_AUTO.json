@@ -1,0 +1,160 @@
+{
+  "kb_id": "bca78eb0-4474-444f-832a-9780bbf30d59",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:57:27.502560+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:57:27.502584+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "l3_gap_closure",
+    "logistics",
+    "manage",
+    "management",
+    "materials",
+    "order to cash",
+    "transportation"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Process and Confirm Shipments"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Plan and Manage Shipments and Loads"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Communicate Shipping Messages and Updates with Trading Partners"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Manage International Trade Orders and Shipments"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Materials Management and Logistics > Manage Outbound Materials Management > Monitor Fulfillment Status"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Materials Management and Logistics > Manage Value-Added Services > Pick Production Components/Ingredients"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Materials Management and Logistics > Manage Value-Added Services > Capture Genealogy Data"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Materials Management and Logistics > Analyze Materials Management and Logistics > Analyze Materials Management and Logistics Performance"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Transportation Management > Manage Transportation Network > Set Up Workflow"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create new Transportation Carrier master record",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the role \"Transportation Management Administrator\"",
+        "User has valid Fusion Cloud credentials",
+        "Transportation Management module is enabled and configured",
+        "No existing carrier with the same Carrier Code exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: transport_admin, Password: <valid_password>",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Transportation Network page",
+          "navigation_path": "Navigator > Transportation Management > Network Management > Manage Transportation Network",
+          "ui_element": "Navigator menu, Manage Transportation Network tile",
+          "test_data": "N/A",
+          "expected_result": "Manage Transportation Network landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the Transportation Master Data link",
+          "navigation_path": "Navigator > Transportation Management > Network Management > Manage Transportation Network > Transportation Master Data",
+          "ui_element": "Transportation Master Data link",
+          "test_data": "N/A",
+          "expected_result": "Transportation Master Data page opens showing tabs for Carriers, Modes, etc."
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Create button to add a new carrier",
+          "navigation_path": "Navigator > Transportation Management > Network Management > Manage Transportation Network > Transportation Master Data > Carriers tab",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "N/A",
+          "expected_result": "Create Carrier dialog appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter carrier details and save",
+          "navigation_path": "Navigator > Transportation Management > Network Management > Manage Transportation Network > Transportation Master Data > Carriers tab > Create Carrier dialog",
+          "ui_element": "Carrier Name field, Carrier Code field, Mode of Transport dropdown, Status radio button, Save button",
+          "test_data": "Carrier Name: FastLogistics Inc., Carrier Code: FL001, Mode of Transport: Truck, Status: Active",
+          "expected_result": "Carrier record is saved and the dialog closes"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created carrier to verify its existence",
+          "navigation_path": "Navigator > Transportation Management > Network Management > Manage Transportation Network > Transportation Master Data > Carriers tab",
+          "ui_element": "Search field, Result grid",
+          "test_data": "Search Criteria: Carrier Code = FL001",
+          "expected_result": "The carrier FastLogistics Inc. appears in the result list with correct details"
+        }
+      ],
+      "expected_final_outcome": "A new Transportation Carrier master record (FastLogistics Inc., FL001) is successfully created and visible in the Transportation Master Data list",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Transportation Management > Manage Transportation Network > Manage Transportation Master Data",
+      "taxonomy_l3": [
+        "Order to Cash > Transportation Management > Manage Transportation Network > Manage Transportation Master Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

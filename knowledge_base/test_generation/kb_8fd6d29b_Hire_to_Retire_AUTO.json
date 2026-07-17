@@ -1,0 +1,598 @@
+{
+  "kb_id": "8fd6d29b-dfa4-4136-94c6-63a4af0dad8d",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T04:31:26.374808+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T04:31:26.374862+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "benefits",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "rewards",
+    "wellness"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 6,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 6,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Adding/Removing Life Events (Admin)"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Mange Open Enrollment"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Validate successful participant enrollment certification (EOI)",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Benefits Manager' role and is assigned to the appropriate security profile",
+        "Participant record (e.g., Employee ID P123456) exists with a pending benefits enrollment requiring certification",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: benefits_mgr; Password: ********",
+          "expected_result": "User is authenticated and redirected to the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Participant Enrollment Certification screen",
+          "navigation_path": "Navigator > Benefits > Manage Benefits Certification > Manage Participant Enrollment Certification",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Participant Enrollment Certification' page loads displaying the search criteria section"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter the participant ID and initiate the search",
+          "navigation_path": "Manage Participant Enrollment Certification > Search Section",
+          "ui_element": "Participant ID field, Search button",
+          "test_data": "Participant ID: P123456",
+          "expected_result": "Search button is enabled"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Search button",
+          "navigation_path": "Manage Participant Enrollment Certification > Search Section",
+          "ui_element": "Search button",
+          "test_data": "",
+          "expected_result": "Search results grid displays the participant record with status 'Pending Certification'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the participant row from the results grid",
+          "navigation_path": "Manage Participant Enrollment Certification > Results Grid",
+          "ui_element": "Checkbox next to the participant record",
+          "test_data": "",
+          "expected_result": "The row is highlighted and the action buttons (Open Certification, Certify) become active"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Open Certification' button",
+          "navigation_path": "Manage Participant Enrollment Certification > Action Bar",
+          "ui_element": "Open Certification button",
+          "test_data": "",
+          "expected_result": "The 'Participant Enrollment Certification' details page opens, showing enrollment information"
+        },
+        {
+          "step_no": 7,
+          "action": "Review the enrollment details and click the 'Certify' button",
+          "navigation_path": "Participant Enrollment Certification > Details Page",
+          "ui_element": "Certify button",
+          "test_data": "",
+          "expected_result": "A certification dialog appears prompting for comments"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter a certification comment and submit",
+          "navigation_path": "Participant Enrollment Certification > Certification Dialog",
+          "ui_element": "Comment text box, Submit button",
+          "test_data": "Comment: Certification approved per policy",
+          "expected_result": "Submission is successful and a confirmation toast message 'Certification completed' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the participant\u2019s certification status is updated",
+          "navigation_path": "Participant Enrollment Certification > Details Page",
+          "ui_element": "Certification Status field",
+          "test_data": "",
+          "expected_result": "Status shows 'Certified' and the certification date/time is populated"
+        }
+      ],
+      "expected_final_outcome": "The participant enrollment certification is successfully completed, the status changes to 'Certified', and no error messages are displayed",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Employee enrolls in health benefits during open enrollment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee has active employment status",
+        "Open enrollment period is active",
+        "Employee possesses valid Fusion login credentials",
+        "Benefit plans (including health plan) are configured and available in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with employee credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field; Password field; Sign In button",
+          "test_data": "Username: jdoe@example.com; Password: ********",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Open Enrollment work area",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Open Enrollment",
+          "ui_element": "Open Enrollment work area link",
+          "test_data": "",
+          "expected_result": "Open Enrollment dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Verify that the Open Enrollment period is active",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Open Enrollment > Enrollment Period",
+          "ui_element": "Enrollment Period status label",
+          "test_data": "",
+          "expected_result": "Status shows 'Active' and the start/end dates encompass the current date"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the Health Insurance benefit plan to enroll",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Open Enrollment > Benefits Catalog",
+          "ui_element": "Health Insurance plan checkbox",
+          "test_data": "Plan: ABC Health Plan - HMO",
+          "expected_result": "Health plan is selected (checkbox ticked)"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose coverage level for the selected health plan",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Open Enrollment > Coverage Options",
+          "ui_element": "Coverage Level dropdown",
+          "test_data": "Coverage Level: Employee Only",
+          "expected_result": "Coverage Level dropdown displays 'Employee Only' as selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Enroll' button to submit the enrollment request",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Open Enrollment > Summary",
+          "ui_element": "Enroll button",
+          "test_data": "",
+          "expected_result": "Confirmation dialog appears prompting to confirm enrollment"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm enrollment by clicking 'Yes' on the confirmation dialog",
+          "navigation_path": "Navigator > Benefits > Benefits Administration > Open Enrollment > Confirmation Dialog",
+          "ui_element": "Yes button",
+          "test_data": "",
+          "expected_result": "Enrollment request is processed and a success message 'Enrollment submitted successfully' is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the new enrollment appears in the employee's benefit summary",
+          "navigation_path": "Navigator > Benefits > My Benefits > Benefit Summary",
+          "ui_element": "Benefit Summary list/table",
+          "test_data": "",
+          "expected_result": "Health Insurance plan listed with coverage level 'Employee Only' and effective date matching the open enrollment start date"
+        }
+      ],
+      "expected_final_outcome": "Employee successfully enrolls in the selected health benefit during open enrollment, and the enrollment is reflected in the My Benefits summary with correct coverage details.",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Mange Open Enrollment",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Mange Open Enrollment"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create GTL Imputed Income Record - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to HR Benefits Administrator role with access to Manage Benefits Administration",
+        "Employee record (Employee ID 12345) exists and is enrolled in a GTL benefit plan",
+        "GTL Benefit Plan (Global Travel Allowance) is active and configured for imputed income"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hrapprover_user, Password: ********",
+          "expected_result": "User is authenticated and redirected to Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage GTL Imputed Income work area",
+          "navigation_path": "Navigator > Rewards > Rewards Lifecycle > Manage Benefits Administration > Manage GTL Imputed Income",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage GTL Imputed Income page is displayed with list of existing records"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new imputed income entry",
+          "navigation_path": "Navigator > Rewards > Rewards Lifecycle > Manage Benefits Administration > Manage GTL Imputed Income",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Imputed Income entry form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the employee information",
+          "navigation_path": "Create Imputed Income Form",
+          "ui_element": "Employee lookup field",
+          "test_data": "John Doe (Employee ID: 12345)",
+          "expected_result": "Employee field is populated with selected employee"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the GTL benefit plan",
+          "navigation_path": "Create Imputed Income Form",
+          "ui_element": "Benefit Plan dropdown",
+          "test_data": "Global Travel Allowance",
+          "expected_result": "Benefit Plan field shows 'Global Travel Allowance'"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the imputed income amount",
+          "navigation_path": "Create Imputed Income Form",
+          "ui_element": "Imputed Income Amount field",
+          "test_data": "1500",
+          "expected_result": "Amount field accepts the value 1500"
+        },
+        {
+          "step_no": 7,
+          "action": "Set the effective date for the imputed income",
+          "navigation_path": "Create Imputed Income Form",
+          "ui_element": "Effective Date calendar picker",
+          "test_data": "01-Jan-2024",
+          "expected_result": "Effective Date field shows 01-Jan-2024"
+        },
+        {
+          "step_no": 8,
+          "action": "Save and close the record",
+          "navigation_path": "Create Imputed Income Form",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Record is saved and user returns to the Manage GTL Imputed Income list"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the newly created record appears in the list with correct details",
+          "navigation_path": "Navigator > Rewards > Rewards Lifecycle > Manage Benefits Administration > Manage GTL Imputed Income",
+          "ui_element": "GTL Imputed Income list grid",
+          "test_data": "Employee: 12345, Benefit Plan: Global Travel Allowance, Amount: 1500, Effective Date: 01-Jan-2024",
+          "expected_result": "Record is listed with status 'Pending Approval' and all entered values displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "A GTL imputed income record is successfully created for employee 12345 and appears in the Manage GTL Imputed Income work area with status 'Pending Approval' and accurate data.",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Rewards Lifecycle > Manage Benefits Administration > Manage GTL Imputed Income",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Administration > Manage GTL Imputed Income"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Retiree Benefit for Retired Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with HR Benefits Administrator role",
+        "Retired employee record exists in Person Management (e.g., Employee ID 12345)",
+        "Benefit plan 'Retiree Health Coverage' is active and configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Username: hradmin, Password: ********",
+          "expected_result": "Successful authentication and landing on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Retiree Benefits page",
+          "navigation_path": "Navigator > Rewards > Manage Non-Employee Benefits > Manage Retiree Benefits",
+          "ui_element": "Manage Retiree Benefits landing page",
+          "test_data": "",
+          "expected_result": "The Manage Retiree Benefits page is displayed with an empty or existing benefits list"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new retiree benefit record",
+          "navigation_path": "Navigator > Rewards > Manage Non-Employee Benefits > Manage Retiree Benefits > Create",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "The Create Retiree Benefit form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required benefit information and save",
+          "navigation_path": "Navigator > Rewards > Manage Non-Employee Benefits > Manage Retiree Benefits > Create Retiree Benefit",
+          "ui_element": "Form fields: Employee ID, Benefit Plan, Effective Start Date, End Date (optional), Benefit Status",
+          "test_data": "Employee ID: 12345; Benefit Plan: Retiree Health Coverage; Effective Start Date: 2024-01-01; Benefit Status: Active",
+          "expected_result": "All entered data is accepted and highlighted as valid"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Save' button to persist the retiree benefit",
+          "navigation_path": "Navigator > Rewards > Manage Non-Employee Benefits > Manage Retiree Benefits > Create Retiree Benefit",
+          "ui_element": "\"Save\" button",
+          "test_data": "",
+          "expected_result": "The system saves the record and returns to the Manage Retiree Benefits list page"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created retiree benefit appears in the list with correct details",
+          "navigation_path": "Navigator > Rewards > Manage Non-Employee Benefits > Manage Retiree Benefits",
+          "ui_element": "Benefits list grid",
+          "test_data": "",
+          "expected_result": "A new row is displayed with Employee ID 12345, Benefit Plan 'Retiree Health Coverage', Effective Start Date 2024-01-01, and Status 'Active'"
+        }
+      ],
+      "expected_final_outcome": "Retiree benefit is successfully created and visible in the Manage Retiree Benefits list with accurate information",
+      "tc_id": "GAP-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "l2_process": "Rewards Lifecycle > Manage Non-Employee Benefits > Manage Retiree Benefits",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Non-Employee Benefits > Manage Retiree Benefits"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Cobra Benefit for Non-Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Human Capital Management Specialist' role with access to Manage Non-Employee Benefits",
+        "Oracle Fusion Cloud instance is up and accessible",
+        "No existing Cobra benefit with the same Benefit Name exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: hcm_user; Password: ******",
+          "expected_result": "Dashboard loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Non-Employee Benefits work area",
+          "navigation_path": "Navigator > Human Capital Management > Benefits > Manage Non-Employee Benefits",
+          "ui_element": "Navigator menu item \"Manage Non-Employee Benefits\"",
+          "test_data": "",
+          "expected_result": "Manage Non-Employee Benefits landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Cobra Management\" link to open the Cobra benefits page",
+          "navigation_path": "Navigator > Human Capital Management > Benefits > Manage Non-Employee Benefits > Cobra Management",
+          "ui_element": "Cobra Management link",
+          "test_data": "",
+          "expected_result": "Cobra Management page appears with list of existing Cobra benefits"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the \"Create\" button to start a new Cobra benefit record",
+          "navigation_path": "Cobra Management > Create",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Cobra Benefit page opens with blank entry fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter required benefit information",
+          "navigation_path": "Cobra Management > Create",
+          "ui_element": "Benefit Name, Effective Date, End Date, Benefit Type, Coverage Level fields",
+          "test_data": "Benefit Name: Cobra - Health Coverage; Effective Date: 2024-07-15; End Date: 2025-07-15; Benefit Type: Cobra; Coverage Level: Full",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the \"Save and Close\" button to persist the new benefit",
+          "navigation_path": "Cobra Management > Save and Close",
+          "ui_element": "Save and Close button on the toolbar",
+          "test_data": "",
+          "expected_result": "Record is saved, user returns to Cobra Management list page"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the newly created Cobra benefit appears in the list with status \"Active\"",
+          "navigation_path": "Cobra Management > List",
+          "ui_element": "Benefit Name column, Status column in the grid",
+          "test_data": "",
+          "expected_result": "A row shows Benefit Name = \"Cobra - Health Coverage\" and Status = \"Active\""
+        }
+      ],
+      "expected_final_outcome": "A new Cobra benefit for a non\u2011employee is created successfully and appears as an active record in the Manage Non\u2011Employee Benefits \u2013 Cobra Management list",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Rewards Lifecycle > Manage Non-Employee Benefits > Manage Cobra",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Non-Employee Benefits > Manage Cobra"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Generate Benefits & Compensation Management Intelligence \u2013 Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the HR Analyst role with access to Compensation work area",
+        "Compensation and benefits data loaded for the test period",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: HR_Analyst; password: ******",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Compensation Management work area",
+          "navigation_path": "Navigator > Compensation > Compensation Management",
+          "ui_element": "Navigator menu",
+          "test_data": "N/A",
+          "expected_result": "Compensation Management work area opens with default dashboard"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the 'Analyze Benefits & Compensation Management' tile",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Analyze Benefits & Compensation Management",
+          "ui_element": "Tile labelled 'Analyze Benefits & Compensation Management'",
+          "test_data": "N/A",
+          "expected_result": "'Analyze Benefits & Compensation Management' page loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Generate Intelligence' button",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Analyze Benefits & Compensation Management > Generate Benefits & Compensation Intelligence",
+          "ui_element": "Button 'Generate Intelligence'",
+          "test_data": "N/A",
+          "expected_result": "Generate Intelligence dialog box appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter analysis parameters",
+          "navigation_path": "Generate Intelligence dialog",
+          "ui_element": "Fields: Date Range, Employee Group, Benefit Plan",
+          "test_data": "Date Range: 01/01/2024 - 12/31/2024; Employee Group: Full-Time; Benefit Plan: Standard Health",
+          "expected_result": "Parameters are accepted and validated"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Run' button",
+          "navigation_path": "Generate Intelligence dialog",
+          "ui_element": "Button 'Run'",
+          "test_data": "N/A",
+          "expected_result": "System processes request and displays a progress indicator 'Intelligence Generation in Progress'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the intelligence report appears",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Analyze Benefits & Compensation Management > Intelligence Results",
+          "ui_element": "Report grid showing benefit cost totals",
+          "test_data": "N/A",
+          "expected_result": "Report grid displays rows with correct aggregated benefit costs per department for the selected period"
+        },
+        {
+          "step_no": 8,
+          "action": "Download the intelligence report as PDF",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Analyze Benefits & Compensation Management > Intelligence Results",
+          "ui_element": "Download icon > PDF option",
+          "test_data": "N/A",
+          "expected_result": "PDF file is downloaded and contains the same data as displayed in the report grid"
+        }
+      ],
+      "expected_final_outcome": "Benefits & Compensation Management intelligence is successfully generated, displayed on the Intelligence Results page, and downloadable as a PDF, reflecting accurate data for the specified parameters.",
+      "tc_id": "GAP-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "l2_process": "Rewards Lifecycle > Analyze Benefits & Compensation Management > Generate Benefits & Compensation Management Intelligence",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Analyze Benefits & Compensation Management > Generate Benefits & Compensation Management Intelligence"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

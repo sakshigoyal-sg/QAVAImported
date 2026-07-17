@@ -1,0 +1,173 @@
+{
+  "kb_id": "2e5e4d61-b135-4839-a22d-7d206c1e9f54",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:45:22.286487+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:45:22.286516+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Request to Resolution",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Request to Resolution \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "customer",
+    "deliver",
+    "l3_gap_closure",
+    "manage",
+    "request to resolution",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure",
+    "module": "Request to Resolution",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Customer Service > Manage Customer Self-Service Users > Maintain Account"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Customer Service > Manage Customer Self-Service Users > Define Service Coverage Template"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Customer Service > Deliver Customer Care > Facilitate Live Chat"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Customer Service > Deliver Customer Care > Customer Self Service Activity"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Customer Service > Deliver Customer Care > Raise Service Request"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Customer Service > Deliver Customer Care > Maintain Customer Contact Information"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Customer Service > Deliver Customer Care > Review Customer Service Request"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Customer Service > Deliver Customer Care > Diagnose Incident"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Customer Service > Deliver Customer Care > Manage Escalations"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Analyze Customer Service Performance - Verify Metrics Display",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Customer Service Analyst' role",
+        "Organization has transaction data for the selected period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: cs_analyst, password: ******",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Analyze Customer Service Performance page",
+          "navigation_path": "Navigator > Customer Service > Analyze Customer Service > Analyze Customer Service Performance",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Analyze Customer Service Performance screen is opened"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the appropriate organization",
+          "navigation_path": "Analyze Customer Service Performance > Organization selector",
+          "ui_element": "Organization dropdown",
+          "test_data": "Organization: US West",
+          "expected_result": "Organization filter is set to US West"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the date range for the analysis",
+          "navigation_path": "Analyze Customer Service Performance > Date Range fields",
+          "ui_element": "From date picker, To date picker",
+          "test_data": "From: 2024-01-01, To: 2024-01-31",
+          "expected_result": "Date range filter reflects the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the performance metric to view",
+          "navigation_path": "Analyze Customer Service Performance > Metric selector",
+          "ui_element": "Metric dropdown",
+          "test_data": "Metric: Average Handle Time",
+          "expected_result": "Metric filter is set to Average Handle Time"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Run' button to generate the report",
+          "navigation_path": "Analyze Customer Service Performance > Run button",
+          "ui_element": "Run button",
+          "test_data": "",
+          "expected_result": "The system processes the request and displays a loading indicator"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the performance chart and data table are populated",
+          "navigation_path": "Analyze Customer Service Performance > Results area",
+          "ui_element": "Chart component, Data table",
+          "test_data": "",
+          "expected_result": "Chart shows Average Handle Time trend for the selected period and the data table lists daily values"
+        },
+        {
+          "step_no": 8,
+          "action": "Export the report to Excel",
+          "navigation_path": "Analyze Customer Service Performance > Export > Export to Excel",
+          "ui_element": "Export to Excel button",
+          "test_data": "",
+          "expected_result": "An Excel file is downloaded containing the same data as displayed in the UI"
+        }
+      ],
+      "expected_final_outcome": "Customer Service Performance metrics are displayed accurately for the selected organization and date range, and the export functionality successfully downloads the report",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Customer Service > Analyze Customer Service > Analyze Customer Service Performance",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Analyze Customer Service > Analyze Customer Service Performance"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

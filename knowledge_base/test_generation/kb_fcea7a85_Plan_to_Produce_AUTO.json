@@ -1,0 +1,190 @@
+{
+  "kb_id": "fcea7a85-214e-4a30-8af6-8162dce6c73e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:42:23.488799+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:42:23.488840+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Supply Planning > Analyze Supply Plan"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Replenishment Planning Input - Upload Demand Forecast CSV",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has role 'Supply Chain Planning Manager' and is assigned to the appropriate security profile",
+        "Demand forecast CSV file (Demand_Forecast_Q2.csv) is prepared and stored on the local machine",
+        "Oracle Fusion Cloud instance is up and the user is logged out"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: planning_manager, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Replenishment Planning Inputs screen",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Replenishment Planning Inputs page is displayed with a list of existing inputs"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new planning input",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs",
+          "ui_element": "Create button (icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Replenishment Planning Input wizard opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select 'Upload File' as the input source type",
+          "navigation_path": "Create Replenishment Planning Input Wizard > Step 1: Input Type",
+          "ui_element": "Input Source Type dropdown",
+          "test_data": "Upload File",
+          "expected_result": "Upload File option is selected and the file upload section becomes active"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Choose File' and browse to select Demand_Forecast_Q2.csv",
+          "navigation_path": "Create Replenishment Planning Input Wizard > Step 1: Upload File",
+          "ui_element": "Choose File button",
+          "test_data": "Demand_Forecast_Q2.csv (sample CSV with required columns)",
+          "expected_result": "Selected file path is displayed in the file field"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter a descriptive name for the input and optional comments",
+          "navigation_path": "Create Replenishment Planning Input Wizard > Step 2: Details",
+          "ui_element": "Input Name field, Comments field",
+          "test_data": "Input Name: Q2_2025_Demand_Forecast, Comments: Quarterly demand forecast upload",
+          "expected_result": "Entered values are accepted"
+        },
+        {
+          "step_no": 7,
+          "action": "Set the effective planning period",
+          "navigation_path": "Create Replenishment Planning Input Wizard > Step 3: Planning Period",
+          "ui_element": "Start Date picker, End Date picker",
+          "test_data": "Start Date: 2025-04-01, End Date: 2025-06-30",
+          "expected_result": "Dates are valid and highlighted on the calendar"
+        },
+        {
+          "step_no": 8,
+          "action": "Review the summary and click 'Submit'",
+          "navigation_path": "Create Replenishment Planning Input Wizard > Review & Submit",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Submission dialog appears and upon confirmation the system starts processing the file"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that a success toast notification appears",
+          "navigation_path": "Manage Replenishment Planning Inputs page",
+          "ui_element": "Toast message area",
+          "test_data": "",
+          "expected_result": "Toast displays 'Replenishment planning input created successfully.'"
+        },
+        {
+          "step_no": 10,
+          "action": "Search for the newly created input in the inputs list and verify its status",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs",
+          "ui_element": "Search bar, Input Name column, Status column",
+          "test_data": "Search term: Q2_2025_Demand_Forecast",
+          "expected_result": "The input appears with Status = 'Processed' (or 'Pending' if background processing) and the record reflects the entered details"
+        }
+      ],
+      "expected_final_outcome": "Demand forecast CSV is successfully uploaded as a replenishment planning input, appears in the inputs list with a processed status, and is ready for use in subsequent replenishment planning runs",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Planning Inputs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

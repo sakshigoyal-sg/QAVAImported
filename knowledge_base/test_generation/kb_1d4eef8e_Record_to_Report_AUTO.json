@@ -1,0 +1,891 @@
+{
+  "kb_id": "1d4eef8e-cdd9-43e0-bdc5-3a5ae6e55b06",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:51:09.749964+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:51:09.749998+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Record to Report",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Record to Report \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Record to Report \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounting",
+    "auto",
+    "close",
+    "control",
+    "cost",
+    "financial",
+    "indirect",
+    "l3_gap_closure",
+    "manage",
+    "record to report"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Record to Report \u2014 Coverage Gap Closure",
+    "module": "Record to Report",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Financial Control > Manage Indirect Taxes > Prepare Withholding Tax Reports"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Financial Control > Manage Cost Accounting > Define Costs"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Financial Control > Manage Cost Accounting > Manage Standard Costs"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Financial Control > Manage Cost Accounting > Record Cost Accounting"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Financial Control > Manage Cost Accounting > Review Cost Accounting"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Financial Control > Manage Cost Accounting > Manage Inventory Valuation"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Financial Control > Manage Cost Accounting > Manage Period End"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Financial Control > Manage Cost Accounting > Audit Cost Accounting"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Financial Control > Manage Cost Accounting > Analyze Product Costs and Profitability"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Financial Control > Close Accounting Period > Define Revaluations"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Prepare Withholding Tax Report - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Finance role with access to Withholding Tax functionality",
+        "Withholding tax transactions posted for Fiscal Period Jan 2024 exist",
+        "Reporting calendar is configured for the fiscal period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Login fields (User ID, Password) and Sign In button",
+          "test_data": "User ID: finance_user; Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Prepare Withholding Tax Report page.",
+          "navigation_path": "Navigator > Financials > Tax Management > Withholding Tax > Reports > Prepare Withholding Tax Report",
+          "ui_element": "Prepare Withholding Tax Report link",
+          "test_data": "",
+          "expected_result": "Prepare Withholding Tax Report page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new report.",
+          "navigation_path": "Navigator > Financials > Tax Management > Withholding Tax > Reports > Prepare Withholding Tax Report",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Report dialog/form is opened."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required report criteria.",
+          "navigation_path": "Navigator > Financials > Tax Management > Withholding Tax > Reports > Prepare Withholding Tax Report > New Report form",
+          "ui_element": "Report Name field, Fiscal Period dropdown, Tax Regime dropdown, Business Unit field, Tax Type dropdown",
+          "test_data": "Report Name: WT_Report_Jan2024; Fiscal Period: Jan 2024; Tax Regime: US Federal; Business Unit: BU001; Tax Type: Federal Income Tax",
+          "expected_result": "All fields accept the input without validation errors."
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Generate' button to run the report.",
+          "navigation_path": "Navigator > Financials > Tax Management > Withholding Tax > Reports > Prepare Withholding Tax Report > New Report form",
+          "ui_element": "Generate button",
+          "test_data": "",
+          "expected_result": "Report processing starts and status changes to 'Processing'."
+        },
+        {
+          "step_no": 6,
+          "action": "Wait for the report status to become 'Completed' and click the 'Download' link.",
+          "navigation_path": "Navigator > Financials > Tax Management > Withholding Tax > Reports > Prepare Withholding Tax Report > Report List",
+          "ui_element": "Status column, Download link",
+          "test_data": "",
+          "expected_result": "Report status shows 'Completed' and a downloadable PDF/Excel file is available."
+        },
+        {
+          "step_no": 7,
+          "action": "Open the downloaded report and verify the withholding tax totals.",
+          "navigation_path": "Local file system",
+          "ui_element": "Downloaded report file",
+          "test_data": "Expected Total Withholding Tax: $15,000.00",
+          "expected_result": "Report contains the correct withholding tax total matching the expected value."
+        },
+        {
+          "step_no": 8,
+          "action": "Log out of Oracle Fusion Cloud.",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon; Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed."
+        }
+      ],
+      "expected_final_outcome": "Withholding Tax Report is generated successfully, downloaded, and the totals match the expected values.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Financial Control > Manage Indirect Taxes > Prepare Withholding Tax Reports",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Indirect Taxes > Prepare Withholding Tax Reports"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify a New Cost Definition",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Cost Accounting Manager' assigned.",
+        "Cost Account, Cost Element, and Cost Component master data are already defined and active.",
+        "User is logged out of Oracle Fusion Cloud."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: finance_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator available."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Define Costs task flow.",
+          "navigation_path": "Navigator > Financials > Cost Accounting > Manage Cost Accounting > Define Costs",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Define Costs' landing page is displayed with a list of existing cost definitions."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new cost definition.",
+          "navigation_path": "Navigator > Financials > Cost Accounting > Manage Cost Accounting > Define Costs",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "The 'Create Cost' entry page opens with empty input fields."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required cost details.",
+          "navigation_path": "Navigator > Financials > Cost Accounting > Manage Cost Accounting > Define Costs > Create Cost",
+          "ui_element": "Cost Type dropdown, Cost Account lookup, Cost Element lookup, Cost Component lookup, Amount field, Effective Date field",
+          "test_data": "Cost Type: 'Standard Cost', Cost Account: '5000-Operating', Cost Element: 'Direct Materials', Cost Component: 'Material Cost', Amount: 1250.00, Effective Date: 2025-01-01",
+          "expected_result": "All entered values are accepted and displayed correctly in their respective fields."
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new cost definition.",
+          "navigation_path": "Navigator > Financials > Cost Accounting > Manage Cost Accounting > Define Costs > Create Cost",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "A confirmation toast message appears: 'Cost definition has been successfully created.' and the user is returned to the Define Costs list page."
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created cost definition to verify its presence.",
+          "navigation_path": "Navigator > Financials > Cost Accounting > Manage Cost Accounting > Define Costs",
+          "ui_element": "Search field, Filter options",
+          "test_data": "Search criteria: Cost Account = '5000-Operating' AND Cost Element = 'Direct Materials' AND Effective Date = '2025-01-01'",
+          "expected_result": "The newly created cost record appears in the results grid with the correct details."
+        }
+      ],
+      "expected_final_outcome": "The cost definition is created successfully and is visible in the Define Costs list, confirming that the system records the cost data accurately.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Financial Control > Manage Cost Accounting > Define Costs",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost Accounting > Define Costs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Standard Cost for Inventory Item",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Cost Accounting role",
+        "Inventory item '1001' exists and is active",
+        "Effective date '01/01/2025' is within an open accounting period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: cost_user, Password: ********",
+          "expected_result": "User successfully logs in and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Navigator and select the Manage Standard Costs task flow",
+          "navigation_path": "Navigator > Cost Management > Manage Cost Accounting > Manage Standard Costs",
+          "ui_element": "Navigator menu, Manage Standard Costs task",
+          "test_data": "",
+          "expected_result": "Manage Standard Costs landing page is displayed with the list view"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new standard cost entry",
+          "navigation_path": "Navigator > Cost Management > Manage Standard Costs > List",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Standard Cost entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required fields: Item, Effective Date, Standard Cost Amount",
+          "navigation_path": "Navigator > Cost Management > Manage Standard Costs > Create Standard Cost",
+          "ui_element": "Item field, Effective Date field, Standard Cost Amount field",
+          "test_data": "Item: 1001, Effective Date: 01/01/2025, Standard Cost Amount: 125.00",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Save and Close' to persist the standard cost",
+          "navigation_path": "Navigator > Cost Management > Manage Standard Costs > Create Standard Cost",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Record is saved, user returns to the List page, and a success toast message is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created standard cost using Item and Effective Date filters",
+          "navigation_path": "Navigator > Cost Management > Manage Standard Costs > List",
+          "ui_element": "Search bar, Item filter, Effective Date filter",
+          "test_data": "Item: 1001, Effective Date: 01/01/2025",
+          "expected_result": "The new standard cost record appears with Standard Cost Amount of 125.00"
+        }
+      ],
+      "expected_final_outcome": "Standard cost of $125.00 for item 1001 effective 01/01/2025 is successfully created and visible in the Manage Standard Costs list",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Financial Control > Manage Cost Accounting > Manage Standard Costs",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost Accounting > Manage Standard Costs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Record Cost Accounting Transaction - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the role 'Cost Accounting Manager'",
+        "Cost Ledger and Cost Elements are pre\u2011configured in the system",
+        "At least one valid Cost Object (e.g., Cost Center) exists",
+        "User has access to Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: cost_manager_user, password: ********",
+          "expected_result": "User lands on the Fusion Home page and the Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Record Cost Accounting work area",
+          "navigation_path": "Navigator > Cost Management > Cost Accounting > Record Cost Accounting",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Record Cost Accounting' page is displayed with the toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new cost transaction",
+          "navigation_path": "Record Cost Accounting > Toolbar",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "A new 'Create Cost Accounting Transaction' dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter header information for the cost transaction",
+          "navigation_path": "Create Cost Accounting Transaction > Header",
+          "ui_element": "Cost Ledger dropdown, Transaction Date field, Description field",
+          "test_data": "Cost Ledger: GL001, Transaction Date: 2026-07-10, Description: 'July 2026 Production Cost'",
+          "expected_result": "Header fields accept the entered values without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a line item for the cost object",
+          "navigation_path": "Create Cost Accounting Transaction > Lines tab",
+          "ui_element": "Add Line button, Cost Object dropdown, Cost Element dropdown, Amount field",
+          "test_data": "Cost Object: CO12345 (Manufacturing Dept), Cost Element: CE001 (Labor), Amount: 15000.00",
+          "expected_result": "Line item is added to the transaction grid and amount is summed correctly"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate the transaction and click 'Submit'",
+          "navigation_path": "Create Cost Accounting Transaction > Toolbar",
+          "ui_element": "Validate button, Submit button",
+          "test_data": "",
+          "expected_result": "System validates the transaction, shows a success message 'Validation successful', and transaction status changes to 'Submitted'"
+        },
+        {
+          "step_no": 7,
+          "action": "Return to the Record Cost Accounting work area and verify the posted transaction",
+          "navigation_path": "Navigator > Cost Management > Cost Accounting > Record Cost Accounting > Search",
+          "ui_element": "Search fields, Result grid",
+          "test_data": "Search Criteria: Cost Ledger = GL001, Date = 2026-07-10, Cost Object = CO12345",
+          "expected_result": "The newly created transaction appears in the result set with status 'Posted'"
+        }
+      ],
+      "expected_final_outcome": "Cost accounting transaction is successfully recorded, posted, and visible in the Record Cost Accounting work area with accurate header and line details.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Financial Control > Manage Cost Accounting > Record Cost Accounting",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost Accounting > Record Cost Accounting"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Review Cost Accounting for a Specific Period and Cost Center",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the role 'Cost Accounting Analyst' and has login credentials",
+        "Cost accounting data exists for Period '2024-01' and Cost Center 'CC100'",
+        "Browser cache cleared and Fusion Cloud URL accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: cost_analyst_user, password: ********",
+          "expected_result": "Dashboard loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator",
+          "navigation_path": "Home Page > Navigator",
+          "ui_element": "Navigator icon (grid) on the top left",
+          "test_data": "",
+          "expected_result": "Navigator panel expands displaying available functional areas"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Review Cost Accounting page",
+          "navigation_path": "Navigator > Financial Management > Cost Management > Cost Accounting > Review Cost Accounting",
+          "ui_element": "Review Cost Accounting link",
+          "test_data": "",
+          "expected_result": "Review Cost Accounting page is displayed with default filter values"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter filter criteria",
+          "navigation_path": "Navigator > Financial Management > Cost Management > Cost Accounting > Review Cost Accounting",
+          "ui_element": "Period field, Cost Center field",
+          "test_data": "Period: 2024-01; Cost Center: CC100",
+          "expected_result": "Entered values are accepted and displayed in the filter fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Search button to run the review",
+          "navigation_path": "Navigator > Financial Management > Cost Management > Cost Accounting > Review Cost Accounting",
+          "ui_element": "Search button",
+          "test_data": "",
+          "expected_result": "The results grid populates with cost accounting rows matching the filter criteria"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the summary totals in the results grid",
+          "navigation_path": "Navigator > Financial Management > Cost Management > Cost Accounting > Review Cost Accounting",
+          "ui_element": "Results grid \u2013 Total Cost column",
+          "test_data": "",
+          "expected_result": "Total Cost value matches the expected amount for Period 2024-01 and Cost Center CC100 (e.g., $125,000.00)"
+        },
+        {
+          "step_no": 7,
+          "action": "Export the report to PDF",
+          "navigation_path": "Navigator > Financial Management > Cost Management > Cost Accounting > Review Cost Accounting",
+          "ui_element": "Export button > PDF option",
+          "test_data": "",
+          "expected_result": "A PDF file named 'Cost_Accounting_2024-01_CC100.pdf' is downloaded without errors"
+        },
+        {
+          "step_no": 8,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "Cost accounting data for Period 2024-01 and Cost Center CC100 is successfully reviewed, totals are verified, and the report is exported to PDF without errors.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Financial Control > Manage Cost Accounting > Review Cost Accounting",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost Accounting > Review Cost Accounting"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Inventory Valuation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to Finance Manager role with access to Cost Management",
+        "At least one inventory item (e.g., SKU12345) with quantity on hand exists",
+        "Cost accounts and inventory valuation rules are already configured in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: finance.manager, Password: ********",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Inventory Valuation work area",
+          "navigation_path": "Navigator > Financials > Cost Management > Cost Management > Inventory Valuation",
+          "ui_element": "Navigator search bar, Inventory Valuation tile",
+          "test_data": "",
+          "expected_result": "Inventory Valuation work area loads showing the Valuations list page"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create Valuation' button",
+          "navigation_path": "Navigator > Financials > Cost Management > Cost Management > Inventory Valuation > Valuations List",
+          "ui_element": "Create Valuation button",
+          "test_data": "",
+          "expected_result": "A new 'Create Valuation' form is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter valuation header information",
+          "navigation_path": "Create Valuation Form",
+          "ui_element": "Valuation Name field, Valuation Date field, Currency dropdown",
+          "test_data": "Valuation Name: INV_VAL_2024_Q2, Valuation Date: 2024-07-31, Currency: USD",
+          "expected_result": "Header fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Add inventory item line",
+          "navigation_path": "Create Valuation Form > Lines Tab",
+          "ui_element": "Add Line button, Item field, Quantity field, Cost per Unit field",
+          "test_data": "Item: SKU12345, Quantity: 100, Cost per Unit: 15.00",
+          "expected_result": "Line is added to the valuation with the correct item, quantity, and cost"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the valuation",
+          "navigation_path": "Create Valuation Form",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The valuation is saved and appears in the Valuations list with status 'Draft'"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the newly created valuation and click 'Run Valuation'",
+          "navigation_path": "Navigator > Financials > Cost Management > Cost Management > Inventory Valuation > Valuations List",
+          "ui_element": "Checkbox next to INV_VAL_2024_Q2, Run Valuation button",
+          "test_data": "",
+          "expected_result": "The system processes the valuation and updates the status to 'Completed'"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the valuation result page and review valuation summary",
+          "navigation_path": "Navigator > Financials > Cost Management > Cost Management > Inventory Valuation > Valuation Results",
+          "ui_element": "Valuation Results grid, Total Cost column",
+          "test_data": "",
+          "expected_result": "The summary shows Total Cost = 1,500.00 (100 * 15.00) and reflects the updated inventory cost"
+        },
+        {
+          "step_no": 9,
+          "action": "Navigate to Inventory Balance page to verify updated cost",
+          "navigation_path": "Navigator > Inventory Management > Inventory > On Hand Quantity",
+          "ui_element": "Search field, Item SKU12345, Cost column",
+          "test_data": "Item: SKU12345",
+          "expected_result": "On-hand quantity for SKU12345 shows a unit cost of 15.00 and total cost of 1,500.00"
+        }
+      ],
+      "expected_final_outcome": "Inventory valuation is successfully created, processed, and the inventory balances reflect the new valuation cost accurately",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Financial Control > Manage Cost Accounting > Manage Inventory Valuation",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost Accounting > Manage Inventory Valuation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Close Cost Accounting Period End Successfully",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Cost Accounting Manager role in Oracle Fusion Cloud",
+        "Valid Oracle Fusion Cloud login credentials (username/password) are available",
+        "At least one cost transaction posted for Fiscal Year 2025 Period 09",
+        "Target accounting period (FY2025 Period 09) is in Open status"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: cost_mgr_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Period End task",
+          "navigation_path": "Navigator > Cost Management > Manage Cost Accounting > Manage Period End",
+          "ui_element": "Navigator search box, Manage Period End task tile",
+          "test_data": "",
+          "expected_result": "Manage Period End page opens with list of accounting periods"
+        },
+        {
+          "step_no": 3,
+          "action": "Set filter to locate Fiscal Year 2025 Period 09 and press Search",
+          "navigation_path": "Navigator > Cost Management > Manage Cost Accounting > Manage Period End > Filter Bar",
+          "ui_element": "Fiscal Year dropdown, Period dropdown, Search button",
+          "test_data": "Fiscal Year: 2025, Period: 09",
+          "expected_result": "The grid displays the row for FY2025 Period 09 with status 'Open'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the row for FY2025 Period 09 using the checkbox",
+          "navigation_path": "Navigator > Cost Management > Manage Cost Accounting > Manage Period End > Periods Grid",
+          "ui_element": "Row checkbox",
+          "test_data": "",
+          "expected_result": "Row is highlighted and ready for action"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Run Period End' button in the action toolbar",
+          "navigation_path": "Navigator > Cost Management > Manage Cost Accounting > Manage Period End > Action Toolbar",
+          "ui_element": "Run Period End button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears asking to confirm period end processing"
+        },
+        {
+          "step_no": 6,
+          "action": "In the confirmation dialog, click 'Yes' to proceed",
+          "navigation_path": "Navigator > Cost Management > Manage Cost Accounting > Manage Period End > Confirmation Dialog",
+          "ui_element": "Yes button, No button",
+          "test_data": "",
+          "expected_result": "Period End processing job is submitted and the status column shows 'In Progress'"
+        },
+        {
+          "step_no": 7,
+          "action": "Refresh the page every 30 seconds and monitor the Status column for the selected period",
+          "navigation_path": "Navigator > Cost Management > Manage Cost Accounting > Manage Period End > Periods Grid",
+          "ui_element": "Status column",
+          "test_data": "",
+          "expected_result": "Status changes from 'In Progress' to 'Closed' without any error messages"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the 'Close Date' column is populated with the current date and that the period cannot be selected for another Run Period End",
+          "navigation_path": "Navigator > Cost Management > Manage Cost Accounting > Manage Period End > Periods Grid",
+          "ui_element": "Close Date column, Run Period End button (disabled)",
+          "test_data": "",
+          "expected_result": "Close Date shows today's date and the Run Period End button is disabled for the closed period"
+        }
+      ],
+      "expected_final_outcome": "Fiscal Year 2025 Period 09 is successfully closed; status is 'Closed', close date is recorded, and no error notifications appear",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Financial Control > Manage Cost Accounting > Manage Period End",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost Accounting > Manage Period End"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Audit Cost Accounting - Successful Run",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Cost Accounting Manager' role",
+        "Cost accounting data is loaded for the target period (e.g., FY2023)",
+        "Cost Center 1000-01 has posted transactions for period 2023-12"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: cost_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Cost Accounting landing page",
+          "navigation_path": "Navigator > Cost Management > Cost Accounting > Manage Cost Accounting",
+          "ui_element": "Navigator menu item 'Cost Management', sub\u2011menu 'Cost Accounting', link 'Manage Cost Accounting'",
+          "test_data": "",
+          "expected_result": "Manage Cost Accounting dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Audit Cost Accounting task",
+          "navigation_path": "Navigator > Cost Management > Cost Accounting > Manage Cost Accounting > Actions > Audit Cost Accounting",
+          "ui_element": "Actions button dropdown, 'Audit Cost Accounting' link",
+          "test_data": "",
+          "expected_result": "Audit Cost Accounting page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter audit filter criteria",
+          "navigation_path": "Audit Cost Accounting > Filter Section",
+          "ui_element": "Cost Center lookup, Period field, Cost Type dropdown, Run Audit button",
+          "test_data": "Cost Center: 1000-01, Period: 2023-12, Cost Type: Direct",
+          "expected_result": "Filter values are accepted and displayed in the fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Execute the audit",
+          "navigation_path": "Audit Cost Accounting > Actions",
+          "ui_element": "Run Audit button",
+          "test_data": "",
+          "expected_result": "Audit job is submitted and a confirmation toast 'Audit submitted successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify audit results",
+          "navigation_path": "Audit Cost Accounting > Results Tab",
+          "ui_element": "Results grid showing Audit ID, Status, Errors",
+          "test_data": "",
+          "expected_result": "A new row appears with Status = 'Completed' and Errors column empty, indicating no discrepancies"
+        }
+      ],
+      "expected_final_outcome": "Audit Cost Accounting runs without errors and returns a completed status with no discrepancies for the specified Cost Center, Period, and Cost Type",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Financial Control > Manage Cost Accounting > Audit Cost Accounting",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost Accounting > Audit Cost Accounting"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Product Costs and Profitability - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Cost Analyst' role in Oracle Fusion Cloud",
+        "Product PROD001 has cost data loaded for FY2025",
+        "Cost accounting period FY2025 is open"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: cost.analyst@example.com, Password: ValidPassword123",
+          "expected_result": "Landing page (Home) is displayed and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Analyze Product Costs and Profitability task",
+          "navigation_path": "Navigator > Cost Management > Cost Accounting > Analyze Product Costs and Profitability",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Analyze Product Costs and Profitability page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter filter criteria for the analysis",
+          "navigation_path": "Analyze Product Costs and Profitability > Filter",
+          "ui_element": "Product field, Costing Period field, Organization field",
+          "test_data": "Product = PROD001; Costing Period = FY2025; Organization = US Manufacturing",
+          "expected_result": "Filter fields are populated with the specified values"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Run button to generate the report",
+          "navigation_path": "Analyze Product Costs and Profitability > Toolbar",
+          "ui_element": "Run button",
+          "test_data": "",
+          "expected_result": "Report is processed and displayed; loading indicator disappears"
+        },
+        {
+          "step_no": 5,
+          "action": "Validate the cost and profitability values displayed for the selected product",
+          "navigation_path": "Analyze Product Costs and Profitability > Results Grid",
+          "ui_element": "Results grid rows and columns",
+          "test_data": "",
+          "expected_result": "The grid shows Standard Cost, Actual Cost, Variance, Gross Margin for PROD001 matching expected amounts (e.g., Standard Cost = $50.00, Actual Cost = $48.75, Gross Margin = $20.25)"
+        },
+        {
+          "step_no": 6,
+          "action": "Export the report to Excel",
+          "navigation_path": "Analyze Product Costs and Profitability > More Actions > Export > Excel",
+          "ui_element": "Export > Excel option",
+          "test_data": "",
+          "expected_result": "An Excel file is downloaded containing the same data as shown in the grid"
+        },
+        {
+          "step_no": 7,
+          "action": "Sign out of the application",
+          "navigation_path": "User Menu > Sign Out",
+          "ui_element": "Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "Product cost and profitability information is accurately retrieved, displayed, and exportable for the selected product and period",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Financial Control > Manage Cost Accounting > Analyze Product Costs and Profitability",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Manage Cost Accounting > Analyze Product Costs and Profitability"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Currency Revaluation for Open Accounting Period",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Financial Analyst' role with access to Financial Close Management",
+        "Target accounting period is open and ready for close",
+        "Primary Ledger and necessary currencies (e.g., USD) are configured",
+        "GL Account 12345 exists and is active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields; Sign In button",
+          "test_data": "Username: finance.analyst@company.com, Password: *****",
+          "expected_result": "User is authenticated and lands on the Fusion homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Define Revaluations task",
+          "navigation_path": "Navigator > Financial Close Management > Close Accounting Period > Define Revaluations",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Define Revaluations landing page is displayed with list of existing revaluations"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new revaluation",
+          "navigation_path": "Navigator > Financial Close Management > Close Accounting Period > Define Revaluations",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Revaluation page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter revaluation details",
+          "navigation_path": "Create Revaluation page",
+          "ui_element": "Revaluation Name field, Description field, Revaluation Type dropdown, Effective Date field, Ledger dropdown, Currency dropdown, Revaluation Factor field, Posting Account field",
+          "test_data": "Revaluation Name: USD_Q2_2026, Description: Q2 2026 USD currency revaluation, Revaluation Type: Currency Revaluation, Effective Date: 30-Jun-2026, Ledger: Primary Ledger, Currency: USD, Revaluation Factor: 1.05, Posting Account: 12345",
+          "expected_result": "All fields accept the provided data without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Validate' button to run business rule validation",
+          "navigation_path": "Create Revaluation page",
+          "ui_element": "Validate button",
+          "test_data": "",
+          "expected_result": "System validates the revaluation; a confirmation message 'Revaluation validated successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Submit' button to save the revaluation",
+          "navigation_path": "Create Revaluation page",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Revaluation is saved and appears in the Define Revaluations list with status 'Validated'"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created revaluation and verify its status",
+          "navigation_path": "Navigator > Financial Close Management > Close Accounting Period > Define Revaluations",
+          "ui_element": "Search bar, Revaluation list grid",
+          "test_data": "Search term: USD_Q2_2026",
+          "expected_result": "Revaluation 'USD_Q2_2026' is listed with Status = 'Validated' and all entered details match the input data"
+        }
+      ],
+      "expected_final_outcome": "Currency revaluation USD_Q2_2026 is successfully defined, validated, and saved with status 'Validated' for the selected accounting period",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Financial Control > Close Accounting Period > Define Revaluations",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Close Accounting Period > Define Revaluations"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

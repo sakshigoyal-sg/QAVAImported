@@ -1,0 +1,172 @@
+{
+  "kb_id": "e1450a4d-88a3-44b1-9587-cfdc21cc644e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:22:29.565960+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:22:29.565991+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "chain",
+    "define",
+    "environment",
+    "l3_gap_closure",
+    "manage",
+    "manufacturing",
+    "plan to produce",
+    "planning",
+    "production",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Order Promising > Generate Available to Promise Plan"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Order Promising > Promise Orders"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Setups"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Processes"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Materials"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Production > Manage Production > Manage Discrete Production"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Collect Quality Inspection Results for Existing Inspection",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Quality Management' role assigned",
+        "User is logged out of Oracle Fusion Cloud",
+        "A quality inspection has been created and is in 'In Progress' status",
+        "Test data: Inspection ID = QI-00123, Inspection Result = 'Pass', Comments = 'All specifications met'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: quality_user, Password: ******",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Quality Management work area",
+          "navigation_path": "Navigator > Quality Management > Manage Enterprise Quality",
+          "ui_element": "Navigator menu, Quality Management link",
+          "test_data": "",
+          "expected_result": "Navigator expands and displays the 'Manage Enterprise Quality' options"
+        },
+        {
+          "step_no": 3,
+          "action": "Click on 'Collect Quality Inspection Results'",
+          "navigation_path": "Navigator > Quality Management > Manage Enterprise Quality > Collect Quality Inspection Results",
+          "ui_element": "Collect Quality Inspection Results tile",
+          "test_data": "",
+          "expected_result": "The 'Collect Quality Inspection Results' landing page opens with a list of pending inspections"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the inspection using the Inspection ID and open it",
+          "navigation_path": "Collect Quality Inspection Results > Search Area",
+          "ui_element": "Inspection ID search box, Search button, Result row",
+          "test_data": "Inspection ID = QI-00123",
+          "expected_result": "The inspection record QI-00123 appears in the results and is selectable"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the inspection record and click 'Enter Results'",
+          "navigation_path": "Collect Quality Inspection Results > Results Grid",
+          "ui_element": "Result row checkbox, Enter Results button",
+          "test_data": "",
+          "expected_result": "The 'Enter Inspection Results' dialog is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the inspection result and optional comments, then click 'Submit'",
+          "navigation_path": "Collect Quality Inspection Results > Enter Inspection Results Dialog",
+          "ui_element": "Result dropdown, Comments text area, Submit button",
+          "test_data": "Result = Pass, Comments = All specifications met",
+          "expected_result": "Result is saved, the dialog closes, and the inspection status changes to 'Completed'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the inspection record now shows 'Completed' status",
+          "navigation_path": "Collect Quality Inspection Results > Results Grid",
+          "ui_element": "Status column for inspection QI-00123",
+          "test_data": "",
+          "expected_result": "Status column displays 'Completed' for QI-00123"
+        }
+      ],
+      "expected_final_outcome": "The quality inspection results are successfully recorded and the inspection status updates to Completed",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

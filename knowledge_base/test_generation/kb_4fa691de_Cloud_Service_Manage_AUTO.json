@@ -1,0 +1,271 @@
+{
+  "kb_id": "4fa691de-6025-488f-b7c5-388b99187cce",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:24:16.090817+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:24:16.090840+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cloud Service Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Cloud Service Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "administer",
+    "auto",
+    "cloud",
+    "cloud service management",
+    "establish",
+    "governance",
+    "l3_gap_closure",
+    "manage",
+    "provide",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure",
+    "module": "Cloud Service Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Manage Cloud Service > Administer Cloud Services > Manage System Performance"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Manage Cloud Service > Administer Cloud Services > Manage Availability"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Manage Cloud Service > Provide Cloud Service Support > Manage Incidents"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Generate Cloud Service Strategy and Review Cloud Enablers",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Cloud Service Manager role",
+        "Governance framework is configured in Cloud Service Management",
+        "Master data for cloud platforms and enabler catalog is loaded"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: cloud_manager, Password: P@ssw0rd",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Cloud Service Governance",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Cloud Service Governance home page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Generate Strategy' button",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Generate Strategy",
+          "ui_element": "Generate Strategy button",
+          "test_data": "",
+          "expected_result": "Generate Strategy form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required strategy details",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Generate Strategy",
+          "ui_element": "Strategy Name field, Description field, Target Cloud Platform dropdown, Business Objectives field",
+          "test_data": "Strategy Name: Hybrid Cloud Expansion; Description: Expand to hybrid model; Target Cloud Platform: AWS, Azure; Business Objectives: Increase scalability, reduce cost",
+          "expected_result": "All fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Save and submit the strategy for review",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Generate Strategy",
+          "ui_element": "Save button, Submit for Review button",
+          "test_data": "",
+          "expected_result": "Strategy status changes to 'Submitted for Review' and the strategy appears in the Strategy List"
+        },
+        {
+          "step_no": 6,
+          "action": "Navigate to Review Strategies page",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Review Strategies",
+          "ui_element": "Strategy List table",
+          "test_data": "",
+          "expected_result": "List shows the newly submitted strategy with status 'Submitted for Review'"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the submitted strategy record",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Review Strategies",
+          "ui_element": "Strategy Name hyperlink",
+          "test_data": "",
+          "expected_result": "Strategy detail page opens displaying the entered strategy information"
+        },
+        {
+          "step_no": 8,
+          "action": "Identify and add Cloud Enablers to the strategy",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Review Strategies > Strategy Detail > Cloud Enablers Tab",
+          "ui_element": "Add Enabler button, Enabler dropdown list",
+          "test_data": "Selected Enablers: Automation, Monitoring, Security Policies",
+          "expected_result": "Selected enablers are listed under the Cloud Enablers section"
+        },
+        {
+          "step_no": 9,
+          "action": "Approve the strategy",
+          "navigation_path": "Navigator > Cloud Service Management > Cloud Service Governance > Review Strategies > Strategy Detail",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "Strategy status updates to 'Approved' and is ready for execution"
+        }
+      ],
+      "expected_final_outcome": "Cloud Service Strategy is successfully generated, reviewed, and approved with identified Cloud Enablers, confirming that the governance workflow functions as expected",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Review strategies and identify Cloud Enablers"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Resolve Cloud Service Problem",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the Cloud Service Support role with access to Manage Problems",
+        "Problem Category \"Performance\" is active in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: support_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Problems work area",
+          "navigation_path": "Navigator > Cloud Service Management > Provide Cloud Service Support > Manage Problems",
+          "ui_element": "Manage Problems link",
+          "test_data": "",
+          "expected_result": "Manage Problems page is displayed with a list of existing problems and a Create button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to open a new problem record",
+          "navigation_path": "Navigator > Cloud Service Management > Provide Cloud Service Support > Manage Problems",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "New Problem entry page appears with empty fields"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter problem details and save",
+          "navigation_path": "Navigator > Cloud Service Management > Provide Cloud Service Support > Manage Problems > Create Problem",
+          "ui_element": "Problem Title field, Description field, Category dropdown, Severity dropdown, Save button",
+          "test_data": "Problem Title: CPU Utilization Spike, Description: CPU usage > 90% for over 30 minutes on VM-12345, Category: Performance, Severity: High",
+          "expected_result": "Problem is saved and appears in the problem list with Status = \"Open\""
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created problem to verify its presence",
+          "navigation_path": "Navigator > Cloud Service Management > Provide Cloud Service Support > Manage Problems",
+          "ui_element": "Search bar, Result grid",
+          "test_data": "Search term: CPU Utilization Spike",
+          "expected_result": "Problem record is listed with correct Title, Category, Severity and Status = \"Open\""
+        },
+        {
+          "step_no": 6,
+          "action": "Open the problem record for resolution",
+          "navigation_path": "Navigator > Cloud Service Management > Provide Cloud Service Support > Manage Problems",
+          "ui_element": "Problem row \u2192 Action menu \u2192 \"Open\"",
+          "test_data": "",
+          "expected_result": "Problem detail page opens showing the entered information"
+        },
+        {
+          "step_no": 7,
+          "action": "Update the problem status to Resolved and add resolution notes",
+          "navigation_path": "Navigator > Cloud Service Management > Provide Cloud Service Support > Manage Problems > Problem Details",
+          "ui_element": "Status dropdown, Resolution Notes field, Save button",
+          "test_data": "Status: Resolved, Resolution Notes: Adjusted VM CPU allocation and restarted instance; issue cleared",
+          "expected_result": "Problem record is saved and the Status changes to \"Resolved\""
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the problem appears with the updated status",
+          "navigation_path": "Navigator > Cloud Service Management > Provide Cloud Service Support > Manage Problems",
+          "ui_element": "Search bar, Result grid",
+          "test_data": "Search term: CPU Utilization Spike",
+          "expected_result": "Problem record is listed with Status = \"Resolved\" and the resolution notes are stored"
+        }
+      ],
+      "expected_final_outcome": "A new cloud service problem is successfully created, resolved, and reflected correctly in the Manage Problems work area with accurate status and resolution information",
+      "tc_id": "GAP-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "l2_process": "Manage Cloud Service > Provide Cloud Service Support > Manage Problems",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Provide Cloud Service Support > Manage Problems"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

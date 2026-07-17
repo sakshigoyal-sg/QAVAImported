@@ -1,0 +1,909 @@
+{
+  "kb_id": "5fb447be-2a5b-4a46-a8fa-19678d0d6b44",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:36:27.742619+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:36:27.742661+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "create",
+    "determine",
+    "employee",
+    "hire to retire",
+    "identify",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "scheduling",
+    "staffing",
+    "time"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Employee Lifecycle > Manage Time and Labor > Monitor Time"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Employee Lifecycle > Manage Time and Labor > Request Time Change"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Employee Lifecycle > Determine Staffing Strategy > Set Baseline Staffing Strategy"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Employee Lifecycle > Determine Staffing Strategy > Determine Demand"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Employee Lifecycle > Identify Scheduling Criteria > Manage Work Pattern Structures"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Employee Lifecycle > Identify Scheduling Criteria > Manage Schedule & Attendance Rules"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Employee Lifecycle > Create and Manage Staffing Schedules > Generate Draft and Planned Schedules"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify Monitor Time displays accurate employee hours for a selected date range",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Time Manager' role in Oracle Fusion Cloud",
+        "Employee A (employee number 100012) has submitted approved time entries for the week of 2024-07-01 to 2024-07-07",
+        "System time entry data is successfully posted to the Time and Labor module"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "User Name field, Password field, Sign In button",
+          "test_data": "Username: time.manager@company.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Monitor Time page",
+          "navigation_path": "Navigator > Time and Labor > Monitor Time",
+          "ui_element": "Monitor Time tile",
+          "test_data": "",
+          "expected_result": "Monitor Time page loads showing filter panel and an empty results grid"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the employee to monitor",
+          "navigation_path": "Monitor Time > Filter Panel",
+          "ui_element": "Employee field (lookup)",
+          "test_data": "Employee ID: 100012",
+          "expected_result": "Employee A is selected and displayed in the Employee field"
+        },
+        {
+          "step_no": 4,
+          "action": "Define the date range for the report",
+          "navigation_path": "Monitor Time > Filter Panel",
+          "ui_element": "From Date field, To Date field",
+          "test_data": "From Date: 2024-07-01, To Date: 2024-07-07",
+          "expected_result": "Date range is accepted; no validation errors are shown"
+        },
+        {
+          "step_no": 5,
+          "action": "Run the monitor time query",
+          "navigation_path": "Monitor Time > Filter Panel",
+          "ui_element": "Run button",
+          "test_data": "",
+          "expected_result": "Results grid populates with all approved time entries for Employee A within the specified date range"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify total hours displayed",
+          "navigation_path": "Monitor Time > Results Grid",
+          "ui_element": "Total Hours column, Summary row",
+          "test_data": "",
+          "expected_result": "Total Hours column shows the sum of hours (e.g., 40.00) matching the known submitted time entries for the week"
+        },
+        {
+          "step_no": 7,
+          "action": "Export the monitor time report to Excel",
+          "navigation_path": "Monitor Time > Actions menu",
+          "ui_element": "Export to Excel option",
+          "test_data": "",
+          "expected_result": "An Excel file is downloaded containing the same data shown in the results grid"
+        }
+      ],
+      "expected_final_outcome": "The Time Manager can successfully view, validate, and export accurate time entry data for the selected employee and date range, confirming that the Monitor Time process functions correctly.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Employee Lifecycle > Manage Time and Labor > Monitor Time",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Monitor Time"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Submit Employee Time Change Request - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee is active in the system with a valid labor assignment",
+        "Current pay period is open for time entry modifications",
+        "User has role 'Time and Labor Employee' and access to Request Time Change",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: jdoe@example.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Request Time Change page",
+          "navigation_path": "Navigator > Workforce Management > Time and Labor > Request Time Change",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Request Time Change' landing page is displayed with a 'Create' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new request",
+          "navigation_path": "Navigator > Workforce Management > Time and Labor > Request Time Change",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "The 'Create Time Change Request' form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the required details for the time change",
+          "navigation_path": "Navigator > Workforce Management > Time and Labor > Request Time Change > Create Time Change Request",
+          "ui_element": "Effective Date field, Time Type drop\u2011down, New Hours field, Reason text area",
+          "test_data": "Effective Date: 2024-07-20, Time Type: Regular, New Hours: 8.0, Reason: 'Adjustment for missed clock\u2011in'",
+          "expected_result": "All entered values are accepted and displayed correctly in the form fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the time change request",
+          "navigation_path": "Navigator > Workforce Management > Time and Labor > Request Time Change > Create Time Change Request",
+          "ui_element": "\"Submit\" button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Time Change Request submitted successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the request appears in the pending list",
+          "navigation_path": "Navigator > Workforce Management > Time and Labor > My Requests",
+          "ui_element": "Requests grid, Status column",
+          "test_data": "",
+          "expected_result": "The newly created request is listed with Status = 'Pending Approval' and matches the entered details"
+        }
+      ],
+      "expected_final_outcome": "The employee successfully submits a time change request and the request is visible in the 'My Requests' view with a status of Pending Approval, ready for manager approval",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Employee Lifecycle > Manage Time and Labor > Request Time Change",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Request Time Change"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Set Baseline Staffing Strategy - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role assigned",
+        "Employee master data is loaded for all departments",
+        "Workforce Planning configuration is active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_manager_user, Password: correct_password",
+          "expected_result": "User is authenticated and lands on the Fusion Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Workforce Management > Workforce Planning > Staffing Strategy.",
+          "navigation_path": "Navigator > Workforce Management > Workforce Planning > Staffing Strategy",
+          "ui_element": "Navigator menu items",
+          "test_data": "-",
+          "expected_result": "Staffing Strategy landing page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Click on the 'Set Baseline Staffing Strategy' link.",
+          "navigation_path": "Navigator > Workforce Management > Workforce Planning > Staffing Strategy > Set Baseline Staffing Strategy",
+          "ui_element": "\"Set Baseline Staffing Strategy\" link",
+          "test_data": "-",
+          "expected_result": "Baseline Staffing Strategy entry page opens."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter baseline headcount numbers for each department.",
+          "navigation_path": "Navigator > Workforce Management > Workforce Planning > Staffing Strategy > Set Baseline Staffing Strategy",
+          "ui_element": "Department grid with Headcount column",
+          "test_data": "Sales: 50, Marketing: 30, Engineering: 70",
+          "expected_result": "Values are accepted without validation errors."
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Save button.",
+          "navigation_path": "Navigator > Workforce Management > Workforce Planning > Staffing Strategy > Set Baseline Staffing Strategy",
+          "ui_element": "Save button",
+          "test_data": "-",
+          "expected_result": "Confirmation message 'Baseline staffing strategy saved successfully.' is displayed."
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly saved baseline record to verify persistence.",
+          "navigation_path": "Navigator > Workforce Management > Workforce Planning > Staffing Strategy > Baseline Strategy List",
+          "ui_element": "Search field, Result grid",
+          "test_data": "Baseline Name: Default Baseline",
+          "expected_result": "Saved baseline appears with the correct headcount values for Sales, Marketing, and Engineering."
+        }
+      ],
+      "expected_final_outcome": "Baseline staffing strategy is created and stored correctly, making it available for downstream staffing calculations and reporting.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Employee Lifecycle > Determine Staffing Strategy > Set Baseline Staffing Strategy",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Set Baseline Staffing Strategy"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Determine Demand for Staffing Strategy - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Manager role assigned to test user",
+        "Existing Staffing Strategy named 'Q3 Expansion' is active",
+        "Oracle Fusion Cloud HCM module is accessible",
+        "Test data for demand: Demand Type = 'New Hire', Quantity = 5, Effective Date = 2024-10-01"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid HR Manager credentials",
+          "expected_result": "User lands on Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Staffing Strategy workspace",
+          "navigation_path": "Navigator > Workforce Modeling > Staffing Strategy",
+          "ui_element": "Workspace tile",
+          "test_data": "",
+          "expected_result": "Staffing Strategy workspace opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the existing staffing strategy",
+          "navigation_path": "Navigator > Workforce Modeling > Staffing Strategy > Manage Strategies",
+          "ui_element": "Strategy name link 'Q3 Expansion'",
+          "test_data": "",
+          "expected_result": "Staffing Strategy detail page displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Determine Demand' button",
+          "navigation_path": "Navigator > Workforce Modeling > Staffing Strategy > Q3 Expansion > Determine Demand",
+          "ui_element": "Determine Demand button",
+          "test_data": "",
+          "expected_result": "Determine Demand dialog appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter demand details and save",
+          "navigation_path": "Navigator > Workforce Modeling > Staffing Strategy > Determine Demand Dialog",
+          "ui_element": "Demand Type dropdown, Quantity field, Effective Date picker, Save button",
+          "test_data": "Demand Type=New Hire; Quantity=5; Effective Date=2024-10-01",
+          "expected_result": "Demand line is created and listed in the Demand grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate that the demand appears in the staffing strategy overview",
+          "navigation_path": "Navigator > Workforce Modeling > Staffing Strategy > Q3 Expansion > Overview",
+          "ui_element": "Demand Summary section",
+          "test_data": "",
+          "expected_result": "Demand Summary shows 5 New Hire positions with effective date 01-Oct-2024"
+        }
+      ],
+      "expected_final_outcome": "The staffing strategy 'Q3 Expansion' reflects the newly determined demand of 5 New Hire positions effective 01-Oct-2024, confirming successful execution of the Determine Demand process.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Employee Lifecycle > Determine Staffing Strategy > Determine Demand",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Determine Demand"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Workload Plan in Staffing Strategy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role with access to Workforce Planning",
+        "Business Unit \"North America Sales\" is already defined",
+        "Staffing Model \"Standard Sales\" is configured and active",
+        "Oracle Fusion Cloud environment is up and reachable"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Workforce Planning work area",
+          "navigation_path": "Navigator > Workforce Planning > Workforce Planning",
+          "ui_element": "Navigator search bar, Workforce Planning tile",
+          "test_data": "",
+          "expected_result": "Workforce Planning landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to the Staffing Strategy section and open Workload Plans",
+          "navigation_path": "Navigator > Workforce Planning > Staffing Strategy > Workload Plans",
+          "ui_element": "Menu link \"Workload Plans\"",
+          "test_data": "",
+          "expected_result": "Workload Plans list page is shown with existing plans (if any)"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the \"Create\" button to start a new workload plan",
+          "navigation_path": "Navigator > Workforce Planning > Staffing Strategy > Workload Plans",
+          "ui_element": "Create button (icon with plus sign)",
+          "test_data": "",
+          "expected_result": "Create Workload Plan dialog/screen opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter mandatory information for the new workload plan",
+          "navigation_path": "Navigator > Workforce Planning > Staffing Strategy > Workload Plans > Create Workload Plan",
+          "ui_element": "Workload Plan Name field, Business Unit drop\u2011down, Effective Date picker, Staffing Model drop\u2011down",
+          "test_data": "Workload Plan Name: \"Q4 Sales Staffing\", Business Unit: \"North America Sales\", Effective Date: \"2024-10-01\", Staffing Model: \"Standard Sales\"",
+          "expected_result": "All entered values are accepted and displayed in the respective fields"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a workforce requirement line for the \"Sales Representative\" position",
+          "navigation_path": "Navigator > Workforce Planning > Staffing Strategy > Workload Plans > Create Workload Plan",
+          "ui_element": "Add Line button, Position field, Required Headcount field, Target FTE field",
+          "test_data": "Position: \"Sales Representative\", Required Headcount: 25, Target FTE: 20",
+          "expected_result": "Line is added to the grid with the supplied values"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the workload plan",
+          "navigation_path": "Navigator > Workforce Planning > Staffing Strategy > Workload Plans > Create Workload Plan",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation message \"Workload Plan saved successfully\" appears and the user is returned to the Workload Plans list"
+        },
+        {
+          "step_no": 8,
+          "action": "Search for the newly created workload plan and verify its status",
+          "navigation_path": "Navigator > Workforce Planning > Staffing Strategy > Workload Plans",
+          "ui_element": "Search box, Results grid (columns: Name, Status, Effective Date)",
+          "test_data": "Search term: \"Q4 Sales Staffing\"",
+          "expected_result": "The plan appears in the grid with Status = \"Active\" and the correct Effective Date"
+        }
+      ],
+      "expected_final_outcome": "A new workload plan named \"Q4 Sales Staffing\" is successfully created, saved, and appears in the Workload Plans list with an Active status and correct details",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Determine Staffing Strategy > Create and Maintain Workload Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create new Work Pattern Structure for Full\u2011Time Schedule",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with HR Manager role",
+        "Security profile grants access to Workforce Management > Scheduling",
+        "Employee record exists for which the work pattern will be applied"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: hr_manager@example.com, password: ********",
+          "expected_result": "Home page loads and Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Work Pattern Structures page",
+          "navigation_path": "Navigator > Workforce Management > Scheduling > Work Pattern Structures",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Work Pattern Structures landing page is displayed with list of existing patterns"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new work pattern",
+          "navigation_path": "Navigator > Workforce Management > Scheduling > Work Pattern Structures",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Work Pattern Structure dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter basic work pattern details",
+          "navigation_path": "Navigator > Workforce Management > Scheduling > Work Pattern Structures > Create Work Pattern Structure",
+          "ui_element": "Work Pattern Name field, Description field, Pattern Type dropdown",
+          "test_data": "Work Pattern Name: FT_FULL_TIME, Description: Full\u2011time 8\u2011hour schedule, Pattern Type: Weekly",
+          "expected_result": "Fields accept input and Pattern Type list displays options"
+        },
+        {
+          "step_no": 5,
+          "action": "Define daily shift schedule for Monday through Friday",
+          "navigation_path": "Navigator > Workforce Management > Scheduling > Work Pattern Structures > Create Work Pattern Structure",
+          "ui_element": "Add Day button, Day selection dropdown, Start Time field, End Time field",
+          "test_data": "Day: Monday, Start Time: 09:00, End Time: 17:00; repeat for Tuesday\u2011Friday",
+          "expected_result": "Each day row is added to the grid with correct times"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the new work pattern structure",
+          "navigation_path": "Navigator > Workforce Management > Scheduling > Work Pattern Structures > Create Work Pattern Structure",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Success toast message appears and the new FT_FULL_TIME pattern is listed on the Work Pattern Structures page"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the created work pattern appears with correct details",
+          "navigation_path": "Navigator > Workforce Management > Scheduling > Work Pattern Structures",
+          "ui_element": "Search field, result grid columns",
+          "test_data": "Search for: FT_FULL_TIME",
+          "expected_result": "Record is found; columns show Work Pattern Name = FT_FULL_TIME, Type = Weekly, Days = Mon\u2011Fri, Times = 09:00\u201117:00"
+        }
+      ],
+      "expected_final_outcome": "A new Work Pattern Structure for a full\u2011time schedule is successfully created, saved, and visible in the list with all defined days and times",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Employee Lifecycle > Identify Scheduling Criteria > Manage Work Pattern Structures",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Manage Work Pattern Structures"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Schedule & Attendance Rule with Specific Criteria",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Workforce Management Specialist role",
+        "Employee record exists for testing",
+        "Work Schedule 'Standard 8hr' is already defined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: wms_user, Password: ********",
+          "expected_result": "User is authenticated and landing on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Schedule & Attendance Rules",
+          "navigation_path": "Navigator > Workforce Management > Schedule Management > Manage Schedule & Attendance Rules",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Schedule & Attendance Rules page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new rule",
+          "navigation_path": "Manage Schedule & Attendance Rules > Create Button",
+          "ui_element": "Create button (icon plus label)",
+          "test_data": "",
+          "expected_result": "Create Schedule & Attendance Rule page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter general rule information",
+          "navigation_path": "Create Schedule & Attendance Rule page > General tab",
+          "ui_element": "Rule Name field, Description field, Work Schedule drop-down, Effective Start Date field",
+          "test_data": "Rule Name: TestRule_2024, Description: Automated test rule, Work Schedule: Standard 8hr, Effective Start Date: 01-07-2026",
+          "expected_result": "All fields accept the input and display entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Define scheduling criteria",
+          "navigation_path": "Create Schedule & Attendance Rule page > Criteria tab",
+          "ui_element": "Eligibility dropdown, Shift Pattern selector, Minimum Hours per Day field",
+          "test_data": "Eligibility: Full-time employees, Shift Pattern: 5 days a week, Minimum Hours per Day: 8",
+          "expected_result": "Scheduling criteria are set and reflected in the preview pane"
+        },
+        {
+          "step_no": 6,
+          "action": "Configure attendance rules",
+          "navigation_path": "Create Schedule & Attendance Rule page > Attendance Rules tab",
+          "ui_element": "Late Arrival Tolerance field, Early Departure Tolerance field, Absence Policy drop-down",
+          "test_data": "Late Arrival Tolerance: 15 minutes, Early Departure Tolerance: 10 minutes, Absence Policy: Standard Absence",
+          "expected_result": "Attendance rule parameters are saved in the form"
+        },
+        {
+          "step_no": 7,
+          "action": "Save and close the rule",
+          "navigation_path": "Create Schedule & Attendance Rule page > Save and Close button",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Rule is saved, user returns to Manage Schedule & Attendance Rules list with a success message"
+        },
+        {
+          "step_no": 8,
+          "action": "Search for the newly created rule to verify it was created correctly",
+          "navigation_path": "Manage Schedule & Attendance Rules > Search bar",
+          "ui_element": "Search field, Search button",
+          "test_data": "Rule Name: TestRule_2024",
+          "expected_result": "Rule appears in the results with status 'Active' and matches entered criteria"
+        }
+      ],
+      "expected_final_outcome": "Schedule & Attendance Rule 'TestRule_2024' is successfully created with the defined scheduling criteria and attendance rules, and is visible and active in the Manage Schedule & Attendance Rules list",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Employee Lifecycle > Identify Scheduling Criteria > Manage Schedule & Attendance Rules",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Manage Schedule & Attendance Rules"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Schedule Generation Profile - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HCM Scheduler role and access to Workforce Management module",
+        "Relevant employee data (e.g., departments, shift patterns) is already set up in the system",
+        "Oracle Fusion Cloud environment is reachable and user credentials are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and navigate to Schedule Generation Profiles",
+          "navigation_path": "Navigator > Workforce Management > Schedule Management > Schedule Generation Profiles",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The Schedule Generation Profiles page is displayed with a list of existing profiles"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new profile",
+          "navigation_path": "Navigator > Workforce Management > Schedule Management > Schedule Generation Profiles",
+          "ui_element": "Create button (icon with plus sign)",
+          "test_data": "",
+          "expected_result": "The Create Schedule Generation Profile page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required profile information",
+          "navigation_path": "Create Schedule Generation Profile page",
+          "ui_element": "Profile Name field, Description field",
+          "test_data": "Profile Name: AutoTestProfile_001, Description: Automated test profile for schedule generation",
+          "expected_result": "Profile Name and Description are populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Schedule Type",
+          "navigation_path": "Create Schedule Generation Profile page",
+          "ui_element": "Schedule Type dropdown",
+          "test_data": "Schedule Type: Regular",
+          "expected_result": "Schedule Type is set to 'Regular'"
+        },
+        {
+          "step_no": 6,
+          "action": "Define scheduling criteria",
+          "navigation_path": "Create Schedule Generation Profile page > Criteria tab",
+          "ui_element": "Add Criteria button, Department lookup, Shift Pattern lookup",
+          "test_data": "Department: Finance, Shift Pattern: Day Shift",
+          "expected_result": "Criteria rows showing Department = Finance and Shift Pattern = Day Shift are added"
+        },
+        {
+          "step_no": 7,
+          "action": "Set the Effective Start Date (and optional End Date)",
+          "navigation_path": "Create Schedule Generation Profile page > Effective Dates section",
+          "ui_element": "Effective Start Date field, Effective End Date field",
+          "test_data": "Start Date: 01-01-2025, End Date: 12-31-2025",
+          "expected_result": "Effective dates are entered and validated"
+        },
+        {
+          "step_no": 8,
+          "action": "Save and Activate the profile",
+          "navigation_path": "Create Schedule Generation Profile page",
+          "ui_element": "Save and Activate button",
+          "test_data": "",
+          "expected_result": "Profile is saved, a confirmation toast appears, and the profile status changes to 'Active' in the list"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the newly created profile appears in the profile list with correct details",
+          "navigation_path": "Navigator > Workforce Management > Schedule Management > Schedule Generation Profiles",
+          "ui_element": "Profile list grid",
+          "test_data": "",
+          "expected_result": "Profile 'AutoTestProfile_001' is listed with status 'Active', correct schedule type, department, and effective dates"
+        }
+      ],
+      "expected_final_outcome": "Schedule Generation Profile is created successfully, becomes active, and is visible in the Schedule Generation Profiles list with all entered details.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Identify Scheduling Criteria > Create Schedule Generation Profiles"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Generate Draft and Planned Staffing Schedule",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to 'Workforce Management Specialist' role",
+        "Employee records and workforce model configured",
+        "Access to Staffing Scheduler module",
+        "Valid login credentials available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: wm_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Staffing Schedules",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Staffing Schedules",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Staffing Schedules landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create Draft Schedule' button",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Staffing Schedules",
+          "ui_element": "Create Draft Schedule button",
+          "test_data": "",
+          "expected_result": "Draft Schedule creation dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter schedule details and save",
+          "navigation_path": "Create Draft Schedule dialog",
+          "ui_element": "Schedule Name field, Workforce Model dropdown, Start Date picker, End Date picker, Save button",
+          "test_data": "Schedule Name: Draft_Schedule_2024Q3, Workforce Model: Retail Stores, Start Date: 2024-07-01, End Date: 2024-09-30",
+          "expected_result": "Draft schedule header appears in the Draft Schedules list"
+        },
+        {
+          "step_no": 5,
+          "action": "Generate the draft schedule",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Draft Schedules > Draft_Schedule_2024Q3",
+          "ui_element": "Generate Draft button",
+          "test_data": "",
+          "expected_result": "System processes and displays draft shifts for the selected period"
+        },
+        {
+          "step_no": 6,
+          "action": "Review draft schedule details",
+          "navigation_path": "Draft Schedule detail page",
+          "ui_element": "Schedule Grid, Shift Summary panel",
+          "test_data": "",
+          "expected_result": "Draft schedule shows expected number of shifts and employee assignments based on the workforce model"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Plan Schedule' button to create a planned schedule",
+          "navigation_path": "Draft Schedule detail page",
+          "ui_element": "Plan Schedule button",
+          "test_data": "",
+          "expected_result": "Confirmation dialog appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Confirm planning and save",
+          "navigation_path": "Plan Schedule confirmation dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Planned schedule is generated and appears in Planned Schedules list with status 'Planned'"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify planned schedule details",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Planned Schedules > Planned_Schedule_2024Q3",
+          "ui_element": "Schedule Grid, Status label",
+          "test_data": "",
+          "expected_result": "Planned schedule shows same shifts as draft, status 'Planned', and is ready for execution"
+        }
+      ],
+      "expected_final_outcome": "Draft schedule is successfully generated and converted into a planned schedule with correct shift details and status",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Employee Lifecycle > Create and Manage Staffing Schedules > Generate Draft and Planned Schedules",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Generate Draft and Planned Schedules"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Employee Self Scheduling - Create New Staffing Schedule",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record is active in Oracle Fusion HCM",
+        "Employee has been granted the security role \"HCM Workforce Management Employee\"",
+        "Valid Oracle Fusion Cloud credentials (username/password) for the employee are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with employee credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: emp_user1, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Self Scheduling work area",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Employee Self Scheduling",
+          "ui_element": "Navigator search box, Employee Self Scheduling link",
+          "test_data": "",
+          "expected_result": "Employee Self Scheduling landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create Schedule\" button",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Employee Self Scheduling > Create Schedule",
+          "ui_element": "\"Create Schedule\" button",
+          "test_data": "",
+          "expected_result": "The \"Create Staffing Schedule\" form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the scheduling period",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Employee Self Scheduling > Create Schedule",
+          "ui_element": "Start Date field, End Date field",
+          "test_data": "Start Date: 2024-08-01, End Date: 2024-08-07",
+          "expected_result": "The selected date range is accepted"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the desired shift for each day",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Employee Self Scheduling > Create Schedule",
+          "ui_element": "Shift dropdown list for each day",
+          "test_data": "Shift: \"Morning Shift\" (07:00 - 15:00)",
+          "expected_result": "Morning Shift is selected for each day in the period"
+        },
+        {
+          "step_no": 6,
+          "action": "Add any special notes or preferences (optional)",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Employee Self Scheduling > Create Schedule",
+          "ui_element": "Notes text area",
+          "test_data": "Notes: \"Prefer Monday off for personal appointment\"",
+          "expected_result": "Notes are recorded in the schedule draft"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the schedule request",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Employee Self Scheduling > Create Schedule",
+          "ui_element": "\"Submit\" button",
+          "test_data": "",
+          "expected_result": "A confirmation message \"Schedule submitted successfully\" appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the newly created schedule appears in the My Schedule view",
+          "navigation_path": "Navigator > Workforce Management > Staffing > Employee Self Scheduling > My Schedule",
+          "ui_element": "Schedule grid/table",
+          "test_data": "",
+          "expected_result": "The schedule for 2024-08-01 to 2024-08-07 with Morning Shift entries is visible and marked as \"Pending Approval\""
+        }
+      ],
+      "expected_final_outcome": "Employee successfully creates a staffing schedule for the specified period, the schedule is submitted for manager approval, and the schedule is visible in the My Schedule view with the correct shift assignments",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Employee Self Scheduling"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

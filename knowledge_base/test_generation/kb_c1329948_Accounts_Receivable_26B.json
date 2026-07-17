@@ -71,7 +71,11 @@
           "expected_result": "Invoice emailed to Acme Corp \u2014 status: Open"
         }
       ],
-      "expected_result": "Invoice emailed to Acme Corp \u2014 status: Open"
+      "expected_result": "Invoice emailed to Acme Corp \u2014 status: Open",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Analyze Sales > Generate Sales Intelligence",
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Generate Order Fulfillment Intelligence"
+      ]
     },
     {
       "tc_id": "AR-002",
@@ -111,7 +115,11 @@
           "expected_result": "Invoice status: Closed. AR balance reduced by 5000"
         }
       ],
-      "expected_result": "Invoice status: Closed. AR balance reduced by 5000"
+      "expected_result": "Invoice status: Closed. AR balance reduced by 5000",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Apply Customer Payments",
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Define Customer Asset"
+      ]
     },
     {
       "tc_id": "AR-003",
@@ -139,7 +147,11 @@
           "expected_result": "Invoice status: Open, Balance: 2000.00"
         }
       ],
-      "expected_result": "Invoice status: Open, Balance: 2000.00"
+      "expected_result": "Invoice status: Open, Balance: 2000.00",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Apply Emergency Maintenance",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Experience > Apply for Jobs"
+      ]
     }
   ]
 }

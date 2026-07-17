@@ -1,0 +1,265 @@
+{
+  "kb_id": "b827e557-305e-4f50-93ad-15a855c7e550",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:35:55.657994+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:35:55.658032+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Target to Lead",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Target to Lead \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "define",
+    "l3_gap_closure",
+    "leads",
+    "loyalty",
+    "manage",
+    "marketing",
+    "promotions",
+    "strategy",
+    "target to lead",
+    "trade"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Target to Lead \u2014 Coverage Gap Closure",
+    "module": "Target to Lead",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Marketing > Manage Leads > Manage Lead Scored"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Marketing > Manage Trade Promotions > Establish Promotions"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Marketing > Manage Trade Promotions > Define Trade Promotion Campaigns"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Marketing > Manage Trade Promotions > Execute Trade Promotion Campaigns"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Marketing > Manage Trade Promotions > Record Promotion Liability Entries"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Program Structure"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Member Acquisition Strategy"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Marketing > Define Loyalty Strategy > Define Loyalty Product Portfolio"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Marketing > Define Loyalty Strategy > Define Advocacy & Referral Strategy"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Marketing > Analyze Marketing > Generate Marketing Intelligence"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Assign Score to Lead in Manage Lead Scored",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Manager role with access to Manage Leads",
+        "At least one lead record exists with status 'Qualified' and known Lead ID",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: marketing_user; Password: Password123!",
+          "expected_result": "User is authenticated and lands on the Home page dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Leads page",
+          "navigation_path": "Navigator > Marketing > Marketing Leads > Manage Leads",
+          "ui_element": "Navigator pane, Manage Leads link",
+          "test_data": "",
+          "expected_result": "Manage Leads page loads displaying the search toolbar and lead list"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target lead using its Lead ID",
+          "navigation_path": "Navigator > Marketing > Marketing Leads > Manage Leads",
+          "ui_element": "Search box, Lead ID field, Search button",
+          "test_data": "Lead ID: L202300015",
+          "expected_result": "The lead record matching the ID appears in the results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the lead record by clicking its link",
+          "navigation_path": "Navigator > Marketing > Marketing Leads > Manage Leads",
+          "ui_element": "Lead ID hyperlink in results grid",
+          "test_data": "",
+          "expected_result": "Lead Detail page opens showing lead information tabs"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Score' button to open the scoring dialog",
+          "navigation_path": "Lead Detail Page > Actions",
+          "ui_element": "Score button",
+          "test_data": "",
+          "expected_result": "Score dialog appears with fields for Score Value and Rating"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter a score value and select a rating",
+          "navigation_path": "Score Dialog",
+          "ui_element": "Score Value field, Rating dropdown",
+          "test_data": "Score Value: 85; Rating: Hot",
+          "expected_result": "Score value 85 is entered and Rating 'Hot' is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the score and close the dialog",
+          "navigation_path": "Score Dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Dialog closes and the Lead Detail page refreshes"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the lead\u2019s score and rating are displayed correctly",
+          "navigation_path": "Lead Detail Page > Summary Tab",
+          "ui_element": "Score field, Rating field",
+          "test_data": "",
+          "expected_result": "Score field shows 85 and Rating field shows 'Hot'; Lead status changes to 'Scored'"
+        }
+      ],
+      "expected_final_outcome": "Lead is successfully scored with the entered values, and the updated score and rating are visible on the Lead Detail page",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Marketing > Manage Leads > Manage Lead Scored",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Manage Leads > Manage Lead Scored"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Validate Evaluate Marketing Effectiveness Report Generation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Marketing Analyst role assigned in Oracle Fusion Cloud",
+        "At least one active marketing campaign with performance data exists",
+        "Date range data loaded in the system for the selected period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: marketing.analyst@company.com; password: ******",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Evaluate Marketing Effectiveness page",
+          "navigation_path": "Navigator > Marketing > Analyze Marketing > Evaluate Marketing Effectiveness",
+          "ui_element": "Navigator menu item \"Evaluate Marketing Effectiveness\"",
+          "test_data": "",
+          "expected_result": "Evaluate Marketing Effectiveness landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter the reporting period",
+          "navigation_path": "Evaluate Marketing Effectiveness > Filters",
+          "ui_element": "Start Date field, End Date field",
+          "test_data": "Start Date: 2024-01-01; End Date: 2024-12-31",
+          "expected_result": "Date fields accept the values and display them correctly"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the campaign to evaluate",
+          "navigation_path": "Evaluate Marketing Effectiveness > Filters",
+          "ui_element": "Campaign dropdown list",
+          "test_data": "Campaign: \"2024 Summer Promotion\"",
+          "expected_result": "The selected campaign appears in the dropdown and is highlighted"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose the KPI metrics to include in the analysis",
+          "navigation_path": "Evaluate Marketing Effectiveness > KPI Selection",
+          "ui_element": "Checkboxes for \"Impressions\", \"Clicks\", \"Conversions\", \"Revenue\"",
+          "test_data": "Checked: Impressions, Clicks, Conversions, Revenue",
+          "expected_result": "All chosen KPI checkboxes are marked"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the \"Run Report\" button",
+          "navigation_path": "Evaluate Marketing Effectiveness > Action Bar",
+          "ui_element": "\"Run Report\" button",
+          "test_data": "",
+          "expected_result": "The system processes the request and displays a loading indicator"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the report results are displayed correctly",
+          "navigation_path": "Evaluate Marketing Effectiveness > Report Results",
+          "ui_element": "Results grid/table with columns for selected KPIs",
+          "test_data": "",
+          "expected_result": "Report grid shows rows for the selected campaign with accurate values for Impressions, Clicks, Conversions, and Revenue within the specified date range"
+        },
+        {
+          "step_no": 8,
+          "action": "Export the report to Excel",
+          "navigation_path": "Evaluate Marketing Effectiveness > Action Bar",
+          "ui_element": "\"Export\" dropdown > \"Excel\" option",
+          "test_data": "",
+          "expected_result": "An Excel file named \"Evaluate_Marketing_Effectiveness_2024_Summer_Promotion.xlsx\" is downloaded and opens without errors"
+        }
+      ],
+      "expected_final_outcome": "The Evaluate Marketing Effectiveness report is generated with correct KPI data for the selected campaign and date range, and can be successfully exported to Excel.",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Marketing > Analyze Marketing > Evaluate Marketing Effectiveness",
+      "taxonomy_l3": [
+        "Target to Lead > Marketing > Analyze Marketing > Evaluate Marketing Effectiveness"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,928 @@
+{
+  "kb_id": "2a67f944-6c7c-4bdb-ac53-ac77580efd9f",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:52:27.030761+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:52:27.030800+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "compensation",
+    "define",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "plan",
+    "rewards"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Management Goals and Measurements"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Policies"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Plan Compensation Strategy > Establish Compensation Budgets"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Budgets"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Manage Base Pay"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Administer Workforce Compensation"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Manage Personal Contributions"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Survey"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Define Compensation Management Goals and Measurements - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Administrator role with access to Rewards > Compensation Management",
+        "An active Compensation Plan (e.g., FY2025 Salary Plan) is already created in the system",
+        "Login credentials for a valid Fusion Cloud user are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: hr.admin@example.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Define Compensation Management Goals page",
+          "navigation_path": "Navigator > Rewards > Compensation Management > Define Compensation Management Goals",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The \"Define Compensation Management Goals\" page is displayed with the list of existing goals"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to start a new goal definition",
+          "navigation_path": "Navigator > Rewards > Compensation Management > Define Compensation Management Goals > Create",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "A \"New Goal\" entry form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter goal details",
+          "navigation_path": "Navigator > Rewards > Compensation Management > Define Compensation Management Goals > New Goal Form",
+          "ui_element": "Goal Name field, Description field, Measurement Type dropdown, Target Value field, Weight (%) field",
+          "test_data": "Goal Name: \"Increase Sales Revenue\", Description: \"Goal to boost FY2025 sales\", Measurement Type: \"Revenue\", Target Value: \"5000000\", Weight: \"20\"",
+          "expected_result": "All entered values are accepted and displayed correctly in the form fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new goal",
+          "navigation_path": "Navigator > Rewards > Compensation Management > Define Compensation Management Goals > New Goal Form",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "The system validates the entry, saves the goal, and returns to the goals list showing the newly created goal with status \"Active\""
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the goal appears in the list with correct details",
+          "navigation_path": "Navigator > Rewards > Compensation Management > Define Compensation Management Goals",
+          "ui_element": "Goals list grid",
+          "test_data": "",
+          "expected_result": "The goal \"Increase Sales Revenue\" is listed with Measurement Type \"Revenue\", Target Value \"5,000,000\", Weight \"20%\", and Status \"Active\""
+        }
+      ],
+      "expected_final_outcome": "Compensation management goal \"Increase Sales Revenue\" is successfully defined, saved, and visible in the goals list, ready to be used in the compensation strategy",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Management Goals and Measurements",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Management Goals and Measurements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define and Activate New Compensation Policy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to HR Compensation Manager role",
+        "Compensation Plan \"Annual Bonus Plan\" already exists and is active",
+        "Job and Grade structures are configured in the system",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: hr_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Compensation Policies work area",
+          "navigation_path": "Navigator > Compensation > Compensation Policies",
+          "ui_element": "Compensation Policies tile",
+          "test_data": "",
+          "expected_result": "Compensation Policies page is displayed with list of existing policies"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new policy",
+          "navigation_path": "Navigator > Compensation > Compensation Policies",
+          "ui_element": "Create button (plus icon) in the toolbar",
+          "test_data": "",
+          "expected_result": "The 'Create Compensation Policy' entry page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter basic policy information",
+          "navigation_path": "Navigator > Compensation > Compensation Policies > Create Compensation Policy",
+          "ui_element": "Policy Name field, Description field, Effective Start Date field, Effective End Date field",
+          "test_data": "Policy Name: Annual Bonus Policy, Description: Policy for yearly bonus, Effective Start Date: 01-Jan-2025, Effective End Date: 31-Dec-2025",
+          "expected_result": "All fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the associated Compensation Plan",
+          "navigation_path": "Navigator > Compensation > Compensation Policies > Create Compensation Policy",
+          "ui_element": "Compensation Plan lookup field",
+          "test_data": "Compensation Plan: Annual Bonus Plan",
+          "expected_result": "The selected plan is displayed in the lookup field"
+        },
+        {
+          "step_no": 6,
+          "action": "Define eligibility criteria for the policy",
+          "navigation_path": "Navigator > Compensation > Compensation Policies > Create Compensation Policy > Eligibility",
+          "ui_element": "Add Eligibility button, Job, Grade, and Location dropdowns",
+          "test_data": "Job: Software Engineer, Grade: G5, Location: New York",
+          "expected_result": "Eligibility rule row is added showing the selected criteria"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the new compensation policy",
+          "navigation_path": "Navigator > Compensation > Compensation Policies > Create Compensation Policy",
+          "ui_element": "Save button in the task pane",
+          "test_data": "",
+          "expected_result": "Policy is saved successfully and appears in the policy list with status 'Draft'"
+        },
+        {
+          "step_no": 8,
+          "action": "Activate the newly created policy",
+          "navigation_path": "Navigator > Compensation > Compensation Policies",
+          "ui_element": "Search bar > locate \"Annual Bonus Policy\", select the record, then click 'Activate' action button",
+          "test_data": "",
+          "expected_result": "Policy status changes to 'Active' and a confirmation message 'Compensation policy activated successfully' is displayed"
+        }
+      ],
+      "expected_final_outcome": "A new compensation policy named 'Annual Bonus Policy' is defined, saved, and activated, making it available for eligible employees under the Annual Bonus Plan",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Policies",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Define Compensation Policies"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Establish Compensation Budget for Fiscal Year",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role with Compensation Management permission",
+        "Fiscal Year 2025 is configured in the system",
+        "Business Unit 'North America Sales' is active",
+        "Budget Type 'Annual Base Salary' is defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: hr_manager, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Compensation Management",
+          "navigation_path": "Navigator > Compensation Management",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Compensation Management landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Establish Compensation Budgets",
+          "navigation_path": "Navigator > Compensation Management > Compensation Plans > Establish Compensation Budgets",
+          "ui_element": "Establish Compensation Budgets link",
+          "test_data": "",
+          "expected_result": "Establish Compensation Budgets page opens with a list of existing budgets"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Create button to start a new budget",
+          "navigation_path": "Navigator > Compensation Management > Compensation Plans > Establish Compensation Budgets",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Budget entry form is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter budget details",
+          "navigation_path": "Navigator > Compensation Management > Compensation Plans > Establish Compensation Budgets > New Budget",
+          "ui_element": "Fiscal Year dropdown, Business Unit dropdown, Budget Type dropdown, Budget Amount field",
+          "test_data": "Fiscal Year: 2025, Business Unit: North America Sales, Budget Type: Annual Base Salary, Budget Amount: 1500000",
+          "expected_result": "All fields accept the entered values without validation errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the Validate button",
+          "navigation_path": "Navigator > Compensation Management > Compensation Plans > Establish Compensation Budgets > New Budget",
+          "ui_element": "Validate button",
+          "test_data": "",
+          "expected_result": "System validates the data and shows a success message 'Budget validated successfully'"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the Save and Close button",
+          "navigation_path": "Navigator > Compensation Management > Compensation Plans > Establish Compensation Budgets > New Budget",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Budget is saved, user returns to the budget list page, and the new budget appears with status 'Pending Approval'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the newly created budget in the list",
+          "navigation_path": "Navigator > Compensation Management > Compensation Plans > Establish Compensation Budgets",
+          "ui_element": "Budget list grid",
+          "test_data": "",
+          "expected_result": "A row with Fiscal Year 2025, Business Unit 'North America Sales', Budget Type 'Annual Base Salary', Amount 1,500,000 and Status 'Pending Approval' is displayed"
+        }
+      ],
+      "expected_final_outcome": "Compensation budget for FY 2025 is successfully created and appears in the budget list with correct details and status, ready for approval",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Rewards Lifecycle > Plan Compensation Strategy > Establish Compensation Budgets",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Plan Compensation Strategy > Establish Compensation Budgets"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Compensation Budget for FY2025",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Compensation Manager role assigned",
+        "Fiscal year FY2025 is defined in the system",
+        "Department 'Sales' exists and is active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_manager, Password: password123",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Compensation Budgets",
+          "navigation_path": "Navigator > Compensation > Manage Compensation Budgets",
+          "ui_element": "Compensation link in Navigator",
+          "test_data": "",
+          "expected_result": "Compensation Budgets landing page opens showing existing budgets"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new budget",
+          "navigation_path": "Navigator > Compensation > Manage Compensation Budgets",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "Create Compensation Budget page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required budget information",
+          "navigation_path": "Navigator > Compensation > Manage Compensation Budgets > Create Compensation Budget",
+          "ui_element": "Budget Name field, Fiscal Year dropdown, Department lookup, Amount field",
+          "test_data": "Budget Name: FY2025 Sales Budget; Fiscal Year: FY2025; Department: Sales; Amount: 500000",
+          "expected_result": "All fields accept the data without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new compensation budget",
+          "navigation_path": "Navigator > Compensation > Manage Compensation Budgets > Create Compensation Budget",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Success message 'Compensation budget created successfully' appears and the new budget is listed on the landing page"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the created budget details",
+          "navigation_path": "Navigator > Compensation > Manage Compensation Budgets",
+          "ui_element": "Search box, Budget record row, View Details link",
+          "test_data": "Search for 'FY2025 Sales Budget'",
+          "expected_result": "Budget record opens showing Budget Name, Fiscal Year, Department, and Amount exactly as entered"
+        }
+      ],
+      "expected_final_outcome": "A new compensation budget for FY2025 Sales is successfully created, saved, and displayed with correct details in the Manage Compensation Budgets list",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Budgets",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Budgets"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Assign New Base Pay Grade",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with HR Manager role",
+        "Employee record (e.g., Employee ID 1001) is active in the system",
+        "No existing Base Pay grade with the same name"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: hr_manager, password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Base Pay",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Base Pay",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Base Pay page is displayed with list of existing base pay grades"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to add a new base pay grade",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Base Pay",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Base Pay dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter base pay details and save",
+          "navigation_path": "Create Base Pay Dialog",
+          "ui_element": "Base Pay Name field, Salary Amount field, Currency drop-down, Effective Date picker, Save button",
+          "test_data": "Base Pay Name: Grade A; Salary Amount: 60000; Currency: USD; Effective Date: 01-01-2025",
+          "expected_result": "New base pay grade 'Grade A' is created and appears in the list with status 'Active'"
+        },
+        {
+          "step_no": 5,
+          "action": "Assign the newly created base pay grade to employee 1001",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Employee Compensation",
+          "ui_element": "Employee Search field, Search button, Employee record row, Actions > Assign Base Pay",
+          "test_data": "Employee ID: 1001; Base Pay Grade: Grade A; Assignment Effective Date: 01-01-2025",
+          "expected_result": "Base Pay grade 'Grade A' is assigned to employee 1001 and displayed under employee's compensation details"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the assignment in employee's compensation summary",
+          "navigation_path": "Navigator > Compensation > Compensation Management > View Employee Compensation",
+          "ui_element": "Compensation Summary table",
+          "test_data": "Employee ID: 1001",
+          "expected_result": "Compensation summary shows Base Pay = $60,000 USD effective 01-01-2025"
+        }
+      ],
+      "expected_final_outcome": "New base pay grade is successfully created and correctly assigned to the designated employee, reflecting the correct salary amount and effective date in the employee's compensation details",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Base Pay",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Base Pay"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Individual Compensation for Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with HR role and appropriate privileges",
+        "Employee record exists for Employee ID 12345 (John Doe)",
+        "Compensation Plan \"Annual Salary Plan\" is active and available",
+        "Compensation Component \"Base Salary\" is defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid HR user credentials",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Compensation work area",
+          "navigation_path": "Navigator > Compensation",
+          "ui_element": "Compensation tile",
+          "test_data": "",
+          "expected_result": "Compensation landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Manage Individual Compensation",
+          "navigation_path": "Navigator > Compensation > Manage Individual Compensation",
+          "ui_element": "Manage Individual Compensation link",
+          "test_data": "",
+          "expected_result": "List page showing existing individual compensations is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the employee",
+          "navigation_path": "Manage Individual Compensation > Search",
+          "ui_element": "Employee Search field",
+          "test_data": "Employee ID = 12345",
+          "expected_result": "Employee record appears in the search results"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate creation of a new compensation record",
+          "navigation_path": "Search Results > Create Compensation",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Compensation creation form opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter compensation details",
+          "navigation_path": "Create Compensation form",
+          "ui_element": "Compensation Plan dropdown, Effective Date field, Compensation Component dropdown, Amount field",
+          "test_data": "Compensation Plan = Annual Salary Plan; Effective Date = 01-01-2025; Compensation Component = Base Salary; Amount = 85000",
+          "expected_result": "All fields accept the entered values and display them correctly"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the new compensation record",
+          "navigation_path": "Create Compensation form",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Record is saved, a confirmation toast 'Compensation saved successfully' appears, and the user returns to the list page"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the newly created compensation details",
+          "navigation_path": "Manage Individual Compensation > Search results > Open compensation record",
+          "ui_element": "Compensation details page",
+          "test_data": "",
+          "expected_result": "The compensation record shows the correct plan, effective date, component, and amount as entered"
+        }
+      ],
+      "expected_final_outcome": "A new individual compensation record is successfully created for Employee ID 12345 with the specified details and appears in the Manage Individual Compensation list.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Individual Compensation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Approve Workforce Compensation for Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Manager user with Compensation Manager security role is available",
+        "Employee record exists in HCM for Employee ID 100001",
+        "Compensation Grade \"Grade 5\" and related salary ranges are pre\u2011configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid HR Manager credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Username: hr_manager; Password: ********",
+          "expected_result": "Successful authentication and redirection to the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Workforce Compensation.",
+          "navigation_path": "Navigator > Compensation > Workforce Compensation > Manage Workforce Compensation",
+          "ui_element": "Compensation Dashboard",
+          "test_data": "",
+          "expected_result": "Display of the Manage Workforce Compensation landing page with list of existing compensation records."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create Compensation\" button.",
+          "navigation_path": "Navigator > Compensation > Workforce Compensation > Manage Workforce Compensation",
+          "ui_element": "\"Create Compensation\" button",
+          "test_data": "",
+          "expected_result": "Opening of the Create Compensation page."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter Employee ID and search.",
+          "navigation_path": "Navigator > Compensation > Workforce Compensation > Manage Workforce Compensation > Create Compensation",
+          "ui_element": "\"Employee\" search field",
+          "test_data": "Employee ID: 100001",
+          "expected_result": "Employee details are populated (Name, Job, Department)."
+        },
+        {
+          "step_no": 5,
+          "action": "Select Compensation Grade.",
+          "navigation_path": "Navigator > Compensation > Workforce Compensation > Manage Workforce Compensation > Create Compensation",
+          "ui_element": "\"Compensation Grade\" dropdown",
+          "test_data": "Grade 5",
+          "expected_result": "Grade 5 is selected and related salary range is displayed."
+        },
+        {
+          "step_no": 6,
+          "action": "Enter Salary Amount.",
+          "navigation_path": "Navigator > Compensation > Workforce Compensation > Manage Workforce Compensation > Create Compensation",
+          "ui_element": "\"Salary Amount\" field",
+          "test_data": "$75,000",
+          "expected_result": "Salary amount is entered without validation errors."
+        },
+        {
+          "step_no": 7,
+          "action": "Set Effective Date.",
+          "navigation_path": "Navigator > Compensation > Workforce Compensation > Manage Workforce Compensation > Create Compensation",
+          "ui_element": "\"Effective Date\" calendar picker",
+          "test_data": "01-Jan-2025",
+          "expected_result": "Effective date is accepted and displayed in MM\u2011DD\u2011YYYY format."
+        },
+        {
+          "step_no": 8,
+          "action": "Click \"Save and Submit\" to create the compensation record.",
+          "navigation_path": "Navigator > Compensation > Workforce Compensation > Manage Workforce Compensation > Create Compensation",
+          "ui_element": "\"Save and Submit\" button",
+          "test_data": "",
+          "expected_result": "Compensation record is saved, workflow is triggered, and status changes to \"Pending Approval\"."
+        },
+        {
+          "step_no": 9,
+          "action": "Approve the compensation as the designated approver.",
+          "navigation_path": "Navigator > Compensation > Workforce Compensation > My Tasks",
+          "ui_element": "\"Approve Compensation\" task",
+          "test_data": "",
+          "expected_result": "Task is opened, approver clicks \"Approve\", status changes to \"Approved\" and a confirmation message is displayed."
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the new compensation appears in the employee's profile.",
+          "navigation_path": "Navigator > Person Management > Person Management > Person Details",
+          "ui_element": "\"Compensation\" tab",
+          "test_data": "Employee ID: 100001",
+          "expected_result": "The newly created compensation with Salary $75,000 and Effective Date 01-Jan-2025 is listed under the Compensation tab."
+        }
+      ],
+      "expected_final_outcome": "Compensation record for Employee ID 100001 is created, approved, and correctly displayed in the employee's compensation profile with the specified salary and effective date.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Workforce Compensation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Assign New Compensation Plan to Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'HR Manager' role in Oracle Fusion Cloud",
+        "Employee record for John Doe (Employee ID: 12345) exists and is active",
+        "System clock set to a date prior to the compensation effective date"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr.manager@company.com; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Administer Workforce Compensation page",
+          "navigation_path": "Navigator > Compensation > Administer Workforce Compensation",
+          "ui_element": "Compensation tab in Navigator",
+          "test_data": "",
+          "expected_result": "The 'Administer Workforce Compensation' landing page is displayed showing existing compensation plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new compensation plan",
+          "navigation_path": "Navigator > Compensation > Administer Workforce Compensation > Create",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "The 'Create Compensation Plan' wizard opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter basic compensation plan details",
+          "navigation_path": "Create Compensation Plan Wizard > General Information",
+          "ui_element": "Plan Name field, Plan Type dropdown, Effective Start Date field, Currency dropdown",
+          "test_data": "Plan Name: Q3_2026_Bonus; Plan Type: Bonus; Effective Start Date: 2026-10-01; Currency: USD",
+          "expected_result": "All entered values are accepted and no validation errors appear"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a compensation element (Bonus) to the plan",
+          "navigation_path": "Create Compensation Plan Wizard > Compensation Elements",
+          "ui_element": "\"Add Element\" button, Element Type dropdown, Amount field",
+          "test_data": "Element Type: Bonus; Amount: 5000",
+          "expected_result": "Bonus element is listed in the Elements grid with correct values"
+        },
+        {
+          "step_no": 6,
+          "action": "Assign the compensation plan to an employee",
+          "navigation_path": "Create Compensation Plan Wizard > Assignment",
+          "ui_element": "\"Add Employees\" button, Employee Search field, Select checkbox",
+          "test_data": "Search Employee ID: 12345; Select John Doe",
+          "expected_result": "John Doe appears in the Assigned Employees list"
+        },
+        {
+          "step_no": 7,
+          "action": "Review the summary and submit the compensation plan",
+          "navigation_path": "Create Compensation Plan Wizard > Review & Submit",
+          "ui_element": "\"Submit\" button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Compensation plan created successfully' is displayed and the user is returned to the Compensation Plans list"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the newly created compensation plan appears in the list and is assigned to the employee",
+          "navigation_path": "Navigator > Compensation > Administer Workforce Compensation",
+          "ui_element": "Compensation Plans grid, Search field",
+          "test_data": "Search Plan Name: Q3_2026_Bonus",
+          "expected_result": "The plan 'Q3_2026_Bonus' appears with status 'Active' and John Doe listed under Assigned Employees"
+        }
+      ],
+      "expected_final_outcome": "The new bonus compensation plan is successfully created, activated, and assigned to employee John Doe, visible in the Compensation Plans list without errors",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Administer Workforce Compensation",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Administer Workforce Compensation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Personal Contribution Record",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Representative role with access to Compensation Management",
+        "Active employee record exists for employee ID 100001",
+        "Contribution Plan (e.g., 401(k) Savings Plan) is already defined and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: hr_user, password: ********",
+          "expected_result": "Dashboard loads and Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Personal Contributions",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Personal Contributions",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Personal Contributions landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new contribution entry",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Personal Contributions",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Personal Contribution page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the employee for whom the contribution is being entered",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Personal Contributions > Create Personal Contribution",
+          "ui_element": "Employee search field",
+          "test_data": "Employee ID: 100001",
+          "expected_result": "Employee 100001 is populated in the Employee field"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose the contribution plan",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Personal Contributions > Create Personal Contribution",
+          "ui_element": "Contribution Plan dropdown",
+          "test_data": "Plan: 401(k) Savings Plan",
+          "expected_result": "401(k) Savings Plan is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter contribution amount",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Personal Contributions > Create Personal Contribution",
+          "ui_element": "Contribution Amount field",
+          "test_data": "Amount: 500.00",
+          "expected_result": "Amount field accepts value 500.00"
+        },
+        {
+          "step_no": 7,
+          "action": "Select effective date for the contribution",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Personal Contributions > Create Personal Contribution",
+          "ui_element": "Effective Date calendar",
+          "test_data": "Effective Date: 2024-08-01",
+          "expected_result": "Effective date is set to 2024-08-01"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Save and Close' to submit the contribution",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Personal Contributions > Create Personal Contribution",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Record is saved, confirmation toast 'Personal Contribution created successfully' appears, and user returns to the Manage Personal Contributions list"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the newly created contribution appears in the list",
+          "navigation_path": "Navigator > Compensation > Compensation Management > Manage Personal Contributions",
+          "ui_element": "Contributions grid",
+          "test_data": "",
+          "expected_result": "A row with Employee ID 100001, Plan 401(k) Savings Plan, Amount 500.00, Effective Date 2024-08-01 is displayed"
+        }
+      ],
+      "expected_final_outcome": "Personal contribution record is created successfully and visible in the contributions list, confirming accurate data entry and system processing",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Personal Contributions",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Personal Contributions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Activate Compensation Survey",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the 'Compensation Manager' role",
+        "User has access to the Compensation work area",
+        "No active compensation survey with the same name exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_manager1, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Compensation Surveys page",
+          "navigation_path": "Navigator > Compensation > Compensation Surveys",
+          "ui_element": "Navigator menu item 'Compensation', sub\u2011menu item 'Compensation Surveys'",
+          "test_data": "",
+          "expected_result": "Compensation Surveys work area is displayed with the list of existing surveys"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new compensation survey",
+          "navigation_path": "Navigator > Compensation > Compensation Surveys",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "The 'Create Compensation Survey' page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required survey details and save",
+          "navigation_path": "Create Compensation Survey",
+          "ui_element": "Survey Name field, Survey Description field, Effective Date picker, Status dropdown",
+          "test_data": "Survey Name: FY2025 Compensation Survey, Survey Description: Annual salary benchmarking, Effective Date: 01\u2011Jan\u20112025, Status: Draft",
+          "expected_result": "Survey header shows a confirmation toast 'Compensation Survey created successfully' and the survey appears in Draft status"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a new question to the survey",
+          "navigation_path": "Create Compensation Survey > Questions tab",
+          "ui_element": "Add Question button, Question Text field, Question Type dropdown, Weight field",
+          "test_data": "Question Text: Current Base Salary, Question Type: Numeric, Weight: 30",
+          "expected_result": "The question is listed under the Questions tab with the correct details and a status of 'Incomplete'"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a second question",
+          "navigation_path": "Create Compensation Survey > Questions tab",
+          "ui_element": "Add Question button, Question Text field, Question Type dropdown, Weight field",
+          "test_data": "Question Text: Target Bonus %, Question Type: Percentage, Weight: 20",
+          "expected_result": "Both questions are displayed, total weight equals 50, and overall survey status remains 'Draft'"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate the survey (run validation)",
+          "navigation_path": "Create Compensation Survey > Actions menu",
+          "ui_element": "Validate Survey option",
+          "test_data": "",
+          "expected_result": "Validation completes with a toast 'Survey validation successful' and status changes to 'Validated'"
+        },
+        {
+          "step_no": 8,
+          "action": "Activate the survey",
+          "navigation_path": "Create Compensation Survey > Actions menu",
+          "ui_element": "Activate Survey option, Confirmation dialog 'Are you sure you want to activate?'",
+          "test_data": "Confirm: Yes",
+          "expected_result": "Survey status changes to 'Active', a confirmation toast 'Compensation Survey activated' appears, and the survey is listed with Active status in the Compensation Surveys list"
+        }
+      ],
+      "expected_final_outcome": "The new compensation survey is successfully created, validated, and activated, ready for respondents to submit their data",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Survey",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Manage Compensation Survey"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

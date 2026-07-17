@@ -1,0 +1,165 @@
+{
+  "kb_id": "8cc69d2a-20ab-4988-9bf8-893c375c05fc",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:21:13.937206+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:21:13.937240+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "collections",
+    "l3_gap_closure",
+    "manage",
+    "order to cash",
+    "receivables"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Receivables > Manage Collections > Manage Collections Policies"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Receivables > Manage Collections > Identify Delinquencies"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Receivables > Manage Collections > Determine Collector Assignments"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Receivables > Manage Collections > Manage Customer Data"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Receivables > Manage Collections > Process Collections Payments"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Receivables > Manage Collections > Process Collections Promises"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Receivables > Manage Collections > Process Collections Disputes"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Receivables > Manage Collections > Manage Collections Escalations"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Receivables > Manage Collections > Manage Later Stage Delinquencies"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Receivables > Manage Collections > Document Customer Interactions"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Later Stage Delinquency for Overdue Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Collections Manager role assigned",
+        "Customer account \"Acme Corp\" with at least one invoice older than 60 days exists",
+        "Oracle Fusion Cloud environment is accessible and user is logged out"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: collections_mgr, Password: ********",
+          "expected_result": "Home page is displayed and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Collections",
+          "navigation_path": "Navigator > Receivables > Collections > Manage Collections",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Collections landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Later Stage Delinquencies work area",
+          "navigation_path": "Navigator > Receivables > Collections > Manage Collections > Later Stage Delinquencies",
+          "ui_element": "Later Stage Delinquencies tile",
+          "test_data": "",
+          "expected_result": "Later Stage Delinquencies list page is displayed showing existing records"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Create' button to start a new later stage delinquency",
+          "navigation_path": "Navigator > Receivables > Collections > Manage Collections > Later Stage Delinquencies",
+          "ui_element": "\"Create\" button (icon with plus sign)",
+          "test_data": "",
+          "expected_result": "Create Later Stage Delinquency page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter required delinquency information",
+          "navigation_path": "Create Later Stage Delinquency page",
+          "ui_element": "Customer field, Invoice Number field, Delinquency Type dropdown, Reason Code dropdown, Effective Date field, Action Code dropdown, Comments textarea",
+          "test_data": "Customer: Acme Corp; Invoice Number: INV-001234; Delinquency Type: Late Payment; Reason Code: 02 - Credit Issue; Effective Date: 2026-07-20; Action Code: 03 - Legal Notice; Comments: 'Automated test creation'",
+          "expected_result": "All mandatory fields are populated without validation errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the new later stage delinquency record",
+          "navigation_path": "Create Later Stage Delinquency page",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "Record is saved, user returns to the Later Stage Delinquencies list page and a toast message 'Later Stage Delinquency created successfully' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created delinquency using the invoice number",
+          "navigation_path": "Later Stage Delinquencies list page",
+          "ui_element": "Search bar, Filter by Invoice Number",
+          "test_data": "INV-001234",
+          "expected_result": "The record appears in the results with Status = 'Active' and the values entered in step 5"
+        }
+      ],
+      "expected_final_outcome": "A later stage delinquency record is successfully created for the overdue invoice, appears in the list with correct details and status, and no system errors are encountered",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Receivables > Manage Collections > Manage Later Stage Delinquencies",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Collections > Manage Later Stage Delinquencies"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

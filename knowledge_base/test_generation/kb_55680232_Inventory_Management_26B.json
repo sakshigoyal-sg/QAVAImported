@@ -7,7 +7,7 @@
   "confidence": 0.92,
   "verified_by_human": true,
   "expires_at": "2027-07-02T17:52:23.274839+00:00",
-  "usage_count": 0,
+  "usage_count": 1,
   "meta": {
     "module": "Inventory Management",
     "oracle_release": "26B",
@@ -64,7 +64,11 @@
           "expected_result": "Reservation record shown \u2014 Demand Source: Sales Order SO-26B-0055, Qty: 10"
         }
       ],
-      "expected_result": "Reservation record shown \u2014 Demand Source: Sales Order SO-26B-0055, Qty: 10"
+      "expected_result": "Reservation record shown \u2014 Demand Source: Sales Order SO-26B-0055, Qty: 10",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Reserve Inventory",
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Perform Asset Physical Inventory"
+      ]
     },
     {
       "tc_id": "INV-002",
@@ -98,7 +102,11 @@
           "expected_result": "Shipment confirmed \u2014 SO-26B-0055 status: Shipped. Inventory on-hand updated. AutoInvoice trigger sent to AR"
         }
       ],
-      "expected_result": "Shipment confirmed \u2014 SO-26B-0055 status: Shipped. Inventory on-hand updated. AutoInvoice trigger sent to AR"
+      "expected_result": "Shipment confirmed \u2014 SO-26B-0055 status: Shipped. Inventory on-hand updated. AutoInvoice trigger sent to AR",
+      "taxonomy_l3": [
+        "Order to Cash > Materials Management and Logistics > Manage Outbound Materials Management > Manage and Release Pick Waves",
+        "Cloud Service Management > Manage Cloud Service > Manage Cloud Service Updates > Manage Mandatory Quarterly Release"
+      ]
     },
     {
       "tc_id": "INV-003",
@@ -132,7 +140,11 @@
           "expected_result": "Partial reservation of 5 units created or backorder generated for remaining 10 - no over-reservation permitted"
         }
       ],
-      "expected_result": "Reservation limited to available quantity - system prevents over-reservation and creates backorder for the shortfall"
+      "expected_result": "Reservation limited to available quantity - system prevents over-reservation and creates backorder for the shortfall",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Manage Stock Option Plans",
+        "Hire to Retire > Rewards Lifecycle > Manage Stock Plans > Administer Stock Purchase Plans"
+      ]
     }
   ]
 }

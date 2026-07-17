@@ -1,0 +1,911 @@
+{
+  "kb_id": "c46e48a3-cd5e-4042-98a7-122dae3c04f0",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:47:50.531959+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:47:50.532011+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 14,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 14,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Production Scheduling > Schedule Production"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Plans"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Sales and Operations Planning > Simulate Sales and Operations Plan Changes"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Sales and Operations Planning > Analyze Sales and Operations Plan"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create New Production Scheduling Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with role 'Supply Chain Planning Manager'",
+        "Item master data for 'FG-1001' is active",
+        "Work Center 'WC-01' is defined and active",
+        "Routing for 'FG-1001' has at least one operation linked to 'WC-01'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: planner_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the required menu",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+          "ui_element": "Navigator pane",
+          "test_data": "",
+          "expected_result": "Maintain Production Scheduling Process page is displayed with the list of existing processes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create Production Scheduling Process' button",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+          "ui_element": "Create Production Scheduling Process button",
+          "test_data": "",
+          "expected_result": "A new 'Create Production Scheduling Process' dialog/window opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory schedule details and save",
+          "navigation_path": "Create Production Scheduling Process dialog",
+          "ui_element": "Process Name field, Item field, Work Center field, Quantity field, Start Date field, End Date field, Save and Close button",
+          "test_data": "Process Name: AUTO_SCHED_001, Item: FG-1001, Work Center: WC-01, Quantity: 500, Start Date: 2024-08-01, End Date: 2024-08-07",
+          "expected_result": "The dialog closes and a success toast message 'Production Scheduling Process created successfully' appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created process in the list",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+          "ui_element": "Search bar, Results grid",
+          "test_data": "Search term: AUTO_SCHED_001",
+          "expected_result": "The newly created process appears in the results with status 'Draft'"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the process record and click 'Release' to run the schedule",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process > Record: AUTO_SCHED_001",
+          "ui_element": "Release button",
+          "test_data": "",
+          "expected_result": "Process status changes to 'Released' and a success toast message 'Production Scheduling Process released successfully' is displayed"
+        }
+      ],
+      "expected_final_outcome": "A new production scheduling process is created, saved, appears in the list, and can be successfully released without errors",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Maintain Production Scheduling Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Production Scheduling Input - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supply Chain Planner role with access to Manage Production Scheduling",
+        "Oracle Fusion Cloud environment is up and reachable",
+        "Valid user credentials (e.g., user_id: planner_user, password: ********)"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: planner_user, password: Test@1234",
+          "expected_result": "User is authenticated and redirected to the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Production Scheduling Inputs page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs",
+          "ui_element": "Navigator menu, Manage Production Scheduling Inputs link",
+          "test_data": "",
+          "expected_result": "Manage Production Scheduling Inputs page is displayed with default columns and a Search bar"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new scheduling input",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "A Create Production Scheduling Input dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required details and save",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs > Create Production Scheduling Input dialog",
+          "ui_element": "Production Line dropdown, Scheduling Date field, Quantity field, Save button",
+          "test_data": "Production Line: PL-001, Scheduling Date: 2026-08-01, Quantity: 1500",
+          "expected_result": "Record is saved and a success toast message 'Production Scheduling Input created successfully' appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created input to verify its presence",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs",
+          "ui_element": "Search bar, result grid rows",
+          "test_data": "Search term: PL-001 2026-08-01",
+          "expected_result": "The created input appears in the result grid with matching Production Line, Scheduling Date, and Quantity values"
+        }
+      ],
+      "expected_final_outcome": "A new Production Scheduling Input is successfully created and displayed in the Manage Production Scheduling Inputs list with correct details",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Manage Production Scheduling Inputs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Production Schedule for a Work Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Fusion Cloud security role: Production Scheduler",
+        "A valid work order (e.g., WO12345) exists in the system with sufficient planned quantity",
+        "Production line and routing are defined for the item"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: Test@123",
+          "expected_result": "User is logged in and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Schedule Production page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Production Scheduling > Schedule Production",
+          "ui_element": "Schedule Production tile",
+          "test_data": "",
+          "expected_result": "Schedule Production landing page is opened"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target work order",
+          "navigation_path": "Schedule Production > Work Orders",
+          "ui_element": "Search bar, Search button",
+          "test_data": "Work Order Number: WO12345",
+          "expected_result": "Work order WO12345 appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the work order details",
+          "navigation_path": "Schedule Production > Work Orders > WO12345",
+          "ui_element": "Work Order link (WO12345)",
+          "test_data": "",
+          "expected_result": "Work Order Detail page for WO12345 is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate scheduling for the work order",
+          "navigation_path": "Work Order Details > Schedule Tab",
+          "ui_element": "Schedule Production button",
+          "test_data": "",
+          "expected_result": "Schedule Production dialog box opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter schedule details and save",
+          "navigation_path": "Schedule Production Dialog",
+          "ui_element": "Start Date field, End Date field, Quantity field, Save button",
+          "test_data": "Start Date: 2026-08-01, End Date: 2026-08-05, Quantity: 100",
+          "expected_result": "Schedule is saved, dialog closes, and a confirmation toast 'Schedule created successfully' appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the newly created schedule",
+          "navigation_path": "Work Order Details > Schedule Tab",
+          "ui_element": "Scheduled Production grid",
+          "test_data": "",
+          "expected_result": "A record showing Start Date 2026-08-01, End Date 2026-08-05, Quantity 100, Status 'Scheduled' is listed"
+        }
+      ],
+      "expected_final_outcome": "The work order WO12345 has a production schedule created with the specified dates and quantity, and the schedule appears with status 'Scheduled' in the work order details",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Supply Chain Planning > Manage Production Scheduling > Schedule Production",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Production Scheduling > Schedule Production"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Activate Backlog Planning Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with role: Supply Chain Planner (or equivalent) and has access to Supply Chain Planning work area",
+        "Master data for items, sites, and demand forecasts are already loaded in the system",
+        "All required security privileges to create and activate backlog planning processes are granted"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Backlog Planning work area",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Backlog Planning > Backlog Planning Processes",
+          "ui_element": "Backlog Planning Processes tile",
+          "test_data": "",
+          "expected_result": "The Backlog Planning Processes page opens displaying a list of existing processes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new backlog planning process",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Backlog Planning > Backlog Planning Processes",
+          "ui_element": "Create button (plus icon) in the toolbar",
+          "test_data": "",
+          "expected_result": "The Create Backlog Planning Process dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required details for the new process",
+          "navigation_path": "Create Backlog Planning Process Dialog",
+          "ui_element": "Process Name, Description, Planning Horizon, Start Date, End Date fields",
+          "test_data": "Process Name: TEST_BACKLOG_01; Description: Automated positive test; Planning Horizon: 3 months; Start Date: 01-APR-2026; End Date: 30-JUN-2026",
+          "expected_result": "All fields accept the test data without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new backlog planning process",
+          "navigation_path": "Create Backlog Planning Process Dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The dialog closes and the new process appears in the list with Status = Inactive"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the newly created process and click the Activate button",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Backlog Planning > Backlog Planning Processes",
+          "ui_element": "Row for TEST_BACKLOG_01, Activate button in the toolbar",
+          "test_data": "",
+          "expected_result": "A confirmation prompt appears asking to confirm activation"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm activation",
+          "navigation_path": "Activate Confirmation Dialog",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "Process status changes to Active and a success message 'Backlog Planning Process activated successfully' is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the process can be run",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Backlog Planning > Backlog Planning Processes",
+          "ui_element": "Run button (play icon) for TEST_BACKLOG_01",
+          "test_data": "",
+          "expected_result": "Run button is enabled; clicking it starts the backlog planning job and a job progress dialog is shown"
+        }
+      ],
+      "expected_final_outcome": "A new backlog planning process named TEST_BACKLOG_01 is successfully created, activated, and ready to be executed without any errors",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Maintain Backlog Planning Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Execute Backlog Planning - Verify Successful Run",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Role: Supply Chain Planning Manager",
+        "Planning data (supply, demand, inventory) is already loaded in the system",
+        "Backlog Planning template is configured and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Execute Backlog Planning work area",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Execute Backlog Planning landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create New Execution' button",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning",
+          "ui_element": "\"Create New Execution\" button",
+          "test_data": "",
+          "expected_result": "New Execution dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required planning parameters",
+          "navigation_path": "Create New Execution dialog",
+          "ui_element": "Planning Horizon field, Supply Source drop\u2011down, Forecast Model drop\u2011down",
+          "test_data": "Planning Horizon: 3 months, Supply Source: Main Warehouse, Forecast Model: MFG Forecast v1",
+          "expected_result": "Parameters are accepted and fields show the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Run Planning' button to start execution",
+          "navigation_path": "Create New Execution dialog",
+          "ui_element": "\"Run Planning\" button",
+          "test_data": "",
+          "expected_result": "Execution job is submitted and appears in the 'Running Executions' list with status 'In Progress'"
+        },
+        {
+          "step_no": 6,
+          "action": "Monitor the execution status until it changes to 'Completed'",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning > Running Executions",
+          "ui_element": "Status column in the executions grid",
+          "test_data": "",
+          "expected_result": "Execution status updates to 'Completed' within the expected time window (\u2264 5 minutes)"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the completed execution and verify backlog planning results",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning > Completed Executions > Selected Execution > Planning Results tab",
+          "ui_element": "\"Planning Results\" tab, result grid columns (Item, Planned Qty, Backlog Qty)",
+          "test_data": "",
+          "expected_result": "Result grid displays non\u2011empty rows with correct Item numbers and planned quantities matching business expectations"
+        }
+      ],
+      "expected_final_outcome": "Backlog planning executes successfully, status changes to Completed, and accurate planning results are available for review",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Backlog Planning > Execute Backlog Planning"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Activate Sales & Operations Planning Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Supply Chain Planning Manager' role assigned",
+        "User is logged out of the Oracle Fusion Cloud application",
+        "No existing Sales & Operations Planning process with the same name exists",
+        "Required demand forecast data for the planning horizon is already loaded in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: scp_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Maintain Sales and Operations Planning Process page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Maintain Sales and Operations Planning Process' landing page is displayed with a list of existing processes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new S&OP process",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+          "ui_element": "Create button (green plus icon)",
+          "test_data": "",
+          "expected_result": "The 'Create Sales and Operations Planning Process' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique process name",
+          "navigation_path": "Create Sales and Operations Planning Process dialog",
+          "ui_element": "Process Name text box",
+          "test_data": "SOP_Process_Apr2026",
+          "expected_result": "Process Name is accepted"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Planning Horizon",
+          "navigation_path": "Create Sales and Operations Planning Process dialog",
+          "ui_element": "Planning Horizon drop\u2011down",
+          "test_data": "12 Months",
+          "expected_result": "Planning Horizon is set to 12 Months"
+        },
+        {
+          "step_no": 6,
+          "action": "Specify the Target Start Date and Target End Date",
+          "navigation_path": "Create Sales and Operations Planning Process dialog",
+          "ui_element": "Target Start Date calendar picker, Target End Date calendar picker",
+          "test_data": "Start Date: 2026-08-01, End Date: 2027-07-31",
+          "expected_result": "Dates are populated and validated"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the Planning Unit",
+          "navigation_path": "Create Sales and Operations Planning Process dialog",
+          "ui_element": "Planning Unit drop\u2011down",
+          "test_data": "Week",
+          "expected_result": "Planning Unit is set to Week"
+        },
+        {
+          "step_no": 8,
+          "action": "Add a Supply Chain Planning Scenario to the process",
+          "navigation_path": "Create Sales and Operations Planning Process dialog > Scenario Section",
+          "ui_element": "Add Scenario button, Scenario Name field, Scenario Type drop\u2011down",
+          "test_data": "Scenario Name: Global_SOP_Scenario, Scenario Type: Demand Planning",
+          "expected_result": "Scenario is listed under the Scenarios grid"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close' to persist the new process",
+          "navigation_path": "Create Sales and Operations Planning Process dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "The dialog closes and the new process appears in the list with Status = 'Draft'"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the newly created process is displayed in the grid",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+          "ui_element": "Processes grid rows",
+          "test_data": "",
+          "expected_result": "Row shows Process Name = SOP_Process_Apr2026, Status = Draft"
+        },
+        {
+          "step_no": 11,
+          "action": "Select the newly created process and click the 'Activate' button",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+          "ui_element": "Checkbox next to SOP_Process_Apr2026, Activate button (blue)",
+          "test_data": "",
+          "expected_result": "Activation confirmation dialog appears"
+        },
+        {
+          "step_no": 12,
+          "action": "Confirm activation in the dialog",
+          "navigation_path": "Activate Sales and Operations Planning Process dialog",
+          "ui_element": "Confirm button",
+          "test_data": "",
+          "expected_result": "Process status changes to 'Active' and a success toast message 'Sales and Operations Planning Process activated successfully' is shown"
+        },
+        {
+          "step_no": 13,
+          "action": "Refresh the page and verify the status update",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+          "ui_element": "Processes grid rows",
+          "test_data": "",
+          "expected_result": "Process SOP_Process_Apr2026 now shows Status = Active"
+        }
+      ],
+      "expected_final_outcome": "Sales and Operations Planning process 'SOP_Process_Apr2026' is successfully created, saved as Draft, activated, and appears with Status = Active in the Maintain Sales and Operations Planning Process list",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Maintain Sales and Operations Planning Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Sales and Operations Planning Input - Forecast",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Planner role assigned",
+        "Product PROD-001 and Location Warehouse A are already defined in the system",
+        "Planning horizon Q3 2026 is active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: planner_user, password: ********",
+          "expected_result": "Home page loads and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Sales and Operations Planning Inputs",
+          "navigation_path": "Navigator > Supply Chain Planning > Sales and Operations Planning > Manage Sales and Operations Planning Inputs",
+          "ui_element": "Manage Sales and Operations Planning Inputs link",
+          "test_data": "",
+          "expected_result": "The 'Manage Sales and Operations Planning Inputs' page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to add a new input",
+          "navigation_path": "Navigator > Supply Chain Planning > Sales and Operations Planning > Manage Sales and Operations Planning Inputs",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "A blank 'Create Sales and Operations Planning Input' form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required input details",
+          "navigation_path": "Navigator > Supply Chain Planning > Sales and Operations Planning > Manage Sales and Operations Planning Inputs > Create Input Form",
+          "ui_element": "Planning Horizon dropdown, Product dropdown, Location dropdown, Input Type dropdown, Value field",
+          "test_data": "Planning Horizon: Q3 2026; Product: PROD-001; Location: Warehouse A; Input Type: Forecast; Value: 5000",
+          "expected_result": "All fields accept the entered data without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new input record",
+          "navigation_path": "Navigator > Supply Chain Planning > Sales and Operations Planning > Manage Sales and Operations Planning Inputs > Create Input Form",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Record is saved and the user is returned to the inputs list with a confirmation toast 'Input created successfully'"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created input appears in the inputs grid",
+          "navigation_path": "Navigator > Supply Chain Planning > Sales and Operations Planning > Manage Sales and Operations Planning Inputs",
+          "ui_element": "Inputs grid (row columns: Planning Horizon, Product, Location, Input Type, Value, Status)",
+          "test_data": "",
+          "expected_result": "A row exists with Planning Horizon = Q3 2026, Product = PROD-001, Location = Warehouse A, Input Type = Forecast, Value = 5000, Status = Submitted"
+        }
+      ],
+      "expected_final_outcome": "A new forecast input for product PROD-001 at Warehouse A for Q3 2026 is successfully created, saved, and displayed in the Manage Sales and Operations Planning Inputs list with correct values and status",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Planning Inputs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Run Sales & Operations Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Supply Chain Planner' and is assigned to the appropriate security profile",
+        "Item master data for SKU12345 exists and is active",
+        "Forecast data for SKU12345 for 2024 is uploaded"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud using valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Sales and Operations Plans",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Plans",
+          "ui_element": "Navigator search box and menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Sales and Operations Plans' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new plan",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Plans",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "The 'Create Sales and Operations Plan' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter plan details and confirm creation",
+          "navigation_path": "Create Sales and Operations Plan Dialog",
+          "ui_element": "Plan Name field, Planning Horizon dropdown, Planning Version dropdown, OK button",
+          "test_data": "Plan Name: SOP_Test_Plan_001; Planning Horizon: Jan 2024 - Dec 2024; Planning Version: V1",
+          "expected_result": "A new Sales and Operations Plan named SOP_Test_Plan_001 appears in the plans list with status 'Draft'"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the newly created plan and add a planned sales quantity",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Plans > SOP_Test_Plan_001 > Plan Details",
+          "ui_element": "\"Add Row\" button in the grid",
+          "test_data": "Item: SKU12345; Period: Jan 2024; Planned Sales Qty: 500",
+          "expected_result": "A new row is added to the grid showing Item SKU12345, Period Jan 2024, Planned Sales Qty 500"
+        },
+        {
+          "step_no": 6,
+          "action": "Run the plan to generate the S&OP recommendation",
+          "navigation_path": "Plan Details page",
+          "ui_element": "\"Run\" button",
+          "test_data": "",
+          "expected_result": "The system processes the plan and updates the plan status to 'Completed'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the plan status and displayed quantities",
+          "navigation_path": "Plan Details page",
+          "ui_element": "Status label, Grid values",
+          "test_data": "",
+          "expected_result": "Plan status shows 'Completed' and the Planned Sales Qty for SKU12345 in Jan 2024 remains 500"
+        },
+        {
+          "step_no": 8,
+          "action": "Save any changes and close the plan",
+          "navigation_path": "Plan Details page",
+          "ui_element": "\"Save\" button, \"Close\" button",
+          "test_data": "",
+          "expected_result": "All changes are persisted and the user is returned to the plans list"
+        }
+      ],
+      "expected_final_outcome": "The Sales and Operations Plan SOP_Test_Plan_001 is successfully created, executed, and shows the correct planned sales quantity with a final status of 'Completed'",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Plans",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Manage Sales and Operations Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Simulate Sales and Operations Plan Changes - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Role: Supply Chain Planning Manager",
+        "User is logged into Oracle Fusion Cloud environment",
+        "An active S&OP plan (e.g., 'FY2026 Q3 Plan') exists with baseline data",
+        "Forecast scenario 'Q3 Forecast Increase 10%' is defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: scp_manager, password: ********",
+          "expected_result": "User is authenticated and landing page (Home) is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the S&OP plan to be simulated",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Manage S&OP Plans",
+          "ui_element": "S&OP Plans list",
+          "test_data": "Select plan named 'FY2026 Q3 Plan'",
+          "expected_result": "Plan details page for 'FY2026 Q3 Plan' is opened"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Simulate Plan Changes dialog",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Manage S&OP Plans > FY2026 Q3 Plan",
+          "ui_element": "Simulate Plan Changes button (icon)",
+          "test_data": "",
+          "expected_result": "Simulation Options dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Specify simulation parameters",
+          "navigation_path": "Simulation Options dialog",
+          "ui_element": "Forecast Scenario dropdown, Simulation Start Date field, Simulation End Date field, Include Supply Constraints checkbox",
+          "test_data": "Forecast Scenario: Q3 Forecast Increase 10%; Start Date: 2026-07-01; End Date: 2026-09-30; Include Supply Constraints: checked",
+          "expected_result": "Parameters are entered and validated without errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Execute the simulation",
+          "navigation_path": "Simulation Options dialog",
+          "ui_element": "Run Simulation button",
+          "test_data": "",
+          "expected_result": "Progress indicator starts and simulation runs"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify simulation results",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > S&OP Plan Simulation Results",
+          "ui_element": "Results grid showing 'Planned Supply', 'Planned Demand', 'Variance'",
+          "test_data": "",
+          "expected_result": "Results grid displays updated demand values reflecting a 10% increase for the selected period; variance columns show expected differences"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the simulation outcome",
+          "navigation_path": "S&OP Plan Simulation Results page",
+          "ui_element": "Save Simulation button",
+          "test_data": "",
+          "expected_result": "Simulation is saved, status changes to 'Simulated', and a confirmation message 'Simulation saved successfully' appears"
+        }
+      ],
+      "expected_final_outcome": "The Sales and Operations Plan is successfully simulated with the specified forecast scenario, resulting in updated demand figures, and the simulation is saved without errors.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Simulate Sales and Operations Plan Changes",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Simulate Sales and Operations Plan Changes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Sales and Operations Plan - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Supply Chain Planner' role",
+        "Baseline demand forecast and supply plan data loaded for the selected planning horizon",
+        "Access to Oracle Fusion Cloud environment with valid credentials"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Sales and Operations Plan page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Sales and Operations Planning > Analyze Sales and Operations Plan",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Analyze Sales and Operations Plan page opens"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Planning Horizon",
+          "navigation_path": "Analyze Sales and Operations Plan > Planning Horizon dropdown",
+          "ui_element": "Planning Horizon dropdown list",
+          "test_data": "Q1 2025",
+          "expected_result": "Planning Horizon is set to Q1 2025"
+        },
+        {
+          "step_no": 4,
+          "action": "Select Version",
+          "navigation_path": "Analyze Sales and Operations Plan > Version dropdown",
+          "ui_element": "Version dropdown list",
+          "test_data": "Forecast v1",
+          "expected_result": "Version is set to Forecast v1"
+        },
+        {
+          "step_no": 5,
+          "action": "Select Organization",
+          "navigation_path": "Analyze Sales and Operations Plan > Organization dropdown",
+          "ui_element": "Organization dropdown list",
+          "test_data": "North America Distribution",
+          "expected_result": "Organization is set to North America Distribution"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Run Analysis' button",
+          "navigation_path": "Analyze Sales and Operations Plan > Run Analysis button",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "The system starts processing the S&OP analysis; a progress indicator appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the analysis completes successfully",
+          "navigation_path": "Analyze Sales and Operations Plan > Results grid",
+          "ui_element": "Results grid displaying S&OP metrics",
+          "test_data": "",
+          "expected_result": "Status column shows 'Completed' and no error messages are displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate key KPI values against expected baseline",
+          "navigation_path": "Analyze Sales and Operations Plan > Results grid > KPI columns",
+          "ui_element": "KPI cells (e.g., Forecast Quantity, Supply Quantity, Gap)",
+          "test_data": "Expected Forecast Quantity: 125,000 units; Expected Supply Quantity: 120,000 units; Expected Gap: 5,000 units",
+          "expected_result": "Displayed KPI values match the expected numbers"
+        }
+      ],
+      "expected_final_outcome": "Sales and Operations Plan analysis runs without errors and presents accurate KPI results for the selected horizon, version, and organization",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Supply Chain Planning > Manage Sales and Operations Planning > Analyze Sales and Operations Plan",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Sales and Operations Planning > Analyze Sales and Operations Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

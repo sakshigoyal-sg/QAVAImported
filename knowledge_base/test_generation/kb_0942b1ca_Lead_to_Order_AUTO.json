@@ -1,0 +1,293 @@
+{
+  "kb_id": "0942b1ca-0d36-44fb-9d1f-71c931b73582",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:38:24.056561+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:38:24.056602+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "contracts",
+    "customer",
+    "l3_gap_closure",
+    "lead to order",
+    "leads",
+    "manage",
+    "pursue",
+    "sales"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Pursue Leads and Opportunities > Manage Sales Revenue"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Pursue Leads and Opportunities > Manage Sales Competitive Information"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Pursue Leads and Opportunities > Leverage Sales References"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Pursue Leads and Opportunities > Connect Marketing & Sales Funnel"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Pursue Leads and Opportunities > Realize Retargeting Programs"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Pursue Leads and Opportunities > Track Live Lead Behavior"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Pursue Leads and Opportunities > Handover Marketing Qualified Leads to Sales"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Manage Customer Contracts > Approve Customer Contract"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Manage Customer Contracts > Monitor Customer Contract"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Sales Revenue for Pursued Lead Opportunity",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Manager role and access to Sales > Opportunities and Sales > Revenue work areas",
+        "Lead opportunity exists in 'Qualified' stage with name 'ACME Corp - Q4 Expansion'",
+        "Revenue Management feature is enabled in the Fusion environment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: valid_user, password: valid_password",
+          "expected_result": "User is authenticated and the Fusion home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Opportunities work area",
+          "navigation_path": "Navigator > Sales > Opportunities > Manage Sales Opportunities",
+          "ui_element": "Opportunities work area landing page",
+          "test_data": "",
+          "expected_result": "The 'Manage Sales Opportunities' page is displayed with a list of opportunities"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific lead opportunity",
+          "navigation_path": "Navigator > Sales > Opportunities > Manage Sales Opportunities",
+          "ui_element": "Search bar at top of the page",
+          "test_data": "Opportunity Name = ACME Corp - Q4 Expansion",
+          "expected_result": "The opportunity record appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the opportunity record",
+          "navigation_path": "Navigator > Sales > Opportunities > Opportunity Details",
+          "ui_element": "Opportunity Name hyperlink",
+          "test_data": "",
+          "expected_result": "Opportunity Details page opens showing summary, activities, and related tabs"
+        },
+        {
+          "step_no": 5,
+          "action": "Pursue the lead by clicking the Pursue button",
+          "navigation_path": "Opportunity Details > Actions > Pursue Lead",
+          "ui_element": "Pursue button located in the Action Bar",
+          "test_data": "",
+          "expected_result": "Opportunity status changes to 'Pursuing' and the Revenue Forecast tab becomes enabled"
+        },
+        {
+          "step_no": 6,
+          "action": "Navigate to the Manage Sales Revenue work area",
+          "navigation_path": "Navigator > Sales > Revenue > Manage Sales Revenue",
+          "ui_element": "Revenue work area landing page",
+          "test_data": "",
+          "expected_result": "The 'Manage Sales Revenue' page is displayed with existing revenue lines (if any)"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the Create button to add a new revenue line",
+          "navigation_path": "Manage Sales Revenue > Create Revenue",
+          "ui_element": "Create button in the Action Bar",
+          "test_data": "",
+          "expected_result": "The 'Create Revenue Line' page opens"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter required revenue line details",
+          "navigation_path": "Manage Sales Revenue > Create Revenue",
+          "ui_element": "Revenue Name, Amount, Currency, Forecast Category, Expected Close Date fields",
+          "test_data": "Revenue Name: Q4 Expansion Revenue; Amount: 50000; Currency: USD; Forecast Category: Commit; Expected Close Date: 2024-12-31",
+          "expected_result": "All fields are populated and validation passes"
+        },
+        {
+          "step_no": 9,
+          "action": "Save the new revenue line",
+          "navigation_path": "Manage Sales Revenue > Create Revenue",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Revenue line is saved and appears in the revenue list with status 'Committed'"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify that the opportunity's forecast amount reflects the newly created revenue line",
+          "navigation_path": "Navigator > Sales > Opportunities > Opportunity Details",
+          "ui_element": "Forecast Amount field on the Summary tab",
+          "test_data": "",
+          "expected_result": "Forecast amount shows an increase by $50,000 and matches the revenue line amount"
+        }
+      ],
+      "expected_final_outcome": "Revenue line is successfully created for the pursued lead opportunity and the opportunity forecast updates accordingly, confirming end\u2011to\u2011end functionality of Manage Sales Revenue",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Sales > Pursue Leads and Opportunities > Manage Sales Revenue",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Manage Sales Revenue"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Revenue Schedule for Approved Customer Contract",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Sales Manager role",
+        "An approved Customer Contract (e.g., Contract No. CC-1001) exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: sales.manager@example.com, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Contracts work area",
+          "navigation_path": "Navigator > Sales > Contracts > Manage Customer Contracts",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Customer Contracts page is displayed with a list of contracts"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the approved contract",
+          "navigation_path": "Navigator > Sales > Contracts > Manage Customer Contracts",
+          "ui_element": "Search bar, Contract Number field, Go button",
+          "test_data": "Contract Number: CC-1001",
+          "expected_result": "The contract CC-1001 appears in the result grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract record",
+          "navigation_path": "Navigator > Sales > Contracts > Manage Customer Contracts",
+          "ui_element": "Contract number link in result grid",
+          "test_data": "",
+          "expected_result": "Contract details page opens in a new tab showing Overview, Terms, etc."
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Revenue tab",
+          "navigation_path": "Contract Details > Revenue",
+          "ui_element": "Revenue tab",
+          "test_data": "",
+          "expected_result": "Revenue sub\u2011page is displayed with existing revenue schedules (if any) and an Add button"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Add Revenue Schedule",
+          "navigation_path": "Contract Details > Revenue",
+          "ui_element": "Add button (green plus icon)",
+          "test_data": "",
+          "expected_result": "Add Revenue Schedule dialog opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter revenue schedule information",
+          "navigation_path": "Contract Details > Revenue > Add Revenue Schedule dialog",
+          "ui_element": "Start Date, End Date, Quantity, Unit Price, Revenue Type fields, Save button",
+          "test_data": "Start Date: 2024-10-01, End Date: 2024-12-31, Quantity: 100, Unit Price: 150.00, Revenue Type: Subscription",
+          "expected_result": "All mandatory fields accept the data without validation errors"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the revenue schedule",
+          "navigation_path": "Contract Details > Revenue > Add Revenue Schedule dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Dialog closes and the new revenue schedule row appears in the Revenue list"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate the newly created revenue schedule",
+          "navigation_path": "Contract Details > Revenue",
+          "ui_element": "Revenue schedule row in grid",
+          "test_data": "",
+          "expected_result": "Row shows Start Date 2024-10-01, End Date 2024-12-31, Quantity 100, Unit Price 150.00, Revenue Type Subscription"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify contract status remains Approved and total contract revenue updates",
+          "navigation_path": "Contract Details > Overview",
+          "ui_element": "Contract Status field, Total Revenue field",
+          "test_data": "",
+          "expected_result": "Contract Status = Approved; Total Revenue reflects added schedule (e.g., $15,000) in the Overview section"
+        }
+      ],
+      "expected_final_outcome": "Revenue schedule is successfully added to the approved customer contract, displayed correctly in the Revenue tab, and contract total revenue is updated without altering contract status",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Sales > Manage Customer Contracts > Manage Customer Contract Revenue",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Manage Customer Contract Revenue"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

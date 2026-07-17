@@ -1,0 +1,273 @@
+{
+  "kb_id": "9f71e4aa-eb3e-495a-a7b1-54f6356e0415",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:17:04.617323+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:17:04.617337+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "chain",
+    "define",
+    "environment",
+    "l3_gap_closure",
+    "manage",
+    "manufacturing",
+    "plan to produce",
+    "planning",
+    "production",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Order Promising > Generate Available to Promise Plan"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Order Promising > Promise Orders"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Generate Supply Chain Planning Intelligence"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Analyze Supply Chain Planning > Analyze Supply Chain Planning Performance"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Enterprise Quality > Collect Quality Inspection Results"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Enterprise Quality > Manage Quality Events"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Setups"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Processes"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Production > Define Manufacturing Environment > Define Manufacturing Materials"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Activate Order Promising Rule",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the role 'Supply Chain Planning Manager' and has login credentials",
+        "Inventory location WH1 and product category 'Electronics' exist in the system",
+        "Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password, then click 'Sign In'",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and redirected to the home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Order Promising Rules work area",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Order Promising > Order Promising Rules",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Order Promising Rules' page loads displaying existing rules and a 'Create' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new rule",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Order Promising > Order Promising Rules",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "The 'Create Order Promising Rule' page appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter basic rule information",
+          "navigation_path": "Create Order Promising Rule",
+          "ui_element": "Rule Name field, Description field",
+          "test_data": "Rule Name: AutoPromisingRule_01, Description: Baseline test rule for order promising",
+          "expected_result": "Both fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Define rule criteria for location, product category and lead time",
+          "navigation_path": "Create Order Promising Rule > Criteria tab",
+          "ui_element": "Add Criteria button, Location field, Product Category field, Lead Time field",
+          "test_data": "Location: WH1, Product Category: Electronics, Lead Time (Days): 5",
+          "expected_result": "A new criteria row is added with the specified values and the row is validated without errors"
+        },
+        {
+          "step_no": 6,
+          "action": "Set rule priority and enable the rule",
+          "navigation_path": "Create Order Promising Rule > General tab",
+          "ui_element": "Priority dropdown, Status toggle",
+          "test_data": "Priority: 10, Status: Enabled",
+          "expected_result": "Priority shows '10' and status toggle is set to 'Enabled'"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the rule",
+          "navigation_path": "Create Order Promising Rule",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "A confirmation toast 'Order Promising Rule saved successfully' appears and the user returns to the rule list"
+        },
+        {
+          "step_no": 8,
+          "action": "Search for the newly created rule and verify its status",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Order Promising > Order Promising Rules",
+          "ui_element": "Search box, Rule list columns",
+          "test_data": "Search term: AutoPromisingRule_01",
+          "expected_result": "Rule 'AutoPromisingRule_01' is listed with Status = 'Active' and Priority = '10'"
+        }
+      ],
+      "expected_final_outcome": "The new Order Promising Rule 'AutoPromisingRule_01' is created, saved, and appears as an active rule in the Order Promising Rules list",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Order Promising > Manage Order Promising Rules"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Outsourced Operation in Manufacturing Environment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Manufacturing Manager' assigned",
+        "Supplier record for the outsourcing partner exists and is active",
+        "Manufacturing Environment has been defined (e.g., Plant, Work Center) with at least one operation"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username / Password fields and Sign In button",
+          "test_data": "Username: mm_manager; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Define Manufacturing Environment work area",
+          "navigation_path": "Navigator > Production > Define Manufacturing Environment > Manage Manufacturing Environments",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "Manage Manufacturing Environments page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select an existing manufacturing environment to edit",
+          "navigation_path": "Manage Manufacturing Environments",
+          "ui_element": "Environment Name hyperlink (e.g., 'Plant A')",
+          "test_data": "",
+          "expected_result": "Edit Manufacturing Environment page opens for the selected environment"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the 'Operation Outsourcing' tab",
+          "navigation_path": "Edit Manufacturing Environment > Tabs > Operation Outsourcing",
+          "ui_element": "Tab label 'Operation Outsourcing'",
+          "test_data": "",
+          "expected_result": "Operation Outsourcing grid is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Create' button to add a new outsourced operation",
+          "navigation_path": "Operation Outsourcing tab",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Operation Outsourcing dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required details for the outsourced operation",
+          "navigation_path": "Create Operation Outsourcing dialog",
+          "ui_element": "Fields: Operation, Outsource To, Effective Start Date, Effective End Date, Remarks",
+          "test_data": "Operation: Assembly; Outsource To: Supplier XYZ; Effective Start Date: 2026-08-01; Effective End Date: 2027-07-31; Remarks: 'Annual outsourcing contract'",
+          "expected_result": "All entered values are accepted and displayed in the respective fields"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the new outsourced operation",
+          "navigation_path": "Create Operation Outsourcing dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The dialog closes and the new record appears in the Operation Outsourcing grid with status 'Active'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the outsourced operation is correctly linked to the selected manufacturing environment",
+          "navigation_path": "Operation Outsourcing grid",
+          "ui_element": "Record row for 'Assembly' operation",
+          "test_data": "",
+          "expected_result": "Record shows correct Operation, Supplier, dates, and status"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "The manufacturing environment now includes an outsourced operation with all details correctly saved and visible, confirming successful setup of operation outsourcing.",
+      "tc_id": "GAP-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "l2_process": "Production > Define Manufacturing Environment > Set Up Operation Outsourcing",
+      "taxonomy_l3": [
+        "Plan to Produce > Production > Define Manufacturing Environment > Set Up Operation Outsourcing"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

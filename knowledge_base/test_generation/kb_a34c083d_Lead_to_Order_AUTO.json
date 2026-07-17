@@ -1,0 +1,273 @@
+{
+  "kb_id": "a34c083d-025a-4687-a43d-9d38aaa82219",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:31:49.860319+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:31:49.860349+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "compensation",
+    "incentive",
+    "l3_gap_closure",
+    "lead to order",
+    "manage",
+    "negotiations",
+    "sales",
+    "seller",
+    "subscriptions"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Manage Seller Negotiations > Evaluate Seller Negotiation"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Manage Seller Negotiations > Manage Seller Negotiation Lifecycle"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Manage Incentive Compensation > Monitor Performance and Review Incentive Results"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Manage Incentive Compensation > Manage Incentive Disputes"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Analyze Sales > Analyze Sales Performance"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Manage Subscriptions > Create Subscription"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Manage Subscriptions > Validate and Approve Subscription"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Manage Subscriptions > Activate Subscription"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Manage Subscriptions > Amend Subscription"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Manage Subscriptions > Renew Subscription"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create, Approve and Close Seller Negotiation (Positive Flow)",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Sales Manager role is available",
+        "Seller record (Seller ID: S12345) exists and is active",
+        "Product catalog with at least one product linked to the seller is available",
+        "Approval hierarchy for Seller Negotiations is configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid Sales Manager credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields + Sign In button",
+          "test_data": "Username: sales.manager@example.com, Password: ******",
+          "expected_result": "User is authenticated and directed to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Seller Negotiations work area",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Seller Negotiations page is displayed with list view"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new negotiation",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "New Seller Negotiation entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory negotiation details and save",
+          "navigation_path": "Create Seller Negotiation",
+          "ui_element": "Fields: Negotiation Name, Seller, Effective Date, End Date, Negotiation Type, Currency, Total Amount",
+          "test_data": "Negotiation Name: AUTO_NEG_2024_07, Seller: S12345, Effective Date: 2024-07-20, End Date: 2025-07-20, Negotiation Type: Standard, Currency: USD, Total Amount: 50000",
+          "expected_result": "Negotiation record is saved and appears in the list with Status = 'Draft'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the newly created negotiation and click 'Submit for Approval'",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Submit for Approval button on the action bar",
+          "test_data": "",
+          "expected_result": "Submit for Approval dialog opens; after confirming, negotiation status changes to 'Pending Approval'"
+        },
+        {
+          "step_no": 6,
+          "action": "Log out and log in as a user with Approver role",
+          "navigation_path": "Oracle Fusion Cloud Home > User Icon > Sign Out",
+          "ui_element": "User icon and Sign Out option",
+          "test_data": "Username: approver.user@example.com, Password: ******",
+          "expected_result": "Approver user is logged in and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 7,
+          "action": "Navigate to the pending seller negotiation and approve it",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Approve button on the action bar for the selected record",
+          "test_data": "",
+          "expected_result": "Negotiation status updates to 'Approved' and a notification confirming approval is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the approved negotiation and click 'Close Negotiation'",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "Close Negotiation button on the action bar",
+          "test_data": "",
+          "expected_result": "Negotiation status changes to 'Closed' and the record is locked for further edits"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the closed negotiation appears with final status and correct amount",
+          "navigation_path": "Navigator > Sales > Manage Seller Negotiations > Manage Seller Negotiations",
+          "ui_element": "List view columns: Negotiation Name, Status, Total Amount",
+          "test_data": "",
+          "expected_result": "Negotiation 'AUTO_NEG_2024_07' shows Status = 'Closed' and Total Amount = 50000 USD"
+        }
+      ],
+      "expected_final_outcome": "Seller negotiation is successfully created, approved, and closed with correct data; no errors are encountered and the final status is 'Closed'.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Sales > Manage Seller Negotiations > Manage Seller Negotiation Lifecycle",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Seller Negotiations > Manage Seller Negotiation Lifecycle"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Import Trading Community Information - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Trading Community Manager' role and 'Import Trading Community Information' task permission",
+        "CSV file prepared in the required Fusion template format and stored in a network location accessible from the test machine",
+        "Test environment is Oracle Fusion Cloud Production or Sandbox with no pending TCI import jobs"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: test.user@mycompany.com, Password: ********",
+          "expected_result": "User is authenticated and the Home page (Navigator) is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Import Trading Community Information task",
+          "navigation_path": "Navigator > Sales > Acquire Trading Community Information > Import Trading Community Information",
+          "ui_element": "Navigator menu links",
+          "test_data": "",
+          "expected_result": "The 'Import Trading Community Information' page is displayed with the import wizard"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new import job",
+          "navigation_path": "Navigator > Sales > Acquire Trading Community Information > Import Trading Community Information",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "A file upload dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Upload the prepared CSV file",
+          "navigation_path": "Navigator > Sales > Acquire Trading Community Information > Import Trading Community Information",
+          "ui_element": "Choose File button",
+          "test_data": "C:\\TestData\\TCI_Import_Sample.csv",
+          "expected_result": "The selected file name is displayed next to the upload control"
+        },
+        {
+          "step_no": 5,
+          "action": "Map the source columns to Fusion TCI fields if prompted",
+          "navigation_path": "Navigator > Sales > Acquire Trading Community Information > Import Trading Community Information > Field Mapping",
+          "ui_element": "Field Mapping grid rows",
+          "test_data": "Map 'First Name' \u2192 'Person.FirstName', 'Last Name' \u2192 'Person.LastName', 'Email' \u2192 'Person.EmailAddress', etc.",
+          "expected_result": "All required fields are correctly mapped and no validation errors are shown"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Validate' button to run pre\u2011import validation",
+          "navigation_path": "Navigator > Sales > Acquire Trading Community Information > Import Trading Community Information",
+          "ui_element": "Validate button",
+          "test_data": "",
+          "expected_result": "A validation success message appears (e.g., 'File validation completed successfully')"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Import' button to start the load process",
+          "navigation_path": "Navigator > Sales > Acquire Trading Community Information > Import Trading Community Information",
+          "ui_element": "Import button",
+          "test_data": "",
+          "expected_result": "A progress indicator shows the import job running and a final success message appears (e.g., 'Import completed successfully. 1 record(s) created.')"
+        },
+        {
+          "step_no": 8,
+          "action": "Search for the newly imported trading community record using the Global Search",
+          "navigation_path": "Navigator > Global Search",
+          "ui_element": "Search bar",
+          "test_data": "Search term: 'John Doe' (or any unique identifier from the CSV)",
+          "expected_result": "The imported Trading Community record appears in the search results and opens to display correct details"
+        }
+      ],
+      "expected_final_outcome": "Trading Community Information is imported without errors, the new party record is created and visible in the system with all data matching the source CSV file",
+      "tc_id": "GAP-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "l2_process": "Sales > Acquire Trading Community Information > Import Trading Community Information",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Acquire Trading Community Information > Import Trading Community Information"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

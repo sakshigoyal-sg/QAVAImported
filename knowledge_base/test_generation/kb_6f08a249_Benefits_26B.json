@@ -71,7 +71,11 @@
           "expected_result": "Enrollment submitted \u2014 benefit deductions will apply from next payroll run"
         }
       ],
-      "expected_result": "Enrollment submitted \u2014 benefit deductions will apply from next payroll run"
+      "expected_result": "Enrollment submitted \u2014 benefit deductions will apply from next payroll run",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Initiate New Hire Employee Benefits"
+      ]
     },
     {
       "tc_id": "BEN-002",
@@ -111,7 +115,11 @@
           "expected_result": "Coverage updated \u2014 new premium deduction effective from next period"
         }
       ],
-      "expected_result": "Coverage updated \u2014 new premium deduction effective from next period"
+      "expected_result": "Coverage updated \u2014 new premium deduction effective from next period",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Self-Assigned Life Event",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events W/O Employee Enrollment Opportunity"
+      ]
     }
   ]
 }

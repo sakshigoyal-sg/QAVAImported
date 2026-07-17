@@ -71,7 +71,11 @@
           "expected_result": "Journal posted \u2014 Marketing Expense balance increased by 5000"
         }
       ],
-      "expected_result": "Journal posted \u2014 Marketing Expense balance increased by 5000"
+      "expected_result": "Journal posted \u2014 Marketing Expense balance increased by 5000",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Record to Report > Financial Control > Manage Direct Taxes > Prepare Tax Journal Entry"
+      ]
     },
     {
       "tc_id": "GL-002",
@@ -105,7 +109,11 @@
           "expected_result": "Sep-2026 status: Open"
         }
       ],
-      "expected_result": "Sep-2026 status: Open"
+      "expected_result": "Sep-2026 status: Open",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Close Receivables Accounting Period",
+        "Record to Report > Financial Control > Manage Revenue > Close Revenue Accounting Period"
+      ]
     },
     {
       "tc_id": "GL-003",
@@ -127,7 +135,11 @@
           "expected_result": "Error: Period Jul-2026 is closed \u2014 posting not permitted. User redirected to select an open period"
         }
       ],
-      "expected_result": "Error: Period Jul-2026 is closed \u2014 posting not permitted. User redirected to select an open period"
+      "expected_result": "Error: Period Jul-2026 is closed \u2014 posting not permitted. User redirected to select an open period",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Post Job Requisitions"
+      ]
     }
   ]
 }

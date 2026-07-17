@@ -1,0 +1,170 @@
+{
+  "kb_id": "2316dc39-4a1e-424b-804d-eaa6caf39a3a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:48:37.271017+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:48:37.271045+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounts",
+    "auto",
+    "collections",
+    "l3_gap_closure",
+    "logistics",
+    "manage",
+    "management",
+    "materials",
+    "order to cash",
+    "receivable",
+    "receivables"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Receivables > Manage Collections > Manage Collections Policies"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Receivables > Manage Collections > Identify Delinquencies"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Receivables > Manage Collections > Manage Customer Data"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Receivables > Manage Collections > Process Collections Payments"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Receivables > Manage Collections > Process Collections Promises"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Receivables > Manage Accounts Receivable Balances > Manage Inquiries"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Receivables > Manage Accounts Receivable Balances > Archive and Purge Accounts Receivable"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Materials Management and Logistics > Manage Warehouse Administration > Define Picking and Storage Location Logic"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Materials Management and Logistics > Manage Warehouse Administration > Define Labor Resources and Task Types"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Materials Management and Logistics > Manage Warehouse Labor > Define Engineered Labor Standards"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Process Collections Promise for Outstanding Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role assigned",
+        "Customer ABC Corp has an outstanding invoice INV1001 with balance $1,000",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: test.user, password: ********",
+          "expected_result": "User is directed to the Home page without errors"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Process Collections Promises page",
+          "navigation_path": "Navigator > Receivables > Manage Collections > Process Collections Promises",
+          "ui_element": "Process Collections Promises link",
+          "test_data": "",
+          "expected_result": "Process Collections Promises page loads with Search panel visible"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the outstanding invoice",
+          "navigation_path": "Process Collections Promises > Search",
+          "ui_element": "Invoice Number search field, Search button",
+          "test_data": "Invoice Number: INV1001",
+          "expected_result": "Invoice INV1001 appears in the results grid with status 'Open'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the Enter Promise form for the invoice",
+          "navigation_path": "Process Collections Promises > Results Grid > Actions",
+          "ui_element": "Result row selector, Enter Promise button",
+          "test_data": "",
+          "expected_result": "Enter Promise dialog opens displaying fields for Promise Date, Amount, Reason"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter promise details",
+          "navigation_path": "Enter Promise dialog",
+          "ui_element": "Promise Date field, Promise Amount field, Reason dropdown",
+          "test_data": "Promise Date: 2026-08-01, Promise Amount: 1000, Reason: Financial Difficulty",
+          "expected_result": "All entered values are accepted and no validation errors appear"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the collection promise",
+          "navigation_path": "Enter Promise dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Promise is saved, dialog closes, and the invoice row now shows Status 'Promise Recorded'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the promise record in the collection list",
+          "navigation_path": "Process Collections Promises > Search",
+          "ui_element": "Invoice Number search field, Search button, Status column",
+          "test_data": "Invoice Number: INV1001",
+          "expected_result": "Invoice INV1001 appears with Status 'Promise Recorded' and the Promise Date of 2026-08-01 displayed"
+        }
+      ],
+      "expected_final_outcome": "The collection promise for invoice INV1001 is successfully recorded, the invoice status updates to 'Promise Recorded', and the promise details are visible in the Manage Collections view",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Receivables > Manage Collections > Process Collections Promises",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Collections > Process Collections Promises"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

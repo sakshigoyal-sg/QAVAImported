@@ -71,7 +71,11 @@
           "expected_result": "PDF generated and emailed to CFO and Finance Director"
         }
       ],
-      "expected_result": "PDF generated and emailed to CFO and Finance Director"
+      "expected_result": "PDF generated and emailed to CFO and Finance Director",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Analyze Asset Lifecycle Management > Generate Asset Lifecycle Management Intelligence",
+        "Hire to Retire > Applicant Lifecycle > Analyze Recruiting > Generate Recruiting Intelligence"
+      ]
     },
     {
       "tc_id": "FREP-002",
@@ -105,7 +109,11 @@
           "expected_result": "No anomalies found \u2014 all accounts as expected"
         }
       ],
-      "expected_result": "No anomalies found \u2014 all accounts as expected"
+      "expected_result": "No anomalies found \u2014 all accounts as expected",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Create and Manage Staffing Schedules > Balance Schedule",
+        "Order to Cash > Receivables > Manage Accounts Receivable Balances > Adjust Customer Balances"
+      ]
     }
   ]
 }

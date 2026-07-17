@@ -737,66 +737,6 @@
       ]
     },
     {
-      "tc_name": "Create Product Definition",
-      "test_type": "Positive",
-      "priority": "P2",
-      "preconditions": [
-        "Valid login credentials",
-        "Product Management privileges"
-      ],
-      "steps": [
-        {
-          "step_no": 1,
-          "action": "Login to Oracle Fusion Cloud",
-          "navigation_path": "Oracle Fusion Cloud Login Page",
-          "ui_element": null,
-          "test_data": "valid username and password",
-          "expected_result": "Successful login"
-        },
-        {
-          "step_no": 2,
-          "action": "Navigate to Manage Product Definition",
-          "navigation_path": "Navigator > Product Management > Manage Product Commercialization > Manage Product Definition",
-          "ui_element": null,
-          "test_data": null,
-          "expected_result": "Manage Product Definition page displayed"
-        },
-        {
-          "step_no": 3,
-          "action": "Create new product definition",
-          "navigation_path": null,
-          "ui_element": "New",
-          "test_data": "sample product definition data",
-          "expected_result": "New product definition created"
-        },
-        {
-          "step_no": 4,
-          "action": "Enter product definition details",
-          "navigation_path": null,
-          "ui_element": "Product Definition fields",
-          "test_data": "sample product definition details",
-          "expected_result": "Product definition details entered"
-        },
-        {
-          "step_no": 5,
-          "action": "Save product definition",
-          "navigation_path": null,
-          "ui_element": "Save",
-          "test_data": null,
-          "expected_result": "Product definition saved successfully"
-        }
-      ],
-      "expected_final_outcome": "A new product definition is created and saved successfully",
-      "tc_id": "GAP-1e90-011",
-      "scenario_id": "GAP-11",
-      "requirement_id": "GAP-11",
-      "source": "l3_gap_closure",
-      "l2_process": "Product Management > Manage Product Commercialization > Manage Product Definition",
-      "taxonomy_l3": [
-        "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Definition"
-      ]
-    },
-    {
       "tc_name": "Assess Product Readiness",
       "test_type": "Positive",
       "priority": "P2",
@@ -854,66 +794,6 @@
       "l2_process": "Product Management > Manage Product Commercialization > Manage Product Readiness",
       "taxonomy_l3": [
         "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Readiness"
-      ]
-    },
-    {
-      "tc_name": "Plan Product Launch",
-      "test_type": "Positive",
-      "priority": "P2",
-      "preconditions": [
-        "Valid login credentials",
-        "Product Management privileges"
-      ],
-      "steps": [
-        {
-          "step_no": 1,
-          "action": "Login to Oracle Fusion Cloud",
-          "navigation_path": "Oracle Fusion Cloud Login Page",
-          "ui_element": null,
-          "test_data": "valid username and password",
-          "expected_result": "Successful login"
-        },
-        {
-          "step_no": 2,
-          "action": "Navigate to Manage Product Launch",
-          "navigation_path": "Navigator > Product Management > Manage Product Commercialization > Manage Product Launch",
-          "ui_element": null,
-          "test_data": null,
-          "expected_result": "Manage Product Launch page displayed"
-        },
-        {
-          "step_no": 3,
-          "action": "Create new product launch plan",
-          "navigation_path": null,
-          "ui_element": "New",
-          "test_data": "sample product launch plan data",
-          "expected_result": "New product launch plan created"
-        },
-        {
-          "step_no": 4,
-          "action": "Enter product launch plan details",
-          "navigation_path": null,
-          "ui_element": "Product Launch Plan fields",
-          "test_data": "sample product launch plan details",
-          "expected_result": "Product launch plan details entered"
-        },
-        {
-          "step_no": 5,
-          "action": "Save product launch plan",
-          "navigation_path": null,
-          "ui_element": "Save",
-          "test_data": null,
-          "expected_result": "Product launch plan saved successfully"
-        }
-      ],
-      "expected_final_outcome": "A new product launch plan is created and saved successfully",
-      "tc_id": "GAP-1e90-013",
-      "scenario_id": "GAP-13",
-      "requirement_id": "GAP-13",
-      "source": "l3_gap_closure",
-      "l2_process": "Product Management > Manage Product Commercialization > Manage Product Launch",
-      "taxonomy_l3": [
-        "Product Lifecycle Management > Product Management > Manage Product Commercialization > Manage Product Launch"
       ]
     },
     {

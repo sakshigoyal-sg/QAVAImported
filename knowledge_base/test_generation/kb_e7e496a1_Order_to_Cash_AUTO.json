@@ -1,0 +1,969 @@
+{
+  "kb_id": "e7e496a1-20f0-469e-9f85-7a0e99940908",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:46:23.822658+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:46:23.822695+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "fulfillment",
+    "global",
+    "l3_gap_closure",
+    "landed",
+    "manage",
+    "order",
+    "order to cash"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Order Fulfillment > Manage Landed Costs > Analyze Landed Costs"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Order Fulfillment > Manage Landed Costs > Reconcile Landed Costs"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Order Fulfillment > Manage Global Trade > Manage International Freight Settlement"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Order Fulfillment > Manage Global Trade > Manage Export Process"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Order Fulfillment > Manage Global Trade > Manage Import Process"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Order Fulfillment > Manage Global Trade > Manage Tariff Data"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Order Fulfillment > Manage Global Trade > Manage Documentation Delivery"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Order Fulfillment > Manage Global Trade > Maintain Automated Export System Certification"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Order Fulfillment > Manage Global Trade > Manage Tariff License and Documentation Compliance"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Order Fulfillment > Manage Global Trade > Enforce International Commercial Terms"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Analyze Landed Costs for a Specific Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User with Role: Order Management Analyst is created and assigned.",
+        "Landed cost data is pre\u2011loaded for Order #ORD1001.",
+        "Oracle Fusion Cloud environment is up and accessible."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username, Password fields and Sign In button",
+          "test_data": "Username: analyst_user, Password: ********",
+          "expected_result": "User is authenticated and Landing page (Home) is displayed."
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Landed Costs work area.",
+          "navigation_path": "Navigator > Order Management > Manage Landed Costs",
+          "ui_element": "Navigator search box, Manage Landed Costs link",
+          "test_data": "",
+          "expected_result": "Manage Landed Costs work area opens."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Analyze Landed Costs' task.",
+          "navigation_path": "Navigator > Order Management > Manage Landed Costs > Analyze Landed Costs",
+          "ui_element": "Analyze Landed Costs tile",
+          "test_data": "",
+          "expected_result": "Analyze Landed Costs page is displayed with filter panel."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter filter criteria: Order Number = ORD1001 and Date Range = 01\u2011Jan\u20112024 to 31\u2011Jan\u20112024.",
+          "navigation_path": "Navigator > Order Management > Manage Landed Costs > Analyze Landed Costs",
+          "ui_element": "Order Number field, From Date field, To Date field, Search button",
+          "test_data": "Order Number: ORD1001; From Date: 01\u2011Jan\u20112024; To Date: 31\u2011Jan\u20112024",
+          "expected_result": "Filter criteria are accepted."
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Run Analysis' button.",
+          "navigation_path": "Navigator > Order Management > Manage Landed Costs > Analyze Landed Costs",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "System processes the request and displays a results grid."
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the results grid shows landed cost breakdown for Order ORD1001 including Freight, Duties, Taxes, and Other Charges.",
+          "navigation_path": "Navigator > Order Management > Manage Landed Costs > Analyze Landed Costs",
+          "ui_element": "Results grid columns: Cost Type, Amount, Currency",
+          "test_data": "",
+          "expected_result": "All cost components match the pre\u2011loaded data for ORD1001 and total landed cost is correctly calculated."
+        },
+        {
+          "step_no": 7,
+          "action": "Export the analysis to Excel and verify the exported file contains the same data.",
+          "navigation_path": "Navigator > Order Management > Manage Landed Costs > Analyze Landed Costs",
+          "ui_element": "Export to Excel icon",
+          "test_data": "",
+          "expected_result": "Excel file is downloaded and opens with identical landed cost rows and totals."
+        }
+      ],
+      "expected_final_outcome": "The Analyze Landed Costs feature successfully retrieves and displays accurate landed cost details for the specified order, and the export function preserves the data integrity.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Order Fulfillment > Manage Landed Costs > Analyze Landed Costs",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Landed Costs > Analyze Landed Costs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Reconcile Landed Cost for Purchase Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Role 'Order Fulfillment Manager'",
+        "Purchase Order PO12345 with landed cost lines exists and is in 'Submitted' status",
+        "Landed cost transaction for PO12345 has been posted"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Login Username field, Login Password field, Sign In button",
+          "test_data": "Username: order_manager, Password: ******",
+          "expected_result": "User lands on Home page and Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Reconcile Landed Costs page",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Landed Costs > Reconcile Landed Costs",
+          "ui_element": "Reconcile Landed Costs landing page",
+          "test_data": "N/A",
+          "expected_result": "Reconcile Landed Costs page loads displaying search criteria fields"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter search criteria to locate the landed cost record",
+          "navigation_path": "Reconcile Landed Costs page",
+          "ui_element": "Purchase Order Number field, Status dropdown",
+          "test_data": "Purchase Order Number: PO12345, Status: Submitted",
+          "expected_result": "Search returns the landed cost record for PO12345"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the landed cost record checkbox",
+          "navigation_path": "Search results grid",
+          "ui_element": "Checkbox next to the landed cost line",
+          "test_data": "Select the row with PO12345",
+          "expected_result": "Record is highlighted as selected"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Reconcile' button",
+          "navigation_path": "Search results grid > Action Bar",
+          "ui_element": "'Reconcile' button",
+          "test_data": "N/A",
+          "expected_result": "Reconcile dialog opens"
+        },
+        {
+          "step_no": 6,
+          "action": "In the Reconcile dialog, confirm the reconciliation details and click 'OK'",
+          "navigation_path": "Reconcile dialog",
+          "ui_element": "'OK' button",
+          "test_data": "N/A",
+          "expected_result": "System processes the reconciliation and updates the record"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the landed cost status changes to 'Reconciled'",
+          "navigation_path": "Reconcile Landed Costs page > Search results grid",
+          "ui_element": "Status column for PO12345",
+          "test_data": "N/A",
+          "expected_result": "Status column shows 'Reconciled' for the landed cost record"
+        },
+        {
+          "step_no": 8,
+          "action": "Logout of Oracle Fusion Cloud",
+          "navigation_path": "User icon > Sign Out",
+          "ui_element": "Sign Out option",
+          "test_data": "N/A",
+          "expected_result": "User is returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "Landed cost record for PO12345 is successfully reconciled and its status is updated to 'Reconciled', confirming correct functionality of the Reconcile Landed Costs process.",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Order Fulfillment > Manage Landed Costs > Reconcile Landed Costs",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Landed Costs > Reconcile Landed Costs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify International Freight Settlement",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to Role: Order Fulfillment Manager with Global Trade permission",
+        "Freight carrier and contract are configured in Global Trade",
+        "International sales order (e.g., SO12345) with shipping method 'Air' exists and is released to fulfillment",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: otf_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage International Freight Settlement",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage International Freight Settlement landing page is displayed with list of existing settlements"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new freight settlement",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
+          "ui_element": "Create button (icon + label)",
+          "test_data": "",
+          "expected_result": "Create International Freight Settlement dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the international sales order number",
+          "navigation_path": "Create International Freight Settlement dialog",
+          "ui_element": "Order Number field",
+          "test_data": "SO12345",
+          "expected_result": "Order number is accepted and order details are auto\u2011populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the freight carrier for the settlement",
+          "navigation_path": "Create International Freight Settlement dialog",
+          "ui_element": "Freight Carrier dropdown",
+          "test_data": "CarrierXYZ",
+          "expected_result": "CarrierXYZ is selected and carrier rates are loaded"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter the freight cost amount",
+          "navigation_path": "Create International Freight Settlement dialog",
+          "ui_element": "Freight Cost field",
+          "test_data": "1500.00",
+          "expected_result": "Freight cost is entered and displayed with correct currency (USD)"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the settlement currency",
+          "navigation_path": "Create International Freight Settlement dialog",
+          "ui_element": "Currency dropdown",
+          "test_data": "USD",
+          "expected_result": "Currency USD is selected"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Submit' to create the settlement",
+          "navigation_path": "Create International Freight Settlement dialog",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "System validates the data, creates the settlement record, and returns to the settlement list with a status of 'Submitted'"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for the newly created settlement using the order number",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
+          "ui_element": "Search bar and filter options",
+          "test_data": "SO12345",
+          "expected_result": "Settlement record appears with status 'Submitted', freight cost 1500.00 USD, and carrier CarrierXYZ"
+        },
+        {
+          "step_no": 10,
+          "action": "Open the settlement record and verify the details",
+          "navigation_path": "Results list > Settlement record row > View Details",
+          "ui_element": "Settlement Details page",
+          "test_data": "",
+          "expected_result": "All entered data (order number, carrier, cost, currency) are correctly displayed and no validation errors are shown"
+        },
+        {
+          "step_no": 11,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "International freight settlement for order SO12345 is created successfully with status 'Submitted', correct freight cost, carrier, and currency, and is visible in the settlement list.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Manage International Freight Settlement",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage International Freight Settlement"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Submit Export Process for Released Sales Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Oracle Fusion Cloud role: Order Management Super User with Global Trade access",
+        "Sales order SO12345 exists in 'Released' status",
+        "Export compliance configuration (Export Types, License Types, Destination Countries) is set up",
+        "Required export documents (e.g., CommercialInvoice_SO12345.pdf) are available in the local file system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: otadmin, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Export Process",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Export Process",
+          "ui_element": "Menu items in Navigator",
+          "test_data": "",
+          "expected_result": "Manage Export Process landing page is displayed with Search panel and list of existing export processes"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the released sales order",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Export Process",
+          "ui_element": "Search bar (Order Number field) and 'Search' button",
+          "test_data": "Order Number = SO12345",
+          "expected_result": "The sales order SO12345 appears in the search results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the sales order and click 'Create Export Process'",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Export Process",
+          "ui_element": "Checkbox next to SO12345 row and 'Create Export Process' button",
+          "test_data": "",
+          "expected_result": "The 'Create Export Process' dialog opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter export details and attach required documentation",
+          "navigation_path": "Create Export Process Dialog",
+          "ui_element": "Export Type dropdown, License Number field, Destination Country dropdown, Attach Document button",
+          "test_data": "Export Type = Temporary Export; License Number = LIC-98765; Destination Country = Germany; Document = CommercialInvoice_SO12345.pdf",
+          "expected_result": "All fields accept the supplied data and the document is listed under 'Attachments' once uploaded"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Submit for Review'",
+          "navigation_path": "Create Export Process Dialog",
+          "ui_element": "Submit for Review button",
+          "test_data": "",
+          "expected_result": "The dialog closes and a confirmation toast appears: 'Export Process submitted for review.'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the export process status",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Export Process",
+          "ui_element": "Search bar (Order Number) and status column in results grid",
+          "test_data": "Order Number = SO12345",
+          "expected_result": "The row for SO12345 shows Export Process Status = 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the submitted export process to confirm details",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Export Process",
+          "ui_element": "Order Number link (SO12345) in results grid",
+          "test_data": "",
+          "expected_result": "Export Process detail page opens displaying the entered export type, license number, destination country, and the attached Commercial Invoice"
+        }
+      ],
+      "expected_final_outcome": "Export process for sales order SO12345 is successfully created, all required export information is captured, the supporting document is attached, and the process status is set to 'Submitted' ready for compliance review.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Manage Export Process",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Export Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Approve Import Process for Purchase Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to role: Order Management Super User and Global Trade Manager",
+        "Supplier record \"ABC Supplies\" exists and is active",
+        "Purchase Order \"PO12345\" with at least one line is released",
+        "Customs duty rates are configured in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username & Password fields, Sign In button",
+          "test_data": "Username: otm_user, Password: ********",
+          "expected_result": "User is authenticated and landing on the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Import Process page.",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Import Process",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "Manage Import Process landing page is displayed with a list of existing imports."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to start a new import transaction.",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Import Process",
+          "ui_element": "Create button (icon + label) on the toolbar",
+          "test_data": "",
+          "expected_result": "The \"Create Import\" dialog opens with blank header fields."
+        },
+        {
+          "step_no": 4,
+          "action": "Enter header information and save.",
+          "navigation_path": "Create Import dialog > Header Tab",
+          "ui_element": "Import Type dropdown, Supplier lookup, Purchase Order lookup, Save button",
+          "test_data": "Import Type: Standard; Supplier: ABC Supplies; Purchase Order: PO12345",
+          "expected_result": "Import header is saved, a system-generated Import Number (e.g., IMP000123) appears, and the dialog closes."
+        },
+        {
+          "step_no": 5,
+          "action": "Add an import line for the PO line.",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Import Process > Import Number IMP000123 > Lines tab",
+          "ui_element": "Add Line button, PO Line lookup, Customs Duty Rate field, Quantity field, Unit Price field, Save button",
+          "test_data": "PO Line: PO12345-001; Customs Duty Rate: 5%; Quantity: 100; Unit Price: 20.00",
+          "expected_result": "Line is added to the grid showing calculated Customs Duty Amount (Quantity \u00d7 Unit Price \u00d7 Duty Rate = 100 \u00d7 20.00 \u00d7 5% = 100.00)."
+        },
+        {
+          "step_no": 6,
+          "action": "Submit the import for approval.",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Import Process > Import Number IMP000123",
+          "ui_element": "Submit button on the toolbar",
+          "test_data": "",
+          "expected_result": "Status field changes to \"Pending Approval\" and a confirmation message \"Import submitted for approval\" is displayed."
+        },
+        {
+          "step_no": 7,
+          "action": "Log out and log in as an approver (or use same user with approver role) to approve the import.",
+          "navigation_path": "Oracle Fusion Cloud Home page",
+          "ui_element": "User icon > Sign Out, then Sign In fields",
+          "test_data": "Username: otm_approver, Password: ********",
+          "expected_result": "Approver accesses the Home page."
+        },
+        {
+          "step_no": 8,
+          "action": "Navigate to pending imports, select the import, and click \"Approve\".",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Global Trade > Manage Import Process > Search tab > Filter: Status = Pending Approval",
+          "ui_element": "Search results grid, checkbox for IMP000123, Approve button",
+          "test_data": "",
+          "expected_result": "Import status changes to \"Approved\" and a confirmation toast \"Import approved successfully\" appears."
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the related purchase order line status reflects the approved import.",
+          "navigation_path": "Navigator > Procurement > Purchase Orders > Purchase Orders > PO12345 > Purchase Order Lines tab",
+          "ui_element": "Purchase Order Lines grid, column \"Import Status\"",
+          "test_data": "",
+          "expected_result": "The line PO12345-001 shows \"Import Status = Approved\" and the duty amount (100.00) is displayed in the \"Customs Duty\" column."
+        }
+      ],
+      "expected_final_outcome": "An import transaction is successfully created, submitted, and approved, resulting in the corresponding purchase order line reflecting an approved import status and calculated customs duty.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Manage Import Process",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Import Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Tariff Record in Manage Tariff Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Global Trade Manager role assigned",
+        "User is logged out of Oracle Fusion Cloud",
+        "No existing tariff with Tariff Code 'TEST001' in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: ot_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Tariff Data page",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage Tariff Data",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Tariff Data landing page is displayed with list of existing tariffs"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new tariff record",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage Tariff Data",
+          "ui_element": "Create button (icon with plus)",
+          "test_data": "",
+          "expected_result": "Create Tariff page opens with blank input fields"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter tariff details",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Create Tariff",
+          "ui_element": "Tariff Code field, Description field, Country field, HS Code field, Duty Rate field, Effective Start Date field, Effective End Date field",
+          "test_data": "Tariff Code: TEST001, Description: Test Tariff for Automation, Country: United States, HS Code: 8471.50, Duty Rate: 5.00, Effective Start Date: 2024-01-01, Effective End Date: 2024-12-31",
+          "expected_result": "All entered values are accepted and displayed in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new tariff record",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Create Tariff",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "System processes the entry and returns to the Manage Tariff Data list page"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created tariff using the Tariff Code",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Global Trade > Manage Tariff Data",
+          "ui_element": "Search bar, Filter field",
+          "test_data": "Filter: Tariff Code = TEST001",
+          "expected_result": "The tariff record 'TEST001' appears in the results with all details matching the input data"
+        }
+      ],
+      "expected_final_outcome": "New tariff record 'TEST001' is successfully created, saved, and visible in the Manage Tariff Data list with accurate details",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Manage Tariff Data",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Tariff Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Deliver Export Documentation for Shipped Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Global Trade Manager role",
+        "Sales Order SO12345 exists and is in Shipped status",
+        "Global Trade document templates configured for Commercial Invoice",
+        "Customer email address cust@example.com is populated on the order"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: globaltrade_user, Password: *****",
+          "expected_result": "User is authenticated and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Search for the sales order",
+          "navigation_path": "Navigator > Order Management > Order Management > Manage Orders",
+          "ui_element": "Search bar, Order Number field, Search button, Order result row",
+          "test_data": "Order Number: SO12345",
+          "expected_result": "Order SO12345 appears in the results list with status Shipped"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the order and navigate to Manage Documentation Delivery",
+          "navigation_path": "Navigator > Global Trade > Manage Documentation Delivery",
+          "ui_element": "Related Actions menu, Manage Documentation Delivery link",
+          "test_data": "",
+          "expected_result": "Manage Documentation Delivery page opens, showing any existing documentation records for Order SO12345"
+        },
+        {
+          "step_no": 4,
+          "action": "Click 'Create' to add a new documentation record",
+          "navigation_path": "Navigator > Global Trade > Manage Documentation Delivery",
+          "ui_element": "'Create' button",
+          "test_data": "",
+          "expected_result": "New Documentation Delivery form appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter required document details and attach file",
+          "navigation_path": "Navigator > Global Trade > Manage Documentation Delivery > Create Documentation Delivery",
+          "ui_element": "Document Type dropdown, Document Number field, Document Date picker, Attach File button",
+          "test_data": "Document Type: Commercial Invoice; Document Number: INV-12345; Document Date: 2026-07-15; Attach File: CommercialInvoice_SO12345.pdf",
+          "expected_result": "All fields accept the data and the file is displayed as attached"
+        },
+        {
+          "step_no": 6,
+          "action": "Specify delivery method and recipient",
+          "navigation_path": "Create Documentation Delivery page",
+          "ui_element": "Delivery Method dropdown, Email Recipient field",
+          "test_data": "Delivery Method: Email; Email Recipient: cust@example.com",
+          "expected_result": "Delivery method set to Email and recipient populated"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Deliver' to send the documentation",
+          "navigation_path": "Create Documentation Delivery page",
+          "ui_element": "'Deliver' button",
+          "test_data": "",
+          "expected_result": "System processes delivery, status changes to 'Delivered', and a confirmation message appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify documentation delivery status and audit log",
+          "navigation_path": "Navigator > Global Trade > Manage Documentation Delivery",
+          "ui_element": "Documentation list grid, Status column, Audit Log link",
+          "test_data": "Order Number: SO12345",
+          "expected_result": "The newly created record shows Status = Delivered, and audit log records show delivery event with timestamp"
+        }
+      ],
+      "expected_final_outcome": "Export documentation (Commercial Invoice) is successfully created, attached, and delivered via email, and the order's documentation delivery status shows Delivered.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Manage Documentation Delivery",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Documentation Delivery"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Automated Export System Certification",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Global Trade Administrator role assigned",
+        "User is logged out of the application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: gtrade_admin, Password: ********",
+          "expected_result": "User successfully logs in and lands on the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Global Trade work area.",
+          "navigation_path": "Navigator > Trade Management > Manage Global Trade",
+          "ui_element": "Navigator menu item 'Manage Global Trade'",
+          "test_data": "",
+          "expected_result": "Manage Global Trade landing page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to the Automated Export System Certification maintenance page.",
+          "navigation_path": "Manage Global Trade > Global Trade Configuration > Automated Export System Certification",
+          "ui_element": "Link labeled 'Maintain Automated Export System Certification'",
+          "test_data": "",
+          "expected_result": "Automated Export System Certification page opens showing the list of existing certifications."
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Create' button to add a new certification.",
+          "navigation_path": "Maintain Automated Export System Certification > New",
+          "ui_element": "Create button (plus icon) on the certification list toolbar",
+          "test_data": "",
+          "expected_result": "New certification entry form is displayed."
+        },
+        {
+          "step_no": 5,
+          "action": "Enter required certification details and save.",
+          "navigation_path": "Maintain Automated Export System Certification > New",
+          "ui_element": "Fields: Certification ID, Description, Effective Date, Expiration Date, Certification Status; Save button",
+          "test_data": "Certification ID: AES-001, Description: Standard AES Certification, Effective Date: 2024-01-01, Expiration Date: 2025-12-31, Certification Status: Active",
+          "expected_result": "All fields accept the data, validation passes, and the Save button becomes enabled."
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Save' button to persist the certification.",
+          "navigation_path": "Maintain Automated Export System Certification > New",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "The new certification is saved and appears in the certification list with status 'Active'."
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created certification to confirm it is listed.",
+          "navigation_path": "Maintain Automated Export System Certification",
+          "ui_element": "Search bar on the certification list page",
+          "test_data": "Search term: AES-001",
+          "expected_result": "Certification AES-001 is found in the list with the correct details and status."
+        }
+      ],
+      "expected_final_outcome": "Automated Export System Certification AES-001 is successfully created, saved, and displayed in the certification list, ready for use in export compliance processes.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Maintain Automated Export System Certification",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Maintain Automated Export System Certification"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Attach Tariff License with Documentation for an Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Order Management - Global Trade Manager' assigned.",
+        "An order (e.g., Order Number: SO12345) exists in Order Management with status 'Released'.",
+        "Tariff license type 'Import License' is configured in Global Trade setup.",
+        "Document template 'Certificate of Origin' is available in the system."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: globaltrade_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Tariff License and Documentation Compliance page.",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Global Trade > Manage Tariff License and Documentation Compliance",
+          "ui_element": "Global Trade Dashboard link",
+          "test_data": "",
+          "expected_result": "The 'Manage Tariff License and Documentation Compliance' page is displayed with a search banner."
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target order using its order number.",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Global Trade > Manage Tariff License and Documentation Compliance",
+          "ui_element": "Search Orders field > Search button",
+          "test_data": "Order Number: SO12345",
+          "expected_result": "Order SO12345 appears in the result grid."
+        },
+        {
+          "step_no": 4,
+          "action": "Select the order row and click the 'Add License' button.",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Global Trade > Manage Tariff License and Documentation Compliance",
+          "ui_element": "Add License button (toolbar)",
+          "test_data": "",
+          "expected_result": "The 'Create License' dialog opens."
+        },
+        {
+          "step_no": 5,
+          "action": "Enter license details and save.",
+          "navigation_path": "Create License dialog",
+          "ui_element": "License Type dropdown, License Number field, Issue Date picker, Expiration Date picker, Save button",
+          "test_data": "License Type: Import License; License Number: IL-2023-001; Issue Date: 2023-01-15; Expiration Date: 2025-01-14",
+          "expected_result": "License record is created and displayed in the License List for the order."
+        },
+        {
+          "step_no": 6,
+          "action": "Attach required documentation to the newly created license.",
+          "navigation_path": "License List > Select License IL-2023-001 > Actions > Add Document",
+          "ui_element": "Add Document button, Document Type dropdown, File Upload control, Upload button",
+          "test_data": "Document Type: Certificate of Origin; File: cert_origin.pdf",
+          "expected_result": "The document is uploaded and listed under the selected license with status 'Uploaded'."
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Save' button to finalize the license and attached documents.",
+          "navigation_path": "License Details page",
+          "ui_element": "Save button (footer)",
+          "test_data": "",
+          "expected_result": "License status changes to 'Active' and the attached document remains visible."
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the license appears in the License List with correct details and attached document.",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Global Trade > Manage Tariff License and Documentation Compliance",
+          "ui_element": "License List grid, Document column",
+          "test_data": "",
+          "expected_result": "License 'IL-2023-001' is listed with status 'Active' and the 'Certificate of Origin' document shows as attached."
+        }
+      ],
+      "expected_final_outcome": "The order SO12345 now has a valid Import License (IL-2023-001) attached along with required documentation, confirming successful execution of the Manage Tariff License and Documentation Compliance process.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Manage Tariff License and Documentation Compliance",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Manage Tariff License and Documentation Compliance"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Enforce International Commercial Terms on Sales Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Role: Order Management Specialist with permission to Manage Global Trade",
+        "Trade Management feature is enabled in Setup and Maintenance",
+        "A Sales Order (e.g., SO12345) already exists with at least one line item and status = 'Approved'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: otc_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Order Management work area",
+          "navigation_path": "Navigator > Order Management > Order Management > Dashboard",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Order Management Dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the 'Search Orders' task",
+          "navigation_path": "Navigator > Order Management > Orders > Search Orders",
+          "ui_element": "Search Orders task link",
+          "test_data": "",
+          "expected_result": "Search Orders page appears with search criteria fields"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the sales order created in preconditions",
+          "navigation_path": "Search Orders page",
+          "ui_element": "Order Number search field, Search button",
+          "test_data": "Order Number = SO12345",
+          "expected_result": "Order SO12345 appears in the results list"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the order details page",
+          "navigation_path": "Search Results > Order Number column",
+          "ui_element": "SO12345 link",
+          "test_data": "",
+          "expected_result": "Order Details page for SO12345 is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Navigate to the 'Manage Global Trade' tab",
+          "navigation_path": "Order Details page > Tabs > Manage Global Trade",
+          "ui_element": "Manage Global Trade tab",
+          "test_data": "",
+          "expected_result": "Manage Global Trade pane is shown with trade actions"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the 'Enforce International Commercial Terms' action",
+          "navigation_path": "Manage Global Trade pane > Actions",
+          "ui_element": "Enforce International Commercial Terms button",
+          "test_data": "",
+          "expected_result": "Enforce International Commercial Terms dialog opens"
+        },
+        {
+          "step_no": 8,
+          "action": "Choose an Incoterm and verify auto\u2011populated fields",
+          "navigation_path": "Enforce International Commercial Terms dialog",
+          "ui_element": "Incoterm dropdown, Freight Terms fields",
+          "test_data": "Incoterm = CIF (Cost, Insurance, Freight)",
+          "expected_result": "Incoterm field shows CIF and related fields (e.g., Destination, Currency) are auto\u2011populated"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Apply' to enforce the selected Incoterm",
+          "navigation_path": "Enforce International Commercial Terms dialog",
+          "ui_element": "Apply button",
+          "test_data": "",
+          "expected_result": "Dialog closes and a confirmation message 'International Commercial Terms applied successfully' appears"
+        },
+        {
+          "step_no": 10,
+          "action": "Validate that the Incoterm is reflected on the order line",
+          "navigation_path": "Order Details page > Lines tab",
+          "ui_element": "Incoterm column for line item",
+          "test_data": "",
+          "expected_result": "Incoterm column displays 'CIF' for the relevant line item"
+        }
+      ],
+      "expected_final_outcome": "International Commercial Terms (CIF) are successfully enforced on the sales order SO12345, displayed on the order line, and a confirmation message confirms the action",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Order Fulfillment > Manage Global Trade > Enforce International Commercial Terms",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Global Trade > Enforce International Commercial Terms"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

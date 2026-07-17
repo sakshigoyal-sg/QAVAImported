@@ -1,0 +1,1054 @@
+{
+  "kb_id": "fe2a92bd-f8dc-4584-96a7-03f39c3bccdb",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:30:19.944577+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:30:19.944604+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "employee",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "separations",
+    "time"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 13,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 13,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Employee Lifecycle > Manage Separations > Voluntary Resignation"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Employee Lifecycle > Manage Separations > Retirement"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Employee Lifecycle > Manage Separations > End Contingent Worker Placement"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Employee Lifecycle > Manage Separations > End Nonworker Relationship"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Employee Lifecycle > Manage Time and Labor > Report Time"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Employee Lifecycle > Manage Time and Labor > Transfer Time"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Employee Lifecycle > Manage Time and Labor > Approve Time"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create Voluntary Resignation for Active Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is logged into Oracle Fusion Cloud with HR Manager role",
+        "Active employee record exists (e.g., Employee ID 100123) in the system",
+        "Employee is assigned to a valid organization and has no pending separations"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: hr_manager_user, password: ******",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Separations work area",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Separations",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Separations landing page is displayed with the 'Create Separation' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create Separation' button",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Separations > Create Separation",
+          "ui_element": "Create Separation button",
+          "test_data": "",
+          "expected_result": "The 'Create Separation' page appears showing the employee search field"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the employee using Employee ID",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Separations > Create Separation",
+          "ui_element": "Employee Search field, Search button",
+          "test_data": "Employee ID: 100123",
+          "expected_result": "Employee record 100123 appears in the search results"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the employee record and click 'Next'",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Separations > Create Separation",
+          "ui_element": "Employee result row, Next button",
+          "test_data": "",
+          "expected_result": "The 'Separation Details' form is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Choose Separation Type as 'Voluntary Resignation'",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Separations > Separation Details",
+          "ui_element": "Separation Type dropdown",
+          "test_data": "Voluntary Resignation",
+          "expected_result": "Voluntary Resignation is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter the Resignation Effective Date",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Separations > Separation Details",
+          "ui_element": "Effective Date field (calendar picker)",
+          "test_data": "2024-08-15",
+          "expected_result": "Effective Date is populated with 2024-08-15"
+        },
+        {
+          "step_no": 8,
+          "action": "Provide a Reason for Resignation",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Separations > Separation Details",
+          "ui_element": "Reason dropdown",
+          "test_data": "Career Change",
+          "expected_result": "Reason 'Career Change' is selected"
+        },
+        {
+          "step_no": 9,
+          "action": "Upload Resignation Letter (optional) and add Comments",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Separations > Separation Details",
+          "ui_element": "Attachment upload control, Comments text area",
+          "test_data": "Attachment: resignation_letter.pdf, Comments: 'Employee voluntarily resigns for personal reasons.'",
+          "expected_result": "Attachment is attached and comments are saved"
+        },
+        {
+          "step_no": 10,
+          "action": "Click the 'Submit' button to finalize the separation",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Separations > Separation Details",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Separation created successfully' appears and user is returned to the Manage Separations overview"
+        },
+        {
+          "step_no": 11,
+          "action": "Search for the employee again to verify the separation status",
+          "navigation_path": "Navigator > My Workforce > Employee Management > Manage Employees > Search",
+          "ui_element": "Employee Search field, Search button",
+          "test_data": "Employee ID: 100123",
+          "expected_result": "Employee record is displayed with Status = 'Resigned' and Separation Type = 'Voluntary Resignation'"
+        }
+      ],
+      "expected_final_outcome": "The active employee 100123 is successfully processed with a voluntary resignation; the system records the separation with the correct effective date, reason, and status updates to 'Resigned', and the separation can be reported in HR analytics.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Employee Lifecycle > Manage Separations > Voluntary Resignation",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Voluntary Resignation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Terminate Employee Work Relationship - Valid Termination",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee with ID 123456 exists and is in Active status",
+        "User has HR Specialist role with access to Manage Separations",
+        "System clock set to business date 2023-12-01"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: HRUser, password: P@ssw0rd",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Separations",
+          "navigation_path": "Navigator > Workforce Management > Employee Management > Manage Separations",
+          "ui_element": "Navigator menu, Manage Separations link",
+          "test_data": "",
+          "expected_result": "Manage Separations landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee to be terminated",
+          "navigation_path": "Manage Separations > Search",
+          "ui_element": "Employee Name/Number field, Search button",
+          "test_data": "Employee ID: 123456",
+          "expected_result": "Employee record appears in the search results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the employee's record from the results",
+          "navigation_path": "Search Results > Employee Record",
+          "ui_element": "Employee link (ID 123456)",
+          "test_data": "",
+          "expected_result": "Employee profile page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate termination process",
+          "navigation_path": "Employee Profile > Actions > Terminate",
+          "ui_element": "Terminate button",
+          "test_data": "",
+          "expected_result": "Terminate Employee dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter termination details",
+          "navigation_path": "Terminate Employee Dialog",
+          "ui_element": "Termination Date field, Reason dropdown, Last Working Day field, Severance Pay checkbox",
+          "test_data": "Termination Date: 2023-12-31, Reason: Voluntary Resignation, Last Working Day: 2023-12-31, Severance Pay: No",
+          "expected_result": "All fields accept input; no validation errors are shown"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the termination",
+          "navigation_path": "Terminate Employee Dialog",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Confirmation message displayed and employee status changes to 'Terminated'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify employee status is updated",
+          "navigation_path": "Employee Profile",
+          "ui_element": "Employment Status field",
+          "test_data": "",
+          "expected_result": "Employment Status shows 'Terminated' and termination date matches 2023-12-31"
+        },
+        {
+          "step_no": 9,
+          "action": "Confirm related pending tasks are closed",
+          "navigation_path": "Navigator > Workforce Management > Task Management > My Tasks",
+          "ui_element": "Task list filter, Task entries",
+          "test_data": "Filter: Employee ID 123456",
+          "expected_result": "No active tasks remain for the terminated employee"
+        }
+      ],
+      "expected_final_outcome": "Employee work relationship is successfully terminated, status updated to 'Terminated' with correct termination details recorded, and all pending HR tasks for the employee are closed",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Terminate Employee Work Relationship"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Retirement Separation for Active Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Active employee record exists with Employee ID 'E12345'",
+        "User has HR Manager role with permission to create separations",
+        "Retirement reason code (RET) is configured in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: hr_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Employee Management",
+          "navigation_path": "Navigator > Workforce Management > Employee Management > Employee Management",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Employee Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee to be retired",
+          "navigation_path": "Employee Management > Search",
+          "ui_element": "Search box, Search button",
+          "test_data": "Employee ID: E12345",
+          "expected_result": "Employee record with ID E12345 appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the employee's profile",
+          "navigation_path": "Employee Management > Search Results > Employee ID link",
+          "ui_element": "Employee ID hyperlink",
+          "test_data": "",
+          "expected_result": "Employee Details page opens showing Personal, Job, and Compensation tabs"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the 'Separation' tab",
+          "navigation_path": "Employee Details > Separation",
+          "ui_element": "Separation tab",
+          "test_data": "",
+          "expected_result": "Separation related actions (Create Separation button) are visible"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Create Separation' button",
+          "navigation_path": "Employee Details > Separation",
+          "ui_element": "Create Separation button",
+          "test_data": "",
+          "expected_result": "Create Separation dialog/form is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Select Reason code for retirement",
+          "navigation_path": "Create Separation dialog > Reason field",
+          "ui_element": "Reason dropdown",
+          "test_data": "RET \u2013 Retirement",
+          "expected_result": "Reason field is set to 'RET \u2013 Retirement'"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter Separation Date",
+          "navigation_path": "Create Separation dialog > Separation Date field",
+          "ui_element": "Separation Date calendar picker",
+          "test_data": "2024-12-31",
+          "expected_result": "Separation Date is populated with 31-Dec-2024"
+        },
+        {
+          "step_no": 9,
+          "action": "Enter Retirement Date (if separate field exists)",
+          "navigation_path": "Create Separation dialog > Retirement Date field",
+          "ui_element": "Retirement Date calendar picker",
+          "test_data": "2024-12-31",
+          "expected_result": "Retirement Date is populated with 31-Dec-2024"
+        },
+        {
+          "step_no": 10,
+          "action": "Provide optional Retirement Reason details",
+          "navigation_path": "Create Separation dialog > Reason Details field",
+          "ui_element": "Reason Details text area",
+          "test_data": "Employee opting for full retirement after 30 years of service.",
+          "expected_result": "Reason Details are entered"
+        },
+        {
+          "step_no": 11,
+          "action": "Submit the retirement separation",
+          "navigation_path": "Create Separation dialog > Submit button",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "System validates input and creates a separation record; a confirmation toast 'Separation created successfully' appears"
+        },
+        {
+          "step_no": 12,
+          "action": "Verify employee status changes to 'Retired'",
+          "navigation_path": "Employee Details > Summary tab",
+          "ui_element": "Employee Status field",
+          "test_data": "",
+          "expected_result": "Employee Status shows 'Retired' and Separation Status shows 'Completed'"
+        }
+      ],
+      "expected_final_outcome": "Retirement separation is successfully created for employee E12345, employee status updates to Retired, and all related HR processes (e.g., benefits termination) are triggered.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Employee Lifecycle > Manage Separations > Retirement",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Retirement"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "End Contingent Worker Placement - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with HR Specialist role and has access to Manage Separations",
+        "An active contingent worker placement exists (Worker ID: CW12345) in the system",
+        "Termination reason \"Project Completed\" is configured in the Reason Code list"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr.specialist@example.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Manage Separations work area",
+          "navigation_path": "Navigator > Workforce Management > My Workforce > Manage Separations",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The Manage Separations page is displayed with the Search bar and a blank results grid"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the active contingent worker placement",
+          "navigation_path": "Navigator > Workforce Management > My Workforce > Manage Separations",
+          "ui_element": "Search box (Worker ID field)",
+          "test_data": "Worker ID: CW12345",
+          "expected_result": "The results grid shows one record for Worker ID CW12345 with Status = \"Active\""
+        },
+        {
+          "step_no": 4,
+          "action": "Select the placement record",
+          "navigation_path": "Navigator > Workforce Management > My Workforce > Manage Separations",
+          "ui_element": "Results grid row checkbox",
+          "test_data": "",
+          "expected_result": "The row is highlighted and the Actions button becomes enabled"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose End Placement",
+          "navigation_path": "Navigator > Workforce Management > My Workforce > Manage Separations",
+          "ui_element": "Actions button > End Placement menu item",
+          "test_data": "",
+          "expected_result": "The End Placement dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter termination details and submit",
+          "navigation_path": "Navigator > Workforce Management > My Workforce > Manage Separations > End Placement Dialog",
+          "ui_element": "Termination Date field, Termination Reason dropdown, Comments field, Submit button",
+          "test_data": "Termination Date: <today's date>, Termination Reason: Project Completed, Comments: End of project contract",
+          "expected_result": "A confirmation toast message \"Placement ended successfully\" appears and the dialog closes"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the placement status",
+          "navigation_path": "Navigator > Workforce Management > My Workforce > Manage Separations",
+          "ui_element": "Results grid",
+          "test_data": "",
+          "expected_result": "The record for Worker ID CW12345 now shows Status = \"Ended\" and End Date matches the entered termination date"
+        }
+      ],
+      "expected_final_outcome": "The contingent worker placement is successfully ended with status updated to \"Ended\" and all related termination data stored correctly",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Employee Lifecycle > Manage Separations > End Contingent Worker Placement",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > End Contingent Worker Placement"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "End Nonworker Relationship - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Specialist role assigned",
+        "Nonworker employee record exists and is active (e.g., Employee ID 9999)",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: HRUser, Password: ********",
+          "expected_result": "User is logged in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator",
+          "navigation_path": "Home > Navigator",
+          "ui_element": "Navigator icon",
+          "test_data": "",
+          "expected_result": "Navigator pane expands showing available functional areas"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Separations",
+          "navigation_path": "Navigator > Workforce Management > Employee Lifecycle > Manage Separations",
+          "ui_element": "Manage Separations link",
+          "test_data": "",
+          "expected_result": "Manage Separations landing page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the nonworker employee",
+          "navigation_path": "Manage Separations > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Employee ID: 9999",
+          "expected_result": "Employee record appears in results with status 'Active'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select End Nonworker Relationship action",
+          "navigation_path": "Manage Separations > Search Results > Employee Record",
+          "ui_element": "Actions menu > End Nonworker Relationship",
+          "test_data": "",
+          "expected_result": "End Nonworker Relationship page opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter separation details and submit",
+          "navigation_path": "End Nonworker Relationship page",
+          "ui_element": "Effective Date field, Termination Reason dropdown, Comments field, Submit button",
+          "test_data": "Effective Date: Today\u2019s date, Termination Reason: Contract Completed, Comments: N/A",
+          "expected_result": "Confirmation message 'Nonworker relationship ended successfully' is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Close confirmation and verify employee status",
+          "navigation_path": "Confirmation dialog",
+          "ui_element": "Close button",
+          "test_data": "",
+          "expected_result": "User returns to Manage Separations page; the employee no longer appears as an active nonworker"
+        }
+      ],
+      "expected_final_outcome": "The nonworker employee\u2019s relationship is terminated, a separation record is created, and the employee status changes to 'Terminated' with no active nonworker relationships remaining",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Employee Lifecycle > Manage Separations > End Nonworker Relationship",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > End Nonworker Relationship"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Reverse Termination for an Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee with ID E12345 has been terminated in the system.",
+        "User has HR Specialist role with access to Manage Separations.",
+        "Oracle Fusion Cloud environment is accessible."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Fusion landing page."
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Employee page.",
+          "navigation_path": "Navigator > Workforce Structures > Person Management > Worker > Manage Employee",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Employee page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the terminated employee.",
+          "navigation_path": "Manage Employee > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Employee ID: E12345",
+          "expected_result": "Employee record with ID E12345 appears in the results list."
+        },
+        {
+          "step_no": 4,
+          "action": "Open the employee's profile.",
+          "navigation_path": "Manage Employee > Results > Employee Name link",
+          "ui_element": "Employee Name hyperlink",
+          "test_data": "",
+          "expected_result": "Employee profile page opens."
+        },
+        {
+          "step_no": 5,
+          "action": "Navigate to the Employment Actions tab.",
+          "navigation_path": "Employee Profile > Employment Actions",
+          "ui_element": "Employment Actions tab",
+          "test_data": "",
+          "expected_result": "List of employment actions, including the termination record, is displayed."
+        },
+        {
+          "step_no": 6,
+          "action": "Select the termination action to reverse.",
+          "navigation_path": "Employment Actions > Action List",
+          "ui_element": "Termination action row checkbox",
+          "test_data": "",
+          "expected_result": "Termination action row is selected."
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Reverse' button.",
+          "navigation_path": "Employment Actions > Action List > Toolbar",
+          "ui_element": "Reverse button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears."
+        },
+        {
+          "step_no": 8,
+          "action": "Confirm the reversal.",
+          "navigation_path": "Confirmation Dialog",
+          "ui_element": "Yes button",
+          "test_data": "",
+          "expected_result": "The system processes the reversal and displays a success message: 'Termination reversed successfully.'"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the termination record is no longer present.",
+          "navigation_path": "Employment Actions > Action List",
+          "ui_element": "Action List grid",
+          "test_data": "",
+          "expected_result": "The previously terminated action is removed from the list."
+        },
+        {
+          "step_no": 10,
+          "action": "Check the employee's current employment status.",
+          "navigation_path": "Employee Profile > Summary",
+          "ui_element": "Employment Status field",
+          "test_data": "",
+          "expected_result": "Employment Status displays 'Active'."
+        }
+      ],
+      "expected_final_outcome": "The termination for employee E12345 is successfully reversed, the termination record is removed, and the employee's status is updated to Active with no pending termination transactions.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Employee Lifecycle > Manage Separations > Reverse or Correct Termination",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Separations > Reverse or Correct Termination"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Validate Time and Labor Profile with Rule",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HR Manager role with 'Manage Time and Labor' privilege",
+        "Employee record exists in the system",
+        "Time and Labor functional setup is enabled"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: hr_manager_user, password: ********",
+          "expected_result": "Landing page (Home) is displayed and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Time and Labor work area",
+          "navigation_path": "Navigator > Time and Labor > Setup and Maintenance",
+          "ui_element": "Navigator menu, Time and Labor link",
+          "test_data": "",
+          "expected_result": "Setup and Maintenance landing page for Time and Labor is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the task 'Manage Time and Labor Profiles and Rules' and open it",
+          "navigation_path": "Setup and Maintenance > Search",
+          "ui_element": "Search box, Task result list",
+          "test_data": "Task name: Manage Time and Labor Profiles and Rules",
+          "expected_result": "Task page with list of existing Time and Labor profiles is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Create' button to start a new profile",
+          "navigation_path": "Setup and Maintenance > Manage Time and Labor Profiles and Rules > Create",
+          "ui_element": "Create button (green + icon)",
+          "test_data": "",
+          "expected_result": "New profile entry form appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter mandatory profile details and save",
+          "navigation_path": "Create Profile Form",
+          "ui_element": "Profile Name field, Description field, Save button",
+          "test_data": "Profile Name: AUTO_Test_Profile_01, Description: Automated test profile",
+          "expected_result": "Profile is saved and appears in the profile list with status 'Inactive'"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the newly created profile and navigate to the 'Rules' tab",
+          "navigation_path": "Setup and Maintenance > Manage Time and Labor Profiles and Rules > Profile Details > Rules tab",
+          "ui_element": "Profile record, Rules tab",
+          "test_data": "",
+          "expected_result": "Rules sub\u2011grid is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Add' button to define a new rule",
+          "navigation_path": "Profile Details > Rules tab > Add Rule",
+          "ui_element": "Add button (plus icon) in Rules sub\u2011grid",
+          "test_data": "",
+          "expected_result": "Rule entry form is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter rule information and save",
+          "navigation_path": "Add Rule Form",
+          "ui_element": "Rule Name field, Effective Date field, Frequency field, Save button",
+          "test_data": "Rule Name: AUTO_Rule_01, Effective Date: Today's date, Frequency: Daily",
+          "expected_result": "Rule is saved and displayed in the Rules sub\u2011grid linked to the profile"
+        },
+        {
+          "step_no": 9,
+          "action": "Activate the profile by clicking the 'Activate' button",
+          "navigation_path": "Profile Details > Activate button",
+          "ui_element": "Activate button (green play icon)",
+          "test_data": "",
+          "expected_result": "Profile status changes to 'Active' and a confirmation message appears"
+        },
+        {
+          "step_no": 10,
+          "action": "Return to the profile list and verify the new profile and rule are present",
+          "navigation_path": "Setup and Maintenance > Manage Time and Labor Profiles and Rules",
+          "ui_element": "Profile list grid, Search filter",
+          "test_data": "Search by Profile Name: AUTO_Test_Profile_01",
+          "expected_result": "Profile appears with status 'Active' and the associated rule AUTO_Rule_01 is listed under its Rules column"
+        }
+      ],
+      "expected_final_outcome": "A new Time and Labor profile with the defined rule is successfully created, activated, and visible in the profile list, confirming that the Manage Time and Labor Profiles and Rules process works as expected.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Maintain Time and Labor Profiles and Rules"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Report Weekly Time Card",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record exists with active employment status",
+        "Employee is assigned the 'Time Reporter' role",
+        "Current payroll period is open for time entry",
+        "Time and Labor module is enabled for the enterprise"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: jdoe@example.com; Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the time entry work area",
+          "navigation_path": "Navigator > Time and Labor > Enter Time",
+          "ui_element": "Enter Time tile",
+          "test_data": "",
+          "expected_result": "Enter Time page is displayed with a 'Create' button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new time card",
+          "navigation_path": "Navigator > Time and Labor > Enter Time",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New time card entry form opens in 'Draft' mode"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the work week for which time will be reported",
+          "navigation_path": "Navigator > Time and Labor > Enter Time > New Time Card",
+          "ui_element": "Week selector dropdown",
+          "test_data": "Week of 07/10/2023 to 07/16/2023",
+          "expected_result": "Week dates are populated and the Daily Hours grid is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter daily working hours",
+          "navigation_path": "Navigator > Time and Labor > Enter Time > New Time Card",
+          "ui_element": "Daily Hours grid rows (Monday through Sunday)",
+          "test_data": "Monday: 8; Tuesday: 8; Wednesday: 8; Thursday: 8; Friday: 8; Saturday: 0; Sunday: 0",
+          "expected_result": "Each day's hours are accepted and total hours (40) are calculated"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a description for the time entry (optional)",
+          "navigation_path": "Navigator > Time and Labor > Enter Time > New Time Card",
+          "ui_element": "Notes field",
+          "test_data": "Project XYZ \u2013 Development work",
+          "expected_result": "Notes are saved with the time entry"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the completed time card for approval",
+          "navigation_path": "Navigator > Time and Labor > Enter Time > New Time Card",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears with the message 'Time Card submitted successfully' and the card status changes to 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the submitted time card appears in the 'Submitted' tab",
+          "navigation_path": "Navigator > Time and Labor > Enter Time > Submitted",
+          "ui_element": "Submitted time cards list",
+          "test_data": "",
+          "expected_result": "The newly submitted time card for week 07/10/2023\u201107/16/2023 is listed with status 'Submitted'"
+        }
+      ],
+      "expected_final_outcome": "The employee successfully records and submits a weekly time card, which is stored with status 'Submitted' and ready for manager approval",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Employee Lifecycle > Manage Time and Labor > Report Time",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Report Time"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Transfer Time for Employee between Open Periods",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Time Manager security role",
+        "Employee (ID: 12345) has posted hours in source period (2023-07) and target period (2023-08) is open",
+        "Oracle Fusion Cloud environment is accessible and user is logged out"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: time.manager@company.com, password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Transfer Time page",
+          "navigation_path": "Navigator > Workforce Management > Time and Labor > Transfer Time",
+          "ui_element": "Transfer Time link",
+          "test_data": "",
+          "expected_result": "Transfer Time page is displayed with the Transfer Time form"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee to transfer time for",
+          "navigation_path": "Transfer Time > Search",
+          "ui_element": "Employee Search box, Search button",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "Employee record appears in the result list"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the source timecard period",
+          "navigation_path": "Transfer Time > From Period dropdown",
+          "ui_element": "From Period dropdown list",
+          "test_data": "2023-07 (July 2023)",
+          "expected_result": "Source period is selected and its posted hours are displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the target timecard period",
+          "navigation_path": "Transfer Time > To Period dropdown",
+          "ui_element": "To Period dropdown list",
+          "test_data": "2023-08 (August 2023)",
+          "expected_result": "Target period is selected and ready to receive transferred hours"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter hours to transfer",
+          "navigation_path": "Transfer Time > Hours field",
+          "ui_element": "Hours to Transfer textbox",
+          "test_data": "8.0",
+          "expected_result": "Entered value is accepted (numeric, \u2264 available hours in source period)"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the Transfer button",
+          "navigation_path": "Transfer Time > Transfer button",
+          "ui_element": "Transfer button",
+          "test_data": "",
+          "expected_result": "System processes the transfer and shows a confirmation dialog"
+        },
+        {
+          "step_no": 8,
+          "action": "Confirm the transfer on the dialog",
+          "navigation_path": "Transfer Time > Confirmation dialog",
+          "ui_element": "Yes button",
+          "test_data": "",
+          "expected_result": "Success message displayed: \"Time transfer completed successfully\""
+        },
+        {
+          "step_no": 9,
+          "action": "Verify source period hours are reduced",
+          "navigation_path": "Navigator > Workforce Management > Time and Labor > Review Timecards",
+          "ui_element": "Employee timecard \u2013 Source period",
+          "test_data": "",
+          "expected_result": "Source period now shows 8 fewer hours (original hours minus transferred hours)"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify target period hours are increased",
+          "navigation_path": "Navigator > Workforce Management > Time and Labor > Review Timecards",
+          "ui_element": "Employee timecard \u2013 Target period",
+          "test_data": "",
+          "expected_result": "Target period now shows 8 additional hours"
+        }
+      ],
+      "expected_final_outcome": "The specified hours are successfully transferred from the source period to the target period, source and target timecards reflect the correct hour balances, and a success confirmation is logged in the audit trail.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Employee Lifecycle > Manage Time and Labor > Transfer Time",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Transfer Time"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Approve Employee Time Entry - Manager Approval",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee has submitted a weekly time entry for the current pay period and it is pending manager approval",
+        "Manager user (e.g., mgr_user) has the role 'Time Management Approver' assigned",
+        "Test environment is Oracle Fusion Cloud HRMS reachable via web browser"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: mgr_user, Password: ********",
+          "expected_result": "User is authenticated and the Fusion Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Time Management work area",
+          "navigation_path": "Home > Navigator > Workforce Structures > Time Management",
+          "ui_element": "Navigator menu, Time Management link",
+          "test_data": "",
+          "expected_result": "Time Management work area opens with the dashboard visible"
+        },
+        {
+          "step_no": 3,
+          "action": "In the Time Management work area, click the 'Approvals' tile",
+          "navigation_path": "Navigator > Time Management > Approvals",
+          "ui_element": "Approvals tile",
+          "test_data": "",
+          "expected_result": "The Approvals page loads showing a list of pending time entries"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the employee name or employee ID in the search bar and click Search",
+          "navigation_path": "Navigator > Time Management > Approvals > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Employee ID: 12345",
+          "expected_result": "The list refreshes showing the pending time entry for employee 12345"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the pending time entry row and click the 'View Details' button",
+          "navigation_path": "Navigator > Time Management > Approvals > Results",
+          "ui_element": "Result row checkbox, View Details button",
+          "test_data": "",
+          "expected_result": "Time Entry Detail page opens displaying the weekly hours, tasks, and any notes"
+        },
+        {
+          "step_no": 6,
+          "action": "Review the displayed time entry details for accuracy",
+          "navigation_path": "Navigator > Time Management > Approvals > Time Entry Detail",
+          "ui_element": "Hours grid, Comments section",
+          "test_data": "",
+          "expected_result": "All hours and details are visible and match the employee's submission"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Approve' button",
+          "navigation_path": "Navigator > Time Management > Approvals > Time Entry Detail",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears asking to confirm approval"
+        },
+        {
+          "step_no": 8,
+          "action": "Confirm approval by clicking 'Yes' in the confirmation dialog",
+          "navigation_path": "Navigator > Time Management > Approvals > Confirmation Dialog",
+          "ui_element": "Yes button",
+          "test_data": "",
+          "expected_result": "The time entry status changes to 'Approved' and a success toast message 'Time entry approved successfully' is displayed"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout of the application",
+          "navigation_path": "Navigator > User Icon > Sign Out",
+          "ui_element": "User icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is shown"
+        }
+      ],
+      "expected_final_outcome": "The selected employee's time entry is successfully approved, status changes to 'Approved', and no errors are encountered throughout the process",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Employee Lifecycle > Manage Time and Labor > Approve Time",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Time and Labor > Approve Time"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

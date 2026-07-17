@@ -1,0 +1,943 @@
+{
+  "kb_id": "4f75fa8b-d293-4dce-8828-bf685789b894",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:22:34.938898+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:22:34.938913+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Execute Supply Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Supply Chain Planning Manager' role assigned",
+        "Planning scenario 'Default Planning Scenario' is active",
+        "Item and location master data are loaded"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: planner_user, Password: *****",
+          "expected_result": "User is logged in and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Supply Plans page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Manage Supply Plans",
+          "ui_element": "Navigator menu, Manage Supply Plans link",
+          "test_data": "",
+          "expected_result": "Manage Supply Plans landing page is displayed with list of existing plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new supply plan",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Manage Supply Plans",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Supply Plan dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required plan details and save",
+          "navigation_path": "Create Supply Plan dialog",
+          "ui_element": "Plan Name field, Planning Horizon drop\u2011down, Planning Scenario field, Save and Close button",
+          "test_data": "Plan Name: TEST_PLAN_001, Planning Horizon: 3 months, Planning Scenario: Default Planning Scenario",
+          "expected_result": "Supply plan is saved and appears in the plan list with status 'Not Started'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the newly created plan and click 'Run' to execute the supply planning",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Manage Supply Plans",
+          "ui_element": "Plan row checkbox, Run button on the toolbar",
+          "test_data": "",
+          "expected_result": "Supply plan execution job is submitted and status changes to 'Running'"
+        },
+        {
+          "step_no": 6,
+          "action": "Refresh the page and verify the plan status changes to 'Completed'",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Manage Supply Plans",
+          "ui_element": "Plan status column",
+          "test_data": "",
+          "expected_result": "Plan status shows 'Completed' and no error messages are displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the plan details to verify key supply planning results",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Manage Supply Plans > Plan Details",
+          "ui_element": "Plan Name link, Supply Recommendations tab",
+          "test_data": "",
+          "expected_result": "Plan details page opens and shows generated supply recommendations for the selected items and locations"
+        }
+      ],
+      "expected_final_outcome": "Supply plan is created, executed successfully, and displays completed status with valid supply recommendations",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Simulate Supply Plan Changes - Positive Scenario",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User possesses the Planning Manager role in Oracle Fusion Cloud",
+        "Supply Planning version 'Baseline' is active and has valid demand/supply data loaded",
+        "User is logged out of the application before test execution"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: planner_user, Password: ******",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Navigator, expand 'Supply Chain Planning', and select 'Manage Supply Planning'",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Supply Planning landing page loads"
+        },
+        {
+          "step_no": 3,
+          "action": "Select planning version 'Baseline' from the Planning Versions drop\u2011down",
+          "navigation_path": "Manage Supply Planning > Planning Versions",
+          "ui_element": "Planning Versions drop\u2011down list",
+          "test_data": "Baseline",
+          "expected_result": "Version 'Baseline' is selected and the associated plan data is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Simulate Supply Plan Changes' button",
+          "navigation_path": "Manage Supply Planning > Simulate Supply Plan Changes",
+          "ui_element": "Simulate Supply Plan Changes button",
+          "test_data": "",
+          "expected_result": "Simulation dialog window opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter a planning horizon of 8 weeks",
+          "navigation_path": "Simulation Dialog > Planning Horizon field",
+          "ui_element": "Planning Horizon input box",
+          "test_data": "8",
+          "expected_result": "Planning horizon is set to 8 weeks"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter a safety stock override of 10%",
+          "navigation_path": "Simulation Dialog > Safety Stock Override field",
+          "ui_element": "Safety Stock Override input box",
+          "test_data": "10",
+          "expected_result": "Safety stock override is applied at 10%"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Run Simulation' button",
+          "navigation_path": "Simulation Dialog > Run Simulation button",
+          "ui_element": "Run Simulation button",
+          "test_data": "",
+          "expected_result": "Simulation runs and status changes to 'Completed' without errors"
+        },
+        {
+          "step_no": 8,
+          "action": "Review the generated simulation results in the Results grid",
+          "navigation_path": "Manage Supply Planning > Simulation Results",
+          "ui_element": "Results grid",
+          "test_data": "",
+          "expected_result": "Net requirements, projected on\u2011hand inventory, and planned orders reflect the 8\u2011week horizon and 10% safety stock override"
+        },
+        {
+          "step_no": 9,
+          "action": "Click the 'Save Simulation' button to persist the simulation",
+          "navigation_path": "Simulation Results > Save Simulation button",
+          "ui_element": "Save Simulation button",
+          "test_data": "",
+          "expected_result": "Simulation is saved and appears in the 'Saved Simulations' list with status 'Saved'"
+        }
+      ],
+      "expected_final_outcome": "Supply plan simulation completes successfully, results accurately reflect the entered parameters, and the simulation is saved for future reference without any errors",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Implement Planning Recommendations - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Supply Chain Planning role",
+        "Planning data generated for the planning horizon",
+        "User is logged out of the application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User successfully logged in and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Supply Planning work area",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Supply Planning landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the planning horizon for which recommendations need to be implemented",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Supply Planning > Planning Horizon Selector",
+          "ui_element": "Planning Horizon dropdown",
+          "test_data": "Planning Horizon: Q3 2025",
+          "expected_result": "Planning horizon is set and data refreshes"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the 'Recommendations' tab",
+          "navigation_path": "Manage Supply Planning > Recommendations",
+          "ui_element": "Recommendations tab",
+          "test_data": "",
+          "expected_result": "List of planning recommendations is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Select a recommendation to implement",
+          "navigation_path": "Manage Supply Planning > Recommendations > Recommendations grid",
+          "ui_element": "Checkbox next to recommendation row",
+          "test_data": "Recommendation ID: REC-2025-345",
+          "expected_result": "Recommendation is highlighted/checked"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Implement' button",
+          "navigation_path": "Manage Supply Planning > Recommendations > Action Bar",
+          "ui_element": "Implement button",
+          "test_data": "",
+          "expected_result": "Implementation confirmation dialog appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm implementation by clicking 'Yes' in the dialog",
+          "navigation_path": "Implement Confirmation Dialog",
+          "ui_element": "Yes button",
+          "test_data": "",
+          "expected_result": "System processes the implementation and displays a success toast message"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the recommendation status changes to 'Implemented'",
+          "navigation_path": "Manage Supply Planning > Recommendations > Recommendations grid",
+          "ui_element": "Status column",
+          "test_data": "",
+          "expected_result": "Status shows 'Implemented' for REC-2025-345"
+        },
+        {
+          "step_no": 9,
+          "action": "Run a supply plan to ensure the recommendation impact is reflected",
+          "navigation_path": "Navigator > Supply Chain Planning > Plan Execution > Execute Supply Plan",
+          "ui_element": "Execute button",
+          "test_data": "Planning Horizon: Q3 2025",
+          "expected_result": "Supply plan runs successfully and reflects the implemented recommendation"
+        }
+      ],
+      "expected_final_outcome": "Selected planning recommendation is successfully implemented, status updated to 'Implemented', and subsequent supply plan execution reflects the changes",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Integrated Demand Input",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supply Chain Planning Manager role and access to Integrated Demand and Supply Planning",
+        "Item \"ITM-001\" is defined in the Item Master",
+        "Version \"Base\" exists in Planning Versions",
+        "Planning Horizon (2024-W01 to 2024-W12) is configured in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "username: scp_user, password: Password123!",
+          "expected_result": "User successfully logged in and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Integrated Demand and Supply Planning Inputs",
+          "navigation_path": "Navigator > Supply Chain Planning > Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs",
+          "ui_element": "Menu items in Navigator",
+          "test_data": "",
+          "expected_result": "Manage Integrated Demand and Supply Planning Inputs page loads"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to add a new demand input",
+          "navigation_path": "Navigator > Supply Chain Planning > Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "\"Create Integrated Demand and Supply Planning Input\" dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required input details",
+          "navigation_path": "\"Create Integrated Demand and Supply Planning Input\" dialog",
+          "ui_element": "Fields: Planning Horizon, Version, Item, Forecast Quantity, Supply Type, Location, Effective Date",
+          "test_data": "Planning Horizon: 2024-W01 to 2024-W12; Version: Base; Item: ITM-001; Forecast Quantity: 1000; Supply Type: Demand; Location: WH1; Effective Date: 2024-01-01",
+          "expected_result": "All fields accept the data without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Click \"Save and Close\"",
+          "navigation_path": "\"Create Integrated Demand and Supply Planning Input\" dialog",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "New demand input is saved and the dialog closes"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created input appears in the inputs list",
+          "navigation_path": "Navigator > Supply Chain Planning > Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs",
+          "ui_element": "Inputs grid",
+          "test_data": "Search criteria: Item = ITM-001, Version = Base, Planning Horizon = 2024-W01",
+          "expected_result": "Record appears with the entered details (Item ITM-001, Quantity 1000, Horizon 2024-W01 to 2024-W12, etc.)"
+        }
+      ],
+      "expected_final_outcome": "The demand input is successfully created and visible in the integrated planning inputs, ready for use in demand and supply planning runs",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Simulate Integrated Demand and Supply Plan - Positive Scenario",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role \"Supply Chain Planner\" and is provisioned in Oracle Fusion Cloud",
+        "Integrated demand forecast for the planning horizon (2024-01-01 to 2024-03-31) is loaded and approved",
+        "Supply plan for the same horizon is loaded and approved",
+        "No other simulations are currently running for the selected horizon"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the simulation page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes",
+          "ui_element": "Navigator panel, Menu items",
+          "test_data": "",
+          "expected_result": "The \"Simulate Integrated Demand and Supply Plan\" landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create Simulation\" button",
+          "navigation_path": "Simulate Integrated Demand and Supply Plan Changes > Header",
+          "ui_element": "\"Create Simulation\" button",
+          "test_data": "",
+          "expected_result": "The \"Create Simulation\" dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter simulation details",
+          "navigation_path": "Create Simulation dialog",
+          "ui_element": "Simulation Name field, Planning Horizon start date picker, Planning Horizon end date picker, Demand Plan dropdown, Supply Plan dropdown",
+          "test_data": "Simulation Name: AutoSim_2024Q1; Start Date: 2024-01-01; End Date: 2024-03-31; Demand Plan: DEMAND_PLAN_Q1_2024; Supply Plan: SUPPLY_PLAN_Q1_2024",
+          "expected_result": "All fields accept the entered values and no validation errors are displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the \"Run Simulation\" button",
+          "navigation_path": "Create Simulation dialog > Footer",
+          "ui_element": "\"Run Simulation\" button",
+          "test_data": "",
+          "expected_result": "The dialog closes and a progress indicator appears on the Simulations list page"
+        },
+        {
+          "step_no": 6,
+          "action": "Monitor the simulation status until it reaches \"Completed\"",
+          "navigation_path": "Simulate Integrated Demand and Supply Plan Changes > Simulations List",
+          "ui_element": "Status column in the simulations grid",
+          "test_data": "",
+          "expected_result": "Simulation status changes from \"Running\" to \"Completed\" within the expected time frame (\u2264 5 minutes)"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the completed simulation results",
+          "navigation_path": "Simulate Integrated Demand and Supply Plan Changes > Simulations List > Action menu > View Results",
+          "ui_element": "Action menu (three\u2011dot icon), \"View Results\" link",
+          "test_data": "",
+          "expected_result": "The \"Simulation Results\" page loads showing demand, supply, and net balance tables"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate that the demand values reflect the expected 5% increase for Product X",
+          "navigation_path": "Simulation Results > Demand Summary Tab",
+          "ui_element": "Product X row, Demand Quantity column",
+          "test_data": "",
+          "expected_result": "Demand quantity for Product X is 5% higher than the original demand plan (e.g., from 10,000 to 10,500 units)"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate that the supply quantities remain unchanged",
+          "navigation_path": "Simulation Results > Supply Summary Tab",
+          "ui_element": "Product X row, Supply Quantity column",
+          "test_data": "",
+          "expected_result": "Supply quantity for Product X matches the original supply plan (e.g., 9,800 units)"
+        }
+      ],
+      "expected_final_outcome": "The integrated demand and supply simulation runs successfully, completes with status \"Completed\", and the result tables accurately reflect the applied demand change while preserving the original supply values.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Planning Collaboration Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Supply Chain Planning Manager' role assigned",
+        "Oracle Fusion Cloud environment is up and accessible",
+        "No existing planning collaboration process with the test name exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@company.com; Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Planning Collaboration page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Maintain Planning Collaboration Process' page loads displaying the list of existing processes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' (or 'New') button to start a new planning collaboration process",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
+          "ui_element": "Create button (green plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "A new 'Create Planning Collaboration Process' dialog/form appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required details for the new process and save",
+          "navigation_path": "Create Planning Collaboration Process dialog",
+          "ui_element": "Fields: Process Name, Description, Owner, Process Type; Save button",
+          "test_data": "Process Name: AutoTestCollabProc1; Description: Baseline positive test; Owner: John Doe; Process Type: Collaborative Planning",
+          "expected_result": "The dialog closes and a confirmation toast 'Planning Collaboration Process created successfully' appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created process in the list",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
+          "ui_element": "Search box on the list page, Result grid row",
+          "test_data": "Search term: AutoTestCollabProc1",
+          "expected_result": "The process 'AutoTestCollabProc1' appears in the result grid with status 'Draft'"
+        },
+        {
+          "step_no": 6,
+          "action": "Activate the newly created planning collaboration process",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
+          "ui_element": "Select row \u2192 Actions menu \u2192 Activate",
+          "test_data": "",
+          "expected_result": "Process status changes to 'Active' and a confirmation toast 'Planning Collaboration Process activated successfully' is displayed"
+        }
+      ],
+      "expected_final_outcome": "A new Planning Collaboration Process named 'AutoTestCollabProc1' is successfully created, appears in the list, and is activated, confirming end\u2011to\u2011end functionality of the Maintain Planning Collaboration Process screen.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Planning Collaboration Input for Forecast",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Planning Manager role",
+        "Planning scenario 'FY2026 Forecast Scenario' exists",
+        "Collaboration type 'Forecast' is configured in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: planner_user, password: ********",
+          "expected_result": "User is logged into Fusion Cloud and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Planning Collaboration Inputs",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs",
+          "ui_element": "Navigation menu items",
+          "test_data": "",
+          "expected_result": "Manage Planning Collaboration Inputs page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Planning Collaboration Input page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter a unique Collaboration Input name",
+          "navigation_path": "Create Planning Collaboration Input page",
+          "ui_element": "Collaboration Input Name field",
+          "test_data": "TestCollabInput1",
+          "expected_result": "Collaboration Input Name is populated with 'TestCollabInput1'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Planning Scenario",
+          "navigation_path": "Create Planning Collaboration Input page",
+          "ui_element": "Planning Scenario lookup field",
+          "test_data": "FY2026 Forecast Scenario",
+          "expected_result": "Planning Scenario 'FY2026 Forecast Scenario' is selected"
+        },
+        {
+          "step_no": 6,
+          "action": "Choose Collaboration Type as 'Forecast'",
+          "navigation_path": "Create Planning Collaboration Input page",
+          "ui_element": "Collaboration Type dropdown",
+          "test_data": "Forecast",
+          "expected_result": "Collaboration Type is set to 'Forecast'"
+        },
+        {
+          "step_no": 7,
+          "action": "Add an input line: Item 1001, Location WH1, Period 2026-08, Quantity 5000",
+          "navigation_path": "Create Planning Collaboration Input page",
+          "ui_element": "Add Input Line button and input grid",
+          "test_data": "Item: 1001; Location: WH1; Period: 2026-08; Quantity: 5000",
+          "expected_result": "Input line appears in the grid with the entered values"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the 'Save' button",
+          "navigation_path": "Create Planning Collaboration Input page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Record is saved and the system returns to the Manage Planning Collaboration Inputs list page"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for the newly created Collaboration Input",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs",
+          "ui_element": "Search field and result grid",
+          "test_data": "TestCollabInput1",
+          "expected_result": "The newly created record appears with status 'Active' and the correct input line details"
+        }
+      ],
+      "expected_final_outcome": "Planning Collaboration Input 'TestCollabInput1' is successfully created, saved, and visible in the Manage Planning Collaboration Inputs list with accurate details and an Active status.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Supply Collaboration Request",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to role: Supply Chain Planner",
+        "Partner organizations (e.g., Supplier A) are already defined in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and landed on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Supply Collaboration Process",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Supply Collaboration Process page is displayed with toolbar options"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new collaboration",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "New Collaboration entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter collaboration details",
+          "navigation_path": "Create Collaboration Form",
+          "ui_element": "Collaboration Name field, Description field, Start Date picker, End Date picker, Collaboration Type dropdown",
+          "test_data": "Collaboration Name: TestSupplyCollab01, Description: Q3 supply alignment, Start Date: 2024-10-01, End Date: 2024-12-31, Collaboration Type: Supplier",
+          "expected_result": "All entered values are accepted and displayed in the form"
+        },
+        {
+          "step_no": 5,
+          "action": "Add a participant to the collaboration",
+          "navigation_path": "Create Collaboration Form > Participants section",
+          "ui_element": "Add Participant button, Partner lookup field, Role dropdown, Save button",
+          "test_data": "Partner: Supplier A, Role: Supplier",
+          "expected_result": "Participant line appears in the Participants grid with correct partner and role"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the collaboration request",
+          "navigation_path": "Create Collaboration Form",
+          "ui_element": "Save button (disk icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Collaboration is saved with status 'Draft' and appears in the Manage Supply Collaboration Process list"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the collaboration for approval",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+          "ui_element": "Select the newly created collaboration row, Submit button (paper airplane icon)",
+          "test_data": "",
+          "expected_result": "Collaboration status changes to 'Submitted' and a confirmation toast message 'Collaboration submitted successfully' is displayed"
+        }
+      ],
+      "expected_final_outcome": "Supply Collaboration request is created, saved, and successfully submitted, appearing in the list with status 'Submitted' and ready for downstream planning collaboration activities",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Activate Replenishment Planning Process",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Supply Chain Planning Manager' assigned",
+        "At least one Item is defined in the Item Master",
+        "Forecast data for the Item has been uploaded for the next 12 weeks",
+        "Planning Organization hierarchy is configured and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: planner_user, password: ********",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Maintain Replenishment Planning Process page",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Maintain Replenishment Planning Process' landing page is displayed with the list of existing processes"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new process",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "The 'Create Replenishment Planning Process' dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required process details",
+          "navigation_path": "Create Replenishment Planning Process dialog",
+          "ui_element": "\"Process Name\" field, \"Description\" field, \"Planning Horizon\" dropdown, \"Organization\" lookup, \"Schedule\" field",
+          "test_data": "Process Name: AUTO_RP_2024_Q3, Description: Automated test process, Planning Horizon: 12 weeks, Organization: US_Warehouse_Org, Schedule: Weekly",
+          "expected_result": "All fields accept the entered values without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new replenishment planning process",
+          "navigation_path": "Create Replenishment Planning Process dialog",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "The dialog closes and the new process appears in the list with status 'Draft'"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the newly created process in the list",
+          "navigation_path": "Maintain Replenishment Planning Process page",
+          "ui_element": "Row representing AUTO_RP_2024_Q3",
+          "test_data": "",
+          "expected_result": "The row is highlighted"
+        },
+        {
+          "step_no": 7,
+          "action": "Click the 'Activate' button to activate the process",
+          "navigation_path": "Maintain Replenishment Planning Process page",
+          "ui_element": "\"Activate\" button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears asking to confirm activation"
+        },
+        {
+          "step_no": 8,
+          "action": "Confirm activation",
+          "navigation_path": "Activate Process confirmation dialog",
+          "ui_element": "\"Yes\" button",
+          "test_data": "",
+          "expected_result": "The process status changes to 'Active' and a success toast message 'Replenishment Planning Process activated successfully' is displayed"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the process is now active",
+          "navigation_path": "Maintain Replenishment Planning Process page",
+          "ui_element": "Status column for AUTO_RP_2024_Q3",
+          "test_data": "",
+          "expected_result": "Status shows 'Active' and the process is listed under the 'Active Processes' filter"
+        }
+      ],
+      "expected_final_outcome": "A new Replenishment Planning Process is successfully created and activated, appearing with status 'Active' and ready for execution",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Execute Replenishment Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supply Chain Planning role with access to Manage Replenishment Planning",
+        "At least one organization, item, and location are already defined in the system",
+        "Planning horizon (e.g., 30 days) is configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: supply.chain.user, Password: ********",
+          "expected_result": "User successfully logged in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Replenishment Plans",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Replenishment Plans page is displayed showing existing plans list"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new replenishment plan",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans",
+          "ui_element": "\"Create\" button (toolbar)",
+          "test_data": "",
+          "expected_result": "Create Replenishment Plan dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required plan details and save",
+          "navigation_path": "Create Replenishment Plan dialog",
+          "ui_element": "Plan Name field, Planning Horizon dropdown, Organization selector, \"Save and Close\" button",
+          "test_data": "Plan Name: AUTOTEST_PLAN_001, Planning Horizon: 30 Days, Organization: US-West Warehouse",
+          "expected_result": "New replenishment plan appears in the plans list with status 'Not Started'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the newly created plan and click 'Run'",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans",
+          "ui_element": "Plan row checkbox, \"Run\" button (toolbar)",
+          "test_data": "",
+          "expected_result": "Run Plan dialog opens with default parameters"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm run with default parameters and start execution",
+          "navigation_path": "Run Plan dialog",
+          "ui_element": "\"Run\" button",
+          "test_data": "",
+          "expected_result": "Plan execution starts and status changes to 'Running'"
+        },
+        {
+          "step_no": 7,
+          "action": "Refresh the page and verify plan completion",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans",
+          "ui_element": "Plan status column",
+          "test_data": "",
+          "expected_result": "Plan status updates to 'Completed' and the 'Results' link becomes active"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the plan results and validate that recommended replenishment quantities are generated",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans > Results",
+          "ui_element": "\"Results\" link, Replenishment Grid",
+          "test_data": "",
+          "expected_result": "Replenishment grid displays items with non\u2011zero recommended order quantities matching planning logic"
+        }
+      ],
+      "expected_final_outcome": "A replenishment plan is successfully created, executed, and produces expected replenishment recommendations without errors",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Manage Replenishment Plans"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

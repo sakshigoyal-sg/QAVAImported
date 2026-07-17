@@ -1,0 +1,748 @@
+{
+  "kb_id": "8197b668-633f-4b7f-8942-1eb2cedb2d78",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:19:59.374489+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:19:59.374538+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "absences",
+    "auto",
+    "employee",
+    "hire to retire",
+    "l3_gap_closure",
+    "labor",
+    "lifecycle",
+    "manage",
+    "schedules"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Employee Lifecycle > Manage Employee Relations > Manage Grievances"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Employee Lifecycle > Manage Employee Relations > Manage Disciplinary Actions"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Employee Lifecycle > Manage Schedules > Manage Work Pattern Structures"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Employee Lifecycle > Manage Schedules > Manage and Assign Work Patterns"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Employee Lifecycle > Manage Schedules > View Calendar"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Employee Lifecycle > Manage Absences > Maintain Absence Enrollments"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Employee Lifecycle > Manage Absences > Schedule and Record Absences"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Employee Lifecycle > Manage Absences > Manage Absence Processing"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Manage Employment Contract",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Specialist role is assigned to the user",
+        "An employee is already created in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login is successful and the dashboard is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Workforce Management dashboard",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management",
+          "ui_element": "Workforce Management work area",
+          "test_data": "None",
+          "expected_result": "Workforce Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the employee to manage their employment contract",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Employees",
+          "ui_element": "Search box",
+          "test_data": "Employee name or ID",
+          "expected_result": "Employee details are displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new employment contract for the employee",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Employees > Employee Information > Employment Contracts",
+          "ui_element": "Create button",
+          "test_data": "Contract start date, contract end date, contract type",
+          "expected_result": "New employment contract is created and displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Update the employment contract",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Employees > Employee Information > Employment Contracts",
+          "ui_element": "Edit button",
+          "test_data": "Updated contract details, such as contract end date or contract type",
+          "expected_result": "Employment contract is updated successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "End the employment contract",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Employees > Employee Information > Employment Contracts",
+          "ui_element": "End Contract button",
+          "test_data": "Contract end date",
+          "expected_result": "Employment contract is ended successfully"
+        }
+      ],
+      "expected_final_outcome": "An employment contract is successfully created, updated, and ended for an employee in the system",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Employment Contracts"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Employee Grievance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee records are already created in the system",
+        "User has necessary privileges to manage grievances"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the system",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the system"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Employee Relations",
+          "navigation_path": "Navigator > Human Capital Management > Employee Relations > Manage Employee Relations",
+          "ui_element": "Manage Employee Relations link",
+          "test_data": "None",
+          "expected_result": "Manage Employee Relations page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an employee",
+          "navigation_path": "Navigator > Human Capital Management > Employee Relations > Manage Employee Relations",
+          "ui_element": "Search button",
+          "test_data": "Employee name or employee number",
+          "expected_result": "Employee record is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new grievance",
+          "navigation_path": "Navigator > Human Capital Management > Employee Relations > Manage Employee Relations > Employee Relations Overview",
+          "ui_element": "Create Grievance button",
+          "test_data": "Grievance type, description, and category",
+          "expected_result": "New grievance is created and displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Assign the grievance to a manager",
+          "navigation_path": "Navigator > Human Capital Management > Employee Relations > Manage Employee Relations > Employee Relations Overview > Grievance Details",
+          "ui_element": "Assign To field",
+          "test_data": "Manager's name or employee number",
+          "expected_result": "Grievance is assigned to the selected manager"
+        },
+        {
+          "step_no": 6,
+          "action": "Update the grievance status",
+          "navigation_path": "Navigator > Human Capital Management > Employee Relations > Manage Employee Relations > Employee Relations Overview > Grievance Details",
+          "ui_element": "Status field",
+          "test_data": "New status (e.g. In Progress, Resolved)",
+          "expected_result": "Grievance status is updated"
+        }
+      ],
+      "expected_final_outcome": "A new grievance is successfully created, assigned to a manager, and its status is updated",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Employee Lifecycle > Manage Employee Relations > Manage Grievances",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Employee Relations > Manage Grievances"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Manage Disciplinary Action",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record exists in the system",
+        "User has necessary permissions to manage employee relations"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Employee Relations",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employee Relations",
+          "ui_element": "Manage Employee Relations work area",
+          "test_data": "None",
+          "expected_result": "Manage Employee Relations work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employee Relations",
+          "ui_element": "Search field",
+          "test_data": "Employee name or ID",
+          "expected_result": "Employee record is found and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new disciplinary action",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employee Relations > Disciplinary Actions",
+          "ui_element": "Create button",
+          "test_data": "Disciplinary action details (type, reason, date, etc.)",
+          "expected_result": "New disciplinary action is created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Update the disciplinary action",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employee Relations > Disciplinary Actions",
+          "ui_element": "Edit button",
+          "test_data": "Updated disciplinary action details",
+          "expected_result": "Disciplinary action is updated successfully"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the disciplinary action history",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employee Relations > Disciplinary Actions",
+          "ui_element": "Disciplinary Action History section",
+          "test_data": "None",
+          "expected_result": "Disciplinary action history is displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Disciplinary action is created, updated, and verified successfully, and the employee's record is updated accordingly",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Employee Lifecycle > Manage Employee Relations > Manage Disciplinary Actions",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Employee Relations > Manage Disciplinary Actions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Work Pattern Structure",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to manage work patterns",
+        "At least one work schedule is already created"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Work Pattern Structures",
+          "navigation_path": "Navigator > Workforce Management > Manage Schedules > Manage Work Pattern Structures",
+          "ui_element": "Work Pattern Structures table",
+          "test_data": "None",
+          "expected_result": "Work Pattern Structures table is displayed with existing work patterns"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new work pattern structure",
+          "navigation_path": "Navigator > Workforce Management > Manage Schedules > Manage Work Pattern Structures",
+          "ui_element": "Create button",
+          "test_data": "Name: Test Work Pattern, Description: Test work pattern structure, Workweek: Standard, Start day: Monday",
+          "expected_result": "New work pattern structure is created and added to the table"
+        },
+        {
+          "step_no": 4,
+          "action": "Define work pattern structure details",
+          "navigation_path": "Navigator > Workforce Management > Manage Schedules > Manage Work Pattern Structures",
+          "ui_element": "Work Pattern Structure details section",
+          "test_data": "Add a new work pattern: Monday to Friday, 8 hours per day, 40 hours per week",
+          "expected_result": "Work pattern structure details are updated and saved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the created work pattern structure",
+          "navigation_path": "Navigator > Workforce Management > Manage Schedules > Manage Work Pattern Structures",
+          "ui_element": "Work Pattern Structures table",
+          "test_data": "None",
+          "expected_result": "The newly created work pattern structure is displayed in the table with the correct details"
+        }
+      ],
+      "expected_final_outcome": "A new work pattern structure is successfully created and displayed in the Manage Work Pattern Structures table",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Employee Lifecycle > Manage Schedules > Manage Work Pattern Structures",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Work Pattern Structures"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Work Patterns for Employees",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee records are created",
+        "Work patterns are defined"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login is successful and the home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Work Patterns",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Scheduling > Manage Work Patterns",
+          "ui_element": "Manage Work Patterns link",
+          "test_data": "None",
+          "expected_result": "Manage Work Patterns page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new work pattern",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Scheduling > Manage Work Patterns",
+          "ui_element": "Create button",
+          "test_data": "Work pattern name, description, and schedule details",
+          "expected_result": "New work pattern is created and displayed in the list"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign the work pattern to an employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Scheduling > Manage Work Patterns",
+          "ui_element": "Assign button",
+          "test_data": "Employee name, work pattern name",
+          "expected_result": "Work pattern is assigned to the employee"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the work pattern assignment",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Scheduling > Manage Employee Work Patterns",
+          "ui_element": "Employee work pattern summary",
+          "test_data": "Employee name",
+          "expected_result": "Assigned work pattern is displayed for the employee"
+        }
+      ],
+      "expected_final_outcome": "A work pattern is successfully created and assigned to an employee",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Employee Lifecycle > Manage Schedules > Manage and Assign Work Patterns",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage and Assign Work Patterns"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "View Employee Calendar",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record exists with a schedule assigned",
+        "User has necessary permissions to view calendars"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Schedules page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Schedules",
+          "ui_element": "Manage Schedules link",
+          "test_data": "None",
+          "expected_result": "Manage Schedules page displays with a list of schedules"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the existing employee schedule",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Schedules",
+          "ui_element": "Search fields (Employee, Schedule, etc.)",
+          "test_data": "Existing employee name or schedule details",
+          "expected_result": "Search results display the existing employee schedule"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the employee schedule to view calendar",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Schedules",
+          "ui_element": "Select button or link next to the schedule",
+          "test_data": "None",
+          "expected_result": "View Calendar option is available for the selected schedule"
+        },
+        {
+          "step_no": 5,
+          "action": "View the employee calendar",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Schedules > View Calendar",
+          "ui_element": "Calendar display",
+          "test_data": "None",
+          "expected_result": "Employee calendar displays with scheduled workdays and other relevant details"
+        }
+      ],
+      "expected_final_outcome": "The employee calendar is successfully viewed with accurate schedule information",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Employee Lifecycle > Manage Schedules > View Calendar",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Schedules > View Calendar"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Public Holidays and Other Events",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the necessary roles and permissions to access the Manage Public Holidays and Other Events page",
+        "At least one public holiday or other event is already configured in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Public Holidays and Other Events page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Scheduling > Manage Schedules > Manage Public Holidays and Other Events",
+          "ui_element": "Manage Public Holidays and Other Events link",
+          "test_data": "None",
+          "expected_result": "Manage Public Holidays and Other Events page is displayed with a list of existing public holidays and other events"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new public holiday",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Scheduling > Manage Schedules > Manage Public Holidays and Other Events",
+          "ui_element": "Create button",
+          "test_data": "Name: New Year's Day, Date: January 1, 2024",
+          "expected_result": "New public holiday is created and added to the list of existing public holidays and other events"
+        },
+        {
+          "step_no": 4,
+          "action": "Update an existing public holiday",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Scheduling > Manage Schedules > Manage Public Holidays and Other Events",
+          "ui_element": "Edit button",
+          "test_data": "Update the date of an existing public holiday to December 25, 2024",
+          "expected_result": "Existing public holiday is updated and the changes are reflected in the list of public holidays and other events"
+        },
+        {
+          "step_no": 5,
+          "action": "Delete a public holiday",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Scheduling > Manage Schedules > Manage Public Holidays and Other Events",
+          "ui_element": "Delete button",
+          "test_data": "Select a public holiday to delete",
+          "expected_result": "Public holiday is deleted and removed from the list of existing public holidays and other events"
+        }
+      ],
+      "expected_final_outcome": "Public holidays and other events are successfully managed, including creation, update, and deletion, and the changes are reflected in the system",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Schedules > Manage Public Holidays and Other Events"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Maintain Absence Enrollments",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary roles and permissions to manage absence enrollments",
+        "Employee data is already created in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": " Successful login to the Oracle Fusion Cloud home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Workforce Management",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management",
+          "ui_element": "Workforce Management work area",
+          "test_data": "None",
+          "expected_result": "Workforce Management work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Time and Absence",
+          "navigation_path": "Navigator > Workforce Management > Time and Absence",
+          "ui_element": "Time and Absence work area",
+          "test_data": "None",
+          "expected_result": "Time and Absence work area is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Navigate to Maintain Absence Enrollments",
+          "navigation_path": "Navigator > Workforce Management > Time and Absence > Manage Absences > Maintain Absence Enrollments",
+          "ui_element": "Maintain Absence Enrollments page",
+          "test_data": "None",
+          "expected_result": "Maintain Absence Enrollments page is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for an employee",
+          "navigation_path": "Navigator > Workforce Management > Time and Absence > Manage Absences > Maintain Absence Enrollments",
+          "ui_element": "Search field",
+          "test_data": "Employee name or person number",
+          "expected_result": "Search results are displayed with the selected employee"
+        },
+        {
+          "step_no": 6,
+          "action": "Enroll an employee in an absence plan",
+          "navigation_path": "Navigator > Workforce Management > Time and Absence > Manage Absences > Maintain Absence Enrollments",
+          "ui_element": "Enroll button",
+          "test_data": "Absence plan name",
+          "expected_result": "Employee is successfully enrolled in the absence plan"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the absence enrollment details",
+          "navigation_path": "Navigator > Workforce Management > Time and Absence > Manage Absences > Maintain Absence Enrollments",
+          "ui_element": "Enrollment details table",
+          "test_data": "None",
+          "expected_result": "Absence enrollment details are displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "An employee is successfully enrolled in an absence plan and the enrollment details are verified",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Employee Lifecycle > Manage Absences > Maintain Absence Enrollments",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Maintain Absence Enrollments"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Schedule and Record Employee Absence",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to manage absences",
+        "Employee record exists with active assignment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Absences",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences",
+          "ui_element": "Manage Absences work area",
+          "test_data": "None",
+          "expected_result": "Manage Absences work area displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for employee to schedule absence",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Search",
+          "ui_element": "Search panel",
+          "test_data": "Employee name or ID",
+          "expected_result": "Employee record found and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Schedule absence for employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Schedule Absence",
+          "ui_element": "Schedule Absence form",
+          "test_data": "Absence type, start and end dates, duration",
+          "expected_result": "Absence scheduled successfully for employee"
+        },
+        {
+          "step_no": 5,
+          "action": "Record absence for employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Record Absence",
+          "ui_element": "Record Absence form",
+          "test_data": "Absence type, start and end dates, duration, reason",
+          "expected_result": "Absence recorded successfully for employee"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify absence is reflected in employee record",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Employee Record",
+          "ui_element": "Employee absence history",
+          "test_data": "None",
+          "expected_result": "Scheduled and recorded absence reflected in employee record"
+        }
+      ],
+      "expected_final_outcome": "Absence is successfully scheduled and recorded for employee, and reflected in employee record",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Employee Lifecycle > Manage Absences > Schedule and Record Absences",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Schedule and Record Absences"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Absence Processing for an Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record exists",
+        "Absence type and absence policy are set up"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login successful and homepage is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Absences",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences",
+          "ui_element": "Manage Absences work area",
+          "test_data": "",
+          "expected_result": "Manage Absences work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new absence for an employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Manage Absence",
+          "ui_element": "Create Absence button",
+          "test_data": "Employee name, absence type, start and end dates, number of units",
+          "expected_result": "Absence is created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Run absence processing for the created absence",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Manage Absence Processing",
+          "ui_element": "Run Absence Processing button",
+          "test_data": "Select the created absence, process type, and period",
+          "expected_result": "Absence processing is initiated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the absence processing result",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Manage Absence",
+          "ui_element": "Absence details page",
+          "test_data": "",
+          "expected_result": "Absence is processed correctly, and the balance is updated"
+        }
+      ],
+      "expected_final_outcome": "Absence is processed correctly for the employee, and the balance is updated",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Employee Lifecycle > Manage Absences > Manage Absence Processing",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Processing"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

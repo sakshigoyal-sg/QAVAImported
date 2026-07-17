@@ -75,7 +75,11 @@
           "expected_result": "Contract CON-26B-0011 active \u2014 ready for PO releases"
         }
       ],
-      "expected_result": "Contract CON-26B-0011 active \u2014 ready for PO releases"
+      "expected_result": "Contract CON-26B-0011 active \u2014 ready for PO releases",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Create Customer Contract",
+        "Project to Result > Project Management > Initiate Project > Create and Maintain Project Contract"
+      ]
     },
     {
       "tc_id": "PCON-002",
@@ -103,7 +107,11 @@
           "expected_result": "PO release approved \u2014 dispatched to XYZ Ltd. Contract balance: 30 remaining"
         }
       ],
-      "expected_result": "PO release approved \u2014 dispatched to XYZ Ltd. Contract balance: 30 remaining"
+      "expected_result": "PO release approved \u2014 dispatched to XYZ Ltd. Contract balance: 30 remaining",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Purchase Orders > Create Purchase Order",
+        "Source to Pay > Purchasing > Manage Purchase Orders > Approve Purchase Order"
+      ]
     }
   ]
 }

@@ -1,0 +1,1702 @@
+{
+  "kb_id": "c7cb798c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:48:20.896747",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:48:20.896747",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project to Result",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "source_filename": "Project to Result — Bulk Coverage Gap Closure",
+    "process_name": "Project to Result — Coverage Gap Closure"
+  },
+  "keywords": [
+    "project to result",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Project to Result.",
+  "requirements": {
+    "process_name": "Project to Result — Coverage Gap Closure",
+    "module": "Project to Result",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Project Management > Manage Project Resources > Evaluate and Assign Resources"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Project Management > Manage Project Resources > Maintain Resource Assignments"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Project Management > Manage Project Resources > Manage Resource Utilization and Analytics"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Project Management > Execute Project > Execute Project Tasks and Deliverables"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Project Management > Manage Project Costs > Capture Project Costs"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Project Management > Manage Project Costs > Process Project Cost Transactions"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Project Management > Manage Project Costs > Record Accounting for Project Costs"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Project Management > Manage Project Costs > Review and Adjust Project Costs"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Project Management > Manage Project Costs > Allocate Project Costs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Project Management > Manage Project Costs > Project Period Close"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Project Management > Manage Project Contracts > Manage Project Contract Revenue"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Project Management > Manage Project Contracts > Prepare for Project Billing"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Project Management > Manage Project Contracts > Manage Project Contract Billing"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Project Management > Analyze and Control Project > Track Project Progress"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Project Management > Analyze and Control Project > Manage Project Changes"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Project Management > Analyze and Control Project > Manage Project Budget"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Project Management > Analyze and Control Project > Manage Project Forecast"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Project Management > Analyze and Control Project > Manage Project Issues"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Project Management > Analyze and Control Project > Manage Project Risks"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Project Management > Analyze and Control Project > Generate Project Management Intelligence"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Project Management > Analyze and Control Project > Analyze Project Management Performance"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Project Management > Analyze and Control Project > Manage Project Performance"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Project Management > Analyze and Control Project > Communicate Project Status"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Project Management > Close Project > Complete Project"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Project Management > Close Project > Closeout Project and Conduct Post-Mortem"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Project Management > Close Project > Close Project Contract"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Evaluate and Assign Resources",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Project Manager role",
+        "Project created with resources"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Evaluate and Assign Resources",
+          "navigation_path": "Navigator > Projects > Resources > Evaluate and Assign Resources",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Evaluate and Assign Resources page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project and resource",
+          "navigation_path": "",
+          "ui_element": "Project and Resource dropdowns",
+          "test_data": "Sample project and resource",
+          "expected_result": "Resource details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Assign resource",
+          "navigation_path": "",
+          "ui_element": "Assign button",
+          "test_data": "",
+          "expected_result": "Resource assigned successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify assignment",
+          "navigation_path": "",
+          "ui_element": "Resource assignment table",
+          "test_data": "",
+          "expected_result": "Resource assigned to project"
+        }
+      ],
+      "expected_final_outcome": "Resource assigned to project successfully",
+      "tc_id": "GAP-c7cb-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Resources > Evaluate and Assign Resources",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Evaluate and Assign Resources"
+      ]
+    },
+    {
+      "tc_name": "Maintain Resource Assignments",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Project Manager role",
+        "Project created with assigned resources"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Maintain Resource Assignments",
+          "navigation_path": "Navigator > Projects > Resources > Maintain Resource Assignments",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Maintain Resource Assignments page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project and resource",
+          "navigation_path": "",
+          "ui_element": "Project and Resource dropdowns",
+          "test_data": "Sample project and resource",
+          "expected_result": "Resource assignment details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update resource assignment",
+          "navigation_path": "",
+          "ui_element": "Update button",
+          "test_data": "Updated resource details",
+          "expected_result": "Resource assignment updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify update",
+          "navigation_path": "",
+          "ui_element": "Resource assignment table",
+          "test_data": "",
+          "expected_result": "Resource assignment updated"
+        }
+      ],
+      "expected_final_outcome": "Resource assignment updated successfully",
+      "tc_id": "GAP-c7cb-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Resources > Maintain Resource Assignments",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Maintain Resource Assignments"
+      ]
+    },
+    {
+      "tc_name": "Manage Resource Utilization and Analytics",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Project Manager role",
+        "Project created with resource utilization data"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Resource Utilization and Analytics",
+          "navigation_path": "Navigator > Projects > Resources > Manage Resource Utilization and Analytics",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Resource Utilization and Analytics page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project and date range",
+          "navigation_path": "",
+          "ui_element": "Project and Date Range dropdowns",
+          "test_data": "Sample project and date range",
+          "expected_result": "Resource utilization data displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "View analytics",
+          "navigation_path": "",
+          "ui_element": "Analytics button",
+          "test_data": "",
+          "expected_result": "Resource utilization analytics displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify analytics",
+          "navigation_path": "",
+          "ui_element": "Analytics chart",
+          "test_data": "",
+          "expected_result": "Resource utilization analytics accurate"
+        }
+      ],
+      "expected_final_outcome": "Resource utilization analytics displayed accurately",
+      "tc_id": "GAP-c7cb-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Resources > Manage Resource Utilization and Analytics",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Resources > Manage Resource Utilization and Analytics"
+      ]
+    },
+    {
+      "tc_name": "Execute Project Tasks and Deliverables",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Project Manager role",
+        "Project created with tasks and deliverables"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Execute Project Tasks and Deliverables",
+          "navigation_path": "Navigator > Projects > Tasks > Execute Project Tasks and Deliverables",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Execute Project Tasks and Deliverables page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project and task",
+          "navigation_path": "",
+          "ui_element": "Project and Task dropdowns",
+          "test_data": "Sample project and task",
+          "expected_result": "Task details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update task status",
+          "navigation_path": "",
+          "ui_element": "Update button",
+          "test_data": "Updated task status",
+          "expected_result": "Task status updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify update",
+          "navigation_path": "",
+          "ui_element": "Task table",
+          "test_data": "",
+          "expected_result": "Task status updated"
+        }
+      ],
+      "expected_final_outcome": "Task status updated successfully",
+      "tc_id": "GAP-c7cb-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Execute Project > Execute Project Tasks and Deliverables",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Execute Project > Execute Project Tasks and Deliverables"
+      ]
+    },
+    {
+      "tc_name": "Capture Project Costs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Project Manager role",
+        "Project created with cost setup"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Capture Project Costs",
+          "navigation_path": "Navigator > Projects > Costs > Capture Project Costs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Capture Project Costs page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project and cost type",
+          "navigation_path": "",
+          "ui_element": "Project and Cost Type dropdowns",
+          "test_data": "Sample project and cost type",
+          "expected_result": "Cost details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter cost",
+          "navigation_path": "",
+          "ui_element": "Cost field",
+          "test_data": "Sample cost",
+          "expected_result": "Cost captured successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify cost capture",
+          "navigation_path": "",
+          "ui_element": "Cost table",
+          "test_data": "",
+          "expected_result": "Cost captured accurately"
+        }
+      ],
+      "expected_final_outcome": "Project cost captured successfully",
+      "tc_id": "GAP-c7cb-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Costs > Capture Project Costs",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Costs > Capture Project Costs"
+      ]
+    },
+    {
+      "tc_name": "Process Project Cost Transactions",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project setup",
+        "Project cost transactions exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Costs",
+          "navigation_path": "Navigator > Projects > Manage Project Costs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Project Costs page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Sample project",
+          "expected_result": "Project selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Process project cost transactions",
+          "navigation_path": "",
+          "ui_element": "Process button",
+          "test_data": "",
+          "expected_result": "Project cost transactions processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify results",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Processed transactions reflected in project costs"
+        }
+      ],
+      "expected_final_outcome": "Project cost transactions processed successfully",
+      "tc_id": "GAP-c7cb-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Costs > Process Project Cost Transactions",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Costs > Process Project Cost Transactions"
+      ]
+    },
+    {
+      "tc_name": "Record Accounting for Project Costs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project setup",
+        "Project costs exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Costs",
+          "navigation_path": "Navigator > Projects > Manage Project Costs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Project Costs page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Sample project",
+          "expected_result": "Project selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Record accounting",
+          "navigation_path": "",
+          "ui_element": "Record Accounting button",
+          "test_data": "",
+          "expected_result": "Accounting recorded successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify results",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Recorded accounting reflected in project costs"
+        }
+      ],
+      "expected_final_outcome": "Accounting recorded successfully",
+      "tc_id": "GAP-c7cb-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Costs > Record Accounting for Project Costs",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Costs > Record Accounting for Project Costs"
+      ]
+    },
+    {
+      "tc_name": "Review and Adjust Project Costs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project setup",
+        "Project costs exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Costs",
+          "navigation_path": "Navigator > Projects > Manage Project Costs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Project Costs page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Sample project",
+          "expected_result": "Project selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Review project costs",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Project costs displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Adjust project costs",
+          "navigation_path": "",
+          "ui_element": "Adjust button",
+          "test_data": "",
+          "expected_result": "Project costs adjusted successfully"
+        }
+      ],
+      "expected_final_outcome": "Project costs adjusted successfully",
+      "tc_id": "GAP-c7cb-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Costs > Review and Adjust Project Costs",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Costs > Review and Adjust Project Costs"
+      ]
+    },
+    {
+      "tc_name": "Allocate Project Costs",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project setup",
+        "Project costs exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Costs",
+          "navigation_path": "Navigator > Projects > Manage Project Costs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Project Costs page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Sample project",
+          "expected_result": "Project selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Allocate costs",
+          "navigation_path": "",
+          "ui_element": "Allocate button",
+          "test_data": "",
+          "expected_result": "Project costs allocated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify results",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Allocated costs reflected in project costs"
+        }
+      ],
+      "expected_final_outcome": "Project costs allocated successfully",
+      "tc_id": "GAP-c7cb-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Costs > Allocate Project Costs",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Costs > Allocate Project Costs"
+      ]
+    },
+    {
+      "tc_name": "Project Period Close",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project setup",
+        "Project period exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Costs",
+          "navigation_path": "Navigator > Projects > Manage Project Costs",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Project Costs page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Sample project",
+          "expected_result": "Project selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Close project period",
+          "navigation_path": "",
+          "ui_element": "Close Period button",
+          "test_data": "",
+          "expected_result": "Project period closed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify results",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Closed period reflected in project costs"
+        }
+      ],
+      "expected_final_outcome": "Project period closed successfully",
+      "tc_id": "GAP-c7cb-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Costs > Project Period Close",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Costs > Project Period Close"
+      ]
+    },
+    {
+      "tc_name": "Create and Update Project Contract Revenue",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project contract exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Contract Revenue page",
+          "navigation_path": "Navigator > Project Management > Manage Project Contracts > Manage Project Contract Revenue",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new project contract revenue record",
+          "navigation_path": "",
+          "ui_element": "New",
+          "test_data": "Sample project contract, revenue amount: 1000",
+          "expected_result": "Record created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Update the project contract revenue record",
+          "navigation_path": "",
+          "ui_element": "Edit",
+          "test_data": "Updated revenue amount: 1200",
+          "expected_result": "Record updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the updated record",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Updated revenue amount displayed"
+        }
+      ],
+      "expected_final_outcome": "Project contract revenue record created and updated successfully",
+      "tc_id": "GAP-c7cb-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Contracts > Manage Project Contract Revenue",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Revenue"
+      ]
+    },
+    {
+      "tc_name": "Prepare Project for Billing",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Prepare for Project Billing page",
+          "navigation_path": "Navigator > Project Management > Manage Project Contracts > Prepare for Project Billing",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a project to prepare for billing",
+          "navigation_path": "",
+          "ui_element": "Project lookup",
+          "test_data": "Sample project",
+          "expected_result": "Project selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify billing preparation status",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Billing preparation status updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Confirm project prepared for billing",
+          "navigation_path": "",
+          "ui_element": "Confirm",
+          "test_data": "",
+          "expected_result": "Confirmation successful"
+        }
+      ],
+      "expected_final_outcome": "Project prepared for billing successfully",
+      "tc_id": "GAP-c7cb-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Contracts > Prepare for Project Billing",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Contracts > Prepare for Project Billing"
+      ]
+    },
+    {
+      "tc_name": "Create and Manage Project Contract Billing",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project contract exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Contract Billing page",
+          "navigation_path": "Navigator > Project Management > Manage Project Contracts > Manage Project Contract Billing",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new project contract billing record",
+          "navigation_path": "",
+          "ui_element": "New",
+          "test_data": "Sample project contract, billing amount: 1000",
+          "expected_result": "Record created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Manage the project contract billing record",
+          "navigation_path": "",
+          "ui_element": "Edit",
+          "test_data": "Updated billing amount: 1200",
+          "expected_result": "Record updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the updated record",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Updated billing amount displayed"
+        }
+      ],
+      "expected_final_outcome": "Project contract billing record created and managed successfully",
+      "tc_id": "GAP-c7cb-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Manage Project Contracts > Manage Project Contract Billing",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Contracts > Manage Project Contract Billing"
+      ]
+    },
+    {
+      "tc_name": "Track Project Progress",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Track Project Progress page",
+          "navigation_path": "Navigator > Project Management > Analyze and Control Project > Track Project Progress",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a project to track progress",
+          "navigation_path": "",
+          "ui_element": "Project lookup",
+          "test_data": "Sample project",
+          "expected_result": "Project selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify project progress metrics",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Project progress metrics displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Drill down to detailed project progress",
+          "navigation_path": "",
+          "ui_element": "Drill down link",
+          "test_data": "",
+          "expected_result": "Detailed project progress displayed"
+        }
+      ],
+      "expected_final_outcome": "Project progress tracked successfully",
+      "tc_id": "GAP-c7cb-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Track Project Progress",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Track Project Progress"
+      ]
+    },
+    {
+      "tc_name": "Manage Project Changes",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Changes page",
+          "navigation_path": "Navigator > Project Management > Analyze and Control Project > Manage Project Changes",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new project change request",
+          "navigation_path": "",
+          "ui_element": "New",
+          "test_data": "Sample project change request",
+          "expected_result": "Request created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Manage the project change request",
+          "navigation_path": "",
+          "ui_element": "Edit",
+          "test_data": "Updated project change request",
+          "expected_result": "Request updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the updated request",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Updated request displayed"
+        }
+      ],
+      "expected_final_outcome": "Project change request created and managed successfully",
+      "tc_id": "GAP-c7cb-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Manage Project Changes",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Manage Project Changes"
+      ]
+    },
+    {
+      "tc_name": "Create and Update Project Budget",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Budget",
+          "navigation_path": "Navigator > Projects > Analyze and Control Project > Manage Project Budget",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Project Budget page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new project budget",
+          "navigation_path": "",
+          "ui_element": "Create Budget button",
+          "test_data": "Budget Name: Test Budget",
+          "expected_result": "New budget created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Update project budget",
+          "navigation_path": "",
+          "ui_element": "Edit Budget button",
+          "test_data": "Updated Budget Name: Test Budget Updated",
+          "expected_result": "Budget updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify budget changes",
+          "navigation_path": "",
+          "ui_element": "Budget Name field",
+          "test_data": "",
+          "expected_result": "Updated budget name displayed"
+        }
+      ],
+      "expected_final_outcome": "Project budget created and updated successfully",
+      "tc_id": "GAP-c7cb-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Manage Project Budget",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Manage Project Budget"
+      ]
+    },
+    {
+      "tc_name": "Create and Update Project Forecast",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Forecast",
+          "navigation_path": "Navigator > Projects > Analyze and Control Project > Manage Project Forecast",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Project Forecast page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new project forecast",
+          "navigation_path": "",
+          "ui_element": "Create Forecast button",
+          "test_data": "Forecast Name: Test Forecast",
+          "expected_result": "New forecast created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Update project forecast",
+          "navigation_path": "",
+          "ui_element": "Edit Forecast button",
+          "test_data": "Updated Forecast Name: Test Forecast Updated",
+          "expected_result": "Forecast updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify forecast changes",
+          "navigation_path": "",
+          "ui_element": "Forecast Name field",
+          "test_data": "",
+          "expected_result": "Updated forecast name displayed"
+        }
+      ],
+      "expected_final_outcome": "Project forecast created and updated successfully",
+      "tc_id": "GAP-c7cb-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Manage Project Forecast",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Manage Project Forecast"
+      ]
+    },
+    {
+      "tc_name": "Create and Update Project Issue",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Issues",
+          "navigation_path": "Navigator > Projects > Analyze and Control Project > Manage Project Issues",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Project Issues page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new project issue",
+          "navigation_path": "",
+          "ui_element": "Create Issue button",
+          "test_data": "Issue Title: Test Issue",
+          "expected_result": "New issue created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Update project issue",
+          "navigation_path": "",
+          "ui_element": "Edit Issue button",
+          "test_data": "Updated Issue Title: Test Issue Updated",
+          "expected_result": "Issue updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify issue changes",
+          "navigation_path": "",
+          "ui_element": "Issue Title field",
+          "test_data": "",
+          "expected_result": "Updated issue title displayed"
+        }
+      ],
+      "expected_final_outcome": "Project issue created and updated successfully",
+      "tc_id": "GAP-c7cb-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Manage Project Issues",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Manage Project Issues"
+      ]
+    },
+    {
+      "tc_name": "Create and Update Project Risk",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Risks",
+          "navigation_path": "Navigator > Projects > Analyze and Control Project > Manage Project Risks",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Project Risks page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new project risk",
+          "navigation_path": "",
+          "ui_element": "Create Risk button",
+          "test_data": "Risk Title: Test Risk",
+          "expected_result": "New risk created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Update project risk",
+          "navigation_path": "",
+          "ui_element": "Edit Risk button",
+          "test_data": "Updated Risk Title: Test Risk Updated",
+          "expected_result": "Risk updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify risk changes",
+          "navigation_path": "",
+          "ui_element": "Risk Title field",
+          "test_data": "",
+          "expected_result": "Updated risk title displayed"
+        }
+      ],
+      "expected_final_outcome": "Project risk created and updated successfully",
+      "tc_id": "GAP-c7cb-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Manage Project Risks",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Manage Project Risks"
+      ]
+    },
+    {
+      "tc_name": "Generate Project Management Intelligence Report",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has necessary permissions"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Generate Project Management Intelligence",
+          "navigation_path": "Navigator > Projects > Analyze and Control Project > Generate Project Management Intelligence",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Generate Project Management Intelligence page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select report parameters",
+          "navigation_path": "",
+          "ui_element": "Report Parameters field",
+          "test_data": "Project: Test Project, Date Range: Last 30 days",
+          "expected_result": "Report parameters selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Generate report",
+          "navigation_path": "",
+          "ui_element": "Generate Report button",
+          "test_data": "",
+          "expected_result": "Report generated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify report output",
+          "navigation_path": "",
+          "ui_element": "Report output field",
+          "test_data": "",
+          "expected_result": "Report output displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Project management intelligence report generated successfully",
+      "tc_id": "GAP-c7cb-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Generate Project Management Intelligence",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Generate Project Management Intelligence"
+      ]
+    },
+    {
+      "tc_name": "Analyze Project Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has access to project management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Project Performance",
+          "navigation_path": "Navigator > Project Management > Analyze and Control Project > Analyze Project Management Performance",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Valid project",
+          "expected_result": "Project selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Analyze performance",
+          "navigation_path": "",
+          "ui_element": "Analyze button",
+          "test_data": "",
+          "expected_result": "Performance analysis displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify results",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Results match expectations"
+        }
+      ],
+      "expected_final_outcome": "Project performance analysis completed successfully",
+      "tc_id": "GAP-c7cb-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Analyze Project Management Performance",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Analyze Project Management Performance"
+      ]
+    },
+    {
+      "tc_name": "Manage Project Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has access to project management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Project Performance",
+          "navigation_path": "Navigator > Project Management > Analyze and Control Project > Manage Project Performance",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Valid project",
+          "expected_result": "Project selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Update performance",
+          "navigation_path": "",
+          "ui_element": "Update button",
+          "test_data": "Valid updates",
+          "expected_result": "Performance updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify results",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Results match expectations"
+        }
+      ],
+      "expected_final_outcome": "Project performance managed successfully",
+      "tc_id": "GAP-c7cb-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Manage Project Performance",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Manage Project Performance"
+      ]
+    },
+    {
+      "tc_name": "Communicate Project Status",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "User has access to project management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Communicate Project Status",
+          "navigation_path": "Navigator > Project Management > Analyze and Control Project > Communicate Project Status",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Valid project",
+          "expected_result": "Project selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Send status update",
+          "navigation_path": "",
+          "ui_element": "Send button",
+          "test_data": "Valid update",
+          "expected_result": "Status update sent successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify results",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Results match expectations"
+        }
+      ],
+      "expected_final_outcome": "Project status communicated successfully",
+      "tc_id": "GAP-c7cb-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Analyze and Control Project > Communicate Project Status",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Analyze and Control Project > Communicate Project Status"
+      ]
+    },
+    {
+      "tc_name": "Complete Project",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "Project is ready for completion",
+        "User has access to project management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Complete Project",
+          "navigation_path": "Navigator > Project Management > Close Project > Complete Project",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Valid project",
+          "expected_result": "Project selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Complete project",
+          "navigation_path": "",
+          "ui_element": "Complete button",
+          "test_data": "",
+          "expected_result": "Project completed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify results",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Results match expectations"
+        }
+      ],
+      "expected_final_outcome": "Project completed successfully",
+      "tc_id": "GAP-c7cb-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Close Project > Complete Project",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Close Project > Complete Project"
+      ]
+    },
+    {
+      "tc_name": "Closeout Project and Conduct Post-Mortem",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Valid project exists",
+        "Project is ready for closeout",
+        "User has access to project management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Closeout Project and Conduct Post-Mortem",
+          "navigation_path": "Navigator > Project Management > Close Project > Closeout Project and Conduct Post-Mortem",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select project",
+          "navigation_path": "",
+          "ui_element": "Project dropdown",
+          "test_data": "Valid project",
+          "expected_result": "Project selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Conduct post-mortem",
+          "navigation_path": "",
+          "ui_element": "Conduct button",
+          "test_data": "",
+          "expected_result": "Post-mortem conducted successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify results",
+          "navigation_path": "",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Results match expectations"
+        }
+      ],
+      "expected_final_outcome": "Project closeout and post-mortem completed successfully",
+      "tc_id": "GAP-c7cb-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Close Project > Closeout Project and Conduct Post-Mortem",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Close Project > Closeout Project and Conduct Post-Mortem"
+      ]
+    },
+    {
+      "tc_name": "Close Project Contract",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "A project contract exists and is in a closable status",
+        "The user has the necessary permissions to close a project contract"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Project Management",
+          "navigation_path": "Navigator > Projects > Project Management",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Project Management page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search and select the project contract to close",
+          "navigation_path": "Navigator > Projects > Project Management > Contracts",
+          "ui_element": "Search and Select Contract",
+          "test_data": "sample contract data",
+          "expected_result": "Contract details page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Close the project contract",
+          "navigation_path": "Navigator > Projects > Project Management > Contracts > Actions > Close Contract",
+          "ui_element": "Close Contract Button",
+          "test_data": "",
+          "expected_result": "Contract close confirmation dialog is displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Confirm contract close",
+          "navigation_path": "",
+          "ui_element": "Confirm Button",
+          "test_data": "",
+          "expected_result": "Contract status is updated to Closed"
+        }
+      ],
+      "expected_final_outcome": "The project contract is successfully closed",
+      "tc_id": "GAP-c7cb-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Project Management > Close Project > Close Project Contract",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Close Project > Close Project Contract"
+      ]
+    }
+  ]
+}

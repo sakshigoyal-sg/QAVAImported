@@ -1,0 +1,167 @@
+{
+  "kb_id": "20b6b4b7-831f-4afd-931c-9e166d45701b",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:40:43.825199+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:40:43.825214+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Product Lifecycle Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Product Lifecycle Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "administer",
+    "auto",
+    "l3_gap_closure",
+    "manage",
+    "management",
+    "product",
+    "product lifecycle management"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Product Lifecycle Management \u2014 Coverage Gap Closure",
+    "module": "Product Lifecycle Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Product Management > Manage Product Portfolio > Manage Product Portfolio"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Product Management > Administer Product Master Data > Manage Reference Data"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Product Management > Administer Product Master Data > Manage Product Data Tools"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Product Management > Manage Product Innovation > Manage Product Ideas"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Product Management > Manage Product Innovation > Manage Product Requirements"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Product Management > Manage Product Development > Manage Development Items"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Product Management > Manage Product Development > Manage Third Party Collaboration"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Product Management > Manage Product Development > Manage Product Documents & Designs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Product Management > Manage Product Development > Manage Design Structures"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Consolidate Product Data - Validate Successful Data Merge",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Product Manager role with access to Product Commercialization tasks",
+        "Source product (PROD001) and target product (PROD002) exist in the system",
+        "Both products have at least one sales attribute and a BOM defined",
+        "Test data prepared in a non\u2011production environment"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: product_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Product Commercialization landing page",
+          "navigation_path": "Navigator > Product Management > Product Management > Manage Product Commercialization",
+          "ui_element": "Manage Product Commercialization tile",
+          "test_data": "",
+          "expected_result": "Manage Product Commercialization dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the 'Consolidate Product Data' task",
+          "navigation_path": "Navigator > Product Management > Product Management > Manage Product Commercialization > Consolidate Product Data",
+          "ui_element": "Consolidate Product Data link/button",
+          "test_data": "",
+          "expected_result": "Consolidate Product Data page opens with the Consolidation wizard"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter source and target product identifiers",
+          "navigation_path": "Navigator > Product Management > Product Management > Manage Product Commercialization > Consolidate Product Data",
+          "ui_element": "Source Product field, Target Product field",
+          "test_data": "Source Product: PROD001, Target Product: PROD002",
+          "expected_result": "Both fields accept the values and display product names for verification"
+        },
+        {
+          "step_no": 5,
+          "action": "Select consolidation options to include sales attributes and BOM",
+          "navigation_path": "Navigator > Product Management > Product Management > Manage Product Commercialization > Consolidate Product Data",
+          "ui_element": "Consolidation Options checklist",
+          "test_data": "Include Sales Attributes: Checked, Include BOM: Checked",
+          "expected_result": "Options are selected and highlighted"
+        },
+        {
+          "step_no": 6,
+          "action": "Execute the consolidation process",
+          "navigation_path": "Navigator > Product Management > Product Management > Manage Product Commercialization > Consolidate Product Data",
+          "ui_element": "Run Consolidation button",
+          "test_data": "",
+          "expected_result": "A progress indicator appears and, upon completion, a success message 'Product data consolidated successfully' is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate that the target product now contains the consolidated data",
+          "navigation_path": "Navigator > Product Management > Product Management > Products > View Product",
+          "ui_element": "Product Detail page for PROD002",
+          "test_data": "Product ID: PROD002",
+          "expected_result": "Target product (PROD002) shows the sales attributes and BOM that were originally defined on the source product (PROD001)"
+        }
+      ],
+      "expected_final_outcome": "Product data from the source product is successfully merged into the target product without errors, and the target product reflects the consolidated sales attributes and BOM as confirmed on its detail page",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Product Management > Manage Product Commercialization > Consolidate Product Data",
+      "taxonomy_l3": [
+        "Product Lifecycle Management > Product Management > Manage Product Commercialization > Consolidate Product Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

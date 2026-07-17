@@ -242,7 +242,11 @@
       "created_date": "2026-07-01",
       "summary": "Verify Journal Line Approval with Approver Hierarchy",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
     },
     {
       "tc_name": "[25C] General Ledger \u2014 Automatic Posting Upon Approval of Manual Subledger Entry",
@@ -309,7 +313,11 @@
       "created_date": "2026-07-01",
       "summary": "[25C] General Ledger \u2014 Automatic Posting Upon Approval of Manual Subledger Entry",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Manage Role and Approval Delegation",
+        "Hire to Retire > Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      ]
     },
     {
       "tc_name": "[25C] General Ledger \u2014 Collection Strategy Updates for Individual Transactions Using a Rest API",
@@ -382,7 +390,11 @@
       "created_date": "2026-07-01",
       "summary": "[25C] General Ledger \u2014 Collection Strategy Updates for Individual Transactions Using a Rest API",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Process Customer Asset Transactions",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals"
+      ]
     },
     {
       "tc_name": "[25C] General Ledger \u2014 Enhanced Auto Post Submission Options for Journal Approvals",
@@ -449,7 +461,11 @@
       "created_date": "2026-07-01",
       "summary": "[25C] General Ledger \u2014 Enhanced Auto Post Submission Options for Journal Approvals",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Hire to Retire > Applicant Lifecycle > Create and Manage Job Requisitions > Post Job Requisitions"
+      ]
     },
     {
       "tc_name": "[25C] General Ledger \u2014 Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards",
@@ -522,7 +538,11 @@
       "created_date": "2026-07-01",
       "summary": "[25C] General Ledger \u2014 Expense Policy Inquiry Using Expenses Policy Agent for Touchless Expenses with J.P. Morgan Corporate Cards",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
     },
     {
       "tc_name": "[25C] General Ledger \u2014 Feature",
@@ -595,7 +615,11 @@
       "created_date": "2026-07-01",
       "summary": "[25C] General Ledger \u2014 Feature",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Record to Report > Financial Control > Close Accounting Period > Archive and Purge Ledger Information"
+      ]
     },
     {
       "tc_name": "[25C] General Ledger \u2014 Financial Reporting by Joint Venture Stakeholder",
@@ -656,7 +680,11 @@
       "created_date": "2026-07-01",
       "summary": "[25C] General Ledger \u2014 Financial Reporting by Joint Venture Stakeholder",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Utilize Assets > Maintain Asset Financial and Reporting Attributes",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Review Performance against Financial KPIs"
+      ]
     },
     {
       "tc_name": "[25C] General Ledger \u2014 Fiscal Document Generation Update for Brazilian VAT Reform",
@@ -729,7 +757,11 @@
       "created_date": "2026-07-01",
       "summary": "[25C] General Ledger \u2014 Fiscal Document Generation Update for Brazilian VAT Reform",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Record to Report > Financial Control > Capture Transactions > Post Journal Entries and Update Ledger Balances",
+        "Cloud Service Management > Establish Cloud Service Governance > Manage Cloud Service Portfolio > Prioritise and Update OCA Services Roadmap"
+      ]
     },
     {
       "tc_name": "[25C] General Ledger \u2014 GTAS Accumulation Process with Receivables Transactions",
@@ -802,7 +834,11 @@
       "created_date": "2026-07-01",
       "summary": "[25C] General Ledger \u2014 GTAS Accumulation Process with Receivables Transactions",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Manage Customer Asset Information > Process Customer Asset Transactions",
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration"
+      ]
     },
     {
       "tc_name": "[25C] General Ledger \u2014 Individual Transaction Collection Strategy Tasks for External Systems",
@@ -875,7 +911,11 @@
       "created_date": "2026-07-01",
       "summary": "[25C] General Ledger \u2014 Individual Transaction Collection Strategy Tasks for External Systems",
       "l2_process": "General Ledger",
-      "tpl_applicable": "YES"
+      "tpl_applicable": "YES",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Manage KPIs to Reflect New Strategy and Goals"
+      ]
     }
   ]
 }

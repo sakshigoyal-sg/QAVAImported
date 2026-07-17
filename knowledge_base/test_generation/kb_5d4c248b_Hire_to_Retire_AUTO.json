@@ -1,0 +1,749 @@
+{
+  "kb_id": "5d4c248b-50c4-46b0-bc38-07ff5876fad3",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:20:52.298940+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:20:52.298966+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "absences",
+    "auto",
+    "employee",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "personal",
+    "provide"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 12,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 12,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Employee Lifecycle > Manage Absences > Report and Analyze Absence Data"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Employee Lifecycle > Manage Absences > Manage Leave of Absence"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Employee Lifecycle > Manage Absences > Manage Absence Donation"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Employee Lifecycle > Manage Personal Information > Manage Demographic and Disability Information"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Employee Lifecycle > Manage Personal Information > Manage Family and Emergency Contacts"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Employee Lifecycle > Manage Personal Information > Manage Identification Information"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Employee Lifecycle > Manage Personal Information > Manage Contact Information"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Employee Lifecycle > Provide Employee Help Desk Support > Diagnose and Resolve Issue"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Report and Analyze Absence Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee absence data is available in the system",
+        "User has necessary permissions to access absence management"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Workforce Management",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management",
+          "ui_element": "Workforce Management dashboard",
+          "test_data": "None",
+          "expected_result": "Workforce Management dashboard is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access Absence Management",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Time and Absence > Manage Absences",
+          "ui_element": "Manage Absences page",
+          "test_data": "None",
+          "expected_result": "Manage Absences page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Generate Absence Report",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Time and Absence > Manage Absences > Report and Analyze Absence Data",
+          "ui_element": "Report and Analyze Absence Data page",
+          "test_data": "Select a date range and absence type",
+          "expected_result": "Absence report is generated and displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Analyze Absence Data",
+          "navigation_path": "Navigator > Workforce Management > Workforce Management > Time and Absence > Manage Absences > Report and Analyze Absence Data",
+          "ui_element": "Absence data table and charts",
+          "test_data": "None",
+          "expected_result": "Absence data is displayed in a table and chart format, allowing for analysis"
+        }
+      ],
+      "expected_final_outcome": "The user is able to successfully report and analyze absence data for employees, and the system displays the absence data in a usable format",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Employee Lifecycle > Manage Absences > Report and Analyze Absence Data",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Report and Analyze Absence Data"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Leave of Absence",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to manage employee data",
+        "An employee record is available for testing"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login is successful and the user is redirected to the dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Employees page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees",
+          "ui_element": "Search button",
+          "test_data": "Search for an existing employee",
+          "expected_result": "The employee record is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the employee record and navigate to the Leave of Absence page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Employee Name > Work Life > Leave of Absence",
+          "ui_element": "Create Leave of Absence button",
+          "test_data": "Employee name",
+          "expected_result": "The Leave of Absence page is displayed with the employee's information"
+        },
+        {
+          "step_no": 4,
+          "action": "Create a new Leave of Absence request",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Employee Name > Work Life > Leave of Absence",
+          "ui_element": "Create Leave of Absence button",
+          "test_data": "Leave type, start date, end date, and other required fields",
+          "expected_result": "The Leave of Absence request is created successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Submit the Leave of Absence request for approval",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Employee Name > Work Life > Leave of Absence",
+          "ui_element": "Submit for Approval button",
+          "test_data": "Leave of Absence request details",
+          "expected_result": "The Leave of Absence request is submitted for approval and the status is updated"
+        },
+        {
+          "step_no": 6,
+          "action": "Approve the Leave of Absence request",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Leave of Absence > Approve Leave of Absence",
+          "ui_element": "Approve button",
+          "test_data": "Leave of Absence request details",
+          "expected_result": "The Leave of Absence request is approved and the status is updated"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the Leave of Absence details",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Employee Name > Work Life > Leave of Absence",
+          "ui_element": "Leave of Absence details page",
+          "test_data": "Leave of Absence request details",
+          "expected_result": "The Leave of Absence details are accurate and reflect the approved request"
+        }
+      ],
+      "expected_final_outcome": "A Leave of Absence request is successfully created, submitted, approved, and the employee's leave details are updated",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Employee Lifecycle > Manage Absences > Manage Leave of Absence",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Leave of Absence"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Verify Absence Donation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to access and manage absences",
+        "An employee has available absence balances to donate"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Login is successful and the user is redirected to the dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Absences page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences",
+          "ui_element": "Absence Management work area",
+          "test_data": "None",
+          "expected_result": "The Manage Absences page is displayed with the list of available absence types"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an employee with available absence balances to donate",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Search Employee",
+          "ui_element": "Employee Search dialog box",
+          "test_data": "Employee name or ID",
+          "expected_result": "The employee record is retrieved and displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Initiate the absence donation process",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Employee Details > Absence Balances > Donate",
+          "ui_element": "Donate button",
+          "test_data": "None",
+          "expected_result": "The Donate Absence page is displayed with the available absence types and balances"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the absence type and specify the donation amount",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Employee Details > Absence Balances > Donate",
+          "ui_element": "Absence Type dropdown and Donation Amount field",
+          "test_data": "Valid absence type and donation amount",
+          "expected_result": "The selected absence type and donation amount are accepted and the Next button is enabled"
+        },
+        {
+          "step_no": 6,
+          "action": "Specify the recipient employee and review the donation details",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Employee Details > Absence Balances > Donate > Review",
+          "ui_element": "Recipient Employee field and Review page",
+          "test_data": "Valid recipient employee ID or name",
+          "expected_result": "The recipient employee is selected and the donation details are displayed for review"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the absence donation request",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Absences > Employee Details > Absence Balances > Donate > Review > Submit",
+          "ui_element": "Submit button",
+          "test_data": "None",
+          "expected_result": "The absence donation request is submitted successfully and a confirmation message is displayed"
+        }
+      ],
+      "expected_final_outcome": "The absence donation is successfully processed and the donor's and recipient's absence balances are updated accordingly",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Employee Lifecycle > Manage Absences > Manage Absence Donation",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Absences > Manage Absence Donation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Employee Demographic Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record already exists in the system",
+        "User has necessary permissions to update employee demographic information"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Employees",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees",
+          "ui_element": "Search button",
+          "test_data": "Employee name or ID",
+          "expected_result": "Employee record is retrieved and displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Access Employee Demographic Information",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Demographic Details",
+          "ui_element": "Demographic Details link",
+          "test_data": "None",
+          "expected_result": "Demographic Details page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update Demographic Information",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Demographic Details",
+          "ui_element": "Edit button",
+          "test_data": "New marital status, ethnicity, etc.",
+          "expected_result": "Demographic information is updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save Changes",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Demographic Details",
+          "ui_element": "Save button",
+          "test_data": "None",
+          "expected_result": "Changes are saved and a confirmation message is displayed"
+        }
+      ],
+      "expected_final_outcome": "Employee demographic information is updated successfully and reflected in the system",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Employee Lifecycle > Manage Personal Information > Manage Demographic and Disability Information",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Personal Information > Manage Demographic and Disability Information"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Family and Emergency Contacts",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "An employee record exists in the system",
+        "The user has the necessary privileges to manage employee personal information"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "The user is successfully logged in to the application"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Employees page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees",
+          "ui_element": "Search field",
+          "test_data": "Existing employee name",
+          "expected_result": "The employee record is displayed in the search results"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the employee record and navigate to the Personal and Employment page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > [Employee Name] > Personal and Employment",
+          "ui_element": "Personal and Employment tab",
+          "test_data": "None",
+          "expected_result": "The Personal and Employment page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update family and emergency contacts for the employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > [Employee Name] > Personal and Employment > Family and Emergency Contacts",
+          "ui_element": "Add Family Contact button",
+          "test_data": "New family contact details (e.g. name, relationship, phone number)",
+          "expected_result": "The new family contact is successfully added"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the updated family and emergency contacts for the employee",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > [Employee Name] > Personal and Employment > Family and Emergency Contacts",
+          "ui_element": "Family and Emergency Contacts table",
+          "test_data": "None",
+          "expected_result": "The updated family and emergency contacts are displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "The employee's family and emergency contacts are updated successfully in the system",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Employee Lifecycle > Manage Personal Information > Manage Family and Emergency Contacts",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Personal Information > Manage Family and Emergency Contacts"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Employee Identification Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record already exists in the system",
+        "User has necessary permissions to update employee information"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the application"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Employees page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees",
+          "ui_element": "Search button",
+          "test_data": "Employee name or ID",
+          "expected_result": "Employee record is displayed in the search results"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the employee record and navigate to the Personal Information section",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Employee Name > Personal Information",
+          "ui_element": "Personal Information tab",
+          "test_data": "None",
+          "expected_result": "Personal Information section is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Update the identification information",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Employee Name > Personal Information > Identification",
+          "ui_element": "Identification section fields (e.g. Passport Number, Driver's License Number)",
+          "test_data": "New identification information (e.g. updated passport number)",
+          "expected_result": "Identification information is updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the changes",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Management > Manage Employees > Employee Name > Personal Information > Identification",
+          "ui_element": "Save button",
+          "test_data": "None",
+          "expected_result": "Changes are saved successfully and a confirmation message is displayed"
+        }
+      ],
+      "expected_final_outcome": "Employee identification information is updated successfully and reflected in the system",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Employee Lifecycle > Manage Personal Information > Manage Identification Information",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Personal Information > Manage Identification Information"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Update Employee Contact Information",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee record already exists in the system",
+        "User has necessary privileges to update employee contact information"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "Successful login to the Oracle Fusion Cloud homepage"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Employees page",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Employees",
+          "ui_element": "Search box",
+          "test_data": "Existing employee name or ID",
+          "expected_result": "Employee record is displayed in the search results"
+        },
+        {
+          "step_no": 3,
+          "action": "Open the employee record and navigate to the Contact Information section",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Employees > [Employee Name] > Personal Information > Contact Information",
+          "ui_element": "Contact Information section",
+          "test_data": "None",
+          "expected_result": "Contact Information section is displayed with current employee contact details"
+        },
+        {
+          "step_no": 4,
+          "action": "Update the employee's contact information",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Employees > [Employee Name] > Personal Information > Contact Information",
+          "ui_element": "Edit button and contact information fields",
+          "test_data": "New phone number, email, or address",
+          "expected_result": "Contact information fields are updated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the changes to the employee contact information",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Structures > Manage Employees > [Employee Name] > Personal Information > Contact Information",
+          "ui_element": "Save button",
+          "test_data": "None",
+          "expected_result": "Changes to the employee contact information are saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Employee contact information is updated successfully and reflected in the system",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Employee Lifecycle > Manage Personal Information > Manage Contact Information",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Manage Personal Information > Manage Contact Information"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Route and Assign Employee Help Desk Issue",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee Help Desk service is enabled",
+        "At least one help desk agent and one employee are set up in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to the system",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password for a help desk administrator",
+          "expected_result": "Successful login to the Oracle Fusion Cloud dashboard"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Employee Help Desk",
+          "navigation_path": "Navigator > Human Capital Management > Service Requests > Employee Help Desk",
+          "ui_element": "Employee Help Desk work area",
+          "test_data": "",
+          "expected_result": "The Employee Help Desk work area is displayed with a list of service requests"
+        },
+        {
+          "step_no": 3,
+          "action": "Create a new service request",
+          "navigation_path": "Navigator > Human Capital Management > Service Requests > Employee Help Desk > Create Service Request",
+          "ui_element": "Create Service Request page",
+          "test_data": "Service request category, type, and description",
+          "expected_result": "The new service request is created and appears in the list of service requests"
+        },
+        {
+          "step_no": 4,
+          "action": "Route the service request to a help desk agent",
+          "navigation_path": "Navigator > Human Capital Management > Service Requests > Employee Help Desk > Route Service Request",
+          "ui_element": "Route Service Request page",
+          "test_data": "Select a help desk agent and route reason",
+          "expected_result": "The service request is routed to the selected help desk agent and updated in the list of service requests"
+        },
+        {
+          "step_no": 5,
+          "action": "Assign the service request to the help desk agent",
+          "navigation_path": "Navigator > Human Capital Management > Service Requests > Employee Help Desk > Assign Service Request",
+          "ui_element": "Assign Service Request page",
+          "test_data": "Select the service request and assign to the help desk agent",
+          "expected_result": "The service request is assigned to the help desk agent and updated in the list of service requests"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the service request assignment",
+          "navigation_path": "Navigator > Human Capital Management > Service Requests > Employee Help Desk",
+          "ui_element": "Service Request details page",
+          "test_data": "",
+          "expected_result": "The service request is assigned to the help desk agent and the assignment is reflected in the service request details"
+        }
+      ],
+      "expected_final_outcome": "The employee help desk issue is successfully routed and assigned to a help desk agent for resolution",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Route and Assign Issue"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Employee Help Desk Support Issue Resolution",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "HR Help Desk Agent role access",
+        "Employee data available",
+        "Issue reported by employee"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid HR Help Desk Agent credentials",
+          "expected_result": "Successful login to Oracle Fusion Cloud"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to HR Help Desk",
+          "navigation_path": "Navigator > HR Help Desk > Help Desk",
+          "ui_element": "Help Desk work area",
+          "test_data": "None",
+          "expected_result": "HR Help Desk work area displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for reported issue",
+          "navigation_path": "Navigator > HR Help Desk > Help Desk",
+          "ui_element": "Search field",
+          "test_data": "Issue ID or Employee Name",
+          "expected_result": "Issue details displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Diagnose the issue",
+          "navigation_path": "Navigator > HR Help Desk > Help Desk > Issue Details",
+          "ui_element": "Issue diagnosis section",
+          "test_data": "Issue symptoms and employee information",
+          "expected_result": "Root cause of the issue identified"
+        },
+        {
+          "step_no": 5,
+          "action": "Resolve the issue",
+          "navigation_path": "Navigator > HR Help Desk > Help Desk > Issue Details > Resolve Issue",
+          "ui_element": "Resolve Issue button",
+          "test_data": "Resolution details and actions taken",
+          "expected_result": "Issue marked as resolved"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify issue resolution",
+          "navigation_path": "Navigator > HR Help Desk > Help Desk > Issue Details",
+          "ui_element": "Issue status",
+          "test_data": "None",
+          "expected_result": "Issue status updated to 'Resolved'"
+        }
+      ],
+      "expected_final_outcome": "Employee issue successfully diagnosed and resolved by HR Help Desk Agent",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Employee Lifecycle > Provide Employee Help Desk Support > Diagnose and Resolve Issue",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Diagnose and Resolve Issue"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Manage Help Desk Knowledge Base Article",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the necessary role to access and manage help desk knowledge base articles",
+        "At least one knowledge base article exists in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to the Oracle Fusion Cloud application",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "Valid username and password",
+          "expected_result": "User is successfully logged in to the application"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Help Desk tab",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Deployment > Help Desk",
+          "ui_element": "Help Desk link",
+          "test_data": "None",
+          "expected_result": "The Help Desk work area is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for an existing knowledge base article",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Deployment > Help Desk > Knowledge",
+          "ui_element": "Search field",
+          "test_data": "Valid article title or keyword",
+          "expected_result": "The knowledge base article is found and displayed in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Edit the knowledge base article",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Deployment > Help Desk > Knowledge",
+          "ui_element": "Edit button",
+          "test_data": "Updated article title, description, or other relevant fields",
+          "expected_result": "The knowledge base article is successfully updated and saved"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the updated knowledge base article",
+          "navigation_path": "Navigator > Human Capital Management > Workforce Deployment > Help Desk > Knowledge",
+          "ui_element": "Article details",
+          "test_data": "None",
+          "expected_result": "The knowledge base article is updated correctly and reflects the changes made in step 4"
+        }
+      ],
+      "expected_final_outcome": "The help desk knowledge base article is successfully updated and verified, demonstrating the ability to manage help desk knowledge base articles",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Provide Employee Help Desk Support > Manage Help Desk Knowledge"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

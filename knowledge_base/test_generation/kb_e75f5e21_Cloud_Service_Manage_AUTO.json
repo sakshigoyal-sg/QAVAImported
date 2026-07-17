@@ -1,0 +1,307 @@
+{
+  "kb_id": "e75f5e21-b911-4ee7-b091-69b56455535b",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:30:41.570499+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:30:41.570525+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cloud Service Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Cloud Service Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "administer",
+    "auto",
+    "cloud",
+    "cloud service management",
+    "establish",
+    "governance",
+    "l3_gap_closure",
+    "manage",
+    "provide",
+    "secure",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure",
+    "module": "Cloud Service Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Manage Cloud Service > Administer Cloud Services > Manage System Performance"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Manage Cloud Service > Administer Cloud Services > Manage Availability"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Manage Cloud Service > Provide Cloud Service Support > Manage Incidents"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Define Cloud Service Strategy and Goals",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the \"Cloud Service Governance\" role",
+        "Cloud Service Management module is enabled in the Fusion application",
+        "A Governance Framework record exists (e.g., \"Enterprise Cloud Governance\")"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "username: governance_user; password: P@ssw0rd!",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Cloud Service Management",
+          "navigation_path": "Navigator > Cloud Service Management",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Cloud Service Management landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Governance \u2192 Cloud Service Strategy",
+          "navigation_path": "Navigator > Cloud Service Management > Governance > Cloud Service Strategy",
+          "ui_element": "Governance > Cloud Service Strategy link",
+          "test_data": "",
+          "expected_result": "Strategy workspace page is opened, showing existing strategies (if any) and a 'Create Strategy' button"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the \"Create Strategy\" button",
+          "navigation_path": "Navigator > Cloud Service Management > Governance > Cloud Service Strategy",
+          "ui_element": "Create Strategy button",
+          "test_data": "",
+          "expected_result": "The 'Define Cloud Service Strategy' wizard opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter strategy name and description",
+          "navigation_path": "Wizard > Step 1: Strategy Information",
+          "ui_element": "Strategy Name text box, Description text area",
+          "test_data": "Strategy Name: \"Q3 Cloud Optimization\"; Description: \"Strategy to optimize cloud spend and improve service reliability\"",
+          "expected_result": "Values are accepted and the 'Next' button becomes active"
+        },
+        {
+          "step_no": 6,
+          "action": "Define strategy goals",
+          "navigation_path": "Wizard > Step 2: Define Goals",
+          "ui_element": "Add Goal button, Goal Title field, KPI dropdown, Target Value field",
+          "test_data": [
+            {
+              "Goal Title": "Reduce Cloud Cost",
+              "KPI": "Cost Savings %",
+              "Target Value": "15"
+            },
+            {
+              "Goal Title": "Increase Service Availability",
+              "KPI": "Availability %",
+              "Target Value": "99.95"
+            }
+          ],
+          "expected_result": "Both goals are listed in the grid with correct values"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the governance framework for the strategy",
+          "navigation_path": "Wizard > Step 3: Governance Mapping",
+          "ui_element": "Governance Framework lookup field",
+          "test_data": "Enterprise Cloud Governance",
+          "expected_result": "The selected framework is displayed next to the lookup field"
+        },
+        {
+          "step_no": 8,
+          "action": "Click the \"Save\" button to persist the strategy draft",
+          "navigation_path": "Wizard > Toolbar",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears: \"Strategy saved successfully\" and the wizard remains on the current step"
+        },
+        {
+          "step_no": 9,
+          "action": "Click the \"Submit for Approval\" button",
+          "navigation_path": "Wizard > Toolbar",
+          "ui_element": "Submit for Approval button",
+          "test_data": "",
+          "expected_result": "The strategy status changes to \"Pending Approval\" and a workflow routing is triggered"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify that the newly created strategy appears in the Strategy list with correct status",
+          "navigation_path": "Navigator > Cloud Service Management > Governance > Cloud Service Strategy",
+          "ui_element": "Strategy list grid",
+          "test_data": "",
+          "expected_result": "List shows \"Q3 Cloud Optimization\" with status \"Pending Approval\" and the defined goals are visible on the details page"
+        }
+      ],
+      "expected_final_outcome": "A cloud service strategy named \"Q3 Cloud Optimization\" with defined goals is created, saved, submitted for approval, and appears in the strategy list with status Pending Approval",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals",
+      "taxonomy_l3": [
+        "Cloud Service Management > Establish Cloud Service Governance > Generate Cloud Service Strategy > Define Cloud Strategy and Goals"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Start, Stop, and Delete Cloud Environment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Cloud Service Administrator role",
+        "At least one environment template is available in the system",
+        "Oracle Fusion Cloud instance is reachable"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: admin_user, password: CorrectPassword123",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Environments page",
+          "navigation_path": "Navigator > Cloud Service Management > Manage Environments > Manage Environments",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Environments landing page is displayed with a list of existing environments"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to launch a new environment",
+          "navigation_path": "Navigator > Cloud Service Management > Manage Environments > Manage Environments",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "Create Environment dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Fill in required fields and submit",
+          "navigation_path": "Create Environment Dialog",
+          "ui_element": "Environment Name field, Environment Template dropdown, \"OK\" button",
+          "test_data": "Environment Name: TestEnv001, Template: Standard Development",
+          "expected_result": "New environment \"TestEnv001\" appears in the environment list with status 'Provisioning'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the newly created environment and click 'Start'",
+          "navigation_path": "Navigator > Cloud Service Management > Manage Environments > Manage Environments",
+          "ui_element": "Environment row checkbox, \"Start\" button",
+          "test_data": "",
+          "expected_result": "Start action dialog confirms; environment status changes to 'Starting' then to 'Running'"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify that the environment status is 'Running'",
+          "navigation_path": "Navigator > Cloud Service Management > Manage Environments > Manage Environments",
+          "ui_element": "Status column for selected environment",
+          "test_data": "",
+          "expected_result": "Status column shows 'Running'"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the running environment and click 'Stop'",
+          "navigation_path": "Navigator > Cloud Service Management > Manage Environments > Manage Environments",
+          "ui_element": "Environment row checkbox, \"Stop\" button",
+          "test_data": "",
+          "expected_result": "Stop action dialog confirms; environment status changes to 'Stopping' then to 'Stopped'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the environment status is 'Stopped'",
+          "navigation_path": "Navigator > Cloud Service Management > Manage Environments > Manage Environments",
+          "ui_element": "Status column for selected environment",
+          "test_data": "",
+          "expected_result": "Status column shows 'Stopped'"
+        },
+        {
+          "step_no": 9,
+          "action": "Select the stopped environment and click 'Delete'",
+          "navigation_path": "Navigator > Cloud Service Management > Manage Environments > Manage Environments",
+          "ui_element": "Environment row checkbox, \"Delete\" button",
+          "test_data": "",
+          "expected_result": "Delete confirmation dialog appears"
+        },
+        {
+          "step_no": 10,
+          "action": "Confirm deletion",
+          "navigation_path": "Delete Confirmation Dialog",
+          "ui_element": "\"Yes\" button",
+          "test_data": "",
+          "expected_result": "Environment is removed from the list and a success message 'Environment deleted successfully' is displayed"
+        }
+      ],
+      "expected_final_outcome": "The environment lifecycle actions (Create, Start, Stop, Delete) are executed successfully and the system reflects the correct status at each stage",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Manage Cloud Service > Manage Environments > Manage Environment Lifecycle",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Manage Environments > Manage Environment Lifecycle"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -79,7 +79,11 @@
           "expected_result": "EFT payment file generated \u2014 submitted to bank"
         }
       ],
-      "expected_result": "EFT payment file generated \u2014 submitted to bank"
+      "expected_result": "EFT payment file generated \u2014 submitted to bank",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Transfer Data to HR / Payroll",
+        "Hire to Retire > Rewards Lifecycle - Payroll > Manage Employee Payroll Data > Maintain Personal Payroll Information"
+      ]
     },
     {
       "tc_id": "PAY-002",
@@ -119,7 +123,11 @@
           "expected_result": "GL balances updated \u2014 payroll expense posted correctly"
         }
       ],
-      "expected_result": "GL balances updated \u2014 payroll expense posted correctly"
+      "expected_result": "GL balances updated \u2014 payroll expense posted correctly",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Define and Manage Compensation > Transfer Data to HR / Payroll",
+        "Hire to Retire > Employee Lifecycle > Manage Workforce Lifecycle > Transfer Worker within the Same Legal Entity"
+      ]
     },
     {
       "tc_id": "PAY-003",
@@ -153,7 +161,11 @@
           "expected_result": "Payslip displayed correctly for Aug 2026"
         }
       ],
-      "expected_result": "Payslip displayed correctly for Aug 2026"
+      "expected_result": "Payslip displayed correctly for Aug 2026",
+      "taxonomy_l3": [
+        "Hire to Retire > Employee Lifecycle > Add Resources > Hire or Rehire an Employee",
+        "Hire to Retire > Employee Lifecycle > Manage Labor Relations > Manage Mass Employee Communications"
+      ]
     }
   ]
 }

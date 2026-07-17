@@ -1,0 +1,196 @@
+{
+  "kb_id": "4caf381d-43e2-4666-9a9d-99054e0c126e",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T10:12:18.370451+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T10:12:18.370550+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounts",
+    "auto",
+    "cards",
+    "invoices",
+    "l3_gap_closure",
+    "manage",
+    "payable",
+    "payables",
+    "payments",
+    "procurement",
+    "purchasing",
+    "source to pay"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
+    "module": "Source to Pay",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Purchasing > Manage Procurement Cards > Process Procurement Card Transactions"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Payables > Manage Invoices > Submit Invoices"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Payables > Manage Invoices > Receive and Process Invoices"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Payables > Manage Invoices > Audit Invoices"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Payables > Manage Invoices > Record Accounting for Invoices"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Payables > Manage Invoices > Process Invoices for Rebate Claims"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Payables > Manage Payments > Prepare and Record Payments"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Payables > Manage Payments > Process Payment Files"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Payables > Manage Payments > Record Accounting for Payments"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Resolve AP Dispute for Posted Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Accounts Payable Manager role",
+        "Invoice #INV12345 is posted and in 'Approved' status",
+        "Supplier #SUP001 is active",
+        "Dispute reason codes are configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: ap_manager, password: ********",
+          "expected_result": "User successfully logged in and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Accounts Payable Disputes",
+          "navigation_path": "Navigator > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Accounts Payable Disputes page is displayed with Search toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Click 'Create' to start a new dispute",
+          "navigation_path": "Manage Accounts Payable Disputes > Actions > Create",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Dispute dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Search and select the invoice to dispute",
+          "navigation_path": "Create Dispute dialog > Invoice Search",
+          "ui_element": "Invoice Number field, Search button, result list",
+          "test_data": "Invoice Number: INV12345",
+          "expected_result": "Invoice INV12345 appears in search results and is selected"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter dispute details",
+          "navigation_path": "Create Dispute dialog > Dispute Details section",
+          "ui_element": "Dispute Amount field, Dispute Reason drop\u2011down, Comments textarea",
+          "test_data": "Dispute Amount: 500.00, Dispute Reason: Price Discrepancy, Comments: 'Price mismatch per contract'",
+          "expected_result": "Dispute details are entered and validated"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the dispute",
+          "navigation_path": "Create Dispute dialog > Actions > Save",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Dispute is created, status shows 'Open', and appears in the disputes list"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the newly created dispute record",
+          "navigation_path": "Manage Accounts Payable Disputes > Search > Invoice Number: INV12345",
+          "ui_element": "Result row, hyperlink to dispute",
+          "test_data": "",
+          "expected_result": "Dispute detail page for INV12345 opens"
+        },
+        {
+          "step_no": 8,
+          "action": "Resolve the dispute by applying a credit memo",
+          "navigation_path": "Dispute Detail page > Actions > Resolve",
+          "ui_element": "Resolve button, Resolve Dispute dialog",
+          "test_data": "Resolution Type: Credit Memo, Credit Memo Number: CM98765, Resolution Amount: 500.00",
+          "expected_result": "Resolution is saved, dispute status changes to 'Resolved', credit memo applied to invoice"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the invoice balance reflects the dispute resolution",
+          "navigation_path": "Navigator > Payables > Manage Accounts Payable Balances > Search > Invoice Number: INV12345",
+          "ui_element": "Invoice Balance field",
+          "test_data": "",
+          "expected_result": "Invoice balance is reduced by $500.00 and shows no open disputes"
+        },
+        {
+          "step_no": 10,
+          "action": "Logout of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to login page"
+        }
+      ],
+      "expected_final_outcome": "The AP dispute is successfully created, resolved with a credit memo, and the invoice balance updates accordingly, confirming proper functionality of Manage Accounts Payable Disputes",
+      "tc_id": "GAP-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "l2_process": "Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Accounts Payable Balances > Manage Accounts Payable Disputes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

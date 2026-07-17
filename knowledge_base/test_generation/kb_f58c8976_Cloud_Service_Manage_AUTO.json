@@ -1,0 +1,179 @@
+{
+  "kb_id": "f58c8976-9374-4ec1-99d5-8bc40acbb86d",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:53:26.305255+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:53:26.305279+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Cloud Service Management",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Cloud Service Management \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "administer",
+    "auto",
+    "cloud",
+    "cloud service management",
+    "establish",
+    "governance",
+    "l3_gap_closure",
+    "manage",
+    "plan",
+    "provide",
+    "secure",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Cloud Service Management \u2014 Coverage Gap Closure",
+    "module": "Cloud Service Management",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Identify and Define New/ Changed Services and Solution Architecture to Meet Cloud Strategy"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Portfolio > Conduct Feasibility Study for Each New, Changed or Decommissioned Service"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Determine Cost Center vs Cost Recovery Strategy (e.g. uplift for capex amortization)"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Establish Cloud Service Governance > Manage Cloud Service Financial Framework > Implement Finance Policies, Procedures & Regulations"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Manage Cloud Service > Administer Cloud Services > Administer Oracle Cloud Account & Services"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Manage Cloud Service > Administer Cloud Services > Manage System Performance"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Manage Cloud Service > Administer Cloud Services > Manage Availability"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Manage Cloud Service > Provide Cloud Service Support > Manage Incidents"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Manage Cloud Service > Secure Cloud Applications and Data > Manage Data"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Manage Cloud Service > Plan Cloud Service Updates > Maintain 52 Week Rolling Plan"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Verify System Performance Metrics Display and Export",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the role \"Cloud Service Manager\" with access to Cloud Service Management",
+        "At least one cloud service instance is running in the environment",
+        "Valid Fusion Cloud credentials are available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: cloud_manager_user, Password: *****",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage System Performance page",
+          "navigation_path": "Navigator > Cloud Service Management > Administer Cloud Services > Manage System Performance",
+          "ui_element": "Menu items: Cloud Service Management, Administer Cloud Services, Manage System Performance",
+          "test_data": "",
+          "expected_result": "Manage System Performance UI is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Verify default performance metrics are loaded",
+          "navigation_path": "Navigator > Cloud Service Management > Administer Cloud Services > Manage System Performance",
+          "ui_element": "Performance Metrics grid/table",
+          "test_data": "",
+          "expected_result": "Grid shows CPU, Memory, Disk I/O, Network I/O for all active cloud services with recent timestamps"
+        },
+        {
+          "step_no": 4,
+          "action": "Set a custom date range filter",
+          "navigation_path": "Navigator > Cloud Service Management > Administer Cloud Services > Manage System Performance",
+          "ui_element": "\"From\" date picker, \"To\" date picker",
+          "test_data": "From: 2024-07-01, To: 2024-07-07",
+          "expected_result": "Date fields accept the input values"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Refresh button to apply filter",
+          "navigation_path": "Navigator > Cloud Service Management > Administer Cloud Services > Manage System Performance",
+          "ui_element": "Refresh button",
+          "test_data": "",
+          "expected_result": "Grid reloads and displays metrics only for the selected date range"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate that the displayed data matches the filter criteria",
+          "navigation_path": "Navigator > Cloud Service Management > Administer Cloud Services > Manage System Performance",
+          "ui_element": "Performance Metrics grid rows",
+          "test_data": "",
+          "expected_result": "All timestamps in the grid fall between 2024-07-01 and 2024-07-07"
+        },
+        {
+          "step_no": 7,
+          "action": "Export the filtered performance data to CSV",
+          "navigation_path": "Navigator > Cloud Service Management > Administer Cloud Services > Manage System Performance",
+          "ui_element": "Export button (CSV)",
+          "test_data": "",
+          "expected_result": "A CSV file is downloaded with the same rows displayed in the grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the downloaded CSV and verify content",
+          "navigation_path": "Local file system",
+          "ui_element": "CSV file",
+          "test_data": "",
+          "expected_result": "CSV file contains column headers (Service, CPU, Memory, Disk I/O, Network I/O, Timestamp) and rows matching the filtered data"
+        }
+      ],
+      "expected_final_outcome": "System performance metrics are displayed correctly for the specified date range, and the export functionality produces an accurate CSV file reflecting the filtered data",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Manage Cloud Service > Administer Cloud Services > Manage System Performance",
+      "taxonomy_l3": [
+        "Cloud Service Management > Manage Cloud Service > Administer Cloud Services > Manage System Performance"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

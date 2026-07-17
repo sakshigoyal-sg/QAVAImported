@@ -1,0 +1,995 @@
+{
+  "kb_id": "44e543bf-b990-405c-8220-b9c8ee346cc8",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:33:23.453663+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:33:23.453699+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "analyze",
+    "auto",
+    "demand",
+    "fulfillment",
+    "fulfilment",
+    "l3_gap_closure",
+    "manage",
+    "order",
+    "order to cash",
+    "sales"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 14,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 14,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Order Fulfillment > Manage Sales Orders > Process Sales Orders"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Order Fulfillment > Manage Sales Orders > Manage Open Sales Orders"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Order Fulfillment > Manage Demand Releases > Manage Demand Schedule"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Order Fulfillment > Manage Demand Releases > Release Demand Orders"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Order Fulfillment > Manage Demand Releases > Track Cumulative Demand Releases"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Order Fulfillment > Manage Demand Releases > Monitor, Analyze and Adjust Demand Forecast"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Order Fulfillment > Manage Fulfilment > Fulfill via Drop Shipment"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Release Open Sales Order and Verify Status Change",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Order Management role with access to Order Management",
+        "Sales Order SO12345 exists in Open status",
+        "Oracle Fusion Cloud environment is available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test.user@example.com; Password: ********",
+          "expected_result": "User is logged in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Open Sales Orders view",
+          "navigation_path": "Navigator > Order Management > Sales Orders > Manage Orders",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Orders page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Set filter criteria to locate the specific open sales order",
+          "navigation_path": "Manage Orders > Search Criteria",
+          "ui_element": "Document Type dropdown, Order Status dropdown, Order Number field",
+          "test_data": "Document Type: Sales Order; Order Status: Open; Order Number: SO12345",
+          "expected_result": "Filter fields are populated with the test data"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Search button to retrieve the order",
+          "navigation_path": "Manage Orders > Search",
+          "ui_element": "Search button",
+          "test_data": "",
+          "expected_result": "The order list shows a single row for SO12345 in Open status"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the order row and open the order details page",
+          "navigation_path": "Manage Orders > Results Grid",
+          "ui_element": "Order row (SO12345) and the Order Number hyperlink",
+          "test_data": "",
+          "expected_result": "Order Details page for SO12345 is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the Release button to release the sales order",
+          "navigation_path": "Order Details > Actions",
+          "ui_element": "Release button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears prompting to confirm release"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm the release by clicking OK in the dialog",
+          "navigation_path": "Release Confirmation Dialog",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "The order status updates to Released and a success toast message is shown"
+        },
+        {
+          "step_no": 8,
+          "action": "Return to Manage Orders view and verify the order no longer appears under Open status",
+          "navigation_path": "Navigator > Order Management > Sales Orders > Manage Orders",
+          "ui_element": "Search Criteria fields, Search button",
+          "test_data": "Document Type: Sales Order; Order Status: Open; Order Number: SO12345",
+          "expected_result": "Search returns zero results, confirming the order is no longer Open"
+        }
+      ],
+      "expected_final_outcome": "Sales Order SO12345 is successfully released, its status changes from Open to Released, and it no longer appears in the Manage Open Sales Orders list",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Order Fulfillment > Manage Sales Orders > Manage Open Sales Orders",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Sales Orders > Manage Open Sales Orders"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Forecast Scheduled Demand Requirements for a Demand Release",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Demand Management' role assigned",
+        "Demand Release 'DR-2023-Q3' exists and is in 'Open' status",
+        "SKU 'SKU-001' is active in the product catalog",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: demand_user; password: ******",
+          "expected_result": "Home page is displayed with the Navigator pane visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Demand Releases work area",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand Releases > Demand Releases",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Demand Releases page is displayed showing a list of demand releases"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the demand release 'DR-2023-Q3' and open it",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand Releases > Demand Releases",
+          "ui_element": "Search box, Result list, Open link",
+          "test_data": "Search term: DR-2023-Q3",
+          "expected_result": "Demand Release details page for 'DR-2023-Q3' is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Forecast Scheduled Demand Requirements' button",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand Releases > Demand Release Details",
+          "ui_element": "Forecast Scheduled Demand Requirements button",
+          "test_data": "",
+          "expected_result": "Forecast Scheduled Demand Requirements page is displayed with a grid of scheduled demand lines"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter forecast quantity for SKU 'SKU-001' on 2023-10-01",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements",
+          "ui_element": "Quantity column cell for SKU-001 / 2023-10-01",
+          "test_data": "Quantity: 500",
+          "expected_result": "The entered quantity '500' is accepted and displayed in the cell"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Save and Close' button",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Forecast saved successfully' appears and the user is returned to the Demand Release details page"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the forecasted quantity appears in the Demand Release summary",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand Releases > Demand Release Details",
+          "ui_element": "Forecast Summary section",
+          "test_data": "",
+          "expected_result": "The summary shows SKU-001 with a forecasted quantity of 500 for the date 2023-10-01"
+        }
+      ],
+      "expected_final_outcome": "Forecasted scheduled demand for SKU-001 is saved and reflected in the demand release, confirming that the 'Forecast Scheduled Demand Requirements' functionality works as intended",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Forecast Scheduled Demand Requirements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Schedule Demand Release for a Sales Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Role: Order Fulfillment Manager and access to Order Management and Demand Management",
+        "A released Sales Order exists with status 'Approved' and line items eligible for demand release",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: demand_user, Password: *****",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Demand Releases",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand > Manage Demand Releases",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Demand Releases landing page is displayed with a Search bar and list view"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the approved Sales Order using Order Number",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand > Manage Demand Releases",
+          "ui_element": "Search field, Search button",
+          "test_data": "Order Number: SO123456",
+          "expected_result": "The sales order appears in the result grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the sales order row and click 'Create Demand Release'",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand > Manage Demand Releases",
+          "ui_element": "Create Demand Release button (icon)",
+          "test_data": "",
+          "expected_result": "The Create Demand Release dialog opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter demand release details and submit",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand > Create Demand Release",
+          "ui_element": "Release Quantity field, Release Date field, Reason dropdown, Submit button",
+          "test_data": "Release Quantity: 100, Release Date: 2026-08-01, Reason: Customer request",
+          "expected_result": "A new demand release record is created and appears in the Manage Demand Releases list with status 'Pending'"
+        },
+        {
+          "step_no": 6,
+          "action": "Open the newly created demand release by clicking its line number",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand > Manage Demand Releases",
+          "ui_element": "Demand Release Number link",
+          "test_data": "",
+          "expected_result": "Demand Release Details page opens"
+        },
+        {
+          "step_no": 7,
+          "action": "From Demand Release Details, click 'Manage Demand Schedule'",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand > Manage Demand Schedule",
+          "ui_element": "Manage Demand Schedule button",
+          "test_data": "",
+          "expected_result": "Manage Demand Schedule page is displayed with a schedule grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Add Schedule' and enter schedule line details",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand > Manage Demand Schedule",
+          "ui_element": "Add Schedule button, Schedule Quantity field, Schedule Date field, Save button",
+          "test_data": "Schedule Quantity: 50, Schedule Date: 2026-08-05",
+          "expected_result": "A new schedule line appears in the grid with status 'Scheduled'"
+        },
+        {
+          "step_no": 9,
+          "action": "Click 'Save and Close' to persist the schedule",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand > Manage Demand Schedule",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "The schedule is saved; a confirmation message \u201cDemand schedule saved successfully\u201d appears"
+        },
+        {
+          "step_no": 10,
+          "action": "Return to Manage Demand Releases and verify the demand release status updates to 'Partially Scheduled'",
+          "navigation_path": "Navigator > Order Fulfillment > Manage Demand > Manage Demand Releases",
+          "ui_element": "Status column in the list view",
+          "test_data": "",
+          "expected_result": "The demand release record shows status 'Partially Scheduled' and the scheduled quantity reflects 50 units"
+        }
+      ],
+      "expected_final_outcome": "Demand release is successfully created and a demand schedule line is added and saved, resulting in the demand release status updating to reflect the scheduled quantity",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Order Fulfillment > Manage Demand Releases > Manage Demand Schedule",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Manage Demand Schedule"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Release Demand Orders - Valid Demand Release",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to the Order Management functional role with access to Order Fulfillment",
+        "A Demand Release record exists in 'Pending' status with at least one demand line",
+        "User is logged into Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: demand_user, Password: *****",
+          "expected_result": "User is authenticated and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Demand Releases page",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Demand Releases",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The Manage Demand Releases landing page is displayed with a search bar and list view"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the pending demand release by name",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Demand Releases",
+          "ui_element": "Search field, Search button",
+          "test_data": "Demand Release Name: DR-2023-001",
+          "expected_result": "The demand release DR-2023-001 appears in the results grid with Status = Pending"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the demand release record",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Demand Releases > DR-2023-001",
+          "ui_element": "Demand Release link in results grid",
+          "test_data": "",
+          "expected_result": "Demand Release detail page opens showing Demand Lines tab"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify that demand lines are listed and the total quantity is correct",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Demand Releases > DR-2023-001 > Demand Lines",
+          "ui_element": "Demand Lines table",
+          "test_data": "",
+          "expected_result": "At least one demand line is displayed with Expected Quantity = 100"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Release' button to release the demand orders",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Demand Releases > DR-2023-001",
+          "ui_element": "Release button (top toolbar)",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears asking to confirm the release"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm the release in the dialog",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Demand Releases > DR-2023-001 > Confirmation Dialog",
+          "ui_element": "OK button in confirmation dialog",
+          "test_data": "",
+          "expected_result": "The demand release status changes to 'Released' and a success toast message appears: \u201cDemand Release released successfully.\u201d"
+        },
+        {
+          "step_no": 8,
+          "action": "Navigate to Manage Demand Orders to verify created orders",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Demand Orders",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The Manage Demand Orders page loads with a search bar"
+        },
+        {
+          "step_no": 9,
+          "action": "Search for demand orders generated from the released demand release",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Demand Orders",
+          "ui_element": "Search field, Search button",
+          "test_data": "Demand Release Name: DR-2023-001",
+          "expected_result": "One or more demand orders appear with Status = Created and linked to DR-2023-001"
+        }
+      ],
+      "expected_final_outcome": "The demand release DR-2023-001 is successfully released, its status updates to 'Released', and corresponding demand orders are created and visible in Manage Demand Orders.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Order Fulfillment > Manage Demand Releases > Release Demand Orders",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Release Demand Orders"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Track Cumulative Demand Releases - Verify Display of Cumulative Quantities",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User 'odm_user' with Order Fulfillment Manager role is created and active",
+        "Demand Release DR100001 exists with a cumulative released quantity of 500 units and status 'Completed'",
+        "System date is set to February 2024"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: odm_user, Password: ********",
+          "expected_result": "User is authenticated and redirected to the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator pane",
+          "navigation_path": "Home Page > Navigator",
+          "ui_element": "Navigator icon",
+          "test_data": "N/A",
+          "expected_result": "Navigator pane expands showing the menu tree"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Demand Releases",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Manage Demand Releases",
+          "ui_element": "Manage Demand Releases link",
+          "test_data": "N/A",
+          "expected_result": "Manage Demand Releases landing page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the 'Track Cumulative Demand Releases' option",
+          "navigation_path": "Manage Demand Releases > Track Cumulative Demand Releases",
+          "ui_element": "Track Cumulative Demand Releases button",
+          "test_data": "N/A",
+          "expected_result": "Track Cumulative Demand Releases page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter filter criteria to locate the specific demand release",
+          "navigation_path": "Track Cumulative Demand Releases page",
+          "ui_element": "Demand Release ID field, From Date field, To Date field",
+          "test_data": "Demand Release ID: DR100001, From Date: 01-01-2024, To Date: 31-01-2024",
+          "expected_result": "Filter fields are populated with the provided values"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the Search button",
+          "navigation_path": "Track Cumulative Demand Releases page",
+          "ui_element": "Search button",
+          "test_data": "N/A",
+          "expected_result": "Search results grid displays the record for DR100001"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the cumulative released quantity shown in the results",
+          "navigation_path": "Search Results grid",
+          "ui_element": "Cumulative Release Quantity column",
+          "test_data": "Expected Quantity: 500",
+          "expected_result": "Cumulative Release Quantity column shows 500 for DR100001"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the demand release record to view detailed information",
+          "navigation_path": "Search Results grid > Row DR100001",
+          "ui_element": "DR100001 hyperlink",
+          "test_data": "N/A",
+          "expected_result": "Demand Release Details page is displayed"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify detailed fields for cumulative quantity and status",
+          "navigation_path": "Demand Release Details page",
+          "ui_element": "Cumulative Release Quantity field, Release Status field",
+          "test_data": "Expected Quantity: 500, Expected Status: Completed",
+          "expected_result": "Fields reflect the expected quantity of 500 and status 'Completed'"
+        }
+      ],
+      "expected_final_outcome": "Cumulative demand release information is correctly displayed throughout the process and matches the expected values for the given demand release",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Order Fulfillment > Manage Demand Releases > Track Cumulative Demand Releases",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Track Cumulative Demand Releases"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Monitor and Adjust Demand Forecast - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with role 'Demand Management Analyst'",
+        "Demand Forecast record exists for Item '1001-ABC' for fiscal period Q3 2026",
+        "System date set to a business day within the forecast period"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: demand.analyst@example.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Demand Management work area",
+          "navigation_path": "Navigator > Demand Management",
+          "ui_element": "Navigator menu > Demand Management work area tile",
+          "test_data": "",
+          "expected_result": "Demand Management landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Demand Releases and click the 'Demand Forecast' link",
+          "navigation_path": "Navigator > Demand Management > Manage Demand Releases > Demand Forecast",
+          "ui_element": "Navigation breadcrumb, Demand Forecast link",
+          "test_data": "",
+          "expected_result": "Demand Forecast page opens with a list of forecast records"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the forecast record using Item Number and Period",
+          "navigation_path": "Navigator > Demand Management > Manage Demand Releases > Demand Forecast",
+          "ui_element": "Search bar, Item Number field, Period dropdown, Search button",
+          "test_data": "Item Number: 1001-ABC, Period: Q3 2026",
+          "expected_result": "The forecast record for Item 1001-ABC, Q3 2026 appears in the results grid"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the forecast row and click the 'Adjust Forecast' button",
+          "navigation_path": "Navigator > Demand Management > Manage Demand Releases > Demand Forecast",
+          "ui_element": "Results grid row, Adjust Forecast button",
+          "test_data": "",
+          "expected_result": "Adjust Forecast dialog opens showing current forecast values"
+        },
+        {
+          "step_no": 6,
+          "action": "Modify the forecast quantity from 5000 to 5500 and add a comment",
+          "navigation_path": "Navigator > Demand Management > Manage Demand Releases > Demand Forecast > Adjust Forecast Dialog",
+          "ui_element": "Quantity field, Comment field, Save button",
+          "test_data": "Quantity: 5500, Comment: 'Adjusted for promotional increase'",
+          "expected_result": "The values are entered and the Save button becomes enabled"
+        },
+        {
+          "step_no": 7,
+          "action": "Click Save to commit the changes",
+          "navigation_path": "Navigator > Demand Management > Manage Demand Releases > Demand Forecast > Adjust Forecast Dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "A confirmation toast 'Forecast updated successfully' appears and the dialog closes"
+        },
+        {
+          "step_no": 8,
+          "action": "Refresh the forecast list and verify the new quantity",
+          "navigation_path": "Navigator > Demand Management > Manage Demand Releases > Demand Forecast",
+          "ui_element": "Refresh icon, Results grid",
+          "test_data": "",
+          "expected_result": "The forecast record now shows Quantity = 5500 and the comment is recorded"
+        }
+      ],
+      "expected_final_outcome": "Demand forecast for Item 1001-ABC in Q3 2026 is successfully adjusted to the new quantity and saved without errors",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Order Fulfillment > Manage Demand Releases > Monitor, Analyze and Adjust Demand Forecast",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Demand Releases > Monitor, Analyze and Adjust Demand Forecast"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Validate Order Fulfillment Performance Metrics",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Order Management Super User role",
+        "At least one order with status 'Fulfilled' exists (e.g., Order #100001)",
+        "Performance data for the order is loaded in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: om_user, Password: ********",
+          "expected_result": "User successfully logged in and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator",
+          "navigation_path": "Home > Navigator",
+          "ui_element": "Navigator icon",
+          "test_data": "",
+          "expected_result": "Navigator pane expands"
+        },
+        {
+          "step_no": 3,
+          "action": "Select Order Management > Order Fulfillment > Analyze Order Fulfillment",
+          "navigation_path": "Navigator > Order Management > Order Fulfillment > Analyze Order Fulfillment",
+          "ui_element": "Analyze Order Fulfillment task tile",
+          "test_data": "",
+          "expected_result": "Analyze Order Fulfillment page loads"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Analyze Order Fulfillment Performance' task",
+          "navigation_path": "Analyze Order Fulfillment > Tasks > Analyze Order Fulfillment Performance",
+          "ui_element": "Analyze Order Fulfillment Performance link",
+          "test_data": "",
+          "expected_result": "Analyze Order Fulfillment Performance page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter search criteria for the known order",
+          "navigation_path": "Analyze Order Fulfillment Performance > Search",
+          "ui_element": "Order Number field, Order Date From/To fields, Status dropdown",
+          "test_data": "Order Number: 100001, Order Date From: 01-Jan-2024, Order Date To: 31-Jan-2024, Status: Fulfilled",
+          "expected_result": "Search criteria are populated"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Search' button",
+          "navigation_path": "Analyze Order Fulfillment Performance > Search",
+          "ui_element": "Search button",
+          "test_data": "",
+          "expected_result": "Results grid displays the order with performance metrics"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate performance metrics displayed",
+          "navigation_path": "Analyze Order Fulfillment Performance > Results",
+          "ui_element": "Results grid columns: Order Number, Lead Time (Days), On\u2011time Delivery %",
+          "test_data": "",
+          "expected_result": "Order #100001 shows Lead Time = 3 days and On\u2011time Delivery = 100%"
+        },
+        {
+          "step_no": 8,
+          "action": "Export the results to Excel",
+          "navigation_path": "Analyze Order Fulfillment Performance > Results",
+          "ui_element": "Export to Excel icon",
+          "test_data": "",
+          "expected_result": "Excel file downloads containing the same row and metrics as shown in the grid"
+        }
+      ],
+      "expected_final_outcome": "The Analyze Order Fulfillment Performance task correctly displays and exports accurate performance metrics for the selected order, confirming the functionality works as expected.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Analyze Order Fulfillment > Analyze Order Fulfillment Performance"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Fulfill Order via Drop Shipment - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Order Management Super User role",
+        "Customer order with status 'Approved' and fulfillment type set to 'Drop Ship' exists (e.g., Order No. SO12345)",
+        "Supplier record for drop shipment (Supplier: ACME Supplies) is active",
+        "Shipping address for customer is defined",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: order_user, password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Manage Fulfillment work area",
+          "navigation_path": "Navigator > Order Management > Fulfillment > Manage Fulfillment",
+          "ui_element": "Manage Fulfillment tile",
+          "test_data": "",
+          "expected_result": "Manage Fulfillment page is displayed with the search toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the approved drop\u2011ship order",
+          "navigation_path": "Manage Fulfillment > Search",
+          "ui_element": "Search field, Order Number filter, Status filter",
+          "test_data": "Order Number = SO12345; Status = Approved",
+          "expected_result": "Order SO12345 appears in the result grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the order details",
+          "navigation_path": "Manage Fulfillment > Results Grid > Order Number link",
+          "ui_element": "SO12345 link",
+          "test_data": "",
+          "expected_result": "Order Detail page opens, showing Order Summary and Line Items"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate fulfillment",
+          "navigation_path": "Order Detail > Actions > Fulfill",
+          "ui_element": "Fulfill button",
+          "test_data": "",
+          "expected_result": "Fulfill dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Select Drop Shipment as the fulfillment method",
+          "navigation_path": "Fulfill Dialog > Fulfillment Method dropdown",
+          "ui_element": "Fulfillment Method dropdown",
+          "test_data": "Drop Shipment",
+          "expected_result": "Drop Shipment option is selected and additional drop\u2011ship fields become active"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter drop\u2011shipment details",
+          "navigation_path": "Fulfill Dialog > Drop Shipment Section",
+          "ui_element": "Supplier dropdown, Ship\u2011From address, Expected Delivery Date field",
+          "test_data": "Supplier = ACME Supplies; Ship\u2011From = 123 Supplier Rd, Springfield; Expected Delivery Date = 2026-08-01",
+          "expected_result": "All required fields are populated without validation errors"
+        },
+        {
+          "step_no": 8,
+          "action": "Submit the fulfillment",
+          "navigation_path": "Fulfill Dialog > Submit button",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "System processes the drop\u2011shipment; a confirmation message 'Order fulfillment submitted successfully' is displayed"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify order status and drop\u2011shipment transaction",
+          "navigation_path": "Order Detail > Summary Tabs > Fulfillment",
+          "ui_element": "Status field, Drop Shipment tab",
+          "test_data": "",
+          "expected_result": "Order status changes to 'Shipped'; Drop Shipment tab shows a transaction with Supplier ACME Supplies, Ship\u2011From address, and Expected Delivery Date"
+        }
+      ],
+      "expected_final_outcome": "The order SO12345 is successfully fulfilled via drop shipment, its status updates to 'Shipped', and a corresponding drop\u2011shipment transaction is recorded in the system.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Order Fulfillment > Manage Fulfilment > Fulfill via Drop Shipment",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill via Drop Shipment"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Fulfill Approved Order From Inventory",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Order Management Manager role",
+        "Approved sales order exists with status 'Approved' (e.g., Order #100001)",
+        "Inventory on hand for all ordered items is equal to or greater than ordered quantity",
+        "Oracle Fusion Cloud environment is reachable"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: order_manager, Password: ********",
+          "expected_result": "User is authenticated and landing on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Orders",
+          "navigation_path": "Navigator > Order Management > Orders > Manage Orders",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Orders page is displayed with search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the approved order",
+          "navigation_path": "Manage Orders > Search",
+          "ui_element": "Order Number field, Status dropdown, Search button",
+          "test_data": "Order Number: 100001, Status: Approved",
+          "expected_result": "Order 100001 appears in the result list with status 'Approved'"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the order detail page",
+          "navigation_path": "Manage Orders > Result List",
+          "ui_element": "Order Number link (100001)",
+          "test_data": "",
+          "expected_result": "Order Detail page for Order 100001 is opened"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify order line details and inventory availability",
+          "navigation_path": "Order Detail > Lines tab",
+          "ui_element": "Line grid showing Item, Quantity Ordered, Quantity Fulfilled, Available Inventory",
+          "test_data": "",
+          "expected_result": "Each line shows correct ordered quantity and Available Inventory >= ordered quantity"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the line(s) to fulfill and launch Fulfill From Inventory",
+          "navigation_path": "Order Detail > Actions menu > Fulfill From Inventory",
+          "ui_element": "Actions button, Fulfill From Inventory link",
+          "test_data": "",
+          "expected_result": "Fulfill From Inventory dialog opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter fulfillment quantity for each line",
+          "navigation_path": "Fulfill From Inventory dialog > Lines grid",
+          "ui_element": "Quantity to Fulfill field for each line",
+          "test_data": "Quantity to Fulfill = Ordered Quantity (e.g., 10)",
+          "expected_result": "Quantity to Fulfill fields accept the values without error"
+        },
+        {
+          "step_no": 8,
+          "action": "Click 'Create Shipment' to complete fulfillment",
+          "navigation_path": "Fulfill From Inventory dialog > Create Shipment button",
+          "ui_element": "Create Shipment button",
+          "test_data": "",
+          "expected_result": "Shipment is created, dialog closes, and a confirmation toast 'Shipment created successfully' appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate order status and inventory changes",
+          "navigation_path": "Order Detail > Summary page",
+          "ui_element": "Order Status field, Inventory On Hand field (via Item Management)",
+          "test_data": "",
+          "expected_result": "Order status changes to 'Fulfilled' and inventory on hand for each item is reduced by the fulfilled quantity"
+        }
+      ],
+      "expected_final_outcome": "The approved order is successfully fulfilled from inventory, a shipment is generated, order status updates to 'Fulfilled', and inventory quantities are decremented accordingly.",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Order Fulfillment > Manage Fulfilment > Fulfill From Inventory",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Fulfill From Inventory"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Release Outbound Shipment for Ready-to-Ship Sales Order",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Sales Order #SO12345 exists with status 'Ready to Ship'",
+        "User assigned the 'Order Fulfillment Manager' role",
+        "Inventory for all order lines is available on the default fulfillment location"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: fulfillment_manager, password: ******",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Outbound Logistics work area",
+          "navigation_path": "Navigator > Order Management > Fulfillment > Manage Outbound Logistics",
+          "ui_element": "Manage Outbound Logistics tile",
+          "test_data": "",
+          "expected_result": "Manage Outbound Logistics work area opens displaying the Search panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the Sales Order using its Order Number",
+          "navigation_path": "Manage Outbound Logistics > Search",
+          "ui_element": "Search field, Search button",
+          "test_data": "Order Number = SO12345",
+          "expected_result": "Sales Order SO12345 appears in the result grid with status 'Ready to Ship'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the order line(s) and click 'Create Shipment' button",
+          "navigation_path": "Manage Outbound Logistics > Search Results",
+          "ui_element": "Checkbox next to order line, Create Shipment button",
+          "test_data": "",
+          "expected_result": "The Create Shipment dialog opens pre\u2011populated with the selected order lines"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter shipment details and click 'Save'",
+          "navigation_path": "Create Shipment Dialog",
+          "ui_element": "Shipment Number (auto\u2011generated), Ship From location dropdown, Carrier dropdown, Save button",
+          "test_data": "Ship From = Main Warehouse, Carrier = UPS Ground",
+          "expected_result": "Shipment record is created, status set to 'Planned', and the dialog closes"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the newly created shipment in the grid and click 'Release' button",
+          "navigation_path": "Manage Outbound Logistics > Shipment List",
+          "ui_element": "Checkbox next to Shipment # (auto\u2011generated), Release button",
+          "test_data": "",
+          "expected_result": "Shipment status changes to 'Released' and a confirmation toast\u202f\u2018Shipment released successfully\u2019 appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Generate Advanced Shipping Notice (ASN)' button for the released shipment",
+          "navigation_path": "Manage Outbound Logistics > Shipment List",
+          "ui_element": "Generate ASN button",
+          "test_data": "",
+          "expected_result": "ASN is generated, a download link for the ASN XML appears, and shipment status updates to 'ASN Generated'"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate that the Sales Order status updates to 'Shipped'",
+          "navigation_path": "Navigator > Order Management > Orders > Search",
+          "ui_element": "Search field, Order Status column",
+          "test_data": "Order Number = SO12345",
+          "expected_result": "Sales Order SO12345 now shows status 'Shipped'"
+        }
+      ],
+      "expected_final_outcome": "Outbound shipment is created, released, ASN is generated, and the related Sales Order status transitions to 'Shipped' confirming successful order fulfillment",
+      "tc_id": "GAP-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "l2_process": "Order Fulfillment > Manage Fulfilment > Manage Outbound Logistics",
+      "taxonomy_l3": [
+        "Order to Cash > Order Fulfillment > Manage Fulfilment > Manage Outbound Logistics"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

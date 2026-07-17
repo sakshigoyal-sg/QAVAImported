@@ -1,0 +1,167 @@
+{
+  "kb_id": "922ea46b-c557-40da-b1e7-77c81c29051a",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:24:04.281047+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:24:04.281068+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "accounts",
+    "auto",
+    "collections",
+    "l3_gap_closure",
+    "manage",
+    "order to cash",
+    "receivable",
+    "receivables"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Receivables > Manage Collections > Manage Collections Policies"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Receivables > Manage Collections > Identify Delinquencies"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Receivables > Manage Collections > Determine Collector Assignments"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Receivables > Manage Collections > Manage Customer Data"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Receivables > Manage Collections > Process Collections Payments"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Receivables > Manage Collections > Process Collections Promises"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Receivables > Manage Collections > Process Collections Disputes"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Receivables > Manage Collections > Manage Collections Escalations"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Receivables > Manage Collections > Document Customer Interactions"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Receivables > Manage Accounts Receivable Balances > Manage Inquiries"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Verify Collection Escalation",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the Receivables role with permission to manage collections",
+        "Customer record with overdue invoice (Invoice #INV12345, Amount $5,000) exists in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field; Password field; Sign In button",
+          "test_data": "Username: collection_user; Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Collections Escalations work area",
+          "navigation_path": "Navigator > Receivables > Manage Collections > Manage Collections Escalations",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Collections Escalations page loads with list of existing escalations"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new escalation",
+          "navigation_path": "Navigator > Receivables > Manage Collections > Manage Collections Escalations",
+          "ui_element": "Create button (plus icon) in the action bar",
+          "test_data": "",
+          "expected_result": "New Escalation entry form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter escalation details and associate the overdue invoice",
+          "navigation_path": "Navigator > Receivables > Manage Collections > Manage Collections Escalations > New Escalation",
+          "ui_element": "Customer field; Invoice field; Escalation Reason dropdown; Escalation Date picker; Comments textarea",
+          "test_data": "Customer: ACME Corp; Invoice: INV12345; Escalation Reason: 'High Risk \u2013 Credit Hold'; Escalation Date: today\u2019s date; Comments: 'Auto\u2011escalated due to 30\u2011day aging'",
+          "expected_result": "All fields accept the input and display the selected values"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the escalation record",
+          "navigation_path": "Navigator > Receivables > Manage Collections > Manage Collections Escalations > New Escalation",
+          "ui_element": "Save button in the action bar",
+          "test_data": "",
+          "expected_result": "System validates the entry, saves the record, and returns to the Escalations list view"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created escalation using the invoice number",
+          "navigation_path": "Navigator > Receivables > Manage Collections > Manage Collections Escalations",
+          "ui_element": "Search bar; Filter by Invoice field",
+          "test_data": "Search term: INV12345",
+          "expected_result": "The newly created escalation appears in the results with Status = 'Pending'"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the escalation record and verify details",
+          "navigation_path": "Navigator > Receivables > Manage Collections > Manage Collections Escalations > Result Row",
+          "ui_element": "Result row link (Escalation ID)",
+          "test_data": "",
+          "expected_result": "Escalation detail page shows correct Customer, Invoice, Reason, Date, Comments, and Status = 'Pending'"
+        }
+      ],
+      "expected_final_outcome": "A new collection escalation is successfully created for the overdue invoice, appears in the escalations list with status 'Pending', and all entered details are accurately stored",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Receivables > Manage Collections > Manage Collections Escalations",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Collections > Manage Collections Escalations"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

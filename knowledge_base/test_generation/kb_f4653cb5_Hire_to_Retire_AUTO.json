@@ -1,0 +1,168 @@
+{
+  "kb_id": "f4653cb5-fe1b-4207-b9dc-a2f10d361620",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:37:48.601744+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:37:48.601771+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Hire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Hire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "benefits",
+    "hire to retire",
+    "l3_gap_closure",
+    "lifecycle",
+    "manage",
+    "rewards",
+    "total",
+    "wellness"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Hire to Retire \u2014 Coverage Gap Closure",
+    "module": "Hire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Rewards Lifecycle > Manage Total Compensation > View Total Compensation Statements"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Dependent Certification with Suspension"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage Participant Enrollment Certification (EOI)"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Drop Dependent with Certification"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Rewards Lifecycle > Manage Benefits Certification > Manage DOR Approval"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Employee Wellness Activities"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Wellness Competitions"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Corporate Wellness Goals"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Rewards Lifecycle > Manage Wellness > Manage Personal Wellness Goals"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Rewards Lifecycle > Manage Benefits Administration > Manage Court Orders"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Assign Wellness Activity for Employee",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with HR Manager role and access to Rewards Lifecycle",
+        "Employee record with ID EMP00123 exists and is active",
+        "Wellness module is enabled in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: hr_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Employee Wellness Activities",
+          "navigation_path": "Navigator > Rewards Lifecycle > Manage Wellness > Manage Employee Wellness Activities",
+          "ui_element": "Navigator menu items",
+          "test_data": "N/A",
+          "expected_result": "Manage Employee Wellness Activities page loads displaying the list of existing activities"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new wellness activity",
+          "navigation_path": "Navigator > Rewards Lifecycle > Manage Wellness > Manage Employee Wellness Activities",
+          "ui_element": "Create button (plus icon) at top right",
+          "test_data": "N/A",
+          "expected_result": "New Wellness Activity entry page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter activity details",
+          "navigation_path": "Create Wellness Activity",
+          "ui_element": "Activity Name field, Activity Type dropdown, Start Date field, End Date field, Description textarea",
+          "test_data": "Activity Name: Weekly Yoga Session; Activity Type: Physical; Start Date: 2026-08-01; End Date: 2026-08-01; Description: 60-minute yoga for all employees",
+          "expected_result": "All entered values are accepted and displayed in the fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Add employee participant",
+          "navigation_path": "Create Wellness Activity > Participants section",
+          "ui_element": "Add Participant button, Employee Search dialog, Select checkbox",
+          "test_data": "Employee ID: EMP00123; Employee Name: John Doe",
+          "expected_result": "Employee appears in the Participants list with status 'Pending'"
+        },
+        {
+          "step_no": 6,
+          "action": "Click 'Save and Close' to submit the activity",
+          "navigation_path": "Create Wellness Activity",
+          "ui_element": "Save and Close button",
+          "test_data": "N/A",
+          "expected_result": "The system saves the activity and returns to the Manage Employee Wellness Activities page with a success toast message"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created activity in the list",
+          "navigation_path": "Manage Employee Wellness Activities",
+          "ui_element": "Search bar",
+          "test_data": "Activity Name: Weekly Yoga Session",
+          "expected_result": "The activity appears in the results with correct details and participant listed"
+        }
+      ],
+      "expected_final_outcome": "The new wellness activity is created, assigned to the employee, and appears in the Manage Employee Wellness Activities list with correct details.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Rewards Lifecycle > Manage Wellness > Manage Employee Wellness Activities",
+      "taxonomy_l3": [
+        "Hire to Retire > Rewards Lifecycle > Manage Wellness > Manage Employee Wellness Activities"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

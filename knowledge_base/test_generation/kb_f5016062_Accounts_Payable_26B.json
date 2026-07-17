@@ -77,7 +77,11 @@
           "expected_result": "Invoice posted \u2014 liability entry created in General Ledger"
         }
       ],
-      "expected_result": "Invoice posted \u2014 liability entry created in General Ledger"
+      "expected_result": "Invoice posted \u2014 liability entry created in General Ledger",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Maintain Assets > Complete Required Maintenance",
+        "Hire to Retire > Applicant Lifecycle > Onboard Resources > Complete New Hire Onboarding"
+      ]
     },
     {
       "tc_id": "AP-002",
@@ -117,7 +121,11 @@
           "expected_result": "Payment cleared \u2014 remittance advice sent to ABC Corp. Invoice status: Paid"
         }
       ],
-      "expected_result": "Payment cleared \u2014 remittance advice sent to ABC Corp. Invoice status: Paid"
+      "expected_result": "Payment cleared \u2014 remittance advice sent to ABC Corp. Invoice status: Paid",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Agreements > Create Supplier Agreement",
+        "Source to Pay > Sourcing > Manage Supplier Contracts > Create Supplier Contract"
+      ]
     },
     {
       "tc_id": "AP-003",
@@ -145,7 +153,11 @@
           "expected_result": "Hold displayed with details \u2014 invoice cannot be paid until hold resolved"
         }
       ],
-      "expected_result": "Hold displayed with details \u2014 invoice cannot be paid until hold resolved"
+      "expected_result": "Hold displayed with details \u2014 invoice cannot be paid until hold resolved",
+      "taxonomy_l3": [
+        "Hire to Retire > Applicant Lifecycle > Manage Candidate Lifecycle > Manage Background Checks with Partner Integration",
+        "Hire to Retire > Rewards Lifecycle > Manage Employee Benefits Enrollment > Manage Life Events with Employee Enrollment Opportunity"
+      ]
     }
   ]
 }

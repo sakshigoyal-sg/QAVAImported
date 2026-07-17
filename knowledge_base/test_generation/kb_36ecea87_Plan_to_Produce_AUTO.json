@@ -1,0 +1,284 @@
+{
+  "kb_id": "36ecea87-4ea5-483a-bef2-bf7f5b1d1f73",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:49:11.575134+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:49:11.575166+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Plan to Produce",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Plan to Produce \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "chain",
+    "l3_gap_closure",
+    "manage",
+    "plan to produce",
+    "planning",
+    "supply"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Plan to Produce \u2014 Coverage Gap Closure",
+    "module": "Plan to Produce",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Supply Chain Planning > Manage Supply Planning > Manage Supply Plans"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Supply Chain Planning > Manage Supply Planning > Simulate Supply Plan Changes"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Supply Chain Planning > Manage Supply Planning > Implement Planning Recommendations"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Manage Integrated Demand and Supply Planning Inputs"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Supply Chain Planning > Manage Integrated Demand and Supply Planning > Simulate Integrated Demand and Supply Plan Changes"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Maintain Planning Collaboration Process"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Manage Planning Collaboration Inputs"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Supply Chain Planning > Manage Planning Collaboration > Manage Supply Collaboration Process"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Supply Chain Planning > Manage Replenishment Planning > Maintain Replenishment Planning Process"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Simulate Demand Plan Changes - Positive Scenario",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned with Supply Chain Planner role",
+        "Demand Plan 'DP_2024_Q2' exists and is active",
+        "User is logged out before test execution"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "username: planner_user, password: ********",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Demand Planning work area",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Demand Planning > Demand Plans",
+          "ui_element": "Demand Plans work area link",
+          "test_data": "",
+          "expected_result": "Demand Plans work area opens displaying the list of demand plans"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific demand plan",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Demand Planning > Demand Plans",
+          "ui_element": "Search bar, Search button",
+          "test_data": "DP_2024_Q2",
+          "expected_result": "Demand plan 'DP_2024_Q2' appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the demand plan record",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Demand Planning > Demand Plans",
+          "ui_element": "DP_2024_Q2 link in the results grid",
+          "test_data": "",
+          "expected_result": "Demand Plan detail page loads with tabs for Overview, Forecast, and Actions"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate Simulate Demand Plan Changes",
+          "navigation_path": "Demand Plan > Actions > Simulate Demand Plan Changes",
+          "ui_element": "Simulate Demand Plan Changes button",
+          "test_data": "",
+          "expected_result": "Simulate Demand Plan Changes dialog box opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter simulation parameters",
+          "navigation_path": "Simulate Demand Plan Changes dialog",
+          "ui_element": "Effective Date field, Change Type dropdown, Change Quantity field",
+          "test_data": "Effective Date: 2024-07-01, Change Type: Increase, Change Quantity: 10",
+          "expected_result": "Parameters are accepted without validation errors"
+        },
+        {
+          "step_no": 7,
+          "action": "Run the simulation",
+          "navigation_path": "Simulate Demand Plan Changes dialog",
+          "ui_element": "Run Simulation button",
+          "test_data": "",
+          "expected_result": "Simulation starts, progress indicator appears, and completes successfully"
+        },
+        {
+          "step_no": 8,
+          "action": "Review simulation results",
+          "navigation_path": "Demand Plan > Simulator Results tab",
+          "ui_element": "Results grid showing item, effective date, original demand, simulated demand",
+          "test_data": "",
+          "expected_result": "Results reflect a 10\u2011unit increase for affected items effective from 2024\u201107\u201101"
+        },
+        {
+          "step_no": 9,
+          "action": "Close the simulation results dialog",
+          "navigation_path": "Simulator Results tab",
+          "ui_element": "Close button (X) in the dialog header",
+          "test_data": "",
+          "expected_result": "Dialog closes and user returns to the Demand Plan detail page"
+        },
+        {
+          "step_no": 10,
+          "action": "Sign out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and the Oracle Fusion Cloud Login Page is displayed"
+        }
+      ],
+      "expected_final_outcome": "The demand plan simulation runs successfully and displays accurate updated demand quantities reflecting the entered changes, confirming that the Simulate Demand Plan Changes functionality works as expected.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Demand Planning > Simulate Demand Plan Changes"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Analyze Replenishment Plan - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Supply Chain Planner role assigned",
+        "User is logged out of the Oracle Fusion Cloud application",
+        "A replenishment plan (e.g., 'Default Replenishment Plan') has been successfully generated for the required planning horizon"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: planner_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Replenishment Plan work area",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan",
+          "ui_element": "Analyze Replenishment Plan tile",
+          "test_data": "",
+          "expected_result": "Analyze Replenishment Plan page opens displaying the plan selection toolbar"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the planning horizon",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan",
+          "ui_element": "Planning Horizon dropdown",
+          "test_data": "Next 12 Weeks",
+          "expected_result": "Planning horizon is set to 'Next 12 Weeks' and the page refreshes to reflect the selection"
+        },
+        {
+          "step_no": 4,
+          "action": "Choose the replenishment plan to analyze",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan",
+          "ui_element": "Plan selector list",
+          "test_data": "Default Replenishment Plan",
+          "expected_result": "The selected plan loads and its summary information appears in the header section"
+        },
+        {
+          "step_no": 5,
+          "action": "Apply filter criteria for location and item",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan",
+          "ui_element": "Filter icon > Location field, Item field",
+          "test_data": "Location: DC01, Item: Item001",
+          "expected_result": "The result grid updates showing only rows that match DC01 and Item001"
+        },
+        {
+          "step_no": 6,
+          "action": "Run the replenishment analysis",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan",
+          "ui_element": "Run Analysis button",
+          "test_data": "",
+          "expected_result": "System processes the request and displays a progress indicator; upon completion, analysis results appear in the grid"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate key performance indicators",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan",
+          "ui_element": "KPI tiles: Net Shortage, Net Surplus, Total Order Qty",
+          "test_data": "",
+          "expected_result": "KPI tiles show numeric values consistent with the filtered data (e.g., Net Shortage > 0 if shortages exist)"
+        },
+        {
+          "step_no": 8,
+          "action": "Export the analysis results to Excel",
+          "navigation_path": "Navigator > Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan",
+          "ui_element": "Export icon > Export to Excel option",
+          "test_data": "",
+          "expected_result": "An Excel file is downloaded containing the displayed analysis rows and KPI summary"
+        },
+        {
+          "step_no": 9,
+          "action": "Sign out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the Oracle Fusion Cloud login page"
+        }
+      ],
+      "expected_final_outcome": "Replenishment plan analysis is successfully executed, filtered results and KPIs are displayed correctly, and the data can be exported without errors",
+      "tc_id": "GAP-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "l2_process": "Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan",
+      "taxonomy_l3": [
+        "Plan to Produce > Supply Chain Planning > Manage Replenishment Planning > Analyze Replenishment Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

@@ -1,0 +1,988 @@
+{
+  "kb_id": "2c2051e5-f0fe-4f9b-a703-eee5d532717c",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T08:41:10.988799+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T08:41:10.988810+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Project to Result",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Project to Result \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Project to Result \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "initiate",
+    "l3_gap_closure",
+    "manage",
+    "management",
+    "plan",
+    "project",
+    "project to result"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Project to Result \u2014 Coverage Gap Closure",
+    "module": "Project to Result",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Project Management > Manage Project Portfolio > Monitor and Control Project Portfolio"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Project Management > Initiate Project > Define Project"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Project Management > Initiate Project > Define Project Budget"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Project Management > Initiate Project > Manage Project Rate Schedule"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Project Management > Plan Project > Define Project Scope and Deliverables"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Project Management > Plan Project > Define Project Plan Tasks and Schedule"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Project Management > Plan Project > Define Project Staffing Plan"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Project Management > Plan Project > Define Project Subcontract Plan"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Project Management > Plan Project > Define Project Equipment Plan"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Project Management > Plan Project > Define Project Material Plan"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Monitor and Control Project Portfolio - Verify Portfolio Dashboard and Filter Functionality",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the role 'Project Manager' and appropriate security privileges",
+        "At least one active project portfolio with multiple projects is already created in the system",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: proj_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Monitor and Control Project Portfolio page",
+          "navigation_path": "Navigator > Project Management > Manage Project Portfolio > Monitor and Control Project Portfolio",
+          "ui_element": "Navigator menu item 'Monitor and Control Project Portfolio'",
+          "test_data": "",
+          "expected_result": "The 'Monitor and Control Project Portfolio' UI loads displaying the Portfolio Dashboard with default view"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the desired portfolio from the Portfolio drop\u2011down list",
+          "navigation_path": "Monitor and Control Project Portfolio > Portfolio Selection",
+          "ui_element": "Portfolio drop\u2011down list",
+          "test_data": "Portfolio: 'Global IT Infrastructure Upgrade'",
+          "expected_result": "The dashboard refreshes to show metrics (e.g., Total Projects, Completed, In\u2011Progress, At\u2011Risk) for the selected portfolio"
+        },
+        {
+          "step_no": 4,
+          "action": "Apply a filter to show only projects with status 'At Risk'",
+          "navigation_path": "Monitor and Control Project Portfolio > Filter Bar",
+          "ui_element": "Status filter drop\u2011down, Apply button",
+          "test_data": "Status: At Risk",
+          "expected_result": "The project grid updates to list only projects within the selected portfolio whose status is 'At Risk'"
+        },
+        {
+          "step_no": 5,
+          "action": "Click on a project name to view its detailed project summary page",
+          "navigation_path": "Monitor and Control Project Portfolio > Project Grid > Project Name link",
+          "ui_element": "Project Name hyperlink (e.g., 'Project Alpha')",
+          "test_data": "",
+          "expected_result": "The Project Summary page opens displaying project KPIs, milestones, and financials for the selected project"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate that the project KPI chart reflects the current performance (e.g., Schedule Variance, Cost Variance)",
+          "navigation_path": "Project Summary > KPI Chart Section",
+          "ui_element": "KPI chart components",
+          "test_data": "",
+          "expected_result": "The KPI chart shows accurate values matching the underlying data (e.g., Schedule Variance = -5%, Cost Variance = +3%)"
+        },
+        {
+          "step_no": 7,
+          "action": "Return to the Portfolio Dashboard using the breadcrumb navigation",
+          "navigation_path": "Project Summary > Breadcrumb > Monitor and Control Project Portfolio",
+          "ui_element": "Breadcrumb link 'Monitor and Control Project Portfolio'",
+          "test_data": "",
+          "expected_result": "User is navigated back to the Portfolio Dashboard with the previously selected portfolio and filter retained"
+        }
+      ],
+      "expected_final_outcome": "The user can successfully monitor a project portfolio, apply status filters, drill into a project to view detailed KPIs, and return to the dashboard with expected data displayed throughout",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Project Management > Manage Project Portfolio > Monitor and Control Project Portfolio",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Manage Project Portfolio > Monitor and Control Project Portfolio"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define and Save New Project",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User account with Project Manager role (e.g., proj_manager) is active",
+        "No unsaved projects exist with the same name"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: proj_manager, Password: ********",
+          "expected_result": "User logs in successfully and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Projects work area",
+          "navigation_path": "Navigator > Project Management > Projects",
+          "ui_element": "Projects tile",
+          "test_data": "",
+          "expected_result": "Projects page displays with the list of existing projects"
+        },
+        {
+          "step_no": 3,
+          "action": "Start a new project definition",
+          "navigation_path": "Navigator > Project Management > Projects > Initiate Project",
+          "ui_element": "Initiate Project button",
+          "test_data": "",
+          "expected_result": "Define Project page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required project information",
+          "navigation_path": "Define Project",
+          "ui_element": "Project Name, Project Type, Start Date, End Date, Project Manager fields",
+          "test_data": "Project Name: Test Project 001; Project Type: Internal; Start Date: 2026-08-01; End Date: 2026-12-31; Project Manager: proj_manager",
+          "expected_result": "All fields accept the data and no validation errors are shown"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new project",
+          "navigation_path": "Define Project",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Project is saved, status changes to 'Approved', and a confirmation message appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the project appears in the project list",
+          "navigation_path": "Navigator > Project Management > Projects",
+          "ui_element": "Project grid search box",
+          "test_data": "Search term: Test Project 001",
+          "expected_result": "Project 'Test Project 001' is listed with status 'Approved' and correct details"
+        }
+      ],
+      "expected_final_outcome": "The new project is successfully defined, saved, and visible in the Projects list with accurate information and an 'Approved' status",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Project Management > Initiate Project > Define Project",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Define Project"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Project Budget for New Project",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Project Manager role and access to Project Management work area",
+        "Standard Project Template is already defined in the system",
+        "Currency USD is active in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: proj_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Initiate Project page",
+          "navigation_path": "Navigator > Project Management > Projects > Initiate Project",
+          "ui_element": "Initiate Project link in the Navigator panel",
+          "test_data": "",
+          "expected_result": "Initiate Project landing page is displayed with a toolbar containing a Create button"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new project",
+          "navigation_path": "Navigator > Project Management > Projects > Initiate Project > Create Project",
+          "ui_element": "Create button on the toolbar",
+          "test_data": "",
+          "expected_result": "The Create Project wizard opens with the General Information step"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter basic project details and proceed",
+          "navigation_path": "Navigator > Project Management > Projects > Initiate Project > Create Project > General Information",
+          "ui_element": "Project Name field, Project Template dropdown, Description field, Next button",
+          "test_data": "Project Name: AutomationTestProj001, Project Template: Standard Project Template, Description: Test project for budget definition",
+          "expected_result": "Project details are saved in the wizard and the user is taken to the Define Project Budget step"
+        },
+        {
+          "step_no": 5,
+          "action": "On the Define Project Budget page, switch to the Budget tab",
+          "navigation_path": "Navigator > Project Management > Projects > Initiate Project > Create Project > Define Project Budget > Budget Tab",
+          "ui_element": "Budget tab header",
+          "test_data": "",
+          "expected_result": "Budget tab is displayed with fields for Total Budget, Currency, and Cost Breakdown grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter total budget amount and select currency",
+          "navigation_path": "Navigator > Project Management > Projects > Initiate Project > Create Project > Define Project Budget > Budget Tab",
+          "ui_element": "Total Budget field, Currency dropdown",
+          "test_data": "Total Budget: 100000, Currency: USD",
+          "expected_result": "Total Budget and Currency fields accept the values and display them correctly"
+        },
+        {
+          "step_no": 7,
+          "action": "Add cost breakdown entries",
+          "navigation_path": "Navigator > Project Management > Projects > Initiate Project > Create Project > Define Project Budget > Budget Tab > Cost Breakdown Grid",
+          "ui_element": "Add Row button, Cost Category dropdown, Amount field",
+          "test_data": [
+            {
+              "Cost Category": "Labor",
+              "Amount": "60000"
+            },
+            {
+              "Cost Category": "Materials",
+              "Amount": "30000"
+            },
+            {
+              "Cost Category": "Contingency",
+              "Amount": "10000"
+            }
+          ],
+          "expected_result": "Three rows are added to the grid with the specified categories and amounts, and the sum matches the Total Budget"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the project with defined budget",
+          "navigation_path": "Navigator > Project Management > Projects > Initiate Project > Create Project > Define Project Budget > Budget Tab",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "System validates the budget (total equals sum of breakdown), saves the project, and returns to the Initiate Project list page"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the newly created project appears with the correct budget",
+          "navigation_path": "Navigator > Project Management > Projects > Initiate Project",
+          "ui_element": "Search field, Project List grid",
+          "test_data": "Search for Project Name: AutomationTestProj001",
+          "expected_result": "Project is listed with Status = 'Active' and Budget = 100,000 USD; opening the project shows the same budget details entered"
+        }
+      ],
+      "expected_final_outcome": "A new project is successfully created with a defined total budget of 100,000 USD and correct cost breakdown, and the project appears in the Initiate Project list with the expected budget information",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Project Management > Initiate Project > Define Project Budget",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Define Project Budget"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Project Rate Schedule",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Project Manager role",
+        "Project 'Test Project 001' exists in 'Initiated' status",
+        "No existing rate schedule named 'Standard Labor Rate' for the project"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: project_manager, Password: correct_password",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Navigator and select Projects",
+          "navigation_path": "Home Page > Navigator",
+          "ui_element": "Navigator icon, Projects link",
+          "test_data": "",
+          "expected_result": "Navigator expands and displays the Projects menu"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Projects page",
+          "navigation_path": "Navigator > Projects > Projects > Manage Projects",
+          "ui_element": "Manage Projects link",
+          "test_data": "",
+          "expected_result": "Manage Projects landing page is displayed with Search criteria panel"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the project",
+          "navigation_path": "Manage Projects > Search",
+          "ui_element": "Project Name field, Search button",
+          "test_data": "Project Name: Test Project 001",
+          "expected_result": "Project 'Test Project 001' appears in the result list"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the project record",
+          "navigation_path": "Manage Projects > Result List",
+          "ui_element": "Project ID link",
+          "test_data": "",
+          "expected_result": "Project detail page opens in edit mode"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the 'Rate Schedule' tab",
+          "navigation_path": "Project Detail > Summary > Rate Schedule Tab",
+          "ui_element": "Rate Schedule tab",
+          "test_data": "",
+          "expected_result": "Rate Schedule tab content is displayed, showing existing schedule lines"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Add' to create a new rate schedule line",
+          "navigation_path": "Rate Schedule Tab > Actions",
+          "ui_element": "Add button",
+          "test_data": "",
+          "expected_result": "Add Rate Schedule dialog opens"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter rate schedule details and save",
+          "navigation_path": "Add Rate Schedule dialog",
+          "ui_element": "Rate Schedule Name field, Rate Type dropdown, Rate field, Effective Start Date, Effective End Date, Save button",
+          "test_data": "Rate Schedule Name: Standard Labor Rate; Rate Type: Labor; Rate: 100; Effective Start Date: 2024-01-01; Effective End Date: 2024-12-31",
+          "expected_result": "Dialog closes and the new rate schedule line appears in the list with correct values"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate the newly created rate schedule",
+          "navigation_path": "Rate Schedule Tab > List",
+          "ui_element": "Rate Schedule list row",
+          "test_data": "",
+          "expected_result": "Row shows 'Standard Labor Rate', Type 'Labor', Rate $100.00, Effective 01/01/2024 - 12/31/2024"
+        }
+      ],
+      "expected_final_outcome": "Project 'Test Project 001' has a new active rate schedule 'Standard Labor Rate' correctly displayed in the Rate Schedule tab",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Project Management > Initiate Project > Manage Project Rate Schedule",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Initiate Project > Manage Project Rate Schedule"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Project Scope and Deliverables - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Project Manager role",
+        "Project 'Apollo' exists in Draft status",
+        "User is logged into Oracle Fusion Cloud",
+        "User is assigned to the correct business unit"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields",
+          "test_data": "username: proj_manager, password: ********",
+          "expected_result": "Landing page with Navigator displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Plan Project work area",
+          "navigation_path": "Navigator > Project Management > Projects > Project Management Work Area",
+          "ui_element": "Project Management Work Area tile",
+          "test_data": "",
+          "expected_result": "Project Management work area displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search and open the project 'Apollo'",
+          "navigation_path": "Project Management Work Area > Search",
+          "ui_element": "Search box, result list",
+          "test_data": "Project Name: Apollo",
+          "expected_result": "Project 'Apollo' detail page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the task 'Define Project Scope and Deliverables'",
+          "navigation_path": "Project Details > Tasks > Define Project Scope and Deliverables",
+          "ui_element": "Task link",
+          "test_data": "",
+          "expected_result": "Scope and Deliverables task page opens in Edit mode"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter project scope description",
+          "navigation_path": "Define Project Scope and Deliverables > Scope Section",
+          "ui_element": "Scope Description text area",
+          "test_data": "Develop a cloud\u2011based analytics platform to provide real\u2011time insights for finance stakeholders.",
+          "expected_result": "Scope description populated"
+        },
+        {
+          "step_no": 6,
+          "action": "Add first deliverable",
+          "navigation_path": "Define Project Scope and Deliverables > Deliverables Subsection",
+          "ui_element": "Add Deliverable button",
+          "test_data": "",
+          "expected_result": "New deliverable row appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter deliverable details",
+          "navigation_path": "Define Project Scope and Deliverables > Deliverables Subsection > New Row",
+          "ui_element": "Deliverable Name field, Description field, Due Date field",
+          "test_data": "Name: Data Ingestion Module; Description: Implement ETL pipelines for source systems; Due Date: 2024-12-31",
+          "expected_result": "Deliverable details saved in row"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Save",
+          "navigation_path": "Define Project Scope and Deliverables > Action Bar",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Scope and deliverable information persisted and a confirmation toast appears"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify task status updates to Completed",
+          "navigation_path": "Project Details > Tasks",
+          "ui_element": "Task status column",
+          "test_data": "",
+          "expected_result": "Task 'Define Project Scope and Deliverables' shows status 'Completed'"
+        }
+      ],
+      "expected_final_outcome": "Project 'Apollo' has its scope defined and at least one deliverable recorded, with the task marked as Completed and no errors.",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Project Management > Plan Project > Define Project Scope and Deliverables",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Define Project Scope and Deliverables"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Project Plan Tasks and Schedule for New Project",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Project Manager role with access to Project Management functional area",
+        "Project \"Test Project A\" already exists in the system and is in Planned status",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: pm_user, Password: ********",
+          "expected_result": "User is authenticated and landing on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Projects list",
+          "navigation_path": "Navigator > Project Management > Plan Project > Projects",
+          "ui_element": "Projects link in the Navigator",
+          "test_data": "",
+          "expected_result": "Projects page is displayed with a searchable list of projects"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the project \"Test Project A\" and open it",
+          "navigation_path": "Projects page",
+          "ui_element": "Search box, Search button, Project name hyperlink",
+          "test_data": "Project Name = Test Project A",
+          "expected_result": "Project details page for \"Test Project A\" is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the planning mode for the project",
+          "navigation_path": "Project Details page",
+          "ui_element": "\"Plan Project\" button",
+          "test_data": "",
+          "expected_result": "Project Plan page opens displaying the Planning tabs (Summary, Tasks, Resources, etc.)"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the Tasks tab and click \"Add Task\"",
+          "navigation_path": "Project Plan > Tasks tab",
+          "ui_element": "\"Tasks\" tab, \"Add Task\" button",
+          "test_data": "",
+          "expected_result": "Add Task dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter details for the first task and save",
+          "navigation_path": "Add Task dialog",
+          "ui_element": "Task Name field, Task Type dropdown, Start Date picker, End Date picker, Duration field, Save button",
+          "test_data": "Task Name = Design Phase; Task Type = Design; Start Date = 2024-09-01; End Date = 2024-09-10",
+          "expected_result": "Task \"Design Phase\" is added to the task list with calculated duration of 8 days"
+        },
+        {
+          "step_no": 7,
+          "action": "Click \"Add Task\" again to create a dependent task",
+          "navigation_path": "Project Plan > Tasks tab",
+          "ui_element": "\"Add Task\" button",
+          "test_data": "",
+          "expected_result": "Add Task dialog appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter details for the second task, set predecessor, and save",
+          "navigation_path": "Add Task dialog",
+          "ui_element": "Task Name field, Task Type dropdown, Start Date picker, End Date picker, Predecessor lookup, Save button",
+          "test_data": "Task Name = Implementation Phase; Task Type = Implementation; Predecessor = Design Phase; Start Date = 2024-09-11 (auto\u2011populated); End Date = 2024-09-30",
+          "expected_result": "Task \"Implementation Phase\" is added with a predecessor link to \"Design Phase\" and correct schedule"
+        },
+        {
+          "step_no": 9,
+          "action": "Validate the overall schedule for conflicts",
+          "navigation_path": "Project Plan > Tasks tab",
+          "ui_element": "\"Validate Schedule\" button",
+          "test_data": "",
+          "expected_result": "System displays a confirmation that no scheduling conflicts exist"
+        },
+        {
+          "step_no": 10,
+          "action": "Save the project plan",
+          "navigation_path": "Project Plan page",
+          "ui_element": "\"Save\" button (top right corner)",
+          "test_data": "",
+          "expected_result": "Project plan is persisted, a toast message \"Project Plan saved successfully\" appears, and the plan status changes to \"Active\""
+        }
+      ],
+      "expected_final_outcome": "Both tasks are successfully defined, linked, and scheduled within the project plan; the plan is saved without errors and the project status reflects the updated plan",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Project Management > Plan Project > Define Project Plan Tasks and Schedule",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Define Project Plan Tasks and Schedule"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Project Staffing Plan - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the Project Management functional role assigned",
+        "User has a valid Fusion Cloud login (username/password)",
+        "A project named 'New Building Project' exists in Draft status",
+        "Staffing template is available in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "username: pm_user, password: Password123",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Projects work area",
+          "navigation_path": "Navigator > Project Management > Projects",
+          "ui_element": "Projects tile",
+          "test_data": "",
+          "expected_result": "Projects landing page displays with list of projects"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the project and open it",
+          "navigation_path": "Projects page > Search bar",
+          "ui_element": "Search box and Search button",
+          "test_data": "Project Name: New Building Project",
+          "expected_result": "Project 'New Building Project' appears in results; clicking the link opens the project record"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the planning phase",
+          "navigation_path": "Project Work Area > Plan Project",
+          "ui_element": "Plan Project button",
+          "test_data": "",
+          "expected_result": "Project Planning page opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Open the Define Staffing Plan page",
+          "navigation_path": "Project Planning > Staffing > Define Staffing Plan",
+          "ui_element": "Define Staffing Plan link",
+          "test_data": "",
+          "expected_result": "Define Project Staffing Plan page is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a new staffing resource",
+          "navigation_path": "Define Staffing Plan page",
+          "ui_element": "Add Resource button",
+          "test_data": "",
+          "expected_result": "A new blank resource line appears in the staffing grid"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter resource details",
+          "navigation_path": "Add Resource dialog",
+          "ui_element": "Resource Name dropdown, Role dropdown, Allocation % field",
+          "test_data": "Resource: John Doe, Role: Project Engineer, Allocation: 50",
+          "expected_result": "Resource row is populated with John Doe, Project Engineer, 50% allocation"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the staffing plan",
+          "navigation_path": "Define Staffing Plan page",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Staffing plan is saved, a confirmation toast appears, and user returns to the Project Planning page"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the resource appears in the staffing summary",
+          "navigation_path": "Project Planning > Staffing Summary",
+          "ui_element": "Staffing Summary table",
+          "test_data": "",
+          "expected_result": "John Doe is listed with role Project Engineer and 50% allocation"
+        }
+      ],
+      "expected_final_outcome": "Project staffing plan is successfully defined and saved; the new resource appears correctly in the staffing summary.",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Project Management > Plan Project > Define Project Staffing Plan",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Define Project Staffing Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Project Subcontract Plan - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Project Manager role assigned",
+        "Project with ID PROJ001 exists and is in Planned status",
+        "Supplier 'ABC Construction' is active and has a valid Supplier record"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: proj_manager, password: ********",
+          "expected_result": "User successfully logs in and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Projects landing page",
+          "navigation_path": "Navigator > Project Management > Projects > Projects",
+          "ui_element": "Projects navigation link",
+          "test_data": "",
+          "expected_result": "Projects page is displayed with search capability"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target project",
+          "navigation_path": "Projects > Search",
+          "ui_element": "Search field and Go button",
+          "test_data": "Project Number = PROJ001",
+          "expected_result": "Project PROJ001 appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the project record",
+          "navigation_path": "Projects > Search Results",
+          "ui_element": "Project Number link (PROJ001)",
+          "test_data": "",
+          "expected_result": "Project Detail page for PROJ001 is opened"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Define Subcontract Plan action",
+          "navigation_path": "Project Detail > More Actions",
+          "ui_element": "Define Subcontract Plan button",
+          "test_data": "",
+          "expected_result": "Define Project Subcontract Plan screen is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Initiate creation of a new subcontract line",
+          "navigation_path": "Define Project Subcontract Plan > Buttons",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Subcontract entry dialog appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter subcontract information",
+          "navigation_path": "Create Subcontract > Fields",
+          "ui_element": "Supplier lookup, Description field, Amount field, Start Date picker, End Date picker",
+          "test_data": "Supplier = ABC Construction; Description = Electrical Works; Amount = 50000; Start Date = 2024-09-01; End Date = 2024-12-31",
+          "expected_result": "All fields accept the data without validation errors"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the subcontract line",
+          "navigation_path": "Create Subcontract > Buttons",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Subcontract line is saved and appears in the Subcontract Plan list"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the newly created subcontract entry",
+          "navigation_path": "Define Project Subcontract Plan > Subcontract List",
+          "ui_element": "Subcontract row for ABC Construction",
+          "test_data": "",
+          "expected_result": "Row displays Supplier = ABC Construction, Amount = 50000, Start Date = 2024-09-01, End Date = 2024-12-31"
+        }
+      ],
+      "expected_final_outcome": "Project PROJ001 has a successfully defined Subcontract Plan with the new subcontract entry visible and correctly saved",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Project Management > Plan Project > Define Project Subcontract Plan",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Define Project Subcontract Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Define Project Equipment Plan - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to Project Management functional role",
+        "Project PRJ1001 exists and is in Planned status",
+        "Equipment master data (e.g., EQT-DRILL-01) is active",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Login dialog > Username field, Password field, Sign In button",
+          "test_data": "Username: proj_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator",
+          "navigation_path": "Home Page > Navigator",
+          "ui_element": "Navigator icon (hamburger menu)",
+          "test_data": "",
+          "expected_result": "Navigator panel expands showing available functional areas"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Define Project Equipment Plan",
+          "navigation_path": "Navigator > Project Management > Projects > Project Planning > Define Project Equipment Plan",
+          "ui_element": "Define Project Equipment Plan link",
+          "test_data": "",
+          "expected_result": "Define Project Equipment Plan page is displayed with search and actions toolbar"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the target project",
+          "navigation_path": "Define Project Equipment Plan page > Search Bar",
+          "ui_element": "Project ID field, Search button",
+          "test_data": "Project ID: PRJ1001",
+          "expected_result": "Project PRJ1001 appears in the search results grid"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the project and click 'Create Equipment Plan'",
+          "navigation_path": "Search results grid > Actions",
+          "ui_element": "Checkbox next to project row, Create Equipment Plan button",
+          "test_data": "",
+          "expected_result": "Create Equipment Plan dialog opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Add an equipment line item",
+          "navigation_path": "Create Equipment Plan dialog > Equipment Lines section",
+          "ui_element": "Add Row button, Equipment lookup field, Planned Quantity field",
+          "test_data": "Equipment: EQT-DRILL-01, Planned Quantity: 5",
+          "expected_result": "A new line appears showing equipment EQT-DRILL-01 with quantity 5"
+        },
+        {
+          "step_no": 7,
+          "action": "Save the equipment plan",
+          "navigation_path": "Create Equipment Plan dialog > Save button",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Confirmation message 'Equipment Plan saved successfully' appears and dialog closes"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the equipment plan is listed under the project",
+          "navigation_path": "Navigator > Project Management > Projects > Project Planning > Project Details > Equipment Plans tab",
+          "ui_element": "Equipment Plans list grid",
+          "test_data": "",
+          "expected_result": "Equipment plan with equipment EQT-DRILL-01 and quantity 5 is visible for project PRJ1001"
+        }
+      ],
+      "expected_final_outcome": "Project Equipment Plan is created successfully and appears in the project's Equipment Plans tab.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Project Management > Plan Project > Define Project Equipment Plan",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Define Project Equipment Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Project Material Plan for Existing Project",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has 'Project Manager' role in Oracle Fusion Cloud",
+        "Project PRJ-001 exists and is in 'Planned' status",
+        "Item 1001-ABC is active in inventory"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: Password123",
+          "expected_result": "User is logged in and the Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Define Project Material Plan",
+          "navigation_path": "Navigator > Projects > Project Management > Plan Project > Define Project Material Plan",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Define Project Material Plan page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the existing project by project number",
+          "navigation_path": "Navigator > Projects > Project Management > Plan Project > Define Project Material Plan",
+          "ui_element": "Search field, Search button",
+          "test_data": "Project Number: PRJ-001",
+          "expected_result": "Project PRJ-001 appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the project from the results grid",
+          "navigation_path": "Navigator > Projects > Project Management > Plan Project > Define Project Material Plan",
+          "ui_element": "Project link in results grid",
+          "test_data": "Click on PRJ-001 link",
+          "expected_result": "Project details view opens with the Material Plan tab active"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Add Material Plan button",
+          "navigation_path": "Navigator > Projects > Project Management > Plan Project > Define Project Material Plan > Project Details > Material Plan",
+          "ui_element": "Add Material Plan button",
+          "test_data": "",
+          "expected_result": "Add Material Plan dialog box is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter material details and click Save",
+          "navigation_path": "Add Material Plan dialog",
+          "ui_element": "Item field, Quantity field, Start Date picker, End Date picker, Save button",
+          "test_data": "Item: 1001-ABC, Quantity: 50, Start Date: 2026-08-01, End Date: 2026-08-31",
+          "expected_result": "The new material plan line appears in the Material Plan grid"
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm the material plan is saved",
+          "navigation_path": "Navigator > Projects > Project Management > Plan Project > Define Project Material Plan > Project Details > Material Plan",
+          "ui_element": "Confirmation toast/message",
+          "test_data": "",
+          "expected_result": "Confirmation message 'Project material plan saved successfully' is displayed and the plan persists after page refresh"
+        }
+      ],
+      "expected_final_outcome": "A project material plan is successfully created for project PRJ-001 with the specified item and quantities, and the plan is visible and saved in the system",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Project Management > Plan Project > Define Project Material Plan",
+      "taxonomy_l3": [
+        "Project to Result > Project Management > Plan Project > Define Project Material Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

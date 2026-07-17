@@ -72,7 +72,11 @@
           "expected_result": "RFQ published \u2014 Status: Active. Suppliers notified"
         }
       ],
-      "expected_result": "RFQ published \u2014 Status: Active. Suppliers notified"
+      "expected_result": "RFQ published \u2014 Status: Active. Suppliers notified",
+      "taxonomy_l3": [
+        "Acquire to Retire > Lease Management > Manage Leased Assets > Create Lease",
+        "Cloud Service Management > Optimise Business Adoption of Cloud Services > Evaluate Proposed Cloud Service Updates > Create Proposal in Response to Business event/ Opportunity"
+      ]
     },
     {
       "tc_id": "SRC-002",
@@ -112,7 +116,11 @@
           "expected_result": "Award completed \u2014 PO or Contract initiated with XYZ Ltd"
         }
       ],
-      "expected_result": "Award completed \u2014 PO or Contract initiated with XYZ Ltd"
+      "expected_result": "Award completed \u2014 PO or Contract initiated with XYZ Ltd",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Analyze Procurement > Evaluate Supplier Performance",
+        "Acquire to Retire > Asset Lifecycle Management > Plan Capital Assets > Evaluate Buy, Build, Lease Alternatives"
+      ]
     }
   ]
 }

@@ -1,0 +1,938 @@
+{
+  "kb_id": "7346bbed-a707-4a18-9662-607d22655291",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:07:35.399729+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:07:35.399781+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "credit",
+    "customer",
+    "l3_gap_closure",
+    "manage",
+    "order to cash",
+    "payments",
+    "process",
+    "receivables"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Receivables > Process Customer Payments > Process Receipts"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Receivables > Process Customer Payments > Manage Funds Capture"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Receivables > Process Customer Payments > Process Bills Receivable"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Receivables > Process Customer Payments > Manage Deductions"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Receivables > Process Customer Payments > Process Refunds"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Receivables > Process Customer Payments > Record Accounting for Customer Payments"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Receivables > Process Customer Payments > Clear Accounts Receivable Transactions"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Receivables > Manage Credit > Manage Credit Policies"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Receivables > Manage Credit > Manage Credit Actions"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Receivables > Manage Credit > Manage Credit Authorizations"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Process Customer Receipt - Cash Payment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the 'Receivables Manager' role",
+        "Customer invoice exists with an open amount (e.g., Invoice #INV1001, Amount $5,000)",
+        "Cash payment method is configured and active",
+        "User is logged out of the application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: finance_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Process Receipts page",
+          "navigation_path": "Navigator > Receivables > Payments > Process Receipts",
+          "ui_element": "Navigation menu entries",
+          "test_data": "",
+          "expected_result": "Process Receipts landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new receipt",
+          "navigation_path": "Process Receipts > Create Receipt",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "Create Receipt form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter receipt header information",
+          "navigation_path": "Create Receipt > Header",
+          "ui_element": "Receipt Number, Receipt Date, Receipt Source, Currency fields",
+          "test_data": "Receipt Number: AUTO (system generated), Receipt Date: 2026-07-15, Receipt Source: Cash, Currency: USD",
+          "expected_result": "Header fields accept the input without errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Add the invoice to the receipt",
+          "navigation_path": "Create Receipt > Lines > Add Line",
+          "ui_element": "Add Line button, Invoice Search field, Amount field",
+          "test_data": "Invoice Number: INV1001, Amount: 5,000",
+          "expected_result": "Invoice INV1001 appears in the line grid with the entered amount"
+        },
+        {
+          "step_no": 6,
+          "action": "Validate the receipt total matches the invoice amount",
+          "navigation_path": "Create Receipt > Summary",
+          "ui_element": "Receipt Total field",
+          "test_data": "",
+          "expected_result": "Receipt Total displays $5,000"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the receipt for posting",
+          "navigation_path": "Create Receipt > Submit",
+          "ui_element": "\"Submit\" button",
+          "test_data": "",
+          "expected_result": "System shows a confirmation message \"Receipt posted successfully\" and returns to the Process Receipts work area"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the receipt status and customer balance",
+          "navigation_path": "Navigator > Receivables > Invoices > Search",
+          "ui_element": "Search fields, Status column",
+          "test_data": "Invoice Number: INV1001",
+          "expected_result": "Invoice INV1001 shows Status = 'Paid' and Customer's open balance is reduced by $5,000"
+        }
+      ],
+      "expected_final_outcome": "The cash receipt is posted, the invoice is marked as paid, and the customer's outstanding balance is updated correctly",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Receivables > Process Customer Payments > Process Receipts",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Process Receipts"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Capture Funds for Pending Customer Payment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role assigned",
+        "Customer payment exists with status 'Pending Capture' and amount $1,000.00",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: receivables_user, password: ****",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Receivables work area",
+          "navigation_path": "Navigator > Receivables > Receivables",
+          "ui_element": "Navigator search box, Receivables link",
+          "test_data": "",
+          "expected_result": "Receivables landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Process Customer Payments task",
+          "navigation_path": "Navigator > Receivables > Process Customer Payments > Manage Funds Capture",
+          "ui_element": "Manage Funds Capture tile",
+          "test_data": "",
+          "expected_result": "Manage Funds Capture screen opens showing list of pending payments"
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the pending payment using customer name or payment reference",
+          "navigation_path": "Manage Funds Capture > Search",
+          "ui_element": "Search bar, Filter dropdown",
+          "test_data": "Payment reference: PAY-12345",
+          "expected_result": "The specific payment appears in the results with status 'Pending Capture'"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the payment row and click the 'Capture Funds' button",
+          "navigation_path": "Manage Funds Capture > Action Toolbar",
+          "ui_element": "Checkbox for row selection, Capture Funds button",
+          "test_data": "",
+          "expected_result": "Capture Funds dialog opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Confirm the capture by clicking 'OK' in the dialog",
+          "navigation_path": "Capture Funds Dialog",
+          "ui_element": "OK button",
+          "test_data": "",
+          "expected_result": "System processes the capture and updates payment status to 'Captured'"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the payment status has changed to 'Captured' and the captured amount is displayed",
+          "navigation_path": "Manage Funds Capture > Payment List",
+          "ui_element": "Status column, Captured Amount column",
+          "test_data": "",
+          "expected_result": "Status shows 'Captured' and captured amount $1,000.00"
+        },
+        {
+          "step_no": 8,
+          "action": "Logout of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User profile dropdown, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "Customer payment is successfully captured, status changes to 'Captured', and the captured amount is recorded correctly",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Receivables > Process Customer Payments > Manage Funds Capture",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Manage Funds Capture"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Process Customer Payment for Bills Receivable - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Receivables Super User' role assigned.",
+        "Customer 'ABC Corp' has an open invoice #INV1001 with amount $1,200.00.",
+        "Bank account 'Main Bank - Checking' is configured and active.",
+        "Oracle Fusion Cloud environment is up and accessible."
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: test_user, Password: ********",
+          "expected_result": "Home page is displayed with the Navigator ribbon available."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Process Customer Payments task.",
+          "navigation_path": "Navigator > Receivables > Payments > Process Customer Payments",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Process Customer Payments landing page is opened."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new payment.",
+          "navigation_path": "Process Customer Payments > Create",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Payment entry page is displayed."
+        },
+        {
+          "step_no": 4,
+          "action": "Select the payment type 'Bills Receivable'.",
+          "navigation_path": "New Payment > Payment Type field",
+          "ui_element": "Payment Type drop\u2011down list",
+          "test_data": "Bills Receivable",
+          "expected_result": "Payment Type is set to Bills Receivable and the Bills Receivable sub\u2011section becomes visible."
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the customer name and select the open invoice.",
+          "navigation_path": "New Payment > Customer field > Search",
+          "ui_element": "Customer lookup field and Invoice selection grid",
+          "test_data": "Customer: ABC Corp; Invoice: INV1001 (Amount $1,200.00)",
+          "expected_result": "Customer ABC Corp is populated and invoice INV1001 appears in the 'Selected Bills' grid with the correct outstanding amount."
+        },
+        {
+          "step_no": 6,
+          "action": "Enter payment details and apply the payment.",
+          "navigation_path": "New Payment > Payment Details section",
+          "ui_element": "Bank Account drop\u2011down, Payment Amount field, Apply button",
+          "test_data": "Bank Account: Main Bank - Checking; Payment Amount: $1,200.00",
+          "expected_result": "Payment amount is accepted, the invoice amount is fully applied, and the status of the invoice changes to 'Paid' in the preview."
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Submit' to post the payment.",
+          "navigation_path": "New Payment > Submit button",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Payment is successfully recorded, a confirmation message 'Payment submitted successfully' appears, and the system navigates back to the Process Customer Payments work area."
+        }
+      ],
+      "expected_final_outcome": "Payment is successfully recorded, applied to invoice INV1001, the invoice status changes to 'Paid', and the financial ledger reflects the transaction against the selected bank account.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Receivables > Process Customer Payments > Process Bills Receivable",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Process Bills Receivable"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Cash Discount Deduction",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role and can access Manage Deductions",
+        "Sample customer with an open invoice exists in the system",
+        "No existing deduction with code DISC001"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: ********",
+          "expected_result": "User is authenticated and the Fusion Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Deductions page",
+          "navigation_path": "Navigator > Receivables > Process Payments > Manage Deductions",
+          "ui_element": "Navigator menu item 'Manage Deductions'",
+          "test_data": "",
+          "expected_result": "Manage Deductions landing page appears showing a list of existing deductions"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new deduction",
+          "navigation_path": "Navigator > Receivables > Process Payments > Manage Deductions",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Deduction form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter deduction details and save",
+          "navigation_path": "Navigator > Receivables > Process Payments > Manage Deductions > Create Deduction",
+          "ui_element": "Deduction Type dropdown, Deduction Code field, Description field, Effective Date field, Status dropdown, Save button",
+          "test_data": "Deduction Type: Cash Discount, Deduction Code: DISC001, Description: Early Payment Discount, Effective Date: 01-07-2026, Status: Active",
+          "expected_result": "Deduction is saved, a success toast 'Deduction created successfully' appears, and the user returns to the Manage Deductions list"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created deduction to verify its presence",
+          "navigation_path": "Navigator > Receivables > Process Payments > Manage Deductions",
+          "ui_element": "Search bar, Search button, Results grid",
+          "test_data": "Deduction Code: DISC001",
+          "expected_result": "The newly created deduction record appears in the grid with Status 'Active' and the entered details"
+        }
+      ],
+      "expected_final_outcome": "A new cash discount deduction (code DISC001) is created and visible in the Manage Deductions list, ready for application to customer payments.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Receivables > Process Customer Payments > Manage Deductions",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Manage Deductions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Process Refund for Paid Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role and can access Payments > Refunds",
+        "Customer CUST001 has an approved invoice INV1001 with a posted payment of $500",
+        "Refund amount ($200) is less than or equal to the posted payment amount"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: receivables_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Refunds work area",
+          "navigation_path": "Navigator > Receivables > Payments > Refunds",
+          "ui_element": "Refunds link in the Navigator pane",
+          "test_data": "",
+          "expected_result": "Refunds work area is displayed with options such as Create Refund, Search Refund"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create Refund button",
+          "navigation_path": "Navigator > Receivables > Payments > Refunds",
+          "ui_element": "Create Refund button",
+          "test_data": "",
+          "expected_result": "Create Refund page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter the Customer and Invoice information",
+          "navigation_path": "Navigator > Receivables > Payments > Refunds > Create Refund",
+          "ui_element": "Customer search field, Invoice Number field",
+          "test_data": "Customer: CUST001, Invoice Number: INV1001",
+          "expected_result": "Invoice line details are populated, showing a posted payment of $500"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter the Refund amount and select a Refund reason",
+          "navigation_path": "Navigator > Receivables > Payments > Refunds > Create Refund",
+          "ui_element": "Refund Amount field, Refund Reason dropdown",
+          "test_data": "Refund Amount: 200, Refund Reason: Product Return",
+          "expected_result": "Refund amount accepts $200 (<= $500) and reason is set"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the Refund method and associated bank account",
+          "navigation_path": "Navigator > Receivables > Payments > Refunds > Create Refund",
+          "ui_element": "Refund Method dropdown, Bank Account lookup field",
+          "test_data": "Refund Method: Check, Bank Account: Bank of Example - Checking",
+          "expected_result": "Refund method is set to Check and the chosen bank account is displayed"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the refund request",
+          "navigation_path": "Navigator > Receivables > Payments > Refunds > Create Refund",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "Refund transaction is saved, a confirmation message appears with a generated Refund ID (e.g., REF00012345)"
+        },
+        {
+          "step_no": 8,
+          "action": "Search for the newly created refund and verify its status",
+          "navigation_path": "Navigator > Receivables > Payments > Refunds > Search Refund",
+          "ui_element": "Refund ID search field, Search button",
+          "test_data": "Refund ID: REF00012345",
+          "expected_result": "Refund record is found with status 'Approved' (or 'Pending Approval' if workflow is enabled) and the refund amount displayed as $200"
+        }
+      ],
+      "expected_final_outcome": "Refund of $200 is successfully processed for Invoice INV1001, linked to Customer CUST001, and appears in the Receivables ledger with the correct status",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Receivables > Process Customer Payments > Process Refunds",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Process Refunds"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Record Accounting for Posted Customer Payment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User is assigned the Receivables Manager role",
+        "Customer payment record PMT1001 exists with status 'Posted' and no accounting entries recorded",
+        "Accounting period for the payment date is open",
+        "All required GL accounts for receivable accounting are configured"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: finance_user; Password: ********",
+          "expected_result": "User is authenticated and the Home page is displayed."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Receivables work area.",
+          "navigation_path": "Navigator > Receivables",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Receivables home page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Process Payments task.",
+          "navigation_path": "Navigator > Receivables > Payments > Process Payments",
+          "ui_element": "Process Payments link",
+          "test_data": "",
+          "expected_result": "Process Payments page showing a list of payments is displayed."
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the specific payment.",
+          "navigation_path": "Process Payments page",
+          "ui_element": "Search box, Search button",
+          "test_data": "Payment Number = PMT1001",
+          "expected_result": "Payment PMT1001 appears in the results with status 'Posted' and no accounting recorded."
+        },
+        {
+          "step_no": 5,
+          "action": "Select the payment record.",
+          "navigation_path": "Process Payments page",
+          "ui_element": "Checkbox next to PMT1001",
+          "test_data": "",
+          "expected_result": "Payment PMT1001 is highlighted/selected."
+        },
+        {
+          "step_no": 6,
+          "action": "Choose 'Record Accounting' from the Actions menu.",
+          "navigation_path": "Process Payments page > Actions menu",
+          "ui_element": "Actions dropdown > Record Accounting",
+          "test_data": "",
+          "expected_result": "Record Accounting dialog box opens."
+        },
+        {
+          "step_no": 7,
+          "action": "Confirm accounting details and submit.",
+          "navigation_path": "Record Accounting dialog",
+          "ui_element": "Accounting Date field, Accounting Method dropdown, Submit button",
+          "test_data": "Accounting Date = today\u2019s date; Accounting Method = Standard Receivable Accounting",
+          "expected_result": "Success message appears: 'Accounting has been successfully recorded for payment PMT1001.'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that accounting entries were created.",
+          "navigation_path": "Navigator > Receivables > Payments > View Payment",
+          "ui_element": "Payment Details page > Accounting tab",
+          "test_data": "",
+          "expected_result": "GL accounting entries corresponding to the payment amount are listed with correct account numbers and posting date."
+        }
+      ],
+      "expected_final_outcome": "Customer payment PMT1001 is successfully accounted for, generating the appropriate GL entries without errors.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Receivables > Process Customer Payments > Record Accounting for Customer Payments",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Record Accounting for Customer Payments"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Clear AR Transaction with Customer Payment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Customer has an open invoice with outstanding balance",
+        "User assigned Receivables role and has access to Payments work area",
+        "A customer payment (e.g., PAY12345) is posted in the system",
+        "Valid Oracle Fusion Cloud login credentials"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "user=receivables_user, password=Pwd123!",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Payments work area",
+          "navigation_path": "Navigator > Receivables > Payments > Manage Payments",
+          "ui_element": "Payments navigation link in the side menu",
+          "test_data": "N/A",
+          "expected_result": "Manage Payments page appears with list of posted payments"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific customer payment",
+          "navigation_path": "Navigator > Receivables > Payments > Manage Payments",
+          "ui_element": "Search box, Payment ID column",
+          "test_data": "Payment ID = PAY12345",
+          "expected_result": "Payment record PAY12345 is listed in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the payment record",
+          "navigation_path": "Manage Payments page",
+          "ui_element": "Payment ID hyperlink (PAY12345)",
+          "test_data": "Click on PAY12345",
+          "expected_result": "Payment Details page loads showing payment information"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Apply to Transactions' button",
+          "navigation_path": "Payment Details page",
+          "ui_element": "\"Apply to Transactions\" button",
+          "test_data": "N/A",
+          "expected_result": "Apply Payments dialog opens displaying open AR transactions"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the open invoice to apply the payment",
+          "navigation_path": "Apply Payments dialog",
+          "ui_element": "Checkbox next to Invoice Number column",
+          "test_data": "Invoice Number = INV98765",
+          "expected_result": "Invoice INV98765 is selected for payment application"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter the payment amount and apply",
+          "navigation_path": "Apply Payments dialog",
+          "ui_element": "Amount field, \"Apply\" button",
+          "test_data": "Amount = 1000.00",
+          "expected_result": "Amount accepted, payment applied, and dialog shows success message"
+        },
+        {
+          "step_no": 8,
+          "action": "Validate that the invoice status is updated to Paid",
+          "navigation_path": "Navigator > Receivables > Invoices > Manage Invoices",
+          "ui_element": "Invoice Status column",
+          "test_data": "Search for Invoice Number = INV98765",
+          "expected_result": "Invoice status displays \"Paid\" and outstanding balance is $0.00"
+        },
+        {
+          "step_no": 9,
+          "action": "Close the Apply Payments dialog",
+          "navigation_path": "Apply Payments dialog",
+          "ui_element": "\"Close\" button (X) in the dialog header",
+          "test_data": "N/A",
+          "expected_result": "Dialog closes and returns to the Payment Details page"
+        }
+      ],
+      "expected_final_outcome": "Customer payment PAY12345 is fully applied, the corresponding AR transaction (invoice INV98765) is cleared, invoice status changes to Paid, and system reflects zero outstanding balance for that invoice",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Receivables > Process Customer Payments > Clear Accounts Receivable Transactions",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Process Customer Payments > Clear Accounts Receivable Transactions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Activate New Credit Policy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to role: Receivables Credit Manager",
+        "No existing credit policy with name 'AUTOMATION_CREDIT_POLICY_01'",
+        "Test data prepared: Credit Policy Name = AUTOMATION_CREDIT_POLICY_01, Credit Limit = 50000, Rating = A"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: credit_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Credit Policies",
+          "navigation_path": "Navigator > Receivables > Credit Management > Manage Credit Policies",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Credit Policies page is displayed with list of existing policies"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new credit policy",
+          "navigation_path": "Manage Credit Policies > Toolbar",
+          "ui_element": "Create button (icon with plus sign)",
+          "test_data": "",
+          "expected_result": "Create Credit Policy page opens in a new dialog"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required details for the new credit policy",
+          "navigation_path": "Create Credit Policy Dialog",
+          "ui_element": "Credit Policy Name field, Description field, Credit Limit field, Credit Rating Type dropdown",
+          "test_data": "Credit Policy Name: AUTOMATION_CREDIT_POLICY_01; Description: Automation test policy; Credit Limit: 50000; Credit Rating Type: A",
+          "expected_result": "All entered values are accepted and displayed in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the credit policy",
+          "navigation_path": "Create Credit Policy Dialog > Toolbar",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Policy is saved and appears in the Manage Credit Policies list with status 'Draft'"
+        },
+        {
+          "step_no": 6,
+          "action": "Activate the newly created credit policy",
+          "navigation_path": "Manage Credit Policies > List Row (AUTOMATION_CREDIT_POLICY_01) > Actions",
+          "ui_element": "Activate button in the row actions menu",
+          "test_data": "",
+          "expected_result": "Policy status changes to 'Active' and a confirmation toast message 'Credit policy activated successfully' is shown"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify the credit policy details",
+          "navigation_path": "Navigator > Receivables > Credit Management > Manage Credit Policies",
+          "ui_element": "Search field, Policy Details page",
+          "test_data": "Search for AUTOMATION_CREDIT_POLICY_01",
+          "expected_result": "Policy appears with correct name, limit 50000, rating A, and status Active"
+        }
+      ],
+      "expected_final_outcome": "A new credit policy named AUTOMATION_CREDIT_POLICY_01 is created, saved, activated, and correctly displayed in the Manage Credit Policies list with all entered details",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Receivables > Manage Credit > Manage Credit Policies",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Credit > Manage Credit Policies"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Approve Credit Note for Existing Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role and login credentials",
+        "Customer invoice (e.g., INV-100045) with open amount exists",
+        "Credit amount does not exceed open invoice amount"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "User ID field, Password field, Sign In button",
+          "test_data": "UserID: receivable_mgr, Password: ********",
+          "expected_result": "User successfully logged in and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Credit Actions",
+          "navigation_path": "Navigator > Receivables > Manage Credit > Manage Credit Actions",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Credit Actions landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the target invoice",
+          "navigation_path": "Navigator > Receivables > Manage Credit > Manage Credit Actions",
+          "ui_element": "Search field, Search button",
+          "test_data": "Invoice Number: INV-100045",
+          "expected_result": "Invoice INV-100045 appears in the result list with status 'Open'"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the invoice row",
+          "navigation_path": "Navigator > Receivables > Manage Credit > Manage Credit Actions",
+          "ui_element": "Checkbox next to invoice row",
+          "test_data": "",
+          "expected_result": "Invoice row is highlighted/selected"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Create Credit' button",
+          "navigation_path": "Navigator > Receivables > Manage Credit > Manage Credit Actions",
+          "ui_element": "Create Credit button (toolbar)",
+          "test_data": "",
+          "expected_result": "Create Credit dialog opens"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter credit details and save",
+          "navigation_path": "Create Credit Dialog",
+          "ui_element": "Credit Amount field, Credit Reason drop\u2011down, Description field, Save and Close button",
+          "test_data": "Credit Amount: 500.00, Credit Reason: Price Adjustment, Description: Credit for pricing error",
+          "expected_result": "Credit note is saved and appears in the Credit list with status 'Draft'"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the newly created credit note and click 'Submit for Approval'",
+          "navigation_path": "Navigator > Receivables > Manage Credit > Manage Credit Actions",
+          "ui_element": "Checkbox next to credit note, Submit for Approval button",
+          "test_data": "",
+          "expected_result": "Credit note status changes to 'Submitted'"
+        },
+        {
+          "step_no": 8,
+          "action": "Log out and log in as Approver",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Sign Out link, User ID field, Password field, Sign In button",
+          "test_data": "UserID: credit_approver, Password: ********",
+          "expected_result": "Approver successfully logs in and lands on Home page"
+        },
+        {
+          "step_no": 9,
+          "action": "Navigate to Manage Credit Actions and locate the submitted credit note",
+          "navigation_path": "Navigator > Receivables > Manage Credit > Manage Credit Actions",
+          "ui_element": "Search field, Search button",
+          "test_data": "Credit Note ID: CN-200012",
+          "expected_result": "Credit note CN-200012 appears with status 'Submitted'"
+        },
+        {
+          "step_no": 10,
+          "action": "Select the credit note and click 'Approve'",
+          "navigation_path": "Navigator > Receivables > Manage Credit > Manage Credit Actions",
+          "ui_element": "Approve button (toolbar)",
+          "test_data": "",
+          "expected_result": "Credit note status changes to 'Approved' and is posted to the invoice"
+        },
+        {
+          "step_no": 11,
+          "action": "Verify the invoice balance reflects the credit",
+          "navigation_path": "Navigator > Receivables > Manage Credit > Manage Credit Actions",
+          "ui_element": "Invoice detail pane",
+          "test_data": "",
+          "expected_result": "Invoice INV-100045 shows updated open amount reduced by $500.00 and links to credit note CN-200012"
+        }
+      ],
+      "expected_final_outcome": "Credit note is created, approved, and applied to the target invoice, resulting in the invoice's open balance decreasing by the credit amount and the credit status showing as 'Approved'.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Receivables > Manage Credit > Manage Credit Actions",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Credit > Manage Credit Actions"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Credit Authorization for Customer",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role and permission to access Manage Credit Authorizations",
+        "Customer record \"Acme Corp\" exists with active status",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: otadmin, Password: ********",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Credit Authorizations",
+          "navigation_path": "Navigator > Receivables > Credit Management > Manage Credit Authorizations",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Credit Authorizations landing page is displayed with list of existing authorizations"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Create\" button to start a new credit authorization",
+          "navigation_path": "Navigator > Receivables > Credit Management > Manage Credit Authorizations",
+          "ui_element": "\"Create\" button (plus icon)",
+          "test_data": "",
+          "expected_result": "The Create Credit Authorization page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required credit authorization details",
+          "navigation_path": "Navigator > Receivables > Credit Management > Manage Credit Authorizations > Create Credit Authorization",
+          "ui_element": "Customer Party field, Credit Limit Amount field, Effective Date field, Reason for Credit field, Authorization Type dropdown",
+          "test_data": "Customer Party: Acme Corp; Credit Limit Amount: 150000; Effective Date: 2026-08-01; Reason for Credit: New Contract; Authorization Type: Manual",
+          "expected_result": "All fields accept the input and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the \"Submit\" button to save and activate the credit authorization",
+          "navigation_path": "Navigator > Receivables > Credit Management > Manage Credit Authorizations > Create Credit Authorization",
+          "ui_element": "\"Submit\" button",
+          "test_data": "",
+          "expected_result": "A confirmation message appears (e.g., \"Credit Authorization created successfully\") and the status of the new record is set to \"Approved\""
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created credit authorization appears in the grid with correct details",
+          "navigation_path": "Navigator > Receivables > Credit Management > Manage Credit Authorizations",
+          "ui_element": "Authorization grid rows, Search box",
+          "test_data": "Search criteria: Customer Party = Acme Corp",
+          "expected_result": "The grid displays one record for Acme Corp with Credit Limit 150,000, Effective Date 08/01/2026, Status = Approved"
+        },
+        {
+          "step_no": 7,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the login page"
+        }
+      ],
+      "expected_final_outcome": "A new credit authorization for Acme Corp is successfully created, saved, and appears in the Manage Credit Authorizations list with the correct details and an Approved status.",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Receivables > Manage Credit > Manage Credit Authorizations",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Credit > Manage Credit Authorizations"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

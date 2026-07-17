@@ -1,0 +1,295 @@
+{
+  "kb_id": "8c59b8a3-4788-4468-9898-b7fc8d53752f",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:44:42.690401+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:44:42.690428+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "contracts",
+    "customer",
+    "l3_gap_closure",
+    "lead to order",
+    "leads",
+    "manage",
+    "pursue",
+    "sales"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Pursue Leads and Opportunities > Manage Sales Competitive Information"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Pursue Leads and Opportunities > Leverage Sales References"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Pursue Leads and Opportunities > Connect Marketing & Sales Funnel"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Pursue Leads and Opportunities > Realize Retargeting Programs"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Pursue Leads and Opportunities > Track Live Lead Behavior"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Pursue Leads and Opportunities > Handover Marketing Qualified Leads to Sales"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Pursue Leads and Opportunities > Optimize All Automated Lead to Order Campaigns"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Manage Customer Contracts > Approve Customer Contract"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Manage Customer Contracts > Monitor Customer Contract"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Manage Customer Contracts > Manage Customer Contract Releases"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Convert Lead to Opportunity and Create Order - Connect Marketing Funnel",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned Sales Representative role and Marketing Analyst role",
+        "At least one active Lead (TestLead_001) exists in the system",
+        "At least one active Marketing Campaign (Summer Promo 2026) is available",
+        "Browser is opened and network connectivity to Oracle Fusion Cloud is verified"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sales_user, Password: ******",
+          "expected_result": "User is authenticated and Home page loads with Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Leads work area",
+          "navigation_path": "Navigator > Sales > Leads > Leads",
+          "ui_element": "Navigator menu item \"Leads\"",
+          "test_data": "",
+          "expected_result": "Leads list page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific lead",
+          "navigation_path": "Navigator > Sales > Leads > Leads",
+          "ui_element": "Search bar, Search button",
+          "test_data": "Lead Name = TestLead_001",
+          "expected_result": "Lead record \"TestLead_001\" appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the lead record",
+          "navigation_path": "Navigator > Sales > Leads > Leads",
+          "ui_element": "Lead Name hyperlink",
+          "test_data": "",
+          "expected_result": "Lead detail page opens showing tabs: Summary, Marketing, Opportunities, etc."
+        },
+        {
+          "step_no": 5,
+          "action": "Associate the lead with a Marketing Campaign",
+          "navigation_path": "Navigator > Sales > Leads > Leads > Marketing tab",
+          "ui_element": "Campaigns related list, Add button",
+          "test_data": "Select Campaign: Summer Promo 2026",
+          "expected_result": "Campaign \"Summer Promo 2026\" is listed under the Lead's Marketing tab with status \"Associated\""
+        },
+        {
+          "step_no": 6,
+          "action": "Convert the lead to an Opportunity",
+          "navigation_path": "Navigator > Sales > Leads > Leads > Summary tab",
+          "ui_element": "Convert to Opportunity button",
+          "test_data": "",
+          "expected_result": "Convert to Opportunity dialog opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter Opportunity details and save",
+          "navigation_path": "Convert to Opportunity dialog",
+          "ui_element": "Opportunity Name field, Expected Revenue field, Close Date picker, Save button",
+          "test_data": "Opportunity Name = TestOpp_001, Expected Revenue = 50000, Close Date = 2026-08-01",
+          "expected_result": "Opportunity \"TestOpp_001\" is created and linked to the original lead; a success toast message appears"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify Opportunity appears in Opportunities list",
+          "navigation_path": "Navigator > Sales > Opportunities > Opportunities",
+          "ui_element": "Search bar, Opportunity Name hyperlink",
+          "test_data": "Opportunity Name = TestOpp_001",
+          "expected_result": "Opportunity \"TestOpp_001\" is listed with Status \"Open\" and linked Lead \"TestLead_001\""
+        },
+        {
+          "step_no": 9,
+          "action": "Open the newly created Opportunity",
+          "navigation_path": "Navigator > Sales > Opportunities > Opportunities",
+          "ui_element": "Opportunity Name hyperlink",
+          "test_data": "",
+          "expected_result": "Opportunity detail page opens"
+        },
+        {
+          "step_no": 10,
+          "action": "Create a Sales Order from the Opportunity",
+          "navigation_path": "Navigator > Sales > Opportunities > Opportunities > Order Actions dropdown",
+          "ui_element": "Create Order action",
+          "test_data": "",
+          "expected_result": "Create Order page opens pre\u2011populated with Opportunity information"
+        },
+        {
+          "step_no": 11,
+          "action": "Enter Order details and save",
+          "navigation_path": "Create Order page",
+          "ui_element": "Order Type dropdown, Ship To address field, Submit button",
+          "test_data": "Order Type = Standard Order, Ship To = Customer ABC - 123 Main St",
+          "expected_result": "Order is created with Order Number generated, status \"Pending\", and linked to Opportunity \"TestOpp_001\""
+        },
+        {
+          "step_no": 12,
+          "action": "Validate the Sales Order linkage to Marketing Campaign",
+          "navigation_path": "Navigator > Order Management > Orders > Manage Orders",
+          "ui_element": "Search bar, Order Number hyperlink, Related Campaigns tab",
+          "test_data": "Order Number = (auto\u2011generated from previous step)",
+          "expected_result": "Order detail page shows Related Campaigns tab containing \"Summer Promo 2026\" indicating the marketing funnel is connected"
+        }
+      ],
+      "expected_final_outcome": "Lead \"TestLead_001\" is successfully associated with Marketing Campaign \"Summer Promo 2026\", converted to Opportunity \"TestOpp_001\", and a Sales Order is created and linked to both the Opportunity and the Campaign, confirming end\u2011to\u2011end connectivity of the Marketing & Sales funnel.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Sales > Pursue Leads and Opportunities > Connect Marketing & Sales Funnel",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Pursue Leads and Opportunities > Connect Marketing & Sales Funnel"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Close Active Customer Contract",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales role with permission to Manage Customer Contracts",
+        "Test contract with status 'Active' exists (Contract Number: CUST12345)",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: ******",
+          "expected_result": "User lands on Fusion Home page and Navigator is visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Contracts",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contracts",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Contracts page is displayed with Search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the active contract",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contracts",
+          "ui_element": "Contract Number search field, Status dropdown, Search button",
+          "test_data": "Contract Number: CUST12345, Status: Active",
+          "expected_result": "Contract CUST12345 appears in the results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the contract record",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contracts",
+          "ui_element": "Results grid \u2013 click on Contract Number link",
+          "test_data": "",
+          "expected_result": "Contract details page opens in View mode"
+        },
+        {
+          "step_no": 5,
+          "action": "Initiate the Close action",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contract Details",
+          "ui_element": "Actions menu > Close",
+          "test_data": "",
+          "expected_result": "Close Contract dialog appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required closure information",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Close Contract Dialog",
+          "ui_element": "Close Date field, Closure Reason dropdown, Comments text area",
+          "test_data": "Close Date: 2026-07-15, Closure Reason: Contract fulfilled, Comments: Automated closure test",
+          "expected_result": "All fields accept the input and no validation errors are shown"
+        },
+        {
+          "step_no": 7,
+          "action": "Submit the closure",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Close Contract Dialog",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "System processes the request and returns to Contract details page"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify contract status and restrictions",
+          "navigation_path": "Navigator > Sales > Manage Customer Contracts > Contract Details",
+          "ui_element": "Status field, Actions menu",
+          "test_data": "",
+          "expected_result": "Status shows 'Closed', Close button is no longer available, and editing fields are read\u2011only"
+        }
+      ],
+      "expected_final_outcome": "The active customer contract CUST12345 is successfully closed, its status changes to 'Closed', no further edits are permitted, and an audit entry records the closure details",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Sales > Manage Customer Contracts > Close Customer Contract",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Customer Contracts > Close Customer Contract"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

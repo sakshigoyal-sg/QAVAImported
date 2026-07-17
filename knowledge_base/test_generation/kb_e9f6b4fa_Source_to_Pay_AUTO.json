@@ -1,0 +1,1730 @@
+{
+  "kb_id": "e9f6b4fa",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-16T17:49:44.063077",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.75,
+  "verified_by_human": true,
+  "expires_at": "2026-10-14T17:49:44.063077",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "groq",
+    "model": "meta-llama/llama-4-scout-17b-16e-instruct",
+    "source_filename": "Source to Pay — Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay — Coverage Gap Closure"
+  },
+  "keywords": [
+    "source to pay",
+    "gap closure",
+    "taxonomy coverage"
+  ],
+  "summary": "Baseline test cases closing L3 taxonomy coverage gaps for Source to Pay.",
+  "requirements": {
+    "process_name": "Source to Pay — Coverage Gap Closure",
+    "module": "Source to Pay",
+    "release": "AUTO",
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Purchasing > Manage Procurement Cards > Process Procurement Card Transactions"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Payables > Manage Invoices > Submit Invoices"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Payables > Manage Invoices > Receive and Process Invoices"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Payables > Manage Invoices > Audit Invoices"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Payables > Manage Invoices > Record Accounting for Invoices"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Payables > Manage Invoices > Process Invoices for Rebate Claims"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Payables > Manage Payments > Prepare and Record Payments"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Payables > Manage Payments > Process Payment Files"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Payables > Manage Payments > Record Accounting for Payments"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances"
+      },
+      {
+        "id": "GAP-11",
+        "description": "Payables > Manage Accounts Payable Balances > Close Payables Period"
+      },
+      {
+        "id": "GAP-12",
+        "description": "Payables > Analyze Procurement > Evaluate Procurement Performance"
+      },
+      {
+        "id": "GAP-13",
+        "description": "Payables > Analyze Procurement > Analyze Spend"
+      },
+      {
+        "id": "GAP-14",
+        "description": "Payables > Manage Expenses > Maintain Expense Policies and Rules"
+      },
+      {
+        "id": "GAP-15",
+        "description": "Payables > Manage Expenses > Maintain Employee Profile"
+      },
+      {
+        "id": "GAP-16",
+        "description": "Payables > Manage Expenses > Request Travel Authorization or Cash Advance"
+      },
+      {
+        "id": "GAP-17",
+        "description": "Payables > Manage Expenses > Process Travel Authorization or Cash Advance"
+      },
+      {
+        "id": "GAP-18",
+        "description": "Payables > Manage Expenses > Manage Trips"
+      },
+      {
+        "id": "GAP-19",
+        "description": "Payables > Manage Expenses > Incur Expenses (Offline)"
+      },
+      {
+        "id": "GAP-20",
+        "description": "Payables > Manage Expenses > Manage Credit Card Data"
+      },
+      {
+        "id": "GAP-21",
+        "description": "Payables > Manage Expenses > Enter Expense Report"
+      },
+      {
+        "id": "GAP-22",
+        "description": "Payables > Manage Expenses > Approve Expense Report"
+      },
+      {
+        "id": "GAP-23",
+        "description": "Payables > Manage Expenses > Audit Expense Report"
+      },
+      {
+        "id": "GAP-24",
+        "description": "Payables > Manage Expenses > Process Expense Reimbursements"
+      },
+      {
+        "id": "GAP-25",
+        "description": "Payables > Manage Expenses > Analyze Expenses"
+      },
+      {
+        "id": "GAP-26",
+        "description": "Payables > Manage Expenses > Provide Expense Employee Help Desk Support"
+      }
+    ],
+    "business_processes": []
+  },
+  "test_cases": [
+    {
+      "tc_name": "Process Procurement Card Transactions",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Procurement card transactions are available for processing"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Process Procurement Card Transactions page",
+          "navigation_path": "Navigator > Purchasing > Manage Procurement Cards > Process Procurement Card Transactions",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select a procurement card transaction to process",
+          "navigation_path": null,
+          "ui_element": "Transaction checkbox",
+          "test_data": "Sample transaction data",
+          "expected_result": "Transaction selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Process the selected transaction",
+          "navigation_path": null,
+          "ui_element": "Process button",
+          "test_data": null,
+          "expected_result": "Transaction processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the transaction processing result",
+          "navigation_path": null,
+          "ui_element": "Result message",
+          "test_data": null,
+          "expected_result": "Transaction processed successfully message displayed"
+        }
+      ],
+      "expected_final_outcome": "Procurement card transaction processed successfully",
+      "tc_id": "GAP-e9f6-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "source": "l3_gap_closure",
+      "l2_process": "Purchasing > Manage Procurement Cards > Process Procurement Card Transactions",
+      "taxonomy_l3": [
+        "Source to Pay > Purchasing > Manage Procurement Cards > Process Procurement Card Transactions"
+      ]
+    },
+    {
+      "tc_name": "Submit Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Invoice is created and ready for submission"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Submit Invoices page",
+          "navigation_path": "Navigator > Payables > Manage Invoices > Submit Invoices",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select an invoice to submit",
+          "navigation_path": null,
+          "ui_element": "Invoice checkbox",
+          "test_data": "Sample invoice data",
+          "expected_result": "Invoice selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Submit the selected invoice",
+          "navigation_path": null,
+          "ui_element": "Submit button",
+          "test_data": null,
+          "expected_result": "Invoice submitted successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the invoice submission result",
+          "navigation_path": null,
+          "ui_element": "Result message",
+          "test_data": null,
+          "expected_result": "Invoice submitted successfully message displayed"
+        }
+      ],
+      "expected_final_outcome": "Invoice submitted successfully",
+      "tc_id": "GAP-e9f6-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Invoices > Submit Invoices",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Invoices > Submit Invoices"
+      ]
+    },
+    {
+      "tc_name": "Receive and Process Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Invoice is received and ready for processing"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Receive and Process Invoices page",
+          "navigation_path": "Navigator > Payables > Manage Invoices > Receive and Process Invoices",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Upload or enter invoice data",
+          "navigation_path": null,
+          "ui_element": "Invoice upload or entry field",
+          "test_data": "Sample invoice data",
+          "expected_result": "Invoice data uploaded or entered successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Process the invoice",
+          "navigation_path": null,
+          "ui_element": "Process button",
+          "test_data": null,
+          "expected_result": "Invoice processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the invoice processing result",
+          "navigation_path": null,
+          "ui_element": "Result message",
+          "test_data": null,
+          "expected_result": "Invoice processed successfully message displayed"
+        }
+      ],
+      "expected_final_outcome": "Invoice received and processed successfully",
+      "tc_id": "GAP-e9f6-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Invoices > Receive and Process Invoices",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Invoices > Receive and Process Invoices"
+      ]
+    },
+    {
+      "tc_name": "Audit Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Invoice is created and ready for auditing"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Audit Invoices page",
+          "navigation_path": "Navigator > Payables > Manage Invoices > Audit Invoices",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select an invoice to audit",
+          "navigation_path": null,
+          "ui_element": "Invoice checkbox",
+          "test_data": "Sample invoice data",
+          "expected_result": "Invoice selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Run the audit",
+          "navigation_path": null,
+          "ui_element": "Audit button",
+          "test_data": null,
+          "expected_result": "Audit run successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the audit result",
+          "navigation_path": null,
+          "ui_element": "Audit result",
+          "test_data": null,
+          "expected_result": "Audit result displayed successfully"
+        }
+      ],
+      "expected_final_outcome": "Invoice audited successfully",
+      "tc_id": "GAP-e9f6-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Invoices > Audit Invoices",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Invoices > Audit Invoices"
+      ]
+    },
+    {
+      "tc_name": "Record Accounting for Invoice",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Invoice is created and ready for accounting"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Record Accounting for Invoices page",
+          "navigation_path": "Navigator > Payables > Manage Invoices > Record Accounting for Invoices",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select an invoice to record accounting",
+          "navigation_path": null,
+          "ui_element": "Invoice checkbox",
+          "test_data": "Sample invoice data",
+          "expected_result": "Invoice selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Record accounting for the invoice",
+          "navigation_path": null,
+          "ui_element": "Record Accounting button",
+          "test_data": null,
+          "expected_result": "Accounting recorded successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify the accounting result",
+          "navigation_path": null,
+          "ui_element": "Accounting result",
+          "test_data": null,
+          "expected_result": "Accounting result displayed successfully"
+        }
+      ],
+      "expected_final_outcome": "Accounting recorded for invoice successfully",
+      "tc_id": "GAP-e9f6-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Invoices > Record Accounting for Invoices",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Invoices > Record Accounting for Invoices"
+      ]
+    },
+    {
+      "tc_name": "Process Invoice for Rebate Claim",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Payables access",
+        "Rebate claim invoice exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Invoices",
+          "navigation_path": "Navigator > Payables > Manage Invoices",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Invoices page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for rebate claim invoice",
+          "navigation_path": "Manage Invoices > Search",
+          "ui_element": "Search field",
+          "test_data": "Rebate claim invoice number",
+          "expected_result": "Invoice found"
+        },
+        {
+          "step_no": 4,
+          "action": "Process invoice for rebate claim",
+          "navigation_path": "Manage Invoices > Actions > Process Invoices for Rebate Claims",
+          "ui_element": "Process button",
+          "test_data": "",
+          "expected_result": "Invoice processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify rebate claim status",
+          "navigation_path": "Manage Invoices > View",
+          "ui_element": "Rebate claim status field",
+          "test_data": "",
+          "expected_result": "Rebate claim status updated"
+        }
+      ],
+      "expected_final_outcome": "Rebate claim invoice processed successfully",
+      "tc_id": "GAP-e9f6-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Invoices > Process Invoices for Rebate Claims",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Invoices > Process Invoices for Rebate Claims"
+      ]
+    },
+    {
+      "tc_name": "Prepare and Record Payment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Payables access",
+        "Payment exists to be recorded"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Payments",
+          "navigation_path": "Navigator > Payables > Manage Payments",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Payments page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for payment to record",
+          "navigation_path": "Manage Payments > Search",
+          "ui_element": "Search field",
+          "test_data": "Payment number",
+          "expected_result": "Payment found"
+        },
+        {
+          "step_no": 4,
+          "action": "Prepare payment for recording",
+          "navigation_path": "Manage Payments > Actions > Prepare and Record Payments",
+          "ui_element": "Prepare button",
+          "test_data": "",
+          "expected_result": "Payment prepared successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify payment status",
+          "navigation_path": "Manage Payments > View",
+          "ui_element": "Payment status field",
+          "test_data": "",
+          "expected_result": "Payment status updated"
+        }
+      ],
+      "expected_final_outcome": "Payment prepared and recorded successfully",
+      "tc_id": "GAP-e9f6-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Payments > Prepare and Record Payments",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Payments > Prepare and Record Payments"
+      ]
+    },
+    {
+      "tc_name": "Process Payment File",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Payables access",
+        "Payment file exists to be processed"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Payments",
+          "navigation_path": "Navigator > Payables > Manage Payments",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Payments page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Upload payment file",
+          "navigation_path": "Manage Payments > Actions > Process Payment Files",
+          "ui_element": "Upload button",
+          "test_data": "Payment file",
+          "expected_result": "Payment file uploaded successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Process payment file",
+          "navigation_path": "Manage Payments > Actions > Process",
+          "ui_element": "Process button",
+          "test_data": "",
+          "expected_result": "Payment file processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify payment file status",
+          "navigation_path": "Manage Payments > View",
+          "ui_element": "Payment file status field",
+          "test_data": "",
+          "expected_result": "Payment file status updated"
+        }
+      ],
+      "expected_final_outcome": "Payment file processed successfully",
+      "tc_id": "GAP-e9f6-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Payments > Process Payment Files",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Payments > Process Payment Files"
+      ]
+    },
+    {
+      "tc_name": "Record Accounting for Payment",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Payables access",
+        "Payment exists to record accounting for"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Payments",
+          "navigation_path": "Navigator > Payables > Manage Payments",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Payments page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for payment to record accounting for",
+          "navigation_path": "Manage Payments > Search",
+          "ui_element": "Search field",
+          "test_data": "Payment number",
+          "expected_result": "Payment found"
+        },
+        {
+          "step_no": 4,
+          "action": "Record accounting for payment",
+          "navigation_path": "Manage Payments > Actions > Record Accounting",
+          "ui_element": "Record button",
+          "test_data": "",
+          "expected_result": "Accounting recorded successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify accounting status",
+          "navigation_path": "Manage Payments > View",
+          "ui_element": "Accounting status field",
+          "test_data": "",
+          "expected_result": "Accounting status updated"
+        }
+      ],
+      "expected_final_outcome": "Accounting recorded for payment successfully",
+      "tc_id": "GAP-e9f6-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Payments > Record Accounting for Payments",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Payments > Record Accounting for Payments"
+      ]
+    },
+    {
+      "tc_name": "Analyze Accounts Payable Balances",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in with Payables access"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Accounts Payable Balances",
+          "navigation_path": "Navigator > Payables > Manage Accounts Payable Balances",
+          "ui_element": "",
+          "test_data": "",
+          "expected_result": "Manage Accounts Payable Balances page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Analyze accounts payable balances",
+          "navigation_path": "Manage Accounts Payable Balances > Actions > Analyze",
+          "ui_element": "Analyze button",
+          "test_data": "",
+          "expected_result": "Accounts payable balances analyzed successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify analysis results",
+          "navigation_path": "Manage Accounts Payable Balances > View",
+          "ui_element": "Analysis results field",
+          "test_data": "",
+          "expected_result": "Analysis results displayed"
+        },
+        {
+          "step_no": 5,
+          "action": "Drill down into details",
+          "navigation_path": "Manage Accounts Payable Balances > View > Drill down",
+          "ui_element": "Drill down link",
+          "test_data": "",
+          "expected_result": "Detailed information displayed"
+        }
+      ],
+      "expected_final_outcome": "Accounts payable balances analyzed successfully",
+      "tc_id": "GAP-e9f6-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Accounts Payable Balances > Analyze Accounts Payable Balances"
+      ]
+    },
+    {
+      "tc_name": "Close Payables Period",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Payables Manager",
+        "Payables period exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Close Payables Period page",
+          "navigation_path": "Navigator > Payables > Manage Accounts Payable Balances > Close Payables Period",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Close Payables Period page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select period to close",
+          "navigation_path": null,
+          "ui_element": "Period dropdown",
+          "test_data": "Current period",
+          "expected_result": "Period selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Close period",
+          "navigation_path": null,
+          "ui_element": "Close Period button",
+          "test_data": null,
+          "expected_result": "Period closed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify period status",
+          "navigation_path": null,
+          "ui_element": "Period status",
+          "test_data": null,
+          "expected_result": "Period status updated to 'Closed'"
+        }
+      ],
+      "expected_final_outcome": "Payables period closed successfully",
+      "tc_id": "GAP-e9f6-011",
+      "scenario_id": "GAP-11",
+      "requirement_id": "GAP-11",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Accounts Payable Balances > Close Payables Period",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Accounts Payable Balances > Close Payables Period"
+      ]
+    },
+    {
+      "tc_name": "Evaluate Procurement Performance",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Procurement Analyst",
+        "Procurement data exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Evaluate Procurement Performance page",
+          "navigation_path": "Navigator > Payables > Analyze Procurement > Evaluate Procurement Performance",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Evaluate Procurement Performance page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select evaluation criteria",
+          "navigation_path": null,
+          "ui_element": "Criteria dropdown",
+          "test_data": "Cost savings",
+          "expected_result": "Criteria selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Generate report",
+          "navigation_path": null,
+          "ui_element": "Generate Report button",
+          "test_data": null,
+          "expected_result": "Report generated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify report data",
+          "navigation_path": null,
+          "ui_element": "Report data",
+          "test_data": null,
+          "expected_result": "Report data matches evaluation criteria"
+        }
+      ],
+      "expected_final_outcome": "Procurement performance evaluated successfully",
+      "tc_id": "GAP-e9f6-012",
+      "scenario_id": "GAP-12",
+      "requirement_id": "GAP-12",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Analyze Procurement > Evaluate Procurement Performance",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Analyze Procurement > Evaluate Procurement Performance"
+      ]
+    },
+    {
+      "tc_name": "Analyze Spend",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Procurement Analyst",
+        "Spend data exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Spend page",
+          "navigation_path": "Navigator > Payables > Analyze Procurement > Analyze Spend",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Analyze Spend page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select spend category",
+          "navigation_path": null,
+          "ui_element": "Category dropdown",
+          "test_data": "Travel",
+          "expected_result": "Category selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Generate report",
+          "navigation_path": null,
+          "ui_element": "Generate Report button",
+          "test_data": null,
+          "expected_result": "Report generated successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify report data",
+          "navigation_path": null,
+          "ui_element": "Report data",
+          "test_data": null,
+          "expected_result": "Report data matches spend category"
+        }
+      ],
+      "expected_final_outcome": "Spend analyzed successfully",
+      "tc_id": "GAP-e9f6-013",
+      "scenario_id": "GAP-13",
+      "requirement_id": "GAP-13",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Analyze Procurement > Analyze Spend",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Analyze Procurement > Analyze Spend"
+      ]
+    },
+    {
+      "tc_name": "Maintain Expense Policies and Rules",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as Expense Manager",
+        "Expense policies exist"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Maintain Expense Policies and Rules page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Maintain Expense Policies and Rules",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Maintain Expense Policies and Rules page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new policy",
+          "navigation_path": null,
+          "ui_element": "New Policy button",
+          "test_data": null,
+          "expected_result": "New policy created"
+        },
+        {
+          "step_no": 4,
+          "action": "Configure policy rules",
+          "navigation_path": null,
+          "ui_element": "Policy rules",
+          "test_data": "Sample rules",
+          "expected_result": "Policy rules configured"
+        },
+        {
+          "step_no": 5,
+          "action": "Save policy",
+          "navigation_path": null,
+          "ui_element": "Save button",
+          "test_data": null,
+          "expected_result": "Policy saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Expense policy maintained successfully",
+      "tc_id": "GAP-e9f6-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Maintain Expense Policies and Rules",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Maintain Expense Policies and Rules"
+      ]
+    },
+    {
+      "tc_name": "Maintain Employee Profile",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as HR Manager",
+        "Employee profile exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Maintain Employee Profile page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Maintain Employee Profile",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Maintain Employee Profile page displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select employee",
+          "navigation_path": null,
+          "ui_element": "Employee dropdown",
+          "test_data": "John Doe",
+          "expected_result": "Employee selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Update employee data",
+          "navigation_path": null,
+          "ui_element": "Employee data",
+          "test_data": "Updated data",
+          "expected_result": "Employee data updated"
+        },
+        {
+          "step_no": 5,
+          "action": "Save employee profile",
+          "navigation_path": null,
+          "ui_element": "Save button",
+          "test_data": null,
+          "expected_result": "Employee profile saved successfully"
+        }
+      ],
+      "expected_final_outcome": "Employee profile maintained successfully",
+      "tc_id": "GAP-e9f6-015",
+      "scenario_id": "GAP-15",
+      "requirement_id": "GAP-15",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Maintain Employee Profile",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Maintain Employee Profile"
+      ]
+    },
+    {
+      "tc_name": "Request Travel Authorization",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as an employee with expense management privileges",
+        "Have a valid employee profile"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Request Travel Authorization or Cash Advance page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Request Travel Authorization or Cash Advance",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter travel authorization details",
+          "navigation_path": null,
+          "ui_element": "Travel Authorization Form",
+          "test_data": {
+            "Trip Purpose": "Business Meeting",
+            "Destination": "New York"
+          },
+          "expected_result": "Form fields populated successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Submit travel authorization request",
+          "navigation_path": null,
+          "ui_element": "Submit Button",
+          "test_data": null,
+          "expected_result": "Request submitted successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify travel authorization request status",
+          "navigation_path": null,
+          "ui_element": "Request Status",
+          "test_data": null,
+          "expected_result": "Status updated to 'Pending Approval'"
+        }
+      ],
+      "expected_final_outcome": "Travel authorization request submitted successfully and status updated",
+      "tc_id": "GAP-e9f6-016",
+      "scenario_id": "GAP-16",
+      "requirement_id": "GAP-16",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Request Travel Authorization or Cash Advance",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Request Travel Authorization or Cash Advance"
+      ]
+    },
+    {
+      "tc_name": "Approve Travel Authorization",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as a manager with expense management privileges",
+        "Have a pending travel authorization request"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Process Travel Authorization or Cash Advance page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Process Travel Authorization or Cash Advance",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Select pending travel authorization request",
+          "navigation_path": null,
+          "ui_element": "Request List",
+          "test_data": {
+            "Request ID": "TRA-123"
+          },
+          "expected_result": "Request details loaded successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Approve travel authorization request",
+          "navigation_path": null,
+          "ui_element": "Approve Button",
+          "test_data": null,
+          "expected_result": "Request approved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify travel authorization request status",
+          "navigation_path": null,
+          "ui_element": "Request Status",
+          "test_data": null,
+          "expected_result": "Status updated to 'Approved'"
+        }
+      ],
+      "expected_final_outcome": "Travel authorization request approved successfully and status updated",
+      "tc_id": "GAP-e9f6-017",
+      "scenario_id": "GAP-17",
+      "requirement_id": "GAP-17",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Process Travel Authorization or Cash Advance",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Process Travel Authorization or Cash Advance"
+      ]
+    },
+    {
+      "tc_name": "Create Trip",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as an employee with expense management privileges",
+        "Have a valid employee profile"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Trips page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Manage Trips",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new trip",
+          "navigation_path": null,
+          "ui_element": "Trip Form",
+          "test_data": {
+            "Trip Name": "Business Trip to Chicago",
+            "Start Date": "2024-09-01",
+            "End Date": "2024-09-03"
+          },
+          "expected_result": "Trip created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add trip details",
+          "navigation_path": null,
+          "ui_element": "Trip Details Form",
+          "test_data": {
+            "Destination": "Chicago",
+            "Purpose": "Business Meeting"
+          },
+          "expected_result": "Trip details added successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify trip details",
+          "navigation_path": null,
+          "ui_element": "Trip Details",
+          "test_data": null,
+          "expected_result": "Trip details displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Trip created successfully with details",
+      "tc_id": "GAP-e9f6-018",
+      "scenario_id": "GAP-18",
+      "requirement_id": "GAP-18",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Manage Trips",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Manage Trips"
+      ]
+    },
+    {
+      "tc_name": "Create Offline Expense",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as an employee with expense management privileges",
+        "Have a valid employee profile"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Incur Expenses (Offline) page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Incur Expenses (Offline)",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Create new offline expense",
+          "navigation_path": null,
+          "ui_element": "Expense Form",
+          "test_data": {
+            "Expense Type": "Food",
+            "Amount": "100.00"
+          },
+          "expected_result": "Expense created successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Add expense details",
+          "navigation_path": null,
+          "ui_element": "Expense Details Form",
+          "test_data": {
+            "Date": "2024-09-01",
+            "Description": "Lunch with client"
+          },
+          "expected_result": "Expense details added successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify offline expense details",
+          "navigation_path": null,
+          "ui_element": "Expense Details",
+          "test_data": null,
+          "expected_result": "Expense details displayed correctly"
+        }
+      ],
+      "expected_final_outcome": "Offline expense created successfully with details",
+      "tc_id": "GAP-e9f6-019",
+      "scenario_id": "GAP-19",
+      "requirement_id": "GAP-19",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Incur Expenses (Offline)",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Incur Expenses (Offline)"
+      ]
+    },
+    {
+      "tc_name": "Add Credit Card",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Logged in as an employee with expense management privileges",
+        "Have a valid employee profile"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Login successful"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Credit Card Data page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Manage Credit Card Data",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Page loaded successfully"
+        },
+        {
+          "step_no": 3,
+          "action": "Add new credit card",
+          "navigation_path": null,
+          "ui_element": "Credit Card Form",
+          "test_data": {
+            "Card Number": "1234-5678-9012-3456",
+            "Expiration Date": "2025-09-01"
+          },
+          "expected_result": "Credit card added successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Verify credit card details",
+          "navigation_path": null,
+          "ui_element": "Credit Card Details",
+          "test_data": null,
+          "expected_result": "Credit card details displayed correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify credit card is active",
+          "navigation_path": null,
+          "ui_element": "Credit Card Status",
+          "test_data": null,
+          "expected_result": "Credit card status is 'Active'"
+        }
+      ],
+      "expected_final_outcome": "Credit card added successfully and is active",
+      "tc_id": "GAP-e9f6-020",
+      "scenario_id": "GAP-20",
+      "requirement_id": "GAP-20",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Manage Credit Card Data",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Manage Credit Card Data"
+      ]
+    },
+    {
+      "tc_name": "Enter Expense Report with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to enter expense reports",
+        "User has access to Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Enter Expense Report page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Enter Expense Report",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Enter Expense Report page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter expense report details",
+          "navigation_path": null,
+          "ui_element": "Expense Report Form",
+          "test_data": {
+            "Expense Type": "Travel",
+            "Date": "2022-01-01",
+            "Amount": "100.00"
+          },
+          "expected_result": "Expense report details are entered successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Submit expense report",
+          "navigation_path": null,
+          "ui_element": "Submit Button",
+          "test_data": null,
+          "expected_result": "Expense report is submitted successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify expense report status",
+          "navigation_path": null,
+          "ui_element": "Expense Report Status",
+          "test_data": null,
+          "expected_result": "Expense report status is 'Submitted'"
+        }
+      ],
+      "expected_final_outcome": "Expense report is entered and submitted successfully",
+      "tc_id": "GAP-e9f6-021",
+      "scenario_id": "GAP-21",
+      "requirement_id": "GAP-21",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Enter Expense Report",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Enter Expense Report"
+      ]
+    },
+    {
+      "tc_name": "Approve Expense Report with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to approve expense reports",
+        "User has access to Oracle Fusion Cloud",
+        "Expense report is submitted and pending approval"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Approve Expense Report page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Approve Expense Report",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Approve Expense Report page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select expense report to approve",
+          "navigation_path": null,
+          "ui_element": "Expense Report Table",
+          "test_data": {
+            "Expense Report ID": "12345"
+          },
+          "expected_result": "Expense report is selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Approve expense report",
+          "navigation_path": null,
+          "ui_element": "Approve Button",
+          "test_data": null,
+          "expected_result": "Expense report is approved successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify expense report status",
+          "navigation_path": null,
+          "ui_element": "Expense Report Status",
+          "test_data": null,
+          "expected_result": "Expense report status is 'Approved'"
+        }
+      ],
+      "expected_final_outcome": "Expense report is approved successfully",
+      "tc_id": "GAP-e9f6-022",
+      "scenario_id": "GAP-22",
+      "requirement_id": "GAP-22",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Approve Expense Report",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Approve Expense Report"
+      ]
+    },
+    {
+      "tc_name": "Audit Expense Report with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to audit expense reports",
+        "User has access to Oracle Fusion Cloud",
+        "Expense report is submitted and pending audit"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Audit Expense Report page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Audit Expense Report",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Audit Expense Report page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select expense report to audit",
+          "navigation_path": null,
+          "ui_element": "Expense Report Table",
+          "test_data": {
+            "Expense Report ID": "12345"
+          },
+          "expected_result": "Expense report is selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Audit expense report",
+          "navigation_path": null,
+          "ui_element": "Audit Button",
+          "test_data": null,
+          "expected_result": "Expense report is audited successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify expense report audit status",
+          "navigation_path": null,
+          "ui_element": "Expense Report Audit Status",
+          "test_data": null,
+          "expected_result": "Expense report audit status is 'Audited'"
+        }
+      ],
+      "expected_final_outcome": "Expense report is audited successfully",
+      "tc_id": "GAP-e9f6-023",
+      "scenario_id": "GAP-23",
+      "requirement_id": "GAP-23",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Audit Expense Report",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Audit Expense Report"
+      ]
+    },
+    {
+      "tc_name": "Process Expense Reimbursement with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to process expense reimbursements",
+        "User has access to Oracle Fusion Cloud",
+        "Expense report is approved and pending reimbursement"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Process Expense Reimbursements page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Process Expense Reimbursements",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Process Expense Reimbursements page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select expense report to reimburse",
+          "navigation_path": null,
+          "ui_element": "Expense Report Table",
+          "test_data": {
+            "Expense Report ID": "12345"
+          },
+          "expected_result": "Expense report is selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Process expense reimbursement",
+          "navigation_path": null,
+          "ui_element": "Reimburse Button",
+          "test_data": null,
+          "expected_result": "Expense reimbursement is processed successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify expense reimbursement status",
+          "navigation_path": null,
+          "ui_element": "Expense Reimbursement Status",
+          "test_data": null,
+          "expected_result": "Expense reimbursement status is 'Reimbursed'"
+        }
+      ],
+      "expected_final_outcome": "Expense reimbursement is processed successfully",
+      "tc_id": "GAP-e9f6-024",
+      "scenario_id": "GAP-24",
+      "requirement_id": "GAP-24",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Process Expense Reimbursements",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Process Expense Reimbursements"
+      ]
+    },
+    {
+      "tc_name": "Analyze Expenses with Valid Data",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has necessary permissions to analyze expenses",
+        "User has access to Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Analyze Expenses page",
+          "navigation_path": "Navigator > Payables > Manage Expenses > Analyze Expenses",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Analyze Expenses page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Select expense analysis criteria",
+          "navigation_path": null,
+          "ui_element": "Expense Analysis Criteria",
+          "test_data": {
+            "Date Range": "2022-01-01 to 2022-12-31"
+          },
+          "expected_result": "Expense analysis criteria are selected successfully"
+        },
+        {
+          "step_no": 4,
+          "action": "Run expense analysis",
+          "navigation_path": null,
+          "ui_element": "Run Analysis Button",
+          "test_data": null,
+          "expected_result": "Expense analysis is run successfully"
+        },
+        {
+          "step_no": 5,
+          "action": "Verify expense analysis results",
+          "navigation_path": null,
+          "ui_element": "Expense Analysis Results",
+          "test_data": null,
+          "expected_result": "Expense analysis results are displayed successfully"
+        }
+      ],
+      "expected_final_outcome": "Expense analysis is run and results are displayed successfully",
+      "tc_id": "GAP-e9f6-025",
+      "scenario_id": "GAP-25",
+      "requirement_id": "GAP-25",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Analyze Expenses",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Analyze Expenses"
+      ]
+    },
+    {
+      "tc_name": "Provide Expense Employee Help Desk Support",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Employee has submitted an expense report",
+        "Help Desk Support role is assigned to the user"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "User is logged in successfully"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Expenses",
+          "navigation_path": "Navigator > Payables > Manage Expenses",
+          "ui_element": null,
+          "test_data": null,
+          "expected_result": "Manage Expenses page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for expense report",
+          "navigation_path": "Manage Expenses > Search",
+          "ui_element": "Search field",
+          "test_data": "expense report number",
+          "expected_result": "Expense report is found"
+        },
+        {
+          "step_no": 4,
+          "action": "Provide help desk support",
+          "navigation_path": "Manage Expenses > Expense Report > Help Desk Support",
+          "ui_element": "Help Desk Support button",
+          "test_data": null,
+          "expected_result": "Help desk support actions are available"
+        },
+        {
+          "step_no": 5,
+          "action": "Update expense report status",
+          "navigation_path": "Manage Expenses > Expense Report > Update Status",
+          "ui_element": "Status field",
+          "test_data": "new status",
+          "expected_result": "Expense report status is updated"
+        }
+      ],
+      "expected_final_outcome": "Expense employee help desk support is provided successfully",
+      "tc_id": "GAP-e9f6-026",
+      "scenario_id": "GAP-26",
+      "requirement_id": "GAP-26",
+      "source": "l3_gap_closure",
+      "l2_process": "Payables > Manage Expenses > Provide Expense Employee Help Desk Support",
+      "taxonomy_l3": [
+        "Source to Pay > Payables > Manage Expenses > Provide Expense Employee Help Desk Support"
+      ]
+    }
+  ]
+}

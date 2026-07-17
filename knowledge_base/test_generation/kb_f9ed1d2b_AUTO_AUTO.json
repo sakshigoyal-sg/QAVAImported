@@ -2,10 +2,10 @@
   "kb_id": "f9ed1d2b-49c0-4ec2-8548-85395a761f7c",
   "entry_type": "test_generation",
   "created_at": "2026-07-09T11:04:49.373826+00:00",
-  "source": "pending_review",
+  "source": "sme_approved",
   "oracle_version": "AUTO",
-  "confidence": 0.8,
-  "verified_by_human": false,
+  "confidence": 0.9,
+  "verified_by_human": true,
   "expires_at": "2026-10-07T11:04:49.373838+00:00",
   "usage_count": 0,
   "meta": {
@@ -124,6 +124,9 @@
       "feature_tags": []
     }
   ],
-  "review_status": "pending",
-  "duplicates_skipped": 0
+  "review_status": "approved",
+  "duplicates_skipped": 0,
+  "review_notes": "",
+  "reviewed_by": 1,
+  "reviewed_at": "2026-07-15T03:01:00.191432+00:00"
 }

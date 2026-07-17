@@ -1,0 +1,168 @@
+{
+  "kb_id": "0aa671b0-d39f-42e6-ba77-89967c22e20b",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:51:10.792949+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:51:10.792976+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Acquire to Retire",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Acquire to Retire \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "acquire to retire",
+    "asset",
+    "auto",
+    "l3_gap_closure",
+    "lifecycle",
+    "maintain",
+    "management",
+    "prepare",
+    "utilize"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Acquire to Retire \u2014 Coverage Gap Closure",
+    "module": "Acquire to Retire",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Test and Accept Asset"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Asset Lifecycle Management > Prepare and Deploy Assets > Manage Asset Deployment"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Asset Lifecycle Management > Utilize Assets > Manage Asset Records"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Asset Lifecycle Management > Utilize Assets > Depreciate Assets"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Asset Lifecycle Management > Utilize Assets > Impair Assets"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Asset Lifecycle Management > Utilize Assets > Report and Reconcile Asset Activities"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Asset Lifecycle Management > Utilize Assets > Manage IT Assets"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Asset Lifecycle Management > Maintain Assets > Forecast Maintenance Requirements"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Asset Lifecycle Management > Maintain Assets > Establish Service Level Agreements"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Determine Maintenance Requirements for New Asset",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Asset Management functional role assigned",
+        "Asset record (Asset Number: A-10001) exists in 'Ready for Deployment' status",
+        "Maintenance policy template 'Standard Preventive Maintenance' is configured and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: test.user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page with the Navigator menu visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Determine Maintenance Requirements page for the asset",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Determine Maintenance Requirements",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Determine Maintenance Requirements' landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the asset using its Asset Number",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Determine Maintenance Requirements",
+          "ui_element": "Search box on Determine Maintenance Requirements page",
+          "test_data": "Asset Number: A-10001",
+          "expected_result": "Asset A-10001 appears in the search results grid and can be selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the asset and click the 'Determine Maintenance Requirements' button",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Determine Maintenance Requirements",
+          "ui_element": "Determine Maintenance Requirements button",
+          "test_data": "",
+          "expected_result": "The Maintenance Requirements form opens with the asset details pre\u2011populated"
+        },
+        {
+          "step_no": 5,
+          "action": "Choose a maintenance policy from the dropdown list",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Determine Maintenance Requirements",
+          "ui_element": "Maintenance Policy dropdown",
+          "test_data": "Standard Preventive Maintenance",
+          "expected_result": "The selected policy is displayed in the field"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Generate Schedule' button to compute maintenance tasks and dates",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Determine Maintenance Requirements",
+          "ui_element": "Generate Schedule button",
+          "test_data": "",
+          "expected_result": "A maintenance schedule grid is populated showing task descriptions, frequencies, and upcoming dates based on the selected policy"
+        },
+        {
+          "step_no": 7,
+          "action": "Review the generated schedule and click 'Save and Close'",
+          "navigation_path": "Navigator > Asset Management > Asset Lifecycle Management > Determine Maintenance Requirements",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Maintenance requirements are saved, a confirmation message appears, and the asset status changes to 'Maintenance Planned'"
+        }
+      ],
+      "expected_final_outcome": "Maintenance requirements are successfully determined, saved, and linked to asset A-10001, with the asset status updated to 'Maintenance Planned' and a maintenance schedule displayed in the system",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements",
+      "taxonomy_l3": [
+        "Acquire to Retire > Asset Lifecycle Management > Prepare and Deploy Assets > Determine Maintenance Requirements"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

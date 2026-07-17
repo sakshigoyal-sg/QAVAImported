@@ -1,0 +1,921 @@
+{
+  "kb_id": "928a59e0-cac0-4445-9792-6abc36464dbd",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:00:14.602306+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:00:14.602340+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Request to Resolution",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Request to Resolution \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "customer",
+    "l3_gap_closure",
+    "manage",
+    "request to resolution",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure",
+    "module": "Request to Resolution",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Customer Service > Manage Customer Service > Supervise Agents"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Customer Service > Manage Customer Service > Manage Knowledge Base"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Customer Service > Manage Customer Service > Manage Customer Service Resources"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Customer Service > Manage Customer Service > Manage Customer Service Work"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Customer Service > Manage Web Presence > Manage Sites"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Customer Service > Manage Web Presence > Manage Content"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Customer Service > Manage Web Presence > Manage Catalog and Product Merchandising"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Customer Service > Manage Web Presence > Manage Call Deflection Program"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Customer Service > Manage Customer Self-Service Users > Manage Users and Profiles"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Activate Inactive Agent via Supervise Agents",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Fusion Cloud with Role 'Customer Service Supervisor'",
+        "Agent A12345 exists in the system with current status 'Inactive'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: supervisor_user, Password: Password123",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Supervise Agents page",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Supervise Agents",
+          "ui_element": "Supervise Agents link in the navigation pane",
+          "test_data": "N/A",
+          "expected_result": "Supervise Agents screen is displayed with the agents list"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific agent",
+          "navigation_path": "Supervise Agents > Search",
+          "ui_element": "Search box, Search button",
+          "test_data": "Agent ID: A12345",
+          "expected_result": "Agent A12345 appears in the search results"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the agent from the list",
+          "navigation_path": "Supervise Agents > Agent List",
+          "ui_element": "Checkbox next to agent row",
+          "test_data": "Check the box for agent A12345",
+          "expected_result": "Agent row is highlighted and the Actions toolbar becomes active"
+        },
+        {
+          "step_no": 5,
+          "action": "Open Agent Details",
+          "navigation_path": "Supervise Agents > Agent List > Actions > View Details",
+          "ui_element": "View Details button",
+          "test_data": "N/A",
+          "expected_result": "Agent Details page opens showing current status, workload, and performance metrics"
+        },
+        {
+          "step_no": 6,
+          "action": "Change agent status to 'Active'",
+          "navigation_path": "Agent Details > Status Field",
+          "ui_element": "Status dropdown list",
+          "test_data": "Select 'Active'",
+          "expected_result": "Status field updates to 'Active'"
+        },
+        {
+          "step_no": 7,
+          "action": "Save changes",
+          "navigation_path": "Agent Details > Save",
+          "ui_element": "Save button",
+          "test_data": "N/A",
+          "expected_result": "Changes are saved and a confirmation toast appears: 'Agent updated successfully.'"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify updated status in the agents list",
+          "navigation_path": "Supervise Agents > Agent List",
+          "ui_element": "Status column for agent A12345",
+          "test_data": "N/A",
+          "expected_result": "Agent A12345 now shows status 'Active' in the list"
+        },
+        {
+          "step_no": 9,
+          "action": "Logout from the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User avatar, Sign Out link",
+          "test_data": "N/A",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "Agent A12345 status is successfully changed to Active and the change is reflected in the Supervise Agents list",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Customer Service > Manage Customer Service > Supervise Agents",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Supervise Agents"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Knowledge Base Article",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Knowledge Manager' role assigned",
+        "User is logged out of Oracle Fusion Cloud"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: knowledge.manager@example.com; Password: ValidPassword123",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Knowledge Base work area",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Knowledge Base",
+          "ui_element": "Navigator menu item 'Knowledge Base'",
+          "test_data": "",
+          "expected_result": "Knowledge Base landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new article",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Knowledge Base > Create Knowledge Article",
+          "ui_element": "Create button (plus icon) on Knowledge Base page",
+          "test_data": "",
+          "expected_result": "The 'Create Knowledge Article' form opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter article details and save",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Knowledge Base > Create Knowledge Article",
+          "ui_element": "Title field, Category dropdown, Content rich text editor, Save button",
+          "test_data": "Title: 'How to Reset Password'; Category: 'Account Management'; Content: 'Step\u2011by\u2011step instructions...'",
+          "expected_result": "Article is saved without errors and a confirmation toast 'Knowledge article created successfully' appears"
+        },
+        {
+          "step_no": 5,
+          "action": "Search for the newly created article and verify its details",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Knowledge Base > Search",
+          "ui_element": "Search bar, Results list, Article detail view",
+          "test_data": "Search term: 'How to Reset Password'",
+          "expected_result": "The article appears in search results; opening it shows the correct title, category, and content"
+        }
+      ],
+      "expected_final_outcome": "A new knowledge base article is successfully created, saved, and retrievable through search, confirming end\u2011to\u2011end functionality of the Manage Knowledge Base process",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Customer Service > Manage Customer Service > Manage Knowledge Base",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Knowledge Base"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Customer Service Resource",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Customer Service Manager' role assigned",
+        "Valid Oracle Fusion Cloud credentials (username/password)",
+        "No existing resource with the same name in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: cs_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Customer Service Resources page",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "The 'Manage Customer Service Resources' landing page is displayed with a list of existing resources"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new resource record",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+          "ui_element": "Create button (plus icon) on the top right",
+          "test_data": "",
+          "expected_result": "The 'Create Customer Service Resource' entry page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required resource details",
+          "navigation_path": "Create Customer Service Resource page",
+          "ui_element": "Name field, Role dropdown, Email field, Phone field, Effective Date picker",
+          "test_data": "Name: John Doe, Role: Service Representative, Email: johndoe@example.com, Phone: 555-123-4567, Effective Date: 2026-08-01",
+          "expected_result": "All entered values are accepted; no validation errors are shown"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new resource record",
+          "navigation_path": "Create Customer Service Resource page",
+          "ui_element": "Save button at the bottom of the page",
+          "test_data": "",
+          "expected_result": "A confirmation toast 'Customer Service Resource created successfully' appears and the user is returned to the resource list page"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created resource to verify it exists",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Resources",
+          "ui_element": "Search bar, Result grid",
+          "test_data": "Search term: John Doe",
+          "expected_result": "The resource 'John Doe' appears in the result set with correct details (Role, Email, Phone, Effective Date)"
+        }
+      ],
+      "expected_final_outcome": "A new Customer Service Resource record is successfully created and visible in the resource list with accurate information",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Customer Service > Manage Customer Service > Manage Customer Service Resources",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Resources"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Customer Service Schedule",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Customer Service Manager' role assigned",
+        "User is logged out of the application"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: cs_manager@example.com, Password: ********",
+          "expected_result": "User is authenticated and redirected to the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Service Schedules",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Schedules",
+          "ui_element": "Navigator menu options",
+          "test_data": "",
+          "expected_result": "The 'Manage Customer Service Schedules' page is displayed with the schedule grid"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new schedule",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Schedules",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "The 'Create Schedule' page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter schedule details",
+          "navigation_path": "Create Schedule page",
+          "ui_element": "Schedule Name field, Effective Date field, End Date field, Service Level Agreement dropdown",
+          "test_data": "Schedule Name: Test Schedule 001, Effective Date: 08/01/2026, End Date: 07/31/2027, SLA: Standard SLA",
+          "expected_result": "All fields accept the provided data and display the entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the 'Save' button to persist the schedule",
+          "navigation_path": "Create Schedule page",
+          "ui_element": "\"Save\" button",
+          "test_data": "",
+          "expected_result": "A confirmation toast appears stating 'Schedule saved successfully' and the user is returned to the schedule grid"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created schedule to verify its presence",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Schedules",
+          "ui_element": "Search bar, Results grid",
+          "test_data": "Search term: Test Schedule 001",
+          "expected_result": "The schedule 'Test Schedule 001' appears in the results with correct Effective Date, End Date, and SLA"
+        }
+      ],
+      "expected_final_outcome": "Customer Service Schedule 'Test Schedule 001' is created successfully and is visible in the Manage Customer Service Schedules list with accurate details.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Customer Service > Manage Customer Service > Manage Customer Service Schedules",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Schedules"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Resolve Customer Service Work",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Customer Service Representative role",
+        "Customer record exists in the system (e.g., ACME Corp)",
+        "Oracle Fusion Cloud environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "username: cs_rep_user, password: ********",
+          "expected_result": "User is authenticated and landing on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Customer Service Work page",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Work",
+          "ui_element": "Navigator menu",
+          "test_data": "",
+          "expected_result": "Manage Customer Service Work screen is displayed with list of existing works"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new Customer Service Work",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Work",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Customer Service Work form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required details for the new work",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Work > Create Customer Service Work",
+          "ui_element": "Request Type dropdown, Customer field, Subject field, Description textarea",
+          "test_data": "Request Type: Complaint; Customer: ACME Corp; Subject: Late delivery; Description: Customer reports delivery delay of order #12345",
+          "expected_result": "All fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new Customer Service Work",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Work > Create Customer Service Work",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Work is saved and the system returns to the Manage Customer Service Work list showing the new entry with Status = 'Open'"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created work in the list",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Work",
+          "ui_element": "Search bar, Work ID column",
+          "test_data": "Work ID from step 5",
+          "expected_result": "The work appears in the list with correct details and Status = 'Open'"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the work record to enter resolution details",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Work",
+          "ui_element": "Work ID hyperlink",
+          "test_data": "Click on Work ID",
+          "expected_result": "Work details page is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Enter resolution notes and change status to Resolved",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Work > Work Details",
+          "ui_element": "Resolution Notes textarea, Status dropdown",
+          "test_data": "Resolution Notes: Issue investigated, delivery confirmed; Status: Resolved",
+          "expected_result": "Fields accept input; status change is allowed"
+        },
+        {
+          "step_no": 9,
+          "action": "Save the resolved work",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Work > Work Details",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Work is saved and status updates to 'Resolved'"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the work no longer appears in the Open queue",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Service > Manage Customer Service Work",
+          "ui_element": "Filter panel, Status filter",
+          "test_data": "Filter Status = Open",
+          "expected_result": "The work is not listed; it appears only when filtering by Resolved status"
+        }
+      ],
+      "expected_final_outcome": "Customer Service Work is successfully created, resolved, and correctly reflected in the system with status updates and appropriate visibility in filters",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Customer Service > Manage Customer Service > Manage Customer Service Work",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Service > Manage Customer Service Work"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Web Site in Manage Sites",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has System Administrator role",
+        "User is logged out of Oracle Fusion Cloud",
+        "Required site template (Standard Template) is already defined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter username and password, then click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "admin_user / Password123",
+          "expected_result": "User is authenticated and the Fusion Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Sites",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Sites",
+          "ui_element": "Manage Sites menu link",
+          "test_data": "",
+          "expected_result": "Manage Sites page opens displaying the list of existing sites"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to open the new site dialog",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Sites",
+          "ui_element": "Create button (icon with plus sign)",
+          "test_data": "",
+          "expected_result": "Create Site dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter site details and select a template",
+          "navigation_path": "Create Site dialog",
+          "ui_element": "Site Name field, Site Description field, Site URL field, Template drop\u2011down",
+          "test_data": "Site Name: TestSite001\nSite Description: Automated test site\nSite URL: https://testsite001.example.com\nTemplate: Standard Template",
+          "expected_result": "All fields accept the provided data and the selected template is highlighted"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new site",
+          "navigation_path": "Create Site dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Site is created; the dialog closes and the new site appears in the sites list with status \u2018Active\u2019"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created site to verify its presence",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Sites",
+          "ui_element": "Search field, Search button",
+          "test_data": "TestSite001",
+          "expected_result": "Search results display the newly created site with correct name, URL and template"
+        },
+        {
+          "step_no": 7,
+          "action": "Sign out of the application",
+          "navigation_path": "User Menu > Sign Out",
+          "ui_element": "User icon, Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and the login page is displayed"
+        }
+      ],
+      "expected_final_outcome": "A new web site named 'TestSite001' is successfully created in Manage Sites, appears in the site list with correct details, and is searchable, confirming the Manage Sites functionality works as expected.",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Customer Service > Manage Web Presence > Manage Sites",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Web Presence > Manage Sites"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Activate Web Content in Manage Content",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Customer Service Manager' role with access to Manage Web Presence",
+        "Content type 'Article' is already defined in the system",
+        "Test image file 'test_image.jpg' is available in the test data repository"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: cs_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open Manage Content page",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Content",
+          "ui_element": "Navigator menu links",
+          "test_data": "",
+          "expected_result": "Manage Content landing page is displayed with list of existing web content"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new content record",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Content",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "The 'Create Content' wizard opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required content details",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Content > Create Content",
+          "ui_element": "Title field, Description field, URL field, Content Type drop\u2011down, Image Upload button",
+          "test_data": "Title: 'Test Article', Description: 'Automation test article description', URL: 'https://www.example.com/test-article', Content Type: 'Article', Image: 'test_image.jpg'",
+          "expected_result": "All fields accept the input and display the selected image thumbnail"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Save and Activate' button",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Content > Create Content",
+          "ui_element": "Save and Activate button",
+          "test_data": "",
+          "expected_result": "A confirmation message 'Content saved and activated successfully' appears and the wizard closes"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify the newly created content appears in the content list with status 'Active'",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Content",
+          "ui_element": "Content list grid, Status column",
+          "test_data": "",
+          "expected_result": "Row with Title 'Test Article' is present and its Status column shows 'Active'"
+        },
+        {
+          "step_no": 7,
+          "action": "Select the new content record and click 'Preview' to ensure it renders correctly",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Content",
+          "ui_element": "Content row checkbox, Preview button",
+          "test_data": "",
+          "expected_result": "Preview window opens displaying the article with title, description, and image as entered"
+        }
+      ],
+      "expected_final_outcome": "The web content is successfully created, activated, and visible in the Manage Content list with correct details and renders correctly in preview",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Customer Service > Manage Web Presence > Manage Content",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Web Presence > Manage Content"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Catalog Item and Assign Merchandising Category",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the 'Product Catalog Manager' role assigned",
+        "User is logged out of Oracle Fusion Cloud",
+        "Test product SKU 'PROD-001' exists in Product Information Management",
+        "Test data: Catalog Name = 'Automation Test Catalog', Category = 'Featured Products'"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid user credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: test_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the required functional area",
+          "navigation_path": "Home > Navigator",
+          "ui_element": "Navigator menu",
+          "test_data": "N/A",
+          "expected_result": "Navigator panel expands showing functional areas"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Web Presence",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Catalog and Product Merchandising",
+          "ui_element": "Manage Catalog and Product Merchandising link",
+          "test_data": "N/A",
+          "expected_result": "Manage Catalog and Product Merchandising landing page is displayed"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Create' button to start a new catalog",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Catalog and Product Merchandising > Catalogs tab",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "N/A",
+          "expected_result": "Create Catalog dialog opens"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter required catalog details and save",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Catalog and Product Merchandising > Create Catalog dialog",
+          "ui_element": "Catalog Name field, Description field, Effective Date picker, Save button",
+          "test_data": "Catalog Name: Automation Test Catalog; Description: Catalog for automation scenario; Effective Date: today\u2019s date",
+          "expected_result": "New catalog is created and appears in the Catalogs list with status 'Active'"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the newly created catalog and click 'Add Product'",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Catalog and Product Merchandising > Catalogs tab > Automation Test Catalog",
+          "ui_element": "Catalog row, Add Product button",
+          "test_data": "N/A",
+          "expected_result": "Add Product dialog opens"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the test product SKU and add it to the catalog",
+          "navigation_path": "Add Product dialog",
+          "ui_element": "Search box, Search button, Product result list, Add button",
+          "test_data": "SKU: PROD-001",
+          "expected_result": "Product PROD-001 appears in the result list and is added to the catalog"
+        },
+        {
+          "step_no": 8,
+          "action": "Assign the product to the merchandising category 'Featured Products'",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Catalog and Product Merchandising > Catalogs tab > Automation Test Catalog > Products tab > PROD-001",
+          "ui_element": "Merchandising Category dropdown, Save button",
+          "test_data": "Category: Featured Products",
+          "expected_result": "Merchandising category is set for the product and saved without error"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify that the product appears under the selected category in the catalog view",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Catalog and Product Merchandising > Catalogs tab > Automation Test Catalog > Products tab",
+          "ui_element": "Product list grid",
+          "test_data": "N/A",
+          "expected_result": "Product PROD-001 is listed with Merchandising Category = Featured Products"
+        },
+        {
+          "step_no": 10,
+          "action": "Log out of the application",
+          "navigation_path": "Home > User Icon > Sign Out",
+          "ui_element": "User icon, Sign Out link",
+          "test_data": "N/A",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "A new catalog named 'Automation Test Catalog' is created, the product SKU 'PROD-001' is added, assigned to the 'Featured Products' merchandising category, and all changes are saved and visible without errors.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Customer Service > Manage Web Presence > Manage Catalog and Product Merchandising",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Web Presence > Manage Catalog and Product Merchandising"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Call Deflection Program",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Customer Service Manager role with access to Manage Web Presence",
+        "User is logged out of Oracle Fusion Cloud",
+        "At least one Call Deflection Rule is predefined in the system"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: cs_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Call Deflection Program page",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Call Deflection Program",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Call Deflection Program page is displayed with a list of existing programs"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the Create button to start a new program",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Call Deflection Program",
+          "ui_element": "Create button (plus icon) on the toolbar",
+          "test_data": "",
+          "expected_result": "Create Call Deflection Program dialog opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter Program Name",
+          "navigation_path": "Create Call Deflection Program dialog",
+          "ui_element": "Program Name field",
+          "test_data": "TestDeflectionProgram_001",
+          "expected_result": "Program Name field contains the entered value"
+        },
+        {
+          "step_no": 5,
+          "action": "Enter Description",
+          "navigation_path": "Create Call Deflection Program dialog",
+          "ui_element": "Description field",
+          "test_data": "Baseline test case for call deflection",
+          "expected_result": "Description field contains the entered value"
+        },
+        {
+          "step_no": 6,
+          "action": "Set Activation Start Date",
+          "navigation_path": "Create Call Deflection Program dialog",
+          "ui_element": "Activation Start Date calendar picker",
+          "test_data": "2026-08-01",
+          "expected_result": "Start date is set to the selected date"
+        },
+        {
+          "step_no": 7,
+          "action": "Set Activation End Date",
+          "navigation_path": "Create Call Deflection Program dialog",
+          "ui_element": "Activation End Date calendar picker",
+          "test_data": "2026-12-31",
+          "expected_result": "End date is set to the selected date"
+        },
+        {
+          "step_no": 8,
+          "action": "Select Call Deflection Rule",
+          "navigation_path": "Create Call Deflection Program dialog",
+          "ui_element": "Call Deflection Rule lookup field",
+          "test_data": "Standard Deflection Rule",
+          "expected_result": "The chosen rule is displayed in the lookup field"
+        },
+        {
+          "step_no": 9,
+          "action": "Click Save and Close to create the program",
+          "navigation_path": "Create Call Deflection Program dialog",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Dialog closes and the new program appears in the program list"
+        },
+        {
+          "step_no": 10,
+          "action": "Verify the newly created program appears with correct details",
+          "navigation_path": "Navigator > Customer Service > Manage Web Presence > Manage Call Deflection Program",
+          "ui_element": "Program list grid",
+          "test_data": "Program Name: TestDeflectionProgram_001",
+          "expected_result": "Program row shows Program Name, Description, Start Date, End Date, and selected Rule matching the entered data"
+        }
+      ],
+      "expected_final_outcome": "The Call Deflection Program is successfully created and visible in the Manage Call Deflection Program list with all entered attributes correctly saved",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Customer Service > Manage Web Presence > Manage Call Deflection Program",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Web Presence > Manage Call Deflection Program"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Customer Self\u2011Service User with Standard Profile",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "Administrator account with role 'Customer Service Manager' is active",
+        "Oracle Fusion Cloud environment is up and accessible",
+        "Standard Customer Self\u2011Service profile 'CS_User_Profile' exists"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with administrator credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "Username: admin_user, Password: ********",
+          "expected_result": "Home page of Fusion Cloud is displayed and user is authenticated"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Users and Profiles page",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Self\u2011Service Users > Manage Users and Profiles",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "The 'Manage Users and Profiles' landing page is displayed with list of existing users"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new user record",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Self\u2011Service Users > Manage Users and Profiles",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "The 'Create User' dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required user information",
+          "navigation_path": "Create User dialog",
+          "ui_element": "User Name field, Email field, External User ID field",
+          "test_data": "User Name: John Doe, Email: john.doe@example.com, External User ID: JD12345",
+          "expected_result": "All entered values are accepted and displayed in the respective fields"
+        },
+        {
+          "step_no": 5,
+          "action": "Assign the standard profile to the user",
+          "navigation_path": "Create User dialog > Profiles tab",
+          "ui_element": "Profiles tab > Add Profile button > Profile lookup",
+          "test_data": "Profile: CS_User_Profile",
+          "expected_result": "Profile 'CS_User_Profile' is selected and listed under Assigned Profiles"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the new user record",
+          "navigation_path": "Create User dialog",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "A success message 'User successfully created' is displayed and dialog closes"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created user in the Users list",
+          "navigation_path": "Navigator > Customer Service > Manage Customer Self\u2011Service Users > Manage Users and Profiles",
+          "ui_element": "Search field",
+          "test_data": "Search term: john.doe@example.com",
+          "expected_result": "The user 'John Doe' appears in the results with the assigned profile 'CS_User_Profile'"
+        }
+      ],
+      "expected_final_outcome": "A new Customer Self\u2011Service user is created, associated with the correct profile, and visible in the Users list, confirming successful end\u2011to\u2011end creation",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Customer Service > Manage Customer Self-Service Users > Manage Users and Profiles",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Users and Profiles"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

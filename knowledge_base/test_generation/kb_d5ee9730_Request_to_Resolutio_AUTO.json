@@ -1,0 +1,277 @@
+{
+  "kb_id": "d5ee9730-9fbd-453a-ad7d-66c4a7acf7e6",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T09:20:09.365030+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T09:20:09.365054+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Request to Resolution",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Request to Resolution \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "customer",
+    "deliver",
+    "l3_gap_closure",
+    "manage",
+    "request to resolution",
+    "service"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Request to Resolution \u2014 Coverage Gap Closure",
+    "module": "Request to Resolution",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Customer Service > Manage Customer Self-Service Users > Manage Security and Permissions"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Customer Service > Manage Customer Self-Service Users > Manage Registration, Authentication and Login"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Customer Service > Manage Customer Self-Service Users > Maintain Account"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Customer Service > Manage Customer Self-Service Users > Manage Hierarchy Relationships"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Customer Service > Manage Customer Self-Service Users > Define Service Coverage Template"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Customer Service > Deliver Customer Care > Facilitate Live Chat"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Customer Service > Deliver Customer Care > Customer Self Service Activity"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Customer Service > Deliver Customer Care > Raise Service Request"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Customer Service > Deliver Customer Care > Maintain Customer Contact Information"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Customer Service > Deliver Customer Care > Review Customer Service Request"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Add Hierarchy Relationship for Customer Self-Service User",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User with role Customer Service Representative (CSR) is active",
+        "Self\u2011service user 'john.doe@example.com' exists in the system",
+        "Parent account 'Acme Corp' is active and has a valid account number",
+        "Relationship type 'Parent\u2011Child' is configured and available"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: cst_user; Password: ********",
+          "expected_result": "User is authenticated and the Home page with the Navigator is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Customer Self\u2011Service Users page",
+          "navigation_path": "Navigator > Customer Service > Customers > Manage Customer Self-Service Users",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The 'Manage Customer Self-Service Users' landing page loads with search criteria panel"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the self\u2011service user",
+          "navigation_path": "Navigator > Customer Service > Customers > Manage Customer Self-Service Users",
+          "ui_element": "Search field 'User ID', 'Search' button",
+          "test_data": "User ID: john.doe@example.com",
+          "expected_result": "The user record appears in the results grid"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the user details",
+          "navigation_path": "Navigator > Customer Service > Customers > Manage Customer Self-Service Users",
+          "ui_element": "User row hyperlink (User ID)",
+          "test_data": "",
+          "expected_result": "User details page is displayed with tabs including 'Hierarchy Relationships'"
+        },
+        {
+          "step_no": 5,
+          "action": "Navigate to the 'Hierarchy Relationships' tab",
+          "navigation_path": "Navigator > Customer Service > Customers > Manage Customer Self-Service Users > Manage Hierarchy Relationships",
+          "ui_element": "Tab label 'Hierarchy Relationships'",
+          "test_data": "",
+          "expected_result": "The 'Hierarchy Relationships' tab opens showing any existing relationships"
+        },
+        {
+          "step_no": 6,
+          "action": "Click the 'Add' button to create a new relationship",
+          "navigation_path": "Navigator > Customer Service > Customers > Manage Customer Self-Service Users > Manage Hierarchy Relationships",
+          "ui_element": "Button labeled 'Add'",
+          "test_data": "",
+          "expected_result": "The 'Add Hierarchy Relationship' dialog box appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Enter relationship details",
+          "navigation_path": "Navigator > Customer Service > Customers > Manage Customer Self-Service Users > Manage Hierarchy Relationships",
+          "ui_element": "Fields: 'Parent Account', 'Relationship Type', 'Effective Start Date', 'Effective End Date'",
+          "test_data": "Parent Account: Acme Corp (search and select), Relationship Type: Parent\u2011Child, Effective Start Date: 2024-07-15, Effective End Date: (leave blank)",
+          "expected_result": "All mandatory fields are populated and valid"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the new hierarchy relationship",
+          "navigation_path": "Navigator > Customer Service > Customers > Manage Customer Self-Service Users > Manage Hierarchy Relationships",
+          "ui_element": "Button labeled 'Save and Close'",
+          "test_data": "",
+          "expected_result": "The dialog closes and the new relationship appears in the relationships grid"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the newly added relationship",
+          "navigation_path": "Navigator > Customer Service > Customers > Manage Customer Self-Service Users > Manage Hierarchy Relationships",
+          "ui_element": "Relationships grid row",
+          "test_data": "",
+          "expected_result": "A row shows Parent Account = Acme Corp, Relationship Type = Parent\u2011Child, Effective Start Date = 2024-07-15"
+        }
+      ],
+      "expected_final_outcome": "The hierarchy relationship is successfully created and displayed under the self\u2011service user's 'Hierarchy Relationships' tab, confirming correct linkage between the user and the parent account.",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Customer Service > Manage Customer Self-Service Users > Manage Hierarchy Relationships",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Manage Customer Self-Service Users > Manage Hierarchy Relationships"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Offer Cross-Sell/Upsell to Customer after Service Request",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Customer Service role",
+        "Existing open service request for customer John Doe (SR# 12345)",
+        "Cross-sell product 'Premium Support Subscription' is active in product catalog"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: cs_rep_user, Password: ********",
+          "expected_result": "User is authenticated and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Offer Cross-Sell or Upsell page",
+          "navigation_path": "Navigator > Customer Service > Deliver Customer Care > Offer Cross-Sell or Upsell",
+          "ui_element": "Offer Cross-Sell/Upsell link",
+          "test_data": "",
+          "expected_result": "Offer Cross-Sell/Upsell landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the open service request using SR number",
+          "navigation_path": "Offer Cross-Sell/Upsell > Search Service Request",
+          "ui_element": "Search box, Search button",
+          "test_data": "SR Number: 12345",
+          "expected_result": "Service request SR#12345 appears in the results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Select the service request and click 'Offer Cross-Sell/Upsell' button",
+          "navigation_path": "Offer Cross-Sell/Upsell > Results List",
+          "ui_element": "Checkbox next to SR, Offer Cross-Sell/Upsell button",
+          "test_data": "",
+          "expected_result": "Cross-Sell/Upsell Offer form is opened for the selected service request"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the cross-sell product and enter quantity",
+          "navigation_path": "Offer Cross-Sell/Upsell Form",
+          "ui_element": "Product drop\u2011down, Quantity field",
+          "test_data": "Product: Premium Support Subscription, Quantity: 1",
+          "expected_result": "Product and quantity are populated in the offer line"
+        },
+        {
+          "step_no": 6,
+          "action": "Review suggested price and optionally override it, then add a note",
+          "navigation_path": "Offer Cross-Sell/Upsell Form",
+          "ui_element": "Price field, Note text area",
+          "test_data": "Price: $199.00 (default), Note: 'Offering premium support for enhanced service level'",
+          "expected_result": "Price accepted, note saved in the offer"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Submit Offer' button",
+          "navigation_path": "Offer Cross-Sell/Upsell Form",
+          "ui_element": "Submit Offer button",
+          "test_data": "",
+          "expected_result": "Offer is processed and confirmation message 'Cross\u2011sell/Upsell offer submitted successfully' is displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that an opportunity record is created and linked to the service request",
+          "navigation_path": "Navigator > Sales > Opportunities > Find Opportunities",
+          "ui_element": "Search box, Opportunity list",
+          "test_data": "Opportunity Name contains 'Premium Support Subscription - John Doe'",
+          "expected_result": "Opportunity with correct product, quantity, price, and status 'Open' is listed and linked to SR#12345"
+        },
+        {
+          "step_no": 9,
+          "action": "Check that the service request status is updated to 'Offered'",
+          "navigation_path": "Navigator > Customer Service > Service Requests > Find Service Requests",
+          "ui_element": "Status field on SR details page",
+          "test_data": "",
+          "expected_result": "Service request SR#12345 shows status 'Offered'"
+        }
+      ],
+      "expected_final_outcome": "Cross-sell/upsell offer is successfully created, an opportunity appears with correct details, and the original service request status is updated to 'Offered'",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Customer Service > Deliver Customer Care > Offer Cross-Sell or Upsell",
+      "taxonomy_l3": [
+        "Request to Resolution > Customer Service > Deliver Customer Care > Offer Cross-Sell or Upsell"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

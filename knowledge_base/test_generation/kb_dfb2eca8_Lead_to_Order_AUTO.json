@@ -1,0 +1,926 @@
+{
+  "kb_id": "dfb2eca8-bc07-4de1-8507-b3566e86e346",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T02:49:25.363813+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T02:49:25.363867+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Lead to Order",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Lead to Order \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "budget",
+    "incentive",
+    "l3_gap_closure",
+    "lead to order",
+    "manage",
+    "planning",
+    "sales"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 15,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 15,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Lead to Order \u2014 Coverage Gap Closure",
+    "module": "Lead to Order",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sales > Manage Sales Planning and Forecasting > Review Pipeline"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sales > Manage Sales Planning and Forecasting > Manage Pipeline"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sales > Manage Sales Budget > Formulate Sales Budget"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sales > Manage Sales Budget > Execute Sales Budget"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sales > Manage Sales Incentive Programs > Manage Sales Goals"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sales > Manage Sales Incentive Programs > Manage Sales Quotas"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sales > Manage Sales Incentive Programs > Manage Channel Incentive Programs"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Save a New Sales Plan",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged in with Sales Planning Manager role",
+        "Product \"Product A\" is active in the product catalog",
+        "Sales organization \"North America\" is set up",
+        "No existing sales plan for period Q3 2026 in North America"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid username and password and click Sign In",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field; Password field; Sign In button",
+          "test_data": "Username= sales_manager; Password= *****",
+          "expected_result": "Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Sales work area",
+          "navigation_path": "Navigator > Sales",
+          "ui_element": "Sales work area link",
+          "test_data": "",
+          "expected_result": "Sales work area landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Navigate to Manage Sales Planning and Forecasting",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting",
+          "ui_element": "Manage Sales Planning and Forecasting link",
+          "test_data": "",
+          "expected_result": "Manage Sales Planning and Forecasting page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the Establish Sales Plan task",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan",
+          "ui_element": "Establish Sales Plan tile",
+          "test_data": "",
+          "expected_result": "Establish Sales Plan UI loads with a Create button"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Create button to start a new sales plan",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan",
+          "ui_element": "Create (plus) button",
+          "test_data": "",
+          "expected_result": "Blank Sales Plan entry form is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter required plan header information",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan > Create Sales Plan",
+          "ui_element": "Plan Name field; Sales Period field; Sales Organization lookup; Forecast Amount field",
+          "test_data": "Plan Name= TestPlan_Q3_2026; Sales Period= Q3 2026; Sales Organization= North America; Forecast Amount= 500000",
+          "expected_result": "All values are accepted and displayed in the form"
+        },
+        {
+          "step_no": 7,
+          "action": "Add a forecast line for Product A",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan > Create Sales Plan",
+          "ui_element": "Add Row button; Product lookup; Quantity field; Unit Price field",
+          "test_data": "Product= Product A; Quantity= 1000; Unit Price= 500",
+          "expected_result": "A new line appears with the entered details"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Save and Close to persist the plan",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan > Create Sales Plan",
+          "ui_element": "Save and Close button",
+          "test_data": "",
+          "expected_result": "Confirmation toast 'Sales Plan saved successfully' appears and user returns to the sales plan list"
+        },
+        {
+          "step_no": 9,
+          "action": "Verify the newly created plan appears in the list with correct details",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan",
+          "ui_element": "Sales Plan list grid row",
+          "test_data": "Plan Name= TestPlan_Q3_2026; Status= Saved",
+          "expected_result": "The plan row is found with matching name, period, organization and status 'Saved'"
+        }
+      ],
+      "expected_final_outcome": "The sales plan 'TestPlan_Q3_2026' is created, saved, and displayed in the Establish Sales Plan list with status 'Saved' and the forecast line for Product A is recorded correctly.",
+      "tc_id": "GAP-001",
+      "scenario_id": "GAP-1",
+      "requirement_id": "GAP-1",
+      "l2_process": "Sales > Manage Sales Planning and Forecasting > Establish Sales Plan",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Establish Sales Plan"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Sales Forecast for Q1 2025",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Manager role with access to Manage Sales Forecast",
+        "Product PROD001, Business Unit BU01, and Sales Territory are active",
+        "Forecast period Q1 2025 is open for entry",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: sales_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Sales Forecast task",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Sales Forecast landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create Forecast' button",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast",
+          "ui_element": "Create Forecast button",
+          "test_data": "",
+          "expected_result": "Create Forecast dialog/window opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter forecast header information",
+          "navigation_path": "Create Forecast dialog > Forecast Header",
+          "ui_element": "Forecast Year drop\u2011down, Period drop\u2011down, Business Unit field",
+          "test_data": "Forecast Year: 2025; Period: Q1; Business Unit: BU01",
+          "expected_result": "Header fields accept the values"
+        },
+        {
+          "step_no": 5,
+          "action": "Add forecast line item for product",
+          "navigation_path": "Create Forecast dialog > Forecast Lines",
+          "ui_element": "Add Line button, Product field, Quantity field, Revenue field",
+          "test_data": "Product: PROD001; Quantity: 1,000; Revenue: 50,000",
+          "expected_result": "Line item appears in the grid with entered values"
+        },
+        {
+          "step_no": 6,
+          "action": "Save the forecast",
+          "navigation_path": "Create Forecast dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Success message 'Forecast saved successfully' appears and dialog closes"
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created forecast in the forecast list",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast",
+          "ui_element": "Search bar, Forecast list grid",
+          "test_data": "Forecast Year: 2025; Period: Q1; Business Unit: BU01",
+          "expected_result": "The forecast created in step 6 is listed with correct header and line details"
+        },
+        {
+          "step_no": 8,
+          "action": "Open the forecast record and verify line details",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast > Selected Forecast",
+          "ui_element": "Forecast Details page, line grid",
+          "test_data": "",
+          "expected_result": "Line shows Product PROD001, Quantity 1,000, Revenue 50,000"
+        }
+      ],
+      "expected_final_outcome": "Sales forecast for Q1 2025 is created, saved, and displayed correctly with accurate values, confirming that the Manage Sales Forecast process functions as expected",
+      "tc_id": "GAP-002",
+      "scenario_id": "GAP-2",
+      "requirement_id": "GAP-2",
+      "l2_process": "Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Manage Sales Forecast"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Review Sales Pipeline - Verify Forecast Accuracy",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned the Sales Manager role",
+        "Forecast data loaded for the target period (e.g., Q3 2024)",
+        "At least one opportunity (e.g., OP12345) exists in the forecast"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Valid Sales Manager credentials",
+          "expected_result": "User lands on the Home page with the Navigator visible"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Review Pipeline page",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Review Pipeline",
+          "ui_element": "Review Pipeline link",
+          "test_data": "N/A",
+          "expected_result": "Review Pipeline page opens displaying the default forecast period"
+        },
+        {
+          "step_no": 3,
+          "action": "Select the forecast period to review",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Review Pipeline",
+          "ui_element": "Forecast Period dropdown",
+          "test_data": "Q3 2024",
+          "expected_result": "Pipeline data refreshes to show opportunities for Q3 2024"
+        },
+        {
+          "step_no": 4,
+          "action": "Validate the pipeline summary totals",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Review Pipeline",
+          "ui_element": "Summary grid (Total Opportunities, Total Value)",
+          "test_data": "N/A",
+          "expected_result": "Totals match expected values from test data (e.g., 15 opportunities, $2,500,000 total value)"
+        },
+        {
+          "step_no": 5,
+          "action": "Apply filter to view only 'Open' stage opportunities",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Review Pipeline",
+          "ui_element": "Stage filter dropdown",
+          "test_data": "Open",
+          "expected_result": "Grid updates to list only opportunities with stage = Open"
+        },
+        {
+          "step_no": 6,
+          "action": "Open a specific opportunity record",
+          "navigation_path": "Navigator > Sales > Manage Sales Planning and Forecasting > Review Pipeline",
+          "ui_element": "Opportunity ID link (e.g., OP12345)",
+          "test_data": "OP12345",
+          "expected_result": "Opportunity detail page opens displaying the selected opportunity"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify opportunity details align with forecast data",
+          "navigation_path": "Navigator > Sales > Opportunities > Opportunity Details",
+          "ui_element": "Fields: Amount, Expected Close Date, Owner, Stage",
+          "test_data": "N/A",
+          "expected_result": "Details (e.g., Amount $200,000, Close Date 15-Oct-2024, Owner John Doe, Stage Open) match the forecast information"
+        },
+        {
+          "step_no": 8,
+          "action": "Return to Review Pipeline page and log out",
+          "navigation_path": "Navigator > Home; Oracle Fusion Cloud Logout",
+          "ui_element": "Home icon, User profile icon > Sign Out",
+          "test_data": "N/A",
+          "expected_result": "User is returned to the Home page and successfully logged out, displaying the login screen"
+        }
+      ],
+      "expected_final_outcome": "User successfully reviews the sales pipeline, applies filters, and confirms that opportunity details are accurate, demonstrating correct forecast visibility and data integrity.",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Sales > Manage Sales Planning and Forecasting > Review Pipeline",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Review Pipeline"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify New Pipeline Lead",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User assigned to Sales Manager role with Manage Pipeline permission",
+        "Valid customer account exists",
+        "Lead source data prepared"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sales_manager_user, Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Pipeline work area",
+          "navigation_path": "Navigator > Planning and Forecasting > Manage Sales Planning and Forecasting > Manage Pipeline",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Pipeline page is opened displaying the pipeline grid"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new pipeline entry",
+          "navigation_path": "Navigator > Planning and Forecasting > Manage Sales Planning and Forecasting > Manage Pipeline",
+          "ui_element": "Create button (icon)",
+          "test_data": "",
+          "expected_result": "Create Pipeline dialog appears"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter required lead information",
+          "navigation_path": "Create Pipeline dialog",
+          "ui_element": "Lead Name field, Account field (lookup), Lead Source drop\u2011down, Projected Revenue field, Expected Close Date picker, Sales Stage drop\u2011down",
+          "test_data": "Lead Name: Acme Corp Expansion, Account: Acme Corp, Lead Source: Referral, Projected Revenue: 150000, Expected Close Date: 31\u2011Dec\u20112026, Sales Stage: Prospect",
+          "expected_result": "All fields accept input and display entered values"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new pipeline entry",
+          "navigation_path": "Create Pipeline dialog",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Dialog closes and the new lead appears as a row in the pipeline grid with status 'Prospect'"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created lead using the Quick Search bar",
+          "navigation_path": "Navigator > Planning and Forecasting > Manage Sales Planning and Forecasting > Manage Pipeline",
+          "ui_element": "Quick Search field",
+          "test_data": "Acme Corp Expansion",
+          "expected_result": "The grid filters to display the newly created lead row"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the lead record and advance the sales stage to 'Qualified'",
+          "navigation_path": "Pipeline grid row > Actions > Edit",
+          "ui_element": "Sales Stage drop\u2011down, Save button",
+          "test_data": "Sales Stage: Qualified",
+          "expected_result": "Sales stage updates to 'Qualified' and the change is reflected in the grid"
+        },
+        {
+          "step_no": 8,
+          "action": "Log out of the application",
+          "navigation_path": "User Icon > Sign Out",
+          "ui_element": "User icon, Sign Out link",
+          "test_data": "",
+          "expected_result": "User is logged out and redirected to the login page"
+        }
+      ],
+      "expected_final_outcome": "New pipeline lead is successfully created, displayed in the Manage Pipeline work area, and can be updated through sales stages without errors",
+      "tc_id": "GAP-004",
+      "scenario_id": "GAP-4",
+      "requirement_id": "GAP-4",
+      "l2_process": "Sales > Manage Sales Planning and Forecasting > Manage Pipeline",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Planning and Forecasting > Manage Pipeline"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Formulate New Sales Budget Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Manager role with access to Sales > Manage Sales Budget",
+        "Fiscal year and periods are already defined in the system",
+        "Relevant product and territory master data are active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log into Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: sales_manager_user, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Formulate Sales Budget page",
+          "navigation_path": "Navigator > Sales > Manage Sales Budget > Formulate Sales Budget",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Formulate Sales Budget landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new budget",
+          "navigation_path": "Navigator > Sales > Manage Sales Budget > Formulate Sales Budget",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "New Budget header form is opened"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter mandatory header information",
+          "navigation_path": "Navigator > Sales > Manage Sales Budget > Formulate Sales Budget > Create Budget",
+          "ui_element": "Budget Name, Fiscal Year, Period, Business Unit fields",
+          "test_data": "Budget Name: Q3_2026_Budget, Fiscal Year: 2026, Period: Q3, Business Unit: North America",
+          "expected_result": "All entered values are accepted and displayed correctly"
+        },
+        {
+          "step_no": 5,
+          "action": "Click 'Next' to proceed to budget lines",
+          "navigation_path": "Navigator > Sales > Manage Sales Budget > Formulate Sales Budget > Create Budget",
+          "ui_element": "Next button",
+          "test_data": "",
+          "expected_result": "Budget Lines grid is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Add a budget line for a product and territory",
+          "navigation_path": "Navigator > Sales > Manage Sales Budget > Formulate Sales Budget > Budget Lines",
+          "ui_element": "Add Row button, Product, Territory, Forecast Amount fields",
+          "test_data": "Product: PROD_001, Territory: US_West, Forecast Amount: 150000",
+          "expected_result": "Line is added to the grid with the entered values"
+        },
+        {
+          "step_no": 7,
+          "action": "Click 'Submit' to finalize the budget",
+          "navigation_path": "Navigator > Sales > Manage Sales Budget > Formulate Sales Budget > Budget Lines",
+          "ui_element": "Submit button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears and upon confirmation the budget is submitted"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify the new budget appears in the list with status 'Submitted'",
+          "navigation_path": "Navigator > Sales > Manage Sales Budget > Formulate Sales Budget",
+          "ui_element": "Search bar, Results grid columns (Budget Name, Status)",
+          "test_data": "Search for: Q3_2026_Budget",
+          "expected_result": "Budget Q3_2026_Budget is listed with Status = Submitted"
+        }
+      ],
+      "expected_final_outcome": "The sales budget is successfully formulated, submitted, and visible in Manage Sales Budget with status 'Submitted'",
+      "tc_id": "GAP-005",
+      "scenario_id": "GAP-5",
+      "requirement_id": "GAP-5",
+      "l2_process": "Sales > Manage Sales Budget > Formulate Sales Budget",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Budget > Formulate Sales Budget"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Execute Approved Sales Budget",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User logged into Oracle Fusion Cloud with Sales Manager role",
+        "Sales budget \"FY2025_Q1_SalesBudget\" exists and is in Approved status",
+        "All required forecast data for the budget is loaded"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Sign in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field / Password field / Sign In button",
+          "test_data": "username: sales_manager; password: ********",
+          "expected_result": "User is authenticated and lands on Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Execute Sales Budget task",
+          "navigation_path": "Navigator > Sales > Manage Sales Budget > Execute Sales Budget",
+          "ui_element": "Navigator menu link \"Execute Sales Budget\"",
+          "test_data": "",
+          "expected_result": "Execute Sales Budget page is displayed with a list of approved budgets"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the specific budget and select it",
+          "navigation_path": "Execute Sales Budget > Budget List",
+          "ui_element": "Search box; Budget Name column; Checkbox next to the budget",
+          "test_data": "Budget Name: FY2025_Q1_SalesBudget",
+          "expected_result": "The budget FY2025_Q1_SalesBudget is found and its checkbox is selected"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the \"Execute\" button",
+          "navigation_path": "Execute Sales Budget > Action Bar",
+          "ui_element": "Execute button",
+          "test_data": "",
+          "expected_result": "A confirmation dialog appears asking to confirm execution"
+        },
+        {
+          "step_no": 5,
+          "action": "Confirm execution",
+          "navigation_path": "Execute Sales Budget > Confirmation Dialog",
+          "ui_element": "OK button on the confirmation dialog",
+          "test_data": "",
+          "expected_result": "The system starts processing the budget execution and shows a progress indicator"
+        },
+        {
+          "step_no": 6,
+          "action": "Verify that the budget status changes to Executed",
+          "navigation_path": "Execute Sales Budget > Budget List",
+          "ui_element": "Status column for the selected budget",
+          "test_data": "",
+          "expected_result": "Status for FY2025_Q1_SalesBudget shows \"Executed\" and a success message \"Budget executed successfully\" is displayed"
+        }
+      ],
+      "expected_final_outcome": "The approved sales budget FY2025_Q1_SalesBudget is successfully executed, its status updates to Executed, and all related financial postings are generated without errors",
+      "tc_id": "GAP-006",
+      "scenario_id": "GAP-6",
+      "requirement_id": "GAP-6",
+      "l2_process": "Sales > Manage Sales Budget > Execute Sales Budget",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Budget > Execute Sales Budget"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Sales Goal for Incentive Program",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Incentive Manager role assigned",
+        "Sales Incentive Program named \"Q3 2026 Incentive\" exists and is active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Login to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sales_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Fusion Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Manage Sales Incentive Programs work area",
+          "navigation_path": "Navigator > Sales > Manage Sales Incentive Programs > Manage Sales Incentive Programs",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Sales Incentive Programs page is displayed with a list of programs"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the incentive program \"Q3 2026 Incentive\" and open it",
+          "navigation_path": "Manage Sales Incentive Programs > Program List",
+          "ui_element": "Search box, Program name column, Program link",
+          "test_data": "Program Name: Q3 2026 Incentive",
+          "expected_result": "Program details page opens showing tabs like Overview, Manage Sales Goals, etc."
+        },
+        {
+          "step_no": 4,
+          "action": "Navigate to the Manage Sales Goals tab",
+          "navigation_path": "Program Details > Manage Sales Goals",
+          "ui_element": "Tabs navigation bar",
+          "test_data": "",
+          "expected_result": "Manage Sales Goals page is displayed with a list of existing goals"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the \"Create\" button to add a new sales goal",
+          "navigation_path": "Manage Sales Goals > Goal List",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Goal dialog/form appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter goal details and save",
+          "navigation_path": "Create Goal dialog",
+          "ui_element": "Goal Name field, Goal Type dropdown, Target Amount field, Effective Start Date picker, Effective End Date picker, Save button",
+          "test_data": "Goal Name: Q3 Revenue Target, Goal Type: Revenue, Target Amount: 5000000, Effective Start Date: 2026-07-01, Effective End Date: 2026-09-30",
+          "expected_result": "The new goal is saved and the dialog closes"
+        },
+        {
+          "step_no": 7,
+          "action": "Verify that the newly created goal appears in the goal list with correct details",
+          "navigation_path": "Manage Sales Goals > Goal List",
+          "ui_element": "Goal List table",
+          "test_data": "",
+          "expected_result": "Goal \"Q3 Revenue Target\" is listed with Type=Revenue, Target=5,000,000, Start=2026-07-01, End=2026-09-30"
+        }
+      ],
+      "expected_final_outcome": "Sales goal \"Q3 Revenue Target\" is successfully created under the \"Q3 2026 Incentive\" program and is visible in the Manage Sales Goals list with accurate attributes",
+      "tc_id": "GAP-007",
+      "scenario_id": "GAP-7",
+      "requirement_id": "GAP-7",
+      "l2_process": "Sales > Manage Sales Incentive Programs > Manage Sales Goals",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Goals"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create and Verify Sales Quota for Sales Rep",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has the Sales Manager role assigned",
+        "Sales Rep employee record (Employee ID: 12345) is active in HRMS",
+        "Fiscal period FY2025 is open and active"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username and Password fields, Sign In button",
+          "test_data": "Username: sales.manager@company.com, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to Manage Sales Quotas page",
+          "navigation_path": "Navigator > Sales > Manage Sales Incentive Programs > Manage Sales Quotas",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Sales Quotas landing page is displayed with a list of existing quotas"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new quota",
+          "navigation_path": "Navigator > Sales > Manage Sales Incentive Programs > Manage Sales Quotas",
+          "ui_element": "\"Create\" button",
+          "test_data": "",
+          "expected_result": "Open the 'Create Sales Quota' dialog"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter quota details",
+          "navigation_path": "Create Sales Quota dialog",
+          "ui_element": "Quota Name field, Fiscal Period dropdown, Sales Rep lookup, Target Amount field",
+          "test_data": "Quota Name: Q1-2025 Sales Rep 12345, Fiscal Period: FY2025 Q1, Sales Rep: 12345 (John Doe), Target Amount: 150000",
+          "expected_result": "All required fields accept the input without validation errors"
+        },
+        {
+          "step_no": 5,
+          "action": "Save the new quota",
+          "navigation_path": "Create Sales Quota dialog",
+          "ui_element": "\"Save and Close\" button",
+          "test_data": "",
+          "expected_result": "The dialog closes and a success toast message 'Sales quota created successfully' appears"
+        },
+        {
+          "step_no": 6,
+          "action": "Search for the newly created quota to verify its existence",
+          "navigation_path": "Navigator > Sales > Manage Sales Incentive Programs > Manage Sales Quotas",
+          "ui_element": "Search bar, Quota list grid",
+          "test_data": "Search term: Q1-2025 Sales Rep 12345",
+          "expected_result": "The quota appears in the results grid with correct details (Fiscal Period, Sales Rep, Target Amount)"
+        },
+        {
+          "step_no": 7,
+          "action": "Open the quota record and verify read\u2011only fields",
+          "navigation_path": "Navigator > Sales > Manage Sales Incentive Programs > Manage Sales Quotas > Quota Detail",
+          "ui_element": "Quota Detail page fields",
+          "test_data": "",
+          "expected_result": "Quota Name, Fiscal Period, Sales Rep, and Target Amount display exactly as entered"
+        }
+      ],
+      "expected_final_outcome": "Sales quota is successfully created, saved, and visible in the Manage Sales Quotas list with accurate details, confirming the end\u2011to\u2011end functionality of the Manage Sales Quotas process.",
+      "tc_id": "GAP-008",
+      "scenario_id": "GAP-8",
+      "requirement_id": "GAP-8",
+      "l2_process": "Sales > Manage Sales Incentive Programs > Manage Sales Quotas",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Quotas"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Sales Force Incentive Program",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has System Administrator or Sales Incentive Manager role with access to Sales Incentive Management",
+        "No existing Sales Force Incentive Program with the name 'Q3 2026 Sales Incentive'",
+        "Oracle Fusion Cloud environment is up and reachable"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: admin_user; Password: Password123!",
+          "expected_result": "User is authenticated and the Home page is displayed."
+        },
+        {
+          "step_no": 2,
+          "action": "Navigate to the Manage Sales Incentive Programs landing page.",
+          "navigation_path": "Navigator > Sales > Incentive Management > Manage Sales Incentive Programs",
+          "ui_element": "Navigator menu item 'Manage Sales Incentive Programs'",
+          "test_data": "",
+          "expected_result": "Manage Sales Incentive Programs page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Open the Manage Sales Force Incentive Programs task.",
+          "navigation_path": "Manage Sales Incentive Programs > Task List",
+          "ui_element": "Link titled 'Manage Sales Force Incentive Programs'",
+          "test_data": "",
+          "expected_result": "List of existing Sales Force Incentive Programs is shown."
+        },
+        {
+          "step_no": 4,
+          "action": "Click the 'Create' button to start a new incentive program.",
+          "navigation_path": "Manage Sales Force Incentive Programs > List page",
+          "ui_element": "Create button (plus icon)",
+          "test_data": "",
+          "expected_result": "Create Sales Force Incentive Program page opens."
+        },
+        {
+          "step_no": 5,
+          "action": "Enter required details for the new program.",
+          "navigation_path": "Create Sales Force Incentive Program",
+          "ui_element": "Fields: Program Name, Description, Start Date, End Date, Incentive Type, Target Amount",
+          "test_data": "Program Name: Q3 2026 Sales Incentive; Description: Incentive for Q3 2026; Start Date: 2026-07-01; End Date: 2026-09-30; Incentive Type: Revenue; Target Amount: 500000",
+          "expected_result": "All mandatory fields accept the input and no validation errors are displayed."
+        },
+        {
+          "step_no": 6,
+          "action": "Save the new incentive program.",
+          "navigation_path": "Create Sales Force Incentive Program page",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Program is saved and a confirmation message 'Sales Force Incentive Program created successfully' appears."
+        },
+        {
+          "step_no": 7,
+          "action": "Search for the newly created program in the list to verify creation.",
+          "navigation_path": "Manage Sales Force Incentive Programs > List page",
+          "ui_element": "Search bar",
+          "test_data": "Q3 2026 Sales Incentive",
+          "expected_result": "The newly created program appears in the search results with correct details."
+        }
+      ],
+      "expected_final_outcome": "Sales Force Incentive Program 'Q3 2026 Sales Incentive' is successfully created and visible in the Manage Sales Force Incentive Programs list.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Sales Force Incentive Programs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create New Channel Incentive Program",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sales Manager role with access to Manage Sales Incentive Programs",
+        "At least one Channel (e.g., 'Online') is defined in the system",
+        "Incentive Rate values are permitted for the selected Channel"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: sales_manager, Password: ********",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the required task flow",
+          "navigation_path": "Navigator > Sales > Manage Sales Incentive Programs > Manage Channel Incentive Programs",
+          "ui_element": "Navigator search box and task flow link",
+          "test_data": "",
+          "expected_result": "Manage Channel Incentive Programs landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Click the 'Create' button to start a new program",
+          "navigation_path": "Navigator > Sales > Manage Sales Incentive Programs > Manage Channel Incentive Programs",
+          "ui_element": "Create button",
+          "test_data": "",
+          "expected_result": "Create Channel Incentive Program page opens"
+        },
+        {
+          "step_no": 4,
+          "action": "Enter basic program details",
+          "navigation_path": "Create Channel Incentive Program > General Information",
+          "ui_element": "Program Name field, Description field, Incentive Type dropdown",
+          "test_data": "Program Name: 'Q3 Online Channel Incentive', Description: 'Incentive for Q3 online sales', Incentive Type: 'Channel'",
+          "expected_result": "Values are entered and accepted"
+        },
+        {
+          "step_no": 5,
+          "action": "Set the program schedule",
+          "navigation_path": "Create Channel Incentive Program > Schedule",
+          "ui_element": "Effective Start Date picker, Effective End Date picker",
+          "test_data": "Effective Start Date: 2024-07-01, Effective End Date: 2024-09-30",
+          "expected_result": "Dates are populated and valid"
+        },
+        {
+          "step_no": 6,
+          "action": "Select the target channel",
+          "navigation_path": "Create Channel Incentive Program > Channels",
+          "ui_element": "Channel lookup field",
+          "test_data": "Channel: 'Online'",
+          "expected_result": "Channel 'Online' is selected"
+        },
+        {
+          "step_no": 7,
+          "action": "Define the incentive rate",
+          "navigation_path": "Create Channel Incentive Program > Incentive Details",
+          "ui_element": "Incentive Rate % field",
+          "test_data": "Incentive Rate: 5.0",
+          "expected_result": "Rate is accepted and displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Save the program",
+          "navigation_path": "Create Channel Incentive Program",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Program is saved and returns to the Manage Channel Incentive Programs list with status 'Draft'"
+        },
+        {
+          "step_no": 9,
+          "action": "Activate the newly created program",
+          "navigation_path": "Navigator > Sales > Manage Sales Incentive Programs > Manage Channel Incentive Programs",
+          "ui_element": "Select program checkbox, Activate button",
+          "test_data": "",
+          "expected_result": "Program status changes to 'Active' and a confirmation message 'Program activated successfully' is displayed"
+        }
+      ],
+      "expected_final_outcome": "The 'Q3 Online Channel Incentive' program is created, saved, and activated successfully, appearing in the Manage Channel Incentive Programs list with status 'Active' and the defined parameters persisted.",
+      "tc_id": "GAP-010",
+      "scenario_id": "GAP-10",
+      "requirement_id": "GAP-10",
+      "l2_process": "Sales > Manage Sales Incentive Programs > Manage Channel Incentive Programs",
+      "taxonomy_l3": [
+        "Lead to Order > Sales > Manage Sales Incentive Programs > Manage Channel Incentive Programs"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

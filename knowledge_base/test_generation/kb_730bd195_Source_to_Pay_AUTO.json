@@ -1,0 +1,269 @@
+{
+  "kb_id": "730bd195-19d2-475c-9c3a-998e34651716",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:33:54.608667+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:33:54.608702+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Source to Pay",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Source to Pay \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "agreements",
+    "auto",
+    "l3_gap_closure",
+    "manage",
+    "negotiations",
+    "source to pay",
+    "sourcing",
+    "supplier"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 2,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 2,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Source to Pay \u2014 Coverage Gap Closure",
+    "module": "Source to Pay",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Sourcing > Manage Supplier Negotiations > Determine Sourcing Requirements"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Sourcing > Manage Supplier Negotiations > Create Negotiation"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Sourcing > Manage Supplier Negotiations > Approve Negotiation"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Sourcing > Manage Supplier Negotiations > Capture Supplier Response"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Sourcing > Manage Supplier Negotiations > Manage Negotiation Lifecycle"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Sourcing > Manage Supplier Negotiations > Evaluate Negotiation"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Sourcing > Manage Supplier Negotiations > Amend Negotiation"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Sourcing > Manage Supplier Agreements > Dispatch Supplier Agreement"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Sourcing > Manage Supplier Agreements > Manage Supplier Agreement Lifecycle"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Sourcing > Manage Supplier Agreements > Amend Supplier Agreement"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Approve Supplier Negotiation - Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Sourcing Manager role with 'Approve Supplier Negotiations' permission",
+        "Supplier negotiation record exists in 'Pending Approval' status",
+        "Negotiation number (e.g., NEG-001234) is known"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Valid user credentials (username/password)",
+          "expected_result": "User is authenticated and lands on the Home page"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Manage Supplier Negotiations page",
+          "navigation_path": "Navigator > Procurement > Sourcing > Manage Supplier Negotiations",
+          "ui_element": "Navigator menu item",
+          "test_data": "",
+          "expected_result": "Manage Supplier Negotiations landing page is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Search for the pending negotiation",
+          "navigation_path": "Navigator > Procurement > Sourcing > Manage Supplier Negotiations > Search",
+          "ui_element": "Search box, Status filter dropdown",
+          "test_data": "Negotiation Number = NEG-001234; Status = Pending Approval",
+          "expected_result": "Negotiation record appears in the results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Open the negotiation details",
+          "navigation_path": "Navigator > Procurement > Sourcing > Manage Supplier Negotiations > Results",
+          "ui_element": "Negotiation Number link",
+          "test_data": "",
+          "expected_result": "Negotiation details page opens displaying header information"
+        },
+        {
+          "step_no": 5,
+          "action": "Click the Approve button",
+          "navigation_path": "Navigator > Procurement > Sourcing > Manage Supplier Negotiations > Details Header",
+          "ui_element": "Approve button",
+          "test_data": "",
+          "expected_result": "Approve dialog/modal is displayed"
+        },
+        {
+          "step_no": 6,
+          "action": "Enter approval comments (optional) and confirm approval",
+          "navigation_path": "Navigator > Procurement > Sourcing > Manage Supplier Negotiations > Approve Dialog",
+          "ui_element": "Comments text area, Confirm button",
+          "test_data": "Comments = 'Approved as per negotiated terms'",
+          "expected_result": "System processes the approval and closes the dialog"
+        },
+        {
+          "step_no": 7,
+          "action": "Validate that the negotiation status is now Approved",
+          "navigation_path": "Navigator > Procurement > Sourcing > Manage Supplier Negotiations > Details Header",
+          "ui_element": "Status field",
+          "test_data": "",
+          "expected_result": "Status field shows 'Approved' and the approval date/user are displayed"
+        },
+        {
+          "step_no": 8,
+          "action": "Verify audit trail entry for the approval",
+          "navigation_path": "Navigator > Procurement > Sourcing > Manage Supplier Negotiations > Actions > Audit Trail",
+          "ui_element": "Audit trail grid",
+          "test_data": "",
+          "expected_result": "An audit entry records the approval action with user, timestamp, and comments"
+        }
+      ],
+      "expected_final_outcome": "Supplier negotiation transitions from 'Pending Approval' to 'Approved' and audit records reflect the approval action",
+      "tc_id": "GAP-003",
+      "scenario_id": "GAP-3",
+      "requirement_id": "GAP-3",
+      "l2_process": "Sourcing > Manage Supplier Negotiations > Approve Negotiation",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Negotiations > Approve Negotiation"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    },
+    {
+      "tc_name": "Create Supplier Qualification Positive Flow",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User with Procurement Manager role logged into Oracle Fusion Cloud",
+        "Supplier record 'ABC Supplies' exists in the system",
+        "Qualification type 'ISO 9001' is configured in the qualification catalog"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Enter valid credentials and sign in",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: procurement_user, Password: ********",
+          "expected_result": "User is authenticated and Home page is displayed"
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select Manage Supplier Qualifications",
+          "navigation_path": "Navigator > Procurement > Sourcing > Suppliers > Manage Supplier Qualifications",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "Manage Supplier Qualifications screen is displayed"
+        },
+        {
+          "step_no": 3,
+          "action": "Enter supplier name and click Search",
+          "navigation_path": "Manage Supplier Qualifications screen",
+          "ui_element": "Search field, Search button",
+          "test_data": "Supplier Name: ABC Supplies",
+          "expected_result": "Supplier 'ABC Supplies' appears in the results list"
+        },
+        {
+          "step_no": 4,
+          "action": "Click the supplier name to open details",
+          "navigation_path": "Search Results > Supplier Name link",
+          "ui_element": "Supplier Name hyperlink",
+          "test_data": "",
+          "expected_result": "Supplier Summary page opens with tabs including Qualifications"
+        },
+        {
+          "step_no": 5,
+          "action": "Select the Qualifications tab",
+          "navigation_path": "Supplier Summary page > Qualifications tab",
+          "ui_element": "Qualifications tab",
+          "test_data": "",
+          "expected_result": "Qualifications list is displayed (may be empty)"
+        },
+        {
+          "step_no": 6,
+          "action": "Click Add Qualification button",
+          "navigation_path": "Qualifications tab > Add Qualification button",
+          "ui_element": "Add Qualification button",
+          "test_data": "",
+          "expected_result": "Add Qualification dialog appears"
+        },
+        {
+          "step_no": 7,
+          "action": "Select qualification type, enter effective date, and attach supporting document",
+          "navigation_path": "Add Qualification dialog",
+          "ui_element": "Qualification Type dropdown, Effective Date field, Attachment upload",
+          "test_data": "Qualification Type: ISO 9001, Effective Date: 01/01/2024, Document: ISO9001_Certificate.pdf",
+          "expected_result": "Fields accept the data and file is uploaded"
+        },
+        {
+          "step_no": 8,
+          "action": "Click Save button",
+          "navigation_path": "Add Qualification dialog > Save button",
+          "ui_element": "Save button",
+          "test_data": "",
+          "expected_result": "Qualification is saved and appears in the Qualifications list with status Active"
+        },
+        {
+          "step_no": 9,
+          "action": "Refresh the Qualifications list and verify the new entry",
+          "navigation_path": "Qualifications tab",
+          "ui_element": "Qualifications list",
+          "test_data": "",
+          "expected_result": "ISO 9001 qualification with correct effective date and status is listed"
+        }
+      ],
+      "expected_final_outcome": "Supplier qualification is successfully created and displayed, confirming the Manage Supplier Qualifications process works as intended",
+      "tc_id": "GAP-014",
+      "scenario_id": "GAP-14",
+      "requirement_id": "GAP-14",
+      "l2_process": "Sourcing > Manage Supplier Information > Manage Supplier Qualifications",
+      "taxonomy_l3": [
+        "Source to Pay > Sourcing > Manage Supplier Information > Manage Supplier Qualifications"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}

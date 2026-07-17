@@ -1,0 +1,182 @@
+{
+  "kb_id": "7b382985-ee9d-41f5-9bd7-2867c24b67f1",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-15T03:17:14.115616+00:00",
+  "source": "auto_save",
+  "oracle_version": "AUTO",
+  "confidence": 0.8,
+  "verified_by_human": true,
+  "expires_at": "2026-10-13T03:17:14.115651+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "Order to Cash",
+    "oracle_release": "AUTO",
+    "doc_type": "l3_gap_closure",
+    "provider": "",
+    "model": "",
+    "source_filename": "Order to Cash \u2014 Bulk Coverage Gap Closure",
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure"
+  },
+  "keywords": [
+    "auto",
+    "collections",
+    "l3_gap_closure",
+    "manage",
+    "order to cash",
+    "receivables"
+  ],
+  "summary": {
+    "scenarios_count": 0,
+    "test_cases_count": 1,
+    "requirements_count": 15,
+    "elapsed_seconds": 0,
+    "positive_count": 1,
+    "negative_count": 0,
+    "boundary_count": 0,
+    "security_count": 0
+  },
+  "requirements": {
+    "process_name": "Order to Cash \u2014 Coverage Gap Closure",
+    "module": "Order to Cash",
+    "business_processes": [],
+    "functional_requirements": [
+      {
+        "id": "GAP-1",
+        "description": "Receivables > Manage Collections > Manage Collections Policies"
+      },
+      {
+        "id": "GAP-2",
+        "description": "Receivables > Manage Collections > Identify Delinquencies"
+      },
+      {
+        "id": "GAP-3",
+        "description": "Receivables > Manage Collections > Determine Collector Assignments"
+      },
+      {
+        "id": "GAP-4",
+        "description": "Receivables > Manage Collections > Manage Collections Work"
+      },
+      {
+        "id": "GAP-5",
+        "description": "Receivables > Manage Collections > Manage Customer Data"
+      },
+      {
+        "id": "GAP-6",
+        "description": "Receivables > Manage Collections > Process Collections Payments"
+      },
+      {
+        "id": "GAP-7",
+        "description": "Receivables > Manage Collections > Process Collections Promises"
+      },
+      {
+        "id": "GAP-8",
+        "description": "Receivables > Manage Collections > Process Collections Disputes"
+      },
+      {
+        "id": "GAP-9",
+        "description": "Receivables > Manage Collections > Process Collections Adjustments"
+      },
+      {
+        "id": "GAP-10",
+        "description": "Receivables > Manage Collections > Manage Collections Escalations"
+      }
+    ]
+  },
+  "test_cases": [
+    {
+      "tc_name": "Process Collections Adjustment for Bad Debt Write\u2011off",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Receivables Manager role and is assigned to the appropriate security profile",
+        "A collection record exists with Collection Number = COLL12345 and status = Open",
+        "Adjustment Reason \"Bad Debt Write\u2011off\" is defined in the system",
+        "Oracle Fusion Cloud environment is up and accessible"
+      ],
+      "steps": [
+        {
+          "step_no": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials.",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username / Password fields and Sign In button",
+          "test_data": "Username: receivables_user, Password: ******",
+          "expected_result": "User is authenticated and lands on the Home page."
+        },
+        {
+          "step_no": 2,
+          "action": "Open the Navigator and select the Collections work area.",
+          "navigation_path": "Home > Navigator > Receivables > Collections > Manage Collections",
+          "ui_element": "Navigator menu items",
+          "test_data": "",
+          "expected_result": "The Manage Collections page is displayed."
+        },
+        {
+          "step_no": 3,
+          "action": "Click the \"Process Collections Adjustments\" task flow.",
+          "navigation_path": "Manage Collections > Tasks > Process Collections Adjustments",
+          "ui_element": "\"Process Collections Adjustments\" link/button",
+          "test_data": "",
+          "expected_result": "The Process Collections Adjustments landing page appears."
+        },
+        {
+          "step_no": 4,
+          "action": "Search for the target collection using the Collection Number.",
+          "navigation_path": "Process Collections Adjustments > Search",
+          "ui_element": "Collection Number search field and Search button",
+          "test_data": "Collection Number = COLL12345",
+          "expected_result": "The collection record COLL12345 is listed in the results grid."
+        },
+        {
+          "step_no": 5,
+          "action": "Select the collection row and choose \"Add Adjustment\" from the Action menu.",
+          "navigation_path": "Search Results Grid > Action > Add Adjustment",
+          "ui_element": "Action menu > Add Adjustment",
+          "test_data": "",
+          "expected_result": "The Add Adjustment dialog/form opens."
+        },
+        {
+          "step_no": 6,
+          "action": "Enter adjustment details and save.",
+          "navigation_path": "Add Adjustment dialog",
+          "ui_element": "Adjustment Reason dropdown, Adjustment Amount field, Adjustment Date picker, Comments area, Save button",
+          "test_data": "Adjustment Reason = Bad Debt Write\u2011off; Adjustment Amount = 500.00; Adjustment Date = 2026-07-15; Comments = Auto\u2011test adjustment",
+          "expected_result": "Adjustment is saved and appears as a new line item in the Adjustments sub\u2011grid with status = Draft."
+        },
+        {
+          "step_no": 7,
+          "action": "Select the newly created adjustment line and click \"Submit for Approval\".",
+          "navigation_path": "Adjustments sub\u2011grid > Action > Submit for Approval",
+          "ui_element": "Action menu > Submit for Approval",
+          "test_data": "",
+          "expected_result": "The adjustment status changes to \"Submitted\" and an approval task is generated."
+        },
+        {
+          "step_no": 8,
+          "action": "Verify that the adjustment amount is reflected in the collection balance.",
+          "navigation_path": "Collection Details page > Summary tab",
+          "ui_element": "Outstanding Balance field",
+          "test_data": "",
+          "expected_result": "Outstanding Balance is reduced by $500.00 (reflecting the adjustment)."
+        },
+        {
+          "step_no": 9,
+          "action": "Log out of the application.",
+          "navigation_path": "Home > User Icon > Sign Out",
+          "ui_element": "User icon and Sign Out option",
+          "test_data": "",
+          "expected_result": "User is logged out and returned to the login page."
+        }
+      ],
+      "expected_final_outcome": "The collection adjustment is successfully created, submitted, and the collection balance is updated accordingly, with no errors displayed.",
+      "tc_id": "GAP-009",
+      "scenario_id": "GAP-9",
+      "requirement_id": "GAP-9",
+      "l2_process": "Receivables > Manage Collections > Process Collections Adjustments",
+      "taxonomy_l3": [
+        "Order to Cash > Receivables > Manage Collections > Process Collections Adjustments"
+      ],
+      "source": "l3_gap_closure",
+      "feature_tags": []
+    }
+  ]
+}
