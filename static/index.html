@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=20260714a" />
 </head>
 <body>
 
@@ -53,6 +53,11 @@
   <a class="nav-item active" onclick="navigateTo('testgen')" data-page="testgen">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
     Generate Test Cases
+  </a>
+  <a class="nav-item" onclick="navigateTo('test-chat'); testChatInit();" data-page="test-chat">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h1M12 9h4M8 13h6"/></svg>
+    Test Chat
+    <span class="ng-nav-badge">NEW</span>
   </a>
   <a class="nav-item" onclick="navigateTo('impact')" data-page="impact">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
@@ -114,6 +119,11 @@
   <a class="nav-item" onclick="navigateTo('platform-kg'); platformKgInit();" data-page="platform-kg">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4M8.5 17l3.5-6M15.5 17l-3.5-6"/></svg>
     Knowledge Graph
+  </a>
+  <a class="nav-item" onclick="navigateTo('taxonomy-coverage'); platformTaxonomyCoverageInit();" data-page="taxonomy-coverage">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+    Taxonomy Coverage
+    <span class="ng-nav-badge">NEW</span>
   </a>
   <a class="nav-item" onclick="navigateTo('platform-intel'); platformIntelInit();" data-page="platform-intel">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -540,7 +550,6 @@
       </div>
       <div class="download-row">
         <button class="btn-primary" onclick="downloadFile('tg', 'excel')">&#128229; Download Excel</button>
-        <button class="btn-outline" onclick="downloadFile('tg', 'word')">&#128196; Download Word</button>
         <button class="btn-outline" onclick="downloadFile('tg', 'json')">{ } JSON</button>
         <button class="btn-outline" onclick="jiraOpenModal('tg')">&#128196; Export to Jira</button>
         <button class="btn-ghost" onclick="tgResetToIdle()">&#8617; New Generation</button>
@@ -778,7 +787,7 @@
 
             <div id="ia-paste-panel">
               <textarea id="ia-release-text" class="release-textarea" rows="12" oninput="iaUpdateButton()"
-                placeholder="Optional: Paste release notes for a specific analysis, or leave blank to use AI's built-in knowledge of the selected release.&#10;&#10;Example:&#10;Oracle Fusion Cloud 26B What's New&#10;Procurement: New supplier qualification workflow..."></textarea>
+                placeholder="Optional: Paste release notes for a specific analysis, or leave blank to use AI's built-in knowledge of the selected release.&#10;&#10;Have an Oracle config workbook instead of release notes? Switch to Upload File — we'll detect it and offer to analyze it against your selected release in Config Workbook Reviewer, with a retest plan.&#10;&#10;Example:&#10;Oracle Fusion Cloud 26B What's New&#10;Procurement: New supplier qualification workflow..."></textarea>
             </div>
 
             <div id="ia-file-panel" class="hidden">
@@ -788,9 +797,16 @@
                   <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#ea1b3d" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 </div>
                 <div class="drop-text" id="ia-drop-text">Drop release notes files here</div>
-                <div class="drop-sub" id="ia-drop-sub">PDF &middot; DOCX &middot; XLSX &mdash; up to 30 MB each &middot; or <span class="drop-link">browse files</span></div>
+                <div class="drop-sub" id="ia-drop-sub">PDF &middot; DOCX &middot; XLSX &mdash; up to 30 MB each (config workbooks auto-detected) &middot; or <span class="drop-link">browse files</span></div>
               </div>
               <div id="ia-file-info" class="file-info-bar hidden"></div>
+              <div id="ia-config-handoff-banner" class="hidden" style="margin-top:12px;padding:12px 14px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;color:#92400e;font-size:13px;">
+                <div style="margin-bottom:8px;"><strong id="ia-config-handoff-filename">This file</strong> looks like an Oracle config workbook, not release notes. Config Workbook Reviewer can analyze it against your selected release and give you a retest plan.</div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn-outline" style="padding:6px 12px;font-size:13px;" onclick="iaHandoffToConfigReview()">Analyze as Config Workbook &rarr;</button>
+                  <button class="btn-ghost" style="padding:6px 12px;font-size:13px;" onclick="iaDismissConfigHandoff()">These are release notes</button>
+                </div>
+              </div>
             </div>
 
             <!-- Notification settings -->
@@ -2175,6 +2191,71 @@
   </div><!-- /copilot-layout -->
 </div><!-- /page-copilot -->
 
+<!-- ═══════════════════ PAGE: TEST CHAT ═══════════════════ -->
+<div id="page-test-chat" class="page hidden">
+
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">AI-Assisted Test Automation</div>
+      <h1 class="page-title">Test Case Chat</h1>
+      <p class="page-subtitle">Upload an FDD/TDD/BRD (PDF, Word, Excel, or CSV) or paste requirements — then steer generation turn by turn instead of waiting for one batch output.</p>
+    </div>
+  </div>
+
+  <div class="copilot-layout">
+
+    <div class="copilot-sidebar">
+      <button class="cp-new-btn" onclick="testChatNewSession()">+ New Chat</button>
+
+      <div class="copilot-label" style="margin-top:16px">Upload Document</div>
+      <input type="file" id="tc-file-input" accept=".pdf,.docx,.doc,.xlsx,.xls,.csv" style="display:none" onchange="testChatFileSelected(event)">
+      <button class="cp-new-btn" style="background:var(--ib-charcoal, #2f2f39)" onclick="document.getElementById('tc-file-input').click()">📄 Upload File</button>
+
+      <div class="copilot-label" style="margin-top:16px">Recent Chats</div>
+      <div id="tc-sessions-list" class="copilot-sessions-list">
+        <div class="copilot-empty-hint">No conversations yet.</div>
+      </div>
+    </div><!-- /copilot-sidebar -->
+
+    <div class="copilot-main">
+
+      <div id="tc-messages" class="copilot-messages">
+        <div class="copilot-welcome">
+          <div class="copilot-welcome-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div class="copilot-welcome-title">Test Case Chat</div>
+          <p class="copilot-welcome-sub">Upload a document or paste requirements to get started — then ask for exactly what you need, one conversation at a time.</p>
+          <div class="copilot-starter-prompts">
+            <button class="copilot-starter" onclick="document.getElementById('tc-file-input').click()">📄 Upload an FDD/TDD/BRD</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="copilot-input-area">
+        <div class="copilot-input-wrap">
+          <textarea
+            id="tc-input"
+            class="copilot-textarea"
+            placeholder="Paste requirements, or ask e.g. &quot;generate cases for Receive Load&quot;, &quot;3 more negative cases for FR-003&quot;, &quot;export as excel&quot;..."
+            rows="1"
+            onkeydown="testChatHandleKey(event)"
+            oninput="copilotAutoResize(this)"
+          ></textarea>
+          <button id="tc-send-btn" class="copilot-send-btn" onclick="testChatSend()" title="Send (Enter)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+        <div class="copilot-input-footer">
+          <span id="tc-status-hint">Ready — upload a document or paste requirements to begin</span>
+          <span id="tc-session-badge"></span>
+        </div>
+      </div>
+
+    </div><!-- /copilot-main -->
+  </div><!-- /copilot-layout -->
+</div><!-- /page-test-chat -->
+
 <!-- ═══════════════════ PAGE: COPILOT ADMIN ═══════════════════ -->
 <div id="page-copilot-admin" class="page hidden">
 
@@ -2371,6 +2452,38 @@
 </div><!-- /page-platform-kg -->
 
 
+<!-- ─────────────── PAGE: TAXONOMY COVERAGE ─────────────── -->
+<div id="page-taxonomy-coverage" class="page hidden">
+  <div class="page-header">
+    <div>
+      <div class="page-eyebrow">Process Taxonomy</div>
+      <h1 class="page-title">Taxonomy Coverage</h1>
+      <p class="page-subtitle">Does every L3 business process in the taxonomy have an SME-approved test case yet?</p>
+    </div>
+    <button class="btn-outline" style="align-self:flex-start" onclick="platformTaxonomyCoverageRefresh()">&#8635; Refresh</button>
+  </div>
+
+  <!-- Stats row -->
+  <div id="tax-cov-stats-bar" class="stats-row" style="grid-template-columns:repeat(auto-fill,minmax(160px,1fr))">
+    <div class="stat-card"><div class="stat-value">—</div><div class="stat-label">L3 Processes Covered</div></div>
+  </div>
+
+  <div class="platform-heatmap-legend" style="margin-top:10px;margin-bottom:2px">
+    <span style="font-size:11px;color:var(--ib-text-2);margin-right:6px">Legend:</span>
+    <span class="platform-legend-dot strong"></span><span style="font-size:11px;color:#166534">Covered</span>&nbsp;&nbsp;
+    <span class="platform-legend-dot gap"></span><span style="font-size:11px;color:#991b1b">Not yet covered</span>
+  </div>
+
+  <!-- L0 pillar tree — expandable to L1 > L2 > L3 -->
+  <div class="card" style="margin-top:14px">
+    <div class="card-title" style="margin-bottom:12px">Pillars (L0)</div>
+    <div id="tax-cov-tree">
+      <div style="color:var(--ib-text-2);font-size:13px">Loading taxonomy coverage…</div>
+    </div>
+  </div>
+</div><!-- /page-taxonomy-coverage -->
+
+
 <!-- ─────────────── PAGE: RELEASE INTELLIGENCE ─────────────── -->
 <div id="page-platform-intel" class="page hidden">
   <div class="page-header">
@@ -2554,7 +2667,7 @@
 
 </main>
 
-<script src="portal.js?v=20260707c"></script>
+<script src="portal.js?v=20260715a"></script>
 
 <!-- ─── Navigation Warning Modal ─────────────────────────────────── -->
 <div id="nav-warn-modal" class="modal-overlay hidden">

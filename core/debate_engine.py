@@ -60,7 +60,7 @@ _KEY_MAP: Dict[str, str] = {
 }
 
 _MODEL_DEFAULTS: Dict[str, str] = {
-    "anthropic":   "claude-opus-4-5",
+    "anthropic":   "claude-sonnet-4-6",
     "openai":      "gpt-4o",
     "groq":        "llama-3.3-70b-versatile",
     "gemini":      "gemini-2.5-flash",
@@ -97,7 +97,7 @@ def _call_anthropic(system: str, user: str, model: str, max_tokens: int) -> str:
     import anthropic
     client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY", ""), timeout=300.0)
     resp = client.messages.create(
-        model=model or "claude-opus-4-5",
+        model=model or "claude-sonnet-4-6",
         max_tokens=max_tokens,
         system=system,
         messages=[{"role": "user", "content": user}],

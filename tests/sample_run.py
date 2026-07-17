@@ -514,6 +514,82 @@ def test_impact_excel_output():
         ok(f"Impact JSON created — Risk: {analysis['overall_risk']}, {len(analysis['impacted_modules'])} modules")
 
 
+def test_impact_analysis_chunking():
+    """Golden-output regression test for the pillar-group chunking added to
+    analyze_release_impact() (.claude/plans/crystalline-drifting-sloth.md,
+    Phase 3): proves that splitting the single monolithic LLM call into 2
+    concurrent pillar-group calls produces a structurally equivalent,
+    correctly-merged result — no dropped/duplicated findings, deterministic
+    post-processing (stats, severity, coverage gaps) still runs correctly
+    over the merged lists, and the single-pillar (non-chunked) path is
+    provably unchanged."""
+    import json as _json
+    from unittest.mock import patch
+    import core.impact_analyzer as ia
+
+    release_text = "Oracle Fusion Cloud 26A Release Notes.\n" + ("New feature description. " * 200)
+
+    def _mock_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=4096):
+        # Distinguish which pillar-group prompt this is by its PRIMARY FOCUS line,
+        # mirroring how the real LLM would only see its own group's instructions.
+        # Match on "PRIMARY FOCUS: <group>" specifically — the group_context
+        # text also names the OTHER group in its "do NOT report findings for
+        # those pillars" exclusion clause, so a bare substring check without
+        # the "PRIMARY FOCUS:" prefix matches both groups' prompts.
+        if "PRIMARY FOCUS: Financials, Procurement, Projects" in user_prompt:
+            modules = [{"module_name": "General Ledger", "pillar": "Financials", "severity": "High",
+                        "change_type": "Enhancement", "financial_impact": "High"},
+                       {"module_name": "Purchasing", "pillar": "Procurement", "severity": "Medium",
+                        "change_type": "Enhancement"}]
+        elif "PRIMARY FOCUS: HCM, SCM, Platform" in user_prompt:
+            modules = [{"module_name": "Core HR", "pillar": "HCM", "severity": "Medium",
+                        "change_type": "Enhancement"},
+                       {"module_name": "Inventory Management", "pillar": "SCM", "severity": "Low",
+                        "change_type": "Enhancement"}]
+        else:
+            # Single-call (non-chunked) path — one pillar only.
+            modules = [{"module_name": "General Ledger", "pillar": "Financials", "severity": "High",
+                        "change_type": "Enhancement", "financial_impact": "High"}]
+        return _json.dumps({
+            "release_version": "26A", "analysis_date": "2026-07-12",
+            "document_summary": "Mock release notes summary.",
+            "overall_risk": "Medium", "executive_summary": "Mock executive summary.",
+            "impacted_modules": modules, "impacted_configurations": [],
+            "impacted_integrations": [], "regression_test_areas": [], "recommended_actions": [],
+        })
+
+    with patch.object(ia, "call_ai", _mock_call_ai):
+        info("Running chunked analysis (module='All')...")
+        chunked = ia.analyze_release_impact(
+            client=None, provider="mock", model="mock", release_text=release_text,
+            params={"oracle_release": "26A", "module": "All"},
+        )
+        mod_names = {m["module_name"] for m in chunked["impacted_modules"]}
+        assert mod_names == {"General Ledger", "Purchasing", "Core HR", "Inventory Management"}, \
+            f"Expected all 4 modules merged from both pillar groups, got: {mod_names}"
+        assert chunked["stats"]["total_impacted_modules"] == 4, \
+            f"Expected stats to reflect merged count, got {chunked['stats']['total_impacted_modules']}"
+        assert chunked["release_version"] == "26A"
+        # Deterministic post-processing (Steps 3-13) must have run over the
+        # MERGED list — same downstream keys a single-call analysis produces.
+        for key in ("ai_capabilities", "deprecated_features", "coverage_gaps",
+                    "redwood_impacts", "opt_in_tracker", "risk_score"):
+            assert key in chunked, f"Chunked result missing post-processing key: {key}"
+        ok(f"Chunked analysis merged {len(mod_names)} modules from 2 pillar groups, "
+           f"stats/post-processing intact")
+
+        info("Running single-pillar analysis (module='Financials', non-chunked path)...")
+        single = ia.analyze_release_impact(
+            client=None, provider="mock", model="mock", release_text=release_text,
+            params={"oracle_release": "26A", "module": "Financials"},
+        )
+        single_names = {m["module_name"] for m in single["impacted_modules"]}
+        assert single_names == {"General Ledger"}, \
+            f"Single-pillar path should be unaffected by chunking, got: {single_names}"
+        assert single["stats"]["total_impacted_modules"] == 1
+        ok("Single-pillar path confirmed unchanged (not chunked, one module as mocked)")
+
+
 def test_document_parser():
     """Test document parser with a synthetic text file."""
     from core.document_parser import ParsedDocument, truncate_for_llm
@@ -585,6 +661,7 @@ if __name__ == "__main__":
 
     run_test("Excel Test Case Output", test_excel_output)
     run_test("Impact Analysis Excel Output", test_impact_excel_output)
+    run_test("Impact Analysis Chunking (golden-output regression)", test_impact_analysis_chunking)
     run_test("Document Parser", test_document_parser)
     run_test("Mock AI Pipeline", test_mock_ai_pipeline)
 

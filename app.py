@@ -43,7 +43,7 @@ from core.rbac import Permission, require_permission
 from core.settings import settings
 
 from core.document_parser import parse_document
-from core.output_builder import build_excel, build_json, build_word
+from core.output_builder import build_excel, build_excel_chat, build_json, build_word
 from core.impact_analyzer import analyze_release_impact
 from core.impact_output_builder import build_impact_excel, build_impact_json, build_impact_word
 from core.test_generator import (
@@ -361,7 +361,33 @@ async def run_generation_job(job_id: str, file_path: str, params: dict, user_id:
 
         # ── Step 4: Extract requirements ──
         _update_job(job, JobStatus.ANALYZING, 30, f"Analyzing document with {model}...")
-        _progress_cb = lambda msg: _job_log(job, msg)  # noqa: E731 — called from worker thread, list.append is GIL-safe
+
+        def _progress_cb(msg, frac=None):
+            # Perf finding (2026-07-13): this used to only append to the log
+            # (list.append is GIL-safe from a worker thread) — job.progress
+            # itself stayed frozen at whatever _update_job last set for the
+            # entire extraction/generation phase (often the majority of real
+            # wall-clock time on a multi-section/multi-chunk document), so
+            # the numeric bar had no relationship to real completion. `frac`
+            # (0.0-1.0 completion within the CURRENT phase, passed by
+            # extract_requirements/generate_test_cases's per-section/
+            # per-chunk completion loops) is now mapped into that phase's
+            # percentage band based on job.status, which _update_job already
+            # set correctly before each of these calls (ANALYZING before
+            # extract_requirements, GENERATING before generate_test_cases).
+            _job_log(job, msg)
+            if frac is None:
+                return
+            if job.status == JobStatus.ANALYZING:
+                pct = 20 + int(35 * frac)  # extraction section-loop band
+            elif job.status == JobStatus.GENERATING:
+                pct = 62 + int(18 * frac)  # chunk/section generation band
+            else:
+                return
+            if pct > job.progress:
+                job.progress = pct
+                job.message = msg
+
         requirements = await asyncio.to_thread(
             extract_requirements, client, provider, model, parsed, params,
             project_config=project_cfg, progress_cb=_progress_cb
@@ -2080,29 +2106,43 @@ async def run_retry_failed_job(job_id: str, failed_frs: list, params: dict, user
         logger.exception(f"[Job {job_id[:8]}] Retry failed: {e}")
 
 
+_DOWNLOAD_MEDIA_TYPES = {
+    "excel": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    "json":  "application/json",
+    "word":  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    "pdf":   "application/pdf",
+}
+_DOWNLOAD_PATH_ATTRS = {
+    "excel": "output_excel_path", "json": "output_json_path",
+    "word": "output_word_path", "pdf": "output_pdf_path",
+}
+
+
 @app.get("/download/{job_id}")
 async def download_file(job_id: str, format: str = "excel", current_user: dict = Depends(get_current_user)):
-    job = JOB_STORE.get(job_id)
-    if not job:
-        raise HTTPException(status_code=404, detail="Job not found.")
-    _assert_job_owner(job, current_user)
-    if job.status != JobStatus.COMPLETE:
-        raise HTTPException(status_code=400, detail=f"Job is not complete (status: {job.status}).")
-
-    if format == "excel":
-        path = job.output_excel_path
-        media_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    elif format == "json":
-        path = job.output_json_path
-        media_type = "application/json"
-    elif format == "word":
-        path = job.output_word_path
-        media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-    elif format == "pdf":
-        path = job.output_pdf_path
-        media_type = "application/pdf"
-    else:
+    if format not in _DOWNLOAD_MEDIA_TYPES:
         raise HTTPException(status_code=400, detail="format must be 'excel', 'json', 'word', or 'pdf'.")
+
+    job = JOB_STORE.get(job_id)
+    if job:
+        _assert_job_owner(job, current_user)
+        if job.status != JobStatus.COMPLETE:
+            raise HTTPException(status_code=400, detail=f"Job is not complete (status: {job.status}).")
+        path = getattr(job, _DOWNLOAD_PATH_ATTRS[format])
+    else:
+        # JOB_STORE is in-memory only and is wiped on every server restart —
+        # History (backed by job_history in the DB) still lists old jobs as
+        # downloadable, but this route used to only ever check JOB_STORE, so
+        # any job older than the current server process 404'd here even
+        # though its output files are still sitting on disk untouched.
+        row = await _db.get_job_by_id(job_id)
+        if not row:
+            raise HTTPException(status_code=404, detail="Job not found.")
+        if row["user_id"] != current_user["id"]:
+            raise HTTPException(status_code=403, detail="Access denied: this job belongs to another user.")
+        if row["status"] != JobStatus.COMPLETE.value:
+            raise HTTPException(status_code=400, detail=f"Job is not complete (status: {row['status']}).")
+        path = row[_DOWNLOAD_PATH_ATTRS[format]]
 
     if not path or not os.path.exists(path):
         raise HTTPException(status_code=404, detail="Output file not found. It may have expired.")
@@ -2110,7 +2150,7 @@ async def download_file(job_id: str, format: str = "excel", current_user: dict =
     filename = Path(path).name
     return FileResponse(
         path=path,
-        media_type=media_type,
+        media_type=_DOWNLOAD_MEDIA_TYPES[format],
         filename=filename,
         headers={"Content-Disposition": f'attachment; filename="{filename}"'},
     )
@@ -3905,9 +3945,14 @@ async def copilot_get_project(
 # ── Chat session endpoints ────────────────────────────────────────────────────
 
 @app.get("/api/copilot/sessions")
-async def copilot_list_sessions(current_user: dict = Depends(get_current_user)):
-    """List recent chat sessions for the authenticated user."""
-    return await _db.get_chat_sessions(current_user["id"])
+async def copilot_list_sessions(
+    type: Optional[str] = None,
+    current_user: dict = Depends(get_current_user),
+):
+    """List recent chat sessions for the authenticated user. Optional
+    ?type=qa|test_gen filters by session_type (default: all types, preserving
+    existing behavior for callers that don't pass it)."""
+    return await _db.get_chat_sessions(current_user["id"], session_type=type)
 
 
 @app.post("/api/copilot/sessions", status_code=201)
@@ -4037,6 +4082,441 @@ async def copilot_chat(
         "role":                role,
         "suggested_questions": result.get("suggested_questions", []),
     }
+
+
+# ─── Conversational Test-Case Generation Chat ─────────────────────────────────
+# Entirely separate from /api/copilot/chat (RAG Q&A) — no intent conflation.
+# Primary call path is the local Claude Code CLI (billed against the
+# machine's Claude Code subscription login, not a metered API key) — user's
+# explicit choice, 2026-07-10, to move this feature off metered API calls.
+# Falls back to the metered Claude+OpenAI pool only if Claude Code itself
+# fails (CLI missing, process error, timeout) — never the full 6-provider
+# cascade the other 4 features use, and costs nothing extra when no metered
+# key is configured (same "skip cleanly" behavior every provider already has).
+
+_TEST_CHAT_PRIMARY_PROVIDER = "claude_code"
+_TEST_CHAT_PRIMARY_MODEL = "sonnet"
+_TEST_CHAT_PROVIDERS = ["anthropic", "openai"]  # metered fallback pool only
+_TEST_CHAT_ALLOWED_EXT = {".pdf", ".docx", ".doc", ".xlsx", ".xls", ".csv"}
+
+
+class TestChatMessageRequest(BaseModel):
+    session_id: Optional[int] = None
+    project_id: Optional[int] = None
+    message:    str = Field(..., min_length=1, max_length=10_000)
+
+
+def _test_chat_resolve_provider():
+    """Return (client, provider, model) — always Claude Code as the primary
+    call path. No upfront availability check the way the old metered-only
+    version had (get_enterprise_providers() can't see a CLI login) — if
+    Claude Code isn't actually usable, that surfaces as a call-time failure
+    which _call_with_provider_fallback then falls through to the metered
+    pool for, same as any other provider failure."""
+    return None, _TEST_CHAT_PRIMARY_PROVIDER, _TEST_CHAT_PRIMARY_MODEL
+
+
+async def _test_chat_extract_with_fallback(parsed) -> dict:
+    """extract_requirements() has no provider-fallback of its own (that only
+    exists in the later generation step) — confirmed live (2026-07-10): a
+    broken Anthropic key made every extraction section fail with no retry on
+    OpenAI, silently returning 0 BPs/0 FRs instead of trying the fallback
+    this feature promises.
+
+    Extraction specifically tries the metered API pool FIRST, Claude Code
+    LAST — the reverse of every other call in this feature. Measured live
+    (2026-07-11): a lightweight Claude Code call on this same document
+    returned in 5.1s, but the real, full REQUIREMENTS_SCHEMA extraction
+    prompt (what _extract_section actually sends) did not complete within
+    280s over the CLI — vs. ~76-90s/section via the direct Anthropic API
+    this morning. Claude Code stays as the no-metered-key-needed fallback
+    (slow but always available), not the default, for this one heavy call
+    specifically. Routing (classify_intent, max_tokens=300) stays
+    Claude-Code-first — that one genuinely is small and fast. Scoped
+    generation turned out to be the SAME heavy call class as extraction, not
+    the fast one — see _test_chat_generate_with_fallback below, added after
+    a real chat generation request ("test cases for Sales Order Creation to
+    Shipping") exceeded the 60s client timeout twice via Claude Code CLI
+    (2026-07-11)."""
+    candidates = get_enterprise_providers(providers=_TEST_CHAT_PROVIDERS) + \
+        [(_TEST_CHAT_PRIMARY_PROVIDER, "", _TEST_CHAT_PRIMARY_MODEL)]
+    last_exc = None
+    for provider, api_key, model in candidates:
+        try:
+            client = None if provider == _TEST_CHAT_PRIMARY_PROVIDER else create_ai_client(provider, api_key)
+            requirements = await asyncio.to_thread(extract_requirements, client, provider, model, parsed, {})
+            if requirements.get("business_processes") or requirements.get("functional_requirements"):
+                return requirements
+            logger.warning("[TestChat] %s extraction returned empty inventory, trying next provider", provider)
+        except Exception as exc:
+            logger.warning("[TestChat] %s extraction failed: %s", provider, exc)
+            last_exc = exc
+    if last_exc:
+        raise HTTPException(500, f"Could not extract requirements on any configured provider: {last_exc}")
+
+
+async def _test_chat_generate_with_fallback(gen_fn):
+    """Same metered-pool-first, Claude-Code-last ordering as
+    _test_chat_extract_with_fallback and for the same reason: scoped/
+    no-inventory test-case generation sends the same large, JSON-schema-
+    dense, multi-step-mandate prompt extraction does — not a small routing
+    call — so it hits the same Claude Code CLI slowness on heavy prompts.
+    `gen_fn` is called as gen_fn(client, provider, model) and must return
+    the generation result dict — falls through to the next candidate not
+    just on a raised exception but also when the result reports failure
+    (ok=False or an empty tcs list), mirroring
+    _test_chat_extract_with_fallback's "empty inventory, trying next
+    provider" behavior rather than only reacting to exceptions."""
+    candidates = get_enterprise_providers(providers=_TEST_CHAT_PROVIDERS) + \
+        [(_TEST_CHAT_PRIMARY_PROVIDER, "", _TEST_CHAT_PRIMARY_MODEL)]
+    logger.info("[TestChat] Generation provider order: %s", [c[0] for c in candidates])
+    last_result = None
+    last_exc = None
+    for provider, api_key, model in candidates:
+        _t0 = time.monotonic()
+        try:
+            client = None if provider == _TEST_CHAT_PRIMARY_PROVIDER else create_ai_client(provider, api_key)
+            logger.info("[TestChat] Trying %s/%s for generation...", provider, model)
+            result = await asyncio.to_thread(gen_fn, client, provider, model)
+            elapsed = time.monotonic() - _t0
+            if result.get("ok") and result.get("tcs"):
+                logger.info("[TestChat] %s generated %d test case(s) in %.1fs (source=%s)",
+                            provider, len(result["tcs"]), elapsed, result.get("source"))
+                return result
+            logger.warning("[TestChat] %s generation returned no test cases (%.1fs), trying next provider",
+                            provider, elapsed)
+            last_result = result
+        except Exception as exc:
+            logger.warning("[TestChat] %s generation failed after %.1fs: %s",
+                            provider, time.monotonic() - _t0, exc)
+            last_exc = exc
+    if last_result is not None:
+        return last_result
+    raise HTTPException(500, f"Could not generate test cases on any configured provider: {last_exc}")
+    raise HTTPException(500, "Extraction returned no business processes or requirements on any configured provider.")
+
+
+async def _test_chat_get_inventory(session_id: int) -> Optional[dict]:
+    """Walk a session's messages for the single 'inventory' payload (the
+    extracted requirements from the first upload/paste in this session)."""
+    messages = await _db.get_chat_messages(session_id)
+    for m in messages:
+        payload = m.get("payload")
+        if payload and payload.get("kind") == "inventory":
+            return payload
+    return None
+
+
+async def _test_chat_get_working_set(session_id: int) -> list:
+    """Assemble the running set of generated test cases across a session:
+    union every 'test_cases'-kind payload, deduped by (requirement_id,
+    test_type) so a 'regenerate' action supersedes an earlier case for the
+    same slot instead of duplicating it at export time."""
+    messages = await _db.get_chat_messages(session_id)
+    by_key: dict = {}
+    for m in messages:
+        payload = m.get("payload")
+        if not payload or payload.get("kind") != "test_cases":
+            continue
+        for tc in payload.get("test_cases", []):
+            key = (tc.get("requirement_id", ""), tc.get("test_type", ""), tc.get("tc_name", ""))
+            by_key[key] = tc  # later message wins — supersedes an earlier case for the same slot
+    return list(by_key.values())
+
+
+@app.post("/api/test-chat/upload")
+async def test_chat_upload(
+    file: UploadFile = File(...),
+    session_id: Optional[int] = Form(default=None),
+    project_id: Optional[int] = Form(default=None),
+    current_user: dict = Depends(get_current_user),
+):
+    """Upload a document (PDF/Word/Excel/CSV) to seed or continue a test-gen
+    chat session. Extracts requirements once, stores the inventory as the
+    session's first (or next) assistant message, and returns a natural-
+    language summary for the frontend to render as the opening chat turn."""
+    ext = Path(file.filename).suffix.lower()
+    if ext not in _TEST_CHAT_ALLOWED_EXT:
+        raise HTTPException(
+            422,
+            f"Unsupported file type '{ext}'. Allowed: {', '.join(sorted(_TEST_CHAT_ALLOWED_EXT))}",
+        )
+    contents = await file.read()
+    size_mb = len(contents) / (1024 * 1024)
+    if size_mb > MAX_FILE_SIZE_MB:
+        raise HTTPException(413, f"File too large ({size_mb:.1f}MB). Maximum allowed: {MAX_FILE_SIZE_MB}MB.")
+    if len(contents) == 0:
+        raise HTTPException(422, "File is empty.")
+
+    file_path = await _write_temp_file(file.filename, contents)
+
+    if session_id:
+        await _get_session_or_404(session_id, current_user["id"])
+    else:
+        session = await _db.create_chat_session(
+            user_id=current_user["id"], project_id=project_id,
+            title=file.filename, session_type="test_gen",
+        )
+        session_id = session["id"]
+
+    await _db.save_chat_message(
+        session_id=session_id, role="user", content=f"Uploaded: {file.filename}", user_role="user",
+    )
+
+    try:
+        parsed = await asyncio.to_thread(parse_document, file_path)
+        requirements = await _test_chat_extract_with_fallback(parsed)
+    except HTTPException:
+        raise
+    except Exception as exc:
+        logger.error("[TestChat] Extraction failed: %s", exc)
+        raise HTTPException(500, f"Could not extract requirements: {exc}")
+
+    bps = requirements.get("business_processes", [])
+    frs = requirements.get("functional_requirements", [])
+    summary = (
+        f"Found **{len(bps)} business process{'es' if len(bps) != 1 else ''}** and "
+        f"**{len(frs)} functional requirement{'s' if len(frs) != 1 else ''}** in {file.filename}.\n\n"
+        + "\n".join(f"- {bp.get('name')}" for bp in bps[:15])
+        + (f"\n- …and {len(bps) - 15} more" if len(bps) > 15 else "")
+        + "\n\nWant me to generate cases for all of them, or a specific process/requirement?"
+    )
+    inventory_payload = {"kind": "inventory", **requirements}
+    saved_msg = await _db.save_chat_message(
+        session_id=session_id, role="assistant", content=summary,
+        user_role="functional_consultant", payload=inventory_payload,
+    )
+
+    return {
+        "session_id": session_id,
+        "message_id": saved_msg["id"],
+        "answer": summary,
+        "inventory": inventory_payload,
+    }
+
+
+@app.post("/api/test-chat/message")
+async def test_chat_message(
+    body: TestChatMessageRequest,
+    current_user: dict = Depends(get_current_user),
+):
+    """Main conversational turn: classify intent against the session's
+    inventory + history, dispatch to scoped generation / export / a plain
+    reply, save and return the assistant's response."""
+    if body.session_id:
+        await _get_session_or_404(body.session_id, current_user["id"])
+        session_id = body.session_id
+    else:
+        session = await _db.create_chat_session(
+            user_id=current_user["id"], project_id=body.project_id,
+            title=body.message[:60], session_type="test_gen",
+        )
+        session_id = session["id"]
+
+    await _db.save_chat_message(session_id=session_id, role="user", content=body.message, user_role="user")
+
+    _t_start = time.monotonic()
+    client, provider, model = _test_chat_resolve_provider()
+    inventory = await _test_chat_get_inventory(session_id)
+    history = await _db.get_chat_messages(session_id, limit=20)
+    logger.info("[TestChat] Session %s: received message %r (has_inventory=%s)",
+                session_id, body.message[:200], bool(inventory))
+
+    from core.chat_router import classify_intent, looks_like_pasted_document
+
+    intent = await asyncio.to_thread(
+        classify_intent, client, provider, model, body.message, inventory, history, _TEST_CHAT_PROVIDERS,
+    )
+    action = intent["action"]
+    logger.info("[TestChat] Session %s: classified action=%s process_id=%s fr_ids=%s test_type=%s (%.1fs)",
+                session_id, action, intent.get("process_id"), intent.get("fr_ids"),
+                intent.get("test_type"), time.monotonic() - _t_start)
+
+    reply_text = ""
+    payload = None
+
+    try:
+        if action == "extract_from_text" or looks_like_pasted_document(body.message):
+            from core.document_parser import ParsedDocument
+            parsed = ParsedDocument(raw_text=body.message, filename="pasted-text", doc_type_hint="AUTO")
+            requirements = await _test_chat_extract_with_fallback(parsed)
+            bps = requirements.get("business_processes", [])
+            frs = requirements.get("functional_requirements", [])
+            reply_text = (
+                f"Found **{len(bps)} business process{'es' if len(bps) != 1 else ''}** and "
+                f"**{len(frs)} functional requirement{'s' if len(frs) != 1 else ''}** in that text. "
+                "Want me to generate cases for all of them, or a specific one?"
+            )
+            payload = {"kind": "inventory", **requirements}
+
+        elif action in ("generate_all", "generate_scoped", "generate_more", "regenerate"):
+            if not inventory:
+                # No document uploaded yet, but the user named a process/
+                # requirement directly ("test cases for Order-to-Cash") —
+                # check the existing validated library first, fall back to
+                # general Oracle Fusion knowledge, only ask to upload if
+                # neither produces anything. Never claim "upload required"
+                # when the library or the model can actually just answer.
+                from core.chat_test_generator import generate_without_inventory
+                result = await _test_chat_generate_with_fallback(
+                    lambda c, p, m: generate_without_inventory(
+                        c, p, m, body.message,
+                        test_type=intent.get("test_type"),
+                        allowed_providers=_TEST_CHAT_PROVIDERS,
+                    )
+                )
+                tcs = result.get("tcs", [])
+                if result.get("ok") and tcs:
+                    source = result.get("source")
+                    if source == "kb_reuse":
+                        reply_text = (
+                            f"Found {len(tcs)} existing, SME-validated test case(s) in the library for this — "
+                            "no new generation needed:"
+                        )
+                    else:
+                        reply_text = (
+                            f"Nothing in the existing library for this yet, so here are {len(tcs)} test case(s) "
+                            "based on standard Oracle Fusion knowledge — **not verified against your own "
+                            "documentation**. Upload an FDD/TDD for cases grounded in your actual configuration."
+                        )
+                    payload = {"kind": "test_cases", "action": action, "source": source, "test_cases": tcs}
+                else:
+                    reply_text = (
+                        "I don't have anything in the existing library for that, and couldn't generate a "
+                        "confident answer from general knowledge either — upload a document or paste "
+                        "requirements so I have something concrete to work from."
+                    )
+            else:
+                from core.chat_test_generator import generate_for_scope
+                result = await _test_chat_generate_with_fallback(
+                    lambda c, p, m: generate_for_scope(
+                        c, p, m, inventory, {},
+                        process_id=intent.get("process_id"),
+                        fr_ids=intent.get("fr_ids") or None,
+                        test_type=intent.get("test_type"),
+                        count=intent.get("count"),
+                        feedback=intent.get("feedback") if action == "regenerate" else None,
+                        allowed_providers=_TEST_CHAT_PROVIDERS,
+                    )
+                )
+                tcs = result.get("tcs", [])
+                if result.get("ok") and tcs:
+                    reply_text = intent.get("reply_hint") or f"Generated {len(tcs)} test case(s)."
+                    payload = {"kind": "test_cases", "action": action, "scope": {
+                        "process_id": intent.get("process_id"), "fr_ids": intent.get("fr_ids"),
+                    }, "test_cases": tcs}
+                else:
+                    reply_text = "I couldn't generate cases for that scope — the requested process/requirement may not exist in this session's inventory."
+
+        elif action == "export":
+            reply_text = (intent.get("reply_hint") or "Exporting now.") + \
+                f" Download: /api/test-chat/sessions/{session_id}/export?format={intent.get('export_format', 'xlsx')}"
+
+        elif action == "list_inventory":
+            if not inventory:
+                reply_text = "Nothing extracted yet — upload a document or paste requirements first."
+            else:
+                bps = inventory.get("business_processes", [])
+                frs = inventory.get("functional_requirements", [])
+                reply_text = f"Current inventory: {len(bps)} business processes, {len(frs)} functional requirements.\n\n" + \
+                    "\n".join(f"- {bp.get('id')}: {bp.get('name')}" for bp in bps)
+
+        else:  # "chat"
+            reply_text = intent.get("reply_hint") or "Could you rephrase that?"
+
+    except Exception as exc:
+        logger.error("[TestChat] Action '%s' failed: %s", action, exc)
+        reply_text = f"Something went wrong handling that: {exc}"
+
+    saved_msg = await _db.save_chat_message(
+        session_id=session_id, role="assistant", content=reply_text,
+        user_role="functional_consultant", payload=payload,
+    )
+    logger.info("[TestChat] Session %s: action=%s complete in %.1fs total (payload_kind=%s)",
+                session_id, action, time.monotonic() - _t_start,
+                payload.get("kind") if payload else None)
+
+    return {
+        "session_id": session_id,
+        "message_id": saved_msg["id"],
+        "answer": reply_text,
+        "action": action,
+        "payload": payload,
+    }
+
+
+@app.get("/api/test-chat/sessions/{session_id}/export")
+async def test_chat_export(
+    session_id: int,
+    format: str = "xlsx",
+    current_user: dict = Depends(get_current_user),
+):
+    """Export a test-gen chat session's assembled working set. Excel is the
+    default/primary format, built via build_excel_chat — a simplified 2-sheet
+    workbook (Summary + Test Cases) purpose-built for this feature, not the
+    batch flow's build_excel (which assumes a document-driven job with real
+    scenario counts and a known release, neither of which chat-generated
+    cases have). Word/JSON available via ?format=. Also queues the working
+    set for SME review — generated-but-unreviewed chat cases must go through
+    the same gate as the batch flow (queue_for_review), never save_direct."""
+    await _get_session_or_404(session_id, current_user["id"])
+    working_set = await _test_chat_get_working_set(session_id)
+    if not working_set:
+        raise HTTPException(400, "No test cases generated in this session yet.")
+
+    inventory = await _test_chat_get_inventory(session_id)
+    if inventory:
+        requirements = {k: v for k, v in inventory.items() if k != "kind"}
+    else:
+        # No document was ever uploaded in this session — cases came from
+        # generate_without_inventory() (KB-reuse or general-knowledge
+        # fallback), which never produces an "inventory" payload since
+        # there's no document to extract from. Export must not hard-require
+        # one just because the batch/upload flow always has it — synthesize
+        # a minimal requirements dict from the working set itself so export
+        # (and the mandatory SME review queue call right below) still work.
+        modules = {tc.get("module") for tc in working_set if tc.get("module")}
+        module = next(iter(modules), "AUTO") if len(modules) == 1 else "AUTO"
+        req_ids = sorted({tc.get("requirement_id", "") for tc in working_set if tc.get("requirement_id")})
+        requirements = {
+            "module": module, "release": "AUTO",
+            "business_processes": [],
+            "functional_requirements": [{"id": rid, "process_id": "", "description": rid} for rid in req_ids],
+        }
+    test_data = {"test_cases": working_set}
+    params = {
+        "module": requirements.get("module", "AUTO"),
+        "oracle_release": requirements.get("release", "26B"),
+        "doc_type": "TDD",
+        "client_name": "",
+    }
+    job_id = f"testchat-{session_id}"
+    elapsed = 0
+
+    kb = KnowledgeBase()
+    stats = {"source": "test_chat", "chunks_attempted": len(working_set), "chunks_failed": 0}
+    try:
+        rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, stats)
+        logger.info("[TestChat] Session %s: %d cases queued for SME review (%d duplicates skipped)",
+                    session_id, rq.get("queued", 0), rq.get("duplicates_skipped", 0))
+    except Exception as exc:
+        logger.warning("[TestChat] queue_for_review failed (export still proceeds): %s", exc)
+
+    if format == "json":
+        path = await asyncio.to_thread(build_json, requirements, test_data, params, str(OUTPUT_DIR), elapsed)
+        media_type = "application/json"
+    elif format == "docx" or format == "word":
+        path = await asyncio.to_thread(build_word, requirements, test_data, params, job_id, str(OUTPUT_DIR))
+        media_type = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    else:
+        path = await asyncio.to_thread(build_excel_chat, requirements, test_data, params, job_id, str(OUTPUT_DIR))
+        media_type = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+    filename = Path(path).name
+    return FileResponse(
+        path=path, media_type=media_type, filename=filename,
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
 
 
 @app.post("/api/copilot/messages/{message_id}/feedback")
@@ -6156,6 +6636,141 @@ async def coverage_heatmap(
     }
 
 
+@app.get("/api/taxonomy/coverage")
+async def taxonomy_coverage(current_user: dict = Depends(get_current_user)):
+    """Full L0 > L1 > L2 > L3 taxonomy coverage tree — powers the Taxonomy
+    Coverage page. Only SME-approved KB test cases count as coverage (see
+    core/taxonomy_coverage.py docstring for why)."""
+    from core.taxonomy_coverage import compute_coverage
+    return await asyncio.to_thread(compute_coverage)
+
+
+@app.get("/api/taxonomy/coverage/gaps")
+async def taxonomy_coverage_gaps(l0: str, current_user: dict = Depends(get_current_user)):
+    """Flat list of uncovered L3 leaves for one L0 pillar — the direct input
+    a gap-closing generation run needs."""
+    from core.taxonomy_coverage import uncovered_l3_for_pillar
+    gaps = await asyncio.to_thread(uncovered_l3_for_pillar, l0)
+    return {"l0": l0, "uncovered_count": len(gaps), "gaps": gaps}
+
+
+async def run_taxonomy_gap_job(job_id: str, mode: str, l0: str, count: int, params: dict, user_id: int = 0):
+    """Background task: generate gap-closing (mode='l3_gaps') or end-to-end
+    flow (mode='e2e_flows') test cases for one L0 pillar via the enterprise
+    provider cascade, then build the exact same downloadable Excel/Word/JSON
+    output core.output_builder produces for a regular document-driven job —
+    so results show up in Job History and download the same way as any
+    SCM/HCM module job — and queue into the SME review queue, same
+    governance path as everything else."""
+    providers = get_enterprise_providers()
+
+    async def _runner(provider: str, api_key: str, model: str):
+        job = JOB_STORE.get(job_id)
+        if not job:
+            return
+        start_time = time.time()
+        try:
+            _update_job(job, JobStatus.ANALYZING, 20, f"Generating with {model}...")
+            from core.l3_gap_closer import close_l3_gaps, generate_e2e_flows
+            fn = close_l3_gaps if mode == "l3_gaps" else generate_e2e_flows
+            requirements, test_data = await asyncio.to_thread(fn, l0, count, provider, api_key, model)
+
+            tc_count = len(test_data.get("test_cases", []))
+            if tc_count == 0:
+                provider_outage = test_data.get("generation_stats", {}).get("_generation_all_failed")
+                job.status = JobStatus.FAILED
+                job.error = "provider_error" if provider_outage else "no_cases"
+                job.progress = 0
+                job.message = (
+                    f"{provider} failed on every call for this pillar (outage, rate-limit, or "
+                    f"billing/auth issue) — retrying with another provider." if provider_outage else
+                    requirements.get("summary", "No test cases were generated.")
+                )
+                await _db.upsert_job(job, user_id)
+                return
+
+            _update_job(job, JobStatus.BUILDING, 80, f"Generated {tc_count} test case(s). Building output files...")
+            elapsed = time.time() - start_time
+            excel_path, json_path, word_path = await asyncio.gather(
+                asyncio.to_thread(build_excel, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
+                asyncio.to_thread(build_json, requirements, test_data, params, str(OUTPUT_DIR), elapsed),
+                asyncio.to_thread(build_word, requirements, test_data, params, job_id, str(OUTPUT_DIR)),
+            )
+
+            job.status = JobStatus.COMPLETE
+            job.progress = 100
+            job.message = f"Complete! {tc_count} test case(s) generated for {l0}."
+            job.completed_at = time.time()
+            job.output_excel_path = excel_path
+            job.output_json_path = json_path
+            job.output_word_path = word_path
+            job.stats = {
+                **test_data.get("generation_stats", {}),
+                "elapsed_seconds": round(elapsed, 1),
+                "detected_module": l0, "detected_release": "AUTO", "mode": mode,
+            }
+            try:
+                rq = await asyncio.to_thread(kb.queue_for_review, requirements, test_data, params, job.stats)
+                if rq.get("queued"):
+                    job.stats["review_queued"] = rq["queued"]
+                    job.stats["duplicates_skipped"] = rq.get("duplicates_skipped", 0)
+            except Exception as _kb_err:
+                logger.warning(f"[Job {job_id[:8]}] Review queue save skipped: {_kb_err}")
+
+            await _db.upsert_job(job, user_id)
+            logger.info(f"[Job {job_id[:8]}] ✅ Taxonomy {mode} complete in {elapsed:.1f}s — "
+                        f"{tc_count} test case(s) for {l0}")
+        except Exception as e:
+            job.status = JobStatus.FAILED
+            job.error = _sanitize_error(str(e))
+            job.progress = 0
+            job.message = f"Failed: {_sanitize_error(str(e))}"
+            await _db.upsert_job(job, user_id)
+
+    await _run_enterprise_cascade(job_id, _runner, providers, user_id, label="TaxonomyGap")
+
+
+@app.post("/api/taxonomy/coverage/close-gaps")
+async def taxonomy_coverage_close_gaps(
+    background_tasks: BackgroundTasks,
+    body: dict = {},
+    current_user: dict = Depends(get_current_user),
+):
+    """Kick off a background job that generates real, Redwood-navigation-
+    detailed test cases closing taxonomy coverage gaps for one L0 pillar
+    (body.mode='l3_gaps': one case per uncovered L3 leaf) or drafts
+    multi-step end-to-end flows (body.mode='e2e_flows'). Produces the same
+    downloadable Excel/Word/JSON as any other Test Case Generator job."""
+    l0 = (body.get("l0") or "").strip()
+    mode = body.get("mode", "l3_gaps")
+    count = body.get("count", 5)
+    if not l0:
+        raise HTTPException(422, "l0 (pillar name) is required")
+    if mode not in ("l3_gaps", "e2e_flows"):
+        raise HTTPException(422, "mode must be 'l3_gaps' or 'e2e_flows'")
+    if not is_enterprise_available():
+        raise HTTPException(503, "No enterprise AI providers are configured on this server.")
+    try:
+        count = max(1, min(int(count), 10))  # bounded — triggers real, sequential LLM calls
+    except (TypeError, ValueError):
+        count = 5
+
+    job_id = str(uuid.uuid4())
+    params = {
+        "module": l0, "oracle_release": "AUTO",
+        "doc_type": "l3_gap_closure" if mode == "l3_gaps" else "e2e_flow_closure",
+        "filename": f"{l0} — {'Coverage Gap Closure' if mode == 'l3_gaps' else 'End-to-End Flows'}",
+        "user_id": current_user["id"], "enterprise": True,
+    }
+    job = Job(job_id=job_id, job_type=JobType.TEST_GENERATION, params=_safe_params(params))
+    JOB_STORE[job_id] = job
+
+    background_tasks.add_task(run_taxonomy_gap_job, job_id, mode, l0, count, params, current_user["id"])
+
+    logger.info(f"[TaxonomyGap {job_id[:8]}] started — l0={l0}, mode={mode}, count={count}")
+    return {"job_id": job_id, "status": "queued"}
+
+
 # ── Phase 3: Batch Document Processing ───────────────────────────────────────
 
 @app.post("/api/batch/upload")
@@ -6267,15 +6882,25 @@ async def mesh_dispatch(
 static_dir = BASE_DIR / "static"
 
 # Explicit routes BEFORE the static mount so they take priority
+
+# Marketing pages get edited frequently and re-served under the same URL, unlike
+# hashed/versioned app assets — without an explicit no-cache directive, FileResponse
+# only sets Last-Modified/ETag, and browsers apply heuristic caching on top of that,
+# so a plain reload (not a hard refresh) can silently serve a stale copy after an
+# edit. Forcing revalidation on every navigation keeps this cheap (a 304 when
+# unchanged) while guaranteeing edits show up immediately.
+_NO_CACHE_HEADERS = {"Cache-Control": "no-cache"}
+
+
 @app.get("/", include_in_schema=False)
 async def serve_landing():
     """Public marketing/landing page — no auth required."""
     from fastapi.responses import FileResponse
     landing = static_dir / "landing.html"
     if landing.exists():
-        return FileResponse(str(landing), media_type="text/html")
+        return FileResponse(str(landing), media_type="text/html", headers=_NO_CACHE_HEADERS)
     # Fallback to app if landing not found
-    return FileResponse(str(static_dir / "index.html"), media_type="text/html")
+    return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
 @app.get("/v2", include_in_schema=False)
@@ -6284,8 +6909,18 @@ async def serve_landing_v2():
     from fastapi.responses import FileResponse
     landing_v2 = static_dir / "landing-v2.html"
     if landing_v2.exists():
-        return FileResponse(str(landing_v2), media_type="text/html")
-    return FileResponse(str(static_dir / "index.html"), media_type="text/html")
+        return FileResponse(str(landing_v2), media_type="text/html", headers=_NO_CACHE_HEADERS)
+    return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
+
+
+@app.get("/automation", include_in_schema=False)
+async def serve_automation():
+    """Test automation marketing/showcase page — no auth required."""
+    from fastapi.responses import FileResponse
+    automation = static_dir / "automation.html"
+    if automation.exists():
+        return FileResponse(str(automation), media_type="text/html", headers=_NO_CACHE_HEADERS)
+    return FileResponse(str(static_dir / "landing.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
 @app.get("/app", include_in_schema=False)
@@ -6293,7 +6928,7 @@ async def serve_landing_v2():
 async def serve_app(full_path: str = ""):
     """Authenticated SPA — serves index.html for all /app/* routes."""
     from fastapi.responses import FileResponse
-    return FileResponse(str(static_dir / "index.html"), media_type="text/html")
+    return FileResponse(str(static_dir / "index.html"), media_type="text/html", headers=_NO_CACHE_HEADERS)
 
 
 if static_dir.exists():

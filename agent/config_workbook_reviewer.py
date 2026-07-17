@@ -86,6 +86,10 @@ HIGH_RISK_KEYWORDS = [
     "security", "data access", "role", "privilege",
 ]
 
+# A module needs at least this many of its OWN items before its mandatory-
+# field list is checked at all — see the note in validate_completeness.
+_MIN_ITEMS_FOR_MANDATORY_CHECK = 3
+
 # ── Navigation paths per module for step generation ───────────────────────────
 
 _MODULE_NAV = {
@@ -197,10 +201,28 @@ class ConfigWorkbookReviewer:
         sheet_modules: dict[str, str] = {
             sn: self._detect_sheet_module(sn, items_by_sheet.get(sn, [])) for sn in sheets
         }
+        # Perf/accuracy finding (2026-07-13): a sheet-wide keyword vote still
+        # forces every item on a topically-mixed sheet into ONE module —
+        # exactly what "Design Decisions" / "Fit-Gap Analysis" sheets are in
+        # real config workbooks (a cross-functional list, not a single-pillar
+        # one). Many of those sheets already carry their own per-row
+        # "Module"/"Process" column (col_map's module_hint, above) — an
+        # authoritative, human-entered signal this code was parsing but never
+        # actually using. Preferring it per item (falling back to the sheet
+        # vote only when the hint is blank or unrecognized) stops unrelated
+        # items from being checked against a module's mandatory-field list
+        # they were never meant to satisfy — confirmed live: a 4-sheet sample
+        # workbook with 39 items and only 3 genuine TBDs still scored 64/100
+        # WARNING because two sheets' Security/Order-Management items got
+        # judged against Inventory Management-flavored sheet votes (and vice
+        # versa) instead of their own declared module.
         for item in config_items:
-            item["module"] = sheet_modules.get(item["sheet"], "General")
+            item["module"] = (
+                self._resolve_module_hint(item.get("module_hint", ""))
+                or sheet_modules.get(item["sheet"], "General")
+            )
 
-        distinct_modules = sorted(set(sheet_modules.values()) - {"General"}) or ["General"]
+        distinct_modules = sorted({i["module"] for i in config_items} - {"General"}) or ["General"]
         module_detected = (
             distinct_modules[0] if len(distinct_modules) == 1
             else "Mixed: " + ", ".join(distinct_modules)
@@ -296,6 +318,29 @@ class ConfigWorkbookReviewer:
             "is_high_risk": is_high_risk,
         }
 
+    def _resolve_module_hint(self, hint: str) -> str | None:
+        """Resolve a per-row 'Module'/'Process' column value (e.g. "Order
+        Management", "Inventory Management / OIC", "security") to one of the
+        known catalog module names, or None if the hint is blank or doesn't
+        recognizably match one. Whole-segment matches (splitting on '/' or
+        ',' for a compound hint like "Procurement / Inventory Management")
+        are preferred over loose substring containment, so a compound hint
+        resolves to its first named module rather than whichever known name
+        happens to be a substring of the raw text."""
+        if not hint or not hint.strip():
+            return None
+        known = MODULE_SIGNALS.keys()
+        for segment in re.split(r"[/,]", hint):
+            segment = segment.strip().lower()
+            for mod in known:
+                if mod.lower() == segment:
+                    return mod
+        hint_lower = hint.lower()
+        for mod in known:
+            if mod.lower() in hint_lower:
+                return mod
+        return None
+
     def _detect_sheet_module(self, sheet_name: str, sheet_items: list[dict]) -> str:
         """Score ONE sheet's own name + its own items against MODULE_SIGNALS.
 
@@ -354,6 +399,19 @@ class ConfigWorkbookReviewer:
         for mod, mod_items in items_by_module.items():
             mandatory = catalog.get(mod, [])
             if not mandatory:
+                unchecked_modules.append(mod)
+                continue
+            # Perf/accuracy finding (2026-07-13): now that module attribution
+            # is per-item (see parse_workbook's _resolve_module_hint), a
+            # module that's only ever cross-referenced in passing — e.g. one
+            # "Chart of Accounts Segment for 3PL Billing" row tagged Finance
+            # inside an Inventory Management workbook — got checked against
+            # that module's ENTIRE mandatory-field list and inflated
+            # "missing" by 5-7 fields for a module this workbook was never
+            # meant to configure. A module only earns a completeness check
+            # once it has enough of its own items to plausibly BE one of
+            # this workbook's real subjects, not just referenced by one.
+            if len(mod_items) < _MIN_ITEMS_FOR_MANDATORY_CHECK:
                 unchecked_modules.append(mod)
                 continue
             checked_modules.append(mod)

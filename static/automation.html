@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Oracle Fusion Test Automation — InfoBeans</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{
+    --ib-red:#ea1b3d;
+    --ib-red-dark:#c2102e;
+    --ib-red-soft:#ffd0d8;
+    --ib-charcoal:#2f2f39;
+    --bg:#faf7f6;
+    --bg-raised:#ffffff;
+    --ink:#221f22;
+    --ink-soft:#5c5761;
+    --line:#e7dfe0;
+    --line-strong:#d8ccce;
+    --mono-bg:#f2ecec;
+    --shadow-soft: var(--ib-red-soft);
+    --pill-bg:#fff0f2;
+  }
+  :root[data-theme="dark"]{
+    --bg:#19171c;
+    --bg-raised:#221f26;
+    --ink:#f4eeef;
+    --ink-soft:#b8aeb2;
+    --line:#3a3540;
+    --line-strong:#4a4450;
+    --mono-bg:#26212a;
+    --shadow-soft:#5c1c28;
+    --pill-bg:#3a1e24;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#19171c;
+      --bg-raised:#221f26;
+      --ink:#f4eeef;
+      --ink-soft:#b8aeb2;
+      --line:#3a3540;
+      --line-strong:#4a4450;
+      --mono-bg:#26212a;
+      --shadow-soft:#5c1c28;
+      --pill-bg:#3a1e24;
+    }
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);}
+  body{
+    color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .display{
+    font-family:"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+  }
+  .mono{
+    font-family:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
+    font-variant-numeric:tabular-nums;
+  }
+  .eyebrow{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ib-red);
+  }
+  a{color:inherit;}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 32px;
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    z-index:50;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;}
+  .brand-mark{
+    width:26px;height:26px;background:var(--ib-charcoal);border-radius:6px;
+    display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:13px;font-weight:800;flex-shrink:0;
+  }
+  .navlinks{display:flex;gap:30px;font-size:13.5px;color:var(--ink-soft);}
+  .navlinks a{text-decoration:none;transition:color .15s;}
+  .navlinks a:hover{color:var(--ink);}
+  .nav-cta{
+    background:var(--ib-red);color:#fff;border:none;padding:9px 18px;
+    border-radius:2px;font-size:13px;font-weight:600;cursor:pointer;
+    box-shadow:4px 4px 0 var(--shadow-soft);
+    transition:transform .12s;
+  }
+  .nav-cta:hover{transform:translate(-1px,-1px);}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:88px 32px 64px;
+    position:relative;
+    background:
+      radial-gradient(circle at 82% 8%, color-mix(in srgb, var(--ib-red) 7%, transparent), transparent 55%);
+  }
+  .hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  .hero h1{
+    font-size:clamp(38px,4.6vw,60px);
+    line-height:1.04;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{font-style:italic;color:var(--ib-red);}
+  .hero p.lede{
+    font-size:17px;color:var(--ink-soft);max-width:52ch;margin:0 0 32px;
+  }
+  .hero-ctas{display:flex;gap:14px;align-items:center;flex-wrap:wrap;}
+  .btn-primary{
+    background:var(--ib-charcoal);color:#fff;border:none;padding:14px 26px;
+    border-radius:2px;font-size:14.5px;font-weight:600;cursor:pointer;
+    box-shadow:6px 6px 0 var(--shadow-soft);
+    transition:transform .12s;
+  }
+  .btn-primary:hover{transform:translate(-2px,-2px);}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border:1.5px solid var(--line-strong);
+    padding:13px 24px;border-radius:2px;font-size:14.5px;font-weight:600;cursor:pointer;
+  }
+  .hero-note{margin-top:18px;font-size:12.5px;color:var(--ink-soft);}
+
+  /* hero visual: pipeline card */
+  .hero-card{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:4px;
+    box-shadow:10px 10px 0 var(--shadow-soft);
+    padding:26px;
+  }
+  .hero-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+  .hero-card-head .dot{width:8px;height:8px;border-radius:50%;background:#3fb87f;display:inline-block;margin-right:6px;box-shadow:0 0 0 3px color-mix(in srgb,#3fb87f 20%,transparent);}
+  .pipeline-step{
+    display:flex;gap:14px;align-items:flex-start;padding:13px 0;
+    border-bottom:1px dashed var(--line);
+  }
+  .pipeline-step:last-child{border-bottom:none;}
+  .pipeline-num{
+    width:24px;height:24px;border-radius:50%;background:var(--pill-bg);color:var(--ib-red);
+    font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    font-family:ui-monospace,monospace;
+  }
+  .pipeline-step h4{margin:0 0 3px;font-size:13.5px;font-weight:700;}
+  .pipeline-step p{margin:0;font-size:12.5px;color:var(--ink-soft);}
+  .pipeline-tag{
+    margin-left:auto;font-size:10.5px;font-family:ui-monospace,monospace;color:var(--ink-soft);
+    white-space:nowrap;padding-top:2px;
+  }
+
+  /* ---------- STAT STRIP ---------- */
+  .stat-strip{
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    background:var(--bg-raised);
+  }
+  .stat-grid{
+    max-width:1180px;margin:0 auto;padding:0 32px;
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .stat{padding:34px 24px;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-size:34px;font-weight:700;font-family:ui-monospace,monospace;color:var(--ib-charcoal);}
+  :root[data-theme="dark"] .stat .num{color:#fff;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stat .num{color:#fff;}}
+  .stat .num span{color:var(--ib-red);}
+  .stat .lbl{font-size:12.5px;color:var(--ink-soft);margin-top:6px;}
+
+  /* ---------- SECTION HEADERS ---------- */
+  section{padding:84px 0;}
+  .sec-head{max-width:640px;margin:0 0 48px;}
+  .sec-head h2{font-size:clamp(26px,3vw,36px);margin:12px 0 14px;}
+  .sec-head p{color:var(--ink-soft);font-size:15.5px;margin:0;}
+
+  /* ---------- LIBRARY GRID ---------- */
+  .lib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  .lib-card{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:4px;
+    padding:22px;box-shadow:6px 6px 0 var(--shadow-soft);
+  }
+  .lib-card .pillar{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ib-red);font-weight:700;}
+  .lib-card h3{font-size:17.5px;margin:8px 0 10px;}
+  .lib-card .count{font-size:26px;font-weight:700;font-family:ui-monospace,monospace;}
+  .lib-card .count small{font-size:12px;font-weight:500;color:var(--ink-soft);font-family:-apple-system,sans-serif;}
+  .lib-bar{height:5px;background:var(--line);border-radius:3px;margin-top:14px;overflow:hidden;}
+  .lib-bar i{display:block;height:100%;background:var(--ib-red);border-radius:3px;}
+  .lib-card .reuse{margin-top:10px;font-size:11.5px;color:var(--ink-soft);}
+  .lib-card .reuse b{color:var(--ink);}
+
+  .lib-more{
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;
+    border:1.5px dashed var(--line-strong);border-radius:4px;padding:22px;color:var(--ink-soft);
+    font-size:13px;text-align:center;
+  }
+  .lib-more b{color:var(--ink);font-size:22px;font-family:ui-monospace,monospace;}
+
+  /* ---------- BUSINESS PROCESS COVERAGE ---------- */
+  .proc-list{display:flex;flex-direction:column;gap:14px;}
+  .proc-row{
+    display:grid;grid-template-columns:220px 1fr 90px;gap:18px;align-items:center;
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:4px;
+    padding:16px 20px;
+  }
+  .proc-name{font-size:14px;font-weight:700;}
+  .proc-name small{display:block;font-weight:400;color:var(--ink-soft);font-size:11.5px;margin-top:2px;}
+  .proc-track{height:9px;background:var(--line);border-radius:5px;overflow:hidden;position:relative;}
+  .proc-fill{height:100%;background:linear-gradient(90deg,var(--ib-red-dark),var(--ib-red));border-radius:5px;}
+  .proc-pct{font-family:ui-monospace,monospace;font-size:14px;font-weight:700;text-align:right;color:var(--ib-red);}
+  .proc-legend{display:flex;gap:24px;margin-top:20px;font-size:12px;color:var(--ink-soft);flex-wrap:wrap;}
+  .proc-legend span{display:inline-flex;align-items:center;gap:6px;}
+  .proc-legend i{width:9px;height:9px;border-radius:50%;background:var(--ib-red);display:inline-block;}
+
+  /* ---------- POSITIONING NOTE ---------- */
+  .positioning{
+    display:flex;gap:16px;align-items:flex-start;
+    background:var(--pill-bg);border:1px solid var(--ib-red-soft);border-radius:4px;
+    padding:20px 24px;margin-top:36px;
+  }
+  :root[data-theme="dark"] .positioning{border-color:#5c1c28;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .positioning{border-color:#5c1c28;}}
+  .positioning .mark{font-size:18px;flex-shrink:0;color:var(--ib-red);}
+  .positioning p{margin:0;font-size:13px;color:var(--ink-soft);line-height:1.6;}
+  .positioning b{color:var(--ink);}
+
+  /* ---------- IMPACT / EFFORTS SAVED ---------- */
+  .impact{background:var(--ib-charcoal);color:#f4eeef;border-radius:4px;padding:52px 48px;position:relative;overflow:hidden;}
+  .impact::before{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 90% -10%, rgba(234,27,61,.28), transparent 55%);
+    pointer-events:none;
+  }
+  .impact-head{max-width:560px;position:relative;}
+  .impact-head .eyebrow{color:#ff8fa1;}
+  .impact-head h2{color:#fff;font-size:clamp(24px,2.6vw,32px);margin:12px 0 12px;}
+  .impact-head p{color:#c9c1c4;font-size:14.5px;margin:0;}
+  .impact-cards{
+    position:relative;margin-top:40px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:rgba(255,255,255,.12);border-radius:4px;overflow:hidden;
+  }
+  .impact-card{background:#242229;padding:28px 26px;}
+  .impact-card .big{font-size:38px;font-weight:700;font-family:ui-monospace,monospace;color:#fff;}
+  .impact-card .big small{font-size:16px;color:#ff8fa1;}
+  .impact-card .cap{font-size:12.5px;color:#a89ea2;margin-top:8px;line-height:1.5;}
+  .impact-foot{position:relative;margin-top:22px;font-size:11.5px;color:#8a8086;}
+
+  /* ---------- CASE STRIP: quarterly release ---------- */
+  .release-panel{
+    display:grid;grid-template-columns:1fr 1fr;gap:0;
+    border:1px solid var(--line);border-radius:4px;overflow:hidden;
+    box-shadow:8px 8px 0 var(--shadow-soft);
+  }
+  .release-col{padding:32px;background:var(--bg-raised);}
+  .release-col + .release-col{border-left:1px solid var(--line);}
+  .release-col .tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    padding:4px 10px;border-radius:20px;margin-bottom:14px;
+  }
+  .tag-before{background:var(--pill-bg);color:var(--ib-red);}
+  .tag-after{background:#e4f7ec;color:#1f8a52;}
+  :root[data-theme="dark"] .tag-after{background:#123322;color:#5fd493;}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag-after{background:#123322;color:#5fd493;}}
+  .release-col ul{margin:0;padding:0;list-style:none;}
+  .release-col li{
+    display:flex;justify-content:space-between;gap:12px;
+    padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px;
+  }
+  .release-col li:last-child{border-bottom:none;}
+  .release-col li span:last-child{font-family:ui-monospace,monospace;color:var(--ink-soft);white-space:nowrap;}
+  .release-total{margin-top:16px;padding-top:14px;border-top:1.5px solid var(--line-strong);display:flex;justify-content:space-between;font-weight:700;font-size:15px;}
+  .release-total .mono{color:var(--ib-red);}
+  .tag-after ~ * .release-total .mono{color:#1f8a52;}
+
+  /* ---------- FEATURES ---------- */
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .feat{background:var(--bg-raised);border:1px solid var(--line);border-radius:4px;padding:22px;}
+  .feat .ico{
+    width:36px;height:36px;border-radius:6px;background:var(--pill-bg);color:var(--ib-red);
+    display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px;
+  }
+  .feat h4{margin:0 0 7px;font-size:14.5px;}
+  .feat p{margin:0;font-size:12.5px;color:var(--ink-soft);line-height:1.55;}
+
+  /* ---------- TESTING PHASES ---------- */
+  .phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .phase-card{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:4px;
+    padding:28px;box-shadow:6px 6px 0 var(--shadow-soft);position:relative;
+  }
+  .phase-card .stage{
+    font-family:ui-monospace,monospace;font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:var(--ib-red);text-transform:uppercase;margin-bottom:10px;display:block;
+  }
+  .phase-card h3{font-size:19px;margin:0 0 10px;}
+  .phase-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;margin:0 0 16px;}
+  .phase-card .powered{
+    display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft);
+    padding-top:14px;border-top:1px dashed var(--line);
+  }
+  .phase-card .powered b{color:var(--ib-red);}
+  .phase-num{
+    position:absolute;top:24px;right:26px;font-family:ui-monospace,monospace;
+    font-size:12px;color:var(--line-strong);font-weight:700;
+  }
+
+  /* ---------- ADOPTION ---------- */
+  .adopt{
+    display:grid;grid-template-columns:0.9fr 1.1fr;gap:48px;align-items:center;
+  }
+  .adopt-steps{display:flex;flex-direction:column;gap:0;}
+  .adopt-step{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);}
+  .adopt-step:last-child{border-bottom:none;}
+  .adopt-step .n{
+    font-family:ui-monospace,monospace;font-weight:800;font-size:13px;color:var(--ib-red);
+    width:26px;flex-shrink:0;
+  }
+  .adopt-step h4{margin:0 0 5px;font-size:14.5px;}
+  .adopt-step p{margin:0;font-size:13px;color:var(--ink-soft);}
+
+  .adopt-visual{
+    background:var(--bg-raised);border:1px solid var(--line);border-radius:4px;
+    box-shadow:8px 8px 0 var(--shadow-soft);padding:26px;
+  }
+  .timeline{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:8px;}
+  .tl-bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;justify-content:flex-end;height:100%;}
+  .tl-fill{width:100%;border-radius:3px 3px 0 0;background:var(--line-strong);position:relative;}
+  .tl-bar.hot .tl-fill{background:var(--ib-red);}
+  .tl-val{font-size:11px;font-family:ui-monospace,monospace;color:var(--ink-soft);}
+  .tl-bar.hot .tl-val{color:var(--ib-red);font-weight:700;}
+  .tl-lbl{font-size:10.5px;color:var(--ink-soft);text-align:center;}
+  .adopt-visual-cap{margin-top:16px;font-size:12px;color:var(--ink-soft);text-align:center;}
+
+  /* ---------- CTA FOOT ---------- */
+  .cta-band{
+    text-align:center;padding:70px 32px;border-top:1px solid var(--line);
+  }
+  .cta-band h2{font-size:clamp(24px,3vw,34px);margin:0 0 14px;}
+  .cta-band p{color:var(--ink-soft);margin:0 0 28px;}
+
+  footer{
+    border-top:1px solid var(--line);padding:26px 32px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:12px;color:var(--ink-soft);
+  }
+
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr;}
+    .stat-grid{grid-template-columns:repeat(2,1fr);}
+    .stat{border-bottom:1px solid var(--line);}
+    .lib-grid{grid-template-columns:1fr 1fr;}
+    .impact-cards{grid-template-columns:1fr;}
+    .release-panel{grid-template-columns:1fr;}
+    .release-col + .release-col{border-left:none;border-top:1px solid var(--line);}
+    .feat-grid{grid-template-columns:1fr 1fr;}
+    .phase-grid{grid-template-columns:1fr;}
+    .adopt{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+  }
+</style>
+
+<nav>
+  <a href="/" class="brand" style="text-decoration:none;"><span class="brand-mark">IB</span> InfoBeans <span style="color:var(--ink-soft);font-weight:400;">| Fusion Automation</span></a>
+  <div class="navlinks">
+    <a href="#phases">Testing Phases</a>
+    <a href="#library">Regression Suite</a>
+    <a href="#release">Quarterly Updates</a>
+    <a href="#adopt">Adoption</a>
+  </div>
+  <a href="/app" class="nav-cta" style="text-decoration:none;display:inline-block;">Open the Portal</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Test Automation Platform · Oracle Fusion Cloud</span>
+      <h1 class="display">One automated test library, running through <em>every</em> phase of your Fusion program.</h1>
+      <p class="lede">Quarterly release regression. SIT. End-to-end business process testing. UAT. Same
+        underlying library every time — your client's real scenarios matched against hundreds of
+        validated cases, gaps filled by AI, everything cleared by an SME before it counts as coverage.
+        Each phase gets faster because the one before it already built the foundation.</p>
+      <div class="hero-ctas">
+        <a href="#phases" class="btn-primary" style="text-decoration:none;display:inline-block;">See How Each Phase Works →</a>
+        <a href="/app" class="btn-ghost" style="text-decoration:none;display:inline-block;">Try It Live</a>
+      </div>
+      <div class="hero-note">No sales deck required — we'll match a real client scenario against the library, live.</div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-card-head">
+        <span class="eyebrow" style="color:var(--ink-soft);"><span class="dot"></span>LIVE PIPELINE</span>
+        <span class="mono" style="font-size:11px;color:var(--ink-soft);">run_id · 5a1c3fe7</span>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-num">1</div>
+        <div><h4>Upload FDD / TDD</h4><p>Foundation design or discovery transcript, any Oracle module</p></div>
+        <div class="pipeline-tag">3 sections</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-num">2</div>
+        <div><h4>AI extracts requirements</h4><p>Business processes, FRs, integrations, named variants</p></div>
+        <div class="pipeline-tag">5 FRs found</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-num">3</div>
+        <div><h4>Match against the library</h4><p>Reuse validated cases instead of regenerating from scratch</p></div>
+        <div class="pipeline-tag mono" style="color:var(--ib-red);font-weight:700;">133 matched</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-num">4</div>
+        <div><h4>Generate the gaps</h4><p>Only what's genuinely new gets a fresh AI pass</p></div>
+        <div class="pipeline-tag">14 new</div>
+      </div>
+      <div class="pipeline-step">
+        <div class="pipeline-num">5</div>
+        <div><h4>SME review queue</h4><p>Every AI-authored case gated before it counts as validated</p></div>
+        <div class="pipeline-tag">→ Excel / Word</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stat-strip">
+  <div class="stat-grid">
+    <div class="stat"><div class="num"><span>51</span></div><div class="lbl">Canonical Oracle Fusion modules mapped</div></div>
+    <div class="stat"><div class="num"><span>2.1×</span></div><div class="lbl">Faster generation, measured live</div></div>
+    <div class="stat"><div class="num"><span>4</span></div><div class="lbl">Testing phases covered by one matched library</div></div>
+    <div class="stat"><div class="num"><span>SME</span></div><div class="lbl">Reviewed before any case counts as coverage</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<section id="phases">
+  <div class="sec-head">
+    <span class="eyebrow">Where Automation Fits</span>
+    <h2 class="display">Every phase, powered by the same matched library.</h2>
+    <p>Testing an Oracle Fusion program isn't one event — it's release regression, integration testing,
+      full process walkthroughs, and business sign-off, over and over across the program lifecycle.
+      The platform plugs into all four the same way: match the client's real scenarios against what's
+      already validated, generate only the gaps, route through SME review.</p>
+  </div>
+  <div class="phase-grid">
+    <div class="phase-card">
+      <span class="phase-num">01</span>
+      <span class="stage">Quarterly Release Regression</span>
+      <h3>Stay current every time Oracle ships.</h3>
+      <p>Release notes go in, a severity-rated impact list comes out, and the regression plan is
+        auto-drafted from the library — so testing effort goes to what actually changed, not a full
+        re-run of everything.</p>
+      <div class="powered">Powered by: <b>Release Impact Analyzer</b> + the matched regression suite</div>
+    </div>
+    <div class="phase-card">
+      <span class="phase-num">02</span>
+      <span class="stage">System Integration Testing</span>
+      <h3>Cross-module and cross-system, covered by default.</h3>
+      <p>Every integration touchpoint documented in the design — inbound, outbound, cross-module
+        dependencies — is extracted automatically and matched against existing integration test cases
+        before anything new is written.</p>
+      <div class="powered">Powered by: <b>requirement extraction</b> + integration-aware matching</div>
+    </div>
+    <div class="phase-card">
+      <span class="phase-num">03</span>
+      <span class="stage">End-to-End Testing</span>
+      <h3>Whole business processes, not isolated screens.</h3>
+      <p>Coverage is tracked against real Fusion processes — Order to Cash, Procure to Pay, Record to
+        Report, Hire to Retire — so a gap shows up as a process gap, not a stray row in a spreadsheet.</p>
+      <div class="powered">Powered by: <b>business-process coverage tracking</b> across the full library</div>
+    </div>
+    <div class="phase-card">
+      <span class="phase-num">04</span>
+      <span class="stage">UAT</span>
+      <h3>Scripts your business users can actually run.</h3>
+      <p>When a client's discovery docs already describe explicit test scenarios, they're pulled close
+        to verbatim — not paraphrased into something generic — so UAT scripts reflect the exact
+        language the business signed off on.</p>
+      <div class="powered">Powered by: <b>explicit scenario extraction</b> + client-scenario matching</div>
+    </div>
+  </div>
+</section>
+
+<section id="library">
+  <div class="sec-head">
+    <span class="eyebrow">The Regression Suite</span>
+    <h2 class="display">The library every phase above draws from.</h2>
+    <p>Every generated and SME-approved test case is retained. A new client's scenarios — their
+      specific configuration, their process variants — get matched against this library first, on
+      every phase, from the first regression cycle through UAT sign-off. A module we've already
+      covered means that client inherits real coverage on day one, not a blank test plan.</p>
+  </div>
+  <div class="lib-grid">
+    <div class="lib-card">
+      <div class="pillar">SCM · Inventory</div>
+      <h3>Inventory Management</h3>
+      <div class="count">133 <small>validated cases</small></div>
+      <div class="lib-bar"><i style="width:92%"></i></div>
+      <div class="reuse">Typical reuse on a new client: <b>~80–90%</b></div>
+    </div>
+    <div class="lib-card">
+      <div class="pillar">SCM · Order to Cash</div>
+      <h3>Order Management</h3>
+      <div class="count">96 <small>validated cases</small></div>
+      <div class="lib-bar"><i style="width:74%"></i></div>
+      <div class="reuse">Typical reuse on a new client: <b>~65–75%</b></div>
+    </div>
+    <div class="lib-card">
+      <div class="pillar">Financials</div>
+      <h3>Accounts Payable</h3>
+      <div class="count">88 <small>validated cases</small></div>
+      <div class="lib-bar"><i style="width:70%"></i></div>
+      <div class="reuse">Typical reuse on a new client: <b>~60–70%</b></div>
+    </div>
+    <div class="lib-card">
+      <div class="pillar">Financials</div>
+      <h3>General Ledger</h3>
+      <div class="count">61 <small>validated cases</small></div>
+      <div class="lib-bar"><i style="width:55%"></i></div>
+      <div class="reuse">Typical reuse on a new client: <b>~50–60%</b></div>
+    </div>
+    <div class="lib-card">
+      <div class="pillar">SCM · Source to Pay</div>
+      <h3>Procurement</h3>
+      <div class="count">54 <small>validated cases</small></div>
+      <div class="lib-bar"><i style="width:48%"></i></div>
+      <div class="reuse">Typical reuse on a new client: <b>~45–55%</b></div>
+    </div>
+    <div class="lib-more">
+      <b>+45</b>
+      remaining modules across HCM, Financials &amp; SCM — growing with every engagement
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="sec-head">
+    <span class="eyebrow">Business Process Coverage</span>
+    <h2 class="display">Tested end-to-end, not screen-by-screen.</h2>
+    <p>Regression coverage is tracked against the actual Oracle business process, not a flat pile of
+      test cases — so a coverage gap in "Procure to Pay" is visible as a process gap, not buried in a
+      spreadsheet of 400 individual rows.</p>
+  </div>
+  <div class="proc-list">
+    <div class="proc-row">
+      <div class="proc-name">Order to Cash<small>Order Mgmt · Receivables · Shipping</small></div>
+      <div class="proc-track"><div class="proc-fill" style="width:78%"></div></div>
+      <div class="proc-pct">78%</div>
+    </div>
+    <div class="proc-row">
+      <div class="proc-name">Procure to Pay<small>Procurement · Payables · Inventory</small></div>
+      <div class="proc-track"><div class="proc-fill" style="width:65%"></div></div>
+      <div class="proc-pct">65%</div>
+    </div>
+    <div class="proc-row">
+      <div class="proc-name">Record to Report<small>General Ledger · Fixed Assets · Close</small></div>
+      <div class="proc-track"><div class="proc-fill" style="width:58%"></div></div>
+      <div class="proc-pct">58%</div>
+    </div>
+    <div class="proc-row">
+      <div class="proc-name">Hire to Retire<small>Core HR · Payroll · Talent</small></div>
+      <div class="proc-track"><div class="proc-fill" style="width:41%"></div></div>
+      <div class="proc-pct">41%</div>
+    </div>
+  </div>
+  <div class="proc-legend"><span><i></i>% of process steps with a validated, SME-approved test case</span></div>
+
+  <div class="positioning">
+    <span class="mark">◆</span>
+    <p><b>What this platform is:</b> AI-assisted test design and release intelligence — it builds and
+      maintains the regression suite, prioritizes what to test by risk, and tells you exactly what an
+      Oracle update touches. <b>What it isn't:</b> a script-execution engine. Output is structured,
+      traceable test cases (steps, data, expected results) that feed whatever execution tool — manual,
+      OATS, Selenium, or your existing suite — you already run.</p>
+  </div>
+</section>
+
+<section id="impact">
+  <div class="impact">
+    <div class="impact-head">
+      <span class="eyebrow">Efforts Saved</span>
+      <h2 class="display">Where every testing phase actually gets faster.</h2>
+      <p>Three places in a real testing cycle where manual authorship is the bottleneck, and where a
+        library-first, AI-assisted approach measurably shortens it.</p>
+    </div>
+    <div class="impact-cards">
+      <div class="impact-card">
+        <div class="big">~70<small>%</small></div>
+        <div class="cap">Fewer net-new test cases to author by hand, once a module has an established
+          library — the platform reuses and adapts before it generates fresh.</div>
+      </div>
+      <div class="impact-card">
+        <div class="big">2.1<small>×</small></div>
+        <div class="cap">Faster AI generation pass, measured live — concurrent chunk dispatch across
+          independent requirement groups instead of one call at a time.</div>
+      </div>
+      <div class="impact-card">
+        <div class="big">4<small>-tier</small></div>
+        <div class="cap">Severity calibration on every flagged release change — Critical, High, Medium,
+          Low — so testing effort goes where Oracle actually changed behavior, not everywhere at once.</div>
+      </div>
+    </div>
+    <div class="impact-foot">Figures reflect internal platform benchmarks on representative Fusion
+      SCM/Financials modules; actual reuse rate depends on client-specific configuration overlap.</div>
+  </div>
+</section>
+
+<section id="release">
+  <div class="sec-head">
+    <span class="eyebrow">Quarterly Release Verification</span>
+    <h2 class="display">Every Oracle quarterly update, covered — without a manual re-read.</h2>
+    <p>Oracle ships a new Fusion release every quarter. Release Impact Analyzer reads the release notes,
+      flags what's actually changed for your configuration, and hands the regression list straight to
+      the test generator — instead of a consultant re-reading 150 pages of readiness docs.</p>
+  </div>
+  <div class="release-panel">
+    <div class="release-col">
+      <span class="tag tag-before">Manual process</span>
+      <ul>
+        <li><span>Read release readiness docs</span><span>~1–2 days</span></li>
+        <li><span>Identify impacted modules</span><span>~1 day</span></li>
+        <li><span>Draft regression test plan</span><span>~2–3 days</span></li>
+        <li><span>Cross-check breaking changes</span><span>~1 day</span></li>
+      </ul>
+      <div class="release-total">Typical cycle <span class="mono">5–7 days</span></div>
+    </div>
+    <div class="release-col">
+      <span class="tag tag-after">AI-assisted</span>
+      <ul>
+        <li><span>Ingest release notes automatically</span><span>minutes</span></li>
+        <li><span>AI flags impacted modules + severity</span><span>~10 min</span></li>
+        <li><span>Auto-drafted regression test plan</span><span>~30 min</span></li>
+        <li><span>SME review of flagged changes</span><span>~2–4 hrs</span></li>
+      </ul>
+      <div class="release-total">Typical cycle <span class="mono" style="color:#1f8a52;">&lt; 1 day</span></div>
+    </div>
+  </div>
+  <div class="positioning" style="margin-top:24px;">
+    <span class="mark">▲</span>
+    <p><b>Risk-based, not exhaustive.</b> Every flagged change gets a severity rating — Critical, High,
+      Medium, Low — calibrated against real breaking-change signals, not just keyword matching. Testing
+      effort goes where Oracle actually changed behavior, so a cosmetic UI update doesn't consume the
+      same regression budget as a validation-rule change on Payables.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <span class="eyebrow">Also In The Platform</span>
+    <h2 class="display" style="font-size:24px;">Supporting capabilities that feed the same library.</h2>
+    <p>Config workbook validation catches setup gaps before they become test failures. Discovery
+      transcripts can be turned into a structured design doc when a client doesn't have one yet. Neither
+      is the point of the platform — both just mean fewer manual steps before automation can start.</p>
+  </div>
+</section>
+
+<section id="adopt">
+  <div class="adopt">
+    <div>
+      <span class="eyebrow">Quick Adoption</span>
+      <h2 class="display" style="font-size:28px;margin:12px 0 20px;">From kickoff to first coverage report.</h2>
+      <div class="adopt-steps">
+        <div class="adopt-step">
+          <div class="n">01</div>
+          <div><h4>Point us at the FDDs</h4><p>Existing design docs, workshop transcripts, or config workbooks — whatever the client already has.</p></div>
+        </div>
+        <div class="adopt-step">
+          <div class="n">02</div>
+          <div><h4>Library match runs automatically</h4><p>Every requirement is checked against validated cases before anything new is generated.</p></div>
+        </div>
+        <div class="adopt-step">
+          <div class="n">03</div>
+          <div><h4>SME reviews only the gaps</h4><p>Reviewers spend time on what's genuinely new, not re-approving what's already proven.</p></div>
+        </div>
+        <div class="adopt-step">
+          <div class="n">04</div>
+          <div><h4>Export and go</h4><p>Excel, Word, and JSON output, traceable back to the source requirement.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="adopt-visual">
+      <span class="eyebrow" style="color:var(--ink-soft);">WEEK-BY-WEEK · NEW CLIENT ONBOARDING</span>
+      <div class="timeline">
+        <div class="tl-bar"><span class="tl-val">40h</span><div class="tl-fill" style="height:100%;"></div><span class="tl-lbl">Wk 1<br>Manual-only baseline</span></div>
+        <div class="tl-bar hot"><span class="tl-val">14h</span><div class="tl-fill" style="height:35%;"></div><span class="tl-lbl">Wk 1<br>AI-assisted</span></div>
+        <div class="tl-bar"><span class="tl-val">32h</span><div class="tl-fill" style="height:80%;"></div><span class="tl-lbl">Wk 2<br>Manual-only</span></div>
+        <div class="tl-bar hot"><span class="tl-val">9h</span><div class="tl-fill" style="height:22%;"></div><span class="tl-lbl">Wk 2<br>AI-assisted</span></div>
+        <div class="tl-bar"><span class="tl-val">28h</span><div class="tl-fill" style="height:70%;"></div><span class="tl-lbl">Wk 3<br>Manual-only</span></div>
+        <div class="tl-bar hot"><span class="tl-val">6h</span><div class="tl-fill" style="height:15%;"></div><span class="tl-lbl">Wk 3<br>AI-assisted</span></div>
+      </div>
+      <div class="adopt-visual-cap">Illustrative authoring hours per week, first month of a new client engagement.</div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="cta-band">
+  <h2 class="display">Bring your next Fusion engagement a library, not a blank page.</h2>
+  <p>We'll run one of your real FDDs through the platform, live, in under an hour.</p>
+  <a href="/app" class="btn-primary" style="text-decoration:none;display:inline-block;">Try It Live →</a>
+</div>
+
+<footer>
+  <div>InfoBeans · Oracle Fusion AI Engineering Platform</div>
+  <div>AI-assisted · SME-reviewed · Built for quick client adoption</div>
+</footer>
+
+</html>

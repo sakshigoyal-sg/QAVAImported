@@ -299,6 +299,28 @@ async def init_db() -> None:
         except Exception:
             pass
 
+        # Safe migration: session_type discriminator lets copilot_chat_sessions
+        # host both the existing RAG Q&A copilot ('qa', the default — every
+        # existing/future row from that flow is unaffected) and the new
+        # conversational test-gen chat ('test_gen'), reusing the same
+        # session-list/history/feedback plumbing instead of forking new tables.
+        try:
+            await conn.execute("ALTER TABLE copilot_chat_sessions ADD COLUMN session_type TEXT NOT NULL DEFAULT 'qa'")
+            await conn.commit()
+        except Exception:
+            pass
+
+        # Safe migration: payload_json is a generic structured-data column for
+        # a chat message — the existing sources_json/nav_steps_json columns
+        # are RAG-Q&A-specific (citations, navigation breadcrumbs). The test-gen
+        # chat stores its extracted requirement inventory and generated test
+        # cases here instead, keyed by a "kind" field in the JSON itself.
+        try:
+            await conn.execute("ALTER TABLE copilot_chat_messages ADD COLUMN payload_json TEXT NOT NULL DEFAULT 'null'")
+            await conn.commit()
+        except Exception:
+            pass
+
         # Ensure first registered user is super_admin
         await conn.execute("""
             UPDATE users SET role = 'super_admin' WHERE id = (SELECT MIN(id) FROM users) AND role = 'user'
@@ -437,6 +459,24 @@ async def upsert_job(job, user_id: int) -> None:
             await conn.commit()
     except Exception as e:
         logger.warning("upsert_job failed for %s: %s", getattr(job, "job_id", "?"), e)
+
+
+async def get_job_by_id(job_id: str) -> Optional[dict]:
+    """Look up a single persisted job by ID — the durable counterpart to the
+    in-memory JOB_STORE (app.py). Needed because JOB_STORE is wiped on every
+    server restart, but a completed job's output paths are already durably
+    stored here via upsert_job() and the actual files still exist on disk;
+    without this, /download/{job_id} 404s on any job older than the current
+    process even though nothing about the job or file actually changed."""
+    async with aiosqlite.connect(DB_PATH) as conn:
+        conn.row_factory = aiosqlite.Row
+        async with conn.execute("""
+            SELECT job_id, user_id, job_type, status, output_excel_path,
+                   output_json_path, output_word_path, output_pdf_path
+            FROM job_history WHERE job_id = ?
+        """, (job_id,)) as cur:
+            row = await cur.fetchone()
+    return dict(row) if row else None
 
 
 async def get_all_activity(limit: int = 200, job_type: str = "") -> list:
@@ -889,25 +929,29 @@ async def get_project(project_id: int, user_id: int) -> Optional[dict]:
 
 # ── Copilot: chat operations ──────────────────────────────────────────────────
 
-async def create_chat_session(user_id: int, project_id: Optional[int], title: str = "New Conversation") -> dict:
+async def create_chat_session(user_id: int, project_id: Optional[int], title: str = "New Conversation",
+                               session_type: str = "qa") -> dict:
     now = time.time()
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
-            "INSERT INTO copilot_chat_sessions (user_id, project_id, title, created_at, updated_at) VALUES (?,?,?,?,?)",
-            (user_id, project_id, title, now, now)
+            "INSERT INTO copilot_chat_sessions (user_id, project_id, title, session_type, created_at, updated_at) VALUES (?,?,?,?,?,?)",
+            (user_id, project_id, title, session_type, now, now)
         )
         await conn.commit()
-        return {"id": cur.lastrowid, "title": title, "created_at": now}
+        return {"id": cur.lastrowid, "title": title, "session_type": session_type, "created_at": now}
 
 
-async def get_chat_sessions(user_id: int, limit: int = 50) -> list:
+async def get_chat_sessions(user_id: int, limit: int = 50, session_type: Optional[str] = None) -> list:
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
-        async with conn.execute(
-            "SELECT * FROM copilot_chat_sessions WHERE user_id=? ORDER BY updated_at DESC LIMIT ?",
-            (user_id, limit)
-        ) as cur:
+        if session_type:
+            query = "SELECT * FROM copilot_chat_sessions WHERE user_id=? AND session_type=? ORDER BY updated_at DESC LIMIT ?"
+            params = (user_id, session_type, limit)
+        else:
+            query = "SELECT * FROM copilot_chat_sessions WHERE user_id=? ORDER BY updated_at DESC LIMIT ?"
+            params = (user_id, limit)
+        async with conn.execute(query, params) as cur:
             return [dict(r) for r in await cur.fetchall()]
 
 
@@ -924,28 +968,30 @@ async def get_chat_messages(session_id: int, limit: int = 100) -> list:
                 d = dict(r)
                 d["sources"] = json.loads(d.get("sources_json") or "[]")
                 d["navigation_steps"] = json.loads(d.get("nav_steps_json") or "null")
+                d["payload"] = json.loads(d.get("payload_json") or "null")
                 result.append(d)
             return result
 
 
 async def save_chat_message(session_id: int, role: str, content: str,
-                             sources: list = None, nav_steps=None, user_role: str = "user") -> dict:
+                             sources: list = None, nav_steps=None, user_role: str = "user",
+                             payload: dict = None) -> dict:
     now = time.time()
     async with aiosqlite.connect(DB_PATH) as conn:
         conn.row_factory = aiosqlite.Row
         cur = await conn.execute(
             """INSERT INTO copilot_chat_messages
-               (session_id, role, content, sources_json, nav_steps_json, user_role, created_at)
-               VALUES (?,?,?,?,?,?,?)""",
+               (session_id, role, content, sources_json, nav_steps_json, payload_json, user_role, created_at)
+               VALUES (?,?,?,?,?,?,?,?)""",
             (session_id, role, content,
-             json.dumps(sources or []), json.dumps(nav_steps), user_role, now)
+             json.dumps(sources or []), json.dumps(nav_steps), json.dumps(payload), user_role, now)
         )
         await conn.execute(
             "UPDATE copilot_chat_sessions SET updated_at=?, title=CASE WHEN title='New Conversation' THEN ? ELSE title END WHERE id=?",
             (now, content[:60] + ("\u2026" if len(content) > 60 else ""), session_id)
         )
         await conn.commit()
-        return {"id": cur.lastrowid, "role": role, "content": content, "created_at": now}
+        return {"id": cur.lastrowid, "role": role, "content": content, "payload": payload, "created_at": now}
 
 
 async def update_message_feedback(message_id: int, feedback: str) -> None:

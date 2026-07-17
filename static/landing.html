@@ -122,14 +122,17 @@
 
     /* ══════════════════════ HERO ══════════════════════ */
     .hero {
-      padding: 96px 40px 80px;
-      max-width: 1200px;
+      padding: 64px 40px 56px;
+      max-width: 780px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 60px;
+      grid-template-columns: 1fr;
+      gap: 28px;
       align-items: center;
+      text-align: center;
     }
+    .hero-actions { justify-content: center; }
+    .hero-trust { justify-content: center; }
     .hero-eyebrow {
       display: inline-flex;
       align-items: center;
@@ -160,7 +163,7 @@
       font-weight: 300;
       color: var(--text-2);
       line-height: 1.7;
-      max-width: 480px;
+      max-width: 640px;
       margin-bottom: 32px;
     }
     .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -366,11 +369,11 @@
       margin-bottom: 16px;
     }
     .logos-row {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, auto);
       align-items: center;
       justify-content: center;
-      gap: 40px;
-      flex-wrap: wrap;
+      gap: 16px 40px;
     }
     .logo-item {
       font-size: 13px;
@@ -407,7 +410,7 @@
       font-size: 15px;
       font-weight: 300;
       color: var(--text-2);
-      max-width: 560px;
+      max-width: 720px;
       line-height: 1.7;
       margin-bottom: 48px;
     }
@@ -686,6 +689,30 @@
     }
     .stat-label { font-size: 13px; font-weight: 300; opacity: .8; }
 
+    /* ══════════════════════ EFFORT SAVINGS ══════════════════════ */
+    .savings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 8px;
+    }
+    .savings-card {
+      background: var(--pure-white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      text-align: center;
+    }
+    .savings-num {
+      font-size: 44px;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .savings-label { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.5; }
+
     /* ══════════════════════ TESTIMONIALS ══════════════════════ */
     .testimonials-scroll-wrap {
       position: relative;
@@ -880,6 +907,7 @@
       section             { padding: 56px 20px; }
       .nav                { padding: 0 20px; }
       .logos-strip, .stats-band, .cta-band { padding: 40px 20px; }
+      .logos-row          { grid-template-columns: repeat(2, auto); }
     }
   </style>
 </head>
@@ -921,12 +949,10 @@
   </div>
   <ul class="nav-links">
     <li><a href="#features">Features</a></li>
-    <li><a href="#copilot">Copilot</a></li>
+    <li><a href="/automation">Test Automation</a></li>
     <li><a href="#how-it-works">How It Works</a></li>
-    <li><a href="#testimonials">Customers</a></li>
   </ul>
   <div class="nav-cta">
-    <a href="/v2" style="font-size:11px;border:1px solid rgba(255,255,255,.25);padding:5px 12px;border-radius:2px;color:rgba(255,255,255,.6);white-space:nowrap;">Oracle AI V2 &rarr;</a>
     <a href="/app" class="btn btn-outline">Sign In</a>
     <a href="/app" class="btn btn-red">Get Started</a>
   </div>
@@ -940,102 +966,16 @@
     <div class="hero-content">
       <div class="hero-eyebrow">
         <span></span>
-        Built for Oracle Fusion Implementations
+        AI-Assisted Testing &amp; Delivery Platform
       </div>
       <h1 class="hero-title">
-        Built for<br><strong>Oracle Fusion</strong><br>implementation teams
+        Built for <strong>Oracle Fusion</strong> implementation teams
       </h1>
       <p class="hero-sub">
-        Generate test cases, analyse release impacts, review configurations, and get instant implementation guidance. One platform built for Oracle Fusion professionals.
+        Generate test cases, analyse quarterly release impacts, review configurations, and get instant implementation guidance — one platform covering the full delivery lifecycle, from design workshop to UAT sign-off.
       </p>
       <div class="hero-actions">
-        <a href="/app" class="btn btn-red">Start for Free &rarr;</a>
-        <a href="#features" class="btn btn-outline">Explore Features</a>
-      </div>
-      <div class="hero-trust">
-        <span class="hero-trust-label">Trusted across</span>
-        <span class="trust-pill">🏭 Manufacturing</span>
-        <span class="trust-pill">🏥 Healthcare</span>
-        <span class="trust-pill">🏦 Financial Services</span>
-        <span class="trust-pill">🏛️ Public Sector</span>
-      </div>
-    </div>
-
-    <!-- Product mockup -->
-    <div class="hero-visual">
-      <div class="hero-float f1">
-        <div class="fi-dot"></div>
-        <div>
-          <div style="font-weight:600;font-size:13px">1,077 test scripts</div>
-          <div style="font-size:11px;color:var(--text-2)">generated in 4 min</div>
-        </div>
-      </div>
-      <div class="hero-screen">
-        <div class="screen-bar">
-          <div class="screen-dot r"></div>
-          <div class="screen-dot y"></div>
-          <div class="screen-dot g"></div>
-          <div class="screen-url">localhost:8000 | Oracle AI Assistant</div>
-        </div>
-        <div class="screen-body">
-          <div class="screen-sidebar">
-            <div class="screen-logo-area">
-              <div class="screen-logo-bar"></div>
-              <div class="screen-logo-sub"></div>
-            </div>
-            <div class="screen-nav-item active"><div class="screen-nav-dot"></div>Generate Test Cases</div>
-            <div class="screen-nav-item"><div class="screen-nav-dot"></div>Release Analysis</div>
-            <div class="screen-nav-item"><div class="screen-nav-dot"></div>Config Review</div>
-            <div class="screen-nav-item"><div class="screen-nav-dot"></div>FDD Generator</div>
-            <div class="screen-nav-item"><div class="screen-nav-dot"></div>Test Estimation</div>
-            <div class="screen-nav-item"><div class="screen-nav-dot"></div>Copilot</div>
-          </div>
-          <div class="screen-main">
-            <div class="screen-title-row">
-              <div class="screen-eyebrow">AI-Powered QA Automation</div>
-              <div class="screen-page-title">Generate Test Cases</div>
-            </div>
-            <div class="screen-card">
-              <div class="screen-card-label">AI Provider</div>
-              <div class="screen-provider-row">
-                <div class="screen-provider-chip active">Claude</div>
-                <div class="screen-provider-chip">GPT-4o</div>
-                <div class="screen-provider-chip">Groq</div>
-                <div class="screen-provider-chip">Oracle</div>
-              </div>
-            </div>
-            <div class="screen-card">
-              <div class="screen-drop">
-                <div class="screen-drop-icon">📄</div>
-                Drop your FDD, TDD or BRD here
-              </div>
-            </div>
-            <div class="screen-results">
-              <div class="screen-result-row">
-                <div class="screen-badge badge-green">PASS</div>
-                <span>AP Invoice Entry: 3-way match</span>
-                <div class="screen-bar-row"><div class="screen-bar-fill" style="width:92%"></div></div>
-              </div>
-              <div class="screen-result-row">
-                <div class="screen-badge badge-amber">REVIEW</div>
-                <span>GL Period Close: manual journals</span>
-                <div class="screen-bar-row"><div class="screen-bar-fill" style="width:68%"></div></div>
-              </div>
-              <div class="screen-result-row">
-                <div class="screen-badge badge-purple">NEW</div>
-                <span>HCM Payroll: absence accrual</span>
-                <div class="screen-bar-row"><div class="screen-bar-fill" style="width:55%"></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-float f2">
-        <div class="fi-num">8</div>
-        <div>
-          <div style="font-weight:600;font-size:12px">AI Providers</div>
-          <div style="font-size:11px;color:var(--text-2)">Claude · GPT-4o · Groq · more</div>
-        </div>
+        <a href="/app" class="btn btn-red">Book a Demo &rarr;</a>
       </div>
     </div>
   </div>
@@ -1045,7 +985,7 @@
      LOGOS
 ════════════════════════════════ -->
 <div class="logos-strip">
-  <div class="logos-strip-label">Deployed across industries</div>
+  <div class="logos-strip-label">Coverage across industries</div>
   <div class="logos-row">
     <span class="logo-item" style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:8px 16px;font-weight:500;color:var(--text);opacity:1;font-size:13px;gap:8px;">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1E3C78" stroke-width="2"><path d="M2 20h20M4 20V10l8-7 8 7v10"/><path d="M9 20v-5h6v5"/></svg>
@@ -1085,7 +1025,7 @@
 <!-- ════════════════════════════════
      FEATURES
 ════════════════════════════════ -->
-<section id="features">
+<section id="features" style="padding-top:48px;padding-bottom:32px">
   <div class="section-inner">
     <div class="section-eyebrow">Product Suite</div>
     <h2 class="section-title">Everything your Oracle team needs,<br><strong>in one platform</strong></h2>
@@ -1097,7 +1037,7 @@
         <div class="feature-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
         </div>
-        <div class="feature-title">AI Test Case Generator</div>
+        <div class="feature-title">Automated Test Case Generator</div>
         <div class="feature-desc">Upload any FDD, TDD, BRD or existing test document. Get complete, Oracle-specific SIT/UAT/E2E test scripts in minutes. Covers business rules, edge cases, and negative scenarios.</div>
         <span class="feature-badge fbadge-red">Core Tool</span>
       </div>
@@ -1152,56 +1092,25 @@
 </section>
 
 <!-- ════════════════════════════════
-     COPILOT HIGHLIGHT
+     EFFORT SAVINGS
 ════════════════════════════════ -->
-<section id="copilot" class="copilot-section">
-  <div class="copilot-inner section-inner">
-    <div>
-      <div class="copilot-eyebrow">New: Implementation Copilot</div>
-      <h2 class="copilot-title">Your always-on<br><strong>Oracle Fusion expert</strong></h2>
-      <p class="copilot-desc">The Copilot is a knowledge assistant trained on Oracle Fusion documentation, release notes, YouTube tutorials, and Redwood UI guides. Ask it anything, get authoritative answers instantly.</p>
-      <div class="copilot-bullets">
-        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>Navigation paths for Redwood and Classic UI, step by step</span></div>
-        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>Configuration setup for AP, AR, GL, HCM, SCM, PO and more</span></div>
-        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>Troubleshoot errors, rejections, and workflow blockages</span></div>
-        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>5 role modes: Finance User, Functional Consultant, Technical, PM, C-Suite</span></div>
-        <div class="copilot-bullet"><div class="copilot-bullet-dot"></div><span>Upload client documents for answers grounded in your project context</span></div>
+<section style="padding-top:16px;padding-bottom:32px">
+  <div class="section-inner">
+    <div class="section-eyebrow">Measurable Impact</div>
+    <h2 class="section-title">Effort saved at every stage of <strong>your programme</strong></h2>
+    <p class="section-sub">Benchmarks from Oracle Fusion implementation and support engagements running on the platform.</p>
+    <div class="savings-grid">
+      <div class="savings-card">
+        <div class="savings-num">70%</div>
+        <div class="savings-label">Implementation testing effort reduced</div>
       </div>
-      <a href="/app" class="btn btn-red" style="font-size:14px;padding:11px 28px">Try the Copilot &rarr;</a>
-    </div>
-    <div class="chat-mock">
-      <div class="chat-mock-header">
-        <div class="chat-mock-header-dot"></div>
-        Oracle Fusion Implementation Copilot &nbsp;·&nbsp; Functional Consultant mode
+      <div class="savings-card">
+        <div class="savings-num">60%</div>
+        <div class="savings-label">Quarterly release regression effort &amp; cost reduced</div>
       </div>
-      <div class="chat-messages">
-        <div class="chat-msg user">
-          <div class="chat-avatar user">S</div>
-          <div class="chat-bubble user">How do I navigate to Payables invoices in the Redwood UI?</div>
-        </div>
-        <div class="chat-msg">
-          <div class="chat-avatar ai">AI</div>
-          <div class="chat-bubble ai">
-            <strong style="color:rgba(255,255,255,.9)">Redwood Navigation Path:</strong><br>
-            1. Home<br>
-            2. Payables → Invoices → Manage Invoices<br><br>
-            In Redwood, the <em>Invoices</em> work area replaces the classic Payables dashboard. Use the <em>panel drawer</em> icon (top-left) to access your saved searches.
-          </div>
-        </div>
-        <div class="chat-msg user">
-          <div class="chat-avatar user">S</div>
-          <div class="chat-bubble user">What's the best practice for payment terms setup in AP?</div>
-        </div>
-        <div class="chat-msg">
-          <div class="chat-avatar ai">AI</div>
-          <div class="chat-bubble ai">Define payment terms at the <em>Supplier Site</em> level, not the supplier header, to allow different terms per operating unit. Standard Oracle best practice is to align terms with your cash flow policy…</div>
-        </div>
-      </div>
-      <div class="chat-input-row">
-        <div class="chat-input-mock">Ask anything about Oracle Fusion…</div>
-        <button class="chat-send-btn">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-        </button>
+      <div class="savings-card">
+        <div class="savings-num">65&ndash;75%</div>
+        <div class="savings-label">FDD creation effort reduced</div>
       </div>
     </div>
   </div>
@@ -1210,7 +1119,7 @@
 <!-- ════════════════════════════════
      HOW IT WORKS
 ════════════════════════════════ -->
-<section id="how-it-works">
+<section id="how-it-works" style="padding-top:24px">
   <div class="section-inner">
     <div class="section-eyebrow">Simple by Design</div>
     <h2 class="section-title">From document to<br><strong>delivery in minutes</strong></h2>
@@ -1227,8 +1136,8 @@
         <div class="step-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
         </div>
-        <div class="step-title">Choose your AI provider</div>
-        <div class="step-desc">Select from Claude, GPT-4o, Groq, Gemini, Oracle GenAI, and more. Use your own API key. Your data stays private.</div>
+        <div class="step-title">Matched against the Fusion library</div>
+        <div class="step-desc">Every requirement is checked against hundreds of validated, SME-approved test cases before anything new is generated. Fully managed — no setup, no API keys.</div>
       </div>
       <div class="step-card">
         <div class="step-icon">
@@ -1248,128 +1157,6 @@
   </div>
 </section>
 
-
-<!-- ════════════════════════════════
-     STATS
-════════════════════════════════ -->
-<div class="stats-band">
-  <div class="stats-inner">
-    <div>
-      <div class="stat-num">90%</div>
-      <div class="stat-label">reduction in test script writing time</div>
-    </div>
-    <div>
-      <div class="stat-num">1,077</div>
-      <div class="stat-label">Oracle L3 process areas covered</div>
-    </div>
-    <div>
-      <div class="stat-num">8</div>
-      <div class="stat-label">AI providers supported</div>
-    </div>
-    <div>
-      <div class="stat-num">5+</div>
-      <div class="stat-label">Oracle Cloud pillars: ERP, HCM, SCM, EPM, CX &amp; all OMBPs</div>
-    </div>
-  </div>
-</div>
-
-<!-- ════════════════════════════════
-     TESTIMONIALS
-════════════════════════════════ -->
-<section id="testimonials">
-  <div class="section-inner">
-    <div class="section-eyebrow">Customer Stories</div>
-    <h2 class="section-title">What our customers say</h2>
-    <p class="section-sub" style="margin-bottom:32px">Trusted by implementation leads, QA directors, and programme heads delivering Oracle Fusion projects globally.</p>
-
-    <div class="testimonials-scroll-wrap">
-      <div class="testimonials-track" id="ttrack">
-
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <div class="testimonial-quote">We cut our SIT script writing from 6 weeks to 8 days. The InfoBeans platform genuinely understands Oracle's data model, surfacing test cases our team would have missed completely. Our QA leads still review and sign off on every case, and our UAT pass rate improved by 40%.</div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">AR</div>
-            <div>
-              <div class="testimonial-name">Director of QA &amp; Testing</div>
-              <div class="testimonial-company">Oracle HCM Implementation · Global Manufacturing Co.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <div class="testimonial-quote">The release impact analysis saved us from a critical regression in our 25B upgrade. It flagged the AR AutoReceipts workflow change that our entire team had missed. This tool has paid for itself many times over.</div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">MP</div>
-            <div>
-              <div class="testimonial-name">VP, Finance Transformation</div>
-              <div class="testimonial-company">Oracle Financials Cloud · Tier 1 Financial Services</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <div class="testimonial-quote">Test estimation used to be a gut-feel exercise. Now I input the modules, get a breakdown by SIT, E2E, and UAT phases, and my project proposals are fully defensible. Clients take it seriously because the logic is transparent.</div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">SK</div>
-            <div>
-              <div class="testimonial-name">Principal Consultant, Oracle Practice</div>
-              <div class="testimonial-company">Procure-to-Pay Lead · Global Oracle Partner</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <div class="testimonial-quote">Our FDDs used to take a senior consultant two full days each. With the FDD Generator we're producing a complete, client-ready document in under an hour. The quality is better than what we were writing manually, and it's consistent every time.</div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">TW</div>
-            <div>
-              <div class="testimonial-name">Head of Oracle Delivery</div>
-              <div class="testimonial-company">Hire-to-Retire Programme · APAC Enterprise</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <div class="testimonial-quote">The Implementation Copilot has become our go-to for junior consultants. Instead of escalating every Redwood navigation question to seniors, they ask the Copilot and get instant, accurate answers. It's cut our internal query time dramatically.</div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">JB</div>
-            <div>
-              <div class="testimonial-name">Oracle Centre of Excellence Lead</div>
-              <div class="testimonial-company">SCM &amp; ERP Transformation · UK Public Sector</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card">
-          <div class="testimonial-stars">★★★★★</div>
-          <div class="testimonial-quote">We ran a config review before go-live on a complex AP implementation and the tool flagged three critical payment term misconfigurations. Any one of those could have caused reconciliation failures post go-live. Absolutely essential.</div>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">RL</div>
-            <div>
-              <div class="testimonial-name">Senior Programme Director</div>
-              <div class="testimonial-company">Order-to-Cash &amp; P2P · North America Retail Group</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="testimonials-nav">
-        <button class="tnav-btn" onclick="document.getElementById('ttrack').scrollBy({left:-380,behavior:'smooth'})" aria-label="Previous">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <button class="tnav-btn" onclick="document.getElementById('ttrack').scrollBy({left:380,behavior:'smooth'})" aria-label="Next">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ════════════════════════════════
      CTA
@@ -1406,7 +1193,6 @@
           <a href="#features">Config Review</a>
           <a href="#features">FDD Generator</a>
           <a href="#features">Test Estimation</a>
-          <a href="#copilot">Implementation Copilot</a>
         </div>
       </div>
       <div>

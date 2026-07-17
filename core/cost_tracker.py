@@ -37,7 +37,7 @@ class CostLimitError(RuntimeError):
 
 # ── Per-provider token cost (USD per 1 000 tokens, blended input+output estimate) ──
 _COST_PER_1K: dict[str, float] = {
-    "anthropic": 0.015,   # claude-opus-4 blended
+    "anthropic": 0.006,   # claude-sonnet-4 blended (default switched from Opus 2026-07-11)
     "openai":    0.010,
     "gemini":    0.002,
     "groq":      0.001,

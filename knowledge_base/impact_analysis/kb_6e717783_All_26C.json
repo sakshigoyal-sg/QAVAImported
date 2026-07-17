@@ -1,0 +1,110 @@
+{
+  "kb_id": "6e717783-dac5-4fea-aea5-e5546552a71b",
+  "entry_type": "impact_analysis",
+  "created_at": "2026-07-13T09:03:54.399313+00:00",
+  "source": "auto_save",
+  "oracle_version": "26C",
+  "confidence": 0.85,
+  "verified_by_human": false,
+  "expires_at": "2026-10-11T09:03:54.399318+00:00",
+  "usage_count": 0,
+  "meta": {
+    "module": "All",
+    "oracle_release": "26C",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "overall_risk": "Low"
+  },
+  "keywords": [
+    "26c",
+    "all"
+  ],
+  "summary": {
+    "total_impacted_modules": 0,
+    "high_severity_count": 0,
+    "breaking_changes": 0,
+    "elapsed_seconds": 71.9
+  },
+  "impacted_modules": [],
+  "impacted_configurations": [],
+  "impacted_integrations": [],
+  "regression_test_areas": [
+    {
+      "area": "Finance > Expenses Agent Expenses Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+      "test_scope": "Validate Expenses Agent Expenses Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+      "test_scenarios": [
+        "Enable Expenses Agent Expenses Agent and validate AI suggestions match expected business rules",
+        "Test Expenses Agent Expenses Agent with boundary/edge case data \u2014 verify no incorrect automation",
+        "Confirm existing approval workflows still trigger correctly when AI is active"
+      ],
+      "estimated_cycles": 1,
+      "module": "Finance",
+      "linked_finding": "Expenses Agent Expenses Agent",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t74312.htm"
+    },
+    {
+      "area": "Finance > Payables Agent Payables Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+      "test_scope": "Validate Payables Agent Payables Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+      "test_scenarios": [
+        "Enable Payables Agent Payables Agent and validate AI suggestions match expected business rules",
+        "Test Payables Agent Payables Agent with boundary/edge case data \u2014 verify no incorrect automation",
+        "Confirm existing approval workflows still trigger correctly when AI is active"
+      ],
+      "estimated_cycles": 1,
+      "module": "Finance",
+      "linked_finding": "Payables Agent Payables Agent",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t74312.htm"
+    },
+    {
+      "area": "Finance > Collections Agent Collector Workspace Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+      "test_scope": "Validate Collections Agent Collector Workspace Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+      "test_scenarios": [
+        "Enable Collections Agent Collector Workspace Agent and validate AI suggestions match expected business rules",
+        "Test Collections Agent Collector Workspace Agent with boundary/edge case data \u2014 verify no incorrect automation",
+        "Confirm existing approval workflows still trigger correctly when AI is active"
+      ],
+      "estimated_cycles": 1,
+      "module": "Finance",
+      "linked_finding": "Collections Agent Collector Workspace Agent",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t74312.htm"
+    },
+    {
+      "area": "Finance > Payment Agent Payments Agent \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+      "test_scope": "Validate Payment Agent Payments Agent AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+      "test_scenarios": [
+        "Enable Payment Agent Payments Agent and validate AI suggestions match expected business rules",
+        "Test Payment Agent Payments Agent with boundary/edge case data \u2014 verify no incorrect automation",
+        "Confirm existing approval workflows still trigger correctly when AI is active"
+      ],
+      "estimated_cycles": 1,
+      "module": "Finance",
+      "linked_finding": "Payment Agent Payments Agent",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t74312.htm"
+    },
+    {
+      "area": "Finance > Assets Fixed Asset Inquiry Assistant \u2014 AI Output Validation",
+      "priority": "P1",
+      "rationale": "AI agent introduces automation risk \u2014 validate outputs before go-live",
+      "test_scope": "Validate Assets Fixed Asset Inquiry Assistant AI suggestions are accurate and do not bypass existing controls. Test with edge cases and boundary data.",
+      "test_scenarios": [
+        "Enable Assets Fixed Asset Inquiry Assistant and validate AI suggestions match expected business rules",
+        "Test Assets Fixed Asset Inquiry Assistant with boundary/edge case data \u2014 verify no incorrect automation",
+        "Confirm existing approval workflows still trigger correctly when AI is active"
+      ],
+      "estimated_cycles": 1,
+      "module": "Finance",
+      "linked_finding": "Assets Fixed Asset Inquiry Assistant",
+      "source_citation": "https://docs.oracle.com/en/cloud/saas/readiness/erp/26c/fins26c/26C-fin-wn-t74312.htm"
+    }
+  ],
+  "recommended_actions": [],
+  "executive_summary": ""
+}

@@ -3408,6 +3408,75 @@ body[data-portal-mode="enterprise"] #ng-key-panel {
   color: #fff;
 }
 
+/* Test-gen chat: inventory + generated-case rendering (nothing like this
+   exists in the RAG copilot, which only ever renders markdown text). */
+.tc-inventory-card, .tc-case-table {
+  margin-top: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  overflow: hidden;
+}
+.tc-inv-row, .tc-case-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  border-bottom: 1px solid var(--border);
+}
+.tc-inv-row:last-child, .tc-case-row:last-child { border-bottom: none; }
+.tc-inv-id {
+  font-family: monospace;
+  font-weight: 600;
+  color: var(--ib-red);
+  flex-shrink: 0;
+}
+.tc-inv-name { flex: 1; }
+.tc-inv-count {
+  font-size: 11px;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+.tc-case-table-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--gray-bg);
+  border-bottom: 1px solid var(--border);
+}
+.tc-export-link {
+  font-weight: 500;
+  color: var(--ib-red);
+  cursor: pointer;
+}
+.tc-export-link:hover { text-decoration: underline; }
+.tc-case-name { flex: 1; }
+.tc-case-req {
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--text-2);
+  flex-shrink: 0;
+}
+.tc-case-type {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  letter-spacing: .02em;
+}
+.tc-type-positive     { background: #e4f7ec; color: #1f8a52; }
+.tc-type-negative     { background: #ffe4e8; color: var(--ib-red); }
+.tc-type-boundary     { background: #fff3e0; color: #b26a00; }
+.tc-type-security     { background: #eee4ff; color: #6b3fd4; }
+.tc-type-reconciliation { background: #e0f2ff; color: #0b6bb3; }
+.tc-type-resilience   { background: #f0f0f0; color: #555; }
+
 /* Markdown inside assistant bubble */
 .cp-msg-bubble h1, .cp-msg-bubble h2, .cp-msg-bubble h3 {
   font-size: 13.5px;

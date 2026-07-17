@@ -102,7 +102,7 @@ class KnowledgeBase:
     # ── Save ──────────────────────────────────────────────────────────────────
 
     def _build_tg_entry(self, requirements: dict, test_data: dict, params: dict,
-                         job_stats: dict, tc_cap: int = 10) -> dict:
+                         job_stats: dict, tc_cap: int = 10, auto_verified: bool = False) -> dict:
         """Build a test_generation KB entry dict (shared by direct save and review queue)."""
         kb_id = str(uuid.uuid4())
         module = (requirements.get("module") or params.get("module") or "Other").strip()
@@ -122,6 +122,7 @@ class KnowledgeBase:
 
         all_tcs = test_data.get("test_cases", [])
         self._tag_feature_ids(all_tcs, module)
+        self._tag_taxonomy_l3(all_tcs)
 
         _now_iso = datetime.now(timezone.utc).isoformat()
         _expires = (datetime.now(timezone.utc) + timedelta(days=_KB_TTL_DAYS)).isoformat()
@@ -133,7 +134,7 @@ class KnowledgeBase:
             # P1 metadata fields
             "oracle_version": release,
             "confidence": 0.8,
-            "verified_by_human": False,
+            "verified_by_human": auto_verified,
             "expires_at": _expires,
             "usage_count": 0,
             "meta": {
@@ -185,6 +186,30 @@ class KnowledgeBase:
             fid = taxonomy.match(module, probe_text)
             tc["feature_tags"] = [fid] if fid else []
 
+    def _tag_taxonomy_l3(self, test_cases: list) -> None:
+        """Best-effort tag each tc with the L3 process(es) it covers (in place),
+        via core.knowledge_service.resolve_taxonomy_l3(). This is a distinct
+        taxonomy from feature_tags above — feature_tags identify Oracle
+        release *features* (data/feature_taxonomy.json, module::feature_slug),
+        this identifies *business-process leaves* (data/oracle_taxonomy.json,
+        pillar > L1 > L2 > L3), which is what core/taxonomy_coverage.py needs
+        to compute "does every L3 process have a test case" coverage."""
+        try:
+            from core.knowledge_service import resolve_taxonomy_l3
+        except Exception:
+            return
+        for tc in test_cases:
+            if tc.get("taxonomy_l3"):
+                continue
+            probe_text = " ".join(filter(None, [
+                tc.get("tc_name", ""), tc.get("l2_process", ""), tc.get("process_name", ""),
+            ]))
+            try:
+                hits = resolve_taxonomy_l3(probe_text, limit=2)
+            except Exception:
+                hits = []
+            tc["taxonomy_l3"] = [f"{h['pillar']} > {h['l1']} > {h['l2']} > {h['l3']}" for h in hits]
+
     def _activate_tg_entry(self, entry: dict) -> str:
         """Make a test_generation entry live: write to KB dir, seed KG, embed.
         Called on direct save and on SME approval of a queued entry."""
@@ -222,11 +247,18 @@ class KnowledgeBase:
         logger.info(f"KB saved test_generation {kb_id[:8]} ({module}/{release})")
         return kb_id
 
-    def save_test_generation(self, requirements: dict, test_data: dict, params: dict, job_stats: dict) -> str:
+    def save_test_generation(self, requirements: dict, test_data: dict, params: dict, job_stats: dict,
+                              auto_verified: bool = False) -> str:
         """Direct save — bypasses SME review. Used for trusted sources
         (verified imports, manual seeds). Generation jobs should use
-        queue_for_review() instead."""
-        entry = self._build_tg_entry(requirements, test_data, params, job_stats)
+        queue_for_review() instead.
+
+        auto_verified=True marks the entry verified_by_human immediately, so
+        it counts toward core/taxonomy_coverage.py's coverage stats right
+        away — only for explicit, human-requested bulk batches (e.g. a
+        taxonomy gap-closing run the user asked to skip review for), never
+        as a silent default."""
+        entry = self._build_tg_entry(requirements, test_data, params, job_stats, auto_verified=auto_verified)
         return self._activate_tg_entry(entry)
 
     def dedup_test_cases(self, test_cases: list, module: str) -> tuple:
@@ -854,6 +886,31 @@ class KnowledgeBase:
                         audit_log(AuditEvent.KB_APPROVE, user_id=reviewer_id,
                                   resource_id=kb_id, metadata={"notes": notes[:200]})
                     logger.info("KB %s approved by reviewer %s", kb_id[:8], reviewer_id)
+                    return True
+                except Exception:
+                    continue
+        return False
+
+    def increment_usage_count(self, kb_id: str) -> bool:
+        """Bump usage_count on a KB entry every time the match engine actually
+        picks it for reuse or adaptation (core/test_generator.py,
+        core/chat_test_generator.py). This field existed since the KB schema
+        was introduced but nothing ever wrote to it, so there was no visible
+        signal that the reuse mechanism was doing anything — a job could
+        legitimately reuse 5 cases and the KB would look untouched. Live
+        entries only (SUBDIR_RQ/pending entries aren't reusable yet)."""
+        if not kb_id:
+            return False
+        for subdir in [SUBDIR_TG, SUBDIR_IA, SUBDIR_VA, SUBDIR_TR]:
+            if not subdir.exists():
+                continue
+            for f in subdir.glob("*.json"):
+                try:
+                    data = json.loads(f.read_text())
+                    if data.get("kb_id") != kb_id:
+                        continue
+                    data["usage_count"] = data.get("usage_count", 0) + 1
+                    f.write_text(json.dumps(data, indent=2, default=str))
                     return True
                 except Exception:
                     continue

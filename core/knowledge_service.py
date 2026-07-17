@@ -195,6 +195,37 @@ def resolve_taxonomy_processes(query: str, limit: int = 5) -> list:
     return [h[1] for h in hits[:limit]]
 
 
+def resolve_taxonomy_l3(query: str, limit: int = 5) -> list[dict]:
+    """Same cheap stopword-filtered overlap scoring as resolve_taxonomy_processes,
+    one level deeper — matches against the L3 leaf process names themselves
+    (oracle_taxonomy.json's l1s > L2 name > [L3 strings]) instead of stopping at
+    L1. Used to tag KB test cases with the specific L3 process(es) they cover,
+    so taxonomy coverage (core/taxonomy_coverage.py) can be computed at the
+    granularity the taxonomy was actually built for.
+
+    Returns a list of {"pillar", "l1", "l2", "l3", "score"} dicts, best first."""
+    if not query:
+        return []
+    taxonomy = _load_taxonomy()
+    q_words = set(w for w in query.lower().split() if len(w) > 3 and w not in _TAXONOMY_STOPWORDS)
+    if not q_words:
+        return []
+    hits = []
+    for pillar_name, pillar in taxonomy.items():
+        for l1_name, l2s in (pillar.get("l1s") or {}).items():
+            for l2_name, l3_list in (l2s or {}).items():
+                for l3_name in (l3_list or []):
+                    l3_words = set(w for w in l3_name.lower().split() if len(w) > 2 and w not in _TAXONOMY_STOPWORDS)
+                    overlap = len(q_words & l3_words)
+                    if overlap > 0:
+                        hits.append((overlap, {
+                            "pillar": pillar_name, "l1": l1_name, "l2": l2_name,
+                            "l3": l3_name, "score": overlap,
+                        }))
+    hits.sort(key=lambda x: -x[0])
+    return [h[1] for h in hits[:limit]]
+
+
 # ─── ChromaDB semantic retrieval ─────────────────────────────────────────────
 
 _ORACLE_DOCS_KB_DIR: Optional[Path] = None

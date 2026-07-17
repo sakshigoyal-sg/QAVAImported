@@ -33,8 +33,10 @@ def parse_document(file_path: str, doc_type_hint: str = "AUTO") -> ParsedDocumen
         parsed = _parse_docx(file_path)
     elif ext in (".xlsx", ".xls"):
         parsed = _parse_excel(file_path)
+    elif ext == ".csv":
+        parsed = _parse_csv(file_path)
     else:
-        raise ValueError(f"Unsupported file format: {ext}. Use PDF, DOCX, or XLSX.")
+        raise ValueError(f"Unsupported file format: {ext}. Use PDF, DOCX, XLSX, or CSV.")
 
     parsed.filename = filename
     parsed.char_count = len(parsed.raw_text)
@@ -200,6 +202,35 @@ def _parse_excel(file_path: str) -> ParsedDocument:
         source_format="xlsx",
         page_count=sheet_count,
         tables_found=tables_found,
+    )
+
+
+# ─── CSV Parser ───────────────────────────────────────────────────────────────
+
+def _parse_csv(file_path: str) -> ParsedDocument:
+    import csv as _csv
+
+    rows_text = []
+    row_count = 0
+    # Same "|"-joined row-grid convention _parse_excel uses, so downstream
+    # extraction sees a consistent tabular format regardless of source type.
+    with open(file_path, "r", encoding="utf-8-sig", newline="") as f:
+        reader = _csv.reader(f)
+        for row in reader:
+            cells = [str(c).strip() for c in row]
+            if any(cells):
+                rows_text.append(" | ".join(cells))
+                row_count += 1
+
+    filename = Path(file_path).stem
+    text = f"\n=== Sheet: {filename} ===\n" + "\n".join(rows_text)
+
+    return ParsedDocument(
+        raw_text=text,
+        sections=[{"title": filename, "content": "\n".join(rows_text)}],
+        source_format="csv",
+        page_count=1,
+        tables_found=1 if row_count > 0 else 0,
     )
 
 

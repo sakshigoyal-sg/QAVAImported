@@ -55,6 +55,7 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
     dark_red_fill = PatternFill("solid", fgColor="8B1A1A")
     dark_gold_fill = PatternFill("solid", fgColor="7A5C1A")
     peach_fill = PatternFill("solid", fgColor="FFF3E8")
+    critical_fill = PatternFill("solid", fgColor="FFD6D6")
 
     thin = Border(
         left=Side(style="thin", color="CCCCCC"),
@@ -81,7 +82,21 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
             ws.column_dimensions[get_column_letter(col)].width = width
 
     stats = test_data.get("generation_stats", {})
-    test_cases = test_data.get("test_cases", [])
+    # Dedup by content (tc_name + test_type + requirement_id), not tc_id —
+    # tc_id is assigned sequentially by position after all chunks/KB-reuse/
+    # custom cases are merged, so two entries with identical content (e.g.
+    # a case that landed in the merged list twice) would still get distinct
+    # tc_ids and pass a tc_id-only dedup. Every sheet below must reflect only
+    # what was actually generated, not an inflated count from an upstream
+    # merge duplicate.
+    _seen_tc = set()
+    test_cases = []
+    for tc in test_data.get("test_cases", []):
+        key = (str(tc.get("tc_name", "")).strip().lower(), tc.get("test_type", ""), tc.get("requirement_id", ""))
+        if key in _seen_tc:
+            continue
+        _seen_tc.add(key)
+        test_cases.append(tc)
     scenarios = test_data.get("test_scenarios", [])
     module = params.get("module", "Oracle")
     release = params.get("oracle_release", "26A")
@@ -238,7 +253,11 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
             steps = [{"step_no": 1, "action": tc.get("tc_name", ""), "navigation_path": "",
                       "ui_element": "", "test_data": "", "expected_result": ""}]
 
-        fill = white_fill if tc_idx % 2 == 0 else pink_fill
+        is_critical = tc.get("priority", "") == "Critical"
+        # Critical-priority cases must stand out from the routine alternating stripe —
+        # otherwise a reader scanning hundreds of rows has no way to spot the ones
+        # that actually gate go-live without reading the Priority column cell by cell.
+        fill = critical_fill if is_critical else (white_fill if tc_idx % 2 == 0 else pink_fill)
         _pre = tc.get("preconditions", [])
         preconditions = _pre if isinstance(_pre, str) else "; ".join(_pre)
 
@@ -269,100 +288,15 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
                 tc.get("coverage_status", "OK") if step_idx == 0 else "",
             ]
             for col_idx, val in enumerate(row_data, 1):
-                dat(ws3.cell(row=current_row, column=col_idx, value=val), fill=fill)
+                cell = ws3.cell(row=current_row, column=col_idx, value=val)
+                dat(cell, fill=fill)
+                if col_idx == 9 and is_critical and step_idx == 0:
+                    cell.font = Font(size=9, bold=True, color=ORACLE_RED)
             ws3.row_dimensions[current_row].height = 40
             current_row += 1
 
     # ─────────────────────────────────────────────────────────────────────────
-    # SHEET 4: Traceability Matrix
-    # ─────────────────────────────────────────────────────────────────────────
-    ws4 = wb.create_sheet("Traceability Matrix")
-    ws4.freeze_panes = "A4"
-
-    tm_headers = ["Req. ID", "Requirement Description", "Process", "Acceptance Criteria",
-                  "Scenario ID", "TC ID", "TC Name", "Test Type", "Priority", "Coverage"]
-    tm_widths = {1: 12, 2: 45, 3: 22, 4: 45, 5: 13, 6: 13, 7: 35, 8: 13, 9: 10, 10: 16}
-
-    reqs = requirements.get("functional_requirements", [])
-    req_map = {r.get("id", ""): r for r in reqs}
-
-    # Group TCs by requirement_id — an FR with no matching TC is a real
-    # coverage gap and must still appear (the previous TC-driven loop
-    # silently dropped uncovered FRs, hiding the exact thing a traceability
-    # matrix exists to surface).
-    tcs_by_req: dict = {}
-    for tc in test_cases:
-        tcs_by_req.setdefault(tc.get("requirement_id", ""), []).append(tc)
-
-    covered_count = sum(1 for r in reqs if tcs_by_req.get(r.get("id", "")))
-    gap_count = len(reqs) - covered_count
-    coverage_pct = round(covered_count / len(reqs) * 100) if reqs else 100
-
-    # Summary banner (rows 1-2), header row 3
-    ws4.cell(row=1, column=1,
-             value=f"Coverage: {covered_count}/{len(reqs)} requirements ({coverage_pct}%) "
-                   f"— {gap_count} gap(s)").font = Font(bold=True, size=12)
-    ws4.merge_cells(start_row=1, start_column=1, end_row=1, end_column=len(tm_headers))
-    ws4.row_dimensions[1].height = 22
-
-    for col_idx, header in enumerate(tm_headers, 1):
-        hdr(ws4.cell(row=3, column=col_idx, value=header), fill=blue_fill)
-    ws4.row_dimensions[3].height = 28
-    set_col_widths(ws4, tm_widths)
-
-    gap_fill = PatternFill("solid", fgColor="FFF3CD")
-
-    tm_row = 4
-    for req in reqs:
-        req_id = req.get("id", "")
-        matching_tcs = tcs_by_req.get(req_id, [])
-        if not matching_tcs:
-            # Real gap — no test case traces back to this requirement
-            fill = gap_fill
-            row_data = [req_id, req.get("description", ""), req.get("process_id", ""),
-                       req.get("acceptance_criteria", ""), "", "", "", "", "",
-                       "❌ GAP — no test case"]
-            for col_idx, val in enumerate(row_data, 1):
-                dat(ws4.cell(row=tm_row, column=col_idx, value=val), fill=fill)
-            ws4.row_dimensions[tm_row].height = 30
-            tm_row += 1
-            continue
-        for tc in matching_tcs:
-            fill = white_fill if tm_row % 2 == 0 else blue_alt_fill
-            row_data = [
-                req_id,
-                req.get("description", ""),
-                req.get("process_id", ""),
-                req.get("acceptance_criteria", ""),
-                tc.get("scenario_id", ""),
-                tc.get("tc_id", ""),
-                tc.get("tc_name", ""),
-                tc.get("test_type", ""),
-                tc.get("priority", ""),
-                "✅ Covered",
-            ]
-            for col_idx, val in enumerate(row_data, 1):
-                dat(ws4.cell(row=tm_row, column=col_idx, value=val), fill=fill)
-            ws4.row_dimensions[tm_row].height = 30
-            tm_row += 1
-
-    # TCs with a requirement_id that doesn't match any known FR (orphaned —
-    # e.g. custom/KB-reused cases) still get listed so nothing is silently lost.
-    orphan_tcs = [tc for tc in test_cases
-                  if tc.get("requirement_id", "") and tc.get("requirement_id", "") not in req_map]
-    for tc in orphan_tcs:
-        fill = white_fill if tm_row % 2 == 0 else blue_alt_fill
-        row_data = [tc.get("requirement_id", ""), "(requirement not found in extracted set)",
-                   "", "", tc.get("scenario_id", ""), tc.get("tc_id", ""),
-                   tc.get("tc_name", ""), tc.get("test_type", ""), tc.get("priority", ""),
-                   "⚠️ Orphaned TC"]
-        for col_idx, val in enumerate(row_data, 1):
-            dat(ws4.cell(row=tm_row, column=col_idx, value=val), fill=fill)
-        ws4.row_dimensions[tm_row].height = 30
-        tm_row += 1
-
-    # ─────────────────────────────────────────────────────────────────────────
-    # SHEET 5: Test Data Guide
+    # SHEET 4: Test Data Guide
     # ─────────────────────────────────────────────────────────────────────────
     ws5 = wb.create_sheet("Test Data Guide")
     ws5.freeze_panes = "A2"
@@ -399,6 +333,198 @@ def build_excel(requirements: dict, test_data: dict, params: dict, job_id: str, 
     os.makedirs(output_dir, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     filename = f"{module}_{release}_{doc_type}_{timestamp}_TestCases.xlsx"
+    filepath = os.path.join(output_dir, filename)
+    wb.save(filepath)
+    return filepath
+
+
+# ─── Chat Test-Gen Excel Builder ───────────────────────────────────────────────
+# Deliberately separate from build_excel() above, not a shared code path. The
+# batch flow's 5-sheet workbook (Test Scenarios, release-versioned Summary,
+# post-execution tracking columns, Traceability Matrix, Test Data Guide) is
+# built around a document-driven job with real FR/scenario counts and a known
+# release. Chat-generated cases (KB-reuse or general-knowledge, no document,
+# no scenario concept, no release) don't have that data, which is what made
+# reusing build_excel() produce a workbook with a "0" scenario count next to
+# a real test-case count, an "AUTO" release field, and mostly-blank execution
+# columns. This builder only emits what the chat feature actually has.
+def build_excel_chat(requirements: dict, test_data: dict, params: dict, job_id: str, output_dir: str) -> str:
+    """Build a simplified 2-sheet Excel workbook for the conversational
+    test-gen chat: Summary + Test Cases with detailed steps. No Test
+    Scenarios sheet, no Oracle Release field, no blank post-execution
+    tracking columns. Returns file path."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+    from openpyxl.utils import get_column_letter
+
+    wb = Workbook()
+
+    red_fill = PatternFill("solid", fgColor=ORACLE_RED)
+    blue_fill = PatternFill("solid", fgColor=ORACLE_BLUE)
+    gray_fill = PatternFill("solid", fgColor=ORACLE_LIGHT_GRAY)
+    pink_fill = PatternFill("solid", fgColor=ORACLE_PINK_ALT)
+    white_fill = PatternFill("solid", fgColor="FFFFFF")
+    green_fill = PatternFill("solid", fgColor="1A7A3C")
+    dark_red_fill = PatternFill("solid", fgColor="8B1A1A")
+    dark_gold_fill = PatternFill("solid", fgColor="7A5C1A")
+
+    thin = Border(
+        left=Side(style="thin", color="CCCCCC"),
+        right=Side(style="thin", color="CCCCCC"),
+        top=Side(style="thin", color="CCCCCC"),
+        bottom=Side(style="thin", color="CCCCCC"),
+    )
+
+    def hdr(cell, fill=None, size=9, bold=True):
+        cell.fill = fill or red_fill
+        cell.font = Font(bold=bold, size=size, color="FFFFFF")
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+        cell.border = thin
+
+    def dat(cell, fill=None, size=9, bold=False, align="left"):
+        if fill:
+            cell.fill = fill
+        cell.font = Font(size=size, bold=bold)
+        cell.alignment = Alignment(horizontal=align, vertical="top", wrap_text=True)
+        cell.border = thin
+
+    def set_col_widths(ws, widths: dict):
+        for col, width in widths.items():
+            ws.column_dimensions[get_column_letter(col)].width = width
+
+    stats = test_data.get("generation_stats", {})
+    test_cases = test_data.get("test_cases", [])
+    module = params.get("module", "Oracle")
+    process_name = requirements.get("process_name") or module
+
+    # ── Sheet 1: Summary ──
+    ws1 = wb.active
+    ws1.title = "Summary"
+
+    ws1.merge_cells("A1:D1")
+    c = ws1["A1"]
+    c.value = "ORACLE FUSION CLOUD — TEST CASES"
+    c.fill = red_fill
+    c.font = Font(bold=True, size=14, color="FFFFFF")
+    c.alignment = Alignment(horizontal="center", vertical="center")
+    ws1.row_dimensions[1].height = 32
+
+    ws1.merge_cells("A2:D2")
+    c = ws1["A2"]
+    c.value = process_name
+    c.font = Font(bold=True, size=11, color=ORACLE_BLUE)
+    c.alignment = Alignment(horizontal="center", vertical="center")
+    ws1.row_dimensions[2].height = 22
+
+    stat_labels = ["Total Test Cases", "Positive", "Negative", "Boundary"]
+    stat_values = [
+        stats.get("test_cases_count", len(test_cases)),
+        stats.get("positive_count", 0),
+        stats.get("negative_count", 0),
+        stats.get("boundary_count", 0),
+    ]
+    fills = [blue_fill, green_fill, dark_red_fill, dark_gold_fill]
+
+    ws1.row_dimensions[4].height = 20
+    ws1.row_dimensions[5].height = 35
+    for col_idx, (label, value, fill) in enumerate(zip(stat_labels, stat_values, fills), 1):
+        lc = ws1.cell(row=4, column=col_idx, value=label)
+        lc.fill = fill
+        lc.font = Font(bold=True, size=9, color="FFFFFF")
+        lc.alignment = Alignment(horizontal="center", vertical="center")
+        lc.border = thin
+
+        vc = ws1.cell(row=5, column=col_idx, value=value)
+        vc.fill = fill
+        vc.font = Font(bold=True, size=20, color="FFFFFF")
+        vc.alignment = Alignment(horizontal="center", vertical="center")
+        vc.border = thin
+
+    details = [
+        ("Module", module),
+        ("Generated Date", _today_str()),
+        ("Generated By", f"{INFOBEANS} — Oracle Fusion Test Case Framework"),
+    ]
+    for row_num, (label, value) in enumerate(details, start=7):
+        lc = ws1.cell(row=row_num, column=1, value=label)
+        lc.fill = gray_fill
+        lc.font = Font(bold=True, size=9)
+        lc.border = thin
+        lc.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+
+        ws1.merge_cells(f"B{row_num}:D{row_num}")
+        vc = ws1.cell(row=row_num, column=2, value=value)
+        vc.font = Font(size=9)
+        vc.border = thin
+        vc.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+        ws1.row_dimensions[row_num].height = 18
+
+    set_col_widths(ws1, {1: 22, 2: 45, 3: 15, 4: 15})
+
+    # ── Sheet 2: Test Cases (detailed steps, no post-execution tracking columns) ──
+    ws2 = wb.create_sheet("Test Cases")
+    ws2.freeze_panes = "A2"
+
+    tc_headers = [
+        "TC ID", "Test Case Name", "Test Type",
+        "Preconditions", "Steps", "Test Data", "Expected Result", "Release",
+    ]
+    tc_widths = {1: 14, 2: 38, 3: 14, 4: 35, 5: 60, 6: 30, 7: 45, 8: 10}
+
+    for col_idx, header in enumerate(tc_headers, 1):
+        hdr(ws2.cell(row=1, column=col_idx, value=header))
+    ws2.row_dimensions[1].height = 28
+    set_col_widths(ws2, tc_widths)
+
+    current_row = 2
+    for tc_idx, tc in enumerate(test_cases):
+        steps = tc.get("steps", [])
+        if not steps:
+            steps = [{"step_no": 1, "action": tc.get("tc_name", ""), "test_data": "", "expected_result": ""}]
+
+        fill = white_fill if tc_idx % 2 == 0 else pink_fill
+        _pre = tc.get("preconditions", [])
+        preconditions = _pre if isinstance(_pre, str) else "; ".join(_pre)
+
+        for step_idx, step in enumerate(steps):
+            if isinstance(step, str):
+                step = {"step_no": step_idx + 1, "action": step, "expected_result": ""}
+            # Navigation path/UI element (when the model provided them) are
+            # folded into the single "Steps" cell rather than kept as their
+            # own mostly-empty columns — this feature's steps already read as
+            # one atomic instruction each (e.g. "Click Navigator > Order
+            # Management > Create Order"), so a separate nav-path column was
+            # duplicate rather than additive. The step number is prefixed
+            # into the text itself ("1. Log in as...") since there's no
+            # dedicated Step No. column.
+            step_desc = _safe(step.get("action"))
+            nav = _safe(step.get("navigation_path"))
+            if nav:
+                step_desc = f"{step_desc} ({nav})" if step_desc else nav
+            step_no = step.get("step_no", step_idx + 1)
+            step_desc = f"{step_no}. {step_desc}" if step_desc else f"{step_no}."
+            row_data = [
+                tc.get("tc_id", "") if step_idx == 0 else "",
+                tc.get("tc_name", "") if step_idx == 0 else "",
+                tc.get("test_type", "") if step_idx == 0 else "",
+                preconditions if step_idx == 0 else "",
+                step_desc,
+                _safe(step.get("test_data")),
+                _safe(step.get("expected_result")),
+                # Release tag lives here only — kept off the test case name
+                # itself (see core/chat_test_generator.py::_strip_release_tag)
+                # so reviewers don't see "[26A] " noise on every title.
+                tc.get("release", "") if step_idx == 0 else "",
+            ]
+            for col_idx, val in enumerate(row_data, 1):
+                dat(ws2.cell(row=current_row, column=col_idx, value=val), fill=fill)
+            ws2.row_dimensions[current_row].height = 40
+            current_row += 1
+
+    # Save
+    os.makedirs(output_dir, exist_ok=True)
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    filename = f"{module}_TestChat_{timestamp}_TestCases.xlsx"
     filepath = os.path.join(output_dir, filename)
     wb.save(filepath)
     return filepath

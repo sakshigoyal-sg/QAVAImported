@@ -55,7 +55,7 @@ def _effective_chunk_concurrency() -> int:
 
 def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model: str,
                                   system_prompt: str, user_prompt: str, max_tokens: int,
-                                  allow_tight_tpm: bool) -> str:
+                                  allow_tight_tpm: bool, allowed_providers: list = None) -> str:
     """Try the chunk's primary provider first; if it's exhausted (not just a
     transient blip _call_with_retry can already fix), fall through to the next
     available enterprise provider instead of dropping the whole chunk.
@@ -73,6 +73,12 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
     failures can't fan out concurrent calls against their TPM-capped free
     tier — mirrors the _TIGHT_TPM_PROVIDERS exclusion already used for the
     outer dispatch decision.
+
+    allowed_providers, if given, restricts fallback to that specific set
+    (passed straight through to get_enterprise_providers(providers=...)) —
+    used by the conversational test-gen chat to stay within Claude+OpenAI
+    instead of falling through the full 6-provider cascade. None (default)
+    preserves today's behavior for every existing caller.
     """
     from .enterprise_provider import get_enterprise_providers, mark_provider_failure, is_provider_circuit_broken
 
@@ -88,7 +94,7 @@ def _call_with_provider_fallback(call_fn: Callable, client, provider: str, model
     else:
         logger.info(f"[TestGen] {provider} already circuit-broken this job — skipping straight to fallback")
 
-    for fb_provider, fb_key, fb_model in get_enterprise_providers():
+    for fb_provider, fb_key, fb_model in get_enterprise_providers(providers=allowed_providers):
         fb_lower = fb_provider.lower()
         if fb_lower in tried or (not allow_tight_tpm and fb_lower in _TIGHT_TPM_PROVIDERS):
             continue
@@ -260,6 +266,96 @@ def create_ai_client(provider: str, api_key: str):
         raise ValueError(f"Unsupported AI provider: {provider}. Use 'anthropic', 'openai', 'groq', 'openrouter', 'gemini', 'cerebras', 'togetherai', or 'oci'.")
 
 
+_CLAUDE_CODE_TIMEOUT_SECONDS = int(os.environ.get("CLAUDE_CODE_TIMEOUT_SECONDS", "600"))
+# 600s (not 180s): measured live (2026-07-11) that the real, full
+# REQUIREMENTS_SCHEMA extraction prompt against a 28,000-char document
+# section did not complete within 280s over this CLI (a lightweight call on
+# the same document returned in 5.1s) — this path is the slow, no-metered-
+# key-needed fallback for that one heavy call, not its fast path; a short
+# timeout would just turn "slow" into "always fails".
+
+
+def _call_claude_code(model: str, system_prompt: str, user_prompt: str) -> str:
+    """Invoke the local Claude Code CLI in headless mode instead of a metered
+    API call — billed against the machine's existing Claude Code login
+    (subscription), not a per-token API key. Used by the conversational
+    test-gen chat (core/chat_router.py, core/chat_test_generator.py) as its
+    primary call path, per user's explicit request to move that feature off
+    metered API calls.
+
+    Verified live (2026-07-10) exact interface: `claude -p "<prompt>"
+    --system-prompt "<sp>" --output-format json --tools "" --no-session-persistence
+    --model <model>` returns a JSON object with the answer in "result" and
+    `"is_error": false` on success. `--tools ""` disables all tool access —
+    this is a pure text-generation call, it has no business invoking
+    Bash/Edit/Read.
+
+    `model` accepts a Claude Code model alias ("sonnet", "opus", "haiku") —
+    NOT one of this codebase's own _DEFAULT_MODELS strings (those are
+    provider-API model IDs like "claude-opus-4-6", a different namespace).
+    """
+    import json as _json
+    import os
+    import signal
+    import subprocess
+
+    alias = {"claude-opus-4-6": "opus", "claude-sonnet-4-6": "sonnet"}.get(model, model)
+    if alias not in ("opus", "sonnet", "haiku"):
+        alias = "sonnet"
+
+    cmd = [
+        "claude", "-p", user_prompt,
+        "--system-prompt", system_prompt,
+        "--output-format", "json",
+        "--tools", "",
+        "--no-session-persistence",
+        "--model", alias,
+    ]
+    # Popen + start_new_session (not subprocess.run) — confirmed live
+    # (2026-07-12): a call outlived its 600s timeout by over an hour at
+    # near-zero CPU. subprocess.run's timeout only kills the immediate
+    # `claude` process; if the CLI forks its own child (it does — this is
+    # a Node-based CLI) that inherits the stdout/stderr pipes, killing just
+    # the parent leaves the pipes open, so run()'s post-kill communicate()
+    # blocks waiting for EOF that never comes — the timeout silently stops
+    # protecting anything. start_new_session puts the whole tree in one
+    # process group so a timeout can SIGKILL every descendant via killpg,
+    # which both ends them and closes the pipes.
+    try:
+        proc = subprocess.Popen(
+            cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+            start_new_session=True,
+        )
+    except FileNotFoundError:
+        raise RuntimeError("Claude Code CLI ('claude') not found on PATH.")
+
+    try:
+        stdout, stderr = proc.communicate(timeout=_CLAUDE_CODE_TIMEOUT_SECONDS)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+        proc.communicate()  # reap now that the pipes are actually closed
+        raise RuntimeError(f"Claude Code CLI timed out after {_CLAUDE_CODE_TIMEOUT_SECONDS}s.")
+
+    if proc.returncode != 0:
+        raise RuntimeError(f"Claude Code CLI exited {proc.returncode}: {stderr[:500]}")
+
+    try:
+        parsed = _json.loads(stdout)
+    except _json.JSONDecodeError as e:
+        raise RuntimeError(f"Claude Code CLI returned non-JSON output: {e}")
+
+    if parsed.get("is_error"):
+        raise RuntimeError(f"Claude Code CLI reported an error: {str(parsed.get('result'))[:500]}")
+
+    result = parsed.get("result")
+    if not result:
+        raise RuntimeError("Claude Code CLI returned an empty result.")
+    return result
+
+
 def _call_oci(oci_config: dict, model: str, system_prompt: str, user_prompt: str, max_tokens: int) -> str:
     """Make an OCI Generative AI inference call. Creates a fresh client per call (thread-safe)."""
     import oci
@@ -374,6 +470,9 @@ def call_ai(client, provider: str, model: str, system_prompt: str, user_prompt: 
     elif provider == "oci":
         oci_config = client["__oci_config__"]
         return _call_oci(oci_config, model, system_prompt, user_prompt, max_tokens)
+
+    elif provider == "claude_code":
+        return _call_claude_code(model, system_prompt, user_prompt)
 
     elif provider == "gemini":
         from google.genai import types
@@ -504,7 +603,22 @@ def _parse_json_with_recovery(raw: str, client, provider: str, model: str, syste
             try:
                 repaired = _repair_truncated_json(clean)
                 result = _ensure_dict(json.loads(repaired), "repair")
-                logger.info("Truncated JSON repaired successfully.")
+                # _repair_truncated_json recovers the longest valid JSON *prefix*
+                # of a cut-off response — everything after the model's actual
+                # truncation point is gone, not just cosmetically malformed. A
+                # bare "repaired successfully" log reads as full success even
+                # when most of the content was silently dropped (confirmed live:
+                # extraction on a 44-page doc with max_tokens=4000 repaired
+                # "successfully" down to 5 of 100+ real functional requirements,
+                # 2026-07-09). Surface the surviving item counts so this is
+                # visible in the log instead of looking identical to a full parse.
+                list_counts = {k: len(v) for k, v in result.items() if isinstance(v, list) and v}
+                counts_str = ", ".join(f"{k}={n}" for k, n in list_counts.items()) or "no list fields"
+                logger.warning(
+                    f"Truncated JSON repaired, but content after the cutoff is lost — "
+                    f"kept: {counts_str}. If this looks low for the input size, "
+                    f"raise this call's max_tokens."
+                )
                 return result
             except Exception:
                 pass
@@ -746,7 +860,7 @@ def extract_requirements(client, provider: str, model: str, parsed: ParsedDocume
     for idx, section in enumerate(sections):
         logger.info(f"[Extract] Section {idx + 1}/{total} ({len(section):,} chars)...")
         if progress_cb:
-            progress_cb(f"Extracting requirements — section {idx + 1}/{total}...")
+            progress_cb(f"Extracting requirements — section {idx + 1}/{total}...", frac=idx / total)
         try:
             result = _extract_section(
                 client, provider, model, system_prompt,
@@ -893,10 +1007,10 @@ Return ONLY this exact JSON structure (no other text, no markdown):
 {REQUIREMENTS_SCHEMA}"""
 
     def _call():
-        return call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=4000)
+        return call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192)
 
     raw = _call_with_retry(_call)
-    return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=4000, user_prompt=user_prompt)
+    return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt)
 
 
 # ─── Call 2: Test Case Generation ─────────────────────────────────────────────
@@ -1283,6 +1397,123 @@ def _check_na(mandate_entry: dict, section_name: str) -> bool:
     return False
 
 
+def generate_test_cases_for_chunk(
+    client, provider: str, model: str,
+    chunk_requirements: dict,
+    *,
+    detected_module: str,
+    detected_release: str,
+    system_prompt: str,
+    module_prefix: str,
+    kb_block: str,
+    tc_id_start: int = 1,
+    section_name: str = "",
+    context_block: str = "",
+    test_type_mandate: list = None,
+    fr_matches: dict = None,
+    cfg=None,
+    allow_tight_tpm: bool = True,
+    allowed_providers: list = None,
+    today: str = None,
+) -> dict:
+    """Generate test cases for one chunk of FRs/BPs — a fully-parameterized
+    extraction of what was previously the FR-based _process_fr_chunk closure
+    inside generate_test_cases(). Every value that closure captured from its
+    enclosing scope is now an explicit parameter here, so this is callable
+    standalone (used by the conversational test-gen chat for scoped/on-demand
+    generation, e.g. "3 more negative cases for FR-003").
+
+    `chunk_requirements` must already be the merged per-chunk dict the batch
+    caller previously built inline (business_processes + functional_requirements
+    + optional integrations/explicit_test_scenarios/variant_families) — this
+    function does not know about a parent `requirements` dict to merge from.
+
+    Does NOT include the debate-mode call path (core/debate_engine.py) — that
+    stays in generate_test_cases()'s _process_fr_chunk wrapper, since the
+    chat feature doesn't need it and this keeps the extraction's risk surface
+    smaller. Always uses the plain call_ai + _call_with_provider_fallback path.
+
+    Returns {"ok": bool, "tcs": [...], "scenarios": [...], "failed_frs": [...]}.
+    """
+    from .project_config import ProjectConfig
+    from datetime import date as _date
+
+    cfg = cfg or ProjectConfig()
+    fr_matches = fr_matches or {}
+    today = today or _date.today().strftime("%Y-%m-%d")
+    frs = chunk_requirements.get("functional_requirements", [])
+
+    user_prompt = _build_chunk_prompt(
+        detected_module, detected_release, chunk_requirements,
+        tc_id_start, module_prefix, kb_block,
+        section_name=section_name, context_block=context_block,
+        test_type_mandate=test_type_mandate,
+        fr_matches=fr_matches,
+    )
+
+    try:
+        raw = _call_with_provider_fallback(
+            call_ai, client, provider, model, system_prompt, user_prompt,
+            max_tokens=8192, allow_tight_tpm=allow_tight_tpm,
+            allowed_providers=allowed_providers,
+        )
+        chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
+    except Exception as e:
+        logger.warning(f"[TestGen] Chunk failed on all providers: {e}. Skipping.")
+        return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": frs}
+
+    types_per_fr = len(test_type_mandate) if test_type_mandate else 5
+    # Reused FRs get one fewer case (Positive comes from the KB, not AI)
+    reused_in_chunk = sum(
+        1 for fr in frs
+        if fr_matches.get(fr.get("id", ""), {}).get("match_type") == "reuse"
+    ) if not test_type_mandate else 0
+    expected = len(frs) * types_per_fr - reused_in_chunk
+    got = len(chunk_result.get("test_cases", []))
+    failed_frs: list = []
+    if got < expected:
+        logger.info(f"[TestGen] Chunk got {got}/{expected} — top-up")
+        covered = {tc.get("requirement_id", "") for tc in chunk_result.get("test_cases", [])}
+        missing = [fr for fr in frs if fr.get("id", "") not in covered] or frs
+        topup_reqs = {**chunk_requirements, "functional_requirements": missing}
+        topup_prompt = _build_chunk_prompt(
+            detected_module, detected_release, topup_reqs,
+            tc_id_start + got, module_prefix, kb_block,
+            section_name=section_name, context_block=context_block,
+            test_type_mandate=test_type_mandate,
+            fr_matches=fr_matches,
+        )
+        try:
+            def _topup(up=topup_prompt, sp=system_prompt):
+                return call_ai(client, provider, model, sp, up, max_tokens=8192)
+            tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
+            chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
+            chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
+            logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
+        except Exception as e:
+            logger.warning(f"[TestGen] Top-up failed: {e}")
+            # Partial failure: `missing` is exactly the FRs the initial call
+            # left uncovered — record them so the retry-failed endpoint can
+            # regenerate just those.
+            failed_frs.extend(missing)
+
+    for tc in chunk_result.get("test_cases", []):
+        tc.setdefault("created_date", today)
+        tc.setdefault("actual_result", "")
+        tc.setdefault("status", "Not Executed")
+        tc.setdefault("pillar", "Functional")
+        tc.setdefault("module", detected_module)
+        tc.setdefault("sub_module", "")
+        tc.setdefault("summary", tc.get("tc_name", ""))
+        tc.setdefault("l2_process", section_name or detected_module)
+        tc.setdefault("client_specific", "NO")
+        tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
+        tc.setdefault("coverage_status", "OK")
+
+    return {"ok": True, "tcs": chunk_result.get("test_cases", []),
+            "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
+
+
 def generate_test_cases(client, provider: str, model: str, requirements: dict, params: dict,
                          kb_examples=None, similar_tcs=None, project_config=None,
                          progress_cb=None) -> dict:
@@ -1331,6 +1562,12 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 continue
             tc = m["tc"]
             tc_name = tc.get("tc_name", "")
+            kb_entry_id = tc.get("kb_entry_id", "")
+            if kb_entry_id:
+                try:
+                    _kb.increment_usage_count(kb_entry_id)
+                except Exception as _uc_err:
+                    logger.debug(f"[TestGen] usage_count increment skipped: {_uc_err}")
             if m["match_type"] == "reuse":
                 reuse_tcs.append({
                     "tc_name": tc_name,
@@ -1562,6 +1799,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 _futures = {pool.submit(_process_section, item): idx
                             for idx, item in enumerate(_section_work_items)}
                 section_results = [None] * len(_section_work_items)
+                _sec_completed = 0
                 for fut in as_completed(_futures):
                     idx = _futures[fut]
                     try:
@@ -1578,11 +1816,23 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                             "sec_name": _section_work_items[idx].get("section_name", ""),
                             "failed_frs": [],
                         }
+                    # See the identical completion-based progress note on the
+                    # FR-chunk dispatch loop below — tracks real finished
+                    # work, not dispatch order.
+                    _sec_completed += 1
+                    if progress_cb:
+                        progress_cb(f"Completed section {_sec_completed}/{len(_section_work_items)}...",
+                                    frac=_sec_completed / len(_section_work_items))
         else:
             # Sequential fallback — used for Groq/Cerebras (TPM-capped) and for
             # jobs with 0-1 sections where a thread pool has nothing to gain.
             # Calls the exact same worker function as the concurrent path.
-            section_results = [_process_section(item) for item in _section_work_items]
+            section_results = []
+            for idx, item in enumerate(_section_work_items):
+                section_results.append(_process_section(item))
+                if progress_cb:
+                    progress_cb(f"Completed section {idx + 1}/{len(_section_work_items)}...",
+                                frac=(idx + 1) / len(_section_work_items))
 
         for outcome in section_results:
             _chunks_attempted += 1
@@ -1624,7 +1874,19 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
         def _process_fr_chunk(idx: int, chunk: dict) -> dict:
             """Generate test cases for one FR chunk. Returns a result dict
             instead of mutating shared state directly — same rationale and
-            dispatch pattern as _process_section above."""
+            dispatch pattern as _process_section above.
+
+            Thin wrapper: builds the per-chunk merged requirements dict (still
+            needs the parent `requirements`/`chunks` closure, since only this
+            function knows how to build a chunk from the batch's own chunking
+            pass), then delegates the actual generation to the standalone
+            generate_test_cases_for_chunk() — a pure relocation of what used
+            to be this function's body, extracted so the conversational
+            test-gen chat can call the same logic for a single scoped FR
+            without going through the full batch pipeline. Debate mode stays
+            here rather than in the extracted function (see that function's
+            docstring) — it's the one path not shared with the chat feature.
+            """
             # Cosmetic-only suggested TC-ID seed for the prompt text (see the
             # identical note in _process_section) — index-spaced so numbers
             # don't visually collide across chunks in the prompt, but nothing
@@ -1646,91 +1908,90 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 chunk_reqs.pop("integrations", None)
                 chunk_reqs.pop("explicit_test_scenarios", None)
                 chunk_reqs.pop("variant_families", None)
-            user_prompt = _build_chunk_prompt(
-                detected_module, detected_release, chunk_reqs,
-                tc_id_start, module_prefix, kb_block,
-                section_name=sec_name, context_block=context_block,
-                test_type_mandate=test_type_mandate,
-                fr_matches=matches,
-            )
 
             logger.info(f"[TestGen] Chunk {idx+1}/{len(chunks)}: {len(chunk['functional_requirements'])} FRs")
             if progress_cb:
                 progress_cb(f"Generating chunk {idx+1}/{len(chunks)} ({len(chunk['functional_requirements'])} requirements)...")
 
             # Debate-aware call: when ENABLE_DEBATE_MODE=true, runs parallel
-            # generation + cross-critique + synthesis across providers.
-            # Falls back to plain call_ai when debate is off or unavailable.
-            # Note: this is its own internal ThreadPoolExecutor fan-out
+            # generation + cross-critique + synthesis across providers. This
+            # branch stays fully inline (not delegated to
+            # generate_test_cases_for_chunk, which only ever uses the plain
+            # call_ai + _call_with_provider_fallback path) since debate mode
+            # is its own internal ThreadPoolExecutor fan-out
             # (core/debate_engine.py) that nests with this function's own
             # dispatch — see _effective_chunk_concurrency's debate-mode note.
-            # Debate mode already fans out across providers internally (parallel
-            # generation + cross-critique) so it gets its own resilience; only
-            # the plain path gets the sequential provider-fallback wrapper.
-            try:
-                if _DEBATE_AVAILABLE and os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes"):
-                    _chunk_call_ai = _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=8192)
-                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192))
-                else:
-                    raw = _call_with_provider_fallback(
-                        call_ai, client, provider, model, system_prompt, user_prompt,
-                        max_tokens=8192, allow_tight_tpm=not _fr_concurrent_ok,
-                    )
-                chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
-            except Exception as e:
-                logger.warning(f"[TestGen] Chunk {idx+1} failed on all providers: {e}. Skipping.")
-                return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": chunk["functional_requirements"]}
-
-            types_per_fr = len(test_type_mandate) if test_type_mandate else 5
-            # Reused FRs get one fewer case (Positive comes from the KB, not AI)
-            reused_in_chunk = sum(
-                1 for fr in chunk["functional_requirements"]
-                if matches.get(fr.get("id", ""), {}).get("match_type") == "reuse"
-            ) if not test_type_mandate else 0
-            expected = len(chunk["functional_requirements"]) * types_per_fr - reused_in_chunk
-            got = len(chunk_result.get("test_cases", []))
-            failed_frs: list = []
-            if got < expected:
-                logger.info(f"[TestGen] Chunk {idx+1} got {got}/{expected} — top-up")
-                covered = {tc.get("requirement_id", "") for tc in chunk_result.get("test_cases", [])}
-                missing = [fr for fr in chunk["functional_requirements"] if fr.get("id", "") not in covered] or chunk["functional_requirements"]
-                topup_reqs = {**chunk_reqs, "functional_requirements": missing}
-                topup_prompt = _build_chunk_prompt(
-                    detected_module, detected_release, topup_reqs,
-                    tc_id_start + got, module_prefix, kb_block,
+            if _DEBATE_AVAILABLE and os.environ.get("ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes"):
+                user_prompt = _build_chunk_prompt(
+                    detected_module, detected_release, chunk_reqs,
+                    tc_id_start, module_prefix, kb_block,
                     section_name=sec_name, context_block=context_block,
                     test_type_mandate=test_type_mandate,
                     fr_matches=matches,
                 )
                 try:
-                    def _topup(up=topup_prompt, sp=system_prompt):
-                        return call_ai(client, provider, model, sp, up, max_tokens=8192)
-                    tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
-                    chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
-                    chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
-                    logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
+                    _chunk_call_ai = _get_debate_caller(call_ai, provider, model, "test_generation", max_tokens=8192)
+                    raw = _call_with_retry(lambda: _chunk_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=8192))
+                    chunk_result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=8192, user_prompt=user_prompt, list_wrap_key="test_cases")
                 except Exception as e:
-                    logger.warning(f"[TestGen] Top-up failed: {e}")
-                    # Partial failure: `missing` is exactly the FRs the initial call
-                    # left uncovered — record them so the retry-failed endpoint can
-                    # regenerate just those.
-                    failed_frs.extend(missing)
+                    logger.warning(f"[TestGen] Chunk {idx+1} failed on all providers: {e}. Skipping.")
+                    return {"ok": False, "tcs": [], "scenarios": [], "failed_frs": chunk["functional_requirements"]}
 
-            for tc in chunk_result.get("test_cases", []):
-                tc.setdefault("created_date", today)
-                tc.setdefault("actual_result", "")
-                tc.setdefault("status", "Not Executed")
-                tc.setdefault("pillar", "Functional")
-                tc.setdefault("module", detected_module)
-                tc.setdefault("sub_module", "")
-                tc.setdefault("summary", tc.get("tc_name", ""))
-                tc.setdefault("l2_process", sec_name or detected_module)
-                tc.setdefault("client_specific", "NO")
-                tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
-                tc.setdefault("coverage_status", "OK")
+                types_per_fr = len(test_type_mandate) if test_type_mandate else 5
+                reused_in_chunk = sum(
+                    1 for fr in chunk["functional_requirements"]
+                    if matches.get(fr.get("id", ""), {}).get("match_type") == "reuse"
+                ) if not test_type_mandate else 0
+                expected = len(chunk["functional_requirements"]) * types_per_fr - reused_in_chunk
+                got = len(chunk_result.get("test_cases", []))
+                failed_frs: list = []
+                if got < expected:
+                    logger.info(f"[TestGen] Chunk {idx+1} got {got}/{expected} — top-up")
+                    covered = {tc.get("requirement_id", "") for tc in chunk_result.get("test_cases", [])}
+                    missing = [fr for fr in chunk["functional_requirements"] if fr.get("id", "") not in covered] or chunk["functional_requirements"]
+                    topup_reqs = {**chunk_reqs, "functional_requirements": missing}
+                    topup_prompt = _build_chunk_prompt(
+                        detected_module, detected_release, topup_reqs,
+                        tc_id_start + got, module_prefix, kb_block,
+                        section_name=sec_name, context_block=context_block,
+                        test_type_mandate=test_type_mandate,
+                        fr_matches=matches,
+                    )
+                    try:
+                        def _topup(up=topup_prompt, sp=system_prompt):
+                            return call_ai(client, provider, model, sp, up, max_tokens=8192)
+                        tr = _parse_json_with_recovery(_call_with_retry(_topup), client, provider, model, system_prompt, max_tokens=8192, user_prompt=topup_prompt, list_wrap_key="test_cases")
+                        chunk_result["test_cases"] = chunk_result.get("test_cases", []) + tr.get("test_cases", [])
+                        chunk_result["test_scenarios"] = chunk_result.get("test_scenarios", []) + tr.get("test_scenarios", [])
+                        logger.info(f"[TestGen] Top-up added {len(tr.get('test_cases', []))} cases")
+                    except Exception as e:
+                        logger.warning(f"[TestGen] Top-up failed: {e}")
+                        failed_frs.extend(missing)
 
-            return {"ok": True, "tcs": chunk_result.get("test_cases", []),
-                    "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
+                for tc in chunk_result.get("test_cases", []):
+                    tc.setdefault("created_date", today)
+                    tc.setdefault("actual_result", "")
+                    tc.setdefault("status", "Not Executed")
+                    tc.setdefault("pillar", "Functional")
+                    tc.setdefault("module", detected_module)
+                    tc.setdefault("sub_module", "")
+                    tc.setdefault("summary", tc.get("tc_name", ""))
+                    tc.setdefault("l2_process", sec_name or detected_module)
+                    tc.setdefault("client_specific", "NO")
+                    tc.setdefault("tpl_applicable", "YES" if cfg.has_3pl else "NO")
+                    tc.setdefault("coverage_status", "OK")
+
+                return {"ok": True, "tcs": chunk_result.get("test_cases", []),
+                        "scenarios": chunk_result.get("test_scenarios", []), "failed_frs": failed_frs}
+
+            return generate_test_cases_for_chunk(
+                client, provider, model, chunk_reqs,
+                detected_module=detected_module, detected_release=detected_release,
+                system_prompt=system_prompt, module_prefix=module_prefix, kb_block=kb_block,
+                tc_id_start=tc_id_start, section_name=sec_name, context_block=context_block,
+                test_type_mandate=test_type_mandate, fr_matches=matches, cfg=cfg,
+                allow_tight_tpm=not _fr_concurrent_ok, today=today,
+            )
 
         _fr_concurrent_ok = provider.lower() not in _TIGHT_TPM_PROVIDERS
         if _fr_concurrent_ok and len(chunks) > 1:
@@ -1739,6 +2000,7 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                 _futures = {pool.submit(_process_fr_chunk, idx, chunk): idx
                             for idx, chunk in enumerate(chunks)}
                 chunk_results = [None] * len(chunks)
+                _completed = 0
                 for fut in as_completed(_futures):
                     idx = _futures[fut]
                     try:
@@ -1746,10 +2008,26 @@ def generate_test_cases(client, provider: str, model: str, requirements: dict, p
                     except Exception as e:
                         logger.warning(f"[TestGen] FR chunk worker raised unexpectedly: {e}")
                         chunk_results[idx] = {"ok": False, "tcs": [], "scenarios": [], "failed_frs": []}
+                    # Perf finding (2026-07-13): the "starting chunk N" call
+                    # inside _process_fr_chunk fires at dispatch time, not
+                    # completion — under bounded concurrency the first
+                    # _max_workers chunks all "start" almost simultaneously,
+                    # so a caller watching only that message sees the count
+                    # jump ahead of real completion. This is the actual
+                    # completion count instead — it's what app.py maps into
+                    # the job's numeric progress bar, so the bar tracks real
+                    # finished work, not just dispatched work.
+                    _completed += 1
+                    if progress_cb:
+                        progress_cb(f"Completed chunk {_completed}/{len(chunks)}...", frac=_completed / len(chunks))
         else:
             # Sequential fallback — Groq/Cerebras (TPM-capped) and single-chunk
             # jobs. Calls the exact same worker function as the concurrent path.
-            chunk_results = [_process_fr_chunk(idx, chunk) for idx, chunk in enumerate(chunks)]
+            chunk_results = []
+            for idx, chunk in enumerate(chunks):
+                chunk_results.append(_process_fr_chunk(idx, chunk))
+                if progress_cb:
+                    progress_cb(f"Completed chunk {idx + 1}/{len(chunks)}...", frac=(idx + 1) / len(chunks))
 
         for outcome in chunk_results:
             _chunks_attempted += 1
@@ -1994,7 +2272,9 @@ def _coverage_check(expected_sections: list, all_test_cases: list) -> dict:
 # ─── Default Model per Provider ───────────────────────────────────────────────
 
 DEFAULT_MODELS = {
-    "anthropic":  "claude-opus-4-5",
+    # See core/enterprise_provider.py's _DEFAULT_MODELS for the perf finding —
+    # Sonnet over Opus for this schema-constrained JSON generation workload.
+    "anthropic":  "claude-sonnet-4-6",
     "openai":     "gpt-4o",
     "groq":       "llama-3.3-70b-versatile",
     "openrouter": "meta-llama/llama-3.3-70b-instruct:free",
@@ -2005,4 +2285,4 @@ DEFAULT_MODELS = {
 }
 
 def get_default_model(provider: str) -> str:
-    return DEFAULT_MODELS.get(provider.lower(), "claude-opus-4-5")
+    return DEFAULT_MODELS.get(provider.lower(), "claude-sonnet-4-6")

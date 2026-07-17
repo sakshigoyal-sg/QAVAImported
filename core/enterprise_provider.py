@@ -32,6 +32,15 @@ _NON_TRANSIENT_ERROR_SIGNATURES = [
     "invalid api key",
     "invalid_api_key",
     "incorrect api key",
+    # Confirmed live (2026-07-12): Anthropic's actual 401 body reads
+    # 'authentication_error' / 'invalid x-api-key' — the "x-" broke every
+    # signature above (none of them matched), so a genuinely dead key was
+    # retried with full exponential backoff on every single chunk of every
+    # job instead of being circuit-broken after the first failure. Matching
+    # on the error `type` field covers this and any future auth failure
+    # (revoked/expired/malformed key) regardless of the exact message text.
+    "authentication_error",
+    "invalid x-api-key",
     # Daily quota/token caps (Gemini free tier: 20 req/day; Groq free tier:
     # 100k tokens/day) are technically 429s, but retrying the same provider
     # again this job is pointless — the window resets in minutes-to-hours,
@@ -81,15 +90,28 @@ _API_KEY_ENVS = {
     "openrouter":  "OPENROUTER_API_KEY",
     "togetherai":  "TOGETHER_API_KEY",
     "cerebras":    "CEREBRAS_API_KEY",
+    # OpenAI is deliberately NOT in _PROVIDER_ORDER — it must never become a
+    # silent 7th fallback for the other 4 features' default cascades. It's
+    # metadata-only here so it's resolvable when a caller explicitly passes
+    # providers=[...] including "openai" (see get_enterprise_providers below).
+    "openai":      "OPENAI_API_KEY",
 }
 
 _DEFAULT_MODELS = {
-    "anthropic":   "claude-opus-4-6",
+    # Perf finding (2026-07-11): Opus was the default for every enterprise
+    # text-generation job (test-gen, impact analysis, FDD, config review).
+    # These are schema-constrained JSON generation tasks, not open-ended
+    # reasoning — Sonnet is 2-3x faster for this workload with comparable
+    # structured-output quality given how heavily these prompts already
+    # constrain format/content. Video/vision default (below) stays on Opus —
+    # a different workload, not part of this speed complaint.
+    "anthropic":   "claude-sonnet-4-6",
     "gemini":      "gemini-2.5-flash",
     "groq":        "llama-3.3-70b-versatile",
     "openrouter":  "meta-llama/llama-3.3-70b-instruct:free",
     "togetherai":  "meta-llama/Llama-3.3-70B-Instruct-Turbo",
     "cerebras":    "gpt-oss-120b",
+    "openai":      "gpt-4o",
 }
 
 # Vision-capable models for providers that support image input
@@ -101,18 +123,30 @@ _DEFAULT_VIDEO_MODELS = {
 }
 
 
-def get_enterprise_providers(video: bool = False) -> list:
+def get_enterprise_providers(video: bool = False, *, providers: list = None) -> list:
     """Return list of (provider, api_key, model) for available server-side providers.
 
     Providers that just failed with a non-transient error (see
     mark_provider_failure) are moved to the end rather than removed — still
     tried as a last resort if every other configured provider also fails, but
-    no longer wasting the first attempt of every job on a guaranteed failure."""
-    order = _VIDEO_PROVIDER_ORDER if video else _PROVIDER_ORDER
-    model_map = _DEFAULT_VIDEO_MODELS if video else _DEFAULT_MODELS
+    no longer wasting the first attempt of every job on a guaranteed failure.
+
+    `providers`, if given, is a caller-supplied allowlist that FULLY REPLACES
+    the default _PROVIDER_ORDER/_VIDEO_PROVIDER_ORDER walk (not an
+    intersection) — this lets a specific caller (e.g. the conversational
+    test-gen chat) opt into a provider like "openai" that isn't part of the
+    other 4 features' default cascade, without touching their behavior.
+    Keyword-only so no positional caller can ever collide with it. Every
+    existing call site passes nothing, so default behavior is unchanged."""
+    if providers is not None:
+        candidate_order = providers
+        model_map = _DEFAULT_VIDEO_MODELS if video else _DEFAULT_MODELS
+    else:
+        candidate_order = _VIDEO_PROVIDER_ORDER if video else _PROVIDER_ORDER
+        model_map = _DEFAULT_VIDEO_MODELS if video else _DEFAULT_MODELS
     result = []
-    for p in order:
-        key = os.getenv(_API_KEY_ENVS[p], "").strip()
+    for p in candidate_order:
+        key = os.getenv(_API_KEY_ENVS.get(p, ""), "").strip()
         if key:
             result.append((p, key, model_map.get(p, _DEFAULT_MODELS.get(p, ""))))
     healthy = [r for r in result if not _is_circuit_broken(r[0])]

@@ -90,9 +90,15 @@ function _setToken(token) {
 
 /** Wrapper around fetch() that auto-attaches Bearer token and handles 401. */
 // ── Fetch timeout constants ────────────────────────────────────────────────────
-const FETCH_TIMEOUT_UPLOAD = 120_000;  // 2 min — file uploads can be large
-const FETCH_TIMEOUT_POLL   =  30_000;  // 30 s  — status polls should be instant
-const FETCH_TIMEOUT_DEFAULT=  60_000;  // 1 min — general API calls
+const FETCH_TIMEOUT_UPLOAD   = 120_000;  // 2 min — file uploads can be large
+const FETCH_TIMEOUT_POLL     =  30_000;  // 30 s  — status polls should be instant
+const FETCH_TIMEOUT_DEFAULT  =  60_000;  // 1 min — general API calls
+// test-chat/message can trigger a full JSON-schema-dense test-case
+// generation call inline (not a background job like the other features) —
+// confirmed live (2026-07-11) that a real generation request exceeded the
+// 60s default and got aborted client-side mid-response. 3 min matches the
+// slower end of the provider cascade this endpoint can fall through.
+const FETCH_TIMEOUT_TESTCHAT = 180_000;
 
 // ── Max poll cycles before auto-failing (prevents infinite polling) ────────────
 // Each module polls every 2–3 s; 150 cycles ≈ 5 minutes maximum wait
@@ -108,7 +114,11 @@ async function _apiFetch(url, options = {}) {
   // Abort if the request hangs — prevents UI getting stuck on unresponsive server
   const isUpload = /\/(upload|batch)/.test(url);
   const isPoll   = /\/status\//.test(url);
-  const timeoutMs = isUpload ? FETCH_TIMEOUT_UPLOAD : isPoll ? FETCH_TIMEOUT_POLL : FETCH_TIMEOUT_DEFAULT;
+  const isTestChatMessage = /\/test-chat\/message/.test(url);
+  const timeoutMs = isUpload ? FETCH_TIMEOUT_UPLOAD
+    : isPoll ? FETCH_TIMEOUT_POLL
+    : isTestChatMessage ? FETCH_TIMEOUT_TESTCHAT
+    : FETCH_TIMEOUT_DEFAULT;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -246,6 +256,33 @@ function _applyFeatureScope(user) {
     const page = navEl.getAttribute('data-page');
     navEl.classList.toggle('hidden', allowed.length > 0 && !allowed.includes(page));
   });
+
+  // Section labels ("COPILOT", "LEARN", ...) and their preceding divider aren't
+  // tied to a data-page, so hiding nav-items above doesn't hide them — a scoped
+  // account with every item in a section hidden was left with an empty group
+  // header floating in the sidebar. Walk each label's sibling run up to the next
+  // label/end and hide the label (+ its divider) when nothing under it is visible.
+  const sidebarNav = document.querySelector('.sidebar-section-label')?.closest('nav');
+  if (sidebarNav) {
+    const children = Array.from(sidebarNav.children);
+    children.forEach((el, i) => {
+      if (!el.classList.contains('sidebar-section-label')) return;
+      let anyVisible = false;
+      for (let j = i + 1; j < children.length; j++) {
+        const sib = children[j];
+        if (sib.classList.contains('sidebar-section-label')) break;
+        if (sib.classList.contains('nav-item') && !sib.classList.contains('hidden')) {
+          anyVisible = true;
+          break;
+        }
+      }
+      el.classList.toggle('hidden', !anyVisible);
+      const prevDivider = children[i - 1];
+      if (prevDivider && prevDivider.classList.contains('sidebar-divider')) {
+        prevDivider.classList.toggle('hidden', !anyVisible);
+      }
+    });
+  }
 
   // Scoped accounts get no lite/enterprise toggle and no "managed by InfoBeans"
   // banner — they just always run against the InfoBeans-managed provider.
@@ -1042,6 +1079,7 @@ function tgShowResults(data) {
     { value: stats.test_cases_count || 0, label: 'Test Cases', color: '#C50034' },
     { value: stats.positive_count || 0, label: 'Positive', color: '#065f46' },
     { value: stats.negative_count || 0, label: 'Negative', color: '#991b1b' },
+    { value: stats.boundary_count || 0, label: 'Boundary', color: '#b45309' },
     { value: stats.security_count || 0, label: 'Security', color: '#9d174d' },
     { value: stats.requirements_covered || 0, label: 'Req. Covered', color: '#1a7a3c' },
   ];
@@ -1535,8 +1573,60 @@ function iaHandleFiles(files) {
     iaUpdateButton(); return;
   }
   iaRenderFileList();
+  iaCheckConfigHandoff();
   if (errors.length) setTimeout(() => alert('Some files were skipped:\n' + errors.join('\n')), 100);
   iaUpdateButton();
+}
+
+// Extension-only heuristic (not a real workbook parse) — a spreadsheet upload
+// here could genuinely be release notes in tabular form (the existing
+// placeholder already allows that), so this offers a choice via the banner
+// rather than forcing a redirect. Config Workbook Reviewer already has the
+// real parsing/detection logic (agent/config_workbook_reviewer.py) — this
+// handoff reuses that feature instead of duplicating it here.
+function iaCheckConfigHandoff() {
+  const banner = document.getElementById('ia-config-handoff-banner');
+  if (!banner) return;
+  const xlsxFile = iaSelectedFiles.find(f => /\.(xlsx|xls)$/i.test(f.name));
+  if (xlsxFile) {
+    document.getElementById('ia-config-handoff-filename').textContent = `"${xlsxFile.name}"`;
+    banner.classList.remove('hidden');
+  } else {
+    banner.classList.add('hidden');
+  }
+}
+
+function iaDismissConfigHandoff() {
+  const banner = document.getElementById('ia-config-handoff-banner');
+  if (banner) banner.classList.add('hidden');
+}
+
+function iaHandoffToConfigReview() {
+  const xlsxFile = iaSelectedFiles.find(f => /\.(xlsx|xls)$/i.test(f.name));
+  if (!xlsxFile) return;
+  const carriedRelease = document.getElementById('ia-oracle-release')?.value;
+  const carriedModule = document.getElementById('ia-module')?.value;
+
+  // navigateTo -> _doNavigate runs crReset() synchronously, which clears the
+  // Config Review page's own fields/file — set the carried-over values AFTER
+  // this call, not before, or crReset() would wipe them.
+  navigateTo('config');
+
+  const crRelease = document.getElementById('cr-oracle-release');
+  if (crRelease && carriedRelease && [...crRelease.options].some(o => o.value === carriedRelease)) {
+    crRelease.value = carriedRelease;
+  }
+  const crModule = document.getElementById('cr-module');
+  if (crModule && carriedModule && [...crModule.options].some(o => o.value === carriedModule)) {
+    crModule.value = carriedModule;
+  }
+  // Same pattern Config Review's own drag-and-drop handler already uses
+  // (static/portal.js:3828-3831) — crOnFileSelected only reads
+  // event.target.files[0], no real DOM File input or DataTransfer needed.
+  crOnFileSelected({ target: { files: [xlsxFile] } });
+
+  iaRemoveFile(iaSelectedFiles.indexOf(xlsxFile));
+  iaDismissConfigHandoff();
 }
 
 function iaRenderFileList() {
@@ -1560,6 +1650,7 @@ function iaRenderFileList() {
 function iaRemoveFile(idx) {
   iaSelectedFiles.splice(idx, 1);
   iaRenderFileList();
+  iaCheckConfigHandoff();
   iaUpdateButton();
 }
 
@@ -1570,13 +1661,14 @@ function iaSetDropZone(state, text, sub) {
   if (icon) icon.innerHTML = state === 'ok' ? _ICON_OK : state === 'error' ? _ICON_ERR : _ICON_UPLOAD;
   document.getElementById('ia-drop-text').textContent = text;
   document.getElementById('ia-drop-sub').innerHTML = state === 'idle'
-    ? `PDF &middot; DOCX &middot; XLSX &mdash; up to 30 MB each &middot; or <span class="drop-link">browse files</span>`
+    ? `PDF &middot; DOCX &middot; XLSX &mdash; up to 30 MB each (config workbooks auto-detected) &middot; or <span class="drop-link">browse files</span>`
     : sub;
 }
 
 function iaClearFile() {
   iaSelectedFiles = [];
   iaSetDropZone('idle', 'Drop release notes files here', '');
+  iaDismissConfigHandoff();
   const info = document.getElementById('ia-file-info');
   info.classList.add('hidden');
   info.innerHTML = '';
@@ -2932,11 +3024,13 @@ function kbRenderList(entries) {
 
     let statsHtml = '';
     if (isTG) {
+      const usageCount = e.usage_count || 0;
       statsHtml = `<div class="history-stats">
         <span><strong>${summary.test_cases_count || 0}</strong> test cases</span>
         <span>${summary.requirements_count || 0} requirements</span>
         <span>${summary.positive_count || 0} pos / ${summary.negative_count || 0} neg / ${summary.boundary_count || 0} boundary</span>
         <span>${summary.elapsed_seconds ? summary.elapsed_seconds + 's' : ''}</span>
+        <span title="Number of times the match engine reused or adapted this entry for a later job">${usageCount > 0 ? `&#9851; Reused ${usageCount}x` : 'Not yet reused'}</span>
       </div>`;
     } else if (isVA) {
       statsHtml = `<div class="history-stats">
@@ -5520,6 +5614,360 @@ async function _cpFeedback(messageId, type, fbId) {
   }
 }
 
+// ════════════════════════════════════════════════════════════════════════════
+// Conversational Test-Case Generation Chat — mirrors the copilot* / _cp*
+// functions above (same DOM/CSS classes reused verbatim for the chat shell),
+// but talks to /api/test-chat/* instead of /api/copilot/chat, and adds
+// structured rendering for inventory/test-case payloads the copilot RAG
+// chat never produces.
+// ════════════════════════════════════════════════════════════════════════════
+
+let _tcSessionId = null;
+let _tcSending    = false;
+let _tcMsgIdx     = 0;
+
+async function testChatInit() {
+  _tcMsgIdx = 0;
+  await testChatLoadSessions();
+}
+
+async function testChatLoadSessions() {
+  try {
+    const sessions = await _cpFetch('/api/copilot/sessions?type=test_gen');
+    _tcRenderSessionsList(sessions || []);
+  } catch (e) {
+    console.warn('[TestChat] Failed to load sessions:', e);
+  }
+}
+
+function _tcRenderSessionsList(sessions) {
+  const el = document.getElementById('tc-sessions-list');
+  if (!el) return;
+  if (!sessions.length) {
+    el.innerHTML = '<div class="copilot-empty-hint">No conversations yet.</div>';
+    return;
+  }
+  el.innerHTML = sessions.map(s => `
+    <div class="copilot-session-item ${s.id === _tcSessionId ? 'active' : ''}"
+         onclick="testChatLoadSession(${s.id})"
+         data-sid="${s.id}">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span class="session-title" title="${_cpEsc(s.title)}">${_cpEsc(s.title)}</span>
+      <span class="session-del" onclick="event.stopPropagation();testChatDeleteSession(${s.id})" title="Delete">&#10005;</span>
+    </div>`).join('');
+}
+
+async function testChatNewSession() {
+  _tcSessionId = null;
+  _tcMsgIdx    = 0;
+  _tcSetAllSessionsInactive();
+  _cpSet('tc-session-badge', '');
+  _cpSet('tc-status-hint', 'Ready — upload a document or paste requirements to begin');
+  _tcShowWelcome();
+}
+
+function _tcShowWelcome() {
+  const el = document.getElementById('tc-messages');
+  if (!el) return;
+  el.innerHTML = `
+    <div class="copilot-welcome">
+      <div class="copilot-welcome-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="copilot-welcome-title">Test Case Chat</div>
+      <p class="copilot-welcome-sub">Upload a document or paste requirements to get started — then ask for exactly what you need, one conversation at a time.</p>
+      <div class="copilot-starter-prompts">
+        <button class="copilot-starter" onclick="document.getElementById('tc-file-input').click()">📄 Upload an FDD/TDD/BRD</button>
+      </div>
+    </div>`;
+}
+
+async function testChatLoadSession(sessionId) {
+  _tcSessionId = sessionId;
+  _tcMsgIdx    = 0;
+  try {
+    const msgs = await _cpFetch(`/api/copilot/sessions/${sessionId}/messages`);
+    const container = document.getElementById('tc-messages');
+    if (container) container.innerHTML = '';
+    (msgs || []).forEach(m => {
+      if (m.role === 'user') {
+        _tcAppendUserMsg(m.content);
+      } else if (m.role === 'assistant') {
+        _tcAppendAssistantMsg(m.content, m.payload || null, m.id);
+      }
+    });
+    if (container) container.scrollTop = container.scrollHeight;
+    _tcMarkSessionActive(sessionId);
+    _cpSet('tc-session-badge', `Session #${sessionId}`);
+  } catch (e) {
+    _tcAppendErrorMsg('Failed to load session messages.');
+  }
+}
+
+async function testChatDeleteSession(sessionId) {
+  if (!confirm('Delete this conversation? This cannot be undone.')) return;
+  try {
+    await _cpFetch(`/api/copilot/sessions/${sessionId}`, { method: 'DELETE' });
+    if (_tcSessionId === sessionId) testChatNewSession();
+    await testChatLoadSessions();
+  } catch (e) {
+    _tcAppendErrorMsg('Failed to delete session.');
+  }
+}
+
+function _tcSetAllSessionsInactive() {
+  document.querySelectorAll('#tc-sessions-list .copilot-session-item').forEach(el => el.classList.remove('active'));
+}
+function _tcMarkSessionActive(sessionId) {
+  _tcSetAllSessionsInactive();
+  const el = document.querySelector(`#tc-sessions-list .copilot-session-item[data-sid="${sessionId}"]`);
+  if (el) el.classList.add('active');
+}
+
+function testChatHandleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    testChatSend();
+  }
+}
+
+const _TC_ACTION_LABELS = {
+  generate_all:      'Generated',
+  generate_scoped:   'Generated',
+  generate_more:     'Generated',
+  regenerate:        'Regenerated',
+  export:            'Exported',
+  list_inventory:    'Listed',
+  chat:              'Replied',
+  extract_from_text: 'Extracted',
+};
+function _tcActionLabel(action) {
+  return _TC_ACTION_LABELS[action] || 'Done';
+}
+
+// ── File upload ────────────────────────────────────────────────────────────
+
+async function testChatFileSelected(event) {
+  const file = event.target.files?.[0];
+  event.target.value = ''; // allow re-selecting the same file later
+  if (!file) return;
+
+  const msgEl = document.getElementById('tc-messages');
+  if (msgEl?.querySelector('.copilot-welcome')) msgEl.innerHTML = '';
+  _tcAppendUserMsg(`Uploaded: ${file.name}`);
+  const typingId = _tcShowTyping();
+  _cpSet('tc-status-hint', `Reading ${file.name}…`);
+
+  const form = new FormData();
+  form.append('file', file);
+  if (_tcSessionId) form.append('session_id', _tcSessionId);
+
+  try {
+    const res = await _apiFetch('/api/test-chat/upload', { method: 'POST', body: form });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data?.detail || `Upload failed (${res.status})`);
+
+    _tcSessionId = data.session_id;
+    _cpSet('tc-session-badge', `Session #${_tcSessionId}`);
+    _tcRemoveTyping(typingId);
+    _tcAppendAssistantMsg(data.answer, data.inventory || null, data.message_id);
+    await testChatLoadSessions();
+    _tcMarkSessionActive(_tcSessionId);
+    _cpSet('tc-status-hint', 'Ready — ask for what you need, or upload another file');
+  } catch (e) {
+    _tcRemoveTyping(typingId);
+    _tcAppendErrorMsg(e?.message || 'Upload failed. Please try again.');
+    _cpSet('tc-status-hint', 'Error — please try again');
+  }
+}
+
+// ── Sending messages ──────────────────────────────────────────────────────────
+
+async function testChatSend() {
+  if (_tcSending) return;
+
+  const input   = document.getElementById('tc-input');
+  const message = (input?.value || '').trim();
+  if (!message) return;
+
+  const msgEl = document.getElementById('tc-messages');
+  if (msgEl?.querySelector('.copilot-welcome')) msgEl.innerHTML = '';
+
+  input.value = '';
+  input.style.height = 'auto';
+  _tcAppendUserMsg(message);
+
+  const typingId = _tcShowTyping();
+  _tcSending = true;
+  const sendBtn = document.getElementById('tc-send-btn');
+  if (sendBtn) sendBtn.disabled = true;
+  _cpSet('tc-status-hint', 'Thinking…');
+
+  try {
+    const resp = await _cpFetch('/api/test-chat/message', {
+      method: 'POST',
+      body: JSON.stringify({ message, session_id: _tcSessionId || null }),
+    });
+
+    if (resp.session_id) {
+      _tcSessionId = resp.session_id;
+      _cpSet('tc-session-badge', `Session #${_tcSessionId}`);
+    }
+
+    _tcRemoveTyping(typingId);
+    _tcAppendAssistantMsg(resp.answer, resp.payload || null, resp.message_id);
+
+    await testChatLoadSessions();
+    _tcMarkSessionActive(_tcSessionId);
+    _cpSet('tc-status-hint', `${_tcActionLabel(resp.action)} — Enter to send`);
+
+  } catch (e) {
+    _tcRemoveTyping(typingId);
+    _tcAppendErrorMsg(e?.message || 'Request failed. Please try again.');
+    _cpSet('tc-status-hint', 'Error — please try again');
+  } finally {
+    _tcSending = false;
+    if (sendBtn) sendBtn.disabled = false;
+    input?.focus();
+  }
+}
+
+async function testChatExport(format) {
+  if (!_tcSessionId) return;
+  format = format || 'xlsx';
+  _cpSet('tc-status-hint', 'Preparing export…');
+  try {
+    // window.open() bypasses _apiFetch's Authorization header entirely — a
+    // plain browser navigation carries no auth token, which is exactly why
+    // this route came back "Not authenticated" (confirmed live). Same
+    // authenticated-blob-download pattern already used by fddDownload etc.
+    const res = await _apiFetch(`/api/test-chat/sessions/${_tcSessionId}/export?format=${format}`);
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.detail || `Export failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    const cd   = res.headers.get('content-disposition') || '';
+    const fnMatch = cd.match(/filename[^;=\n]*=["']?([^"'\n;]+)/i);
+    a.href     = url;
+    a.download = fnMatch ? fnMatch[1] : `TestChat_${_tcSessionId}.${format === 'docx' || format === 'word' ? 'docx' : format === 'json' ? 'json' : 'xlsx'}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    _cpSet('tc-status-hint', 'Ready — ask for what you need, or upload another file');
+  } catch (e) {
+    _tcAppendErrorMsg(e?.message || 'Export failed. Please try again.');
+    _cpSet('tc-status-hint', 'Error — please try again');
+  }
+}
+
+// ── Message rendering ─────────────────────────────────────────────────────────
+
+function _tcAppendUserMsg(text) {
+  const container = document.getElementById('tc-messages');
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = 'cp-msg user';
+  div.innerHTML = `
+    <div class="cp-msg-body">
+      <div class="cp-msg-bubble">${_cpEsc(text).replace(/\n/g, '<br>')}</div>
+    </div>
+    <div class="cp-msg-avatar">U</div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function _tcAppendAssistantMsg(text, payload, messageId) {
+  const container = document.getElementById('tc-messages');
+  if (!container) return;
+
+  const msgId = `tcmsg-${++_tcMsgIdx}`;
+  const div   = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.id = msgId;
+
+  let extra = '';
+  if (payload?.kind === 'inventory') {
+    extra = _tcRenderInventoryCard(payload);
+  } else if (payload?.kind === 'test_cases') {
+    extra = _tcRenderTestCaseTable(payload);
+  }
+
+  div.innerHTML = `
+    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-body">
+      <div class="cp-msg-bubble">${_cpRenderMarkdown(text)}</div>
+      ${extra}
+    </div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function _tcRenderInventoryCard(payload) {
+  const bps = payload.business_processes || [];
+  const frs = payload.functional_requirements || [];
+  const rows = bps.map(bp => {
+    const count = frs.filter(fr => fr.process_id === bp.id).length;
+    return `<div class="tc-inv-row"><span class="tc-inv-id">${_cpEsc(bp.id)}</span><span class="tc-inv-name">${_cpEsc(bp.name)}</span><span class="tc-inv-count">${count} FR${count === 1 ? '' : 's'}</span></div>`;
+  }).join('');
+  return `<div class="tc-inventory-card">${rows || '<div class="tc-inv-row">No business processes found.</div>'}</div>`;
+}
+
+function _tcRenderTestCaseTable(payload) {
+  const tcs = payload.test_cases || [];
+  if (!tcs.length) return '';
+  const rows = tcs.map(tc => `
+    <div class="tc-case-row">
+      <span class="tc-case-name">${_cpEsc(tc.tc_name || '')}</span>
+      <span class="tc-case-type tc-type-${_cpEsc((tc.test_type || '').toLowerCase())}">${_cpEsc(tc.test_type || '')}</span>
+      <span class="tc-case-req">${_cpEsc(tc.requirement_id || '')}</span>
+    </div>`).join('');
+  return `<div class="tc-case-table">
+    <div class="tc-case-table-head">${tcs.length} test case${tcs.length === 1 ? '' : 's'} generated
+      <span class="tc-export-link" onclick="testChatExport('xlsx')">Export as Excel →</span>
+    </div>
+    ${rows}
+  </div>`;
+}
+
+function _tcAppendErrorMsg(text) {
+  const container = document.getElementById('tc-messages');
+  if (!container) return;
+  const div = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.innerHTML = `
+    <div class="cp-msg-avatar" style="background:var(--ib-red-bg);color:var(--ib-red)">!</div>
+    <div class="cp-msg-body">
+      <div class="cp-msg-bubble" style="border-color:var(--ib-red-soft);background:var(--ib-red-bg);color:var(--ib-red)">${_cpEsc(text)}</div>
+    </div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+}
+
+function _tcShowTyping() {
+  const container = document.getElementById('tc-messages');
+  if (!container) return null;
+  const id  = `tc-typing-${Date.now()}`;
+  const div = document.createElement('div');
+  div.className = 'cp-msg assistant';
+  div.id = id;
+  div.innerHTML = `
+    <div class="cp-msg-avatar">AI</div>
+    <div class="cp-msg-body"><div class="cp-typing"><span></span><span></span><span></span></div></div>`;
+  container.appendChild(div);
+  container.scrollTop = container.scrollHeight;
+  return id;
+}
+
+function _tcRemoveTyping(id) {
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
 // ── Simple Markdown renderer ──────────────────────────────────────────────────
 // Handles **bold**, `code`, ```blocks```, # headings, - lists, numbered lists
 
@@ -5906,6 +6354,193 @@ let _kgPageLoaded = false;
 async function platformKgInit() {
   if (_kgPageLoaded) return;
   await platformKgRefresh();
+}
+
+// ════════════════════════════════════════════════════════════════════════════
+// TAXONOMY COVERAGE PAGE
+// ════════════════════════════════════════════════════════════════════════════
+
+let _taxCovPageLoaded = false;
+let _taxCovData = null;
+
+async function platformTaxonomyCoverageInit() {
+  if (_taxCovPageLoaded) return;
+  await platformTaxonomyCoverageRefresh();
+}
+
+async function platformTaxonomyCoverageRefresh() {
+  _taxCovPageLoaded = true;
+  try {
+    const res = await _apiFetch('/api/taxonomy/coverage');
+    if (!res.ok) return;
+    const data = await res.json();
+    _taxCovData = data;
+
+    const bar = document.getElementById('tax-cov-stats-bar');
+    if (bar) {
+      const covColor = data.coverage_pct >= 80 ? '#16a34a' : data.coverage_pct >= 30 ? '#d97706' : '#dc2626';
+      const _pct = (c, t) => t ? Math.round(100 * c / t) : 0;
+      const _lvlColor = (c, t) => { const p = _pct(c, t); return p >= 80 ? '#16a34a' : p >= 30 ? '#d97706' : '#dc2626'; };
+      bar.innerHTML = [
+        { val: `${data.covered_l0}/${data.total_l0}`, lbl: 'L0 Pillars Covered',   color: _lvlColor(data.covered_l0, data.total_l0) },
+        { val: `${data.covered_l1}/${data.total_l1}`, lbl: 'L1 Processes Covered', color: _lvlColor(data.covered_l1, data.total_l1) },
+        { val: `${data.covered_l2}/${data.total_l2}`, lbl: 'L2 Processes Covered', color: _lvlColor(data.covered_l2, data.total_l2) },
+        { val: `${data.covered_l3}/${data.total_l3}`, lbl: 'L3 Processes Covered', color: covColor },
+        { val: `${data.coverage_pct}%`,                lbl: 'Overall Coverage (L3)', color: covColor },
+      ].map(s => `<div class="stat-card">
+        <div class="stat-value" style="color:${s.color}">${s.val}</div>
+        <div class="stat-label">${_esc(s.lbl)}</div>
+      </div>`).join('');
+    }
+
+    _renderTaxCovTree(data.pillars || {});
+  } catch (e) {
+    console.error('[taxonomy-coverage]', e);
+  }
+}
+
+function _renderTaxCovTree(pillars) {
+  const el = document.getElementById('tax-cov-tree');
+  if (!el) return;
+  const names = Object.keys(pillars);
+  if (!names.length) {
+    el.innerHTML = '<div style="color:var(--ib-text-2);font-size:13px">No taxonomy data found.</div>';
+    return;
+  }
+  el.innerHTML = names.map((pillarName, pi) => {
+    const p = pillars[pillarName];
+    const pct = p.total_l3 ? Math.round(100 * p.covered_l3 / p.total_l3) : 0;
+    const color = pct >= 80 ? '#16a34a' : pct >= 30 ? '#d97706' : '#dc2626';
+    return `<div style="border:1px solid #e5e7eb;border-radius:4px;margin-bottom:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 14px;cursor:pointer"
+           onclick="_taxCovToggle('p${pi}')">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span id="p${pi}-arrow" style="font-size:10px;color:#9ca3af">&#9656;</span>
+          <span style="font-weight:600;font-size:13px">${_esc(pillarName)}</span>
+          ${p.code ? `<span style="font-size:10px;color:#9ca3af">(${_esc(p.code)})</span>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:11px;color:#6b7280">${p.covered_l3}/${p.total_l3} L3 covered</span>
+          <div style="width:80px;height:5px;background:#e5e7eb;border-radius:3px">
+            <div style="width:${pct}%;height:5px;background:${color};border-radius:3px"></div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;padding:0 14px 10px 30px;flex-wrap:wrap">
+        <button class="btn-outline" style="font-size:11px;padding:4px 10px" data-pillar="${_esc(pillarName)}" data-mode="l3_gaps" onclick="_taxCovStartJob(this)">Close Coverage Gaps</button>
+        <button class="btn-outline" style="font-size:11px;padding:4px 10px" data-pillar="${_esc(pillarName)}" data-mode="e2e_flows" onclick="_taxCovStartJob(this)">Generate E2E Flows</button>
+        <span id="p${pi}-jobstatus" style="font-size:11px;color:#6b7280"></span>
+      </div>
+      <div id="p${pi}-body" class="hidden" style="padding:0 14px 10px 30px">
+        ${_renderTaxCovL1s(p.l1s || {}, pi)}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function _renderTaxCovL1s(l1s, pi) {
+  return Object.keys(l1s).map((l1Name, li) => {
+    const l1 = l1s[l1Name];
+    const id = `p${pi}l${li}`;
+    return `<div style="border-top:1px solid #f1f1f4;padding:8px 0">
+      <div style="display:flex;align-items:center;justify-content:space-between;cursor:pointer" onclick="_taxCovToggle('${id}')">
+        <div style="display:flex;align-items:center;gap:6px">
+          <span id="${id}-arrow" style="font-size:9px;color:#9ca3af">&#9656;</span>
+          <span style="font-size:12px;font-weight:500">${_esc(l1Name)}</span>
+        </div>
+        <span style="font-size:11px;color:#6b7280">${l1.covered_l3}/${l1.total_l3}</span>
+      </div>
+      <div id="${id}-body" class="hidden" style="padding:6px 0 0 18px">
+        ${_renderTaxCovL2s(l1.l2s || {})}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function _renderTaxCovL2s(l2s) {
+  return Object.keys(l2s).map(l2Name => {
+    const l2 = l2s[l2Name];
+    const l3s = l2.l3s || [];
+    return `<div style="margin-bottom:8px">
+      <div style="font-size:11px;font-weight:600;color:#4b5563;margin-bottom:3px">${_esc(l2Name)}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px">
+        ${l3s.map(l3 => `<span title="${l3.covered ? 'Covered' : 'Not yet covered'}"
+              style="font-size:10px;padding:2px 8px;border-radius:10px;
+              background:${l3.covered ? '#dcfce7' : '#fee2e2'};
+              color:${l3.covered ? '#166534' : '#991b1b'}">${_esc(l3.name)}</span>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function _taxCovToggle(id) {
+  const body = document.getElementById(`${id}-body`);
+  const arrow = document.getElementById(`${id}-arrow`);
+  if (!body) return;
+  const collapsed = body.classList.toggle('hidden');
+  if (arrow) arrow.innerHTML = collapsed ? '&#9656;' : '&#9662;';
+}
+
+// Generates real, Redwood-navigation-detailed test cases via the same job
+// pipeline (and the same downloadable Excel/Word/JSON) as any SCM/HCM
+// module job — queued into SME review, same governance path as everything
+// else. Each pillar row gets its own status span so multiple pillars can run
+// concurrently without stepping on each other.
+async function _taxCovStartJob(btn) {
+  const pillar = btn.dataset.pillar;
+  const mode = btn.dataset.mode;
+  const statusEl = btn.parentElement.querySelector('[id$="-jobstatus"]');
+  const siblingBtns = btn.parentElement.querySelectorAll('button');
+  siblingBtns.forEach(b => b.disabled = true);
+  if (statusEl) statusEl.textContent = 'Starting…';
+
+  try {
+    const res = await _apiFetch('/api/taxonomy/coverage/close-gaps', {
+      method: 'POST',
+      body: JSON.stringify({ l0: pillar, mode, count: 5 }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      if (statusEl) statusEl.textContent = `Failed to start: ${err.detail || res.status}`;
+      siblingBtns.forEach(b => b.disabled = false);
+      return;
+    }
+    const { job_id } = await res.json();
+    _taxCovPollJob(job_id, statusEl, siblingBtns);
+  } catch (e) {
+    if (statusEl) statusEl.textContent = `Failed to start: ${e.message}`;
+    siblingBtns.forEach(b => b.disabled = false);
+  }
+}
+
+async function _taxCovPollJob(jobId, statusEl, siblingBtns) {
+  try {
+    const res = await _apiFetch(`/status/${jobId}`);
+    if (!res.ok) throw new Error(`status ${res.status}`);
+    const job = await res.json();
+
+    if (job.status === 'complete') {
+      const n = (job.stats && job.stats.test_cases_count) || 0;
+      const reviewNote = (job.stats && job.stats.review_queued)
+        ? ` — ${job.stats.review_queued} queued for SME review` : '';
+      if (statusEl) {
+        statusEl.innerHTML = `&#10003; ${n} generated${reviewNote} &middot; ` +
+          `<a href="/download/${jobId}?format=excel&token=${_authToken || ''}" class="dl-link" style="font-size:11px">&#128229; Download Excel</a>`;
+      }
+      siblingBtns.forEach(b => b.disabled = false);
+      return;
+    }
+    if (job.status === 'failed') {
+      if (statusEl) statusEl.textContent = `Failed: ${job.message || job.error || 'unknown error'}`;
+      siblingBtns.forEach(b => b.disabled = false);
+      return;
+    }
+    if (statusEl) statusEl.textContent = `${job.message || job.status}… (${job.progress || 0}%)`;
+    setTimeout(() => _taxCovPollJob(jobId, statusEl, siblingBtns), 3000);
+  } catch (e) {
+    if (statusEl) statusEl.textContent = `Polling error: ${e.message}`;
+    siblingBtns.forEach(b => b.disabled = false);
+  }
 }
 
 function _renderKgComposition(stats) {

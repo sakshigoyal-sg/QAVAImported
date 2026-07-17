@@ -2017,6 +2017,99 @@ def _smart_truncate(text: str, max_chars: int = 32_000) -> str:  # was 48000 —
     return truncated
 
 
+# ─── Pillar-group chunking (speed) ─────────────────────────────────────────
+# Perf finding (2026-07-12, .claude/plans/crystalline-drifting-sloth.md): unlike
+# generate_test_cases() (already chunks + dispatches concurrently), this
+# analyzer was a single monolithic LLM call requesting an 8+-module,
+# max_tokens=6000 JSON in one shot — no parallelism at all. Splitting the 6
+# pillars (ORACLE_PILLAR_MASTER) into 2 balanced groups and dispatching them
+# concurrently (same ThreadPoolExecutor pattern test_generator.py already
+# uses) roughly halves wall-clock time for the common "All pillars" case
+# without touching any of the deterministic post-processing below — those
+# steps (severity rubric, risk scoring, stats, coverage gaps, etc.) already
+# operate generically on the flat impacted_modules/configs/integrations/
+# regression/actions lists, regardless of which LLM call produced them, so
+# concatenating two chunks' lists before Step 3 runs is enough; nothing
+# downstream needs to know chunking happened.
+_PILLAR_GROUPS = [
+    ["Financials", "Procurement", "Projects"],
+    ["HCM", "SCM", "Platform"],
+]
+
+
+def _run_impact_pass(
+    client, provider: str, model: str, oracle_release: str,
+    module_context: str, hint_block: str, content_block: str, kb_block: str,
+    min_modules: int, min_configs: int, min_regression: int, min_actions: int,
+    system_prompt: str, effective_call_ai,
+) -> dict:
+    """One LLM analysis pass — the exact prompt/call/parse sequence
+    analyze_release_impact() used to run inline exactly once. Now shared by
+    both the single-call path (module_hint is a specific pillar) and each
+    pillar-group chunk (module_hint == "All"). `min_*` are scaled down by the
+    caller for a chunked pass covering fewer pillars, so the combined total
+    across chunks still lands near the original single-call minimums instead
+    of doubling them."""
+    schema = _build_impact_schema()
+    user_prompt = (
+        f"Produce a COMPREHENSIVE, IMPLEMENTATION-GRADE impact assessment for Oracle Fusion Cloud {oracle_release}."
+        f"{module_context}\n\n"
+        "MANDATORY RULES:\n"
+        "• Every module must have: transaction_impact, financial_impact, integration_impact, ui_impact, ai_impact, source_citation\n"
+        "• Accounting/Payments/Lease/Tax → financial_impact=\"High\" (no exceptions)\n"
+        "• AI/agentic features → ai_impact=true, strategic_impact=\"High\" (no exceptions)\n"
+        "• Breaking API → change_type=\"Breaking\", severity=\"High\"\n"
+        "• Deprecated features → change_type=\"Deprecated\" in impacted_integrations\n"
+        "• Test scenarios: SPECIFIC — include role, exact action, expected outcome. Never generic.\n"
+        "• Severity must be CALIBRATED — not everything is High. Use Low/Medium where appropriate.\n"
+        "  Minor UI changes → Low. Optional opt-in → Medium. Breaking/AI/Financial → High.\n"
+        f"• Minimum: {min_modules}+ impacted modules, {min_configs}+ configs, all breaking/deprecated APIs, "
+        f"{min_regression}+ regression areas, {min_actions}+ actions\n"
+        f"{hint_block}"
+        f"{content_block}"
+        f"{kb_block}\n\n"
+        f"Return ONLY this JSON (no markdown, no explanation):\n{schema}"
+    )
+
+    def _call():
+        return effective_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=6000)
+
+    raw = _call_with_retry(_call)
+    return _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=6000, user_prompt=user_prompt)
+
+
+def _merge_pillar_group_results(chunk_results: list, oracle_release: str) -> dict:
+    """Concatenate list-shaped fields across pillar-group chunks; take the
+    first non-empty value for singular fields. release_version is always set
+    from `oracle_release` directly (the deterministic override the
+    single-call path already applies at analyze_release_impact()'s "Step 2"
+    when the LLM's own value is missing/Unknown — chunking just applies it
+    unconditionally instead of conditionally, since two chunks could
+    disagree)."""
+    merged = {
+        "release_version": oracle_release,
+        "analysis_date": "",
+        "document_summary": "",
+        "overall_risk": "Medium",
+        "executive_summary": "",
+        "impacted_modules": [],
+        "impacted_configurations": [],
+        "impacted_integrations": [],
+        "regression_test_areas": [],
+        "recommended_actions": [],
+    }
+    list_keys = ["impacted_modules", "impacted_configurations", "impacted_integrations",
+                 "regression_test_areas", "recommended_actions"]
+    singular_keys = ["analysis_date", "document_summary", "overall_risk", "executive_summary"]
+    for chunk in chunk_results:
+        for key in list_keys:
+            merged[key].extend(chunk.get(key) or [])
+        for key in singular_keys:
+            if not merged[key] and chunk.get(key):
+                merged[key] = chunk[key]
+    return merged
+
+
 def analyze_release_impact(
     client,
     provider: str,
@@ -2095,6 +2188,18 @@ def analyze_release_impact(
     truncated = _smart_truncate(release_text or "", max_chars=32_000)  # was 44000
     has_content = bool(truncated and truncated.strip() and len(truncated.strip()) > 50)
 
+    # Chunking (see _PILLAR_GROUPS above) only applies to the "All pillars"
+    # case — a specific module_hint is already a narrow, fast single call, so
+    # splitting it further would just add overhead for no benefit. Debate
+    # mode is also excluded from chunking for v1 (kept on the single-call
+    # path only) — combining "chunk into N calls" with "debate each chunk
+    # across providers" is two new pieces of complexity at once; same
+    # simplification precedent as generate_test_cases_for_chunk() keeping
+    # debate mode in its caller, not the extracted per-chunk function.
+    _debate_active = _DEBATE_AVAILABLE and __import__("os").environ.get(
+        "ENABLE_DEBATE_MODE", "false").lower() in ("1", "true", "yes")
+    do_chunk = (not module_hint or module_hint == "All") and not _debate_active
+
     module_context = (
         f"\nPRIMARY FOCUS: {module_hint} pillar — deep coverage of all sub-modules, "
         f"configurations, integrations, regression areas. Also cover all other impacted pillars."
@@ -2148,48 +2253,57 @@ def analyze_release_impact(
 
     kb_block = _build_impact_kb_context(kb_examples or [])
     system_prompt = _build_system_prompt(ORACLE_PILLAR_MASTER)
-    schema = _build_impact_schema()
 
-    user_prompt = (
-        f"Produce a COMPREHENSIVE, IMPLEMENTATION-GRADE impact assessment for Oracle Fusion Cloud {oracle_release}."
-        f"{module_context}\n\n"
-        "MANDATORY RULES:\n"
-        "• Every module must have: transaction_impact, financial_impact, integration_impact, ui_impact, ai_impact, source_citation\n"
-        "• Accounting/Payments/Lease/Tax → financial_impact=\"High\" (no exceptions)\n"
-        "• AI/agentic features → ai_impact=true, strategic_impact=\"High\" (no exceptions)\n"
-        "• Breaking API → change_type=\"Breaking\", severity=\"High\"\n"
-        "• Deprecated features → change_type=\"Deprecated\" in impacted_integrations\n"
-        "• Test scenarios: SPECIFIC — include role, exact action, expected outcome. Never generic.\n"
-        "• Severity must be CALIBRATED — not everything is High. Use Low/Medium where appropriate.\n"
-        "  Minor UI changes → Low. Optional opt-in → Medium. Breaking/AI/Financial → High.\n"
-        "• Minimum: 8+ impacted modules, 4+ configs, all breaking/deprecated APIs, 10+ regression areas, 6+ actions\n"
-        f"{hint_block}"
-        f"{content_block}"
-        f"{kb_block}\n\n"
-        f"Return ONLY this JSON (no markdown, no explanation):\n{schema}"
-    )
-
-    # ── Pass 1: Main LLM call (debate-aware) ────────────────────────────────
+    # ── Pass 1: Main LLM call(s) (debate-aware on the single-call path) ─────
     # When ENABLE_DEBATE_MODE=true, get_debate_caller returns a wrapper that:
     #   1. Calls all DEBATE_PROVIDERS in parallel
     #   2. Has each provider cross-critique another's output
     #   3. Synthesizes the best final answer
-    # Falls back silently to plain call_ai when debate is off or unavailable.
+    # Falls back silently to plain call_ai when debate is off, unavailable,
+    # or chunking is active (do_chunk already excludes debate — see above).
     _effective_call_ai = (
         get_debate_caller(call_ai, provider, model, "impact_analysis", max_tokens=6000)
-        if _DEBATE_AVAILABLE else call_ai
+        if _DEBATE_AVAILABLE and not do_chunk else call_ai
     )
 
-    def _call():
-        return _effective_call_ai(client, provider, model, system_prompt, user_prompt, max_tokens=6000)
-
-    raw = _call_with_retry(_call)
-    # ADR-002 fix (docs/DECISIONS.md): pass user_prompt so a failed-parse
-    # recovery call resends full original context instead of a generic
-    # "fix your JSON" prompt — without it, recovery can silently return a
-    # technically-valid-but-empty object (confirmed live: missing
-    # executive_summary in Phase 0 baseline fixtures).
-    result = _parse_json_with_recovery(raw, client, provider, model, system_prompt, max_tokens=6000, user_prompt=user_prompt)
+    if do_chunk:
+        from concurrent.futures import ThreadPoolExecutor, as_completed
+        other_pillars_map = {
+            i: [p for j, g in enumerate(_PILLAR_GROUPS) if j != i for p in g]
+            for i in range(len(_PILLAR_GROUPS))
+        }
+        chunk_results = [None] * len(_PILLAR_GROUPS)
+        with ThreadPoolExecutor(max_workers=len(_PILLAR_GROUPS)) as pool:
+            futures = {}
+            for i, group in enumerate(_PILLAR_GROUPS):
+                group_context = (
+                    f"\nPRIMARY FOCUS: {', '.join(group)} pillars ONLY — deep, comprehensive coverage "
+                    f"of all sub-modules, configurations, integrations, and regression areas within "
+                    f"these pillars. A separate pass covers {', '.join(other_pillars_map[i])} — do NOT "
+                    f"report findings for those pillars here, to avoid duplicate findings."
+                )
+                futures[pool.submit(
+                    _run_impact_pass, client, provider, model, oracle_release,
+                    group_context, hint_block, content_block, kb_block,
+                    min_modules=4, min_configs=2, min_regression=5, min_actions=3,
+                    system_prompt=system_prompt, effective_call_ai=_effective_call_ai,
+                )] = i
+            for future in as_completed(futures):
+                i = futures[future]
+                try:
+                    chunk_results[i] = future.result()
+                except Exception as e:
+                    logger.warning(f"[ImpactAnalyzer] Pillar group {_PILLAR_GROUPS[i]} failed: {e}. "
+                                    "Continuing with the other group's findings only.")
+                    chunk_results[i] = {}
+        result = _merge_pillar_group_results(chunk_results, oracle_release)
+    else:
+        result = _run_impact_pass(
+            client, provider, model, oracle_release,
+            module_context, hint_block, content_block, kb_block,
+            min_modules=8, min_configs=4, min_regression=10, min_actions=6,
+            system_prompt=system_prompt, effective_call_ai=_effective_call_ai,
+        )
 
     # Propagate detected release version if LLM missed it
     if not result.get("release_version") or result.get("release_version") == "Unknown":
