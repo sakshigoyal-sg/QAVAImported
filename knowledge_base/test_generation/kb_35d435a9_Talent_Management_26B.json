@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_35d435a9_Talent_Management_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.618437",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.618437",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Talent Management",
+    "pillar": "HCM",
+    "oracle_release": "26B",
+    "process_name": "Talent Management Core Workflows",
+    "source_filename": "kb_35d435a9_Talent_Management_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Talent Management",
+    "pillar": "HCM"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Talent Review Meeting with Valid Data — Talent Management",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Talent Management access role",
+        "Required configuration for Talent Review Meeting is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Talent Management",
+          "navigation_path": "Navigator > My Workforce > Talent Review",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Talent Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Talent Review Meeting or equivalent action",
+          "navigation_path": "Navigator > My Workforce > Talent Review > Create Talent Review Meeting",
+          "ui_element": "Create Talent Review Meeting button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Talent Review Meeting form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Meeting Date and save",
+          "navigation_path": "Navigator > My Workforce > Talent Review > Create Talent Review Meeting",
+          "ui_element": "Meeting Date field, required fields, Save button",
+          "test_data": "Meeting Name: Q3 2026 Talent Review - Engineering, Meeting Date: 2026-08-20, Facilitator: HR Director, Participants: 5 managers, Population: 50 employees",
+          "expected_result": "Talent Review Meeting is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Talent Review Meeting and verify success status",
+          "navigation_path": "Navigator > My Workforce > Talent Review",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Talent Review Meeting status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Talent Review Meeting is successfully created and submitted in Talent Management. Status reflects successful processing and record is visible in the Talent Management list view."
+    },
+    {
+      "tc_name": "Submit Talent Review Meeting Without Required Meeting Date — Talent Management",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Talent Management access role",
+        "Talent Management is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Talent Management",
+          "navigation_path": "Navigator > My Workforce > Talent Review",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Talent Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Talent Review Meeting form",
+          "navigation_path": "Navigator > My Workforce > Talent Review > Create Talent Review Meeting",
+          "ui_element": "Create Talent Review Meeting button",
+          "test_data": "",
+          "expected_result": "Create Talent Review Meeting form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Meeting Date field blank and attempt to save",
+          "navigation_path": "Navigator > My Workforce > Talent Review > Create Talent Review Meeting",
+          "ui_element": "Meeting Date field (left empty), Save button",
+          "test_data": "Meeting Date: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > My Workforce > Talent Review > Create Talent Review Meeting",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Meeting Date is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Talent Review Meeting without the required Meeting Date. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Add 200 Employees to Single Talent Review Meeting Population — Talent Management",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Talent Management access role",
+        "Talent Management is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Talent Management",
+          "navigation_path": "Navigator > My Workforce > Talent Review",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Talent Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Talent Review Meeting form",
+          "navigation_path": "Navigator > My Workforce > Talent Review > Create Talent Review Meeting",
+          "ui_element": "Create Talent Review Meeting button",
+          "test_data": "",
+          "expected_result": "Create Talent Review Meeting form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > My Workforce > Talent Review > Create Talent Review Meeting",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Meeting Name: Annual Talent Review All Hands, Meeting Date: 2026-09-15, Population Size: 200 employees, Rating Boxes: 9-box grid",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > My Workforce > Talent Review > Create Talent Review Meeting",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Talent Review Meeting gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

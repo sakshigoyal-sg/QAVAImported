@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_fc6dfd89_Self_Service_Procurement_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.631123",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.631123",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Self Service Procurement",
+    "pillar": "Procurement",
+    "oracle_release": "26B",
+    "process_name": "Self Service Procurement Core Workflows",
+    "source_filename": "kb_fc6dfd89_Self_Service_Procurement_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Self Service Procurement",
+    "pillar": "Procurement"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Purchase Requisition with Valid Data — Self Service Procurement",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Self Service Procurement access role",
+        "Required configuration for Purchase Requisition is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Self Service Procurement",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Self Service Procurement landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Purchase Requisition or equivalent action",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Purchase Requisition",
+          "ui_element": "Create Purchase Requisition button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Purchase Requisition form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Requested Item or Service and save",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Purchase Requisition",
+          "ui_element": "Requested Item or Service field, required fields, Save button",
+          "test_data": "Item: Laptop Computer Dell XPS 15, Quantity: 2, Unit Price: 1850.00 USD, Requester: Jane Doe (EMP-10234), Need-By Date: 2026-08-15, Account: CC-7700",
+          "expected_result": "Purchase Requisition is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Purchase Requisition and verify success status",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Purchase Requisition status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Purchase Requisition is successfully created and submitted in Self Service Procurement. Status reflects successful processing and record is visible in the Self Service Procurement list view."
+    },
+    {
+      "tc_name": "Submit Purchase Requisition Without Required Requested Item or Service — Self Service Procurement",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Self Service Procurement access role",
+        "Self Service Procurement is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Self Service Procurement",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Self Service Procurement landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Purchase Requisition form",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Purchase Requisition",
+          "ui_element": "Create Purchase Requisition button",
+          "test_data": "",
+          "expected_result": "Create Purchase Requisition form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Requested Item or Service field blank and attempt to save",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Purchase Requisition",
+          "ui_element": "Requested Item or Service field (left empty), Save button",
+          "test_data": "Requested Item or Service: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Purchase Requisition",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Requested Item or Service is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Purchase Requisition without the required Requested Item or Service. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Submit Requisition That Requires Two-Level Approval (Amount Over 10,000 USD) — Self Service Procurement",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Self Service Procurement access role",
+        "Self Service Procurement is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Self Service Procurement",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Self Service Procurement landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Purchase Requisition form",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Purchase Requisition",
+          "ui_element": "Create Purchase Requisition button",
+          "test_data": "",
+          "expected_result": "Create Purchase Requisition form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Purchase Requisition",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Item: Enterprise Server Rack, Quantity: 1, Unit Price: 25000.00 USD, Requester: EMP-10234, Approval Required: Manager + Director",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Procurement > Purchase Requisitions > Create Purchase Requisition",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Purchase Requisition gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

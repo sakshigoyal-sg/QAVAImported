@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_3879b0d3_Service_Logistics_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.626856",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.626856",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Service Logistics",
+    "pillar": "SCM",
+    "oracle_release": "26B",
+    "process_name": "Service Logistics Core Workflows",
+    "source_filename": "kb_3879b0d3_Service_Logistics_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Service Logistics",
+    "pillar": "SCM"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Parts Order with Valid Data — Service Logistics",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Service Logistics access role",
+        "Required configuration for Parts Order is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Service Logistics",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Service Logistics landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Parts Order or equivalent action",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics > Create Parts Order",
+          "ui_element": "Create Parts Order button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Parts Order form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Service Request Number and save",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics > Create Parts Order",
+          "ui_element": "Service Request Number field, required fields, Save button",
+          "test_data": "Service Request: SR-2026-001234, Part Number: PUMP_SEAL_KIT_003, Quantity: 2, Ship-To: Customer Site Chicago, Delivery Priority: Next Day",
+          "expected_result": "Parts Order is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Parts Order and verify success status",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Parts Order status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Parts Order is successfully created and submitted in Service Logistics. Status reflects successful processing and record is visible in the Service Logistics list view."
+    },
+    {
+      "tc_name": "Submit Parts Order Without Required Service Request Number — Service Logistics",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Service Logistics access role",
+        "Service Logistics is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Service Logistics",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Service Logistics landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Parts Order form",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics > Create Parts Order",
+          "ui_element": "Create Parts Order button",
+          "test_data": "",
+          "expected_result": "Create Parts Order form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Service Request Number field blank and attempt to save",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics > Create Parts Order",
+          "ui_element": "Service Request Number field (left empty), Save button",
+          "test_data": "Service Request Number: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics > Create Parts Order",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Service Request Number is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Parts Order without the required Service Request Number. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Order Part for Service Request When Part Has Zero On-Hand Inventory — Service Logistics",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Service Logistics access role",
+        "Service Logistics is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Service Logistics",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Service Logistics landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Parts Order form",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics > Create Parts Order",
+          "ui_element": "Create Parts Order button",
+          "test_data": "",
+          "expected_result": "Create Parts Order form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics > Create Parts Order",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Service Request: SR-2026-005678, Part: OBSOLETE_PART_X99, On-Hand: 0, Lead Time: 45 days, Customer Expected: 3 days",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Supply Chain Management > Service Logistics > Create Parts Order",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Parts Order gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

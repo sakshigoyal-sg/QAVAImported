@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_0c74931c_Workforce_Directory_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.619104",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.619104",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Workforce Directory",
+    "pillar": "HCM",
+    "oracle_release": "26B",
+    "process_name": "Workforce Directory Core Workflows",
+    "source_filename": "kb_0c74931c_Workforce_Directory_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Workforce Directory",
+    "pillar": "HCM"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Worker Search with Valid Data — Workforce Directory",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Workforce Directory access role",
+        "Required configuration for Worker Search is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Workforce Directory",
+          "navigation_path": "Navigator > My Workforce > Directory",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Workforce Directory landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Worker Search or equivalent action",
+          "navigation_path": "Navigator > My Workforce > Directory > Create Worker Search",
+          "ui_element": "Create Worker Search button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Worker Search form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Search Criteria and save",
+          "navigation_path": "Navigator > My Workforce > Directory > Create Worker Search",
+          "ui_element": "Search Criteria field, required fields, Save button",
+          "test_data": "Search Type: Person, Search Criteria: Department = IT Engineering AND Location = San Francisco, Expected Results: 15 employees",
+          "expected_result": "Worker Search is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Worker Search and verify success status",
+          "navigation_path": "Navigator > My Workforce > Directory",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Worker Search status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Worker Search is successfully created and submitted in Workforce Directory. Status reflects successful processing and record is visible in the Workforce Directory list view."
+    },
+    {
+      "tc_name": "Submit Worker Search Without Required Search Criteria — Workforce Directory",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Workforce Directory access role",
+        "Workforce Directory is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Workforce Directory",
+          "navigation_path": "Navigator > My Workforce > Directory",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Workforce Directory landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Worker Search form",
+          "navigation_path": "Navigator > My Workforce > Directory > Create Worker Search",
+          "ui_element": "Create Worker Search button",
+          "test_data": "",
+          "expected_result": "Create Worker Search form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Search Criteria field blank and attempt to save",
+          "navigation_path": "Navigator > My Workforce > Directory > Create Worker Search",
+          "ui_element": "Search Criteria field (left empty), Save button",
+          "test_data": "Search Criteria: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > My Workforce > Directory > Create Worker Search",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Search Criteria is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Worker Search without the required Search Criteria. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Search Directory with Wildcard Returning More Than 500 Results — Workforce Directory",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Workforce Directory access role",
+        "Workforce Directory is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Workforce Directory",
+          "navigation_path": "Navigator > My Workforce > Directory",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Workforce Directory landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Worker Search form",
+          "navigation_path": "Navigator > My Workforce > Directory > Create Worker Search",
+          "ui_element": "Create Worker Search button",
+          "test_data": "",
+          "expected_result": "Create Worker Search form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > My Workforce > Directory > Create Worker Search",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Search Criteria: Department = [all], Location = [all], Name = A* (wildcard), Expected Result Count: 500+",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > My Workforce > Directory > Create Worker Search",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Worker Search gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_a404c34a_Profile_Management_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.617183",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.617183",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Profile Management",
+    "pillar": "HCM",
+    "oracle_release": "26B",
+    "process_name": "Profile Management Core Workflows",
+    "source_filename": "kb_a404c34a_Profile_Management_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Profile Management",
+    "pillar": "HCM"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Talent Profile with Valid Data — Profile Management",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Profile Management access role",
+        "Required configuration for Talent Profile is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Profile Management",
+          "navigation_path": "Navigator > My Workforce > Profiles",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Profile Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Talent Profile or equivalent action",
+          "navigation_path": "Navigator > My Workforce > Profiles > Create Talent Profile",
+          "ui_element": "Create Talent Profile button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Talent Profile form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Profile Type and save",
+          "navigation_path": "Navigator > My Workforce > Profiles > Create Talent Profile",
+          "ui_element": "Profile Type field, required fields, Save button",
+          "test_data": "Profile Type: Person Profile, Worker: Emma Wilson (EMP-10567), Competency: Communication, Rating: Advanced, Interest: Leadership",
+          "expected_result": "Talent Profile is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Talent Profile and verify success status",
+          "navigation_path": "Navigator > My Workforce > Profiles",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Talent Profile status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Talent Profile is successfully created and submitted in Profile Management. Status reflects successful processing and record is visible in the Profile Management list view."
+    },
+    {
+      "tc_name": "Submit Talent Profile Without Required Profile Type — Profile Management",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Profile Management access role",
+        "Profile Management is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Profile Management",
+          "navigation_path": "Navigator > My Workforce > Profiles",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Profile Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Talent Profile form",
+          "navigation_path": "Navigator > My Workforce > Profiles > Create Talent Profile",
+          "ui_element": "Create Talent Profile button",
+          "test_data": "",
+          "expected_result": "Create Talent Profile form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Profile Type field blank and attempt to save",
+          "navigation_path": "Navigator > My Workforce > Profiles > Create Talent Profile",
+          "ui_element": "Profile Type field (left empty), Save button",
+          "test_data": "Profile Type: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > My Workforce > Profiles > Create Talent Profile",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Profile Type is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Talent Profile without the required Profile Type. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Create Profile with 30 Competencies at Maximum Rating — Profile Management",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Profile Management access role",
+        "Profile Management is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Profile Management",
+          "navigation_path": "Navigator > My Workforce > Profiles",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Profile Management landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Talent Profile form",
+          "navigation_path": "Navigator > My Workforce > Profiles > Create Talent Profile",
+          "ui_element": "Create Talent Profile button",
+          "test_data": "",
+          "expected_result": "Create Talent Profile form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > My Workforce > Profiles > Create Talent Profile",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Worker: EMP-10567, Profile Type: Person, Competency Count: 30, All Ratings: Distinguished (highest level)",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > My Workforce > Profiles > Create Talent Profile",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Talent Profile gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

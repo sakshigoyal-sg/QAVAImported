@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_815529fe_Configure_Price_Quote_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.643571",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.643571",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Configure Price Quote",
+    "pillar": "CX",
+    "oracle_release": "26B",
+    "process_name": "Configure Price Quote Core Workflows",
+    "source_filename": "kb_815529fe_Configure_Price_Quote_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Configure Price Quote",
+    "pillar": "CX"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Quote with Valid Data — Configure Price Quote",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Configure Price Quote access role",
+        "Required configuration for Quote is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Configure Price Quote",
+          "navigation_path": "Navigator > Sales > Configure Price Quote",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Configure Price Quote landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Quote or equivalent action",
+          "navigation_path": "Navigator > Sales > Configure Price Quote > Create Quote",
+          "ui_element": "Create Quote button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Quote form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Account and save",
+          "navigation_path": "Navigator > Sales > Configure Price Quote > Create Quote",
+          "ui_element": "Account field, required fields, Save button",
+          "test_data": "Account: Meridian Industries, Opportunity: Q3_ENTERPRISE_DEAL_001, Product: Enterprise Software Suite, Configuration: 500 users, Price: 250000 USD",
+          "expected_result": "Quote is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Quote and verify success status",
+          "navigation_path": "Navigator > Sales > Configure Price Quote",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Quote status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Quote is successfully created and submitted in Configure Price Quote. Status reflects successful processing and record is visible in the Configure Price Quote list view."
+    },
+    {
+      "tc_name": "Submit Quote Without Required Account — Configure Price Quote",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Configure Price Quote access role",
+        "Configure Price Quote is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Configure Price Quote",
+          "navigation_path": "Navigator > Sales > Configure Price Quote",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Configure Price Quote landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Quote form",
+          "navigation_path": "Navigator > Sales > Configure Price Quote > Create Quote",
+          "ui_element": "Create Quote button",
+          "test_data": "",
+          "expected_result": "Create Quote form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Account field blank and attempt to save",
+          "navigation_path": "Navigator > Sales > Configure Price Quote > Create Quote",
+          "ui_element": "Account field (left empty), Save button",
+          "test_data": "Account: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Sales > Configure Price Quote > Create Quote",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Account is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Quote without the required Account. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Generate Quote with Discount Exceeding Maximum Allowed Discount (40%) — Configure Price Quote",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Configure Price Quote access role",
+        "Configure Price Quote is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Configure Price Quote",
+          "navigation_path": "Navigator > Sales > Configure Price Quote",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Configure Price Quote landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Quote form",
+          "navigation_path": "Navigator > Sales > Configure Price Quote > Create Quote",
+          "ui_element": "Create Quote button",
+          "test_data": "",
+          "expected_result": "Create Quote form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Sales > Configure Price Quote > Create Quote",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Account: TEST_CUSTOMER, Product: Enterprise License, List Price: 100000, Requested Discount: 41%, Max Allowed: 40%, Expected: Approval override required",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Sales > Configure Price Quote > Create Quote",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Quote gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_f6f292b0_Learning_and_Development_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.613873",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.613873",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Learning and Development",
+    "pillar": "HCM",
+    "oracle_release": "26B",
+    "process_name": "Learning and Development Core Workflows",
+    "source_filename": "kb_f6f292b0_Learning_and_Development_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Learning and Development",
+    "pillar": "HCM"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Learning Assignment with Valid Data — Learning and Development",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Learning and Development access role",
+        "Required configuration for Learning Assignment is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Learning and Development",
+          "navigation_path": "Navigator > My Workforce > Learning",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Learning and Development landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Learning Assignment or equivalent action",
+          "navigation_path": "Navigator > My Workforce > Learning > Create Learning Assignment",
+          "ui_element": "Create Learning Assignment button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Learning Assignment form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Course and save",
+          "navigation_path": "Navigator > My Workforce > Learning > Create Learning Assignment",
+          "ui_element": "Course field, required fields, Save button",
+          "test_data": "Course: Oracle Fusion HCM Fundamentals, Learner: Maria Torres (EMP-10901), Offering: Virtual ILT, Start Date: 2026-08-15, Completion Due: 2026-09-15",
+          "expected_result": "Learning Assignment is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Learning Assignment and verify success status",
+          "navigation_path": "Navigator > My Workforce > Learning",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Learning Assignment status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Learning Assignment is successfully created and submitted in Learning and Development. Status reflects successful processing and record is visible in the Learning and Development list view."
+    },
+    {
+      "tc_name": "Submit Learning Assignment Without Required Course — Learning and Development",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Learning and Development access role",
+        "Learning and Development is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Learning and Development",
+          "navigation_path": "Navigator > My Workforce > Learning",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Learning and Development landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Learning Assignment form",
+          "navigation_path": "Navigator > My Workforce > Learning > Create Learning Assignment",
+          "ui_element": "Create Learning Assignment button",
+          "test_data": "",
+          "expected_result": "Create Learning Assignment form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Course field blank and attempt to save",
+          "navigation_path": "Navigator > My Workforce > Learning > Create Learning Assignment",
+          "ui_element": "Course field (left empty), Save button",
+          "test_data": "Course: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > My Workforce > Learning > Create Learning Assignment",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Course is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Learning Assignment without the required Course. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Assign Learning Course to Worker Already at 100% Completion — Learning and Development",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Learning and Development access role",
+        "Learning and Development is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Learning and Development",
+          "navigation_path": "Navigator > My Workforce > Learning",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Learning and Development landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Learning Assignment form",
+          "navigation_path": "Navigator > My Workforce > Learning > Create Learning Assignment",
+          "ui_element": "Create Learning Assignment button",
+          "test_data": "",
+          "expected_result": "Create Learning Assignment form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > My Workforce > Learning > Create Learning Assignment",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Course: Completed Module, Learner: EMP-10901, Previous Completion: 100%, New Assignment Attempt: duplicate",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > My Workforce > Learning > Create Learning Assignment",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Learning Assignment gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

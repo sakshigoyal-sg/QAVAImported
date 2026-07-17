@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_483cc8db_HCM_Data_Loader_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.612431",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.612431",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "HCM Data Loader",
+    "pillar": "HCM",
+    "oracle_release": "26B",
+    "process_name": "HCM Data Loader Core Workflows",
+    "source_filename": "kb_483cc8db_HCM_Data_Loader_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "HCM Data Loader",
+    "pillar": "HCM"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Data Load with Valid Data — HCM Data Loader",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has HCM Data Loader access role",
+        "Required configuration for Data Load is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to HCM Data Loader",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "HCM Data Loader landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Data Load or equivalent action",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader > Create Data Load",
+          "ui_element": "Create Data Load button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Data Load form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Business Object and save",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader > Create Data Load",
+          "ui_element": "Business Object field, required fields, Save button",
+          "test_data": "Business Object: Worker, File Name: WORKER_LOAD_20260717.dat, Action: Create, Record Count: 50, File Format: HCM Data Loader format",
+          "expected_result": "Data Load is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Data Load and verify success status",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Data Load status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Data Load is successfully created and submitted in HCM Data Loader. Status reflects successful processing and record is visible in the HCM Data Loader list view."
+    },
+    {
+      "tc_name": "Submit Data Load Without Required Business Object — HCM Data Loader",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has HCM Data Loader access role",
+        "HCM Data Loader is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to HCM Data Loader",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "HCM Data Loader landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Data Load form",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader > Create Data Load",
+          "ui_element": "Create Data Load button",
+          "test_data": "",
+          "expected_result": "Create Data Load form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Business Object field blank and attempt to save",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader > Create Data Load",
+          "ui_element": "Business Object field (left empty), Save button",
+          "test_data": "Business Object: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader > Create Data Load",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Business Object is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Data Load without the required Business Object. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Load Data File with Maximum Allowed Records (10,000 Records) — HCM Data Loader",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has HCM Data Loader access role",
+        "HCM Data Loader is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to HCM Data Loader",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "HCM Data Loader landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Data Load form",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader > Create Data Load",
+          "ui_element": "Create Data Load button",
+          "test_data": "",
+          "expected_result": "Create Data Load form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader > Create Data Load",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Business Object: Worker, File Name: BULK_LOAD_10K.dat, Record Count: 10000, Action: Update, Batch Size: 500",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > My Workforce > HCM Data Loader > Create Data Load",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Data Load gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}

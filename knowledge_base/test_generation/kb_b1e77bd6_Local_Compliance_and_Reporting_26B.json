@@ -1,0 +1,184 @@
+{
+  "kb_id": "kb_b1e77bd6_Local_Compliance_and_Reporting_26B",
+  "entry_type": "test_generation",
+  "created_at": "2026-07-17T04:59:32.603735",
+  "oracle_version": "26B",
+  "confidence": 0.82,
+  "verified_by_human": true,
+  "expires_at": "2027-01-13T04:59:32.603735",
+  "usage_count": 0,
+  "source": "seeded_hardcoded",
+  "meta": {
+    "module": "Local Compliance and Reporting",
+    "pillar": "Finance",
+    "oracle_release": "26B",
+    "process_name": "Local Compliance and Reporting Core Workflows",
+    "source_filename": "kb_b1e77bd6_Local_Compliance_and_Reporting_26B.json"
+  },
+  "summary": {
+    "test_cases_count": 3,
+    "module": "Local Compliance and Reporting",
+    "pillar": "Finance"
+  },
+  "test_cases": [
+    {
+      "tc_name": "Create and Submit Compliance Report with Valid Data — Local Compliance and Reporting",
+      "test_type": "Positive",
+      "priority": "P2",
+      "preconditions": [
+        "User has Local Compliance and Reporting access role",
+        "Required configuration for Compliance Report is complete",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Local Compliance and Reporting",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Local Compliance and Reporting landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Click Create Compliance Report or equivalent action",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting > Create Compliance Report",
+          "ui_element": "Create Compliance Report button / Add icon",
+          "test_data": "",
+          "expected_result": "Create Compliance Report form opens with required fields highlighted"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter all required fields including Reporting Period and save",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting > Create Compliance Report",
+          "ui_element": "Reporting Period field, required fields, Save button",
+          "test_data": "Report Type: VAT Return, Reporting Period: Q2 2026, Legal Entity: US_LEGAL_001, Currency: USD",
+          "expected_result": "Compliance Report is saved without validation errors"
+        },
+        {
+          "step_number": 5,
+          "action": "Submit or confirm Compliance Report and verify success status",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting",
+          "ui_element": "Submit / Confirm button, Status indicator",
+          "test_data": "",
+          "expected_result": "Compliance Report status changes to Active, Submitted, or Approved as expected"
+        }
+      ],
+      "expected_final_outcome": "Compliance Report is successfully created and submitted in Local Compliance and Reporting. Status reflects successful processing and record is visible in the Local Compliance and Reporting list view."
+    },
+    {
+      "tc_name": "Submit Compliance Report Without Required Reporting Period — Local Compliance and Reporting",
+      "test_type": "Negative",
+      "priority": "P2",
+      "preconditions": [
+        "User has Local Compliance and Reporting access role",
+        "Local Compliance and Reporting is accessible and configured",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Local Compliance and Reporting",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Local Compliance and Reporting landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Compliance Report form",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting > Create Compliance Report",
+          "ui_element": "Create Compliance Report button",
+          "test_data": "",
+          "expected_result": "Create Compliance Report form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Leave Reporting Period field blank and attempt to save",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting > Create Compliance Report",
+          "ui_element": "Reporting Period field (left empty), Save button",
+          "test_data": "Reporting Period: [left empty]",
+          "expected_result": "Save is attempted with missing required field"
+        },
+        {
+          "step_number": 5,
+          "action": "Verify validation error message is displayed",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting > Create Compliance Report",
+          "ui_element": "Error banner or field-level validation message",
+          "test_data": "",
+          "expected_result": "System displays validation error: 'Reporting Period is required.' Record is NOT saved. User remains on the form."
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion prevents submission of Compliance Report without the required Reporting Period. An inline or banner validation error is shown and the record is not persisted."
+    },
+    {
+      "tc_name": "Generate Compliance Report for Reporting Period Spanning Two Fiscal Years — Local Compliance and Reporting",
+      "test_type": "Boundary",
+      "priority": "P3",
+      "preconditions": [
+        "User has Local Compliance and Reporting access role",
+        "Local Compliance and Reporting is configured and accessible",
+        "Oracle Fusion test environment is accessible"
+      ],
+      "steps": [
+        {
+          "step_number": 1,
+          "action": "Log in to Oracle Fusion Cloud with valid credentials",
+          "navigation_path": "Oracle Fusion Cloud Login Page",
+          "ui_element": "Username field, Password field, Sign In button",
+          "test_data": "Username: qa.tester@company.com, Password: [secure credential]",
+          "expected_result": "User is authenticated and Oracle Fusion Home page is displayed"
+        },
+        {
+          "step_number": 2,
+          "action": "Navigate to Local Compliance and Reporting",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting",
+          "ui_element": "Navigator menu icon, application link",
+          "test_data": "",
+          "expected_result": "Local Compliance and Reporting landing page is displayed"
+        },
+        {
+          "step_number": 3,
+          "action": "Open the Create Compliance Report form",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting > Create Compliance Report",
+          "ui_element": "Create Compliance Report button",
+          "test_data": "",
+          "expected_result": "Create Compliance Report form opens"
+        },
+        {
+          "step_number": 4,
+          "action": "Enter boundary or edge-case test data as specified",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting > Create Compliance Report",
+          "ui_element": "Relevant fields for boundary scenario",
+          "test_data": "Report Type: Annual Statutory, Start Period: Jan 2025, End Period: Dec 2026, Legal Entity: US_LEGAL_001",
+          "expected_result": "Data is entered without application error during input"
+        },
+        {
+          "step_number": 5,
+          "action": "Save and observe system behavior",
+          "navigation_path": "Navigator > Financials > Local Compliance and Reporting > Create Compliance Report",
+          "ui_element": "Save button, Status indicator, any warning messages",
+          "test_data": "",
+          "expected_result": "System either accepts the boundary input with correct record creation, or displays a clear, user-friendly error indicating the boundary limit"
+        }
+      ],
+      "expected_final_outcome": "Oracle Fusion handles the boundary condition for Compliance Report gracefully — either persisting valid boundary data or returning a descriptive validation message without crashing or losing data."
+    }
+  ]
+}
